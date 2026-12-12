@@ -297,6 +297,7 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 <!-- Firebase (nuvem gratuita) — SDK clássico via CDN -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
@@ -423,6 +424,7 @@ var DEFAULT_SETTINGS={
   bonusSuggestionCents:200, bonusAfterMinutes:3,
   cancelFreeAfterMinutes:15,
   billingMode:"none", billingPerOrderCents:0, billingPercent:0, billingPayout:"semanal",
+  pushVapidKey:"", /* chave PÚBLICA VAPID do FCM, colada pelo administrador (nunca a privada) */
   nextOrderNumber:1
 };
 var S={
@@ -585,7 +587,10 @@ function startCloudMode(config){
         DB.unsubs.push(q.onSnapshot(snapHandler(coll),errHandler));
       });
       DB.unsubs.push(DB.fs.collection("settings").doc("main").onSnapshot(function(doc){
-        S.settings=Object.assign({},DEFAULT_SETTINGS,doc.exists?doc.data():{});onDataChanged();
+        var prevKey=pushVapidKey();
+        S.settings=Object.assign({},DEFAULT_SETTINGS,doc.exists?doc.data():{});
+        if(pushVapidKey()&&pushVapidKey()!==prevKey)ensurePushToken();
+        onDataChanged();
       },errHandler));
       DB.unsubs.push(DB.fs.collection("admin").doc("main").onSnapshot(function(doc){
         S.admin=doc.exists?doc.data():null;onDataChanged();
@@ -609,6 +614,7 @@ function isTyping(){
 function onDataChanged(){
   checkIncomingCall();
   checkNewCustomerOrders();
+  checkAcceptedDeliveries();
   if(isTyping()&&!S.callId){updateBadges();return}
   render();
 }
@@ -788,7 +794,7 @@ function enterProfile(id){
   S.authedId=id;lsSet("vv_session",id);
   S.loginProfileId=null;S.screen="app";S.tab="inicio";S.callDeclined={};
   var _p=profileById(id);if(_p)setRoute(_p.role==="store"?"loja":"entregador");
-  unlockAudio();render();startLocationWatch();updateWakeLock();checkIncomingCall();
+  unlockAudio();render();startLocationWatch();updateWakeLock();checkIncomingCall();pushOnEnter();
 }
 function viewProfileLogin(){
   var p=profileById(S.loginProfileId);
@@ -1142,6 +1148,306 @@ function deliveryCard(d,opts){
   return h;
 }
 
+/* ================= notificações push (FCM) + avisos locais =================
+   Objetivo: o celular da loja e do entregador apita com aviso de pedido/
+   corrida nova mesmo com o app fechado, e tocar no aviso abre a tela certa.
+   Como funciona, sem esconder nada:
+   - Com o app aberto ou em segundo plano, o próprio app mostra a
+     notificação do sistema (avisos locais) quando chega pedido novo para
+     a loja, quando toca corrida nova para o entregador disponível e
+     quando um entregador aceita uma corrida da loja.
+   - Com o app fechado, quem entrega o aviso é o Firebase Cloud Messaging
+     (FCM), através do service worker "firebase-messaging-sw.js" publicado
+     na RAIZ do site, ao lado do index.html (conteúdo completo e pronto em
+     data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIFZBUFQtVlVQVCDigJQgc2VydmljZSB3b3JrZXIgZGFzIG5vdGlmaWNhw6fDtWVzIHB1c2ggKEZpcmViYXNlIENsb3VkCiAgIE1lc3NhZ2luZykuCgogICBPTkRFIFBVQkxJQ0FSOiBuYSBSQUlaIGRvIHNpdGUsIGFvIGxhZG8gZG8gaW5kZXguaHRtbDoKICAgICBodHRwczovL2ZyYW5jaXNjb2RhYmlibGlhLXdxLmdpdGh1Yi5pby9WYXB0LXZ1cHQvZmlyZWJhc2UtbWVzc2FnaW5nLXN3LmpzCiAgIChOZXN0ZSBwcm9qZXRvIG8gYXJxdWl2byBmaWNhIGVtIGFzc2V0cy8gc8OzIHBhcmEgYWNvbXBhbmhhciBvCiAgIGFydGVmYXRvOyBuYSBwdWJsaWNhw6fDo28gZWxlIHZhaSBwYXJhIGEgcmFpeiwgc2VtIG11ZGFyIG8gY29udGXDumRvLikKCiAgIE8gcXVlIGVsZSBmYXo6CiAgIC0gUmVjZWJlIG9zIGF2aXNvcyBwdXNoIGNvbSBvIGFwcCBmZWNoYWRvIG91IGVtIHNlZ3VuZG8gcGxhbm8gZQogICAgIG1vc3RyYSBhIG5vdGlmaWNhw6fDo28gZG8gc2lzdGVtYSAocGVkaWRvIG5vdm8gcGFyYSBhIGxvamEsIGNvcnJpZGEKICAgICBub3ZhIHBhcmEgbyBlbnRyZWdhZG9yLCBlbnRyZWdhZG9yIGFjZWl0b3UgcGFyYSBhIGxvamEpLgogICAtIEFvIHRvY2FyIG5vIGF2aXNvLCBmb2NhIGEgYWJhIGFiZXJ0YSBkbyBhcHAgKG91IGFicmUgdW1hIG5vdmEpIGrDoQogICAgIG5hIHRlbGEgY2VydGEgKCMvbG9qYSBvdSAjL2VudHJlZ2Fkb3IsIGNvbmZvcm1lIGRhdGEudXJsKS4KICAgLSBUYW1iw6ltIMOpIGVsZSBxdWVtIGV4aWJlIG9zIGF2aXNvcyBsb2NhaXMgZ2VyYWRvcyBwZWxvIHByw7NwcmlvIGFwcAogICAgIGVtIHNlZ3VuZG8gcGxhbm8gKHJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKS4KCiAgIEEgY29uZmlndXJhw6fDo28gYWJhaXhvIMOpIGEgbWVzbWEgY29uZmlndXJhw6fDo28gUMOaQkxJQ0EgZG8gYXBwIHdlYiBxdWUKICAgasOhIGVzdMOhIG5vIGluZGV4Lmh0bWwg4oCUIG7Do28gw6kgc2VuaGEgbmVtIGNoYXZlIGRlIHNlcnZpZG9yLiBBIGNoYXZlCiAgIGRlIGVudmlvIGRvIHNlcnZpZG9yIG51bmNhIGVudHJhIG5lc3RlIGFycXVpdm8gbmVtIG5vIGFwcC4KICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCmltcG9ydFNjcmlwdHMoImh0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1hcHAtY29tcGF0LmpzIik7CmltcG9ydFNjcmlwdHMoImh0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTAuMTIuMi9maXJlYmFzZS1tZXNzYWdpbmctY29tcGF0LmpzIik7CgpmaXJlYmFzZS5pbml0aWFsaXplQXBwKHsKICBhcGlLZXk6ICJBSXphU3lEemFKTS02bW1MUWNyVVJVX2pnRWVMS0M0WTFENkhwMmciLAogIGF1dGhEb21haW46ICJ2YXB0LWMxZGM1LmZpcmViYXNlYXBwLmNvbSIsCiAgZGF0YWJhc2VVUkw6ICJodHRwczovL3ZhcHQtYzFkYzUtZGVmYXVsdC1ydGRiLmZpcmViYXNlaW8uY29tIiwKICBwcm9qZWN0SWQ6ICJ2YXB0LWMxZGM1IiwKICBzdG9yYWdlQnVja2V0OiAidmFwdC1jMWRjNS5maXJlYmFzZXN0b3JhZ2UuYXBwIiwKICBtZXNzYWdpbmdTZW5kZXJJZDogIjY3MDI0MTA4MTQ4IiwKICBhcHBJZDogIjE6NjcwMjQxMDgxNDg6d2ViOjU4YzhjNDczMDIzYTRlOGMwZWFmMjEiLAogIG1lYXN1cmVtZW50SWQ6ICJHLUJHTDFRWVZKWVoiCn0pOwoKdmFyIG1lc3NhZ2luZyA9IGZpcmViYXNlLm1lc3NhZ2luZygpOwoKZnVuY3Rpb24gaWNvblVybCgpIHsKICByZXR1cm4gbmV3IFVSTCgiYXNzZXRzL2ljb24tMTkyLnBuZyIsIHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKS5ocmVmOwp9CgptZXNzYWdpbmcub25CYWNrZ3JvdW5kTWVzc2FnZShmdW5jdGlvbiAocGF5bG9hZCkgewogIHZhciBuID0gKHBheWxvYWQgJiYgcGF5bG9hZC5ub3RpZmljYXRpb24pIHx8IHt9OwogIHZhciBkID0gKHBheWxvYWQgJiYgcGF5bG9hZC5kYXRhKSB8fCB7fTsKICB2YXIgdGl0bGUgPSBuLnRpdGxlIHx8IGQudGl0bGUgfHwgIlZhcHQtdnVwdCI7CiAgdmFyIGJvZHkgPSBuLmJvZHkgfHwgZC5ib2R5IHx8ICJWb2PDqiB0ZW0gdW0gYXZpc28gbm92byBubyBWYXB0LXZ1cHQuIjsKICBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKHRpdGxlLCB7CiAgICBib2R5OiBib2R5LAogICAgaWNvbjogaWNvblVybCgpLAogICAgYmFkZ2U6IGljb25VcmwoKSwKICAgIHRhZzogZC50YWcgfHwgInZhcHQtdnVwdCIsCiAgICByZW5vdGlmeTogdHJ1ZSwKICAgIHZpYnJhdGU6IFszMDAsIDE1MCwgMzAwXSwKICAgIGRhdGE6IHsgdXJsOiBkLnVybCB8fCAiIy8iIH0KICB9KTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm5vdGlmaWNhdGlvbmNsaWNrIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgdmFyIHJvdXRlID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwgIiMvIjsKICB2YXIgdGFyZ2V0ID0gbmV3IFVSTChyb3V0ZSwgc2VsZi5yZWdpc3RyYXRpb24uc2NvcGUpLmhyZWY7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGxpc3QpIHsKICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBsaXN0Lmxlbmd0aDsgaSsrKSB7CiAgICAgICAgdmFyIGMgPSBsaXN0W2ldOwogICAgICAgIGlmIChjLnVybC5pbmRleE9mKHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlKSA9PT0gMCAmJiAiZm9jdXMiIGluIGMpIHsKICAgICAgICAgIGlmICgibmF2aWdhdGUiIGluIGMpIHsKICAgICAgICAgICAgdHJ5IHsgYy5uYXZpZ2F0ZSh0YXJnZXQpOyB9IGNhdGNoIChlKSB7IC8qIHNlZ3VlIHPDsyBjb20gbyBmb2NvICovIH0KICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiBjLmZvY3VzKCk7CiAgICAgICAgfQogICAgICB9CiAgICAgIGlmIChjbGllbnRzLm9wZW5XaW5kb3cpIHJldHVybiBjbGllbnRzLm9wZW5XaW5kb3codGFyZ2V0KTsKICAgIH0pCiAgKTsKfSk7Cg== deste projeto; na publicação ele vai
+     para a raiz). Para isso o aparelho precisa da permissão de
+     notificação e da chave pública VAPID que o administrador cola na
+     área dele (settings.pushVapidKey); com os dois, o token do aparelho
+     é salvo na coleção "pushTokens" do Firestore (um documento por
+     aparelho: profileId, role, token, updatedAt, platform).
+   - O disparo com o app fechado depende de um servidor de envio chamando
+     o FCM (próxima etapa, decisão do dono). A chave desse servidor NUNCA
+     entra neste código público; aqui fica só a infraestrutura de
+     recebimento e registro, pronta para o servidor futuro.
+   Privacidade: notificação de entregador antes da coleta mostra só
+   bairro/distância/valor — nunca código, endereço completo ou telefone. */
+var PUSH={reg:null,regTried:false,messaging:null,msgBound:false,token:null,
+  savedKey:"",busy:false,lastError:"",acceptedSeen:null,acceptedFor:null,
+  adminCount:null,adminCountByRole:null};
+function isIOSDevice(){
+  var ua=navigator.userAgent||"";
+  return /iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+}
+function pushSupported(){
+  return ("Notification" in window)&&("serviceWorker" in navigator)&&
+         window.isSecureContext!==false;
+}
+function pushPermission(){
+  return ("Notification" in window)?Notification.permission:"unsupported";
+}
+function pushVapidKey(){return String((S.settings&&S.settings.pushVapidKey)||"").trim()}
+function appRootUrl(){
+  var p=location.pathname.replace(/\/(cliente|loja|entregador)\/?$/,"/");
+  if(!/\/$/.test(p))p=p.replace(/[^/]*$/,"");
+  return location.origin+p;
+}
+function pushSwUrl(){return appRootUrl()+"firebase-messaging-sw.js"}
+function pushIconUrl(){return appRootUrl()+"data:image/png;base64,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"}
+function pushRouteFor(role){return role==="store"?"#/loja":"#/entregador"}
+async function registerPushSw(force){
+  if(!("serviceWorker" in navigator)||window.isSecureContext===false)return null;
+  if(PUSH.reg)return PUSH.reg;
+  if(PUSH.regTried&&!force)return null;
+  PUSH.regTried=true;
+  try{
+    PUSH.reg=await navigator.serviceWorker.register(pushSwUrl());
+    return PUSH.reg;
+  }catch(e){PUSH.reg=null;return null} /* prévia/sem arquivo publicado: segue sem quebrar */
+}
+function requestNotifPermission(){
+  return new Promise(function(resolve){
+    try{
+      var p=Notification.requestPermission(function(r){resolve(r)});
+      if(p&&p.then)p.then(resolve).catch(function(){resolve(Notification.permission)});
+    }catch(e){resolve("denied")}
+  });
+}
+async function showLocalNotification(title,body,tag,route){
+  try{
+    if(pushPermission()!=="granted")return false;
+    var opts={body:body,icon:pushIconUrl(),badge:pushIconUrl(),
+      tag:tag||"vapt-vupt",renotify:true,vibrate:[300,150,300],
+      data:{url:route||"#/"}};
+    var reg=PUSH.reg||await registerPushSw(false);
+    if(reg&&reg.showNotification){await reg.showNotification(title,opts);return true}
+    var n=new Notification(title,opts);
+    n.onclick=function(){try{window.focus()}catch(e){}
+      if(route)location.hash=route;n.close()};
+    return true;
+  }catch(e){return false}
+}
+function pushPlatform(){
+  var ua=navigator.userAgent||"";
+  var os=/Android/.test(ua)?"Android":isIOSDevice()?"iPhone/iPad":
+         /Windows/.test(ua)?"Windows":/Macintosh/.test(ua)?"Mac":
+         /Linux/.test(ua)?"Linux":"outro aparelho";
+  var br=/Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":
+         /Firefox/.test(ua)?"Firefox":/CriOS|Chrome/.test(ua)?"Chrome":
+         /Safari/.test(ua)?"Safari":"navegador";
+  return (os+" • "+br+(isStandaloneApp()?" • app instalado":"")).slice(0,60);
+}
+async function savePushToken(token,m){
+  var key=token+"|"+m.id;
+  if(PUSH.savedKey===key)return;
+  var docId=(await sha256(token)).slice(0,48);
+  await DB.fs.collection("pushTokens").doc(docId).set({
+    profileId:m.id,role:m.role,token:token,updatedAt:now(),platform:pushPlatform()
+  },{merge:true});
+  PUSH.savedKey=key;
+}
+function bindPushForeground(){
+  if(PUSH.msgBound||!PUSH.messaging)return;
+  PUSH.msgBound=true;
+  try{
+    PUSH.messaging.onMessage(function(payload){
+      if(document.hidden)return; /* em segundo plano quem mostra é o service worker */
+      if(S.callId)return;        /* chamada tocando já é o aviso */
+      var n=(payload&&payload.notification)||{};
+      var d=(payload&&payload.data)||{};
+      var title=n.title||d.title||"Vapt-vupt";
+      var body=n.body||d.body||"";
+      toast("🔔 "+title+(body?" — "+body:""),6500);
+    });
+  }catch(e){}
+  try{
+    if(PUSH.messaging.onTokenRefresh)
+      PUSH.messaging.onTokenRefresh(function(){PUSH.savedKey="";ensurePushToken()});
+  }catch(e){}
+}
+async function ensurePushToken(){
+  try{
+    var m=me();
+    if(!m||S.authedId!==S.meId)return;
+    if(S.mode!=="cloud"||!DB.fs)return;
+    if(!pushSupported()||pushPermission()!=="granted")return;
+    var key=pushVapidKey();
+    if(!key)return; /* aguardando o administrador colar a chave pública */
+    if(typeof firebase==="undefined"||!firebase.messaging)return;
+    try{
+      if(firebase.messaging.isSupported&&!firebase.messaging.isSupported())return;
+    }catch(e){}
+    var reg=await registerPushSw(false);
+    if(!reg)return; /* service worker ainda não publicado na raiz do site */
+    if(!PUSH.messaging){PUSH.messaging=firebase.messaging();bindPushForeground()}
+    var hadToken=!!PUSH.token;
+    var token=await PUSH.messaging.getToken({vapidKey:key,serviceWorkerRegistration:reg});
+    if(!token)return;
+    PUSH.token=token;PUSH.lastError="";
+    await savePushToken(token,m);
+    if(!hadToken&&!isTyping()&&S.screen==="app")render();
+  }catch(e){PUSH.lastError="token"}
+}
+function pushOnEnter(){ /* ao entrar/abrir logado: prepara SW e token, sem pedir permissão */
+  if(pushPermission()!=="granted")return;
+  registerPushSw(false).then(function(){ensurePushToken()});
+}
+async function deletePushTokenDoc(){ /* sair do perfil: este aparelho para de receber por ele */
+  try{
+    if(!PUSH.token||S.mode!=="cloud"||!DB.fs)return;
+    var docId=(await sha256(PUSH.token)).slice(0,48);
+    await DB.fs.collection("pushTokens").doc(docId).delete();
+    PUSH.savedKey="";
+  }catch(e){}
+}
+async function enablePush(){
+  if(PUSH.busy)return;
+  if(!pushSupported()){
+    toast(isIOSDevice()&&!isStandaloneApp()
+      ?"No iPhone, instale o Vapt-vupt na Tela de Início e abra pelo ícone para ativar os avisos."
+      :"Este navegador não suporta avisos. Tente o Chrome no Android ou instale o app.",6500);
+    return;
+  }
+  PUSH.busy=true;render();
+  try{
+    var perm=await requestNotifPermission();
+    if(perm==="granted"){
+      await registerPushSw(true);
+      await ensurePushToken();
+      toast(pushVapidKey()
+        ?"Avisos ativados neste aparelho! 🔔 Com o app totalmente fechado, o disparo ainda aguarda o servidor de envio do administrador."
+        :"Avisos ativados neste aparelho! 🔔 Com o app fechado, o aviso ainda aguarda a configuração do administrador.",6500);
+    }else if(perm==="denied"){
+      toast("Permissão negada. Para liberar: configurações do navegador → notificações deste site → Permitir.",6500);
+    }else{
+      toast("Permissão não concedida agora. Você pode ativar quando quiser.",5000);
+    }
+  }catch(e){
+    toast("Não consegui ativar os avisos neste navegador.",5000);
+  }finally{PUSH.busy=false;render()}
+}
+async function testPush(){
+  var m=me();
+  var ok=await showLocalNotification("Vapt-vupt 🔔",
+    m&&m.role==="store"
+      ?"Aviso de teste: é assim que você será avisado de pedido novo e de entregador a caminho."
+      :"Aviso de teste: é assim que você será avisado quando tocar uma corrida nova.",
+    "vapt-teste",pushRouteFor(m?m.role:"courier"));
+  toast(ok?"Aviso de teste enviado: olhe a notificação do aparelho. 🔔"
+          :"Não consegui mostrar o aviso neste aparelho agora.",5500);
+}
+function pushCardHtml(){
+  var m=me();if(!m)return "";
+  var store=m.role==="store";
+  var purpose=store
+    ?"para ser avisado neste celular quando chegar pedido novo do cliente e quando um entregador aceitar a corrida — mesmo com o app fechado."
+    :"para ser avisado neste celular quando tocar uma corrida nova para você — mesmo com o app fechado.";
+  if(!pushSupported()){
+    if(isIOSDevice()&&!isStandaloneApp())
+      return '<div class="card"><h3>🔕 Avisos neste iPhone</h3>'+
+        '<p class="small">O iPhone só permite avisos de aplicativo instalado na Tela de Início. '+
+        'Toque em <strong>Compartilhar</strong> (quadradinho com seta para cima) → '+
+        '<strong>“Adicionar à Tela de Início”</strong>, abra o Vapt-vupt pelo ícone e ative os avisos lá. '+
+        'É o aviso '+purpose+'</p></div>';
+    return '<div class="card"><h3>🔕 Avisos não suportados aqui</h3>'+
+      '<p class="small">Este navegador não consegue mostrar avisos do Vapt-vupt. '+
+      'Use o Chrome no Android ou instale o app na tela inicial. É o aviso '+purpose+'</p></div>';
+  }
+  var perm=pushPermission();
+  if(perm==="denied")
+    return '<div class="card"><h3>🔕 Avisos bloqueados neste aparelho</h3>'+
+      '<p class="small">As notificações do Vapt-vupt estão bloqueadas neste navegador, então o celular não apita '+
+      (store?"quando chega pedido novo.":"quando toca corrida nova.")+
+      ' Para liberar: toque no cadeado ou no menu <strong>⋮</strong> do navegador → '+
+      '<strong>Configurações do site → Notificações → Permitir</strong>'+
+      (isIOSDevice()?' (no iPhone: <strong>Ajustes → Notificações → Vapt-vupt → Permitir</strong>)':"")+
+      '. Depois volte aqui.</p>'+
+      '<button class="btn amber big" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>Já liberei — ativar avisos</button></div>';
+  if(perm!=="granted")
+    return '<div class="card"><h3>🔔 Ativar avisos neste celular</h3>'+
+      '<p class="small">Ative '+purpose+' Você pode recusar e continuar usando o app normalmente.</p>'+
+      '<button class="btn red big" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>'+
+      (PUSH.busy?"Ativando…":"🔔 Ativar avisos")+"</button></div>";
+  /* permissão concedida */
+  var sub;
+  if(!pushVapidKey())
+    sub="Com o app aberto ou em segundo plano você já é avisado. O aviso com o app fechado aguarda a configuração do administrador.";
+  else if(PUSH.token)
+    sub="Este aparelho está registrado. Com o app aberto ou em segundo plano você já é avisado; o disparo com o app totalmente fechado aguarda o administrador ligar o servidor de envio.";
+  else if(PUSH.regTried&&!PUSH.reg)
+    sub="Com o app aberto você já é avisado. O registro para aviso com o app fechado ainda não foi concluído neste aparelho.";
+  else
+    sub="Registrando este aparelho para avisos com o app fechado…";
+  return '<div class="card"><div class="row"><div class="grow">'+
+    '<strong>🔔 Avisos ativados neste aparelho</strong>'+
+    '<div class="small">'+sub+"</div></div>"+
+    '<button class="btn ghost small-btn" data-action="push-test">Testar aviso</button></div></div>';
+}
+function checkAcceptedDeliveries(){ /* loja: entregador aceitou a corrida */
+  var m=me();
+  if(!m||S.authedId!==S.meId||m.role!=="store")return;
+  if(PUSH.acceptedFor!==m.id){PUSH.acceptedFor=m.id;PUSH.acceptedSeen=null}
+  var mine=S.deliveries.filter(function(d){return d.storeId===m.id});
+  if(!PUSH.acceptedSeen){ /* primeira leitura: não avisar de corridas antigas */
+    PUSH.acceptedSeen={};
+    mine.forEach(function(d){PUSH.acceptedSeen[d.id]=d.status});
+    return;
+  }
+  mine.forEach(function(d){
+    var prev=PUSH.acceptedSeen[d.id];
+    if(prev==="aguardando"&&d.status==="aceita"&&document.hidden){
+      var c=profileById(d.courierId);
+      showLocalNotification("🛵 Entregador a caminho!",
+        (c?c.name:"Um entregador")+" aceitou a corrida #"+(d.orderNumber||"—")+
+        " ("+(d.customerName||"cliente")+") e está indo para a loja.",
+        "vapt-aceita-"+d.id,"#/loja");
+    }
+    PUSH.acceptedSeen[d.id]=d.status;
+  });
+}
+async function fetchPushCount(){ /* consulta pontual, só no administrador */
+  if(S.mode!=="cloud"||!DB.fs){PUSH.adminCount=-1;return}
+  try{
+    var snap=await DB.fs.collection("pushTokens").get();
+    var by={store:0,courier:0};
+    snap.forEach(function(doc){var r=doc.data().role;if(by[r]!=null)by[r]++});
+    PUSH.adminCount=snap.size;PUSH.adminCountByRole=by;
+  }catch(e){PUSH.adminCount=-1}
+}
+function viewAdminPush(){
+  var key=pushVapidKey();
+  var h='<div class="card"><h3>🔔 Notificações push</h3>'+
+    '<p class="small">Aviso no celular da loja (pedido novo, entregador aceitou) e do entregador '+
+    '(corrida nova), mesmo com o app fechado. Para ligar, cole abaixo a '+
+    '<strong>chave pública VAPID</strong> do Firebase:</p>'+
+    '<p class="small">1. Abra <strong>console.firebase.google.com</strong> e entre no projeto do Vapt-vupt.<br>'+
+    '2. Toque na engrenagem ⚙ → <strong>Configurações do projeto</strong> → aba <strong>Cloud Messaging</strong>.<br>'+
+    '3. Em <strong>Configuração da Web → Certificados push web</strong>, toque em <strong>Gerar par de chaves</strong>.<br>'+
+    '4. Copie a <strong>chave pública</strong> e cole aqui. Nunca cole chave privada nem chave de servidor neste campo.</p>'+
+    '<form id="push-settings-form"><label class="fl" for="push-vapid">Chave pública VAPID</label>'+
+    '<textarea id="push-vapid" rows="3" style="word-break:break-all" '+
+    'placeholder="Cole aqui só a chave pública (sem espaços)">'+esc(key)+'</textarea>'+
+    '<button class="btn red big mt" type="submit">Salvar chave pública</button></form>'+
+    (key?'<div class="okbox mt">✅ Chave configurada. Loja e entregador registram o aparelho ao tocar em “Ativar avisos”.</div>'
+        :'<div class="warnbox mt">⏳ Sem chave ainda: os avisos funcionam com o app aberto/em segundo plano; o registro para aviso com o app fechado aguarda esta chave.</div>');
+  if(PUSH.adminCount==null)
+    h+='<button class="btn ghost" data-action="push-count">Ver aparelhos registrados</button>';
+  else if(PUSH.adminCount<0)
+    h+='<p class="small">Não consegui contar os aparelhos agora. '+
+       '<button class="btn ghost small-btn" data-action="push-count">Tentar de novo</button></p>';
+  else{
+    var by=PUSH.adminCountByRole||{store:0,courier:0};
+    h+='<div class="kv"><span class="k">Aparelhos registrados</span><span class="v">'+PUSH.adminCount+
+       ' ('+by.store+' loja(s) • '+by.courier+' entregador(es))</span></div>'+
+       '<button class="btn ghost small-btn mt" data-action="push-count">Atualizar contagem</button>';
+  }
+  h+='<div class="warnbox mt">⚠️ Hoje os avisos apitam com o app aberto ou em segundo plano. '+
+    'Para apitar com o app <strong>totalmente fechado</strong>, falta a próxima etapa: um servidor de envio '+
+    'disparando pelo Firebase (grátis no plano atual, sem custo por mensagem). '+
+    'Os aparelhos já ficam registrados aqui para esse servidor usar. '+
+    'A chave do servidor nunca vai no código do app.</div></div>';
+  return h;
+}
+
 /* ================= loja: início ================= */
 function viewStoreHome(){
   var m=me();
@@ -1169,6 +1475,7 @@ function viewStoreHome(){
        pend+" pedido(s) novo(s) do app!</strong><br>"+
        '<span class="small">Toque para ver, aceitar e chamar o entregador.</span></span>'+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+  h+=pushCardHtml();
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(function(c){return c.available});
   h+='<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
@@ -1676,6 +1983,13 @@ function checkNewCustomerOrders(){
     if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
     toast("🧾 Novo pedido do app! "+fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
       " — abra “Pedidos” na tela da loja.",6500);
+    if(document.hidden){
+      showLocalNotification("🧾 Novo pedido do app!",
+        fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
+        (fresh.length>1?" • e mais "+(fresh.length-1)+" pedido(s)":"")+
+        " — toque para ver e aceitar.",
+        "vapt-pedido-"+fresh[0].id,"#/loja");
+    }
   }
 }
 function orderItemsText(o){
@@ -2557,6 +2871,7 @@ function viewCourierHome(){
   h+='<button class="hold-btn'+(m.available?" on":"")+'" id="hold-available">'+
      '<span class="fill"></span><span>'+(m.available?"DISPONÍVEL — segure para pausar":"Segure para ficar DISPONÍVEL")+"</span></button>"+
      '<p class="hint center">Segure o botão por 1 segundo. '+(m.available?"Sua localização está sendo compartilhada com as lojas.":"Ao ficar disponível, sua localização passa a ser compartilhada com as lojas.")+"</p>";
+  h+=pushCardHtml();
   if(goal>0){
     var pct=Math.min(100,Math.round(today/goal*100));
     h+='<div class="card"><div class="row"><strong class="grow">Meta do dia</strong>'+
@@ -2804,6 +3119,15 @@ function checkIncomingCall(){
   if(next&&S.callId!==next.id){
     S.callId=next.id;S.callStartedAt=now();voiceRepeated=false;
     startRinging();
+    if(document.hidden){
+      var enc=isEncomenda(next);
+      showLocalNotification(enc?"📦 Nova encomenda!":"🛵 Nova entrega!",
+        (enc?"Coletar no bairro "+(next.pickupBairro||"—")+" → entregar no bairro "+(next.bairro||"—")
+            :"Coletar: "+(next.storeName||"loja")+" → entregar no bairro "+(next.bairro||"—"))+
+        " • "+fmtBRL(deliveryTotalCents(next))+
+        (next.km?" • "+Number(next.km).toFixed(1).replace(".",",")+" km":""),
+        "vapt-corrida-"+next.id,"#/entregador");
+    }
     voiceTimer=setTimeout(function(){if(S.callId===next.id)speakCall(next)},5000);
     renderCallOverlay();
   }else if(!next&&S.callId){
@@ -3292,8 +3616,9 @@ function viewSuporte(){
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
      "<p><strong>Como o entregador recebe?</strong><br><span class='small'>A loja faz o Pix direto para a chave do entregador e anexa o comprovante no pedido.</span></p>"+
      "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir. O código de entrega só o cliente sabe: ele informa ao entregador na hora de receber. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
-     "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Com o app fechado o navegador não consegue tocar nem sobrepor outros apps: nesse caso, a loja avisa pelo botão “Avisar no WhatsApp” do pedido. Por isso, entregador: deixe o app aberto enquanto estiver disponível.</span></p>"+
+     "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos na tela inicial para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push está sendo ligado pelo administrador; até lá, a loja também pode avisar pelo botão “Avisar no WhatsApp” do pedido e o entregador deve deixar o app aberto enquanto estiver disponível.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
+     "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na tela inicial da loja ou do entregador, toque em “Ativar avisos” e permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado está sendo ligado pelo administrador. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
      "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador e anexa o comprovante no app — por isso encomenda não entra no saque das lojas.</span></p>"+
      "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>A loja monta o cardápio na aba Cardápio e cadastra a chave Pix. O cliente pede pelo link, paga produtos + entrega no Pix da loja e anexa o comprovante. O pedido aparece em “Pedidos” na tela da loja, com som de aviso; ao aceitar, o sistema chama o entregador sozinho e o cliente acompanha tudo, com o código de entrega dele. A loja paga o entregador depois, como sempre.</span></p></div>";
@@ -3326,6 +3651,7 @@ function viewPerfil(){
        '<label class="switch"><input type="checkbox" id="voice-toggle"'+(S.voiceOn?" checked":"")+'><span class="tr"></span></label></div>'+
        '<button class="btn ghost mt" data-action="test-voice">🔊 Testar a voz</button></div>';
   }
+  h+=pushCardHtml();
   h+='<div class="card"><h3>🔒 Senha do perfil</h3>'+
      '<p class="small">Neste aparelho o app lembra de você. Ao tocar em <strong>Sair</strong>, '+
      "a senha volta a ser pedida para entrar neste perfil.</p>"+
@@ -3419,7 +3745,7 @@ function viewAdminCadastros(){
 }
 function viewAdminTaxas(){
   var s=S.settings;
-  return '<form id="settings-form"><div class="card"><h3>Taxa de entrega</h3>'+
+  var h='<form id="settings-form"><div class="card"><h3>Taxa de entrega</h3>'+
     '<div class="grid2"><div><label class="fl" for="set-base">Taxa fixa (R$)</label>'+
     '<input type="text" id="set-base" inputmode="decimal" value="'+moneyInput(s.baseFeeCents)+'"></div>'+
     '<div><label class="fl" for="set-perkm">Por km loja → cliente (R$)</label>'+
@@ -3436,6 +3762,7 @@ function viewAdminTaxas(){
     '<label class="fl" for="set-cancelfree">Cancelar sem custo após atraso de (min)</label>'+
     '<input type="number" id="set-cancelfree" inputmode="numeric" value="'+s.cancelFreeAfterMinutes+'">'+
     '<button class="btn red big mt" type="submit">Salvar taxas</button></div></form>';
+  return h+viewAdminPush();
 }
 function viewAdminEntregas(){
   if(!S.deliveries.length)return '<p class="muted">Nenhuma entrega ainda.</p>';
@@ -3635,12 +3962,16 @@ async function doAction(action,el){
         },60);
         break}
       case "pedidos-filter": S.pedidosFilter=el.getAttribute("data-f");render();break;
-      case "admin-tab": S.adminTab=el.getAttribute("data-tab");render();break;
+      case "admin-tab": S.adminTab=el.getAttribute("data-tab");render();
+        if(S.adminTab==="taxas"&&PUSH.adminCount==null)fetchPushCount().then(render);break;
       case "enter-profile":
         if(S.authedId===id){enterProfile(id)}
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
       case "retry-cloud": location.reload();break;
+      case "push-enable": await enablePush();break;
+      case "push-test": await testPush();break;
+      case "push-count": await fetchPushCount();render();break;
       case "install-app": {
         if(deferredInstall){
           deferredInstall.prompt();
@@ -3659,7 +3990,7 @@ async function doAction(action,el){
         }
         break}
       case "logout-profile":
-        stopLocationWatch();
+        stopLocationWatch();deletePushTokenDoc();
         S.authedId=null;lsDel("vv_session");
         S.screen="welcome";setRoute("");render();
         toast("Você saiu. Para entrar de novo neste perfil, digite a senha.");break;
@@ -4220,6 +4551,14 @@ document.addEventListener("submit",async function(e){
       });
       toast("Taxas salvas.");render();
     }
+    else if(form.id==="push-settings-form"){
+      var vapidKey=fieldVal("push-vapid").replace(/\s+/g,"");
+      await dbSet("settings","main",{pushVapidKey:vapidKey});
+      S.settings.pushVapidKey=vapidKey;
+      toast(vapidKey?"Chave pública salva. 🔔 Loja e entregador já podem registrar o aparelho."
+                    :"Chave removida.",5600);
+      render();ensurePushToken();
+    }
     else if(form.id==="billing-form"){
       await dbSet("settings","main",{
         billingMode:fieldVal("bill-mode"),
@@ -4304,7 +4643,7 @@ async function boot(){
   try{
     await startCloudMode(cfg);
     applyRoute();
-    hideSplash();startLocationWatch();updateWakeLock();checkIncomingCall();
+    hideSplash();startLocationWatch();updateWakeLock();checkIncomingCall();pushOnEnter();
   }catch(e){
     if(!S.connError)S.connError=cloudErrorMessage(e);
     S.mode="cloud";S.connected=false;S.screen="welcome";S.loading=false;render();hideSplash();
