@@ -264,6 +264,9 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .call-cta .c-t{display:block;font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
 .call-cta .c-s{display:block;font-size:14.5px;font-weight:600;color:#FFE3DF;margin-top:2px;line-height:1.3}
 .call-cta .c-arrow{font-size:28px;font-weight:900;flex:none;line-height:1}
+.call-cta.green{background:var(--green);box-shadow:0 8px 22px rgba(30,158,98,.30)}
+.call-cta.green:active{background:#177A4B}
+.call-cta.green .c-s{color:#D9F2E4}
 #call-form{scroll-margin-top:12px}
 @media print{
   body{background:#fff}
@@ -426,8 +429,8 @@ var S={
   profiles:[], deliveries:[], customers:[], withdrawals:[], support:[],
   products:[], orders:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
-  custView:"lojas",        /* lojas | loja | checkout | acompanhar | pedidos */
-  custStoreId:null, custOrderId:null,
+  custView:"lojas",        /* lojas | loja | checkout | acompanhar | pedidos | encomenda | encomenda-acompanhar */
+  custStoreId:null, custOrderId:null, custDeliveryId:null,
   cart:lsGet("vv_cart",{storeId:null,items:{}}),
   seenOrderIds:null,       /* pedidos do app já vistos pela loja (som de aviso) */
   settings:Object.assign({},DEFAULT_SETTINGS), admin:null,
@@ -444,6 +447,12 @@ var S={
 function me(){return S.profiles.find(function(p){return p.id===S.meId})||null}
 function profileById(id){return S.profiles.find(function(p){return p.id===id})||null}
 function deliveryById(id){return S.deliveries.find(function(d){return d.id===id})||null}
+/* encomenda avulsa: cliente comum contrata o entregador (documento/objeto),
+   sem loja no meio. É uma corrida comum marcada kind:"encomenda", para
+   reaproveitar chamada, códigos, mapa, etapas e finanças sem duplicar fluxo.
+   storeId fica null; storeName/storeAddress/storeWhatsapp guardam quem envia
+   e o local de coleta; customerName/address guardam quem recebe. */
+function isEncomenda(d){return !!d&&(d.kind==="encomenda"||d.source==="encomenda")}
 function stores(){return S.profiles.filter(function(p){return p.role==="store"})}
 function couriers(){return S.profiles.filter(function(p){return p.role==="courier"})}
 function activeStatuses(){return ["aguardando","aceita","coletada","devolucao"]}
@@ -1079,6 +1088,10 @@ function updateBadges(){ /* atualiza contadores sem redesenhar (não atrapalha q
   });
 }
 function statusLabel(d){
+  if(isEncomenda(d))
+    return {aguardando:"Aguardando entregador",aceita:"Entregador a caminho da coleta",
+      coletada:"Coletada — a caminho de quem recebe",entregue:"Entregue",cancelada:"Cancelada",
+      devolucao:"Retornando para quem enviou (não atenderam)",devolvida:"Devolvida a quem enviou"}[d.status]||d.status;
   return {aguardando:"Aguardando entregador",aceita:"Entregador a caminho da loja",
     coletada:"A caminho do cliente",entregue:"Entregue",cancelada:"Cancelada",
     devolucao:"Retornando à loja (cliente não atendeu)",devolvida:"Devolvido à loja"}[d.status]||d.status;
@@ -1088,7 +1101,10 @@ function statusChip(d){
           d.status==="cancelada"?"red":d.status==="aguardando"?"amber":"dark";
   return '<span class="chip '+cls+'">'+esc(statusLabel(d))+"</span>";
 }
-function payerLabel(d){return d.payer==="loja"?"Entrega paga pela LOJA":"Entrega paga pelo CLIENTE"}
+function payerLabel(d){
+  if(isEncomenda(d))return "Entrega paga por quem envia";
+  return d.payer==="loja"?"Entrega paga pela LOJA":"Entrega paga pelo CLIENTE";
+}
 function canSeeCustomer(d){
   var m=me();
   if(S.adminAuthed&&S.screen==="admin")return true;
@@ -1099,9 +1115,13 @@ function canSeeCustomer(d){
 }
 function deliveryCard(d,opts){
   opts=opts||{};var m=me();var seeCust=canSeeCustomer(d);
+  var enc=isEncomenda(d);
   var title=m&&m.role==="courier"
-    ?esc(d.storeName||"Loja")+" → "+(seeCust?esc(d.customerName||"Cliente"):esc(d.bairro||"cliente"))
-    :esc(d.customerName||"Cliente");
+    ?(enc?"📦 Encomenda"+(seeCust?": "+esc(d.senderName||d.storeName||""):"")+" → "+
+        (seeCust?esc(d.customerName||"quem recebe"):esc(d.bairro||"quem recebe"))
+      :esc(d.storeName||"Loja")+" → "+(seeCust?esc(d.customerName||"Cliente"):esc(d.bairro||"cliente")))
+    :(enc?"📦 Encomenda de "+esc(d.senderName||d.storeName||"")+" para "+esc(d.customerName||"")
+      :esc(d.customerName||"Cliente"));
   var h='<button class="list-item" data-action="open-delivery" data-id="'+d.id+'">';
   h+='<div class="row"><strong class="grow" style="font-size:16.5px">#'+esc(d.orderNumber||"—")+" • "+title+"</strong>"+
      '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>";
@@ -1110,6 +1130,7 @@ function deliveryCard(d,opts){
              :"Entrega no bairro "+esc(d.bairro||"—"))+
      (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+" • "+fmtDate(d.createdAt)+"</div>";
   h+='<div class="row wrap">'+statusChip(d)+
+     (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
      '<span class="chip">'+esc(payerLabel(d))+"</span>"+
      (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
      (d.status==="entregue"?(d.paid?'<span class="chip green">Pago</span>':'<span class="chip red">A pagar</span>'):"")+
@@ -1811,6 +1832,8 @@ function viewCliente(){
   if(S.custView==="loja"&&profileById(S.custStoreId))h+=viewCustLoja();
   else if(S.custView==="checkout"&&profileById(S.custStoreId))h+=viewCustCheckout();
   else if(S.custView==="acompanhar"&&orderById(S.custOrderId))h+=viewCustAcompanhar();
+  else if(S.custView==="encomenda")h+=viewCustEncomenda();
+  else if(S.custView==="encomenda-acompanhar"&&deliveryById(S.custDeliveryId))h+=viewCustEncomendaTrack();
   else if(S.custView==="pedidos")h+=viewCustPedidos();
   else{S.custView="lojas";h+=viewCustLojas()}
   return h;
@@ -1822,6 +1845,8 @@ function viewCustLojas(){
   var cust=customerData();
   var myOrders=myOrderIds().map(orderById).filter(Boolean);
   var activeOrder=myOrders.find(function(o){return orderStatusInfo(o).step>=0&&orderStatusInfo(o).step<3});
+  var myEncs=myEncomendaIds().map(deliveryById).filter(Boolean);
+  var activeEnc=myEncs.find(function(d){return isActive(d)});
   var list=stores().slice().sort(function(a,b){
     var ao=storeOpen(a)?0:1,bo=storeOpen(b)?0:1;if(ao!==bo)return ao-bo;
     var ap=storeProducts(a.id,true).length?0:1,bp=storeProducts(b.id,true).length?0:1;
@@ -1841,8 +1866,23 @@ function viewCustLojas(){
        '<span class="small">'+esc(activeOrder.storeName)+" • "+esc(info.label)+"</span></span>"+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   }
-  if(myOrders.length)
-    h+='<button class="btn ghost big mb" data-action="cust-my-orders">🧾 Meus pedidos ('+myOrders.length+")</button>";
+  /* serviço avulso: qualquer pessoa pode contratar um entregador para
+     levar documento/objeto, sem ser loja */
+  h+='<button type="button" class="call-cta green" data-action="cust-open-encomenda" '+
+     'aria-label="Enviar encomenda com um entregador">'+
+     '<span class="c-ic" aria-hidden="true">📦</span>'+
+     '<span class="grow"><span class="c-t">Enviar encomenda</span>'+
+     '<span class="c-s">Documento ou objeto: um entregador busca e entrega para você</span></span>'+
+     '<span class="c-arrow" aria-hidden="true">›</span></button>';
+  if(activeEnc){
+    h+='<button class="store-card new-order" data-action="cust-track-encomenda" data-id="'+activeEnc.id+'">'+
+       '<span class="e-ic" style="font-size:30px">📦</span><span class="grow">'+
+       "<strong>Sua encomenda está em andamento</strong><br>"+
+       '<span class="small">'+esc(activeEnc.items||"Encomenda")+" • "+esc(statusLabel(activeEnc))+"</span></span>"+
+       '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+  }
+  if(myOrders.length||myEncs.length)
+    h+='<button class="btn ghost big mb" data-action="cust-my-orders">🧾 Meus pedidos e encomendas ('+(myOrders.length+myEncs.length)+")</button>";
   if(cust.lat==null)
     h+='<button class="btn green big mb" data-action="cust-use-location-lojas">📍 Usar minha localização para ver a taxa de entrega</button>';
   h+="<h2>Lojas</h2>";
@@ -2075,8 +2115,8 @@ async function submitCustomerOrder(){
     toast("Pedido enviado para "+store.name+"! Agora pague no Pix e anexe o comprovante.",6000);
   }catch(e){toast("Não consegui enviar o pedido: "+(e.message||e),5500)}
 }
-function stepsHtml(step){
-  var labels=["Pedido enviado","Loja aceitou","Saiu p/ entrega","Entregue"];
+function stepsHtml(step,labels){
+  labels=labels||["Pedido enviado","Loja aceitou","Saiu p/ entrega","Entregue"];
   return '<div class="steps">'+labels.map(function(l,i){
     var cls=i<step?"done":i===step?"now":"";
     if(step===3&&i===3)cls="done";
@@ -2157,10 +2197,26 @@ function viewCustAcompanhar(){
 function viewCustPedidos(){
   var orders=myOrderIds().map(orderById).filter(Boolean)
     .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var encs=myEncomendaIds().map(deliveryById).filter(Boolean)
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
   var h='<main class="no-nav">';
   h+=custBackBtn("cust-back-lojas","Voltar às lojas");
-  h+="<h1>Meus pedidos</h1>";
-  if(!orders.length)h+='<div class="card center"><p class="muted">Nenhum pedido neste aparelho ainda.</p></div>';
+  h+="<h1>Meus pedidos e encomendas</h1>";
+  if(!orders.length&&!encs.length)
+    h+='<div class="card center"><p class="muted">Nenhum pedido ou encomenda neste aparelho ainda.</p></div>';
+  if(encs.length){
+    h+="<h2>📦 Encomendas</h2>"+encs.map(function(d){
+      var info=encStatusInfo(d);
+      return '<button class="list-item" data-action="cust-track-encomenda" data-id="'+d.id+'">'+
+        '<div class="row"><strong class="grow">📦 '+esc(d.items||"Encomenda")+"</strong>"+
+        '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
+        '<div class="small" style="margin:3px 0 8px">Para '+esc(d.customerName||"")+
+        (d.bairro?" • "+esc(d.bairro):"")+"<br>"+fmtDate(d.createdAt)+"</div>"+
+        '<span class="chip '+(info.step===3?"green":info.step===-1?"red":info.step===0?"amber":"dark")+'">'+
+        esc(info.label)+"</span></button>";
+    }).join("");
+    if(orders.length)h+="<h2>🧾 Pedidos das lojas</h2>";
+  }
   h+=orders.map(function(o){
     var info=orderStatusInfo(o);
     return '<button class="list-item" data-action="cust-track" data-id="'+o.id+'">'+
@@ -2175,6 +2231,300 @@ function viewCustPedidos(){
   return h;
 }
 
+
+/* ---------- enviar encomenda (serviço avulso, sem loja) ---------- */
+function myEncomendaIds(){return lsGet("vv_my_encomendas",[])}
+function encStatusInfo(d){
+  if(d.status==="cancelada")return {step:-1,label:"Encomenda cancelada"};
+  if(d.status==="entregue")return {step:3,label:"Entregue. Obrigado! 🎉"};
+  if(d.status==="devolvida")return {step:-1,label:"Devolvida a você — quem recebe não atendeu"};
+  if(d.status==="devolucao")return {step:2,label:"Quem recebe não atendeu — o entregador está voltando para você"};
+  if(d.status==="coletada")return {step:2,label:"Coletada — a caminho de quem recebe 🛵"};
+  if(d.status==="aceita")return {step:1,label:"Entregador aceitou — a caminho da coleta"};
+  return {step:0,label:"Aguardando um entregador aceitar"};
+}
+var encFee={km:null,feeCents:null,source:"",seq:0,timer:null,from:null,to:null};
+function viewCustEncomenda(){
+  var cust=customerData();
+  var dr=lsGet("vv_encomenda_draft",{});
+  function v(k,fb){return dr[k]!=null&&dr[k]!==""?dr[k]:(fb||"")}
+  var h='<main class="no-nav">';
+  h+=custBackBtn("cust-back-lojas","Voltar");
+  h+="<h1>📦 Enviar encomenda</h1>"+
+     '<p class="small mb">Um entregador busca o documento ou objeto onde você estiver '+
+     "e entrega para quem você indicar. Sem cadastro: só nome e WhatsApp. "+
+     "Taxa: "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
+     "/km, mostrada antes de confirmar — quem paga é você, que envia.</p>";
+  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  h+='<form id="encomenda-form">'+
+    '<div class="card"><h2>Quem envia (você)</h2>'+
+    '<label class="fl" for="enc-sender-name">Seu nome *</label>'+
+    '<input type="text" id="enc-sender-name" required value="'+esc(v("senderName",cust.name))+'" placeholder="Seu nome" autocomplete="name">'+
+    '<label class="fl" for="enc-sender-phone">Seu WhatsApp *</label>'+
+    '<input type="tel" id="enc-sender-phone" required inputmode="tel" value="'+esc(v("senderPhone",cust.phone))+'" placeholder="(99) 9 9999-9999" autocomplete="tel">'+
+    '<label class="fl" for="enc-pickup-address">Onde buscar *</label>'+
+    '<input type="text" id="enc-pickup-address" required value="'+esc(v("pickupAddress",cust.address))+'" placeholder="Rua, número (onde o entregador coleta)" autocomplete="street-address">'+
+    '<label class="fl" for="enc-pickup-bairro">Bairro da coleta *</label>'+
+    '<input type="text" id="enc-pickup-bairro" required value="'+esc(v("pickupBairro",cust.bairro))+'" placeholder="Ex.: Centro">'+
+    '<label class="fl" for="enc-pickup-reference">Ponto de referência da coleta</label>'+
+    '<input type="text" id="enc-pickup-reference" value="'+esc(v("pickupReference",""))+'" placeholder="Ex.: portaria, em frente à farmácia">'+
+    '<label class="fl" for="enc-pickup-locurl">Link de localização da coleta (opcional)</label>'+
+    '<input type="text" id="enc-pickup-locurl" value="'+esc(v("pickupLocUrl",""))+'" placeholder="Cole o link do Google Maps / WhatsApp">'+
+    '<div class="btn-row mt"><button type="button" class="btn green" data-action="enc-use-location">📍 Estou aqui: usar minha localização</button></div>'+
+    '<p class="hint" id="enc-loc-hint">'+(dr.pickupLat!=null?"📍 Localização da coleta salva neste aparelho.":"A localização ajuda a calcular a taxa certinha.")+"</p>"+
+    '<input type="hidden" id="enc-pickup-lat" value="'+(dr.pickupLat!=null?dr.pickupLat:"")+'">'+
+    '<input type="hidden" id="enc-pickup-lng" value="'+(dr.pickupLng!=null?dr.pickupLng:"")+'">'+
+    "</div>"+
+    '<div class="card"><h2>O que vai ser entregue</h2>'+
+    '<label class="fl" for="enc-desc">O que é *</label>'+
+    '<input type="text" id="enc-desc" required value="'+esc(v("desc",""))+'" placeholder="Ex.: documento, chave, marmita, peça, remédio…">'+
+    '<label class="fl" for="enc-notes">Observações (opcional)</label>'+
+    '<input type="text" id="enc-notes" value="'+esc(v("notes",""))+'" placeholder="Ex.: frágil, entregar na portaria, ligar ao chegar…">'+
+    "</div>"+
+    '<div class="card"><h2>Quem recebe</h2>'+
+    '<label class="fl" for="enc-receiver-name">Nome de quem recebe *</label>'+
+    '<input type="text" id="enc-receiver-name" required value="'+esc(v("receiverName",""))+'" placeholder="Nome de quem vai receber">'+
+    '<label class="fl" for="enc-receiver-phone">WhatsApp de quem recebe *</label>'+
+    '<input type="tel" id="enc-receiver-phone" required inputmode="tel" value="'+esc(v("receiverPhone",""))+'" placeholder="(99) 9 9999-9999">'+
+    '<label class="fl" for="enc-address">Endereço de entrega *</label>'+
+    '<input type="text" id="enc-address" required value="'+esc(v("address",""))+'" placeholder="Rua, número">'+
+    '<label class="fl" for="enc-bairro">Bairro da entrega *</label>'+
+    '<input type="text" id="enc-bairro" required value="'+esc(v("bairro",""))+'" placeholder="Ex.: Bacuri">'+
+    '<label class="fl" for="enc-reference">Ponto de referência da entrega</label>'+
+    '<input type="text" id="enc-reference" value="'+esc(v("reference",""))+'" placeholder="Ex.: casa de portão azul">'+
+    '<label class="fl" for="enc-locurl">Link de localização da entrega (opcional)</label>'+
+    '<input type="text" id="enc-locurl" value="'+esc(v("locUrl",""))+'" placeholder="Cole o link que quem recebe te mandou">'+
+    "</div>"+
+    '<div class="card"><h2>Valor da corrida</h2><div id="enc-totals"><p class="muted">Calculando a distância…</p></div>'+
+    '<p class="hint">Você paga no Pix direto ao entregador que aceitar, e anexa o comprovante aqui no app. '+
+    "Você recebe um código de coleta (só entregue ao entregador que falar esse código) e quem recebe tem o código de entrega.</p>"+
+    '<button type="submit" class="btn green big mt" id="enc-submit" disabled>Chamar entregador</button></div>'+
+    "</form></main>";
+  return h;
+}
+function saveEncomendaDraft(){
+  var la=parseFloat(fieldVal("enc-pickup-lat")),ln=parseFloat(fieldVal("enc-pickup-lng"));
+  lsSet("vv_encomenda_draft",{
+    senderName:fieldVal("enc-sender-name"),senderPhone:fieldVal("enc-sender-phone"),
+    pickupAddress:fieldVal("enc-pickup-address"),pickupBairro:fieldVal("enc-pickup-bairro"),
+    pickupReference:fieldVal("enc-pickup-reference"),pickupLocUrl:fieldVal("enc-pickup-locurl"),
+    pickupLat:!isNaN(la)?la:null,pickupLng:!isNaN(ln)?ln:null,
+    desc:fieldVal("enc-desc"),notes:fieldVal("enc-notes"),
+    receiverName:fieldVal("enc-receiver-name"),receiverPhone:fieldVal("enc-receiver-phone"),
+    address:fieldVal("enc-address"),bairro:fieldVal("enc-bairro"),
+    reference:fieldVal("enc-reference"),locUrl:fieldVal("enc-locurl")});
+}
+function updateEncTotals(){
+  var box=document.getElementById("enc-totals");if(!box)return;
+  var btn=document.getElementById("enc-submit");
+  if(encFee.feeCents!=null){
+    box.innerHTML=
+      '<div class="kv"><span class="k">Distância'+(encFee.source?" ("+esc(encFee.source)+")":"")+
+      '</span><span class="v">'+encFee.km.toFixed(1).replace(".",",")+" km</span></div>"+
+      '<div class="kv"><span class="k"><strong>Taxa da corrida</strong></span><span class="v" style="font-size:21px">'+
+      fmtBRL(encFee.feeCents)+"</span></div>"+
+      '<p class="hint">'+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
+      "/km — é tudo que você paga, direto ao entregador.</p>";
+    if(btn)btn.disabled=false;
+  }else{
+    box.innerHTML='<div class="warnbox" style="margin:0">Não consegui calcular a distância ainda. '+
+      "Toque em <strong>“Estou aqui: usar minha localização”</strong> e confira os endereços e bairros — "+
+      "a taxa ("+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
+      "/km) aparece aqui antes de você confirmar.</div>";
+    if(btn)btn.disabled=true;
+  }
+}
+async function computeEncFee(){
+  var seq=++encFee.seq;
+  var from=null,to=null;
+  var la=parseFloat(fieldVal("enc-pickup-lat")),ln=parseFloat(fieldVal("enc-pickup-lng"));
+  if(!isNaN(la)&&!isNaN(ln))from={lat:la,lng:ln};
+  if(!from)from=parseLocationLink(fieldVal("enc-pickup-locurl"));
+  if(!from){
+    var pa=[fieldVal("enc-pickup-address"),fieldVal("enc-pickup-bairro")].filter(Boolean).join(", ");
+    if(pa.length>=6){try{from=await geocode(pa)}catch(e){}}
+  }
+  to=parseLocationLink(fieldVal("enc-locurl"));
+  if(!to){
+    var da=[fieldVal("enc-address"),fieldVal("enc-bairro")].filter(Boolean).join(", ");
+    if(da.length>=6){try{to=await geocode(da)}catch(e){}}
+  }
+  if(seq!==encFee.seq)return;
+  if(from&&to){
+    var km=await roadKm(from,to);
+    if(seq!==encFee.seq)return;
+    if(km){
+      encFee.km=Math.round(km*10)/10;
+      encFee.feeCents=feeForKm(encFee.km);
+      encFee.source="distância pelas ruas";
+      encFee.from=from;encFee.to=to;
+      updateEncTotals();return;
+    }
+  }
+  encFee.km=null;encFee.feeCents=null;encFee.source="";
+  encFee.from=from;encFee.to=to;
+  updateEncTotals();
+}
+function scheduleEncFee(){
+  clearTimeout(encFee.timer);
+  encFee.timer=setTimeout(computeEncFee,550);
+}
+async function submitEncomenda(){
+  var senderName=fieldVal("enc-sender-name"),senderPhone=onlyDigits(fieldVal("enc-sender-phone"));
+  var pickupAddress=fieldVal("enc-pickup-address"),pickupBairro=fieldVal("enc-pickup-bairro");
+  var receiverName=fieldVal("enc-receiver-name"),receiverPhone=onlyDigits(fieldVal("enc-receiver-phone"));
+  var address=fieldVal("enc-address"),bairro=fieldVal("enc-bairro");
+  var desc=fieldVal("enc-desc");
+  if(!senderName||senderPhone.length<10||!pickupAddress||!pickupBairro||
+     !receiverName||receiverPhone.length<10||!address||!bairro||!desc){
+    toast("Preencha seu nome e WhatsApp, onde buscar, o que é, e quem recebe (nome, WhatsApp, endereço e bairro).",6000);
+    return;
+  }
+  if(encFee.feeCents==null){
+    toast("A taxa ainda não foi calculada. Use sua localização ou confira os endereços.",5500);
+    computeEncFee();return;
+  }
+  var fee=encFee.feeCents;
+  var pickupCode=String(Math.floor(1000+Math.random()*9000));
+  var deliveryCode=String(Math.floor(1000+Math.random()*9000)); /* aleatório, como nas demais corridas */
+  var from=encFee.from,to=encFee.to;
+  var data={
+    kind:"encomenda",source:"encomenda",
+    storeId:null,storeName:senderName,
+    storeAddress:[pickupAddress,pickupBairro].filter(Boolean).join(" - "),
+    storeWhatsapp:senderPhone,
+    storeLat:from?from.lat:null,storeLng:from?from.lng:null,
+    senderName:senderName,senderPhone:senderPhone,
+    pickupAddress:pickupAddress,pickupBairro:pickupBairro,
+    pickupReference:fieldVal("enc-pickup-reference"),
+    pickupLocationUrl:fieldVal("enc-pickup-locurl"),
+    courierId:null,courierName:"",targetCourierId:null,
+    customerName:receiverName,customerPhone:receiverPhone,
+    address:address,bairro:bairro,reference:fieldVal("enc-reference"),
+    locationUrl:fieldVal("enc-locurl"),
+    lat:to?to.lat:null,lng:to?to.lng:null,
+    items:desc,notes:fieldVal("enc-notes"),
+    orderValueCents:0,feeCents:fee,bonusCents:0,returnFeeCents:0,
+    km:encFee.km,payer:"cliente",chargeCents:0,changeForCents:0,
+    pickupCode:pickupCode,deliveryCode:deliveryCode,
+    prepMinutes:0,
+    status:"aguardando",declinedBy:[],paid:false,paidAt:0,proofData:"",proofName:"",
+    /* taxa de uso da plataforma, como nas demais corridas: valor fixo por
+       corrida, ou porcentagem sobre a taxa (encomenda não tem valor de pedido) */
+    platformFeeCents:platformFeeFor(null,fee,fee),
+    readyAt:0,hurryAt:0,acceptedAt:0,arrivedStoreAt:0,returnedArrivedAt:0,
+    collectedAt:0,deliveredAt:0,noShowAt:0,
+    orderNumber:await nextOrderNumber()
+  };
+  try{
+    var id=await dbAdd("deliveries",data);
+    saveCustomerData({name:senderName,phone:fmtPhone(senderPhone)});
+    saveEncomendaDraft();
+    var ids=myEncomendaIds();ids.unshift(id);lsSet("vv_my_encomendas",ids.slice(0,30));
+    S.custDeliveryId=id;S.custView="encomenda-acompanhar";render();scrollMainTop();
+    toast("Entregador chamado! Guarde seu código de coleta: "+pickupCode,6500);
+  }catch(e){toast("Não consegui chamar o entregador: "+(e.message||e),5500)}
+}
+function viewCustEncomendaTrack(){
+  var d=deliveryById(S.custDeliveryId);
+  var info=encStatusInfo(d);
+  var courier=d.courierId?profileById(d.courierId):null;
+  var total=deliveryTotalCents(d);
+  var h='<main class="no-nav">';
+  h+=custBackBtn("cust-back-lojas","Voltar");
+  h+="<h1>Minha encomenda</h1>"+
+     '<p class="small mb">📦 '+esc(d.items||"Encomenda")+
+     (d.orderNumber?" • corrida #"+esc(d.orderNumber):"")+" • "+fmtDate(d.createdAt)+"</p>";
+  h+='<div class="card">';
+  if(info.step>=0){
+    h+=stepsHtml(info.step,["Chamado feito","Entregador a caminho","Coletada","Entregue"])+
+       '<p class="center" style="font-size:18px;margin-top:10px"><strong>'+esc(info.label)+"</strong></p>";
+    if(courier&&(info.step===1||info.step===2))
+      h+='<p class="small center">Entregador: <strong>'+esc(courier.name)+"</strong>"+
+         (courier.plate?" • "+esc(courier.plate):"")+"</p>";
+  }else{
+    h+='<div class="err" style="margin:0">'+esc(info.label)+"</div>";
+  }
+  h+="</div>";
+  if(info.step>=0&&info.step<3){
+    h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Seu código de coleta</div>'+
+       '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
+       '<p class="small">Só entregue a encomenda ao entregador que <strong>falar este código</strong> na coleta. '+
+       "Ele só vê o código quando chegar aí.</p>"+
+       '<div class="small mt" style="font-weight:800;text-transform:uppercase">Código de entrega (de quem recebe)</div>'+
+       '<div class="code-big" style="font-size:40px">'+esc(d.deliveryCode)+"</div>"+
+       '<p class="small"><strong>'+esc(d.customerName)+"</strong> informa este código ao entregador para confirmar o recebimento. "+
+       "O entregador não sabe o código.</p>"+
+       (d.customerPhone
+         ?'<a class="btn green big mt" target="_blank" rel="noopener" href="'+
+           waLink(d.customerPhone,"Olá, "+d.customerName+"! Estou te enviando uma encomenda pelo Vapt Vupt ("+
+             (d.items||"encomenda")+"). Quando o entregador chegar, informe o código de entrega: "+d.deliveryCode)+
+           '">Mandar o código para quem recebe no WhatsApp</a>'
+         :"")+
+       "</div>";
+  }
+  h+='<div class="card"><h2>Resumo</h2>'+
+     '<div class="kv"><span class="k">O que é</span><span class="v">'+esc(d.items||"—")+"</span></div>"+
+     (d.notes?'<div class="kv"><span class="k">Observações</span><span class="v">'+esc(d.notes)+"</span></div>":"")+
+     '<div class="kv"><span class="k">Buscar em</span><span class="v">'+esc(d.pickupAddress||d.storeAddress||"")+
+       (d.pickupBairro?" - "+esc(d.pickupBairro):"")+
+       (d.pickupReference?"<br>Ref.: "+esc(d.pickupReference):"")+"</span></div>"+
+     '<div class="kv"><span class="k">Entregar para</span><span class="v">'+esc(d.customerName)+"<br>"+
+       esc(d.address)+(d.bairro?" - "+esc(d.bairro):"")+
+       (d.reference?"<br>Ref.: "+esc(d.reference):"")+"</span></div>"+
+     '<div class="kv"><span class="k">Distância'+(d.km?" ("+Number(d.km).toFixed(1).replace(".",",")+" km)":"")+
+       '</span><span class="v">'+fmtBRL(d.feeCents)+"</span></div>"+
+     (d.bonusCents?'<div class="kv"><span class="k">Bônus</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
+     (d.returnFeeCents?'<div class="kv"><span class="k">Retorno (não atenderam)</span><span class="v">'+fmtBRL(d.returnFeeCents)+"</span></div>":"")+
+     '<div class="kv"><span class="k"><strong>Total da corrida</strong></span><span class="v" style="font-size:20px">'+
+       fmtBRL(total)+"</span></div></div>";
+  /* pagamento: quem envia paga direto ao entregador que aceitou */
+  if(info.step>=0||d.status==="devolvida"){
+    h+='<div class="card"><h2>Pagar o entregador no Pix</h2>';
+    if(d.paid){
+      h+='<div class="okbox">✅ Pagamento registrado'+(d.paidAt?" em "+fmtDate(d.paidAt):"")+".</div>"+
+         (d.proofData&&isSafeProofData(d.proofData)&&d.proofData.indexOf("data:image/")===0
+           ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Seu comprovante Pix">':"");
+    }else if(!courier){
+      h+='<p class="small">Assim que um entregador aceitar, a chave Pix dele aparece aqui. '+
+         "Você paga <strong>"+fmtBRL(total)+"</strong> direto para ele e anexa o comprovante.</p>";
+    }else{
+      h+='<p class="small">Pague <strong>'+fmtBRL(total)+"</strong> direto ao entregador "+
+         "<strong>"+esc(courier.name)+"</strong> e anexe o comprovante:</p>";
+      if(courier.pixKey){
+        h+='<div class="kv"><span class="k">Chave Pix do entregador</span><span class="v">'+esc(courier.pixKey)+"</span></div>"+
+           '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
+           '<button class="btn ghost" data-action="copy-text" data-text="'+(total/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>';
+      }else if(courier.whatsapp){
+        h+='<p class="small">O entregador ainda não cadastrou a chave Pix no app. Peça pelo WhatsApp:</p>'+
+           '<a class="btn green big mt" target="_blank" rel="noopener" href="'+
+           waLink(courier.whatsapp,"Olá, "+courier.name+"! Sou "+(d.senderName||"quem enviou")+
+             ", da encomenda #"+(d.orderNumber||"")+" no Vapt Vupt. Qual é a sua chave Pix para eu pagar os "+fmtBRL(total)+"?")+
+           '">Pedir a chave Pix no WhatsApp</a>';
+      }
+      h+='<label class="fl" for="enc-proof">Anexar comprovante do Pix (foto ou print)</label>'+
+         '<input type="file" id="enc-proof" accept="image/*,application/pdf">';
+    }
+    h+="</div>";
+  }
+  if(courier&&courier.whatsapp&&info.step>=1&&info.step<3)
+    h+='<a class="btn green big mb" target="_blank" rel="noopener" href="'+
+       waLink(courier.whatsapp,"Olá, "+courier.name+"! Sou "+(d.senderName||"quem enviou")+
+         ", da encomenda #"+(d.orderNumber||"")+" no Vapt Vupt.")+
+       '">Falar com o entregador no WhatsApp</a>';
+  if(d.status==="aguardando"){
+    var waitingMin=Math.floor((now()-d.createdAt)/60000);
+    if(waitingMin>=S.settings.bonusAfterMinutes)
+      h+='<div class="warnbox">Nenhum entregador aceitou em '+waitingMin+' min. Que tal oferecer '+
+         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus para chamar atenção?</div>"+
+         '<button class="btn amber big mb" data-action="enc-add-bonus" data-id="'+d.id+'">Adicionar '+
+         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus</button>";
+    h+='<button class="btn ghost big mb" data-action="enc-cancel" data-id="'+d.id+'">Cancelar esta encomenda</button>';
+  }
+  h+='<button class="btn green big" data-action="cust-open-encomenda">Enviar outra encomenda</button>';
+  h+="</main>";
+  return h;
+}
 
 /* ================= entregador: início e fluxo ================= */
 function courierActive(){
@@ -2230,15 +2580,24 @@ function viewCourierHome(){
 }
 function boardCard(d){
   var m=me();
+  var enc=isEncomenda(d);
   var home=S.homeMode&&m.homeBairro&&(d.bairro||"").toLowerCase()===m.homeBairro.toLowerCase();
   return '<div class="card" style="'+(home?"border:2px solid var(--green)":"")+'">'+
-    '<div class="row"><strong class="grow" style="font-size:17px">'+esc(d.storeName)+"</strong>"+
+    '<div class="row"><strong class="grow" style="font-size:17px">'+
+    (enc?"📦 Encomenda: "+esc(d.items||"documento/objeto"):esc(d.storeName))+"</strong>"+
     '<span class="big-money" style="font-size:24px;color:var(--green)">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
-    '<div class="small">Coletar: '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+
-    "<br>Entregar no bairro <strong>"+esc(d.bairro||"—")+"</strong>"+
-    (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+
-    "<br><span class='hint'>Nome, endereço completo e telefone do cliente aparecem depois que você coletar o pedido.</span></div>"+
-    '<div class="row wrap" style="margin:9px 0"><span class="chip">'+esc(payerLabel(d))+"</span>"+
+    (enc
+      ?'<div class="small">Coletar no bairro <strong>'+esc(d.pickupBairro||"—")+"</strong>"+
+       "<br>Entregar no bairro <strong>"+esc(d.bairro||"—")+"</strong>"+
+       (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+
+       "<br><span class='hint'>Endereço completo de quem recebe só aparece depois da coleta. Os códigos você nunca vê antes da hora.</span></div>"
+      :'<div class="small">Coletar: '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+
+       "<br>Entregar no bairro <strong>"+esc(d.bairro||"—")+"</strong>"+
+       (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+
+       "<br><span class='hint'>Nome, endereço completo e telefone do cliente aparecem depois que você coletar o pedido.</span></div>")+
+    '<div class="row wrap" style="margin:9px 0">'+
+    (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
+    '<span class="chip">'+esc(payerLabel(d))+"</span>"+
     (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
     (home?'<span class="chip green">🏠 Rumo de casa</span>':"")+
     (d.targetCourierId===m.id?'<span class="chip red">Chamada direta para você</span>':"")+"</div>"+
@@ -2284,64 +2643,80 @@ function slideBtn(action,id,label,cls){
     '<p class="hint center">Deslize o botão verde até o fim para confirmar.</p>';
 }
 function viewStage(d){
-  var m=me();var h="";
+  var m=me();var h="";var enc=isEncomenda(d);
   var storePoint=d.storeLat!=null?{lat:d.storeLat,lng:d.storeLng}:{q:d.storeAddress||d.storeName};
   var custPoint=d.lat!=null?{lat:d.lat,lng:d.lng}:{q:[d.address,d.bairro,"Imperatriz MA"].filter(Boolean).join(", ")};
   var myPoint=(m.lat!=null)?{lat:m.lat,lng:m.lng}:null;
   if(d.status==="aceita"){
     h+='<div class="card"><span class="chip red">Etapa 1 de 3</span>'+
-       "<h1 style='margin-top:8px'>Ir até a loja</h1>"+
-       '<p style="font-size:19px"><strong>'+esc(d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+"</p>"+
-       (d.readyAt?'<div class="okbox">✅ Pedido pronto para coleta!</div>':
-         '<div class="warnbox">Preparo estimado: '+(d.prepMinutes||0)+" min. A loja avisa quando ficar pronto.</div>")+
+       (enc?' <span class="chip amber">📦 Encomenda avulsa</span>':"")+
+       "<h1 style='margin-top:8px'>"+(enc?"Ir buscar a encomenda":"Ir até a loja")+"</h1>"+
+       '<p style="font-size:19px"><strong>'+esc(enc?(d.senderName||d.storeName):d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+
+       (enc&&d.pickupReference?"<br>Ref.: "+esc(d.pickupReference):"")+"</p>"+
+       (enc?'<p class="small">O que é: <strong>'+esc(d.items||"encomenda")+"</strong>"+
+             (d.notes?"<br>Obs.: "+esc(d.notes):"")+"</p>"+
+             (d.paid?'<div class="okbox">✅ Quem envia já pagou no Pix e anexou o comprovante.</div>'
+                    :'<div class="warnbox">⏳ Quem envia paga no Pix direto para você ('+fmtBRL(deliveryTotalCents(d))+") e anexa o comprovante no app.</div>")
+        :(d.readyAt?'<div class="okbox">✅ Pedido pronto para coleta!</div>':
+          '<div class="warnbox">Preparo estimado: '+(d.prepMinutes||0)+" min. A loja avisa quando ficar pronto.</div>"))+
        (d.hurryAt?'<div class="err">⚡ A loja pediu pressa!</div>':"")+
        countdownHtml(d)+
        '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir rota no mapa</a>'+
-       (d.storeWhatsapp?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">WhatsApp da loja</a>':"")+"</div></div>";
+       (d.storeWhatsapp?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
+          ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt Vupt, estou a caminho da coleta."
+          :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">'+
+          (enc?"WhatsApp de quem envia":"WhatsApp da loja")+"</a>":"")+"</div></div>";
     if(d.arrivedStoreAt){
-      h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale na loja</div>'+
+      h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+(enc?"para quem envia":"na loja")+"</div>"+
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
-         '<p class="small">Mostre ou fale este código para a loja conferir. A loja não precisa digitar nada.</p>'+
-         slideBtn("collect",d.id,"Deslize: coletei o pedido")+"</div>";
+         '<p class="small">'+(enc?"Mostre ou fale este código para quem envia conferir antes de te entregar a encomenda."
+                                :"Mostre ou fale este código para a loja conferir. A loja não precisa digitar nada.")+"</p>"+
+         slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido")+"</div>";
     }else{
-      h+='<div class="card center"><p class="small">O código de coleta aparece aqui quando você chegar na loja — é ele que a loja confere para liberar o pedido.</p>'+
-         '<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 Cheguei na loja</button></div>';
+      h+='<div class="card center"><p class="small">O código de coleta aparece aqui quando você chegar '+(enc?"ao local":"na loja")+" — é ele que "+(enc?"quem envia confere":"a loja confere")+" para liberar "+(enc?"a encomenda":"o pedido")+".</p>"+
+         '<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 '+(enc?"Cheguei na coleta":"Cheguei na loja")+"</button></div>";
     }
   }else if(d.status==="coletada"){
     h+='<div class="card"><span class="chip red">Etapa 2 de 3</span>'+
-       "<h1 style='margin-top:8px'>Entregar ao cliente</h1>"+
+       (enc?' <span class="chip amber">📦 Encomenda avulsa</span>':"")+
+       "<h1 style='margin-top:8px'>"+(enc?"Entregar a encomenda":"Entregar ao cliente")+"</h1>"+
        '<p style="font-size:19px"><strong>'+esc(d.customerName)+"</strong><br>"+esc(d.address)+
        (d.bairro?" • "+esc(d.bairro):"")+(d.reference?"<br>Ref.: "+esc(d.reference):"")+"</p>"+
-       (d.items?'<p class="small">Itens: '+esc(d.items)+"</p>":"")+
+       (d.items?'<p class="small">'+(enc?"O que é: ":"Itens: ")+esc(d.items)+"</p>":"")+
+       (enc&&d.notes?'<p class="small">Obs.: '+esc(d.notes)+"</p>":"")+
        '<div class="kv"><span class="k">'+esc(payerLabel(d))+'</span><span class="v">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
        (d.chargeCents?'<div class="kv"><span class="k">Cobrar do cliente</span><span class="v">'+fmtBRL(d.chargeCents)+"</span></div>":"")+
        (d.changeForCents?'<div class="kv"><span class="k">Troco para</span><span class="v">'+fmtBRL(d.changeForCents)+"</span></div>":"")+
        countdownHtml(d)+
        '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,custPoint])+'">🧭 Abrir rota no mapa</a>'+
-       (d.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">WhatsApp do cliente</a>':"")+"</div></div>";
+       (d.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
+          ?"Olá, "+d.customerName+"! Sou o entregador do Vapt Vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
+          :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">'+
+          (enc?"WhatsApp de quem recebe":"WhatsApp do cliente")+"</a>":"")+"</div></div>";
     h+='<div class="card"><h3>Código de entrega</h3>'+
-       '<p class="small">Peça o código ao cliente: só ele sabe. Digite aqui para confirmar a entrega.</p>'+
+       '<p class="small">Peça o código '+(enc?"a quem recebe":"ao cliente")+": só ele sabe. Digite aqui para confirmar a entrega.</p>"+
        '<input type="tel" id="delivery-code-input" inputmode="numeric" maxlength="4" placeholder="0000" '+
        'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
        '<div class="btn-row mt"><button class="btn green big" data-action="confirm-delivery" data-id="'+d.id+'">Confirmar entrega</button></div>'+
-       '<button class="btn ghost big mt" data-action="no-show" data-id="'+d.id+'">Cliente não atende / não apareceu</button></div>';
+       '<button class="btn ghost big mt" data-action="no-show" data-id="'+d.id+'">'+(enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button></div>";
   }else if(d.status==="devolucao"){
     h+='<div class="card"><span class="chip amber">Devolução</span>'+
-       "<h1 style='margin-top:8px'>Voltar para a loja</h1>"+
-       '<p style="font-size:19px"><strong>'+esc(d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+"</p>"+
+       (enc?' <span class="chip amber">📦 Encomenda avulsa</span>':"")+
+       "<h1 style='margin-top:8px'>"+(enc?"Devolver para quem enviou":"Voltar para a loja")+"</h1>"+
+       '<p style="font-size:19px"><strong>'+esc(enc?(d.senderName||d.storeName):d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+"</p>"+
        '<div class="okbox">Ida e volta pagas: você recebe '+fmtBRL(deliveryTotalCents(d))+" por esta corrida.</div>"+
        countdownHtml(d)+
        '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir rota no mapa</a></div></div>';
     if(d.returnedArrivedAt){
-      h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar na loja</div>'+
+      h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+(enc?"para quem enviou":"na loja")+"</div>"+
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
-         slideBtn("confirm-return",d.id,"Deslize: devolvi na loja")+"</div>";
+         slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja")+"</div>";
     }else{
-      h+='<div class="card center"><p class="small">Ao chegar na loja, toque abaixo para ver o código da devolução.</p>'+
-         '<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 Cheguei na loja</button></div>';
+      h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local":"na loja")+", toque abaixo para ver o código da devolução.</p>"+
+         '<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 '+(enc?"Cheguei na devolução":"Cheguei na loja")+"</button></div>";
     }
   }
-  h+='<div class="btn-row"><button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">Detalhes do pedido</button>'+
+  h+='<div class="btn-row"><button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">'+(enc?"Detalhes da encomenda":"Detalhes do pedido")+"</button>"+
      (d.status==="aceita"?'<button class="btn ghost" data-action="release-delivery" data-id="'+d.id+'">Desistir da corrida</button>':"")+"</div>";
   return h;
 }
@@ -2390,11 +2765,17 @@ function stopRinging(){
 }
 function speakCall(d,repeat){
   if(!S.voiceOn||!window.speechSynthesis)return;
-  var txt="Nova entrega! Coletar na "+d.storeName+", "+(d.storeAddress||"")+
-    ". Entregar no bairro "+(d.bairro||"")+
-    ". Distância de "+(d.km?Number(d.km).toFixed(1).replace(".",",")+" quilômetros":"")+
-    ". Você ganha "+fmtBRL(deliveryTotalCents(d)).replace("R$","reais")+
-    ". "+(d.payer==="loja"?"Quem paga a entrega é a loja.":"Quem paga a entrega é o cliente.");
+  var txt=isEncomenda(d)
+    ?"Nova encomenda! Buscar "+(d.items||"um documento ou objeto")+" no bairro "+(d.pickupBairro||"")+
+     ". Entregar no bairro "+(d.bairro||"")+
+     ". Distância de "+(d.km?Number(d.km).toFixed(1).replace(".",",")+" quilômetros":"")+
+     ". Você ganha "+fmtBRL(deliveryTotalCents(d)).replace("R$","reais")+
+     ". Quem paga é quem está enviando, no Pix direto para você."
+    :"Nova entrega! Coletar na "+d.storeName+", "+(d.storeAddress||"")+
+     ". Entregar no bairro "+(d.bairro||"")+
+     ". Distância de "+(d.km?Number(d.km).toFixed(1).replace(".",",")+" quilômetros":"")+
+     ". Você ganha "+fmtBRL(deliveryTotalCents(d)).replace("R$","reais")+
+     ". "+(d.payer==="loja"?"Quem paga a entrega é a loja.":"Quem paga a entrega é o cliente.");
   var u=new SpeechSynthesisUtterance(txt);
   u.lang="pt-BR";u.rate=1.02;
   var voices=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
@@ -2437,20 +2818,26 @@ function renderCallOverlay(){
   var remain=Math.max(0,60-Math.floor((now()-S.callStartedAt)/1000));
   root.innerHTML='<div class="call-screen" id="call-screen">'+
     '<div class="center"><img src="'+MASCOTE+'" alt="" class="ring" style="width:130px">'+
-    '<h1 style="color:#fff;font-size:34px">Nova entrega!</h1>'+
+    '<h1 style="color:#fff;font-size:34px">'+(isEncomenda(d)?"Nova encomenda! 📦":"Nova entrega!")+"</h1>"+
     '<div class="countdown" id="call-countdown" style="color:#fff">'+remain+"s</div>"+
     '<div class="small" style="color:#FFE3DF;font-weight:700">para aceitar</div>'+
     (S.audioBlocked?'<div class="small" style="color:#fff;font-weight:800">🔊 Toque na tela para ligar o som da chamada</div>':"")+"</div>"+
     '<div class="call-card">'+
-      '<div class="row"><strong class="grow" style="font-size:20px">'+esc(d.storeName)+"</strong>"+
+      '<div class="row"><strong class="grow" style="font-size:20px">'+
+      (isEncomenda(d)?"📦 "+esc(d.items||"Encomenda"):esc(d.storeName))+"</strong>"+
       '<span class="big-money" style="font-size:28px;color:var(--green)">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
-      '<p style="margin:8px 0"><strong>Coletar:</strong> '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+"<br>"+
-      "<strong>Entregar no bairro:</strong> "+esc(d.bairro||"—")+
-      "<br><span class='small'>Endereço completo e telefone do cliente aparecem depois da coleta.</span></p>"+
+      (isEncomenda(d)
+        ?'<p style="margin:8px 0"><strong>Coletar</strong> no bairro <strong>'+esc(d.pickupBairro||"—")+"</strong><br>"+
+         "<strong>Entregar no bairro:</strong> "+esc(d.bairro||"—")+
+         "<br><span class='small'>Endereço completo de quem recebe só aparece depois da coleta.</span></p>"
+        :'<p style="margin:8px 0"><strong>Coletar:</strong> '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+"<br>"+
+         "<strong>Entregar no bairro:</strong> "+esc(d.bairro||"—")+
+         "<br><span class='small'>Endereço completo e telefone do cliente aparecem depois da coleta.</span></p>")+
       '<div class="row wrap"><span class="chip">'+(d.km?Number(d.km).toFixed(1).replace(".",",")+" km":"distância a confirmar")+"</span>"+
+      (isEncomenda(d)?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
       '<span class="chip">'+esc(payerLabel(d))+"</span>"+
       (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
-      '<span class="chip">Preparo: '+(d.prepMinutes||0)+" min</span></div>"+
+      (isEncomenda(d)?"":'<span class="chip">Preparo: '+(d.prepMinutes||0)+" min</span>")+"</div>"+
       '<div class="btn-row mt"><button class="btn ghost" data-action="map-delivery" data-id="'+d.id+'">🗺 Ver no mapa</button>'+
       '<button class="btn ghost" data-action="call-listen" data-id="'+d.id+'">🔊 Ouvir</button>'+
       '<button class="btn ghost" data-action="call-mute">🔇 Silenciar</button></div>'+
@@ -2585,35 +2972,47 @@ function openDeliverySheet(id){
   if(!isStore&&!isCourier&&!isBoardCourier&&!S.adminAuthed){
     toast("Este pedido é de outro perfil.");return;
   }
+  var enc=isEncomenda(d);
   var seeCust=canSeeCustomer(d);
-  var canSeeCodes=isStore||S.adminAuthed;
+  /* códigos: loja dona do pedido ou administrador. Encomenda não tem loja,
+     então o entregador nunca vê os códigos aqui (só o de coleta, na etapa,
+     depois de chegar) e não existe comanda de encomenda. */
+  var canSeeCodes=(isStore||S.adminAuthed)&&!enc;
   var courier=d.courierId?profileById(d.courierId):null;
   var waitingMin=d.status==="aguardando"?Math.floor((now()-d.createdAt)/60000):0;
-  var h='<div class="row"><h2 class="grow">Pedido #'+esc(d.orderNumber||"—")+"</h2>"+statusChip(d)+"</div>";
+  var h='<div class="row"><h2 class="grow">'+(enc?"📦 Encomenda #":"Pedido #")+esc(d.orderNumber||"—")+"</h2>"+statusChip(d)+"</div>";
   h+='<div class="card">';
-  h+='<div class="kv"><span class="k">Loja</span><span class="v">'+esc(d.storeName)+"</span></div>"+
-     '<div class="kv"><span class="k">Coleta</span><span class="v">'+esc(d.storeAddress||"—")+"</span></div>"+
-     '<div class="kv"><span class="k">Cliente</span><span class="v">'+
-       (seeCust?esc(d.customerName)+(d.customerPhone&&canSeeCodes?"<br>"+esc(fmtPhone(d.customerPhone)):"")
-               :(isCourier?esc(d.customerName):"aparece depois da coleta"))+"</span></div>"+
+  var hideSender=enc&&isBoardCourier&&!isCourier;
+  h+='<div class="kv"><span class="k">'+(enc?"Quem envia":"Loja")+'</span><span class="v">'+
+       (hideSender?"aparece ao aceitar"
+         :esc(enc?(d.senderName||d.storeName):d.storeName)+
+          (enc&&d.senderPhone&&S.adminAuthed?"<br>"+esc(fmtPhone(d.senderPhone)):""))+"</span></div>"+
+     '<div class="kv"><span class="k">Coleta</span><span class="v">'+
+       (hideSender?"Bairro "+esc(d.pickupBairro||"—")+"<br>endereço completo ao aceitar"
+         :esc(d.storeAddress||"—")+
+          (enc&&d.pickupReference?"<br>Ref.: "+esc(d.pickupReference):""))+"</span></div>"+
+     '<div class="kv"><span class="k">'+(enc?"Quem recebe":"Cliente")+'</span><span class="v">'+
+       (seeCust?esc(d.customerName)+(d.customerPhone&&(canSeeCodes||(enc&&S.adminAuthed))?"<br>"+esc(fmtPhone(d.customerPhone)):"")
+               :(isCourier&&!enc?esc(d.customerName):"aparece depois da coleta"))+"</span></div>"+
      '<div class="kv"><span class="k">Entrega</span><span class="v">'+
        (seeCust?esc(d.address)+(d.bairro?" - "+esc(d.bairro):"")+
           (d.reference?"<br>Ref.: "+esc(d.reference):"")
         :"Bairro "+esc(d.bairro||"—")+"<br>endereço completo depois da coleta")+"</span></div>";
-  if(d.items&&(isStore||isCourier||S.adminAuthed))h+='<div class="kv"><span class="k">Itens</span><span class="v">'+esc(d.items).replace(/\n/g,"<br>")+"</span></div>";
+  if(d.items&&(isStore||isCourier||S.adminAuthed))h+='<div class="kv"><span class="k">'+(enc?"O que é":"Itens")+'</span><span class="v">'+esc(d.items).replace(/\n/g,"<br>")+"</span></div>";
   if(d.notes&&(isStore||isCourier||S.adminAuthed))h+='<div class="kv"><span class="k">Observações</span><span class="v">'+esc(d.notes)+"</span></div>";
   h+='<div class="kv"><span class="k">Distância</span><span class="v">'+(d.km?Number(d.km).toFixed(1).replace(".",",")+" km":"—")+"</span></div>"+
-     '<div class="kv"><span class="k">Valor do pedido</span><span class="v">'+fmtBRL(d.orderValueCents)+"</span></div>"+
+     (enc?"":'<div class="kv"><span class="k">Valor do pedido</span><span class="v">'+fmtBRL(d.orderValueCents)+"</span></div>")+
      '<div class="kv"><span class="k">Taxa de entrega</span><span class="v">'+fmtBRL(d.feeCents)+"</span></div>"+
      (d.bonusCents?'<div class="kv"><span class="k">Bônus</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
      (d.returnFeeCents?'<div class="kv"><span class="k">Retorno (devolução)</span><span class="v">'+fmtBRL(d.returnFeeCents)+"</span></div>":"")+
      '<div class="kv"><span class="k">'+esc(payerLabel(d))+'</span><span class="v">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
-     '<div class="kv"><span class="k">Cobrar do cliente</span><span class="v">'+fmtBRL(d.chargeCents)+
-       (d.changeForCents?"<br>troco para "+fmtBRL(d.changeForCents):"")+"</span></div>"+
-     (canSeeCodes?
+     (enc?"":'<div class="kv"><span class="k">Cobrar do cliente</span><span class="v">'+fmtBRL(d.chargeCents)+
+       (d.changeForCents?"<br>troco para "+fmtBRL(d.changeForCents):"")+"</span></div>")+
+     ((canSeeCodes||(enc&&S.adminAuthed))?
        '<div class="kv"><span class="k">Código de coleta</span><span class="v" style="font-size:20px">'+esc(d.pickupCode)+"</span></div>"+
        '<div class="kv"><span class="k">Código de entrega</span><span class="v" style="font-size:20px">'+esc(d.deliveryCode)+"</span></div>"
        :"")+
+     (enc&&d.platformFeeCents?'<div class="kv"><span class="k">Taxa da plataforma</span><span class="v">'+fmtBRL(d.platformFeeCents)+"</span></div>":"")+
      '<div class="kv"><span class="k">Entregador</span><span class="v">'+
        (courier?esc(courier.name)+(courier.plate?" • "+esc(courier.plate):""):"— aguardando —")+"</span></div>"+
      '<div class="kv"><span class="k">Criado</span><span class="v">'+fmtDate(d.createdAt)+"</span></div>";
@@ -2673,7 +3072,11 @@ function openDeliverySheet(id){
        (lateFree?"Cancelar sem custo (entregador atrasou muito)":"Cancelar pedido")+"</button>";
   }
   if(isCourier&&d.status==="aguardando"){
-    h+='<button class="btn green big mb" data-action="accept-delivery" data-id="'+d.id+'">Aceitar esta entrega</button>';
+    h+='<button class="btn green big mb" data-action="accept-delivery" data-id="'+d.id+'">'+
+       (enc?"Aceitar esta encomenda":"Aceitar esta entrega")+"</button>";
+  }
+  if(enc&&S.adminAuthed&&isActive(d)){
+    h+='<button class="btn ghost big mb" data-action="cancel-delivery" data-id="'+d.id+'">Cancelar esta encomenda (administrador)</button>';
   }
   /* comanda: só a loja (e o administrador) — nunca o entregador */
   if(canSeeCodes){
@@ -2746,11 +3149,16 @@ function viewCourierFinance(){
   var st=periodStats(done);
   var received=done.filter(function(d){return d.paid}).reduce(function(s,d){return s+deliveryTotalCents(d)},0);
   var toReceive=done.filter(function(d){return !d.paid}).reduce(function(s,d){return s+deliveryTotalCents(d)},0);
+  /* saque cobra as lojas; encomenda avulsa quem paga é quem enviou, direto no Pix */
+  var storeOwed=done.filter(function(d){return !d.paid&&d.storeId})
+    .reduce(function(s,d){return s+deliveryTotalCents(d)},0);
+  var encOwed=toReceive-storeOwed;
   var h="<h1>Meus ganhos</h1>";
-  h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber das lojas</div>'+
+  h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber</div>'+
      '<div class="big-money" style="color:var(--green)">'+fmtBRL(toReceive)+"</div>"+
-     '<p class="small">Já recebido: '+fmtBRL(received)+"</p>"+
-     (toReceive>0?'<button class="btn green big" data-action="withdraw">Sacar meus ganhos</button>'+
+     '<p class="small">Já recebido: '+fmtBRL(received)+
+     (encOwed>0?"<br>De encomendas avulsas: "+fmtBRL(encOwed)+" (quem enviou paga direto no seu Pix)":"")+"</p>"+
+     (storeOwed>0?'<button class="btn green big" data-action="withdraw">Sacar meus ganhos</button>'+
        '<p class="hint">A loja tem até 24 horas para fazer o Pix.</p>':"")+"</div>";
   h+='<div class="grid2 mb">'+
      '<div class="stat"><div class="l">Hoje</div><div class="v">'+fmtBRL(st.hoje)+"</div></div>"+
@@ -2885,6 +3293,7 @@ function viewSuporte(){
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Com o app fechado o navegador não consegue tocar nem sobrepor outros apps: nesse caso, a loja avisa pelo botão “Avisar no WhatsApp” do pedido. Por isso, entregador: deixe o app aberto enquanto estiver disponível.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
+     "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador e anexa o comprovante no app — por isso encomenda não entra no saque das lojas.</span></p>"+
      "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>A loja monta o cardápio na aba Cardápio e cadastra a chave Pix. O cliente pede pelo link, paga produtos + entrega no Pix da loja e anexa o comprovante. O pedido aparece em “Pedidos” na tela da loja, com som de aviso; ao aceitar, o sistema chama o entregador sozinho e o cliente acompanha tudo, com o código de entrega dele. A loja paga o entregador depois, como sempre.</span></p></div>";
   return h;
 }
@@ -2975,6 +3384,10 @@ function viewAdminPainel(){
       S.orders.filter(function(o){return sameDay(o.createdAt,t)}).length+
       ' <span class="small">('+S.orders.filter(function(o){return o.status==="aguardando_loja"}).length+
       " aguardando loja)</span></div></div>"+
+    '<div class="stat"><div class="l">📦 Encomendas hoje</div><div class="v">'+
+      S.deliveries.filter(function(d){return isEncomenda(d)&&sameDay(d.createdAt,t)}).length+
+      ' <span class="small">('+S.deliveries.filter(function(d){return isEncomenda(d)&&isActive(d)}).length+
+      " em andamento)</span></div></div>"+
     '<div class="stat"><div class="l">Plataforma no mês</div><div class="v">'+fmtBRL(platformMonth)+"</div></div>"+
     '<div class="stat"><div class="l">Suporte aberto</div><div class="v">'+openSupport+"</div></div></div>"+
     "<h2>Últimas entregas</h2>"+
@@ -3046,6 +3459,15 @@ function viewAdminCobranca(){
     '<p class="small">Vale para as lojas sem cobrança própria. Começa zerada: nada é cobrado até você configurar.</p>'+
     billingFields("bill",s.billingMode,s.billingPerOrderCents,s.billingPercent,s.billingPayout)+
     '<button class="btn red big mt" type="submit">Salvar cobrança padrão</button></div></form>';
+  var encMonth=S.deliveries.filter(function(d){
+    return isEncomenda(d)&&(d.status==="entregue"||d.status==="devolvida")&&
+           d.deliveredAt>=startOfMonth(now())});
+  var encFeeTotal=encMonth.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
+  h+='<div class="card"><h3>📦 Encomendas avulsas</h3>'+
+     '<p class="small">Corridas de documento/objeto pedidas por clientes comuns, sem loja. '+
+     "A taxa de uso segue a cobrança padrão acima (valor fixo por corrida, ou porcentagem sobre a taxa da corrida).</p>"+
+     '<div class="kv"><span class="k">Encomendas concluídas no mês</span><span class="v">'+encMonth.length+"</span></div>"+
+     '<div class="kv"><span class="k">Taxa da plataforma no mês</span><span class="v">'+fmtBRL(encFeeTotal)+"</span></div></div>";
   h+="<h2>Cobrança por loja</h2>";
   if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
   h+=stores().map(function(store){
@@ -3085,17 +3507,23 @@ function openMapSheet(id){
   var seeCust=canSeeCustomer(d);
   var pts=[];
   if(m&&m.role==="courier"&&m.lat!=null)pts.push({lat:m.lat,lng:m.lng,label:"Você"});
-  if(d.storeLat!=null)pts.push({lat:d.storeLat,lng:d.storeLng,label:"Loja: "+d.storeName});
-  if(seeCust&&d.lat!=null)pts.push({lat:d.lat,lng:d.lng,label:"Cliente: "+d.customerName});
+  if(d.storeLat!=null)pts.push({lat:d.storeLat,lng:d.storeLng,
+    label:isEncomenda(d)?"Coleta":"Loja: "+d.storeName});
+  if(seeCust&&d.lat!=null)pts.push({lat:d.lat,lng:d.lng,
+    label:(isEncomenda(d)?"Quem recebe: ":"Cliente: ")+d.customerName});
   var storePoint=d.storeLat!=null?{lat:d.storeLat,lng:d.storeLng}:{q:d.storeAddress||d.storeName};
   var custPoint=d.lat!=null?{lat:d.lat,lng:d.lng}:{q:[d.address,d.bairro,"Imperatriz MA"].filter(Boolean).join(", ")};
   var myPoint=(m&&m.lat!=null)?{lat:m.lat,lng:m.lng}:null;
-  var h="<h2>Trajeto — pedido #"+esc(d.orderNumber||"—")+"</h2>"+
-    '<p class="small"><strong>Coletar:</strong> '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+
+  var hidePickup=isEncomenda(d)&&m&&m.role==="courier"&&d.courierId!==m.id&&d.status==="aguardando";
+  var h="<h2>Trajeto — "+(isEncomenda(d)?"encomenda #":"pedido #")+esc(d.orderNumber||"—")+"</h2>"+
+    '<p class="small"><strong>Coletar:</strong> '+(hidePickup
+      ?"bairro "+esc(d.pickupBairro||"—")+" (endereço completo ao aceitar)"
+      :esc(d.storeName)+" — "+esc(d.storeAddress||""))+
     "<br><strong>Entregar:</strong> "+(seeCust?esc(d.customerName)+" — "+esc(d.address)+
       (d.bairro?" • "+esc(d.bairro):""):"bairro "+esc(d.bairro||"—")+
       " (endereço completo depois da coleta)")+
-    (d.km?"<br>Distância loja → cliente: "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+"</p>";
+    (d.km?"<br>Distância "+(isEncomenda(d)?"coleta → entrega":"loja → cliente")+": "+
+      Number(d.km).toFixed(1).replace(".",",")+" km":"")+"</p>";
   if(pts.length)h+='<div id="map-box"></div><p class="hint" id="map-route-status">'+
     (pts.length>1?"Traçando a rota pelas ruas…":"")+"</p>";
   else h+='<div class="warnbox">Sem coordenadas para desenhar o mapa. Use o botão abaixo para abrir a rota pelo endereço.</div>';
@@ -3283,7 +3711,9 @@ async function doAction(action,el){
         if(d.status!=="aguardando"){toast("Essa chamada já foi aceita por outro entregador.");S.callId=null;stopRinging();closeSheet();render();break}
         await dbUpdate("deliveries",id,{status:"aceita",courierId:m.id,courierName:m.name,acceptedAt:now()});
         S.callId=null;stopRinging();closeSheet();S.tab="inicio";render();updateWakeLock();
-        toast("Corrida aceita! Vá até "+d.storeName+". Ao chegar, toque em Cheguei na loja para ver o código de coleta.",5600);
+        toast(isEncomenda(d)
+          ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, toque em Cheguei na coleta para ver o código."
+          :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, toque em Cheguei na loja para ver o código de coleta.",5600);
         break}
       case "decline-delivery": {
         var dd=deliveryById(id);
@@ -3292,30 +3722,46 @@ async function doAction(action,el){
         render();break}
       case "call-listen": {var dl=deliveryById(id);if(dl){voiceRepeated=true;speakCall(dl)}break}
       case "call-mute": stopRinging();toast("Som silenciado nesta chamada.");break;
-      case "arrived-store":
+      case "arrived-store": {
+        var das=deliveryById(id);
         await dbUpdate("deliveries",id,{arrivedStoreAt:now()});
-        render();toast("Mostre o código de coleta para a loja conferir.");break;
-      case "arrived-return":
+        render();toast(isEncomenda(das)
+          ?"Mostre o código de coleta para quem envia conferir."
+          :"Mostre o código de coleta para a loja conferir.");break}
+      case "arrived-return": {
+        var dar=deliveryById(id);
         await dbUpdate("deliveries",id,{returnedArrivedAt:now()});
-        render();toast("Mostre o código para a loja conferir a devolução.");break;
-      case "collect":
+        render();toast(isEncomenda(dar)
+          ?"Mostre o código para quem enviou conferir a devolução."
+          :"Mostre o código para a loja conferir a devolução.");break}
+      case "collect": {
+        var dcol=deliveryById(id);
         await dbUpdate("deliveries",id,{status:"coletada",collectedAt:now()});
-        render();toast("Pedido coletado! Agora é entregar ao cliente.");break;
+        render();toast(isEncomenda(dcol)
+          ?"Encomenda coletada! Agora é entregar para "+(dcol.customerName||"quem recebe")+"."
+          :"Pedido coletado! Agora é entregar ao cliente.");break}
       case "confirm-delivery": {
         var dc=deliveryById(id);var typed=onlyDigits(fieldVal("delivery-code-input"));
-        if(typed!==String(dc.deliveryCode)){toast("Código não confere. Peça o código ao cliente de novo.",4500);break}
+        if(typed!==String(dc.deliveryCode)){toast(isEncomenda(dc)
+          ?"Código não confere. Peça o código a quem recebe de novo."
+          :"Código não confere. Peça o código ao cliente de novo.",4500);break}
         await dbUpdate("deliveries",id,{status:"entregue",deliveredAt:now()});
         render();updateWakeLock();
         toast("Entrega concluída! Você ganhou "+fmtBRL(deliveryTotalCents(dc))+". 🎉",5200);
         break}
-      case "no-show":
-        if(await confirmBox("Cliente não atendeu? Você devolve o pedido na loja e recebe ida e volta ("+
-            fmtBRL(deliveryTotalCents(deliveryById(id))*2)+").")){
-          var dn=deliveryById(id);
+      case "no-show": {
+        var dns=deliveryById(id);
+        if(await confirmBox(isEncomenda(dns)
+            ?"Quem recebe não atendeu? Você devolve a encomenda para quem enviou e recebe ida e volta ("+
+              fmtBRL(deliveryTotalCents(dns)*2)+")."
+            :"Cliente não atendeu? Você devolve o pedido na loja e recebe ida e volta ("+
+              fmtBRL(deliveryTotalCents(dns)*2)+").")){
           await dbUpdate("deliveries",id,{status:"devolucao",noShowAt:now(),
-            returnFeeCents:deliveryTotalCents(dn)});
-          render();toast("Devolução registrada: volte para a loja.");
-        }break;
+            returnFeeCents:deliveryTotalCents(dns)});
+          render();toast(isEncomenda(dns)
+            ?"Devolução registrada: volte para quem enviou."
+            :"Devolução registrada: volte para a loja.");
+        }break}
       case "confirm-return":
         await dbUpdate("deliveries",id,{status:"devolvida",deliveredAt:now()});
         render();updateWakeLock();toast("Devolução concluída. Ida e volta pagas!");break;
@@ -3334,18 +3780,21 @@ async function doAction(action,el){
         var db2=deliveryById(id);
         await dbUpdate("deliveries",id,{bonusCents:(db2.bonusCents||0)+S.settings.bonusSuggestionCents});
         openDeliverySheet(id);toast("Bônus adicionado! A chamada volta a tocar para os entregadores.");break}
-      case "cancel-delivery":
-        if(await confirmBox("Cancelar este pedido?")){
+      case "cancel-delivery": {
+        var dcan=deliveryById(id);
+        if(await confirmBox(isEncomenda(dcan)?"Cancelar esta encomenda?":"Cancelar este pedido?")){
           await dbUpdate("deliveries",id,{status:"cancelada",cancelledAt:now()});
-          closeSheet();render();toast("Pedido cancelado.");
-        }break;
+          closeSheet();render();toast(isEncomenda(dcan)?"Encomenda cancelada.":"Pedido cancelado.");
+        }break}
       case "copy-comanda": {
         var dcm=deliveryById(id);
+        if(isEncomenda(dcm)){toast("Encomenda avulsa não tem comanda — comanda é só de loja.");break}
         if(!(m&&m.role==="store"&&dcm&&dcm.storeId===m.id)&&!S.adminAuthed){toast("A comanda é só da loja.");break}
         await copyText(comandaText(dcm),"Comanda copiada!");break}
       case "copy-text": await copyText(el.getAttribute("data-text"));break;
       case "download-comanda": {
         var dcd=deliveryById(id);
+        if(isEncomenda(dcd)){toast("Encomenda avulsa não tem comanda — comanda é só de loja.");break}
         if(!(m&&m.role==="store"&&dcd&&dcd.storeId===m.id)&&!S.adminAuthed){toast("A comanda é só da loja.");break}
         downloadPrintable("comanda-pedido-"+(dcd.orderNumber||"")+".html",comandaHtml(dcd));break}
       case "download-invoice": {
@@ -3375,11 +3824,11 @@ async function doAction(action,el){
       case "withdraw": {
         var unpaidByStore={};
         myDeliveries().filter(function(d){
-          return (d.status==="entregue"||d.status==="devolvida")&&!d.paid})
+          return (d.status==="entregue"||d.status==="devolvida")&&!d.paid&&d.storeId})
           .forEach(function(d){
             unpaidByStore[d.storeId]=(unpaidByStore[d.storeId]||0)+deliveryTotalCents(d)});
         var storeIds=Object.keys(unpaidByStore);
-        if(!storeIds.length){toast("Nada a receber no momento.");break}
+        if(!storeIds.length){toast("Nada a receber das lojas no momento. Encomenda avulsa quem paga é quem enviou, direto no seu Pix.",5600);break}
         for(var k=0;k<storeIds.length;k++){
           await dbAdd("withdrawals",{courierId:m.id,courierName:m.name,storeId:storeIds[k],
             amountCents:unpaidByStore[storeIds[k]],status:"pendente",dueAt:now()+24*3600000});
@@ -3496,6 +3945,31 @@ async function doAction(action,el){
           saveCustomerData({lat:p.lat,lng:p.lng});
           render();toast("Localização salva: agora você vê a taxa estimada de cada loja. 📍");
         });break;
+      case "cust-open-encomenda":
+        encFee={km:null,feeCents:null,source:"",seq:encFee.seq,timer:null,from:null,to:null};
+        S.custView="encomenda";render();scrollMainTop();break;
+      case "cust-track-encomenda":
+        S.custDeliveryId=id;S.custView="encomenda-acompanhar";render();scrollMainTop();break;
+      case "enc-use-location":
+        useMyLocation(function(p){
+          var la=document.getElementById("enc-pickup-lat"),ln=document.getElementById("enc-pickup-lng"),
+              hint=document.getElementById("enc-loc-hint");
+          if(la)la.value=p.lat;if(ln)ln.value=p.lng;
+          if(hint)hint.textContent="📍 Localização da coleta capturada — calculando a taxa…";
+          saveEncomendaDraft();computeEncFee();
+          toast("Localização capturada. 📍");
+        });break;
+      case "enc-cancel": {
+        var dec=deliveryById(id);if(!dec)break;
+        if(dec.status!=="aguardando"){toast("Um entregador já aceitou: fale com ele no WhatsApp para cancelar.",5500);render();break}
+        if(await confirmBox("Cancelar esta encomenda?")){
+          await dbUpdate("deliveries",id,{status:"cancelada",cancelledAt:now(),cancelledBy:"cliente"});
+          render();toast("Encomenda cancelada.");
+        }break}
+      case "enc-add-bonus": {
+        var deb=deliveryById(id);if(!deb||deb.status!=="aguardando")break;
+        await dbUpdate("deliveries",id,{bonusCents:(deb.bonusCents||0)+S.settings.bonusSuggestionCents});
+        render();toast("Bônus adicionado! A chamada volta a tocar para os entregadores.");break}
       case "cust-cancel-order": {
         var oc=orderById(id);if(!oc)break;
         if(oc.status!=="aguardando_loja"){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.");render();break}
@@ -3657,6 +4131,32 @@ function afterRender(){
     });
     computeCustFee();
   }
+  var encForm=document.getElementById("encomenda-form");
+  if(encForm&&!encForm._bound){
+    encForm._bound=true;
+    encForm.addEventListener("input",function(){saveEncomendaDraft()});
+    ["enc-pickup-address","enc-pickup-bairro","enc-pickup-locurl",
+     "enc-address","enc-bairro","enc-locurl"].forEach(function(fid){
+      var el=document.getElementById(fid);
+      if(el)el.addEventListener("input",scheduleEncFee);
+    });
+    computeEncFee();
+  }
+  var encProof=document.getElementById("enc-proof");
+  if(encProof&&!encProof._bound){
+    encProof._bound=true;
+    encProof.addEventListener("change",async function(){
+      var f=encProof.files[0];if(!f||!S.custDeliveryId)return;
+      try{
+        toast("Enviando o comprovante…",2500);
+        var proof=await fileToProof(f,900);
+        if(proof.data.length>900000)throw new Error("Comprovante muito grande. Mande uma foto/print menor.");
+        await dbUpdate("deliveries",S.custDeliveryId,
+          {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name});
+        render();toast("Comprovante anexado! Pagamento registrado. ✅",5200);
+      }catch(e){toast(e.message||"Não consegui enviar o comprovante.",5200)}
+    });
+  }
   var photo=document.getElementById("menu-photo");
   if(photo)photo.addEventListener("change",function(){
     var f=photo.files[0];if(!f)return;
@@ -3699,6 +4199,7 @@ document.addEventListener("submit",async function(e){
     else if(form.id==="call-form")await submitCallForm();
     else if(form.id==="product-form")await submitProductForm();
     else if(form.id==="checkout-form")await submitCustomerOrder();
+    else if(form.id==="encomenda-form")await submitEncomenda();
     else if(form.id==="support-form"){
       var m=me();
       await dbAdd("support",{profileId:m.id,profileName:m.name,role:m.role,
