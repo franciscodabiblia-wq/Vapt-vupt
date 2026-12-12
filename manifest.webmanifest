@@ -1,15 +1,1 @@
-{
-  "name": "Vapt Vupt",
-  "short_name": "Vapt Vupt",
-  "description": "Vapt Vupt: lojas chamam entregadores em Imperatriz-MA.",
-  "lang": "pt-BR",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F4F2EF",
-  "theme_color": "#E63B2E",
-  "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
-  ]
-}
+{"background_color":"#FFF8EC","description":"Vapt-vupt: cliente, loja e entregador conectados em Imperatriz-MA.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"pt-BR","name":"Vapt-vupt","orientation":"portrait","scope":"./","short_name":"Vapt-vupt","start_url":"./","theme_color":"#FC0D1A"}
