@@ -254,6 +254,17 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .step.now:before{background:var(--red);box-shadow:0 0 0 5px #FDECEA}
 .proof-img{width:100%;border-radius:12px;border:1.5px solid var(--line)}
 .new-order{border:2px solid var(--red);box-shadow:0 6px 20px rgba(230,59,46,.18)}
+/* botão principal da loja: chamada manual (pedido de fora do app) */
+.call-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;
+  background:var(--red);color:#fff;padding:16px;margin-bottom:14px;min-height:84px;
+  box-shadow:0 8px 22px rgba(230,59,46,.30);transition:transform .07s ease,background .15s ease}
+.call-cta:active{transform:scale(.98);background:var(--red-dark)}
+.call-cta .c-ic{width:54px;height:54px;flex:none;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
+.call-cta .c-t{display:block;font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
+.call-cta .c-s{display:block;font-size:14.5px;font-weight:600;color:#FFE3DF;margin-top:2px;line-height:1.3}
+.call-cta .c-arrow{font-size:28px;font-weight:900;flex:none;line-height:1}
+#call-form{scroll-margin-top:12px}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
@@ -1118,6 +1129,14 @@ function viewStoreHome(){
       (pend?'<span class="nb-inline">'+pend+"</span>":"")+"</button>"+
     '<button class="'+(S.storeSub==="loja"?"on":"")+'" data-action="store-sub" data-sub="loja">🏪 Loja</button>'+
     '<button class="'+(S.storeSub==="cardapio"?"on":"")+'" data-action="store-sub" data-sub="cardapio">🍔 Cardápio</button></div>';
+  /* chamada manual sempre visível no topo da tela inicial da loja,
+     junto da área de pedidos recebidos — sem precisar procurar no menu */
+  h+='<button type="button" class="call-cta" data-action="open-manual-call" '+
+     'aria-label="Chamar entregador para pedido de fora do app">'+
+     '<span class="c-ic" aria-hidden="true">🛵</span>'+
+     '<span class="grow"><span class="c-t">Chamar entregador</span>'+
+     '<span class="c-s">Para pedidos de fora do app — WhatsApp, telefone ou balcão</span></span>'+
+     '<span class="c-arrow" aria-hidden="true">›</span></button>';
   if(S.storeSub==="loja")return h+viewMinhaLoja();
   if(S.storeSub==="cardapio")return h+viewCardapio();
   if(S.storeSub==="pedidosapp")return h+viewPedidosApp();
@@ -1129,8 +1148,7 @@ function viewStoreHome(){
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(function(c){return c.available});
-  h+="<h1>Chamar entregador</h1>"+
-     '<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
+  h+='<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
      fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+"/km</p>";
   if(active.length){
     h+="<h2>Entregas em andamento</h2>"+active.map(function(d){return deliveryCard(d)}).join("");
@@ -3172,6 +3190,20 @@ async function doAction(action,el){
     switch(action){
       case "tab": S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
       case "store-sub": S.storeSub=el.getAttribute("data-sub");render();break;
+      case "open-manual-call": {
+        /* abre o fluxo manual já existente (formulário de nova entrega);
+           se ele já está na tela, só rola até ele, sem apagar o que foi digitado */
+        if(S.tab!=="inicio"||S.storeSub!=="chamar"){
+          S.tab="inicio";S.storeSub="chamar";render();
+        }
+        setTimeout(function(){
+          var f=document.getElementById("call-form");
+          if(!f)return;
+          var reduced=false;
+          try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+          f.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+        },60);
+        break}
       case "pedidos-filter": S.pedidosFilter=el.getAttribute("data-f");render();break;
       case "admin-tab": S.adminTab=el.getAttribute("data-tab");render();break;
       case "enter-profile":
