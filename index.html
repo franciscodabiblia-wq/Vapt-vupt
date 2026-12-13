@@ -1080,6 +1080,7 @@ function render(){
   }
   renderCallOverlay();
   afterRender();
+  navAfterRender();
 }
 function topbar(sub){
   return '<div class="topbar"><img src="'+LOGO+'" alt="">'+
@@ -1131,6 +1132,9 @@ function applyRoute(){
 }
 window.addEventListener("hashchange",function(){
   if(S.loading)return;
+  /* voltar/avançar do celular é tratado no popstate (histórico interno);
+     aqui só entra troca de endereço de verdade (link, aviso push) */
+  if(NAV.applying||now()-NAV.popAt<600)return;
   applyRoute();
 });
 function goCliente(){
@@ -1398,6 +1402,7 @@ async function submitRegister(form){
   try{
     if(editing){
       await dbUpdate("profiles",editing.id,data);
+      clearDraftContext("register:"+editing.id);
       toast("Perfil atualizado.");
       S.editingProfileId=null;
       if(S.adminReturn){S.adminReturn=false;S.screen="admin"}
@@ -1405,6 +1410,7 @@ async function submitRegister(form){
       render();
     }else{
       var id=await dbAdd("profiles",data);
+      clearDraftContext("register:new-"+role);
       data.id=id;if(!profileById(id))S.profiles.push(data);
       toast(role==="store"?"Loja cadastrada. Bora chamar entregador!":"Cadastro criado. Fique DISPONÍVEL para receber chamadas.");
       enterProfile(id);
@@ -1455,7 +1461,7 @@ async function submitAdminCreate(){
   var hash=await sha256(cpf+":"+p1);
   await dbSet("admin","main",{cpf:cpf,passwordHash:hash,createdAt:now()});
   S.admin={cpf:cpf,passwordHash:hash};
-  S.adminAuthed=true;S.screen="admin";S.adminTab="painel";render();
+  S.adminAuthed=true;S.screen="admin";render();
   toast("Acesso do administrador criado.");
 }
 async function submitAdminLogin(){
@@ -1463,7 +1469,7 @@ async function submitAdminLogin(){
   var cpf=onlyDigits(fieldVal("a-cpf")),pass=fieldVal("a-pass");
   var hash=await sha256(cpf+":"+pass);
   if(S.admin&&S.admin.cpf===cpf&&S.admin.passwordHash===hash){
-    lsSet("vv_admin_fails",0);S.adminAuthed=true;S.screen="admin";S.adminTab="painel";render();
+    lsSet("vv_admin_fails",0);S.adminAuthed=true;S.screen="admin";render();
   }else{
     var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
     if(fails>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
@@ -1994,6 +2000,8 @@ function viewCallForm(){
          esc(c.name)+" ("+courierStatusLabel(c)+")</option>"}).join("")+"</select>";
   h+='<div class="okbox mt" id="c-fee-preview">Taxa de entrega: calculando…</div>';
   h+='<button type="submit" class="btn red big">🛵 Chamar entregador</button>';
+  if(draftVal("name")||draftVal("address")||draftVal("locationUrl"))
+    h+='<button type="button" class="btn ghost small-btn mt" data-action="clear-call-draft">Descartar rascunho</button>';
   h+="</div></form>";
   return h;
 }
@@ -2209,7 +2217,7 @@ async function submitCallForm(){
       reference:data.reference,locationUrl:data.locationUrl,lat:data.lat,lng:data.lng};
     if(existing)await dbUpdate("customers",existing.id,cust);
     else await dbAdd("customers",cust);
-    S.draft={};lsSet("vv_draft",{});
+    S.draft={};lsSet("vv_draft",{});clearDraftContext("call-form");
     toast("Entregador chamado! Pedido #"+data.orderNumber+" • código de coleta "+pickupCode,5200);
     S.tab="pedidos";S.detailId=id;render();openDeliverySheet(id);
   }catch(e){toast("Não consegui chamar: "+(e.message||e),5200)}
@@ -2297,7 +2305,7 @@ function bannerShareText(){
 }
 function makeBanner(){
   var m=me();
-  menuState.desc=fieldVal("menu-desc");menuState.price=fieldVal("menu-price");
+  menuState.desc=fieldVal("menu-desc");menuState.price=fieldVal("menu-price");persistPhotoDrafts();
   var canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
   var ctx=canvas.getContext("2d");
   ctx.fillStyle="#FC0D1A";ctx.fillRect(0,0,1080,1350);
@@ -2409,7 +2417,9 @@ function viewProdutosLoja(){
        '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
   if(!storeOpen(m))
     h+='<div class="warnbox">🔴 Sua loja está <strong>fechada</strong> para pedidos do app. Abra em “Minha loja” quando estiver pronta.</div>';
-  var photo=prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":""));
+  var photoFor=editing?editing.id:"new";
+  var photo=(prodState.forId&&prodState.forId!==photoFor)?(editing?editing.photoData||"":"")
+    :(prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":"")));
   h+='<form id="product-form"><div class="card"><h2>'+(editing?"Editar produto":"Adicionar produto")+"</h2>"+
     '<label class="fl" for="pf-name">Nome *</label>'+
     '<input type="text" id="pf-name" required value="'+esc(editing?editing.name:"")+'" placeholder="Ex.: X-Tudo da casa">'+
@@ -2432,7 +2442,8 @@ function viewProdutosLoja(){
     '<div class="small">Desligado, o produto some do app do cliente.</div></div>'+
     '<label class="switch"><input type="checkbox" id="pf-available" aria-label="Disponível para pedir"'+(!editing||editing.available!==false?" checked":"")+'><span class="tr"></span></label></div>'+
     '<div class="btn-row mt"><button type="submit" class="btn red big">'+(editing?"Salvar produto":"Adicionar ao cardápio")+"</button>"+
-    (editing?'<button type="button" class="btn ghost" data-action="prod-cancel-edit">Cancelar</button>':"")+
+    (editing?'<button type="button" class="btn ghost" data-action="prod-cancel-edit">Cancelar</button>'
+            :'<button type="button" class="btn ghost" data-action="prod-clear-draft">Limpar</button>')+
     "</div></div></form>";
   h+="<h2>Produtos ("+list.length+")</h2>";
   if(!list.length)
@@ -2466,7 +2477,8 @@ async function submitProductForm(){
   try{
     if(editing){await dbUpdate("products",editing.id,data);toast("Produto atualizado. ✅")}
     else{await dbAdd("products",data);toast("Produto no cardápio! O cliente já pode pedir. 🍔")}
-    S.editingProductId=null;prodState.photoData="";prodState.photoRemoved=false;render();scrollMainTop();
+    clearDraftContext("product:"+(editing?editing.id:"new"));
+    S.editingProductId=null;clearProductPhotoDraft();render();scrollMainTop();
   }catch(e){toast("Não consegui salvar o produto: "+(e.message||e),5200)}
 }
 
@@ -3358,8 +3370,10 @@ function viewCustEncomenda(){
     '<div class="card"><h2>Valor da corrida</h2><div id="enc-totals"><p class="muted">Calculando a distância…</p></div>'+
     '<p class="hint">Você paga no Pix direto ao entregador que aceitar, e anexa o comprovante aqui no app. '+
     "Você recebe um código de coleta (só entregue ao entregador que falar esse código) e quem recebe tem o código de entrega.</p>"+
-    '<button type="submit" class="btn green big mt" id="enc-submit" disabled>Chamar entregador</button></div>'+
-    "</form></main>";
+    '<button type="submit" class="btn green big mt" id="enc-submit" disabled>Chamar entregador</button>'+
+    ((dr.desc||dr.receiverName||dr.address)
+      ?'<button type="button" class="btn ghost small-btn mt" data-action="clear-encomenda-draft">Descartar rascunho</button>':"")+
+    "</div></form></main>";
   return h;
 }
 function saveEncomendaDraft(){
@@ -4029,18 +4043,43 @@ function viewPedidos(){
   h+=list.map(function(d){return deliveryCard(d)}).join("");
   return h;
 }
-function openSheet(html){
+function openSheet(html,kind,id){
+  kind=kind||"generic";id=id||null;
+  if(NAV.sheetCur&&!NAV.restoringSheet&&
+     !(NAV.sheetCur.kind===kind&&(NAV.sheetCur.id||null)===id))
+    NAV.sheetStack.push(NAV.sheetCur);
+  NAV.sheetCur={kind:kind,id:id,html:html};
   S.sheetHtml=html;
   var root=document.getElementById("overlay-root");
   root.innerHTML='<div class="overlay" data-action="overlay-bg"><div class="sheet" role="dialog">'+
     '<div class="grab"></div>'+html+"</div></div>";
   bindSlides(root);
+  restoreDraftsToDom();
+  navSync();
 }
 function closeSheet(){
-  S.sheetHtml=null;
-  var root=document.getElementById("overlay-root");
-  root.innerHTML="";
-  renderCallOverlay();
+  if(NAV.closingSheet)return;
+  /* confirmação fechada pelo voltar/fundo conta como "não" */
+  if(NAV.sheetHook){var hook=NAV.sheetHook;NAV.sheetHook=null;hook();return}
+  NAV.closingSheet=true;
+  try{
+    var prev=NAV.sheetStack.length?NAV.sheetStack.pop():null;
+    NAV.sheetCur=null;S.sheetHtml=null;
+    if(prev){
+      NAV.restoringSheet=true;
+      try{
+        if(prev.kind==="delivery"&&deliveryById(prev.id))openDeliverySheet(prev.id);
+        else if(prev.kind==="map"&&deliveryById(prev.id))openMapSheet(prev.id);
+        else if(prev.kind==="invoice")openStoreInvoice();
+        else openSheet(prev.html,prev.kind,prev.id);
+      }finally{NAV.restoringSheet=false}
+    }else{
+      var root=document.getElementById("overlay-root");
+      root.innerHTML="";
+      renderCallOverlay();
+      navSync();
+    }
+  }finally{NAV.closingSheet=false}
 }
 function customerNotice(d,kind){
   var name=d.customerName||"";
@@ -4258,7 +4297,8 @@ function openDeliverySheet(id){
        "</div>";
   }
   h+='<button class="btn ghost big mt no-print" data-action="close-sheet">Fechar</button>';
-  openSheet(h);
+  S.detailId=id;
+  openSheet(h,"delivery",id);
 }
 function isSafeProofData(v){
   return typeof v==="string"&&
@@ -4551,7 +4591,7 @@ function openStoreInvoice(){
     '<div class="btn-row mt no-print"><button class="btn red" data-action="go-acerto">Ir para o Acerto</button>'+
     '<button class="btn dark" data-action="download-invoice">🖨 Baixar p/ imprimir</button>'+
     '<button class="btn ghost" data-action="close-sheet">Fechar</button></div>';
-  openSheet(h);
+  openSheet(h,"invoice",null);
 }
 /* ================= suporte ================= */
 function viewSuporte(){
@@ -4993,7 +5033,8 @@ function openMapSheet(id){
         mapsDirUrl(seeCust?[myPoint,storePoint,custPoint]:[myPoint,storePoint])+'">🧭 Abrir rota</a>')+
      '<button class="btn ghost" data-action="close-sheet">Fechar</button></div>'+
      (hasApprox?'<p class="hint">Traçado aproximado, só por bairros: os endereços completos aparecem na hora certa (coleta ao aceitar, entrega depois de coletar).</p>':"");
-  openSheet(h);
+  S.mapDeliveryId=id;
+  openSheet(h,"map",id);
   if(pts.length&&!window.L){
     var st=document.getElementById("map-route-status");
     if(st)st.textContent="⚠️ O mapa não carregou agora (internet fraca?). Use “Abrir rota completa” para navegar.";
@@ -5280,6 +5321,7 @@ function closePinMap(refocus){
   if(pinLeafletMap){try{pinLeafletMap.remove()}catch(e){}pinLeafletMap=null}
   document.getElementById("pin-map-root").innerHTML="";
   pinMapState=null;
+  navSync();
   if(refocus!==false&&st.opener&&document.contains(st.opener)){
     try{st.opener.focus({preventScroll:true})}catch(e){st.opener.focus()}
   }
@@ -5343,7 +5385,7 @@ async function confirmPinMap(){
 }
 function openPinMap(target,opener){
   var cfg=PIN_TARGETS[target];if(!cfg)return;
-  if(pinMapState)closePinMap(false);
+  if(pinMapState){NAV.suppress++;try{closePinMap(false)}finally{NAV.suppress--}}
   var saved=pointFromHidden(cfg.latId,cfg.lngId);
   var fromLink=saved?null:parseLocationLink(fieldVal(cfg.linkId));
   var center=saved||fromLink||IMPERATRIZ_CENTER;
@@ -5410,6 +5452,7 @@ function openPinMap(target,opener){
     if(e.key==="Escape")closePinMap();
   });
   updatePinPanel();
+  navSync(); /* empilha antes de qualquer retorno (mapa sem Leaflet) */
   if(!window.L){
     st.status="no-map";
     document.getElementById("pin-map-fallback").style.display="flex";
@@ -5492,16 +5535,24 @@ function openPinMap(target,opener){
     var stEl=document.getElementById("pin-address-status");
     if(stEl)stEl.textContent="Mapa centrado em Imperatriz. Busque a rua/bairro ou arraste até o local de entrega. O botão ◎ (minha localização) é opcional — só use se você estiver no local de entrega.";
   }
+  navSync();
 }
 
 /* ================= confirmação (modal próprio) ================= */
 function confirmBox(msg){
   return new Promise(function(resolve){
+    var done=false;
+    function finish(v){
+      if(done)return;done=true;NAV.sheetHook=null;
+      closeSheet();resolve(v);
+    }
     openSheet('<h2>Confirmar</h2><p>'+esc(msg)+"</p>"+
       '<div class="btn-row mt"><button class="btn ghost" id="confirm-no">Voltar</button>'+
-      '<button class="btn red" id="confirm-yes">Sim, continuar</button></div>');
-    document.getElementById("confirm-yes").onclick=function(){closeSheet();resolve(true)};
-    document.getElementById("confirm-no").onclick=function(){closeSheet();resolve(false)};
+      '<button class="btn red" id="confirm-yes">Sim, continuar</button></div>',
+      "confirm",null);
+    NAV.sheetHook=function(){finish(false)};
+    document.getElementById("confirm-yes").onclick=function(){finish(true)};
+    document.getElementById("confirm-no").onclick=function(){finish(false)};
   });
 }
 function downloadPrintable(filename,innerHtml){
@@ -5639,12 +5690,12 @@ async function doActionInner(action,el){
         S.screen="welcome";setRoute("");render();
         toast("Você saiu. Para entrar de novo neste perfil, digite a senha.");break;
       case "new-register":
-        S.registerRole=el.getAttribute("data-role");S.editingProfileId=null;S.screen="register";render();break;
+        S.registerRole=el.getAttribute("data-role");S.editingProfileId=null;S.registerFrom=(S.screen==="entrada"?"entrada":"welcome");S.screen="register";render();break;
       case "register-role": S.registerRole=el.getAttribute("data-role");render();break;
       case "edit-profile":
-        S.editingProfileId=m.id;S.screen="register";render();break;
+        S.editingProfileId=m.id;S.registerFrom="app";S.screen="register";render();break;
       case "admin-edit-profile":
-        S.editingProfileId=id;S.screen="register";S.adminReturn=true;render();break;
+        S.editingProfileId=id;S.registerFrom="admin";S.screen="register";S.adminReturn=true;render();break;
       case "go-cliente": goCliente();break;
       case "go-entrada": goEntrada(el.getAttribute("data-role"));break;
       case "back-welcome":
@@ -5664,6 +5715,7 @@ async function doActionInner(action,el){
           var la=document.getElementById("f-lat"),ln=document.getElementById("f-lng"),
               hint=document.getElementById("loc-hint");
           if(la)la.value=p.lat;if(ln)ln.value=p.lng;
+          if(la)captureDraftOf(la);
           if(hint)hint.textContent="📍 Localização capturada: "+p.lat.toFixed(5)+", "+p.lng.toFixed(5);
           toast("Localização da loja capturada.");
         });break;
@@ -5673,6 +5725,17 @@ async function doActionInner(action,el){
           toast("Localização da loja atualizada. 📍");render();
         });break;
       case "parse-paste": applyPasteParse();break;
+      case "clear-call-draft":
+        S.draft={};lsSet("vv_draft",{});clearDraftContext("call-form");
+        render();toast("Rascunho descartado.");break;
+      case "clear-encomenda-draft": {
+        var encKeep=lsGet("vv_encomenda_draft",{});
+        lsSet("vv_encomenda_draft",{senderName:encKeep.senderName||"",
+          senderPhone:encKeep.senderPhone||""});
+        render();toast("Rascunho da encomenda descartado.");break}
+      case "prod-clear-draft":
+        clearDraftContext("product:new");clearProductPhotoDraft();
+        render();toast("Rascunho do produto limpo.");break;
       case "payer": {
         var inp=document.getElementById("c-payer");if(inp)inp.value=el.getAttribute("data-payer");
         $$("#c-payer-seg button").forEach(function(b){
@@ -5968,13 +6031,17 @@ async function doActionInner(action,el){
       /* --- cardápio salvo da loja --- */
       case "prod-edit": {
         var pe=productById(id);if(!pe)break;
-        S.editingProductId=id;prodState.photoData=pe.photoData||"";
-        prodState.photoRemoved=false;
+        S.editingProductId=id;
+        if(prodState.forId!==id){
+          prodState.forId=id;prodState.photoData=pe.photoData||"";
+          prodState.photoRemoved=false;persistPhotoDrafts();
+        }
         render();scrollMainTop();break}
       case "prod-cancel-edit":
-        S.editingProductId=null;prodState.photoData="";prodState.photoRemoved=false;render();break;
+        clearDraftContext("product:"+S.editingProductId);S.editingProductId=null;clearProductPhotoDraft();render();break;
       case "prod-remove-photo": {
-        prodState.photoData="";prodState.photoRemoved=true;
+        prodState.forId=S.editingProductId||"new";
+        prodState.photoData="";prodState.photoRemoved=true;persistPhotoDrafts();
         var pv=document.getElementById("pf-photo-preview");if(pv)pv.innerHTML="";
         var pf2=document.getElementById("pf-photo");if(pf2)pf2.value="";
         var pf3=document.getElementById("pf-photo-cam");if(pf3)pf3.value="";
@@ -5987,7 +6054,7 @@ async function doActionInner(action,el){
         var pd=productById(id);
         if(pd&&await confirmBox("Excluir "+pd.name+" do cardápio?")){
           await dbDelete("products",id);
-          if(S.editingProductId===id){S.editingProductId=null;prodState.photoData="";prodState.photoRemoved=false}
+          if(S.editingProductId===id){clearDraftContext("product:"+id);S.editingProductId=null;clearProductPhotoDraft()}
           render();toast("Produto excluído.");
         }break}
       /* --- pedidos do app na loja --- */
@@ -6282,6 +6349,7 @@ function afterRender(){
       var f=pfPhoto.files[0];pfPhoto.value="";if(!f)return;
       try{
         prodState.photoData=await compressImageFile(f,560,0.72);prodState.photoRemoved=false;
+        prodState.forId=S.editingProductId||"new";persistPhotoDrafts();
         var pv=document.getElementById("pf-photo-preview");
         if(pv)pv.innerHTML='<img class="prod-thumb" style="width:110px;height:110px" src="'+
           prodState.photoData+'" alt="Foto do produto"> '+
@@ -6357,7 +6425,7 @@ function afterRender(){
     photo.addEventListener("change",async function(){
       var f=photo.files[0];photo.value="";if(!f)return;
       try{
-        menuState.imgData=await compressImageFile(f,1080,0.85);
+        menuState.imgData=await compressImageFile(f,1080,0.85);persistPhotoDrafts();
         var pv=document.getElementById("menu-photo-preview");
         if(pv)pv.innerHTML='<img class="prod-thumb" style="width:110px;height:110px" src="'+
           menuState.imgData+'" alt="Foto do banner">';
@@ -6443,6 +6511,7 @@ document.addEventListener("submit",async function(e){
       var m=me();
       await dbAdd("support",{profileId:m.id,profileName:m.name,role:m.role,
         text:fieldVal("sup-text"),reply:""});
+      clearDraftContext("support-form");
       render();toast("Mensagem enviada ao suporte. 💬");
     }
     else if(form.id==="settings-form"){
@@ -6455,6 +6524,7 @@ document.addEventListener("submit",async function(e){
         bonusAfterMinutes:clampInt(fieldVal("set-bonusmin")||"3",0,120,3),
         cancelFreeAfterMinutes:clampInt(fieldVal("set-cancelfree")||"15",0,240,15)
       });
+      clearDraftContext("settings-form");
       toast("Taxas salvas.");render();
     }
     else if(form.id==="push-settings-form"){
@@ -6474,6 +6544,7 @@ document.addEventListener("submit",async function(e){
         platformPixKey:fieldVal("bill-pixkey").trim(),
         platformPixName:fieldVal("bill-pixname").trim()
       });
+      clearDraftContext("billing-form");
       toast("Cobrança e Pix da plataforma salvos.");render();
     }
     else if(form.classList.contains("store-billing-form")){
@@ -6484,11 +6555,13 @@ document.addEventListener("submit",async function(e){
         billingPercent:clampPct(fieldVal(pre+"-pct")),
         billingPayout:fieldVal(pre+"-payout")
       });
+      clearDraftContext("store-billing:"+sid);
       toast("Cobrança da loja salva.");render();
     }
     else if(form.classList.contains("support-reply-form")){
       var mid=form.getAttribute("data-id");
       await dbUpdate("support",mid,{reply:fieldVal("reply-"+mid),repliedAt:now()});
+      clearDraftContext("support-reply:"+mid);
       render();toast("Resposta enviada.");
     }
     else if(form.id==="admin-pass-form"){
@@ -6529,17 +6602,637 @@ setInterval(function(){
     if(pfLeft<=0)render();else pfLockEl.textContent=pfLeft;
   }
 },1000);
-/* não reiniciar ao trocar de janela/app: só retoma localização e tela acesa */
+/* trocar de aplicativo (Maps/WhatsApp) e voltar: mesma tela, mesma
+   aba, mesmos campos. Só retoma localização/tela acesa e confere
+   chamada nova — sem redesenhar por cima de formulário aberto. */
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="visible"){
     startLocationWatch();startHeartbeat();sendHeartbeat(true);
     updateWakeLock();checkIncomingCall();
-    if(!isTyping())render();
+    var bannerOut=document.getElementById("banner-out");
+    if(!isTyping()&&!pinMapState&&!NAV.sheetCur&&
+       !(bannerOut&&bannerOut.innerHTML))render();
+    else updateBadges();
   }
 });
-window.addEventListener("beforeunload",function(){
-  if(document.getElementById("call-form"))saveDraftFromForm();
+window.addEventListener("beforeunload",navSaveBeforeLeave);
+
+/* =====================================================================
+   NAVEGAÇÃO DE APLICATIVO + RASCUNHO AUTOMÁTICO (correção 2026-12-12)
+   Problema relatado: o botão voltar do celular fechava o app de
+   primeira; ao reabrir, caía fora da aba/tela onde estava; e sair
+   para pegar um link no Maps apagava o formulário preenchido.
+
+   Como funciona agora, nos quatro apps (cliente/loja/entregador/admin):
+   1. Cada tela/aba/modal relevante empilha um estado no histórico do
+      navegador (History API). O voltar fecha primeiro o que está por
+      cima (marcar no mapa, janela/modal), depois volta da tela
+      interna para a anterior, de qualquer aba para a aba inicial, e
+      só sai do app na tela inicial sem nada aberto.
+   2. A última tela/aba/contexto fica salva no aparelho (vv_nav) e é
+      restaurada ao reabrir — inclusive se o navegador matar a aba em
+      segundo plano. Se a tela salva não fizer mais sentido (corrida/
+      pedido/loja que não existe mais, carrinho vazio), cai para a
+      tela inicial daquele app com aviso discreto, sem tela quebrada.
+   3. Todo formulário relevante salva rascunho automático no aparelho
+      a cada tecla (vv_form_drafts + os rascunhos que já existiam da
+      chamada manual, do checkout e da encomenda, agora completos,
+      incluindo o texto colado do WhatsApp e os links de localização).
+      O rascunho só limpa ao enviar com sucesso ou ao descartar.
+      Senhas e códigos NUNCA entram no rascunho.
+   4. Trocar de aplicativo (Maps/WhatsApp) não recarrega para a
+      inicial: ao voltar, tela, aba e campos continuam os mesmos; se
+      o navegador recarregar a página, restaura tela + rascunho.
+   A chamada de corrida em tela cheia é protegida: o voltar NÃO
+   recusa a corrida nem fecha o app — só avisa para aceitar/recusar
+   nos botões da própria chamada.
+   ===================================================================== */
+var NAV={ready:false,stack:[],index:-1,applying:false,suppress:0,
+  expectIdx:null,expectAt:0,popAt:0,sheetStack:[],sheetCur:null,
+  sheetHook:null,closingSheet:false,restoringSheet:false,
+  pendingSheet:null,pendingPin:null,restoreScroll:null,
+  touched:{},lastDraftJson:{},scrollTimer:null,booted:false};
+var DRAFTS_KEY="vv_form_drafts",PHOTO_DRAFTS_KEY="vv_photo_drafts";
+
+function navRouteOf(snap){
+  if(!snap)return "";
+  if(snap.screen==="cliente")return "cliente";
+  if(snap.screen==="admin"||snap.screen==="admin-login")return "admin";
+  if(snap.screen==="app"||snap.screen==="entrada"||snap.screen==="register"||
+     snap.screen==="profile-login"){
+    var role=snap.entryRole||null;
+    if(snap.screen==="app"){var m=me();role=m?m.role:role}
+    if(snap.screen==="register"){
+      var ed=snap.editingProfileId?profileById(snap.editingProfileId):null;
+      role=ed?ed.role:(snap.registerRole||role);
+    }
+    if(snap.screen==="profile-login"){
+      var lp=snap.loginProfileId?profileById(snap.loginProfileId):null;
+      role=lp?lp.role:role;
+    }
+    return role==="courier"?"entregador":(role==="store"?"loja":"");
+  }
+  return "";
+}
+function navSnapshot(){
+  var snap={
+    v:1,screen:S.screen,entryRole:S.entryRole||null,
+    tab:S.tab,storeSub:S.storeSub,finSub:S.finSub,finFilter:S.finFilter,
+    pedidosFilter:S.pedidosFilter,adminTab:S.adminTab,
+    adminDeliveryFilter:S.adminDeliveryFilter,
+    custView:S.custView,custStoreId:S.custStoreId||null,
+    custOrderId:S.custOrderId||null,custDeliveryId:S.custDeliveryId||null,
+    custSearch:S.custSearch||"",detailId:S.detailId||null,
+    editingProfileId:S.editingProfileId||null,registerRole:S.registerRole,
+    registerFrom:S.registerFrom||null,adminReturn:!!S.adminReturn,
+    loginProfileId:S.loginProfileId||null,
+    editingProductId:S.editingProductId||null,acertoOpen:S.acertoOpen||null,
+    sheetKind:NAV.sheetCur?NAV.sheetCur.kind:null,
+    sheetId:NAV.sheetCur?(NAV.sheetCur.id||null):null,
+    pinTarget:pinMapState?pinMapState.key:null
+  };
+  snap.route=navRouteOf(snap);
+  return snap;
+}
+function navKey(snap){return JSON.stringify(snap)}
+function navDepth(snap){
+  var d=0;
+  if(snap.screen==="welcome")d=0;
+  else if(snap.screen==="entrada")d=1;
+  else if(snap.screen==="profile-login")d=2;
+  else if(snap.screen==="admin-login")d=1;
+  else if(snap.screen==="register")
+    d=snap.registerFrom==="welcome"?1:2;
+  else if(snap.screen==="admin")d=snap.adminTab==="painel"?0:1;
+  else if(snap.screen==="cliente"){
+    d={lojas:0,pesquisa:1,pedidos:1,loja:1,encomenda:1,
+       checkout:2,acompanhar:2,"encomenda-acompanhar":2}[snap.custView];
+    if(d==null)d=0;
+  }else if(snap.screen==="app"){
+    if(snap.tab==="inicio")d=snap.storeSub==="chamar"?0:1;
+    else if(snap.tab==="financas"&&snap.finSub==="acerto")d=2;
+    else d=1;
+  }
+  if(snap.sheetKind)d+=1;
+  if(snap.pinTarget)d+=1;
+  return d;
+}
+function navUrl(route){
+  return location.pathname+location.search+(route?"#/"+route:"");
+}
+function navState(snap,idx){return {vvNav:1,idx:idx,snap:snap}}
+function navPersist(snap){
+  snap=snap||navSnapshot();
+  var keep=Object.assign({},snap);
+  /* janela genérica/confirmação não se restaura ao reabrir (pode ter
+     código na tela); detalhe do pedido, mapa e acerto se reabrem
+     reconstruídos dos dados, nunca de HTML salvo */
+  if(["delivery","map","invoice"].indexOf(keep.sheetKind)<0){
+    keep.sheetKind=null;keep.sheetId=null;
+  }
+  var mn=document.querySelector("main");
+  keep.scroll=mn?mn.scrollTop:0;
+  keep.at=now();
+  lsSet("vv_nav",keep);
+}
+/* valida e aplica um snapshot salvo/histórico; devolve aviso discreto
+   quando precisou cair para uma tela inicial segura */
+function navApplySnapshot(snap){
+  var msg="";
+  if(!snap||typeof snap!=="object")snap={screen:"welcome"};
+  S.entryRole=snap.entryRole||S.entryRole||null;
+  S.tab=["inicio","pedidos","financas","suporte","perfil"].indexOf(snap.tab)>=0?snap.tab:"inicio";
+  S.storeSub=["chamar","pedidosapp","loja","cardapio"].indexOf(snap.storeSub)>=0?snap.storeSub:"chamar";
+  S.finSub=snap.finSub==="acerto"?"acerto":"resumo";
+  S.finFilter=snap.finFilter||S.finFilter;
+  S.pedidosFilter=["ativos","hoje","todos"].indexOf(snap.pedidosFilter)>=0?snap.pedidosFilter:"ativos";
+  S.adminTab=["painel","cadastros","taxas","entregas","cobranca","suporte"].indexOf(snap.adminTab)>=0?snap.adminTab:"painel";
+  S.adminDeliveryFilter=snap.adminDeliveryFilter||"todos";
+  S.custView=snap.custView||"lojas";
+  S.custStoreId=snap.custStoreId||null;
+  S.custOrderId=snap.custOrderId||null;
+  S.custDeliveryId=snap.custDeliveryId||null;
+  S.custSearch=snap.custSearch||"";
+  S.detailId=snap.detailId||null;
+  S.editingProfileId=snap.editingProfileId||null;
+  S.registerRole=snap.registerRole==="courier"?"courier":"store";
+  S.registerFrom=snap.registerFrom||null;
+  S.adminReturn=!!snap.adminReturn;
+  S.loginProfileId=snap.loginProfileId||null;
+  S.editingProductId=snap.editingProductId||null;
+  S.acertoOpen=snap.acertoOpen||null;
+  NAV.pendingSheet=null;NAV.pendingPin=null;
+  var screen=snap.screen||"welcome";
+  if(screen==="app"){
+    var m=me();
+    if(m&&S.authedId===S.meId)S.screen="app";
+    else if(m){S.entryRole=m.role;S.screen="entrada";
+      msg="Entre de novo no seu perfil para continuar de onde parou."}
+    else S.screen="welcome";
+  }else if(screen==="cliente"){
+    S.screen="cliente";
+    if((S.custView==="loja"||S.custView==="checkout")&&!profileById(S.custStoreId)){
+      S.custView="lojas";S.custStoreId=null;
+      msg="Aquela loja não está mais disponível — voltei para a lista de lojas.";
+    }else if(S.custView==="checkout"&&(cartCount()===0||S.cart.storeId!==S.custStoreId)){
+      S.custView="loja";
+      msg="Seu carrinho estava vazio — voltei para o cardápio da loja.";
+    }else if(S.custView==="acompanhar"&&!orderById(S.custOrderId)){
+      S.custView=myOrderIds().length?"pedidos":"lojas";S.custOrderId=null;
+      msg="Aquele pedido já foi concluído — voltei para os seus pedidos.";
+    }else if(S.custView==="encomenda-acompanhar"&&!deliveryById(S.custDeliveryId)){
+      S.custView=myEncomendaIds().length?"pedidos":"lojas";S.custDeliveryId=null;
+      msg="Aquela encomenda já foi concluída — voltei para os seus pedidos.";
+    }
+    if(["lojas","pesquisa","pedidos","loja","checkout","acompanhar",
+        "encomenda","encomenda-acompanhar"].indexOf(S.custView)<0)S.custView="lojas";
+  }else if(screen==="entrada"){
+    S.screen=S.entryRole?"entrada":"welcome";
+  }else if(screen==="register"){
+    if(S.editingProfileId&&!profileById(S.editingProfileId)){
+      S.editingProfileId=null;
+      if(me()&&S.authedId===S.meId){S.screen="app";S.tab="perfil"}
+      else S.screen="welcome";
+      msg="Aquele cadastro não existe mais — voltei para o início.";
+    }else S.screen="register";
+  }else if(screen==="profile-login"){
+    if(profileById(S.loginProfileId))S.screen="profile-login";
+    else{
+      var mm=me();
+      if(mm){S.entryRole=mm.role;S.screen="entrada"}else S.screen="welcome";
+    }
+  }else if(screen==="admin"||screen==="admin-login"){
+    /* a senha do administrador nunca fica salva: reabrir pede a senha
+       e depois volta para a aba onde estava */
+    S.screen=S.adminAuthed?"admin":"admin-login";
+  }else S.screen="welcome";
+  if(S.editingProductId&&!productById(S.editingProductId))S.editingProductId=null;
+  if(snap.sheetKind==="delivery"&&snap.sheetId){
+    if(deliveryById(snap.sheetId))NAV.pendingSheet={kind:"delivery",id:snap.sheetId};
+    else msg=msg||"Aquela corrida já foi encerrada — voltei para a tela anterior.";
+  }else if(snap.sheetKind==="map"&&snap.sheetId){
+    if(deliveryById(snap.sheetId))NAV.pendingSheet={kind:"map",id:snap.sheetId};
+    else msg=msg||"Aquela corrida já foi encerrada — voltei para a tela anterior.";
+  }else if(snap.sheetKind==="invoice"&&S.screen==="app"){
+    NAV.pendingSheet={kind:"invoice",id:null};
+  }
+  if(snap.pinTarget&&PIN_TARGETS[snap.pinTarget])
+    NAV.pendingPin=snap.pinTarget;
+  return msg;
+}
+function navReopenPending(){
+  NAV.suppress++;
+  try{
+    if(NAV.pendingSheet){
+      var ps=NAV.pendingSheet;NAV.pendingSheet=null;
+      if(ps.kind==="delivery")openDeliverySheet(ps.id);
+      else if(ps.kind==="map")openMapSheet(ps.id);
+      else if(ps.kind==="invoice")openStoreInvoice();
+    }
+    if(NAV.pendingPin){
+      var target=NAV.pendingPin;NAV.pendingPin=null;
+      var cfg=PIN_TARGETS[target];
+      if(cfg&&document.getElementById(cfg.addressId))
+        openPinMap(target,document.querySelector('[data-action="open-pin-map"][data-target="'+target+'"]'));
+    }
+  }finally{NAV.suppress--}
+}
+/* sincroniza tela atual <-> histórico. Chamado depois de cada render
+   e ao abrir/fechar janela ou marcar no mapa. */
+function navSync(){
+  if(!NAV.ready||NAV.suppress>0||S.loading||S.mode==="boot")return;
+  var snap=navSnapshot(),key=navKey(snap);
+  if(NAV.index<0||!NAV.stack[NAV.index]){
+    NAV.stack=[snap];NAV.index=0;
+    try{history.replaceState(navState(snap,0),"",navUrl(snap.route))}catch(e){}
+    navPersist(snap);return;
+  }
+  var cur=NAV.stack[NAV.index],curKey=navKey(cur);
+  if(key===curKey||NAV.applying){
+    NAV.stack[NAV.index]=snap;
+    try{history.replaceState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+    navPersist(snap);return;
+  }
+  var depthNew=navDepth(snap),depthCur=navDepth(cur);
+  /* voltar dentro do app (botão da tela, fechar janela, aba inicial):
+     se a tela de destino já está na pilha, anda o histórico para trás
+     de verdade — assim o próximo voltar do celular não repete tela */
+  var ancestor=-1;
+  for(var j=NAV.index-1;j>=0;j--){
+    if(NAV.stack[j]&&navKey(NAV.stack[j])===key){ancestor=j;break}
+  }
+  if(ancestor>=0&&depthNew<=depthCur){
+    var oldIndex=NAV.index;
+    NAV.expectIdx=ancestor;NAV.expectAt=now();
+    NAV.stack=NAV.stack.slice(0,ancestor+1);
+    NAV.stack[ancestor]=snap;NAV.index=ancestor;
+    navPersist(snap);
+    try{history.go(ancestor-oldIndex)}catch(e){NAV.expectIdx=null}
+    return;
+  }
+  /* entrar numa área já numa tela interna (ex.: senha do admin e
+     voltar para Cobrança): a tela inicial da área fica embaixo */
+  var areaOf=function(x){
+    return x.screen==="cliente"?"cliente":x.screen==="app"?"app":
+      (x.screen==="admin"?"admin":"entrada");
+  };
+  if(areaOf(snap)!==areaOf(cur)&&depthNew>0&&areaOf(snap)!=="entrada"){
+    var chain=navSeedChain(snap);
+    if(chain.length>1){
+      NAV.stack[NAV.index]=chain[0];
+      try{history.replaceState(navState(chain[0],NAV.index),"",
+        navUrl(chain[0].route))}catch(e){}
+      NAV.stack=NAV.stack.slice(0,NAV.index+1);
+      NAV.stack.push(snap);NAV.index++;
+      try{history.pushState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+      navPersist(snap);return;
+    }
+  }
+  var forward=depthNew>depthCur||
+    ((snap.screen==="register"||snap.screen==="profile-login")&&
+     cur.screen!==snap.screen)||
+    /* janela sobre janela (mapa/confirmação sobre o detalhe) e
+       marcar no mapa sobre janela: empilha, voltar fecha só a de cima */
+    (!!snap.sheetKind&&!!cur.sheetKind&&
+     (snap.sheetKind!==cur.sheetKind||snap.sheetId!==cur.sheetId))||
+    (!!snap.pinTarget&&!!cur.sheetKind&&!cur.pinTarget);
+  if(forward){
+    NAV.stack=NAV.stack.slice(0,NAV.index+1);
+    NAV.stack.push(snap);NAV.index++;
+    try{history.pushState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+  }else{
+    /* troca lateral de aba ou entrada numa área nova (login, cliente):
+       substitui a entrada atual — o voltar cai na tela inicial/aba
+       inicial que ficou embaixo, nunca fecha de primeira */
+    NAV.stack[NAV.index]=snap;
+    try{history.replaceState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+  }
+  navPersist(snap);
+}
+function navAfterRender(){
+  restoreDraftsToDom();
+  if(NAV.restoreScroll!=null){
+    var mn=document.querySelector("main");
+    if(mn)mn.scrollTop=NAV.restoreScroll;
+    NAV.restoreScroll=null;
+  }
+  navSync();
+}
+window.addEventListener("popstate",function(e){
+  NAV.popAt=now();
+  var st=e.state;
+  if(!st||!st.vvNav||!st.snap)return; /* sair do app: tela inicial */
+  if(NAV.expectIdx!=null&&st.idx===NAV.expectIdx&&now()-NAV.expectAt<4000){
+    NAV.expectIdx=null;NAV.index=st.idx;
+    if(NAV.stack[NAV.index])navPersist(NAV.stack[NAV.index]);
+    return; /* já estamos na tela certa (voltar dentro do app) */
+  }
+  NAV.expectIdx=null;
+  /* chamada tocando: voltar não recusa nem fecha — fica na chamada */
+  var callD=S.callId?deliveryById(S.callId):null;
+  if(callD&&callD.status==="aguardando"){
+    var cur=NAV.stack[NAV.index]||navSnapshot();
+    NAV.stack=NAV.stack.slice(0,NAV.index+1);
+    NAV.stack.push(cur);NAV.index++;
+    try{history.pushState(navState(cur,NAV.index),"",navUrl(cur.route))}catch(err){}
+    toast("Chamada tocando: toque em ACEITAR ou em “Agora não” — o voltar não recusa a corrida.",4500);
+    return;
+  }
+  saveAllDraftsFromDom();
+  NAV.index=typeof st.idx==="number"?st.idx:NAV.index;
+  NAV.stack[NAV.index]=st.snap;
+  NAV.applying=true;NAV.suppress++;
+  try{
+    if(pinMapState&&st.snap.pinTarget!==pinMapState.key)closePinMap(false);
+    if(NAV.sheetCur&&!(st.snap.sheetKind===NAV.sheetCur.kind&&
+        (st.snap.sheetId||null)===(NAV.sheetCur.id||null))){
+      /* fecha a janela de cima; confirmação aberta conta como “não” */
+      var prevSheet=NAV.sheetStack.length?NAV.sheetStack[NAV.sheetStack.length-1]:null;
+      if(prevSheet&&st.snap.sheetKind===prevSheet.kind&&
+         (st.snap.sheetId||null)===(prevSheet.id||null))closeSheet();
+      else{NAV.sheetStack=[];closeSheet()}
+    }
+  }finally{NAV.suppress--}
+  var msg=navApplySnapshot(st.snap);
+  render();
+  NAV.suppress++;
+  try{
+    if(!NAV.sheetCur&&NAV.pendingSheet)navReopenPending();
+    else if(NAV.pendingPin&&!pinMapState)navReopenPending();
+    else{NAV.pendingSheet=null;NAV.pendingPin=null}
+  }finally{NAV.suppress--}
+  NAV.applying=false;
+  NAV.stack[NAV.index]=navSnapshot();
+  try{history.replaceState(navState(NAV.stack[NAV.index],NAV.index),"",
+    navUrl(NAV.stack[NAV.index].route))}catch(err){}
+  navPersist(NAV.stack[NAV.index]);
+  if(msg)toast(msg,5000);
 });
+/* sair para outro app / navegador matar a aba: salva tudo antes */
+function navSaveBeforeLeave(){
+  saveAllDraftsFromDom();
+  if(document.getElementById("call-form"))saveDraftFromForm();
+  if(document.getElementById("encomenda-form"))saveEncomendaDraft();
+  if(document.getElementById("checkout-form"))
+    saveCustomerData({name:fieldVal("co-name"),phone:fieldVal("co-phone"),
+      address:fieldVal("co-address"),bairro:fieldVal("co-bairro"),
+      reference:fieldVal("co-reference"),locationUrl:fieldVal("co-locurl"),
+      notes:fieldVal("co-notes")});
+  persistPhotoDrafts();
+  if(NAV.ready)navPersist();
+}
+window.addEventListener("pagehide",navSaveBeforeLeave);
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")navSaveBeforeLeave();
+});
+window.addEventListener("pageshow",function(e){
+  if(e.persisted){checkIncomingCall();if(!isTyping())render()}
+});
+document.addEventListener("scroll",function(e){
+  if(!NAV.ready||!e.target||e.target.tagName!=="MAIN")return;
+  clearTimeout(NAV.scrollTimer);
+  NAV.scrollTimer=setTimeout(function(){navPersist()},250);
+},true);
+
+/* ---------- rascunho automático de formulários ---------- */
+function draftContextOf(el){
+  if(!el||!el.id)return null;
+  if(el.id==="menu-desc"||el.id==="menu-price")return "banner";
+  if(el.id==="cust-search")return "cliente-pesquisa";
+  if(el.id.indexOf("prep-")===0)return "pedidosapp-prep";
+  var form=el.closest?el.closest("form"):null;
+  if(form){
+    if(form.id==="register-form")
+      return "register:"+(S.editingProfileId||("new-"+S.registerRole));
+    if(form.id==="product-form")
+      return "product:"+(S.editingProductId||"new");
+    if(form.classList.contains("store-billing-form"))
+      return "store-billing:"+form.getAttribute("data-store");
+    if(form.classList.contains("support-reply-form"))
+      return "support-reply:"+form.getAttribute("data-id");
+    if(form.id)return form.id;
+  }
+  return "tela:"+S.screen+"|"+S.tab+"|"+S.storeSub+"|"+S.custView+"|"+S.adminTab;
+}
+function draftFieldExcluded(el){
+  if(!el||!el.id)return true;
+  var t=(el.type||"").toLowerCase();
+  if(t==="password"||t==="file"||t==="submit"||t==="button")return true;
+  /* senha, código, CPF e chave de push nunca vão para rascunho;
+     chaves que agem na hora (abrir loja, voz, rumo de casa) também não */
+  if(/pass|password|code|codigo|cpf|vapid|pin-search|proof/i.test(el.id))return true;
+  if(["store-open-toggle","home-mode","voice-toggle"].indexOf(el.id)>=0)return true;
+  return false;
+}
+/* chamada manual, checkout e encomenda já têm rascunho próprio e
+   completo; o genérico só completa o que faltava (texto colado do
+   WhatsApp na chamada manual) para nunca brigar com eles */
+function draftAuthoritativeSkip(ctx,el){
+  if(ctx==="checkout-form"||ctx==="encomenda-form")return true;
+  if(ctx==="call-form"&&el.id!=="c-paste")return true;
+  return false;
+}
+function captureDraftContext(ctx,rootEl){
+  if(!ctx)return;
+  var fields=$$("input,textarea,select",rootEl||document).filter(function(el){
+    return !draftFieldExcluded(el)&&!draftAuthoritativeSkip(ctx,el)&&
+      draftContextOf(el)===ctx;
+  });
+  if(!fields.length)return;
+  var data={};
+  fields.forEach(function(el){
+    data[el.id]=el.type==="checkbox"?{c:!!el.checked}:{v:el.value};
+  });
+  var json=JSON.stringify(data);
+  if(NAV.lastDraftJson[ctx]===json&&!NAV.touched[ctx])return;
+  NAV.lastDraftJson[ctx]=json;
+  var all=lsGet(DRAFTS_KEY,{});
+  data._at=now();all[ctx]=data;
+  var keys=Object.keys(all);
+  if(keys.length>40){
+    keys.sort(function(a,b){return (all[a]._at||0)-(all[b]._at||0)});
+    keys.slice(0,keys.length-40).forEach(function(k){delete all[k]});
+  }
+  lsSet(DRAFTS_KEY,all);
+  if(ctx==="banner"){
+    menuState.desc=fieldVal("menu-desc")||menuState.desc;
+    menuState.price=fieldVal("menu-price")||menuState.price;
+    persistPhotoDrafts();
+  }
+}
+function captureDraftOf(el){
+  if(!el||draftFieldExcluded(el))return;
+  var ctx=draftContextOf(el);
+  if(!ctx||draftAuthoritativeSkip(ctx,el))return;
+  NAV.touched[ctx]=true;
+  captureDraftContext(ctx,el.closest?el.closest("form"):null);
+}
+function saveAllDraftsFromDom(){
+  Object.keys(NAV.touched).forEach(function(ctx){captureDraftContext(ctx)});
+}
+function clearDraftContext(ctx){
+  if(!ctx)return;
+  var all=lsGet(DRAFTS_KEY,{});
+  if(all[ctx]){delete all[ctx];lsSet(DRAFTS_KEY,all)}
+  delete NAV.touched[ctx];
+  /* marca o conteúdo atual como já visto para o salvamento ao sair
+     não ressuscitar o rascunho que acabou de ser enviado/descartado */
+  var fields=$$("input,textarea,select").filter(function(el){
+    return !draftFieldExcluded(el)&&!draftAuthoritativeSkip(ctx,el)&&
+      draftContextOf(el)===ctx;
+  });
+  if(fields.length){
+    var data={};
+    fields.forEach(function(el){
+      data[el.id]=el.type==="checkbox"?{c:!!el.checked}:{v:el.value};
+    });
+    NAV.lastDraftJson[ctx]=JSON.stringify(data);
+  }else delete NAV.lastDraftJson[ctx];
+}
+function restoreDraftsToDom(){
+  var all=lsGet(DRAFTS_KEY,{});
+  if(!all||!Object.keys(all).length)return;
+  $$("input,textarea,select").forEach(function(el){
+    if(draftFieldExcluded(el))return;
+    var ctx=draftContextOf(el);
+    if(!ctx||draftAuthoritativeSkip(ctx,el))return;
+    var data=all[ctx];
+    if(!data||!(el.id in data))return;
+    var saved=data[el.id];
+    if(el.type==="checkbox"){
+      if(saved&&typeof saved.c==="boolean"&&el.checked!==saved.c)
+        el.checked=saved.c;
+    }else if(saved&&typeof saved.v==="string"&&el.value!==saved.v){
+      el.value=saved.v;
+    }
+    NAV.touched[ctx]=true;
+  });
+  /* banner: descrição/preço restaurados também no estado do banner */
+  if(document.getElementById("menu-desc")){
+    menuState.desc=fieldVal("menu-desc");
+    menuState.price=fieldVal("menu-price");
+  }
+}
+document.addEventListener("input",function(e){captureDraftOf(e.target)});
+document.addEventListener("change",function(e){captureDraftOf(e.target)});
+
+/* fotos em rascunho (produto e banner): comprimidas, no aparelho;
+   se o armazenamento encher, segue só na memória sem travar */
+function persistPhotoDrafts(){
+  try{
+    lsSet(PHOTO_DRAFTS_KEY,{
+      product:{forId:prodState.forId||(S.editingProductId||"new"),
+        photoData:prodState.photoData||"",photoRemoved:!!prodState.photoRemoved},
+      banner:{imgData:menuState.imgData||"",desc:menuState.desc||"",
+        price:menuState.price||""}
+    });
+  }catch(e){}
+}
+function restorePhotoDrafts(){
+  var d=lsGet(PHOTO_DRAFTS_KEY,null);
+  if(!d)return;
+  if(d.product){
+    prodState.forId=d.product.forId||"new";
+    prodState.photoData=d.product.photoData||"";
+    prodState.photoRemoved=!!d.product.photoRemoved;
+  }
+  if(d.banner){
+    menuState.imgData=d.banner.imgData||"";
+    if(d.banner.desc)menuState.desc=d.banner.desc;
+    if(d.banner.price)menuState.price=d.banner.price;
+  }
+}
+function clearProductPhotoDraft(){
+  prodState.photoData="";prodState.photoRemoved=false;
+  prodState.forId=S.editingProductId||"new";
+  persistPhotoDrafts();
+}
+
+/* abertura do app: volta para onde estava (respeitando o endereço
+   aberto: /cliente/ /loja/ /entregador/ mandam na área, e dentro da
+   área restaura aba/tela; endereço sem área restaura tudo) */
+/* ao reabrir numa tela interna, a tela inicial daquele app fica
+   embaixo na pilha: o primeiro voltar volta para ela, não sai */
+function navSeedChain(snap){
+  function clone(patch){
+    var c=Object.assign({},snap,patch||{});
+    c.sheetKind=null;c.sheetId=null;c.pinTarget=null;
+    c.route=navRouteOf(c);return c;
+  }
+  var base=clone(),chain=[];
+  if(snap.screen==="cliente"){
+    chain.push(clone({custView:"lojas"}));
+    if(snap.custView==="checkout")chain.push(clone({custView:"loja"}));
+    if(snap.custView==="acompanhar"||snap.custView==="encomenda-acompanhar")
+      chain.push(clone({custView:"pedidos"}));
+  }else if(snap.screen==="app"){
+    chain.push(clone({tab:"inicio",storeSub:"chamar",finSub:"resumo"}));
+    if(snap.tab==="financas"&&snap.finSub==="acerto")
+      chain.push(clone({tab:"financas",finSub:"resumo"}));
+  }else if(snap.screen==="admin"||snap.screen==="admin-login"){
+    if(snap.screen==="admin")chain.push(clone({adminTab:"painel"}));
+    else chain.push(clone({screen:"welcome",entryRole:null}));
+  }else if(snap.screen==="entrada"){
+    chain.push(clone({screen:"welcome",entryRole:null}));
+  }else if(snap.screen==="profile-login"){
+    chain.push(clone({screen:"welcome",entryRole:null,loginProfileId:null}));
+    chain.push(clone({screen:"entrada",loginProfileId:null}));
+  }else if(snap.screen==="register"){
+    if(snap.registerFrom==="app"){
+      chain.push(clone({screen:"app",tab:"inicio",storeSub:"chamar",
+        editingProfileId:null}));
+      chain.push(clone({screen:"app",tab:"perfil",editingProfileId:null}));
+    }else if(snap.registerFrom==="admin"){
+      chain.push(clone({screen:"admin",adminTab:"painel",editingProfileId:null}));
+      chain.push(clone({screen:"admin",adminTab:"cadastros",editingProfileId:null}));
+    }else if(snap.registerFrom==="entrada"){
+      chain.push(clone({screen:"welcome",entryRole:null,editingProfileId:null}));
+      chain.push(clone({screen:"entrada",editingProfileId:null}));
+    }else chain.push(clone({screen:"welcome",entryRole:null,editingProfileId:null}));
+  }
+  chain.push(base);
+  /* sem duplicar a tela inicial quando ela já é a restaurada */
+  var out=[];
+  chain.forEach(function(c){
+    if(!out.length||navKey(out[out.length-1])!==navKey(c))out.push(c);
+  });
+  return out;
+}
+function navSeedHistory(snap){
+  var chain=navSeedChain(snap);
+  NAV.stack=chain;NAV.index=chain.length-1;
+  try{
+    history.replaceState(navState(chain[0],0),"",navUrl(chain[0].route));
+    for(var i=1;i<chain.length;i++)
+      history.pushState(navState(chain[i],i),"",navUrl(chain[i].route));
+  }catch(e){}
+}
+function navBootRestore(){
+  restorePhotoDrafts();
+  var route=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
+  var saved=lsGet("vv_nav",null);
+  var msg="";
+  NAV.ready=true;
+  if(saved&&saved.screen&&(!route||saved.route===route||
+      (route===""&&saved.route))){
+    msg=navApplySnapshot(saved);
+    if(typeof saved.scroll==="number")NAV.restoreScroll=saved.scroll;
+    /* endereço explícito de outra área vence o salvo */
+    if(route&&navRouteOf(navSnapshot())!==route){
+      applyRoute();NAV.pendingSheet=null;NAV.pendingPin=null;
+    }
+  }else{
+    applyRoute();
+    return;
+  }
+  navSeedHistory(navSnapshot());
+  var hadScroll=NAV.restoreScroll!=null;
+  render();
+  if(!hadScroll)scrollMainTop();
+  navReopenPending();
+  navSync();
+  if(msg)setTimeout(function(){toast(msg,5000)},600);
+}
 
 /* ================= início ================= */
 async function boot(){
@@ -6552,7 +7245,7 @@ async function boot(){
   }
   try{
     await startCloudMode(cfg);
-    applyRoute();
+    navBootRestore();
     hideSplash();startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
   }catch(e){
     if(!S.connError)S.connError=cloudErrorMessage(e);
