@@ -292,14 +292,37 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .prod-thumb{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;background:var(--soft)}
 .prod-thumb-ph{width:76px;height:76px;border-radius:14px;flex:none;background:#FFE7E4;color:var(--red);
   display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
-.qty{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
-.qty button{width:38px;height:38px;border:0;border-radius:50%;background:#fff;font-size:21px;font-weight:900;
+.qty{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:3px;flex:none}
+.qty button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:23px;font-weight:900;
   display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(28,25,23,.15)}
 .qty button:active{transform:scale(.92)}
-.qty .q-n{min-width:30px;text-align:center;font-weight:900;font-size:16.5px}
+.qty .q-n{min-width:32px;text-align:center;font-weight:900;font-size:17.5px}
 .add-btn{border:0;background:var(--red);color:#fff;font-weight:900;border-radius:999px;
-  padding:10px 18px;min-height:44px;font-size:15.5px}
+  padding:12px 20px;min-height:48px;font-size:16px;flex:none}
 .add-btn:active{transform:scale(.95)}
+/* item do cardápio: tocar abre o detalhe; + e − direto na lista */
+.prod-main{display:flex;gap:13px;flex:1;min-width:0;background:none;border:0;text-align:left;
+  padding:0;align-items:center;font:inherit}
+.prod-main:active{opacity:.75}
+main.with-cart-bar{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.prod-detail-img{width:100%;height:220px;object-fit:cover;border-radius:16px;background:var(--soft);display:block}
+.prod-detail-ph{width:100%;height:170px;border-radius:16px;background:#FFE7E4;color:var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900}
+.pd-stepper{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.pd-stepper button{width:54px;height:54px;border:0;border-radius:50%;background:#fff;font-size:28px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(28,25,23,.16)}
+.pd-stepper button:active{transform:scale(.92)}
+.pd-stepper .q-n{min-width:44px;text-align:center;font-weight:900;font-size:22px}
+.cart-note{margin-top:8px;min-height:46px !important;padding:10px 12px !important;font-size:15px !important}
+.remove-btn{border:0;background:#FFE7E4;color:var(--red-dark);font-weight:900;border-radius:999px;
+  width:44px;height:44px;flex:none;font-size:19px;display:flex;align-items:center;justify-content:center}
+.remove-btn:active{transform:scale(.92)}
+/* preço rápido do administrador, direto na lista do cardápio */
+.quick-price{display:flex;gap:8px;align-items:center;margin-top:10px;background:var(--soft);
+  border-radius:13px;padding:8px}
+.quick-price label{font-weight:900;font-size:14px;flex:none}
+.quick-price input{flex:1;min-width:0;min-height:48px;font-weight:900;font-size:17px;text-align:center}
+.quick-price .btn{flex:none}
 .cart-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;z-index:60;
   padding:10px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:linear-gradient(transparent,var(--bg) 32%)}
@@ -369,10 +392,15 @@ label.btn{cursor:pointer}
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   margin:0 -16px;padding:2px 16px 14px}
 .carousel::-webkit-scrollbar{display:none;width:0;height:0}
-.car-card{flex:0 0 148px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
-  border-radius:18px;padding:0;overflow:hidden;text-align:left;
-  box-shadow:0 2px 10px rgba(28,25,23,.05);transition:transform .07s ease,border-color .12s ease}
-.car-card:active{transform:scale(.97);border-color:var(--red)}
+.car-card{flex:0 0 158px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;
+  box-shadow:0 2px 10px rgba(28,25,23,.05);transition:border-color .12s ease}
+.car-main{border:0;background:none;padding:0;text-align:left;font:inherit;width:100%}
+.car-main:active{opacity:.78}
+.car-actions{padding:0 10px 12px;margin-top:auto}
+.car-actions .add-btn{width:100%}
+.car-actions .qty{width:100%;justify-content:space-between}
+.car-actions .qty button{width:40px;height:40px}
 .car-img{width:100%;height:104px;object-fit:cover;display:block;background:var(--soft)}
 .car-img-ph{width:100%;height:104px;background:#FFE7E4;color:var(--red);display:flex;
   align-items:center;justify-content:center;font-size:44px;font-weight:900}
@@ -634,6 +662,7 @@ var S={
   settings:Object.assign({},DEFAULT_SETTINGS), admin:null,
   meId:lsGet("vv_me",null), authedId:lsGet("vv_session",null),
   tab:"inicio", storeSub:"chamar", adminTab:"painel",
+  adminMenuStoreId:null,   /* loja escolhida na aba Cardápios do administrador */
   screen:"welcome",       /* welcome | register | profile-login | admin-login | admin | app */
   loginProfileId:null,
   registerRole:"store", editingProfileId:null,
@@ -1776,7 +1805,7 @@ function render(){
     html=viewWelcome();
   }
   app.innerHTML=html;
-  var key=[S.screen,S.tab,S.storeSub,S.custView,S.adminTab,S.custStoreId,S.finSub].join("|");
+  var key=[S.screen,S.tab,S.storeSub,S.custView,S.adminTab,S.adminMenuStoreId,S.custStoreId,S.finSub].join("|");
   S._renderKey=key;
   if(prevKey===key&&prevScroll){
     var mn=app.querySelector("main");if(mn)mn.scrollTop=prevScroll;
@@ -3140,21 +3169,70 @@ function prodThumb(p,big){
   return '<div class="prod-thumb-ph" aria-hidden="true">'+esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
 }
 
-/* ---------- loja: gerenciar o cardápio salvo ---------- */
+/* ---------- cardápio salvo: a loja gerencia o seu; o administrador
+   gerencia o de qualquer loja (aba Cardápios). Mesma tela, mesmo
+   salvamento: a mudança cai na hora no app do cliente e no da loja.
+   Pedido já feito guarda nome/preço da época, então editar o cardápio
+   nunca mexe em pedido existente. ---------- */
 var prodState={photoData:"",photoRemoved:false};
-function viewProdutosLoja(){
+function menuTargetStore(){
+  if(S.screen==="admin"&&S.adminAuthed){
+    var st=profileById(S.adminMenuStoreId);
+    return st&&st.role==="store"?st:null;
+  }
   var m=me();
+  return m&&m.role==="store"?m:null;
+}
+function canManageProduct(p){
+  if(!p)return false;
+  if(S.screen==="admin"&&S.adminAuthed)return true;
+  var m=me();
+  return !!(m&&m.role==="store"&&S.authedId===S.meId&&p.storeId===m.id);
+}
+function productDraftContext(storeId,editingId){
+  return "product:"+(storeId||"sem-loja")+":"+(editingId||"new");
+}
+function productPhotoForId(storeId,editingId){
+  return editingId||("new:"+(storeId||"sem-loja"));
+}
+/* registro discreto de quem mexeu: só loja e administrador veem,
+   nunca o cliente */
+function productEditedNote(p){
+  if(p.updatedBy==="admin")
+    return '<div class="small">✏️ Última alteração pelo administrador'+
+      (p.updatedAt?" em "+fmtDate(p.updatedAt):"")+"</div>";
+  if(p.createdBy==="admin"&&!p.updatedBy)
+    return '<div class="small">✏️ Lançado pelo administrador</div>';
+  return "";
+}
+function viewProdutosLoja(store,adminMode){
+  var m=store||me();
+  if(!m||m.role!=="store")
+    return '<p class="muted">Escolha uma loja para ver e editar o cardápio dela.</p>';
   var list=storeProducts(m.id);
   var editing=S.editingProductId?productById(S.editingProductId):null;
-  var h="<h1>Meu cardápio</h1>"+
-    '<p class="small mb">Estes produtos aparecem no app do cliente. Pause o que acabou e ative quando voltar.</p>';
+  if(editing&&editing.storeId!==m.id)editing=null;
+  var h=adminMode
+    ?"<h2>🍔 Cardápio de "+esc(m.name)+"</h2>"+
+     '<p class="small mb">Você está editando o cardápio desta loja como administrador: '+
+     'lance pratos novos, edite, pause, exclua e altere preços. '+
+     'Tudo aparece <strong>na hora</strong> no app do cliente e no app da loja. '+
+     'Pedidos já feitos não mudam: eles guardam o preço da época.</p>'
+    :"<h1>Meu cardápio</h1>"+
+     '<p class="small mb">Estes produtos aparecem no app do cliente. Pause o que acabou e ative quando voltar.</p>';
   if(!m.pixKey)
-    h+='<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong>: o cliente paga primeiro nela, '+
+    h+=adminMode
+      ?'<div class="warnbox">⚠️ Esta loja ainda não cadastrou a <strong>chave Pix</strong>: '+
+       'sem ela, o cliente não consegue fechar o pedido pelo app. Peça para a loja cadastrar em “Minha loja”.</div>'
+      :'<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong>: o cliente paga primeiro nela, '+
        'anexa o comprovante e só então envia o pedido. Sem a chave, ele não consegue fechar o pedido pelo app. '+
        '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
   if(!storeOpen(m))
-    h+='<div class="warnbox">🔴 Sua loja está <strong>fechada</strong> para pedidos do app. Abra em “Minha loja” quando estiver pronta.</div>';
-  var photoFor=editing?editing.id:"new";
+    h+=adminMode
+      ?'<div class="warnbox">🔴 Esta loja está <strong>fechada</strong> para pedidos do app agora. '+
+       'O cardápio continua editável e volta a valer quando ela abrir.</div>'
+      :'<div class="warnbox">🔴 Sua loja está <strong>fechada</strong> para pedidos do app. Abra em “Minha loja” quando estiver pronta.</div>';
+  var photoFor=productPhotoForId(m.id,editing?editing.id:null);
   var photo=(prodState.forId&&prodState.forId!==photoFor)?(editing?editing.photoData||"":"")
     :(prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":"")));
   h+='<form id="product-form"><div class="card"><h2>'+(editing?"Editar produto":"Adicionar produto")+"</h2>"+
@@ -3192,7 +3270,14 @@ function viewProdutosLoja(){
       '<div class="grow"><strong style="font-size:16.5px">'+esc(p.name)+"</strong>"+
       (on?"":' <span class="chip amber">Pausado</span>')+
       (p.desc?'<div class="small">'+esc(p.desc)+"</div>":"")+
+      productEditedNote(p)+
       '<div class="money" style="color:var(--green);font-size:17px">'+fmtBRL(p.priceCents)+"</div>"+
+      (adminMode
+        ?'<div class="quick-price"><label for="qp-'+p.id+'">Preço R$</label>'+
+         '<input type="text" id="qp-'+p.id+'" inputmode="decimal" value="'+esc(moneyInput(p.priceCents))+
+         '" aria-label="Novo preço de '+esc(p.name)+'">'+
+         '<button type="button" class="btn green small-btn" data-action="prod-quick-price" data-id="'+p.id+'">Salvar preço</button></div>'
+        :"")+
       '<div class="btn-row" style="margin-top:8px">'+
       '<button class="btn '+(on?"amber":"green")+' small-btn" data-action="prod-toggle" data-id="'+p.id+'">'+(on?"Pausar":"Ativar")+"</button>"+
       '<button class="btn ghost small-btn" data-action="prod-edit" data-id="'+p.id+'">Editar</button>'+
@@ -3202,19 +3287,32 @@ function viewProdutosLoja(){
   return h;
 }
 async function submitProductForm(){
-  var m=me();if(!m||m.role!=="store")return;
+  var m=menuTargetStore();
+  if(!m){toast("Escolha a loja do cardápio primeiro.");return}
+  var adminMode=S.screen==="admin"&&S.adminAuthed;
   var name=fieldVal("pf-name");
   var price=parseMoney(fieldVal("pf-price"));
   if(!name){toast("Dê um nome ao produto.");return}
   if(price<=0){toast("Informe o preço do produto.");return}
   var editing=S.editingProductId?productById(S.editingProductId):null;
+  if(editing&&editing.storeId!==m.id)editing=null;
+  var photoFor=productPhotoForId(m.id,editing?editing.id:null);
+  var ownPhoto=prodState.forId===photoFor;
   var data={storeId:m.id,name:name,desc:fieldVal("pf-desc"),priceCents:price,
-    photoData:prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":"")),
-    available:document.getElementById("pf-available").checked};
+    photoData:(ownPhoto&&prodState.photoRemoved)?""
+      :((ownPhoto&&prodState.photoData)||(editing?editing.photoData||"":"")),
+    available:document.getElementById("pf-available").checked,
+    updatedBy:adminMode?"admin":"loja",
+    updatedByName:adminMode?"Administrador":m.name};
   try{
-    if(editing){await dbUpdate("products",editing.id,data);toast("Produto atualizado. ✅")}
-    else{await dbAdd("products",data);toast("Produto no cardápio! O cliente já pode pedir. 🍔")}
-    clearDraftContext("product:"+(editing?editing.id:"new"));
+    if(editing){await dbUpdate("products",editing.id,data);
+      toast(adminMode?"Produto atualizado no cardápio de "+m.name+". ✅":"Produto atualizado. ✅")}
+    else{
+      data.createdBy=adminMode?"admin":"loja";
+      await dbAdd("products",data);
+      toast(adminMode?"Prato lançado no cardápio de "+m.name+"! O cliente já pode pedir. 🍔"
+                     :"Produto no cardápio! O cliente já pode pedir. 🍔")}
+    clearDraftContext(productDraftContext(m.id,editing?editing.id:null));
     S.editingProductId=null;clearProductPhotoDraft();render();scrollMainTop();
   }catch(e){toast("Não consegui salvar o produto: "+(e.message||e),5200)}
 }
@@ -3342,7 +3440,9 @@ function syncPaymentAlerts(alreadyAlerted){
   }
 }
 function orderItemsText(o){
-  return (o.items||[]).map(function(i){return i.qty+"x "+i.name}).join("\n");
+  return (o.items||[]).map(function(i){
+    return i.qty+"x "+i.name+(i.note?" (obs.: "+i.note+")":"");
+  }).join("\n");
 }
 function orderStatusInfo(o){
   var d=o.deliveryId?deliveryById(o.deliveryId):null;
@@ -3572,11 +3672,13 @@ function pruneCart(notify){
   if(!S.products.length&&S.loading)return false;
   var changed=false,removed=[],priceChanged=[];
   S.cart.prices=S.cart.prices||{};
+  S.cart.notes=S.cart.notes||{};
   Object.keys(S.cart.items).forEach(function(pid){
     var prod=productById(pid);
     if(!prod||prod.available===false||(S.cart.storeId&&prod.storeId!==S.cart.storeId)){
       removed.push(prod?prod.name:"um item");
-      delete S.cart.items[pid];delete S.cart.prices[pid];changed=true;return;
+      delete S.cart.items[pid];delete S.cart.prices[pid];delete S.cart.notes[pid];
+      changed=true;return;
     }
     if(S.cart.prices[pid]==null){S.cart.prices[pid]=prod.priceCents}
     else if(S.cart.prices[pid]!==prod.priceCents){
@@ -3601,8 +3703,27 @@ function cartCount(){
 function cartLines(){
   return Object.keys(S.cart.items||{}).map(function(pid){
     var p=productById(pid);var qty=S.cart.items[pid]||0;
-    return p&&qty>0?{product:p,qty:qty}:null;
+    return p&&qty>0?{product:p,qty:qty,
+      note:(S.cart.notes&&S.cart.notes[pid])||""}:null;
   }).filter(Boolean);
+}
+function cartNote(pid){return (S.cart.notes&&S.cart.notes[pid])||""}
+/* barra do carrinho sempre visível no app do cliente (menos na
+   confirmação, onde o carrinho já está na tela) */
+function custCartBarHtml(){
+  if(cartCount()===0||!S.cart.storeId)return "";
+  if(["lojas","pesquisa","pedidos","loja"].indexOf(S.custView)<0)return "";
+  var store=profileById(S.cart.storeId);
+  if(!store)return "";
+  return '<div class="cart-bar"><div class="btn-row">'+
+    '<button class="btn red big" style="flex:2.4" data-action="go-checkout">'+
+    "🛒 Ver carrinho • "+cartCount()+" item(ns) • "+fmtBRL(cartSubtotalCents())+
+    '<span style="font-weight:700;font-size:14px;display:block">'+esc(store.name)+"</span></button>"+
+    '<button class="btn ghost big" style="flex:1;background:#fff" data-action="cart-clear">Limpar</button>'+
+    "</div></div>";
+}
+function custMainClass(){
+  return cartCount()>0&&S.cart.storeId?"no-nav with-cart-bar":"no-nav";
 }
 function cartSubtotalCents(){
   return cartLines().reduce(function(s,l){return s+l.product.priceCents*l.qty},0);
@@ -3612,6 +3733,59 @@ function qtyHtml(pid,qty){
   return '<span class="qty"><button data-action="cart-dec" data-id="'+pid+'" aria-label="Diminuir">−</button>'+
     '<span class="q-n">'+qty+'</span>'+
     '<button data-action="cart-inc" data-id="'+pid+'" aria-label="Aumentar">+</button></span>';
+}
+/* detalhe do item: quantidade grande, observação do item e adicionar.
+   Se o item já está no carrinho, abre com a quantidade atual e o botão
+   atualiza (quantidade zero tira do carrinho). */
+var prodDetail={id:null,qty:1,wasInCart:false};
+function openProductDetail(id){
+  var p=productById(id);
+  if(!p||p.available===false){toast("Este item não está mais no cardápio.");pruneCart(true);render();return}
+  var store=profileById(p.storeId);
+  if(!store){toast("Esta loja não está mais disponível.");return}
+  var inCart=S.cart.storeId===store.id?cartQty(p.id):0;
+  prodDetail={id:p.id,qty:inCart>0?inCart:1,wasInCart:inCart>0};
+  var aberta=storeOpen(store);
+  var photo=(p.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photoData))
+    ?'<img class="prod-detail-img" src="'+esc(p.photoData)+'" alt="'+esc(p.name)+'">'
+    :'<div class="prod-detail-ph" aria-hidden="true">'+
+      esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
+  var h=photo+
+    '<h2 style="font-size:24px;margin-top:14px">'+esc(p.name)+"</h2>"+
+    '<p class="small">'+esc(store.name)+(store.bairro?" • "+esc(store.bairro):"")+"</p>"+
+    (p.desc?"<p>"+esc(p.desc)+"</p>":"")+
+    '<div class="money" style="color:var(--green);font-size:22px">'+fmtBRL(p.priceCents)+"</div>";
+  if(!aberta){
+    h+='<div class="warnbox mt">A loja está fechada agora. Quando ela abrir, você adiciona este item aqui.</div>'+
+       '<button class="btn ghost big" data-action="close-sheet">Voltar ao cardápio</button>';
+  }else{
+    h+='<label class="fl" for="pd-note">Observação deste item</label>'+
+       '<input type="text" id="pd-note" maxlength="120" value="'+esc(inCart?cartNote(p.id):"")+
+       '" placeholder="Ex.: sem cebola, bem passado, sem gelo…">'+
+       '<div class="row mt" style="justify-content:space-between">'+
+       '<strong>Quantidade</strong>'+
+       '<span class="pd-stepper">'+
+       '<button type="button" data-action="pd-dec" aria-label="Diminuir quantidade">−</button>'+
+       '<span class="q-n" id="pd-qty">'+prodDetail.qty+"</span>"+
+       '<button type="button" data-action="pd-inc" aria-label="Aumentar quantidade">+</button>'+
+       "</span></div>"+
+       '<button type="button" class="btn red big mt" id="pd-add" data-action="pd-add" data-id="'+p.id+'"></button>'+
+       '<button type="button" class="btn ghost big mt" data-action="close-sheet">Continuar vendo o cardápio</button>';
+  }
+  openSheet(h,"product-detail",p.id);
+  updateProdDetailDom();
+}
+function updateProdDetailDom(){
+  var p=productById(prodDetail.id);if(!p)return;
+  var q=document.getElementById("pd-qty");
+  if(q)q.textContent=prodDetail.qty;
+  var btn=document.getElementById("pd-add");
+  if(btn){
+    btn.textContent=prodDetail.qty<=0
+      ?"Tirar do carrinho"
+      :(prodDetail.wasInCart?"Atualizar carrinho • ":"Adicionar ao carrinho • ")+
+        fmtBRL(p.priceCents*prodDetail.qty);
+  }
 }
 function viewCliente(){
   var h=topbar("Pedir das lojas de Imperatriz-MA");
@@ -3623,6 +3797,7 @@ function viewCliente(){
   else if(S.custView==="pedidos")h+=viewCustPedidos();
   else if(S.custView==="pesquisa")h+=viewCustPesquisa();
   else{S.custView="lojas";h+=viewCustLojas()}
+  h+=custCartBarHtml();
   return h;
 }
 function custBackBtn(action,label){
@@ -3661,11 +3836,17 @@ function custCarouselHtml(){
       ?'<img class="car-img" src="'+esc(p.photoData)+'" alt="'+esc(p.name)+'">'
       :'<div class="car-img-ph" aria-hidden="true">'+
         esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
-    return '<button class="car-card" data-action="cust-open-product" data-id="'+p.id+
+    var qty=S.cart.storeId===store.id?cartQty(p.id):0;
+    return '<div class="car-card">'+
+      '<button type="button" class="car-main" data-action="cust-open-product" data-id="'+p.id+
       '" data-store="'+store.id+'">'+photo+
       '<span class="car-body"><strong>'+esc(p.name)+"</strong>"+
       '<span class="car-store">'+esc(store.name)+(storeOpen(store)?"":" • fechada agora")+"</span>"+
-      '<span class="car-price">'+fmtBRL(p.priceCents)+"</span></span></button>";
+      '<span class="car-price">'+fmtBRL(p.priceCents)+"</span></span></button>"+
+      '<div class="car-actions">'+
+      (storeOpen(store)?qtyHtml(p.id,qty)
+                       :'<span class="chip red">Fechada agora</span>')+
+      "</div></div>";
   }).join("");
   return h+"</div>";
 }
@@ -3725,21 +3906,25 @@ function custSearchResultsHtml(qRaw){
   if(prodList.length){
     h+="<h2>Produtos</h2>"+prodList.map(function(it){
       var p=it.p,store=it.store;
-      return '<button class="prod-row" data-action="cust-open-product" data-id="'+p.id+
+      var qty=S.cart.storeId===store.id?cartQty(p.id):0;
+      return '<div class="prod-row">'+
+        '<button type="button" class="prod-main" data-action="cust-open-product" data-id="'+p.id+
         '" data-store="'+store.id+'">'+prodThumb(p)+
         '<span class="grow"><strong style="font-size:16.5px">'+esc(p.name)+"</strong>"+
         (p.desc?'<span class="small" style="display:block">'+esc(p.desc)+"</span>":"")+
         '<span class="small" style="display:block">🏪 '+esc(store.name)+
         (storeOpen(store)?"":" • fechada agora")+"</span>"+
         '<span class="money" style="color:var(--green);font-size:17px;display:block;margin-top:3px">'+
-        fmtBRL(p.priceCents)+"</span></span>"+
-        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+        fmtBRL(p.priceCents)+"</span></span></button>"+
+        (storeOpen(store)?qtyHtml(p.id,qty)
+                         :'<span class="chip red">Fechada</span>')+
+        "</div>";
     }).join("");
   }
   return h;
 }
 function viewCustPesquisa(){
-  var h='<main class="no-nav">';
+  var h='<main class="'+custMainClass()+'">';
   h+=custTabsHtml("pesquisa");
   h+="<h1>Pesquisar</h1>"+
      '<p class="small mb">Busque pelo nome do produto ou pelo nome da loja.</p>'+
@@ -3763,7 +3948,7 @@ function viewCustLojas(){
     if(ap!==bp)return ap-bp;
     return String(a.name).localeCompare(String(b.name));
   });
-  var h='<main class="no-nav">';
+  var h='<main class="'+custMainClass()+'">';
   h+='<div class="hero"><div class="hero-txt"><h1>Peça agora</h1>'+
      "<p>Escolha uma loja da cidade, monte o pedido e receba em casa.</p></div>"+
      '<img src="'+LOGO+'" alt=""></div>';
@@ -3838,7 +4023,7 @@ function viewCustLoja(){
   var store=profileById(S.custStoreId);
   var prods=storeProducts(store.id,true);
   var aberta=storeOpen(store);
-  var h='<main class="no-nav" style="padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))">';
+  var h='<main class="'+custMainClass()+'">';
   h+=custBackBtn("cust-back-lojas","Todas as lojas");
   h+='<div class="row"><span class="avatar store" style="width:56px;height:56px;font-size:22px">'+
      esc(initials(store.name))+"</span>"+
@@ -3854,24 +4039,25 @@ function viewCustLoja(){
   if(!prods.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Esta loja ainda não montou o cardápio. Volte em breve!</p></div>';
+  else
+    h+='<p class="small mb">Toque num item para ver os detalhes e escrever uma observação '+
+       '(ex.: “sem cebola”), ou use os botões <strong>+</strong> e <strong>−</strong> direto na lista. '+
+       'Pode adicionar quantos itens quiser.</p>';
   h+=prods.map(function(p){
     var qty=S.cart.storeId===store.id?cartQty(p.id):0;
+    var note=qty?cartNote(p.id):"";
     return '<div class="prod-row'+(S.custHighlightId===p.id?" destaque":"")+
-      '" id="prod-'+p.id+'">'+prodThumb(p)+
-      '<div class="grow"><strong style="font-size:16.5px">'+esc(p.name)+"</strong>"+
-      (p.desc?'<div class="small">'+esc(p.desc)+"</div>":"")+
-      '<div class="row" style="margin-top:7px"><span class="money grow" style="color:var(--green);font-size:17.5px">'+
-      fmtBRL(p.priceCents)+"</span>"+
-      (aberta?qtyHtml(p.id,qty):"")+"</div></div></div>";
+      '" id="prod-'+p.id+'">'+
+      '<button type="button" class="prod-main" data-action="cust-product-detail" data-id="'+p.id+
+      '" aria-label="Ver detalhes de '+esc(p.name)+'">'+prodThumb(p)+
+      '<span class="grow"><strong style="font-size:16.5px">'+esc(p.name)+"</strong>"+
+      (p.desc?'<span class="small" style="display:block">'+esc(p.desc)+"</span>":"")+
+      (note?'<span class="small" style="display:block;color:var(--red-dark);font-weight:700">📝 '+esc(note)+"</span>":"")+
+      '<span class="money" style="color:var(--green);font-size:17.5px;display:block;margin-top:4px">'+
+      fmtBRL(p.priceCents)+"</span></span></button>"+
+      (aberta?qtyHtml(p.id,qty):"")+"</div>";
   }).join("");
   h+="</main>";
-  if(aberta&&S.cart.storeId===store.id&&cartCount()>0){
-    h+='<div class="cart-bar"><div class="btn-row">'+
-       '<button class="btn red big" style="flex:2.4" data-action="go-checkout">'+
-       "Ver carrinho • "+cartCount()+" item(ns) • "+fmtBRL(cartSubtotalCents())+"</button>"+
-       '<button class="btn ghost big" style="flex:1;background:#fff" data-action="cart-clear">Limpar</button>'+
-       "</div></div>";
-  }
   return h;
 }
 var custFee={km:null,feeCents:null,source:"",seq:0,timer:null,lat:null,lng:null,key:""};
@@ -3907,14 +4093,23 @@ function viewCustCheckout(){
        '<button class="btn red big mt" data-action="cust-back-loja">Voltar ao cardápio</button></div></main>';
     return h;
   }
-  h+='<div class="card"><h2>Seu pedido</h2>'+lines.map(function(l){
-    return '<div class="row" style="padding:8px 0;border-bottom:1px dashed var(--line)">'+
-      '<div class="grow"><strong>'+esc(l.product.name)+"</strong><br>"+
+  h+='<div class="card"><h2>Seu pedido ('+cartCount()+' item(ns))</h2>'+lines.map(function(l){
+    return '<div style="padding:10px 0;border-bottom:1px dashed var(--line)">'+
+      '<div class="row"><div class="grow"><strong>'+esc(l.product.name)+"</strong><br>"+
       '<span class="small">'+fmtBRL(l.product.priceCents)+" cada</span></div>"+
       qtyHtml(l.product.id,l.qty)+
-      '<span class="money" style="min-width:78px;text-align:right">'+
-      fmtBRL(l.product.priceCents*l.qty)+"</span></div>";
+      '<span class="money" style="min-width:72px;text-align:right">'+
+      fmtBRL(l.product.priceCents*l.qty)+"</span>"+
+      '<button type="button" class="remove-btn" data-action="cart-remove" data-id="'+l.product.id+
+      '" aria-label="Remover '+esc(l.product.name)+' do carrinho">✕</button></div>'+
+      '<input type="text" class="cart-note" id="cart-note-'+l.product.id+'" maxlength="120" '+
+      'data-cart-note="'+l.product.id+'" value="'+esc(l.note)+
+      '" placeholder="Observação deste item (ex.: sem cebola)" '+
+      'aria-label="Observação de '+esc(l.product.name)+'"></div>';
   }).join("")+
+    '<button type="button" class="btn amber big mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
+    '<p class="hint center">Volta ao cardápio da '+esc(store.name)+' sem perder o carrinho nem o que você já preencheu. '+
+    'O total, a taxa de entrega e o valor do Pix recalculam na hora.</p>'+
     '<button type="button" class="btn ghost small-btn mt" data-action="cart-clear">Limpar carrinho</button></div>';
   h+='<form id="checkout-form"><div class="card"><h2>Entregar para</h2>'+
     '<label class="fl" for="co-name">Seu nome *</label>'+
@@ -3961,6 +4156,7 @@ function viewCustCheckout(){
        (store.whatsapp?'<a class="btn green big" target="_blank" rel="noopener" href="'+
          waLink(store.whatsapp,"Olá, "+store.name+"! Quero fazer um pedido pelo Vapt-vupt. Qual é a chave Pix para eu pagar?")+
          '">Pedir a chave Pix no WhatsApp</a>':""))+
+    '<button type="button" class="btn ghost big mt" data-action="cust-back-loja">➕ Adicionar mais itens antes de enviar</button>'+
     '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button>'+
     '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p></div>'+
     "</form></main>";
@@ -3988,10 +4184,21 @@ function updateCheckoutTotals(){
     var proof=getStagedProof("co-checkout-proof");
     if(proof&&proof.totalCents==null){proof.totalCents=total;proof.storeId=S.custStoreId;persistCheckoutProof()}
     var proofOk=!!proof&&proof.totalCents===total;
-    if(warn)warn.innerHTML=(proof&&!proofOk)
-      ?'<div class="warnbox mt">⚠️ O total mudou para '+fmtBRL(total)+' depois que você anexou o comprovante. '+
-       'Confira o valor pago: se pagou outro valor, fale com a loja no WhatsApp ou pague a diferença e anexe o comprovante novo.</div>'
-      :"";
+    if(warn){
+      if(proof&&!proofOk&&proof.totalCents!=null&&total>proof.totalCents){
+        var diff=total-proof.totalCents;
+        warn.innerHTML='<div class="warnbox mt">⚠️ Você adicionou itens e o total subiu de '+
+          fmtBRL(proof.totalCents)+' para <strong>'+fmtBRL(total)+'</strong>. '+
+          'Se <strong>ainda não pagou</strong>, pague o novo total e troque o comprovante. '+
+          'Se <strong>já pagou</strong> '+fmtBRL(proof.totalCents)+', pague só a diferença de <strong>'+
+          fmtBRL(diff)+'</strong> na mesma chave Pix e <strong>troque o comprovante</strong> pelo da diferença — '+
+          'e avise a loja no WhatsApp que foram dois Pix. O botão Enviar pedido libera com o comprovante novo.</div>';
+      }else if(proof&&!proofOk){
+        warn.innerHTML='<div class="warnbox mt">⚠️ O total mudou para '+fmtBRL(total)+
+          ' depois que você anexou o comprovante. Confira o valor pago: se pagou outro valor, '+
+          'fale com a loja no WhatsApp ou pague a diferença e troque o comprovante pelo novo.</div>';
+      }else warn.innerHTML="";
+    }
     if(btn)btn.disabled=!(store&&store.pixKey&&proofOk);
     if(hint)hint.textContent=proofOk
       ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confirma o pagamento e libera seu pedido."
@@ -4079,7 +4286,10 @@ async function submitCustomerOrder(){
   if(lines.length<allLines.length){
     toast("Um item do carrinho acabou na loja e foi retirado. Confira o pedido e envie de novo.",6000);
     var keep={};lines.forEach(function(l){keep[l.product.id]=l.qty});
-    S.cart.items=keep;saveCart();render();return;
+    S.cart.items=keep;
+    Object.keys(S.cart.notes||{}).forEach(function(pid){
+      if(!keep[pid])delete S.cart.notes[pid]});
+    saveCart();render();return;
   }
   if(custFee.feeCents==null||custFee.key!==custFeeKey()){
     invalidateCustFee();
@@ -4110,7 +4320,7 @@ async function submitCustomerOrder(){
     lat:!isNaN(lat)?lat:(custFee.lat!=null?custFee.lat:null),
     lng:!isNaN(lng)?lng:(custFee.lng!=null?custFee.lng:null),
     items:lines.map(function(l){return {productId:l.product.id,name:l.product.name,
-      priceCents:l.product.priceCents,qty:l.qty}}),
+      priceCents:l.product.priceCents,qty:l.qty,note:l.note||""}}),
     notes:fieldVal("co-notes"),
     subtotalCents:subtotal,deliveryFeeCents:custFee.feeCents,
     totalCents:totalCents,km:custFee.km,
@@ -4129,7 +4339,7 @@ async function submitCustomerOrder(){
     saveCustomerData({name:name,phone:fmtPhone(phone),address:address,bairro:bairro,
       reference:data.reference,locationUrl:data.locationUrl,lat:data.lat,lng:data.lng,notes:""});
     var ids=myOrderIds();ids.unshift(id);lsSet("vv_my_orders",ids.slice(0,30));
-    S.cart={storeId:null,items:{},prices:{}};saveCart();
+    S.cart={storeId:null,items:{},prices:{},notes:{}};saveCart();
     clearStagedProof("co-checkout-proof");
     S.custOrderId=id;S.custView="acompanhar";render();scrollMainTop();
     toast("Pagamento enviado! Aguardando "+store.name+" confirmar para liberar seu pedido. 💰",6500);
@@ -4229,6 +4439,24 @@ function viewCustAcompanhar(){
     }
     h+="</div>";
   }
+  /* pedido já enviado e pagamento em conferência: incluir item aqui
+     mexeria no total já pago, então o caminho seguro é combinar com
+     a loja antes da confirmação (ela cobra só a diferença) */
+  if(info.step===0&&!o.paymentConfirmedAt&&
+     (o.status==="aguardando_pagamento"||o.status==="aguardando_loja")){
+    h+='<div class="card"><h2>Quer adicionar mais alguma coisa?</h2>'+
+       '<p class="small">Seu pedido já foi enviado e o pagamento está em conferência. '+
+       'Para incluir mais itens <strong>antes de a loja confirmar</strong>, fale com ela no WhatsApp: '+
+       'ela inclui no mesmo pedido e você paga só a diferença no Pix. '+
+       'Depois da confirmação, um item novo vira um pedido novo.</p>'+
+       (store&&store.whatsapp
+         ?'<a class="btn green big" target="_blank" rel="noopener" href="'+
+          waLink(store.whatsapp,"Olá, "+store.name+"! Fiz um pedido pelo Vapt-vupt ("+
+            fmtBRL(o.totalCents)+") e quero adicionar mais itens antes da confirmação. Pode incluir e me dizer a diferença para eu pagar no Pix?")+
+          '">Pedir para adicionar itens no WhatsApp</a>'
+         :'<p class="small">Combine direto com a loja para incluir o item e pagar a diferença.</p>')+
+       "</div>";
+  }
   if(store&&store.whatsapp)
     h+='<a class="btn green big mb" target="_blank" rel="noopener" href="'+
        waLink(store.whatsapp,"Olá, "+store.name+"! Fiz um pedido pelo Vapt-vupt ("+fmtBRL(o.totalCents)+").")+
@@ -4245,7 +4473,7 @@ function viewCustPedidos(){
     .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
   var encs=myEncomendaIds().map(deliveryById).filter(Boolean)
     .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
-  var h='<main class="no-nav">';
+  var h='<main class="'+custMainClass()+'">';
   h+=custBackBtn("cust-back-lojas","Voltar às lojas");
   h+="<h1>Meus pedidos e encomendas</h1>";
   if(!orders.length&&!encs.length)
@@ -5898,8 +6126,8 @@ function viewPerfil(){
 /* ================= administrador: painel ================= */
 function viewAdmin(){
   if(!S.adminAuthed){S.screen="admin-login";return viewAdminLogin()}
-  var tabs=[["painel","Painel"],["cadastros","Cadastros"],["taxas","Taxas"],
-            ["entregas","Entregas"],["cobranca","Cobrança"],["suporte","Suporte"]];
+  var tabs=[["painel","Painel"],["cadastros","Cadastros"],["cardapios","🍔 Cardápios"],
+            ["taxas","Taxas"],["entregas","Entregas"],["cobranca","Cobrança"],["suporte","Suporte"]];
   var h=topbar("Painel do administrador")+'<main class="no-nav">';
   h+="<h1>Administrador</h1>"+
      '<div class="seg" style="flex-wrap:wrap">'+tabs.map(function(t){
@@ -5907,6 +6135,7 @@ function viewAdmin(){
          '" style="flex:1 1 30%">'+t[1]+"</button>"}).join("")+"</div>";
   if(S.adminTab==="painel")h+=viewAdminPainel();
   else if(S.adminTab==="cadastros")h+=viewAdminCadastros();
+  else if(S.adminTab==="cardapios")h+=viewAdminCardapios();
   else if(S.adminTab==="taxas")h+=viewAdminTaxas();
   else if(S.adminTab==="entregas")h+=viewAdminEntregas();
   else if(S.adminTab==="cobranca")h+=viewAdminCobranca();
@@ -5995,6 +6224,7 @@ function viewAdminCadastros(){
       "<br>Senha do perfil: "+(hasPassword(p)?"🔒 criada":"⚠️ ainda não criada")+"</span></div></div>"+
       '<div class="btn-row mt">'+
       (p.whatsapp?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
+      (p.role==="store"?'<button class="btn amber small-btn" data-action="admin-open-menu" data-id="'+p.id+'">🍔 Cardápio</button>':"")+
       '<button class="btn ghost small-btn" data-action="admin-edit-profile" data-id="'+p.id+'">Editar</button>'+
       (hasPassword(p)?'<button class="btn ghost small-btn" data-action="admin-reset-password" data-id="'+p.id+'">Redefinir senha</button>':"")+
       '<button class="btn ghost small-btn" data-action="admin-delete-profile" data-id="'+p.id+'">Excluir</button>'+
@@ -6017,6 +6247,40 @@ function viewAdminCadastros(){
     (couriers().length?couriers().map(row).join(""):'<p class="muted">Nenhum entregador cadastrado.</p>')+
     "<h2>Clientes ("+clientes.length+")</h2>"+
     (clientes.length?custHtml:'<p class="muted">Nenhum cliente salvo ainda (clientes das lojas e do app aparecem aqui).</p>');
+}
+/* administrador gerencia o cardápio de qualquer loja: escolhe a loja
+   e usa a mesma tela da loja (lançar, editar, pausar, excluir e
+   preço rápido na lista) */
+function viewAdminCardapios(){
+  var list=stores().slice().sort(function(a,b){
+    return String(a.name).localeCompare(String(b.name))});
+  var h="<h2>Cardápios das lojas</h2>"+
+    '<p class="small mb">Escolha a loja para lançar pratos novos, editar nome, descrição, '+
+    'foto e preço, pausar ou excluir itens. A mudança aparece na hora no app do cliente '+
+    '(lista, busca e destaques) e no app da loja.</p>';
+  if(!list.length)
+    return h+'<p class="muted">Nenhuma loja cadastrada ainda. Cadastre a loja em Cadastros e o cardápio dela aparece aqui.</p>';
+  var selected=profileById(S.adminMenuStoreId);
+  if(!selected||selected.role!=="store"){
+    selected=list[0];S.adminMenuStoreId=selected.id;
+  }
+  h+=list.map(function(store){
+    var prods=storeProducts(store.id);
+    var ativos=prods.filter(function(p){return p.available!==false}).length;
+    var on=store.id===selected.id;
+    return '<button class="store-card'+(on?" new-order":"")+'" data-action="admin-menu-store" data-id="'+store.id+'">'+
+      '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
+      '<span class="grow"><strong style="font-size:17px">'+esc(store.name)+"</strong><br>"+
+      '<span class="small">'+esc(store.storeType||"Loja")+
+      (store.bairro?" • "+esc(store.bairro):"")+"</span><br>"+
+      '<span class="chip '+(storeOpen(store)?"green":"red")+'" style="margin-top:5px">'+
+      (storeOpen(store)?"Aberta":"Fechada agora")+"</span> "+
+      '<span class="chip" style="margin-top:5px">'+ativos+" de "+prods.length+" item(ns) ativo(s)</span>"+
+      (on?' <span class="chip dark" style="margin-top:5px">Editando esta loja</span>':"")+
+      '</span><span style="font-size:22px;color:var(--muted)">›</span></button>';
+  }).join("");
+  h+=viewProdutosLoja(selected,true);
+  return h;
 }
 function viewAdminTaxas(){
   var s=S.settings;
@@ -6954,6 +7218,20 @@ async function doActionInner(action,el){
       case "admin-delivery-filter": S.adminDeliveryFilter=el.getAttribute("data-f");render();break;
       case "admin-tab": S.adminTab=el.getAttribute("data-tab");render();
         if(S.adminTab==="taxas"&&PUSH.adminCount==null)fetchPushCount().then(render);break;
+      case "admin-menu-store": case "admin-open-menu": {
+        if(!S.adminAuthed)break;
+        var menuStore=profileById(id);
+        if(!menuStore||menuStore.role!=="store")break;
+        if(S.adminMenuStoreId!==id){
+          S.adminMenuStoreId=id;
+          var edMenu=S.editingProductId?productById(S.editingProductId):null;
+          if(edMenu&&edMenu.storeId!==id){
+            S.editingProductId=null;clearProductPhotoDraft();
+          }
+        }
+        S.adminTab="cardapios";render();
+        if(action==="admin-open-menu")scrollMainTop();
+        break}
       case "enter-profile":
         if(S.authedId===id){enterProfile(id)}
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
@@ -7031,9 +7309,11 @@ async function doActionInner(action,el){
         lsSet("vv_encomenda_draft",{senderName:encKeep.senderName||"",
           senderPhone:encKeep.senderPhone||""});
         render();toast("Rascunho da encomenda descartado.");break}
-      case "prod-clear-draft":
-        clearDraftContext("product:new");clearProductPhotoDraft();
-        render();toast("Rascunho do produto limpo.");break;
+      case "prod-clear-draft": {
+        var clearStore=menuTargetStore();
+        clearDraftContext(productDraftContext(clearStore?clearStore.id:null,null));
+        clearProductPhotoDraft();
+        render();toast("Rascunho do produto limpo.");break}
       case "payer": {
         var inp=document.getElementById("c-payer");if(inp)inp.value=el.getAttribute("data-payer");
         $$("#c-payer-seg button").forEach(function(b){
@@ -7483,33 +7763,63 @@ async function doActionInner(action,el){
           if(S.authedId===id){S.authedId=null;lsDel("vv_session")}
           render();toast("Senha apagada. A próxima entrada em "+pr.name+" pede para criar uma nova. 🔒",5600);
         }break}
-      /* --- cardápio salvo da loja --- */
+      /* --- cardápio salvo: loja no seu, administrador em qualquer loja --- */
       case "prod-edit": {
-        var pe=productById(id);if(!pe)break;
+        var pe=productById(id);
+        if(!pe||!canManageProduct(pe))break;
+        if(S.screen==="admin"&&S.adminAuthed)S.adminMenuStoreId=pe.storeId;
         S.editingProductId=id;
         if(prodState.forId!==id){
           prodState.forId=id;prodState.photoData=pe.photoData||"";
           prodState.photoRemoved=false;persistPhotoDrafts();
         }
         render();scrollMainTop();break}
-      case "prod-cancel-edit":
-        clearDraftContext("product:"+S.editingProductId);S.editingProductId=null;clearProductPhotoDraft();render();break;
+      case "prod-cancel-edit": {
+        var cancelStore=menuTargetStore();
+        clearDraftContext(productDraftContext(cancelStore?cancelStore.id:null,S.editingProductId));
+        S.editingProductId=null;clearProductPhotoDraft();render();break}
       case "prod-remove-photo": {
-        prodState.forId=S.editingProductId||"new";
+        var rmStore=menuTargetStore();
+        prodState.forId=productPhotoForId(rmStore?rmStore.id:null,S.editingProductId);
         prodState.photoData="";prodState.photoRemoved=true;persistPhotoDrafts();
         var pv=document.getElementById("pf-photo-preview");if(pv)pv.innerHTML="";
         var pf2=document.getElementById("pf-photo");if(pf2)pf2.value="";
         var pf3=document.getElementById("pf-photo-cam");if(pf3)pf3.value="";
         toast("Foto removida.");break}
       case "prod-toggle": {
-        var pt=productById(id);if(!pt)break;
-        await dbUpdate("products",id,{available:pt.available===false});
+        var pt=productById(id);
+        if(!pt||!canManageProduct(pt))break;
+        var ptAdmin=S.screen==="admin"&&S.adminAuthed;
+        await dbUpdate("products",id,{available:pt.available===false,
+          updatedBy:ptAdmin?"admin":"loja",
+          updatedByName:ptAdmin?"Administrador":(profileById(pt.storeId)||{}).name||""});
         render();toast(pt.available===false?"Produto ativado no cardápio. ✅":"Produto pausado: sumiu do app do cliente.");break}
+      case "prod-quick-price": {
+        var pq=productById(id);
+        if(!pq||!canManageProduct(pq))break;
+        var qpEl=document.getElementById("qp-"+id);
+        var newPrice=parseMoney(qpEl?qpEl.value:"");
+        if(newPrice<=0){toast("Informe um preço válido para "+pq.name+".");break}
+        if(newPrice===pq.priceCents){toast("O preço de "+pq.name+" já é "+fmtBRL(newPrice)+".");break}
+        var pqAdmin=S.screen==="admin"&&S.adminAuthed;
+        await dbUpdate("products",id,{priceCents:newPrice,
+          updatedBy:pqAdmin?"admin":"loja",
+          updatedByName:pqAdmin?"Administrador":(profileById(pq.storeId)||{}).name||""});
+        render();
+        toast("💰 Preço de "+pq.name+" atualizado: "+fmtBRL(pq.priceCents)+" → "+fmtBRL(newPrice)+
+          ". Já vale no app do cliente. ✅",5600);
+        break}
       case "prod-delete": {
         var pd=productById(id);
-        if(pd&&await confirmBox("Excluir "+pd.name+" do cardápio?")){
+        if(!pd||!canManageProduct(pd))break;
+        var pdStore=profileById(pd.storeId);
+        if(await confirmBox("Excluir "+pd.name+" do cardápio"+
+            (S.screen==="admin"&&pdStore?" de "+pdStore.name:"")+
+            "? Pedidos já feitos não mudam.")){
           await dbDelete("products",id);
-          if(S.editingProductId===id){clearDraftContext("product:"+id);S.editingProductId=null;clearProductPhotoDraft()}
+          if(S.editingProductId===id){
+            clearDraftContext(productDraftContext(pd.storeId,id));
+            S.editingProductId=null;clearProductPhotoDraft()}
           render();toast("Produto excluído.");
         }break}
       /* --- pedidos do app na loja --- */
@@ -7589,12 +7899,50 @@ async function doActionInner(action,el){
         S.custView="pedidos";render();scrollMainTop();break;
       case "cust-track":
         S.custOrderId=id;S.custView="acompanhar";render();scrollMainTop();break;
+      case "cust-product-detail":
+        openProductDetail(id);break;
+      case "pd-inc":
+        prodDetail.qty=Math.min(99,prodDetail.qty+1);updateProdDetailDom();break;
+      case "pd-dec":
+        prodDetail.qty=Math.max(prodDetail.wasInCart?0:1,prodDetail.qty-1);
+        updateProdDetailDom();break;
+      case "pd-add": {
+        var pDet=productById(id);if(!pDet)break;
+        if(pDet.available===false){toast("Este item acabou na loja agora.");closeSheet();pruneCart(true);render();break}
+        var detStore=profileById(pDet.storeId);
+        if(!detStore||!storeOpen(detStore)){toast("A loja fechou agora.");closeSheet();render();break}
+        var detNote=fieldVal("pd-note").trim().slice(0,120);
+        if(S.cart.storeId&&S.cart.storeId!==pDet.storeId&&cartCount()>0){
+          if(!(await confirmBox("Seu carrinho tem itens de outra loja. Esvaziar e começar nesta loja?"))){
+            var noteBack=document.getElementById("pd-note");
+            if(noteBack)noteBack.value=detNote;
+            updateProdDetailDom();break;
+          }
+          S.cart={storeId:pDet.storeId,items:{},prices:{},notes:{}};
+        }
+        S.cart.storeId=pDet.storeId;
+        S.cart.items=S.cart.items||{};S.cart.prices=S.cart.prices||{};
+        S.cart.notes=S.cart.notes||{};
+        if(prodDetail.qty<=0){
+          delete S.cart.items[id];delete S.cart.prices[id];delete S.cart.notes[id];
+          if(cartCount()===0)S.cart.storeId=null;
+          saveCart();closeSheet();render();
+          toast(pDet.name+" saiu do carrinho.");
+        }else{
+          S.cart.items[id]=prodDetail.qty;
+          S.cart.prices[id]=pDet.priceCents;
+          if(detNote)S.cart.notes[id]=detNote;else delete S.cart.notes[id];
+          saveCart();closeSheet();render();
+          toast("🛒 "+prodDetail.qty+"x "+pDet.name+" no carrinho • "+fmtBRL(cartSubtotalCents())+
+            ". Continue adicionando ou toque em Ver carrinho.",5200);
+        }
+        break}
       case "cart-add": case "cart-inc": {
         var pAdd=productById(id);if(!pAdd)break;
         if(pAdd.available===false){toast("Este item acabou na loja agora.");pruneCart(true);render();break}
         if(S.cart.storeId&&S.cart.storeId!==pAdd.storeId&&cartCount()>0){
           if(!(await confirmBox("Seu carrinho tem itens de outra loja. Esvaziar e começar nesta loja?")))break;
-          S.cart={storeId:pAdd.storeId,items:{},prices:{}};
+          S.cart={storeId:pAdd.storeId,items:{},prices:{},notes:{}};
         }
         S.cart.storeId=pAdd.storeId;
         S.cart.items=S.cart.items||{};S.cart.prices=S.cart.prices||{};
@@ -7602,7 +7950,7 @@ async function doActionInner(action,el){
         S.cart.prices[id]=pAdd.priceCents;
         saveCart();render();break}
       case "cart-clear": {
-        S.cart={storeId:null,items:{},prices:{}};saveCart();
+        S.cart={storeId:null,items:{},prices:{},notes:{}};saveCart();
         var sharedCk=getStagedProof("co-checkout-proof");
         if(sharedCk&&sharedCk.shared){
           sharedCk.storeId=null;sharedCk.totalCents=null;
@@ -7614,12 +7962,24 @@ async function doActionInner(action,el){
         var q=cartQty(id)-1;
         if(q<=0)delete S.cart.items[id];else S.cart.items[id]=q;
         if(q<=0&&S.cart.prices)delete S.cart.prices[id];
+        if(q<=0&&S.cart.notes)delete S.cart.notes[id];
         if(cartCount()===0)S.cart.storeId=null;
         saveCart();render();
         if(S.custView==="checkout"&&cartCount()>0)scheduleCustFee();
         break}
+      case "cart-remove": {
+        var pRem=productById(id);
+        if(S.cart.items)delete S.cart.items[id];
+        if(S.cart.prices)delete S.cart.prices[id];
+        if(S.cart.notes)delete S.cart.notes[id];
+        if(cartCount()===0)S.cart.storeId=null;
+        saveCart();render();
+        if(S.custView==="checkout"&&cartCount()>0)scheduleCustFee();
+        toast((pRem?pRem.name:"Item")+" removido do carrinho.");
+        break}
       case "go-checkout":
         if(cartCount()===0){toast("Seu carrinho está vazio.");break}
+        if(S.cart.storeId)S.custStoreId=S.cart.storeId;
         custFee={km:null,feeCents:null,source:"",seq:custFee.seq,timer:null,lat:null,lng:null,key:""};
         S.custView="checkout";render();scrollMainTop();break;
       case "cust-use-location":
@@ -7846,7 +8206,9 @@ function afterRender(){
       var f=pfPhoto.files[0];pfPhoto.value="";if(!f)return;
       try{
         prodState.photoData=await compressImageFile(f,560,0.72);prodState.photoRemoved=false;
-        prodState.forId=S.editingProductId||"new";persistPhotoDrafts();
+        var photoStore=menuTargetStore();
+        prodState.forId=productPhotoForId(photoStore?photoStore.id:null,S.editingProductId);
+        persistPhotoDrafts();
         var pv=document.getElementById("pf-photo-preview");
         if(pv)pv.innerHTML='<img class="prod-thumb" style="width:110px;height:110px" src="'+
           prodState.photoData+'" alt="Foto do produto"> '+
@@ -7856,6 +8218,17 @@ function afterRender(){
     });
     pfPhoto.addEventListener("cancel",function(){
       toast("Sem foto por enquanto. Toque em “Tirar foto” de novo ou escolha da galeria.",4200);
+    });
+  });
+  /* observação de cada item do carrinho: salva na hora no carrinho */
+  $$("[data-cart-note]").forEach(function(noteEl){
+    if(noteEl._bound)return;noteEl._bound=true;
+    noteEl.addEventListener("input",function(){
+      S.cart.notes=S.cart.notes||{};
+      var pid=noteEl.getAttribute("data-cart-note");
+      var v=noteEl.value.trim().slice(0,120);
+      if(v)S.cart.notes[pid]=v;else delete S.cart.notes[pid];
+      saveCart();
     });
   });
   var coForm=document.getElementById("checkout-form");
@@ -8239,6 +8612,7 @@ function navSnapshot(){
     v:1,screen:S.screen,entryRole:S.entryRole||null,
     tab:S.tab,storeSub:S.storeSub,finSub:S.finSub,finFilter:S.finFilter,
     pedidosFilter:S.pedidosFilter,adminTab:S.adminTab,
+    adminMenuStoreId:S.adminMenuStoreId||null,
     adminDeliveryFilter:S.adminDeliveryFilter,
     custView:S.custView,custStoreId:S.custStoreId||null,
     custOrderId:S.custOrderId||null,custDeliveryId:S.custDeliveryId||null,
@@ -8306,7 +8680,9 @@ function navApplySnapshot(snap){
   S.finSub=snap.finSub==="acerto"?"acerto":"resumo";
   S.finFilter=snap.finFilter||S.finFilter;
   S.pedidosFilter=["ativos","hoje","todos"].indexOf(snap.pedidosFilter)>=0?snap.pedidosFilter:"ativos";
-  S.adminTab=["painel","cadastros","taxas","entregas","cobranca","suporte"].indexOf(snap.adminTab)>=0?snap.adminTab:"painel";
+  S.adminTab=["painel","cadastros","cardapios","taxas","entregas","cobranca","suporte"].indexOf(snap.adminTab)>=0?snap.adminTab:"painel";
+  S.adminMenuStoreId=snap.adminMenuStoreId||null;
+  if(S.adminMenuStoreId&&!profileById(S.adminMenuStoreId))S.adminMenuStoreId=null;
   S.adminDeliveryFilter=snap.adminDeliveryFilter||"todos";
   S.custView=snap.custView||"lojas";
   S.custStoreId=snap.custStoreId||null;
@@ -8564,8 +8940,10 @@ function draftContextOf(el){
   if(form){
     if(form.id==="register-form")
       return "register:"+(S.editingProfileId||("new-"+S.registerRole));
-    if(form.id==="product-form")
-      return "product:"+(S.editingProductId||"new");
+    if(form.id==="product-form"){
+      var pStore=typeof menuTargetStore==="function"?menuTargetStore():null;
+      return productDraftContext(pStore?pStore.id:null,S.editingProductId);
+    }
     if(form.classList.contains("store-billing-form"))
       return "store-billing:"+form.getAttribute("data-store");
     if(form.classList.contains("support-reply-form"))
@@ -8581,6 +8959,11 @@ function draftFieldExcluded(el){
   /* senha, código, CPF e chave de push nunca vão para rascunho;
      chaves que agem na hora (abrir loja, voz, rumo de casa) também não */
   if(/pass|password|code|codigo|cpf|vapid|pin-search|proof/i.test(el.id))return true;
+  /* preço rápido, observação do item e do carrinho têm salvamento
+     próprio (ou valem só na tela): rascunho genérico ressuscitaria
+     valor velho por cima do atual */
+  if(el.id.indexOf("qp-")===0||el.id.indexOf("cart-note-")===0||
+     el.id==="pd-note")return true;
   if(["store-open-toggle","home-mode","voice-toggle"].indexOf(el.id)>=0)return true;
   return false;
 }
@@ -8704,7 +9087,8 @@ function restorePhotoDrafts(){
 }
 function clearProductPhotoDraft(){
   prodState.photoData="";prodState.photoRemoved=false;
-  prodState.forId=S.editingProductId||"new";
+  var st=typeof menuTargetStore==="function"?menuTargetStore():null;
+  prodState.forId=productPhotoForId(st?st.id:null,S.editingProductId);
   persistPhotoDrafts();
 }
 
