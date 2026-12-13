@@ -362,6 +362,17 @@ label.btn{cursor:pointer}
 .prod-row.destaque{border-color:var(--amber);
   box-shadow:0 0 0 3px #FFF3CC,0 6px 18px rgba(255,204,0,.35)}
 button.prod-row{width:100%;text-align:left;font:inherit}
+/* ===== acerto loja -> plataforma -> entregador ===== */
+.acerto-hero{background:var(--red);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;
+  box-shadow:0 8px 22px rgba(252,13,26,.28)}
+.acerto-hero .small{color:#FFDFD6}
+.acerto-hero .big-money{color:#fff}
+.acerto-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.acerto-row:last-child{border-bottom:0}
+.acerto-row .vals{text-align:right;flex:none;font-size:13.5px;line-height:1.5}
+.stage-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.stage-row:last-child{border-bottom:0}
+.proof-thumb{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1.5px solid var(--line);background:#fff}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
@@ -581,6 +592,7 @@ var DEFAULT_SETTINGS={
   bonusSuggestionCents:200, bonusAfterMinutes:3,
   cancelFreeAfterMinutes:15,
   billingMode:"none", billingPerOrderCents:0, billingPercent:0, billingPayout:"semanal",
+  platformPixKey:"", platformPixName:"", /* Pix da plataforma p/ a loja repassar o acerto */
   pushVapidKey:"", /* chave PÚBLICA VAPID do FCM, colada pelo administrador (nunca a privada) */
   nextOrderNumber:1
 };
@@ -588,7 +600,7 @@ var S={
   mode:"boot",            /* boot | setup | local | cloud */
   connected:false, connError:"",
   profiles:[], deliveries:[], customers:[], withdrawals:[], support:[],
-  products:[], orders:[],
+  products:[], orders:[], settlements:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
   custView:"lojas",        /* lojas | pesquisa | loja | checkout | acompanhar | pedidos | encomenda | encomenda-acompanhar */
   custStoreId:null, custOrderId:null, custDeliveryId:null,
@@ -605,7 +617,7 @@ var S={
   adminAuthed:false, detailId:null, callId:null, callStartedAt:0, callDeclined:{}, audioBlocked:false,
   draft:lsGet("vv_draft",{}), voiceOn:lsGet("vv_voice",true),
   homeMode:lsGet("vv_home_mode",false), mapDeliveryId:null,
-  pedidosFilter:"ativos", finFilter:"resumo", loading:true,
+  pedidosFilter:"ativos", finFilter:"resumo", finSub:"resumo", acertoOpen:null, loading:true,
   adminDeliveryFilter:"todos", bonusSeen:{}, busyCallSeen:{}, sessionAt:lsGet("vv_session_at",0)
 };
 function me(){return S.profiles.find(function(p){return p.id===S.meId})||null}
@@ -664,9 +676,191 @@ function feeForKm(km,courierLegKm){
   return fee;
 }
 
+/* ================= acerto: loja -> plataforma -> entregador =================
+   Modelo decidido pelo dono: o cliente paga a loja direto (Pix manual);
+   a loja repassa à plataforma, no ciclo configurado (diário/semanal/
+   mensal), a taxa de uso da plataforma + as taxas dos entregadores;
+   a plataforma repassa a taxa a cada entregador. Nada é pago
+   automaticamente: é registro e conferência com comprovante.
+   - Só entram entregas concluídas (entregue/devolvida) da loja.
+     Cancelada não gera acerto; devolvida entra com ida e volta, como
+     já era na cobrança. Encomenda avulsa não é da loja: quem envia
+     paga o entregador direto, fora deste acerto.
+   - Taxa do entregador entra no acerto quando o dinheiro está com a
+     loja: pedido do app (cliente pagou produtos+entrega no Pix da
+     loja) ou entrega paga pela loja. Quando o cliente paga a entrega
+     direto ao entregador (chamada manual "cliente paga"), a taxa não
+     passa pela loja nem pela plataforma.
+   - Se a loja já pagou o entregador direto (exceção), a taxa sai do
+     acerto para não cobrar duas vezes; a taxa da plataforma continua.
+   - O repasse enviado congela a lista de entregas e os totais
+     (coleção "settlements", type:"loja"). Entrega que já está num
+     repasse enviado/confirmado nunca entra em outro. Entrega nova do
+     mesmo período depois do envio vira um complemento a repassar.
+   - O administrador confirma o recebimento e só então paga cada
+     entregador (type:"entregador"), marcando as entregas como pagas
+     pela plataforma. Mesma fonte de cálculo da aba Cobrança:
+     platformFeeCents gravado em cada entrega. */
+function billingCycleFor(store){
+  var c=(store&&store.billingPayout)||S.settings.billingPayout||"semanal";
+  return ["diaria","semanal","mensal"].indexOf(c)>=0?c:"semanal";
+}
+function cycleLabel(cycle){
+  return {diaria:"Diário",semanal:"Semanal",mensal:"Mensal"}[cycle]||cycle;
+}
+function periodStartFor(cycle,ts){
+  var d=new Date(ts);
+  if(cycle==="diaria")return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+  if(cycle==="mensal")return new Date(d.getFullYear(),d.getMonth(),1).getTime();
+  return startOfWeek(ts); /* semanal: segunda a domingo */
+}
+function periodEndFor(cycle,start){
+  var d=new Date(start);
+  if(cycle==="diaria")return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime();
+  if(cycle==="mensal")return new Date(d.getFullYear(),d.getMonth()+1,1).getTime();
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate()+7).getTime();
+}
+function periodKeyFor(cycle,start){
+  var d=new Date(start);
+  var mm=String(d.getMonth()+1).padStart(2,"0"),dd=String(d.getDate()).padStart(2,"0");
+  if(cycle==="mensal")return d.getFullYear()+"-"+mm;
+  return d.getFullYear()+"-"+mm+"-"+dd;
+}
+function fmtDay(ts){
+  return new Date(ts).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+}
+function periodLabelFor(cycle,start){
+  var end=periodEndFor(cycle,start);
+  if(cycle==="mensal")
+    return new Date(start).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  if(cycle==="diaria")
+    return (sameDay(start,now())?"Hoje, ":"")+fmtDay(start);
+  return fmtDay(start)+" a "+fmtDay(end-1);
+}
+function makePeriod(cycle,start){
+  return {cycle:cycle,start:start,end:periodEndFor(cycle,start),
+          key:periodKeyFor(cycle,start),label:periodLabelFor(cycle,start),
+          current:start===periodStartFor(cycle,now())};
+}
+/* períodos relevantes da loja: o atual sempre + anteriores com entrega
+   concluída ou repasse registrado (do mais novo para o mais antigo) */
+function storePeriods(store){
+  var cycle=billingCycleFor(store);
+  var starts={};
+  starts[periodStartFor(cycle,now())]=true;
+  S.deliveries.forEach(function(d){
+    if(d.storeId===store.id&&(d.status==="entregue"||d.status==="devolvida")&&d.deliveredAt)
+      starts[periodStartFor(cycle,d.deliveredAt)]=true;
+  });
+  S.settlements.forEach(function(x){
+    if(x.type==="loja"&&x.storeId===store.id&&x.periodStart)
+      starts[periodStartFor(cycle,x.periodStart)]=true;
+  });
+  return Object.keys(starts).map(Number).sort(function(a,b){return b-a})
+    .slice(0,12).map(function(st){return makePeriod(cycle,st)});
+}
+function storeSettlements(storeId){
+  return S.settlements.filter(function(x){return x.type==="loja"&&x.storeId===storeId})
+    .sort(function(a,b){return (b.sentAt||b.createdAt||0)-(a.sentAt||a.createdAt||0)});
+}
+/* entrega -> repasse da loja que já a inclui (enviado ou confirmado) */
+function settledByDelivery(storeId){
+  var map={};
+  storeSettlements(storeId).forEach(function(x){
+    (x.deliveryIds||[]).forEach(function(id){if(!map[id])map[id]=x});
+  });
+  return map;
+}
+function courierFeeViaStore(d){
+  /* a taxa do entregador está com a loja (pedido do app ou loja paga) */
+  return !!d&&!isEncomenda(d)&&(d.source==="cliente"||d.payer==="loja");
+}
+function acertoEligible(d,storeId){
+  return !!d&&d.storeId===storeId&&!isEncomenda(d)&&
+    (d.status==="entregue"||d.status==="devolvida")&&!!d.deliveredAt;
+}
+/* dados de um período: linhas, totais do período e o que ainda falta
+   repassar (entregas fora de qualquer repasse já enviado) */
+function storePeriodData(store,period){
+  var settled=settledByDelivery(store.id);
+  var rows=S.deliveries.filter(function(d){
+    return acertoEligible(d,store.id)&&d.deliveredAt>=period.start&&d.deliveredAt<period.end;
+  }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)}).map(function(d){
+    var viaStore=courierFeeViaStore(d);
+    return {d:d,productsCents:d.status==="devolvida"?0:productsCentsOf(d),
+      courierCents:(viaStore&&!d.paid)?deliveryTotalCents(d):0,
+      courierDirectCents:(!viaStore)?deliveryTotalCents(d):0,
+      courierPaidCents:(viaStore&&d.paid)?deliveryTotalCents(d):0,
+      platformCents:d.platformFeeCents||0,
+      settlement:settled[d.id]||null};
+  });
+  function totals(list){
+    return list.reduce(function(t,r){
+      t.products+=r.productsCents;t.courier+=r.courierCents;
+      t.platform+=r.platformCents;t.total+=r.courierCents+r.platformCents;return t;
+    },{products:0,courier:0,platform:0,total:0});
+  }
+  var pendingRows=rows.filter(function(r){return !r.settlement});
+  var docs=storeSettlements(store.id).filter(function(x){
+    return x.periodStart>=period.start&&x.periodStart<period.end});
+  var status="aberto";
+  if(totals(pendingRows).total<=0&&docs.length)
+    status=docs.some(function(x){return x.status!=="confirmado"})?"enviado":"confirmado";
+  else if(docs.length&&totals(pendingRows).total>0)status="parcial";
+  return {period:period,rows:rows,pendingRows:pendingRows,docs:docs,
+          totals:totals(rows),pending:totals(pendingRows),status:status};
+}
+function acertoStatusChip(status){
+  return {aberto:'<span class="chip amber">Aberto — a repassar</span>',
+    parcial:'<span class="chip amber">Repasse parcial — falta complemento</span>',
+    enviado:'<span class="chip amber">Repasse enviado, aguardando confirmação</span>',
+    confirmado:'<span class="chip green">Confirmado ✓</span>'}[status]||esc(status);
+}
+function proofHtml(data,name,label){
+  if(!data||!isSafeProofData(data))return "";
+  if(data.indexOf("data:image/")===0)
+    return '<img class="proof-thumb mt" src="'+esc(data)+'" alt="'+esc(label||"Comprovante")+'">';
+  return '<div class="btn-row mt"><a class="btn dark" download="'+esc(name||"comprovante.pdf")+
+    '" href="'+esc(data)+'">Baixar '+(label||"comprovante")+' (PDF)</a></div>';
+}
+function platformPixHtml(totalCents){
+  var key=String(S.settings.platformPixKey||"").trim();
+  var name=String(S.settings.platformPixName||"").trim();
+  if(!key)
+    return '<div class="warnbox">⚠️ A chave Pix da plataforma ainda não foi cadastrada. '+
+      'Peça a chave Pix ao administrador para fazer o repasse.</div>';
+  return '<div class="kv"><span class="k">Chave Pix da plataforma'+(name?" ("+esc(name)+")":"")+
+    '</span><span class="v pix-key">'+esc(key)+'</span></div>'+
+    '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(key)+
+    '">Copiar chave Pix</button>'+
+    (totalCents>0?'<button class="btn ghost" data-action="copy-text" data-text="'+
+      (totalCents/100).toFixed(2).replace(".",",")+'">Copiar valor</button>':"")+"</div>";
+}
+/* etapa do dinheiro do entregador numa entrega de loja */
+function courierStageOf(d){
+  if(d.paid)return "pago";
+  if(!courierFeeViaStore(d))return "direto";
+  var x=settledByDelivery(d.storeId)[d.id];
+  if(!x)return "pendente";
+  return x.status==="confirmado"?"liberado":"aguardando";
+}
+/* entregas já liberadas para a plataforma pagar o entregador:
+   repasse da loja confirmado e taxa ainda não paga */
+function courierPayableDeliveries(){
+  var confirmed={};
+  S.settlements.forEach(function(x){
+    if(x.type==="loja"&&x.status==="confirmado")
+      (x.deliveryIds||[]).forEach(function(id){confirmed[id]=true});
+  });
+  return S.deliveries.filter(function(d){
+    return confirmed[d.id]&&!d.paid&&courierFeeViaStore(d)&&
+      (d.status==="entregue"||d.status==="devolvida");
+  });
+}
+
 /* ================= camada de dados (Firestore ou demonstração local) ================= */
 var DB={fs:null, unsubs:[]};
-var COLLECTIONS=["profiles","deliveries","customers","withdrawals","support","products","orders"];
+var COLLECTIONS=["profiles","deliveries","customers","withdrawals","support","products","orders","settlements"];
 function localDb(){return lsGet("vv_local_db",null)}
 function saveLocalDb(db){lsSet("vv_local_db",db)}
 function seedLocalDb(){
@@ -688,12 +882,12 @@ function seedLocalDb(){
     customers:[
       {id:"demo-cli1",storeId:"demo-loja",name:"Ana Paula (exemplo)",phone:"99988887777",
        address:"Rua Piauí, 120",bairro:"Centro",reference:"Perto da farmácia",locationUrl:"",lat:-5.5290,lng:-47.4950,updatedAt:t}],
-    withdrawals:[],support:[],settings:Object.assign({},DEFAULT_SETTINGS),admin:null};
+    withdrawals:[],support:[],settlements:[],settings:Object.assign({},DEFAULT_SETTINGS),admin:null};
 }
 function applyLocal(db){
   S.profiles=db.profiles||[];S.deliveries=db.deliveries||[];S.customers=db.customers||[];
   S.withdrawals=db.withdrawals||[];S.support=db.support||[];
-  S.products=db.products||[];S.orders=db.orders||[];
+  S.products=db.products||[];S.orders=db.orders||[];S.settlements=db.settlements||[];
   S.settings=Object.assign({},DEFAULT_SETTINGS,db.settings||{});S.admin=db.admin||null;
   S.loading=false;onDataChanged();
 }
@@ -879,7 +1073,7 @@ function render(){
     html=viewWelcome();
   }
   app.innerHTML=html;
-  var key=[S.screen,S.tab,S.storeSub,S.custView,S.adminTab,S.custStoreId].join("|");
+  var key=[S.screen,S.tab,S.storeSub,S.custView,S.adminTab,S.custStoreId,S.finSub].join("|");
   S._renderKey=key;
   if(prevKey===key&&prevScroll){
     var mn=app.querySelector("main");if(mn)mn.scrollTop=prevScroll;
@@ -1150,7 +1344,7 @@ function viewRegister(){
        '<option value="bike"'+(p.vehicle==="bike"?" selected":"")+'>Bicicleta</option></select>'+
        '<label class="fl" for="f-plate">Placa (se tiver)</label>'+
        '<input type="text" id="f-plate" value="'+esc(p.plate||"")+'" placeholder="ABC1D23" style="text-transform:uppercase">'+
-       '<label class="fl" for="f-pix">Chave Pix (para receber das lojas)</label>'+
+       '<label class="fl" for="f-pix">Chave Pix (para receber da plataforma)</label>'+
        '<input type="text" id="f-pix" value="'+esc(p.pixKey||"")+'" placeholder="CPF, telefone, e-mail ou chave aleatória">'+
        '<label class="fl" for="f-home">Bairro de casa (modo rumo de casa)</label>'+
        '<input type="text" id="f-home" value="'+esc(p.homeBairro||"")+'" placeholder="Ex.: Bacuri">'+
@@ -4027,15 +4221,34 @@ function openDeliverySheet(id){
   }
   /* pagamento */
   if(isStore&&(d.status==="entregue"||d.status==="devolvida")&&!d.paid){
-    h+='<div class="card mt"><h3>Pagar o entregador — '+fmtBRL(deliveryTotalCents(d))+"</h3>"+
-       (courier&&courier.pixKey
-         ?'<div class="kv"><span class="k">Chave Pix de '+esc(courier.name)+'</span><span class="v pix-key">'+esc(courier.pixKey)+"</span></div>"+
-          '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
-          '<button class="btn ghost" data-action="copy-text" data-text="'+(deliveryTotalCents(d)/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>'
-         :'<p class="small">O entregador ainda não cadastrou a chave Pix. Combine pelo WhatsApp.</p>')+
-       '<label class="fl" for="proof-file">Comprovante do Pix (foto, print ou PDF)</label>'+
-       '<input type="file" id="proof-file" accept="image/*,application/pdf">'+
-       '<button class="btn green big mt" data-action="mark-paid" data-id="'+d.id+'">Anexar e marcar como pago</button></div>';
+    var inSettlement=settledByDelivery(d.storeId)[d.id];
+    if(inSettlement){
+      h+='<div class="okbox mt">🤝 Esta entrega já está no <strong>acerto</strong> ('+
+         (inSettlement.status==="confirmado"?"repasse confirmado":"repasse enviado, aguardando confirmação")+
+         '). A plataforma paga o entregador — não pague direto para não pagar duas vezes.</div>';
+    }else if(courierFeeViaStore(d)){
+      h+='<div class="card mt"><h3>Taxa do entregador — '+fmtBRL(deliveryTotalCents(d))+"</h3>"+
+         '<p class="small">Esta taxa entra no <strong>Acerto</strong>: você repassa à plataforma '+
+         '(taxa da plataforma + taxas dos entregadores) e a plataforma paga o entregador.</p>'+
+         '<button class="btn red big" data-action="go-acerto">Ir para o Acerto</button>'+
+         '<h3 class="mt">Pagou direto ao entregador? (exceção)</h3>'+
+         (courier&&courier.pixKey
+           ?'<div class="kv"><span class="k">Chave Pix de '+esc(courier.name)+'</span><span class="v pix-key">'+esc(courier.pixKey)+"</span></div>"+
+            '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
+            '<button class="btn ghost" data-action="copy-text" data-text="'+(deliveryTotalCents(d)/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>'
+           :'<p class="small">O entregador ainda não cadastrou a chave Pix. Combine pelo WhatsApp.</p>')+
+         '<label class="fl" for="proof-file">Comprovante do Pix direto (foto, print ou PDF)</label>'+
+         '<input type="file" id="proof-file" accept="image/*,application/pdf">'+
+         '<button class="btn ghost big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar pagamento direto</button>'+
+         '<p class="hint">Registrando aqui, esta taxa sai do acerto.</p></div>';
+    }else{
+      h+='<div class="card mt"><h3>Entrega paga pelo cliente direto</h3>'+
+         '<p class="small">Nesta entrega o cliente paga a taxa ('+fmtBRL(deliveryTotalCents(d))+
+         ') direto ao entregador, fora do acerto. Se ele já pagou, registre aqui.</p>'+
+         '<label class="fl" for="proof-file">Comprovante (foto, print ou PDF)</label>'+
+         '<input type="file" id="proof-file" accept="image/*,application/pdf">'+
+         '<button class="btn ghost big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar como pago</button></div>';
+    }
   }
   if(d.proofData&&isSafeProofData(d.proofData)&&(isStore||isCourier||S.adminAuthed)){
     h+='<div class="card"><h3>Comprovante do Pix</h3>'+
@@ -4088,33 +4301,57 @@ function viewCourierFinance(){
   var st=periodStats(done);
   var received=done.filter(function(d){return d.paid}).reduce(function(s,d){return s+deliveryTotalCents(d)},0);
   var toReceive=done.filter(function(d){return !d.paid}).reduce(function(s,d){return s+deliveryTotalCents(d)},0);
-  /* saque cobra as lojas; encomenda avulsa quem paga é quem enviou, direto no Pix */
-  var storeOwed=done.filter(function(d){return !d.paid&&d.storeId})
-    .reduce(function(s,d){return s+deliveryTotalCents(d)},0);
-  var encOwed=toReceive-storeOwed;
+  /* etapas do acerto: a loja repassa à plataforma e a plataforma paga você.
+     Encomenda avulsa e entrega paga pelo cliente vêm direto, fora do acerto. */
+  var stages={pendente:0,aguardando:0,liberado:0,direto:0,enc:0};
+  done.filter(function(d){return !d.paid}).forEach(function(d){
+    if(isEncomenda(d))stages.enc+=deliveryTotalCents(d);
+    else stages[courierStageOf(d)]+=deliveryTotalCents(d);
+  });
+  var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
   var h="<h1>Meus ganhos</h1>"+limitWarningHtml();
   h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber</div>'+
      '<div class="big-money" style="color:var(--green)">'+fmtBRL(toReceive)+"</div>"+
-     '<p class="small">Já recebido: '+fmtBRL(received)+
-     (encOwed>0?"<br>De encomendas avulsas: "+fmtBRL(encOwed)+" (quem enviou paga direto no seu Pix)":"")+"</p>"+
-     (storeOwed>0?'<button class="btn green big" data-action="withdraw">Sacar meus ganhos</button>'+
-       '<p class="hint">A loja tem até 24 horas para fazer o Pix.</p>':"")+"</div>";
+     '<p class="small">Já recebido: '+fmtBRL(received)+"</p>"+
+     (viaPlatform>0?'<button class="btn green big" data-action="withdraw">Solicitar pagamento</button>'+
+       '<p class="hint">Quem paga você é a plataforma, depois que a loja repassar o acerto. '+
+       'Solicitar registra o pedido para a plataforma.</p>':"")+"</div>";
+  h+='<div class="card"><h3>A receber via plataforma</h3>'+
+     '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix.</p>'+
+     '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
+     '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
+     '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
+     '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
+     (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
+     (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
+     (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> no Perfil para a plataforma pagar você.</div>':"")+
+     "</div>";
   h+='<div class="grid2 mb">'+
      '<div class="stat"><div class="l">Hoje</div><div class="v">'+fmtBRL(st.hoje)+"</div></div>"+
      '<div class="stat"><div class="l">Semana</div><div class="v">'+fmtBRL(st.semana)+"</div></div>"+
      '<div class="stat"><div class="l">Mês</div><div class="v">'+fmtBRL(st.mes)+"</div></div>"+
      '<div class="stat"><div class="l">Total</div><div class="v">'+fmtBRL(st.total)+"</div></div></div>";
+  var myPayouts=S.settlements.filter(function(x){return x.type==="entregador"&&x.courierId===m.id})
+    .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)});
+  if(myPayouts.length){
+    h+="<h2>Pagamentos da plataforma</h2>"+myPayouts.slice(0,10).map(function(x){
+      return '<div class="card"><div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
+        '</strong><span class="chip green">Pago ✓</span></div>'+
+        '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+        fmtDate(x.paidAt||x.createdAt)+"</div>"+
+        proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
+    }).join("");
+  }
   var myW=S.withdrawals.filter(function(w){return w.courierId===m.id})
     .sort(function(a,b){return b.createdAt-a.createdAt});
   if(myW.length){
-    h+="<h2>Saques pedidos</h2>"+myW.map(function(w){
-      var store=profileById(w.storeId);
+    h+="<h2>Pagamentos solicitados</h2>"+myW.map(function(w){
       var overdue=w.status==="pendente"&&now()>w.dueAt;
       return '<div class="card"><div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
         '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
-        (w.status==="pago"?"Pago":overdue?"Atrasado":"Aguardando a loja")+"</span></div>"+
-        '<div class="small">'+esc(store?store.name:"Loja")+" • pedido em "+fmtDate(w.createdAt)+
-        (w.status!=="pago"?" • prazo: "+fmtDate(w.dueAt):"")+"</div></div>";
+        (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
+        '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
+        (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div></div>";
     }).join("");
   }
   h+="<h2>Entregas concluídas</h2>";
@@ -4124,20 +4361,37 @@ function viewCourierFinance(){
 }
 function viewStoreFinance(){
   var m=me();
+  var cycle=billingCycleFor(m);
+  var periods=storePeriods(m);
+  var current=storePeriodData(m,periods[0]);
+  var h="<h1>Finanças da loja</h1>"+limitWarningHtml()+
+    '<div class="seg">'+
+    '<button class="'+(S.finSub!=="acerto"?"on":"")+'" data-action="fin-sub" data-sub="resumo">Resumo</button>'+
+    '<button class="'+(S.finSub==="acerto"?"on":"")+'" data-action="fin-sub" data-sub="acerto">🤝 Acerto</button></div>';
+  if(S.finSub==="acerto")return h+viewStoreAcerto(m,periods);
   var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
   var unpaid=done.filter(function(d){return !d.paid});
-  var h="<h1>Finanças da loja</h1>"+limitWarningHtml();
-  /* pagar entregador de uma vez */
+  /* cartão do acerto bem visível: é o caminho normal do dinheiro agora */
+  h+='<div class="acerto-hero"><div class="small" style="font-weight:800;text-transform:uppercase">'+
+     'Acerto com a plataforma • '+cycleLabel(cycle).toLowerCase()+'</div>'+
+     '<div class="big-money">'+fmtBRL(current.pending.total)+'</div>'+
+     '<p class="small" style="margin:2px 0 12px">Total a repassar do período atual ('+
+     esc(current.period.label)+'): taxas dos entregadores '+fmtBRL(current.pending.courier)+
+     ' + taxa da plataforma '+fmtBRL(current.pending.platform)+'.</p>'+
+     '<button class="btn amber big" data-action="fin-sub" data-sub="acerto">Ver acerto e repassar</button></div>';
+  /* pagamento direto: exceção mantida, fora do acerto */
   var byCourier={};
   unpaid.forEach(function(d){
-    if(!d.courierId)return;
+    if(!d.courierId||settledByDelivery(m.id)[d.id])return;
     byCourier[d.courierId]=byCourier[d.courierId]||{total:0,n:0,ids:[]};
     byCourier[d.courierId].total+=deliveryTotalCents(d);
     byCourier[d.courierId].n++;byCourier[d.courierId].ids.push(d.id);
   });
-  h+="<h2>A pagar aos entregadores</h2>";
+  h+="<h2>Pagamento direto ao entregador (exceção)</h2>"+
+     '<p class="small mb">O caminho normal é o <strong>Acerto</strong>: você repassa à plataforma e ela paga os entregadores. '+
+     'Se um dia pagar um entregador direto no Pix dele, registre aqui: essa taxa sai do acerto para não cobrar duas vezes.</p>';
   var keys=Object.keys(byCourier);
-  if(!keys.length)h+='<div class="okbox">Tudo pago por aqui. 🎉</div>';
+  if(!keys.length)h+='<div class="okbox">Nenhuma entrega aguardando pagamento direto. 🎉</div>';
   h+=keys.map(function(cid){
     var c=profileById(cid);var g=byCourier[cid];
     return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
@@ -4148,7 +4402,7 @@ function viewStoreFinance(){
       '<div class="btn-row mt">'+
       (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
       '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
-      '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar tudo de uma vez</button></div>'+
+      '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar direto de uma vez</button></div>'+
       '<label class="fl" for="proof-'+cid+'">Comprovante do Pix (foto, print ou PDF)</label>'+
       '<input type="file" id="proof-'+cid+'" accept="image/*,application/pdf"></div>';
   }).join("");
@@ -4156,19 +4410,17 @@ function viewStoreFinance(){
   var t=now();
   function sumRange(from,fn){return done.filter(function(d){return d.deliveredAt>=from})
     .reduce(function(s,d){return s+fn(d)},0)}
-  var periods=[["Hoje",new Date().setHours(0,0,0,0)],["Semana",startOfWeek(t)],["Mês",startOfMonth(t)]];
+  var periodsExt=[["Hoje",new Date().setHours(0,0,0,0)],["Semana",startOfWeek(t)],["Mês",startOfMonth(t)]];
   h+='<div class="card"><h3>Extrato</h3><div class="table-wrap"><table><tr><th>Período</th>'+
      '<th class="r">Produtos</th><th class="r">Taxa recebida</th>'+
      '<th class="r">Entregadores</th><th class="r">Plataforma</th><th class="r">Líquido</th></tr>'+
-     periods.map(function(p){
-       /* devolução não é venda; pedido do app não infla produtos com a taxa:
-          a taxa que o cliente pagou no Pix da loja entra separada */
+     periodsExt.map(function(p){
        var sales=sumRange(p[1],function(d){
          return d.status==="devolvida"?0:productsCentsOf(d)});
        var feeIn=sumRange(p[1],function(d){
          return (d.status==="entregue"&&d.source==="cliente")?(d.feeCents||0):0});
        var cour=sumRange(p[1],function(d){
-         return (d.payer==="loja"||d.source==="cliente")?deliveryTotalCents(d):0});
+         return courierFeeViaStore(d)?deliveryTotalCents(d):0});
        var plat=sumRange(p[1],function(d){return d.platformFeeCents||0});
        return "<tr><td><strong>"+p[0]+"</strong></td><td class='r'>"+fmtBRL(sales)+
          "</td><td class='r'>"+fmtBRL(feeIn)+
@@ -4177,17 +4429,16 @@ function viewStoreFinance(){
      }).join("")+"</table></div>"+
      '<p class="hint">“Produtos” é só o valor dos produtos (devolução não conta como venda). '+
      "“Taxa recebida” é a entrega que o cliente do app pagou no Pix da loja. "+
-     "“Entregadores” desconta o que a loja paga ao entregador (quando o cliente paga direto, não sai do seu caixa). "+
+     "“Entregadores” é a taxa que sai pelo acerto com a plataforma (quando o cliente paga direto ao entregador, não sai do seu caixa). "+
      "A coluna Plataforma é a taxa do Vapt-vupt, se houver cobrança configurada.</p>"+
-     '<button class="btn dark" data-action="store-invoice">Ver fatura da plataforma</button></div>';
+     '<button class="btn dark" data-action="store-invoice">Ver acerto do período</button></div>';
   var pendingW=S.withdrawals.filter(function(w){return w.storeId===m.id&&w.status==="pendente"});
   if(pendingW.length){
-    h+="<h2>Saques pedidos pelos entregadores</h2>"+pendingW.map(function(w){
+    h+="<h2>Pagamento solicitado pelos entregadores</h2>"+pendingW.map(function(w){
       var c=profileById(w.courierId);
       return '<div class="card"><div class="row"><strong class="grow">'+esc(c?c.name:"Entregador")+
-        " • "+fmtBRL(w.amountCents)+'</strong><span class="chip '+(now()>w.dueAt?"red":"amber")+'">pagar até '+
-        fmtDate(w.dueAt)+"</span></div>"+
-        '<p class="small">Use o botão “Pagar tudo de uma vez” acima: o saque é baixado junto.</p></div>';
+        " • "+fmtBRL(w.amountCents)+'</strong><span class="chip amber">aguardando acerto</span></div>'+
+        '<p class="small">Faça o repasse na aba <strong>Acerto</strong>: a plataforma confirma e paga o entregador.</p></div>';
     }).join("");
   }
   h+="<h2>Entregas concluídas</h2>";
@@ -4195,29 +4446,113 @@ function viewStoreFinance(){
   h+=done.slice(0,40).map(function(d){return deliveryCard(d)}).join("");
   return h;
 }
+/* tela de acerto da loja: período atual e anteriores, pedido a pedido */
+function viewStoreAcerto(m,periods){
+  var cycle=billingCycleFor(m);
+  var h='<p class="small mb">Você repassa a taxa da plataforma + as taxas dos entregadores; '+
+    'a plataforma paga os entregadores. O dinheiro dos produtos fica na sua conta — '+
+    'o cliente já pagou você direto.</p>'+
+    '<p class="small mb">Ciclo do acerto: <strong>'+cycleLabel(cycle)+'</strong>'+
+    (cycle==="semanal"?" (segunda a domingo)":"")+'.</p>';
+  h+=periods.map(function(period,idx){
+    return storePeriodCardHtml(m,storePeriodData(m,period),idx===0);
+  }).join("");
+  var docs=storeSettlements(m.id);
+  h+="<h2>Histórico de repasses</h2>";
+  if(!docs.length)
+    h+='<p class="muted">Nenhum repasse enviado ainda. Quando você anexar o comprovante de um período, ele aparece aqui.</p>';
+  h+=docs.map(function(x){
+    return '<div class="card"><div class="row"><strong class="grow">'+esc(x.periodLabel||"Período")+
+      '</strong><span class="money">'+fmtBRL(x.totalCents)+'</span></div>'+
+      '<div class="row wrap" style="margin:6px 0">'+
+      (x.status==="confirmado"?'<span class="chip green">Confirmado ✓</span>'
+        :'<span class="chip amber">Enviado, aguardando confirmação</span>')+
+      '<span class="chip">Entregadores '+fmtBRL(x.courierFeesCents)+'</span>'+
+      '<span class="chip">Plataforma '+fmtBRL(x.platformFeesCents)+'</span></div>'+
+      '<div class="small">Enviado em '+fmtDate(x.sentAt||x.createdAt)+
+      (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+
+      " • "+(x.deliveryIds||[]).length+" entrega(s)</div>"+
+      proofHtml(x.proofData,x.proofName,"comprovante do repasse")+"</div>";
+  }).join("");
+  return h;
+}
+function storePeriodCardHtml(m,data,isCurrent){
+  var period=data.period;
+  var open=isCurrent||S.acertoOpen===period.key;
+  var h='<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
+    (isCurrent?"Período atual • ":"")+esc(period.label)+"</strong>"+
+    '<span class="big-money" style="font-size:24px">'+fmtBRL(data.pending.total)+"</span></div>"+
+    '<div class="row wrap" style="margin:6px 0">'+acertoStatusChip(data.status)+
+    '<span class="chip">'+data.rows.length+" entrega(s) concluída(s)</span></div>"+
+    '<div class="kv"><span class="k">Produtos vendidos (fica na loja)</span><span class="v">'+
+      fmtBRL(data.totals.products)+"</span></div>"+
+    '<div class="kv"><span class="k">Taxas dos entregadores a repassar</span><span class="v">'+
+      fmtBRL(data.pending.courier)+"</span></div>"+
+    '<div class="kv"><span class="k">Taxa da plataforma a repassar</span><span class="v">'+
+      fmtBRL(data.pending.platform)+"</span></div>"+
+    '<div class="kv"><span class="k"><strong>Total a repassar</strong></span>'+
+      '<span class="v" style="font-size:20px">'+fmtBRL(data.pending.total)+"</span></div>";
+  if(data.docs.length)
+    h+='<p class="hint">Já enviado neste período: '+
+       fmtBRL(data.docs.reduce(function(s,x){return s+(x.totalCents||0)},0))+
+       (data.pending.total>0?" — o valor acima é o complemento que falta.":"")+"</p>";
+  h+='<button class="btn ghost mt" data-action="acerto-open" data-key="'+period.key+'">'+
+     (open?"Esconder pedidos":"Ver pedidos do período")+"</button>";
+  if(open){
+    if(!data.rows.length)
+      h+='<p class="muted mt">Nenhuma entrega concluída neste período ainda.</p>';
+    h+=data.rows.map(function(r){
+      var d=r.d;var c=profileById(d.courierId);
+      return '<div class="acerto-row"><div class="grow"><strong>#'+esc(d.orderNumber||"—")+
+        " • "+esc(d.customerName||"Cliente")+"</strong>"+
+        '<div class="small">'+fmtDate(d.deliveredAt)+
+        (c?" • entregador: "+esc(c.name):"")+
+        (d.status==="devolvida"?" • devolvida (ida e volta)":"")+
+        (r.settlement?(r.settlement.status==="confirmado"?" • repasse confirmado":" • repasse enviado"):"")+
+        "</div></div>"+
+        '<div class="vals">Produtos <strong>'+fmtBRL(r.productsCents)+"</strong><br>"+
+        (r.courierCents>0?"Entregador <strong>"+fmtBRL(r.courierCents)+"</strong><br>":"")+
+        (r.courierPaidCents>0?"Já pago direto "+fmtBRL(r.courierPaidCents)+"<br>":"")+
+        (r.courierDirectCents>0?"Cliente pagou direto "+fmtBRL(r.courierDirectCents)+"<br>":"")+
+        "Plataforma <strong>"+fmtBRL(r.platformCents)+"</strong></div></div>";
+    }).join("");
+  }
+  if(data.pending.total>0){
+    h+='<h3 class="mt">Repassar '+fmtBRL(data.pending.total)+' para a plataforma</h3>'+
+       platformPixHtml(data.pending.total)+
+       '<label class="fl" for="acerto-proof-'+period.start+'">Comprovante do repasse (foto, print ou PDF)</label>'+
+       '<input type="file" id="acerto-proof-'+period.start+'" accept="image/*,application/pdf">'+
+       '<button class="btn green big mt" data-action="acerto-send" data-id="'+period.start+'">'+
+       "Anexar comprovante e marcar como enviado</button>"+
+       '<p class="hint">Depois do envio, o administrador confirma o recebimento e paga os entregadores.</p>';
+  }else if(data.rows.length&&!data.docs.length){
+    h+='<div class="okbox mt">Nada a repassar neste período. 🎉</div>';
+  }
+  return h+"</div>";
+}
 function openStoreInvoice(){
   var m=me();
-  var done=myDeliveries().filter(function(d){
-    return (d.status==="entregue"||d.status==="devolvida")&&d.deliveredAt>=startOfMonth(now())});
-  var total=done.reduce(function(s,d){return s+(d.platformFeeCents||0)},0);
+  var cycle=billingCycleFor(m);
+  var period=makePeriod(cycle,periodStartFor(cycle,now()));
+  var data=storePeriodData(m,period);
   var mode=m.billingMode||S.settings.billingMode;
-  var payout=m.billingPayout||S.settings.billingPayout;
-  var h="<h2>Fatura da plataforma — este mês</h2>"+
+  var h="<h2>Acerto com a plataforma — "+esc(period.label)+"</h2>"+
     '<div class="comanda"><h3>Vapt-vupt</h3>'+
     '<p class="center"><strong>'+esc(m.name)+"</strong><br>"+
-    new Date().toLocaleDateString("pt-BR",{month:"long",year:"numeric"})+"</p><hr>"+
-    '<div class="kv"><span class="k">Entregas no mês</span><span class="v">'+done.length+"</span></div>"+
-    '<div class="kv"><span class="k">Modelo de cobrança</span><span class="v">'+
-      (mode==="perOrder"?"Por pedido":mode==="percent"?"Porcentagem das vendas":"Sem cobrança")+"</span></div>"+
-    '<div class="kv"><span class="k">Repasse</span><span class="v">'+
-      ({diaria:"Diário",semanal:"Semanal",mensal:"Mensal"}[payout]||payout)+"</span></div>"+
-    '<div class="kv"><span class="k"><strong>Total da fatura</strong></span><span class="v" style="font-size:20px">'+
-      fmtBRL(total)+"</span></div></div>"+
-    '<div class="btn-row mt no-print"><button class="btn dark" data-action="download-invoice">🖨 Baixar fatura p/ imprimir</button>'+
+    "Ciclo "+cycleLabel(cycle).toLowerCase()+" • "+esc(period.label)+"</p><hr>"+
+    '<div class="kv"><span class="k">Entregas concluídas</span><span class="v">'+data.rows.length+"</span></div>"+
+    '<div class="kv"><span class="k">Produtos (fica na loja)</span><span class="v">'+fmtBRL(data.totals.products)+"</span></div>"+
+    '<div class="kv"><span class="k">Taxas dos entregadores</span><span class="v">'+fmtBRL(data.pending.courier)+"</span></div>"+
+    '<div class="kv"><span class="k">Taxa da plataforma ('+
+      (mode==="perOrder"?"por pedido":mode==="percent"?"porcentagem das vendas":"sem cobrança")+
+      ')</span><span class="v">'+fmtBRL(data.pending.platform)+"</span></div>"+
+    '<div class="kv"><span class="k"><strong>Total a repassar</strong></span><span class="v" style="font-size:20px">'+
+      fmtBRL(data.pending.total)+"</span></div></div>"+
+    '<div class="btn-row mt no-print"><button class="btn red" data-action="go-acerto">Ir para o Acerto</button>'+
+    '<button class="btn dark" data-action="download-invoice">🖨 Baixar p/ imprimir</button>'+
     '<button class="btn ghost" data-action="close-sheet">Fechar</button></div>';
   openSheet(h);
 }
-
 /* ================= suporte ================= */
 function viewSuporte(){
   var m=me();
@@ -4237,14 +4572,14 @@ function viewSuporte(){
     }).join("");
   }
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
-     "<p><strong>Como o entregador recebe?</strong><br><span class='small'>A loja faz o Pix direto para a chave do entregador e anexa o comprovante no pedido.</span></p>"+
+     "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
      "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir. O código de entrega só o cliente sabe: ele informa ao entregador na hora de receber. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos na tela inicial para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na tela inicial da loja ou do entregador, toque em “Ativar avisos” e permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
-     "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador e anexa o comprovante no app — por isso encomenda não entra no saque das lojas.</span></p>"+
-     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>A loja monta o cardápio na aba Cardápio e cadastra a chave Pix. O cliente pede pelo link, paga produtos + entrega no Pix da loja e anexa o comprovante. O pedido aparece em “Pedidos” na tela da loja, com som de aviso; ao aceitar, o sistema chama o entregador sozinho e o cliente acompanha tudo, com o código de entrega dele. A loja paga o entregador depois, como sempre.</span></p></div>";
+     "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador e anexa o comprovante no app — por isso encomenda não entra no acerto das lojas.</span></p>"+
+     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>A loja monta o cardápio na aba Cardápio e cadastra a chave Pix. O cliente pede pelo link, paga produtos + entrega no Pix da loja e anexa o comprovante. O pedido aparece em “Pedidos” na tela da loja, com som de aviso; ao aceitar, o sistema chama o entregador sozinho e o cliente acompanha tudo, com o código de entrega dele. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p></div>";
   return h;
 }
 
@@ -4340,6 +4675,14 @@ function viewAdminPainel(){
       ' <span class="small">('+S.deliveries.filter(function(d){return isEncomenda(d)&&isActive(d)}).length+
       " em andamento)</span></div></div>"+
     '<div class="stat"><div class="l">Plataforma no mês</div><div class="v">'+fmtBRL(platformMonth)+"</div></div>"+
+    '<div class="stat"><div class="l">Acertos aguardando confirmação</div><div class="v">'+
+      S.settlements.filter(function(x){return x.type==="loja"&&x.status!=="confirmado"}).length+
+      ' <span class="small">('+fmtBRL(S.settlements.filter(function(x){
+        return x.type==="loja"&&x.status!=="confirmado"})
+        .reduce(function(s,x){return s+(x.totalCents||0)},0))+')</span></div></div>'+
+    '<div class="stat"><div class="l">Entregadores a pagar</div><div class="v">'+
+      fmtBRL(courierPayableDeliveries().reduce(function(s,d){return s+deliveryTotalCents(d)},0))+
+      ' <span class="small">(repasse já confirmado)</span></div></div>'+
     '<div class="stat"><div class="l">Suporte aberto</div><div class="v">'+openSupport+"</div></div></div>"+
     "<h2>Últimas entregas</h2>"+
     (S.deliveries.length?S.deliveries.slice(0,15).map(function(d){return deliveryCard(d)}).join("")
@@ -4434,19 +4777,137 @@ function billingFields(prefix,mode,perOrder,percent,payout){
 }
 function viewAdminCobranca(){
   var s=S.settings;
-  var h='<form id="billing-form"><div class="card"><h3>Cobrança padrão da plataforma</h3>'+
+  var h="<h2>Cobrança e acertos</h2>"+
+    '<p class="small mb">O cliente paga a loja direto. A loja repassa a você a taxa da plataforma + '+
+    'as taxas dos entregadores, no ciclo configurado; você confirma o recebimento e depois paga cada entregador. '+
+    'Nada é pago automaticamente: aqui é registro e conferência.</p>';
+  h+='<form id="billing-form"><div class="card"><h3>Cobrança padrão da plataforma</h3>'+
     '<p class="small">Vale para as lojas sem cobrança própria. Começa zerada: nada é cobrado até você configurar.</p>'+
     billingFields("bill",s.billingMode,s.billingPerOrderCents,s.billingPercent,s.billingPayout)+
-    '<button class="btn red big mt" type="submit">Salvar cobrança padrão</button></div></form>';
+    '<h3 class="mt">Pix da plataforma (para a loja repassar)</h3>'+
+    '<label class="fl" for="bill-pixkey">Sua chave Pix</label>'+
+    '<input type="text" id="bill-pixkey" value="'+esc(s.platformPixKey||"")+
+    '" placeholder="CPF, telefone, e-mail ou chave aleatória">'+
+    '<label class="fl" for="bill-pixname">Nome do recebedor (como aparece no banco)</label>'+
+    '<input type="text" id="bill-pixname" value="'+esc(s.platformPixName||"")+
+    '" placeholder="Ex.: Francisco das Chagas Sousa Alencar">'+
+    '<p class="hint">A loja vê esta chave na tela de Acerto dela, com botão de copiar. '+
+    'Sem chave cadastrada, a loja recebe o aviso para pedir a chave a você.</p>'+
+    '<button class="btn red big mt" type="submit">Salvar cobrança e Pix</button></div></form>';
+  /* ---- acertos por loja ---- */
+  h+="<h2>Acertos por loja</h2>";
+  if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
+  h+=stores().map(function(store){
+    var cycle=billingCycleFor(store);
+    var periods=storePeriods(store);
+    var relevant=periods.map(function(period){
+      return storePeriodData(store,period);
+    }).filter(function(data,idx){
+      return idx===0||data.pending.total>0||data.docs.length;
+    });
+    var toReceive=relevant.reduce(function(sum,data){return sum+data.pending.total},0);
+    var awaiting=storeSettlements(store.id).filter(function(x){return x.status!=="confirmado"});
+    var awaitingTotal=awaiting.reduce(function(sum,x){return sum+(x.totalCents||0)},0);
+    var out='<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
+      esc(store.name)+'</strong><span class="chip">Ciclo '+cycleLabel(cycle).toLowerCase()+"</span></div>"+
+      '<div class="kv"><span class="k">A receber (períodos em aberto)</span><span class="v">'+
+        fmtBRL(toReceive)+"</span></div>"+
+      '<div class="kv"><span class="k">Enviado, aguardando sua confirmação</span><span class="v">'+
+        fmtBRL(awaitingTotal)+"</span></div>";
+    out+=relevant.map(function(data){
+      var period=data.period;
+      var line='<div class="stage-row"><span><strong>'+esc(period.label)+"</strong>"+
+        (period.current?" (atual)":"")+"<br>"+
+        '<span class="small">Entregadores '+fmtBRL(data.pending.courier)+
+        " • Plataforma "+fmtBRL(data.pending.platform)+
+        " • "+data.rows.length+" entrega(s)</span></span>"+
+        '<span style="text-align:right"><strong>'+fmtBRL(data.pending.total)+"</strong><br>"+
+        acertoStatusChip(data.status)+"</span></div>";
+      line+=data.docs.map(function(x){
+        return '<div class="card flat" style="margin:10px 0 0"><div class="row">'+
+          '<strong class="grow">Repasse de '+fmtBRL(x.totalCents)+"</strong>"+
+          (x.status==="confirmado"?'<span class="chip green">Confirmado ✓</span>'
+            :'<span class="chip amber">Aguardando confirmação</span>')+"</div>"+
+          '<div class="small">Entregadores '+fmtBRL(x.courierFeesCents)+
+          " • Plataforma "+fmtBRL(x.platformFeesCents)+
+          " • "+(x.deliveryIds||[]).length+" entrega(s)<br>Enviado em "+
+          fmtDate(x.sentAt||x.createdAt)+
+          (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+"</div>"+
+          proofHtml(x.proofData,x.proofName,"comprovante do repasse")+
+          (x.status!=="confirmado"
+            ?'<button class="btn green big mt" data-action="admin-confirm-settlement" data-id="'+x.id+
+             '">Confirmar recebimento de '+fmtBRL(x.totalCents)+"</button>"
+            :"")+"</div>";
+      }).join("");
+      return line;
+    }).join("");
+    return out+"</div>";
+  }).join("");
+  /* ---- entregadores a pagar (somando as lojas) ---- */
+  var payable=courierPayableDeliveries();
+  var byCourier={};
+  payable.forEach(function(d){
+    if(!d.courierId)return;
+    byCourier[d.courierId]=byCourier[d.courierId]||{total:0,ids:[],stores:{}};
+    byCourier[d.courierId].total+=deliveryTotalCents(d);
+    byCourier[d.courierId].ids.push(d.id);
+    var st=profileById(d.storeId);
+    byCourier[d.courierId].stores[st?st.name:"Loja"]=true;
+  });
+  var waitingConfirm=S.deliveries.filter(function(d){
+    return !d.paid&&courierFeeViaStore(d)&&courierStageOf(d)==="aguardando"});
+  h+="<h2>Entregadores a pagar</h2>"+
+     '<p class="small mb">Só entra aqui a taxa de repasse <strong>já confirmado</strong> por você. '+
+     'Faça o Pix para a chave do entregador e marque como pago (comprovante opcional).</p>';
+  var ckeys=Object.keys(byCourier);
+  if(!ckeys.length)
+    h+='<div class="okbox">Nenhum entregador aguardando pagamento da plataforma agora.</div>';
+  h+=ckeys.map(function(cid){
+    var c=profileById(cid);var g=byCourier[cid];
+    return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
+      esc(c?c.name:"Entregador")+"</strong>"+
+      '<span class="big-money" style="font-size:24px">'+fmtBRL(g.total)+"</span></div>"+
+      '<div class="small pix-key">'+g.ids.length+" entrega(s) • lojas: "+
+      esc(Object.keys(g.stores).join(", "))+
+      (c&&c.pixKey?"<br>Pix: "+esc(c.pixKey):"<br>sem chave Pix cadastrada — peça pelo WhatsApp")+"</div>"+
+      '<div class="btn-row mt">'+
+      (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
+      '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
+      (c&&validWhats(c.whatsapp)?'<a class="btn green" target="_blank" rel="noopener" href="'+
+        waLink(c.whatsapp,"Olá, "+c.name+"! Aqui é do Vapt-vupt. Vou pagar suas taxas de entrega ("+
+          fmtBRL(g.total)+") pelo Pix.")+'">WhatsApp</a>':"")+"</div>"+
+      '<label class="fl" for="payout-proof-'+cid+'">Comprovante do Pix (opcional)</label>'+
+      '<input type="file" id="payout-proof-'+cid+'" accept="image/*,application/pdf">'+
+      '<button class="btn green big mt" data-action="admin-pay-courier" data-courier="'+cid+
+      '">Marcar como pago — '+fmtBRL(g.total)+"</button></div>";
+  }).join("");
+  if(waitingConfirm.length){
+    var wTotal=waitingConfirm.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+    h+='<div class="warnbox">⏳ '+fmtBRL(wTotal)+' em taxas de entregadores já foram repassadas pelas lojas '+
+       'e aguardam a sua confirmação acima. Confirmando, elas entram na lista de pagamento.</div>';
+  }
+  var recentPayouts=S.settlements.filter(function(x){return x.type==="entregador"})
+    .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)}).slice(0,10);
+  if(recentPayouts.length){
+    h+="<h2>Pagamentos feitos aos entregadores</h2>"+recentPayouts.map(function(x){
+      return '<div class="card"><div class="row"><strong class="grow">'+esc(x.courierName||"Entregador")+
+        '</strong><span class="money">'+fmtBRL(x.totalCents)+'</span></div>'+
+        '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+        fmtDate(x.paidAt||x.createdAt)+"</div>"+
+        proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
+    }).join("");
+  }
+  /* ---- encomendas avulsas (fora do acerto da loja) ---- */
   var encMonth=S.deliveries.filter(function(d){
     return isEncomenda(d)&&(d.status==="entregue"||d.status==="devolvida")&&
            d.deliveredAt>=startOfMonth(now())});
   var encFeeTotal=encMonth.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
   h+='<div class="card"><h3>📦 Encomendas avulsas</h3>'+
-     '<p class="small">Corridas de documento/objeto pedidas por clientes comuns, sem loja. '+
-     "A taxa de uso segue a cobrança padrão acima (valor fixo por corrida, ou porcentagem sobre a taxa da corrida).</p>"+
+     '<p class="small">Corridas de documento/objeto pedidas por clientes comuns, sem loja: quem envia paga o entregador direto, '+
+     "fora do acerto. A taxa de uso segue a cobrança padrão acima (valor fixo por corrida, ou porcentagem sobre a taxa da corrida).</p>"+
      '<div class="kv"><span class="k">Encomendas concluídas no mês</span><span class="v">'+encMonth.length+"</span></div>"+
      '<div class="kv"><span class="k">Taxa da plataforma no mês</span><span class="v">'+fmtBRL(encFeeTotal)+"</span></div></div>";
+  /* ---- cobrança própria por loja (mesma fonte do acerto) ---- */
   h+="<h2>Cobrança por loja</h2>";
   if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
   h+=stores().map(function(store){
@@ -4457,8 +4918,8 @@ function viewAdminCobranca(){
     var own=store.billingMode!=null&&store.billingMode!=="";
     return '<form class="store-billing-form" data-store="'+store.id+'"><div class="card">'+
       '<div class="row"><strong class="grow" style="font-size:17px">'+esc(store.name)+"</strong>"+
-      '<span class="chip">Mês: '+fmtBRL(total)+"</span></div>"+
-      (own?"":'<p class="hint">Sem cobrança própria: vale o <strong>padrão da plataforma</strong> mostrado abaixo. Salvar aqui cria a cobrança própria desta loja.</p>')+
+      '<span class="chip">Taxa da plataforma no mês: '+fmtBRL(total)+"</span></div>"+
+      (own?"":'<p class="hint">Sem cobrança própria: vale o <strong>padrão da plataforma</strong> mostrado acima. Salvar aqui cria a cobrança própria desta loja.</p>')+
       billingFields("sb-"+store.id,own?store.billingMode:(s.billingMode||"none"),
                     own?store.billingPerOrderCents:s.billingPerOrderCents,
                     own?store.billingPercent:s.billingPercent,
@@ -5104,7 +5565,8 @@ async function addBonusFlow(id){
   return true;
 }
 var BUSY_ACTIONS={"accept-app-order":1,"accept-delivery":1,"withdraw":1,
-  "add-bonus":1,"enc-add-bonus":1,"mark-paid":1,"pay-courier-all":1};
+  "add-bonus":1,"enc-add-bonus":1,"mark-paid":1,"pay-courier-all":1,
+  "acerto-send":1,"admin-confirm-settlement":1,"admin-pay-courier":1};
 async function doAction(action,el){
   if(BUSY_ACTIONS[action]){
     var key=action+":"+(el.getAttribute("data-id")||el.getAttribute("data-courier")||"");
@@ -5121,6 +5583,12 @@ async function doActionInner(action,el){
     switch(action){
       case "tab": S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
       case "store-sub": S.storeSub=el.getAttribute("data-sub");render();break;
+      case "fin-sub": S.finSub=el.getAttribute("data-sub");render();scrollMainTop();break;
+      case "go-acerto":
+        closeSheet();S.tab="financas";S.finSub="acerto";render();scrollMainTop();break;
+      case "acerto-open": {
+        var ak=el.getAttribute("data-key");
+        S.acertoOpen=(S.acertoOpen===ak)?null:ak;render();break}
       case "open-manual-call": {
         /* abre o fluxo manual já existente (formulário de nova entrega);
            se ele já está na tela, só rola até ele, sem apagar o que foi digitado */
@@ -5329,36 +5797,42 @@ async function doActionInner(action,el){
         var inv=document.querySelector(".sheet .comanda");
         downloadPrintable("fatura-vapt-vupt.html",inv?inv.outerHTML:"");break}
       case "mark-paid": {
+        var dmp0=deliveryById(id);
+        if(dmp0&&settledByDelivery(dmp0.storeId)[id]){
+          toast("Esta entrega já está no acerto: a plataforma paga o entregador. Não pague direto.",6000);
+          openDeliverySheet(id);break}
         var fileEl=document.getElementById("proof-file");
         var proof=await fileToProof(fileEl&&fileEl.files[0]);
         var dmp=deliveryById(id);
-        await dbUpdate("deliveries",id,{paid:true,paidAt:now(),
+        await dbUpdate("deliveries",id,{paid:true,paidAt:now(),paidVia:"direto",
           proofData:proof.data,proofName:proof.name});
         if(dmp&&dmp.courierId)await settleWithdrawals(m.id,dmp.courierId,[id]);
         openDeliverySheet(id);toast("Pagamento registrado. ✅");break}
       case "pay-courier-all": {
         var cid=el.getAttribute("data-courier");
+        var settledMap=settledByDelivery(m.id);
         var pend=myDeliveries().filter(function(d){
-          return d.courierId===cid&&(d.status==="entregue"||d.status==="devolvida")&&!d.paid});
+          return d.courierId===cid&&(d.status==="entregue"||d.status==="devolvida")&&!d.paid&&!settledMap[d.id]});
+        if(!pend.length){toast("Nada para pagar direto: o que falta já está no acerto com a plataforma.",5600);render();break}
         var pf=document.getElementById("proof-"+cid);
         var proof2=await fileToProof(pf&&pf.files[0]);
         for(var i=0;i<pend.length;i++){
-          await dbUpdate("deliveries",pend[i].id,{paid:true,paidAt:now(),
+          await dbUpdate("deliveries",pend[i].id,{paid:true,paidAt:now(),paidVia:"direto",
             proofData:proof2.data,proofName:proof2.name});
         }
         var ws=S.withdrawals.filter(function(w){
           return w.storeId===m.id&&w.courierId===cid&&w.status==="pendente"});
         for(var j=0;j<ws.length;j++)
           await dbUpdate("withdrawals",ws[j].id,{status:"pago",paidAt:now()});
-        render();toast("Tudo pago de uma vez: "+pend.length+" entrega(s). ✅");break}
+        render();toast("Pagamento direto registrado: "+pend.length+" entrega(s). Essa taxa saiu do acerto. ✅",5600);break}
       case "withdraw": {
         var unpaidByStore={};
         myDeliveries().filter(function(d){
-          return (d.status==="entregue"||d.status==="devolvida")&&!d.paid&&d.storeId})
+          return (d.status==="entregue"||d.status==="devolvida")&&!d.paid&&d.storeId&&courierFeeViaStore(d)})
           .forEach(function(d){
             unpaidByStore[d.storeId]=(unpaidByStore[d.storeId]||0)+deliveryTotalCents(d)});
         var storeIds=Object.keys(unpaidByStore);
-        if(!storeIds.length){toast("Nada a receber das lojas no momento. Encomenda avulsa quem paga é quem enviou, direto no seu Pix.",5600);break}
+        if(!storeIds.length){toast("Nada a receber via plataforma no momento. Encomenda avulsa e entrega paga pelo cliente vêm direto no seu Pix.",5600);break}
         var created=0,already=0;
         for(var k=0;k<storeIds.length;k++){
           var pendingW=S.withdrawals.some(function(w){
@@ -5369,11 +5843,86 @@ async function doActionInner(action,el){
           created++;
         }
         render();
-        toast(created?"Saque pedido! A loja tem até 24 horas para fazer o Pix."+
-                (already?" (Já havia saque pendente de outra loja.)":"")
-              :"Você já tem saque pendente aguardando a loja — sem duplicar. Assim que ela pagar, pode sacar de novo.",5600);
+        toast(created?"Pagamento solicitado! A plataforma paga você depois que a loja repassar o acerto."+
+                (already?" (Já havia solicitação pendente de outra loja.)":"")
+              :"Você já tem pagamento solicitado aguardando o acerto — sem duplicar.",5600);
         break}
       case "store-invoice": openStoreInvoice();break;
+      case "acerto-send": {
+        /* loja anexa o comprovante: congela entregas e totais do período */
+        if(!m||m.role!=="store")break;
+        var cycleS=billingCycleFor(m);
+        var periodS=makePeriod(cycleS,parseInt(id,10));
+        var dataS=storePeriodData(m,periodS);
+        if(dataS.pending.total<=0){toast("Nada a repassar neste período.");render();break}
+        var proofElS=document.getElementById("acerto-proof-"+periodS.start);
+        if(!proofElS||!proofElS.files[0]){
+          toast("Anexe o comprovante do Pix para marcar o repasse como enviado.",5200);break}
+        if(!(await confirmBox("Enviar o repasse de "+fmtBRL(dataS.pending.total)+
+            " ("+periodS.label+") para a plataforma? Entregadores "+
+            fmtBRL(dataS.pending.courier)+" + plataforma "+fmtBRL(dataS.pending.platform)+".")))break;
+        var proofS=await fileToProof(proofElS.files[0]);
+        await dbAdd("settlements",{type:"loja",storeId:m.id,storeName:m.name,
+          cycle:cycleS,periodKey:periodS.key,periodStart:periodS.start,periodEnd:periodS.end,
+          periodLabel:periodS.label,status:"enviado",
+          deliveryIds:dataS.pendingRows.map(function(r){return r.d.id}),
+          courierFeesCents:dataS.pending.courier,platformFeesCents:dataS.pending.platform,
+          totalCents:dataS.pending.total,
+          proofData:proofS.data,proofName:proofS.name,sentAt:now(),confirmedAt:0});
+        render();
+        toast("Repasse enviado! Aguardando a confirmação da plataforma. 🤝",5600);
+        break}
+      case "admin-confirm-settlement": {
+        if(!S.adminAuthed)break;
+        var docC=S.settlements.find(function(x){return x.id===id});
+        if(!docC||docC.status==="confirmado"){toast("Este repasse já foi confirmado.");render();break}
+        if(!(await confirmBox("Confirmar que você recebeu "+fmtBRL(docC.totalCents)+
+            " da loja "+(docC.storeName||"")+" ("+(docC.periodLabel||"")+")? "+
+            "Depois disso as taxas dos entregadores ficam liberadas para pagamento.")))break;
+        var confAt=now();
+        var rc2=await dbTransact("settlements",id,
+          function(x){return x.status!=="confirmado"},
+          {status:"confirmado",confirmedAt:confAt});
+        if(!rc2.ok){toast("Este repasse já foi confirmado em outro aparelho.");render();break}
+        render();toast("Recebimento confirmado em "+fmtDate(confAt)+". ✅ Entregadores liberados para pagamento.",5600);
+        break}
+      case "admin-pay-courier": {
+        if(!S.adminAuthed)break;
+        var cidP=el.getAttribute("data-courier");
+        var courierP=profileById(cidP);
+        var pendP=courierPayableDeliveries().filter(function(d){return d.courierId===cidP});
+        if(!pendP.length){toast("Nada liberado para pagar a este entregador agora.");render();break}
+        var totalP=pendP.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+        if(!(await confirmBox("Marcar como pago "+fmtBRL(totalP)+" para "+
+            (courierP?courierP.name:"o entregador")+" ("+pendP.length+
+            " entrega(s), somando as lojas)? Faça o Pix antes e anexe o comprovante se quiser.")))break;
+        var pfP=document.getElementById("payout-proof-"+cidP);
+        var proofP=await fileToProof(pfP&&pfP.files[0]);
+        var paidAtP=now();
+        var payoutId=await dbAdd("settlements",{type:"entregador",courierId:cidP,
+          courierName:courierP?courierP.name:"",status:"pago",
+          deliveryIds:pendP.map(function(d){return d.id}),totalCents:totalP,
+          proofData:proofP.data,proofName:proofP.name,paidAt:paidAtP});
+        for(var iP=0;iP<pendP.length;iP++){
+          await dbUpdate("deliveries",pendP[iP].id,
+            {paid:true,paidAt:paidAtP,paidVia:"plataforma",payoutId:payoutId});
+        }
+        /* baixa solicitações de pagamento das lojas envolvidas */
+        var storeIdsP={};
+        pendP.forEach(function(d){if(d.storeId)storeIdsP[d.storeId]=true});
+        for(var sidP in storeIdsP){
+          var stillOwed=S.deliveries.some(function(d){
+            return d.courierId===cidP&&d.storeId===sidP&&!d.paid&&
+              pendP.indexOf(d)<0&&courierFeeViaStore(d)&&
+              (d.status==="entregue"||d.status==="devolvida")});
+          if(stillOwed)continue;
+          var wsP=S.withdrawals.filter(function(w){
+            return w.storeId===sidP&&w.courierId===cidP&&w.status==="pendente"});
+          for(var jP=0;jP<wsP.length;jP++)
+            await dbUpdate("withdrawals",wsP[jP].id,{status:"pago",paidAt:paidAtP});
+        }
+        render();toast("Pago: "+fmtBRL(totalP)+" para "+(courierP?courierP.name:"o entregador")+". ✅",5600);
+        break}
       case "make-banner": makeBanner();break;
       case "share-banner": {
         if(!menuState.bannerUrl){toast("Monte o banner primeiro.");break}
@@ -5921,9 +6470,11 @@ document.addEventListener("submit",async function(e){
         billingMode:fieldVal("bill-mode"),
         billingPerOrderCents:parseMoney(fieldVal("bill-per")),
         billingPercent:clampPct(fieldVal("bill-pct")),
-        billingPayout:fieldVal("bill-payout")
+        billingPayout:fieldVal("bill-payout"),
+        platformPixKey:fieldVal("bill-pixkey").trim(),
+        platformPixName:fieldVal("bill-pixname").trim()
       });
-      toast("Cobrança padrão salva.");render();
+      toast("Cobrança e Pix da plataforma salvos.");render();
     }
     else if(form.classList.contains("store-billing-form")){
       var sid=form.getAttribute("data-store");var pre="sb-"+sid;
