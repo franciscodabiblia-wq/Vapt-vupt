@@ -994,6 +994,9 @@ var stagedProofs={};
 var proofErrors={};
 var proofBusy={};
 function proofMainLabel(id,label){
+  if(id&&id.indexOf("issue-photo-")===0)
+    return stagedProofs[id]?"✅ Foto anexada — tocar para trocar"
+      :"🖼️ "+(label||"Anexar foto")+" da galeria";
   return stagedProofs[id]
     ?"✅ Comprovante anexado — tocar para trocar"
     :"🖼️ "+(label||"Anexar comprovante")+" da galeria";
@@ -1003,11 +1006,12 @@ function proofPreviewHtml(id,proof){
   var inner=proof.data.indexOf("data:image/")===0
     ?'<img src="'+esc(proof.data)+'" alt="Prévia do comprovante" data-action="proof-zoom" title="Toque para ampliar">'
     :'<div class="okbox" style="margin:0">📄 PDF anexado: '+esc(proof.name||"comprovante.pdf")+"</div>";
+  var isFoto=id&&id.indexOf("issue-photo-")===0;
   return '<div class="proof-preview">'+
-    '<div class="okbox">✅ <strong>Comprovante anexado</strong>'+
+    '<div class="okbox">✅ <strong>'+(isFoto?"Foto anexada":"Comprovante anexado")+'</strong>'+
     (proof.shared?" — recebido do compartilhamento do banco":"")+
     (proof.name?'<br><span class="small">'+esc(proof.name)+"</span>":"")+"</div>"+
-    inner+proofOcrBadgeHtml(id,proof)+
+    inner+(isFoto?"":proofOcrBadgeHtml(id,proof))+
     '<div class="btn-row mt"><label class="btn ghost" for="'+id+'">Trocar (galeria)</label>'+
     '<label class="btn ghost" for="'+id+'-file">Arquivo ou PDF</label>'+
     '<button type="button" class="btn ghost" data-action="proof-clear" data-target="'+id+'">Remover</button></div></div>';
@@ -1034,10 +1038,13 @@ function proofPickerHtml(id,label,mode){
     '<input class="file-hidden" type="file" id="'+id+'-file" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" data-proof-input="'+id+'">'+
     '<button type="button" class="btn ghost" data-action="proof-paste" data-target="'+id+'">📋 Colar imagem</button>'+
     "</div>"+
-    '<p class="hint">Banco não deixa tirar print? Sem problema: no app do banco, '+
+    (mode==="foto"
+      ?'<p class="hint">Foto opcional: ajuda a loja a entender o problema. '+
+       'Pode anexar da galeria ou tirar foto agora.</p>'
+      :'<p class="hint">Banco não deixa tirar print? Sem problema: no app do banco, '+
     '<strong>baixe o comprovante</strong> e anexe da galeria ou de Arquivo ou PDF. '+
     'Com o Vapt-vupt <strong>instalado na tela inicial</strong>, dá para ir direto: '+
-    'no banco, toque em <strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai aqui no pedido.</p>'+
+    'no banco, toque em <strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai aqui no pedido.</p>')+
     '<div class="proof-status" id="'+id+'-status">'+proofStatusHtml(id)+"</div>"+
     '<div id="'+id+'-preview">'+proofPreviewHtml(id,staged)+"</div></div>";
 }
@@ -1078,7 +1085,8 @@ async function stageProofFile(id,file,opts){
     stagedProofs[id]={data:proof.data,name:proof.name,at:now(),
       shared:!!opts.shared,ocr:{status:"lendo"}};
     if(id==="co-checkout-proof")persistCheckoutProof();
-    startProofOcr(id); /* leitura automática, sem travar o envio */
+    if(id.indexOf("issue-photo-")!==0)
+      startProofOcr(id); /* leitura automática, sem travar o envio */
     return stagedProofs[id];
   }catch(err){
     setProofError(id,(err&&err.message)||
@@ -1335,6 +1343,10 @@ function proofContextFor(id){
     var st=profileById(o.storeId);
     return {totalCents:o.totalCents,receiverName:o.storeName||"",
       pixKey:st?st.pixKey||"":""};
+  }
+  if(id&&id.indexOf("refund-proof-")===0){
+    var ro=orderById(id.slice("refund-proof-".length));if(!ro)return {};
+    return {totalCents:refundDueCents(ro),receiverName:ro.customerName||"",pixKey:""};
   }
   if(id==="enc-proof"){
     var d=deliveryById(S.custDeliveryId);if(!d)return {};
@@ -3416,26 +3428,51 @@ function stopPaymentAlerts(){
   if(payAlert.timer){clearInterval(payAlert.timer);payAlert.timer=null}
   payAlert.ids="";
 }
+function fireRefundAlert(list){
+  if(!list.length)return;
+  var o=list[0];
+  beepBibi();setTimeout(beepBibi,700);
+  if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
+  toast("↩️ Reembolso pendente! Devolva "+fmtBRL(refundDueCents(o))+
+    " no Pix de "+o.customerName+
+    (list.length>1?" (+ "+(list.length-1)+" reembolso(s))":"")+
+    " e registre o comprovante em Pedidos. O aviso repete a cada 15 s.",9000);
+  if(document.hidden)
+    showLocalNotification("↩️ Reembolso pendente!",
+      "Devolva "+fmtBRL(refundDueCents(o))+" para "+o.customerName+
+      " e registre o comprovante no app.","vapt-reembolso-"+o.id,"#/loja");
+}
+function storeAlertIds(pay,ref){
+  return pay.map(function(o){return "p:"+o.id+"@"+(o.pixPaidAt||0)}).join(",")+
+    "|"+ref.map(function(o){return "r:"+o.id+"@"+(o.refundRequestedAt||0)}).join(",");
+}
 function syncPaymentAlerts(alreadyAlerted){
   var m=me();
   if(!m||S.authedId!==S.meId||m.role!=="store"){stopPaymentAlerts();return}
-  var list=awaitingPaymentOrders();
-  if(!list.length){stopPaymentAlerts();return}
-  var ids=list.map(function(o){return o.id+"@"+(o.pixPaidAt||0)}).join(",");
+  var list=awaitingPaymentOrders(),refunds=awaitingRefundOrders();
+  if(!list.length&&!refunds.length){stopPaymentAlerts();return}
+  var ids=storeAlertIds(list,refunds);
   if(ids!==payAlert.ids){
     payAlert.ids=ids;
-    if(!alreadyAlerted)firePaymentAlert(list);
+    if(!alreadyAlerted){
+      if(list.length)firePaymentAlert(list);else fireRefundAlert(refunds);
+    }
   }
   if(!payAlert.timer){
     payAlert.timer=setInterval(function(){
       var mm=me();
       if(!mm||S.authedId!==S.meId||mm.role!=="store"){
         stopPaymentAlerts();return}
-      var cur=awaitingPaymentOrders();
-      if(!cur.length){stopPaymentAlerts();return}
-      payAlert.ids=cur.map(function(o){
-        return o.id+"@"+(o.pixPaidAt||0)}).join(",");
-      firePaymentAlert(cur);
+      var cur=awaitingPaymentOrders(),curRef=awaitingRefundOrders();
+      if(!cur.length&&!curRef.length){stopPaymentAlerts();return}
+      payAlert.ids=storeAlertIds(cur,curRef);
+      /* pagamento e reembolso pendentes ao mesmo tempo: alterna o
+         aviso a cada 15 s para nenhum dos dois ficar mascarado */
+      payAlert.flip=!payAlert.flip;
+      if(cur.length&&curRef.length){
+        if(payAlert.flip)firePaymentAlert(cur);else fireRefundAlert(curRef);
+      }else if(cur.length)firePaymentAlert(cur);
+      else fireRefundAlert(curRef);
     },PAY_ALERT_MS);
   }
 }
@@ -3446,9 +3483,15 @@ function orderItemsText(o){
 }
 function orderStatusInfo(o){
   var d=o.deliveryId?deliveryById(o.deliveryId):null;
-  if(o.status==="recusado")return {key:"recusado",label:"A loja não pôde aceitar este pedido",step:-1};
+  if(o.status==="recusado")return {key:"recusado",
+    label:o.refundStatus==="enviado"?"A loja não pôde aceitar — reembolso enviado"
+      :o.refundStatus==="pendente"?"A loja não pôde aceitar — reembolso a caminho"
+      :"A loja não pôde aceitar este pedido",step:-1};
   if(o.status==="cancelado"||(d&&d.status==="cancelada"))
-    return {key:"cancelado",label:"Pedido cancelado",step:-1};
+    return {key:"cancelado",
+      label:o.refundStatus==="enviado"?"Pedido cancelado — reembolso enviado"
+        :o.refundStatus==="pendente"?"Pedido cancelado — reembolso a caminho"
+        :"Pedido cancelado",step:-1};
   if(d&&d.status==="entregue")return {key:"entregue",label:"Entregue. Bom apetite! 🎉",step:3};
   if(d&&(d.status==="devolucao"||d.status==="devolvida"))
     return {key:"problema",label:"Problema na entrega — fale com a loja",step:2};
@@ -3463,6 +3506,215 @@ function orderStatusInfo(o){
     return {key:"aguardando_pagamento",
       label:"Pagamento enviado — aguardando a loja confirmar",step:0};
   return {key:"aguardando",label:"Aguardando a loja confirmar",step:0};
+}
+
+/* ================= reembolso claro, atraso visível, item errado =================
+   Regra escrita: pedido cancelado antes do preparo devolve o Pix
+   integral ao cliente, com comprovante da devolução registrado no
+   pedido. Atraso: estimado honesto (preparo da loja + trajeto) com
+   tempo decorrido; passou de 30 min além do estimado e ainda não
+   saiu para entrega, o cliente cancela pelo app com reembolso
+   integral. Item faltando/errado: registro no pedido entregue, com
+   resposta da loja (reenviar, reembolsar o item ou explicar). */
+var REFUND_RULE="Pedido cancelado antes do preparo: o Pix é devolvido integral ao cliente, "+
+  "com o comprovante da devolução registrado aqui no app.";
+function refundDueCents(o){return (o&&o.refundCents)||(o?o.totalCents:0)||0}
+function orderRefundPending(o){return !!o&&o.refundStatus==="pendente"}
+function awaitingRefundOrders(){
+  return myStoreOrders().filter(orderRefundPending);
+}
+function refundReasonLabel(o){
+  return o.refundReason==="recusado_loja"?"a loja não pôde aceitar o pedido"
+    :o.refundReason==="atraso"?"cancelamento por atraso"
+    :o.refundReason==="item_errado"?"item faltando/errado"
+    :"cancelamento antes do preparo";
+}
+function orderTravelMinutes(o){
+  var km=Number(o&&o.km)||0;
+  return Math.max(10,Math.ceil(km*2)); /* ~30 km/h de moto, mínimo 10 min */
+}
+function orderEta(o){
+  if(!o||!o.acceptedAt)return null;
+  var prep=o.prepMinutes||20,travel=orderTravelMinutes(o);
+  return {prep:prep,prepInformed:!!o.prepMinutes,travel:travel,total:prep+travel,
+    etaAt:o.acceptedAt+(prep+travel)*60000};
+}
+function orderLateInfo(o){
+  var eta=orderEta(o);if(!eta)return null;
+  var d=o.deliveryId?deliveryById(o.deliveryId):null;
+  var done=d&&(d.status==="entregue"||d.status==="devolucao"||d.status==="devolvida");
+  var lateMs=now()-eta.etaAt;
+  return {eta:eta,lateMin:Math.floor(lateMs/60000),isLate:lateMs>0&&!done,
+    saiu:!!(d&&d.status==="coletada"),
+    canCancel:lateMs>30*60000&&!done&&!(d&&d.status==="coletada")&&
+      o.status==="aceito"};
+}
+function elapsedText(from){
+  var min=Math.max(0,Math.floor((now()-from)/60000));
+  return min<60?min+" min":Math.floor(min/60)+"h"+String(min%60).padStart(2,"0");
+}
+function etaCustomerHtml(o){
+  var info=orderStatusInfo(o);
+  if(info.step<1||info.step>2)return "";
+  var eta=orderEta(o),late=orderLateInfo(o);
+  var h='<div class="card"><h2>⏱️ Tempo do pedido</h2>';
+  if(eta){
+    h+='<div class="kv"><span class="k">'+(eta.prepInformed?"Preparo informado pela loja":"Preparo estimado (padrão)")+'</span><span class="v">'+
+       eta.prep+' min</span></div>'+
+       '<div class="kv"><span class="k">Trajeto estimado</span><span class="v">~'+
+       eta.travel+' min</span></div>'+
+       '<div class="kv"><span class="k">Entrega estimada até</span><span class="v">'+
+       fmtTime(eta.etaAt)+'</span></div>';
+  }
+  h+='<div class="kv"><span class="k">Tempo decorrido</span><span class="v" data-elapsed-from="'+
+     (o.acceptedAt||o.createdAt)+'">'+elapsedText(o.acceptedAt||o.createdAt)+'</span></div>';
+  if(late&&late.isLate){
+    h+='<div class="err mt">⚠️ <strong>Seu pedido atrasou</strong> ('+late.lateMin+
+       ' min além do estimado). A loja foi avisada. '+
+       (late.canCancel
+         ?'Como passou de 30 min além do estimado e ainda não saiu para entrega, '+
+          'você pode cancelar aqui pelo app com <strong>reembolso integral do Pix</strong>.'
+         :'Se passar de 30 min além do estimado e ainda não tiver saído para entrega, '+
+          'você poderá cancelar aqui pelo app com reembolso integral do Pix.')+'</div>';
+    if(late.canCancel)
+      h+='<button class="btn red big mt" data-action="cust-cancel-late" data-id="'+o.id+
+         '">Cancelar por atraso e pedir reembolso integral</button>';
+  }else if(eta){
+    h+='<p class="hint">Estimativa honesta: preparo que a loja informou + trajeto. '+
+       'Se atrasar, avisamos aqui e a loja também é avisada.</p>';
+  }
+  return h+"</div>";
+}
+function refundProofHtml(o){
+  if(!o.refundProofData||!isSafeProofData(o.refundProofData))return "";
+  return savedProofOcrBadgeHtml("refundProof",o,
+      {totalCents:refundDueCents(o),receiverName:o.customerName||"",pixKey:""})+
+    (o.refundProofData.indexOf("data:image/")===0
+      ?'<img class="proof-img mt" src="'+esc(o.refundProofData)+
+       '" alt="Comprovante da devolução do Pix" data-action="proof-zoom" title="Toque para ampliar">'+
+       '<p class="hint center">Comprovante da devolução — toque na imagem para ampliar.</p>'
+      :'<a class="btn dark mt" download="'+esc(o.refundProofName||"reembolso.pdf")+
+       '" href="'+esc(o.refundProofData)+'">Baixar comprovante da devolução (PDF)</a>');
+}
+function refundCustomerHtml(o){
+  if(!o.refundStatus)return "";
+  if(o.refundStatus==="enviado")
+    return '<div class="card"><h2>↩️ Reembolso enviado</h2>'+
+      '<div class="okbox">✅ A loja devolveu <strong>'+fmtBRL(refundDueCents(o))+
+      '</strong> no seu Pix'+(o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")+
+      ' ('+esc(refundReasonLabel(o))+'). Confira na sua conta.</div>'+
+      refundProofHtml(o)+"</div>";
+  return '<div class="card"><h2>↩️ Reembolso a caminho</h2>'+
+    '<div class="warnbox">A loja vai devolver <strong>'+fmtBRL(refundDueCents(o))+
+    '</strong> no seu Pix ('+esc(refundReasonLabel(o))+'). '+
+    'Quando ela enviar, o comprovante aparece aqui. '+REFUND_RULE+'</div></div>';
+}
+function refundStoreHtml(o){
+  if(!o.refundStatus)return "";
+  if(o.refundStatus==="enviado")
+    return '<div class="okbox mt">↩️ <strong>Reembolso enviado:</strong> '+
+      fmtBRL(refundDueCents(o))+" para "+esc(o.customerName)+
+      (o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")+
+      (o.refundSentBy?" por "+esc(o.refundSentBy):"")+".</div>"+refundProofHtml(o);
+  return '<div class="err mt">↩️ <strong>Reembolso pendente:</strong> devolva '+
+    fmtBRL(refundDueCents(o))+' no Pix de '+esc(o.customerName)+
+    ' ('+esc(refundReasonLabel(o))+'). '+REFUND_RULE+
+    ' Faça o Pix de volta, anexe o comprovante aqui e toque em registrar — '+
+    'o cliente vê "Reembolso enviado" com o comprovante. '+
+    '<strong>O aviso sonoro repete a cada 15 segundos</strong> enquanto o reembolso estiver pendente.</div>'+
+    proofPickerHtml("refund-proof-"+o.id,"Enviar comprovante da devolução")+
+    '<button class="btn green big mt" data-action="refund-send" data-id="'+o.id+
+    '">✅ Registrar devolução de '+fmtBRL(refundDueCents(o))+'</button>';
+}
+function issueTypeLabel(t){
+  return t==="faltando"?"Item faltando":t==="errado"?"Item errado"
+    :t==="embalagem"?"Embalagem violada":t==="qualidade"?"Qualidade do item"
+    :"Problema no pedido";
+}
+function issueReplyLabel(t){
+  return t==="reenviar"?"A loja vai reenviar o item"
+    :t==="reembolsar_item"?"A loja vai reembolsar o item"
+    :t==="explicar"?"Resposta da loja":"Resolução registrada";
+}
+function issueInfoHtml(o){
+  if(!o.issueStatus)return "";
+  var h='<div class="kv"><span class="k">Problema relatado</span><span class="v">'+
+    esc(issueTypeLabel(o.issueType))+(o.issueAt?" • "+fmtDate(o.issueAt):"")+"</span></div>"+
+    (o.issueText?'<div class="kv"><span class="k">Descrição</span><span class="v">'+
+      esc(o.issueText)+"</span></div>":"");
+  if(o.issuePhotoData&&isSafeProofData(o.issuePhotoData)&&
+     o.issuePhotoData.indexOf("data:image/")===0)
+    h+='<img class="proof-img mt" src="'+esc(o.issuePhotoData)+
+       '" alt="Foto do problema relatado" data-action="proof-zoom" title="Toque para ampliar">';
+  if(o.issueStatus==="resolvido")
+    h+='<div class="okbox mt">✅ <strong>'+esc(issueReplyLabel(o.issueReplyType))+
+       "</strong>"+(o.issueReplyText?"<br>"+esc(o.issueReplyText):"")+
+       (o.issueResolvedAt?'<br><span class="small">Registrado em '+
+         fmtDate(o.issueResolvedAt)+"</span>":"")+"</div>";
+  return h;
+}
+function issueCustomerHtml(o){
+  var info=orderStatusInfo(o);
+  if(o.issueStatus==="aberto")
+    return '<div class="card"><h2>⚠️ Problema relatado</h2>'+issueInfoHtml(o)+
+      '<div class="warnbox mt">A loja recebeu em destaque e responde aqui no app: '+
+      'reenviar o item, reembolsar o item ou explicar. A resolução fica registrada neste pedido.</div></div>';
+  if(o.issueStatus==="resolvido")
+    return '<div class="card"><h2>⚠️ Problema relatado</h2>'+issueInfoHtml(o)+"</div>";
+  if(info.key!=="entregue")return "";
+  if(S.issueOpenId!==o.id)
+    return '<button class="btn amber big mb" data-action="issue-open" data-id="'+o.id+
+      '">⚠️ Veio algo errado</button>';
+  return '<div class="card"><h2>⚠️ Veio algo errado</h2>'+
+    '<p class="small">Conte o que aconteceu. A loja recebe em destaque e responde aqui: '+
+    'reenviar o item, reembolsar o item ou explicar.</p>'+
+    '<label class="fl" for="issue-type-'+o.id+'">Qual foi o problema?</label>'+
+    '<select id="issue-type-'+o.id+'">'+
+    '<option value="faltando">Item faltando</option>'+
+    '<option value="errado">Item errado</option>'+
+    '<option value="embalagem">Embalagem violada</option>'+
+    '<option value="qualidade">Qualidade do item</option></select>'+
+    '<label class="fl" for="issue-text-'+o.id+'">Descreva rapidinho</label>'+
+    '<textarea id="issue-text-'+o.id+'" maxlength="300" '+
+    'placeholder="Ex.: faltou o suco de maracujá"></textarea>'+
+    proofPickerHtml("issue-photo-"+o.id,"Foto do problema (opcional)","foto")+
+    '<button class="btn red big mt" data-action="issue-send" data-id="'+o.id+
+    '">Enviar para a loja</button></div>';
+}
+function issueStoreHtml(o){
+  if(!o.issueStatus)return "";
+  if(o.issueStatus==="resolvido")
+    return '<div class="mt"><strong>⚠️ Problema relatado pelo cliente</strong>'+
+      issueInfoHtml(o)+"</div>";
+  return '<div class="err mt">⚠️ <strong>Veio algo errado — responda ao cliente.</strong>'+
+    ' Escolha reenviar o item, reembolsar o item no Pix ou explicar. '+
+    'A resolução fica registrada no pedido para cliente, loja e administrador.</div>'+
+    issueInfoHtml(o)+
+    '<label class="fl" for="issue-reply-type-'+o.id+'">Como você resolve?</label>'+
+    '<select id="issue-reply-type-'+o.id+'">'+
+    '<option value="reenviar">Reenviar o item</option>'+
+    '<option value="reembolsar_item">Reembolsar o item no Pix</option>'+
+    '<option value="explicar">Explicar ao cliente</option></select>'+
+    '<label class="fl" for="issue-reply-amount-'+o.id+'">Valor do item a reembolsar (se for reembolso)</label>'+
+    '<input type="text" id="issue-reply-amount-'+o.id+'" inputmode="decimal" placeholder="Ex.: 9,00">'+
+    '<label class="fl" for="issue-reply-text-'+o.id+'">Mensagem para o cliente</label>'+
+    '<textarea id="issue-reply-text-'+o.id+'" maxlength="300" '+
+    'placeholder="Ex.: desculpe! O suco já está saindo daqui."></textarea>'+
+    '<button class="btn green big mt" data-action="issue-resolve" data-id="'+o.id+
+    '">Registrar resolução</button>';
+}
+function storeFeesHtml(o){
+  var store=profileById(o.storeId);
+  var plat=platformFeeFor(store,o.deliveryFeeCents,o.subtotalCents);
+  var repasse=(o.deliveryFeeCents||0)+plat;
+  return '<div class="kv"><span class="k">💰 Taxa do entregador neste pedido</span><span class="v">'+
+    fmtBRL(o.deliveryFeeCents)+'</span></div>'+
+    '<div class="kv"><span class="k">Taxa de uso da plataforma neste pedido</span><span class="v">'+
+    fmtBRL(plat)+'</span></div>'+
+    '<div class="kv"><span class="k">Você repassa no acerto (entregador + plataforma)</span><span class="v">'+
+    fmtBRL(repasse)+'</span></div>'+
+    '<p class="hint">Sem desconto escondido: o cliente pagou produtos + entrega; '+
+    'os produtos ficam na loja e só o repasse acima sai no acerto, item a item.</p>';
 }
 function appOrderCard(o){
   var info=orderStatusInfo(o);
@@ -3495,6 +3747,7 @@ function appOrderCard(o){
      '<div class="kv"><span class="k">Entrega ('+(o.km?Number(o.km).toFixed(1).replace(".",",")+" km":"")+
        ')</span><span class="v">'+fmtBRL(o.deliveryFeeCents)+"</span></div>"+
      '<div class="kv"><span class="k">Total pago pelo cliente</span><span class="v">'+fmtBRL(o.totalCents)+"</span></div>"+
+     storeFeesHtml(o)+
      '<div class="kv"><span class="k">Pagamento Pix</span><span class="v">'+
        (o.paymentConfirmedAt?"✅ "+esc(paymentConfirmedText(o))
          :o.pixProofData?"🧾 comprovante enviado"+(o.pixPaidAt?" em "+fmtDate(o.pixPaidAt):"")
@@ -3541,11 +3794,17 @@ function appOrderCard(o){
        '<button class="btn ghost" data-action="refuse-app-order" data-id="'+o.id+'">Recusar</button></div>'+
        '<p class="hint">Ao aceitar, o sistema chama os entregadores sozinho.</p>';
   }else if(o.deliveryId){
+    var lateLoja=orderLateInfo(o);
+    if(lateLoja&&lateLoja.isLate)
+      h+='<div class="err mt">⚠️ <strong>Pedido atrasado</strong> ('+lateLoja.lateMin+
+         ' min além do estimado de '+lateLoja.eta.total+' min). O cliente foi avisado'+
+         (lateLoja.canCancel?' e já pode cancelar pelo app com reembolso integral.':'.')+'</div>';
     h+='<div class="btn-row mt"><button class="btn dark" data-action="open-delivery" data-id="'+o.deliveryId+'">Ver a corrida</button>'+
        (o.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+
          waLink(o.customerPhone,"Olá, "+o.customerName+"! Seu pedido da "+o.storeName+" está a caminho. Código de entrega: "+o.deliveryCode)+
          '">Avisar no WhatsApp</a>':"")+"</div>";
   }
+  h+=refundStoreHtml(o)+issueStoreHtml(o);
   h+="</div>";
   return h;
 }
@@ -3556,15 +3815,25 @@ function viewPedidosApp(){
     return o.status==="aguardando_loja"&&!orderAwaitingPayment(o)});
   var andamento=orders.filter(function(o){
     var i=orderStatusInfo(o);return i.step===1||i.step===2});
+  var refunds=orders.filter(orderRefundPending);
+  var issues=orders.filter(function(o){return o.issueStatus==="aberto"});
   var fim=orders.filter(function(o){
-    var i=orderStatusInfo(o);return i.step===3||i.step===-1}).slice(0,15);
+    var i=orderStatusInfo(o);
+    return (i.step===3||i.step===-1)&&!orderRefundPending(o)&&o.issueStatus!=="aberto"
+  }).slice(0,15);
   var h="<h1>Pedidos do app</h1>"+
     '<p class="small mb">O cliente paga primeiro e envia o comprovante (o app lê e confere o valor, '+
     'mas o selo não prova o pagamento). Você confere se o Pix caiu na conta, '+
-    'confirma aqui e só então o pedido entra no preparo e o entregador é chamado.</p>';
+    'confirma aqui e só então o pedido entra no preparo e o entregador é chamado. '+
+    'Taxa sem surpresa: cada pedido mostra a taxa do entregador e a taxa da plataforma separadas, '+
+    'antes de aceitar e no acerto. '+REFUND_RULE+'</p>';
   if(!orders.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Nenhum pedido pelo app ainda. Monte seu cardápio e divulgue o link para os clientes.</p></div>';
+  if(refunds.length)
+    h+="<h2>↩️ Reembolsos pendentes ("+refunds.length+")</h2>"+refunds.map(appOrderCard).join("");
+  if(issues.length)
+    h+="<h2>⚠️ Veio algo errado ("+issues.length+")</h2>"+issues.map(appOrderCard).join("");
   if(awaitingPay.length)
     h+="<h2>💰 Aguardando confirmação de pagamento ("+awaitingPay.length+")</h2>"+
        awaitingPay.map(appOrderCard).join("");
@@ -4158,7 +4427,9 @@ function viewCustCheckout(){
          '">Pedir a chave Pix no WhatsApp</a>':""))+
     '<button type="button" class="btn ghost big mt" data-action="cust-back-loja">➕ Adicionar mais itens antes de enviar</button>'+
     '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button>'+
-    '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p></div>'+
+    '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p>'+
+    '<p class="hint center">Confira seu pedido na entrega antes de passar o código ao entregador: '+
+    'só passe o código depois de receber.</p></div>'+
     "</form></main>";
   return h;
 }
@@ -4177,8 +4448,10 @@ function updateCheckoutTotals(){
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
       '<div class="kv"><span class="k">Entrega ('+custFee.km.toFixed(1).replace(".",",")+" km"+
       (custFee.source?" • "+esc(custFee.source):"")+')</span><span class="v">'+fmtBRL(custFee.feeCents)+"</span></div>"+
+      '<div class="kv"><span class="k">Taxa de serviço</span><span class="v">'+fmtBRL(0)+"</span></div>"+
       '<div class="kv"><span class="k"><strong>Total</strong></span><span class="v" style="font-size:21px">'+
-      fmtBRL(total)+"</span></div>";
+      fmtBRL(total)+"</span></div>"+
+      '<p class="hint">Sem taxa escondida: você paga produtos + entrega, e nada mais. '+REFUND_RULE+'</p>';
     if(payTotal)payTotal.textContent=fmtBRL(total);
     if(copyValue)copyValue.setAttribute("data-text",(total/100).toFixed(2).replace(".",","));
     var proof=getStagedProof("co-checkout-proof");
@@ -4329,7 +4602,11 @@ async function submitCustomerOrder(){
     pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:proof.at||now(),
     paymentConfirmedAt:0,paymentConfirmedBy:"",paymentConfirmedById:null,
     paymentRejectedAt:0,paymentRejectedBy:"",
-    prepMinutes:0,orderNumber:null
+    prepMinutes:0,orderNumber:null,
+    refundStatus:"",refundCents:0,refundReason:"",refundRequestedAt:0,
+    refundProofData:"",refundProofName:"",refundSentAt:0,refundSentBy:"",
+    issueStatus:"",issueType:"",issueText:"",issuePhotoData:"",issueAt:0,
+    issueReplyType:"",issueReplyText:"",issueResolvedAt:0
   };
   Object.assign(data,proofOcrDocFields("pixProof",proof,
     {totalCents:totalCents,receiverName:store.name,pixKey:store.pixKey||""}));
@@ -4373,13 +4650,16 @@ function viewCustAcompanhar(){
       h+='<p class="small center">Entregador: <strong>'+esc(d.courierName)+"</strong></p>";
   }else{
     h+='<div class="err" style="margin:0">'+esc(info.label)+
-       (info.key==="recusado"?". Se você já pagou o Pix, fale com a loja no WhatsApp para combinar a devolução.":"")+"</div>";
+       (info.key==="recusado"&&!o.refundStatus?". Se você já pagou o Pix, fale com a loja no WhatsApp para combinar a devolução.":"")+"</div>";
   }
   h+="</div>";
+  h+=etaCustomerHtml(o);
+  h+=refundCustomerHtml(o);
   if(info.step>=1&&info.step<3){
     h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Seu código de entrega</div>'+
        '<div class="code-big">'+esc(o.deliveryCode)+"</div>"+
-       '<p class="small">Quando o entregador chegar, <strong>informe este código</strong> para ele confirmar a entrega. '+
+       '<p class="small"><strong>Confira seu pedido antes de passar o código. '+
+       'Só passe o código depois de receber</strong> e conferir os itens e a embalagem. '+
        "Só você e a loja sabem o código.</p></div>";
   }
   h+='<div class="card"><h2>Resumo</h2>'+
@@ -4391,8 +4671,10 @@ function viewCustAcompanhar(){
      '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(o.subtotalCents)+"</span></div>"+
      '<div class="kv"><span class="k">Entrega'+(o.km?" ("+Number(o.km).toFixed(1).replace(".",",")+" km)":"")+
        '</span><span class="v">'+fmtBRL(o.deliveryFeeCents)+"</span></div>"+
+     '<div class="kv"><span class="k">Taxa de serviço</span><span class="v">'+fmtBRL(0)+'</span></div>'+
      '<div class="kv"><span class="k"><strong>Total</strong></span><span class="v" style="font-size:20px">'+
-       fmtBRL(o.totalCents)+"</span></div></div>";
+       fmtBRL(o.totalCents)+"</span></div>"+
+     '<p class="hint">Sem taxa escondida: produtos + entrega, e nada mais. '+REFUND_RULE+'</p></div>';
   if(info.step>=0){
     h+='<div class="card"><h2>💰 Pagamento</h2>';
     if(o.paymentConfirmedAt){
@@ -4457,13 +4739,14 @@ function viewCustAcompanhar(){
          :'<p class="small">Combine direto com a loja para incluir o item e pagar a diferença.</p>')+
        "</div>";
   }
+  h+=issueCustomerHtml(o);
   if(store&&store.whatsapp)
     h+='<a class="btn green big mb" target="_blank" rel="noopener" href="'+
        waLink(store.whatsapp,"Olá, "+store.name+"! Fiz um pedido pelo Vapt-vupt ("+fmtBRL(o.totalCents)+").")+
        '">Falar com a loja no WhatsApp</a>';
   if(o.status==="aguardando_loja"||o.status==="aguardando_pagamento")
     h+='<button class="btn ghost big mb" data-action="cust-cancel-order" data-id="'+o.id+'">Cancelar este pedido</button>'+
-       (o.pixProofData?'<p class="hint center">Se você já pagou o Pix, fale com a loja no WhatsApp para combinar a devolução.</p>':"");
+       (o.pixProofData?'<p class="hint center">'+REFUND_RULE+' Ao cancelar, a loja registra a devolução aqui e você vê o comprovante.</p>':"");
   h+='<button class="btn red big" data-action="cust-back-lojas">Pedir de outra loja</button>';
   h+="</main>";
   return h;
@@ -5040,7 +5323,10 @@ function viewStage(d){
           :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">'+
           (enc?"WhatsApp de quem recebe":"WhatsApp do cliente")+"</a>":"")+"</div></div>";
     h+='<div class="card"><h3>Código de entrega</h3>'+
-       '<p class="small">Peça o código '+(enc?"a quem recebe":"ao cliente")+": só ele sabe. Digite aqui para confirmar a entrega.</p>"+
+       '<p class="small"><strong>Entregue primeiro, código depois:</strong> não peça o código antes de entregar. '+
+       'Deixe '+(enc?"quem recebe conferir a encomenda":"o cliente conferir o pedido e a embalagem")+
+       ', e só então peça o código '+(enc?"a quem recebe":"ao cliente")+
+       ' para confirmar a entrega aqui.</p>'+
        '<label class="fl" for="delivery-code-input-'+d.id+'">Código informado '+(enc?"por quem recebe":"pelo cliente")+'</label>'+
        '<input type="tel" id="delivery-code-input-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
        'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
@@ -5973,7 +6259,9 @@ function storePeriodCardHtml(m,data,isCurrent){
       ?'<div class="kv"><span class="k">💵 Desconto em espécie (dinheiro que o entregador ficou)</span><span class="v">−'+
        fmtBRL(data.pending.cashDeduction)+"</span></div>":"")+
     '<div class="kv"><span class="k"><strong>Total a repassar</strong></span>'+
-      '<span class="v" style="font-size:20px">'+fmtBRL(data.pending.total)+"</span></div>";
+      '<span class="v" style="font-size:20px">'+fmtBRL(data.pending.total)+"</span></div>"+
+    '<p class="hint">Sem desconto escondido: taxa dos entregadores e taxa da plataforma separadas, '+
+    'pedido a pedido logo abaixo.</p>';
   if(data.docs.length)
     h+='<p class="hint">Já enviado neste período: '+
        fmtBRL(data.docs.reduce(function(s,x){return s+(x.totalCents||0)},0))+
@@ -6074,6 +6362,10 @@ function viewSuporte(){
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
      "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador, anexa o comprovante no app e o entregador confirma o recebimento (ou marca que não caiu, e quem envia reenvia) — por isso encomenda não entra no acerto das lojas.</span></p>"+
      "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>O cliente paga primeiro: no fechamento do pedido ele copia a chave Pix da loja, paga produtos + entrega no banco dele, anexa o comprovante da galeria (banco não deixa print: ele baixa o comprovante no banco, ou compartilha direto do banco para o Vapt-vupt com o app instalado na tela inicial; também dá para tirar foto, enviar o PDF ou colar a imagem). O app lê o comprovante no aparelho e confere valor, recebedor e data, mostrando o selo de leitura para cliente e loja — divergência aparece em vermelho, mas o selo não prova o pagamento. Só então ele envia o pedido. O pedido aparece em “Pedidos” na tela da loja, em destaque e com som de aviso, aguardando confirmação de pagamento. O lojista confere se o Pix caiu na conta e toca em “Confirmar pagamento”: a confirmação fica registrada com data e hora, o pedido é liberado para o preparo e o entregador é chamado sozinho. Se o pagamento não caiu, o lojista toca em “Pagamento não caiu” e o cliente é avisado para conferir e reenviar o comprovante — sem preparo e sem entregador até confirmar. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p>"+
+     "<p><strong>Cancelou antes do preparo, e o Pix?</strong><br><span class='small'>"+REFUND_RULE+" Ao cancelar ou recusar um pedido já pago, o app marca o reembolso como pendente para a loja, com aviso repetido a cada 15 segundos. A loja faz o Pix de volta, anexa o comprovante no pedido e o cliente vê “Reembolso enviado” com valor e comprovante. O administrador acompanha reembolsos pendentes e feitos no painel.</span></p>"+
+     "<p><strong>E se o pedido atrasar?</strong><br><span class='small'>O cliente vê o tempo estimado honesto (preparo informado pela loja + trajeto) e o tempo decorrido. Se passar do estimado, o cliente é avisado (“Seu pedido atrasou, a loja foi avisada”) e a loja/entregador também. Passou de 30 min além do estimado e ainda não saiu para entrega: o cliente pode cancelar pelo app com reembolso integral do Pix.</span></p>"+
+     "<p><strong>Veio item faltando ou errado?</strong><br><span class='small'>No pedido entregue, o cliente toca em “Veio algo errado”, escolhe o problema (item faltando, item errado, embalagem violada ou qualidade), pode anexar foto e descrever. A loja recebe em destaque e responde no app: reenviar o item, reembolsar o item no Pix ou explicar. A resolução fica registrada no pedido para cliente, loja e administrador. E lembre o cliente: conferir o pedido antes de passar o código — só passar o código depois de receber.</span></p>"+
+     "<p><strong>Tem taxa escondida?</strong><br><span class='small'>Não. O cliente vê produtos, entrega, taxa de serviço R$ 0,00 e total separados antes de pagar. O lojista vê, em cada pedido e no acerto, a taxa do entregador e a taxa de uso da plataforma separadas — sem desconto escondido.</span></p>"+
      "<p><strong>E quando o cliente paga em dinheiro ao entregador?</strong><br><span class='small'>Na chamada manual, a loja marca “Dinheiro ao entregador”. Ao fechar a entrega, o entregador escolhe no app uma de duas opções: deixar o dinheiro na loja (fica pendente até a loja confirmar o recebimento com um toque) ou descontar do saldo dele (a parte da loja é abatida automaticamente do saldo a receber e do repasse da loja no acerto). Nada é contado duas vezes e a escolha fica registrada em cada entrega.</span></p></div>";
   return h;
 }
@@ -6179,6 +6471,12 @@ function viewAdminPainel(){
     '<div class="stat"><div class="l">Entregadores a pagar</div><div class="v">'+
       fmtBRL(courierPayableDeliveries().reduce(function(s,d){return s+deliveryTotalCents(d)},0))+
       ' <span class="small">(repasse já confirmado)</span></div></div>'+
+    '<div class="stat"><div class="l">↩️ Reembolsos pendentes</div><div class="v">'+
+      S.orders.filter(orderRefundPending).length+
+      ' <span class="small">('+fmtBRL(S.orders.filter(orderRefundPending)
+        .reduce(function(s,o){return s+refundDueCents(o)},0))+')</span></div></div>'+
+    '<div class="stat"><div class="l">⚠️ Problemas abertos</div><div class="v">'+
+      S.orders.filter(function(o){return o.issueStatus==="aberto"}).length+"</div></div>"+
     '<div class="stat"><div class="l">Suporte aberto</div><div class="v">'+openSupport+"</div></div></div>"+
     (function(){
       var awaiting=S.orders.filter(orderAwaitingPayment)
@@ -6200,6 +6498,29 @@ function viewAdminPainel(){
                 {totalCents:o.totalCents,receiverName:o.storeName||"",
                  pixKey:(profileById(o.storeId)||{}).pixKey||""})+
               proofHtml(o.pixProofData,o.pixProofName,"comprovante Pix do cliente")+"</div>";
+          }).join("");
+      var refundsAll=S.orders.filter(function(o){return o.refundStatus})
+        .sort(function(a,b){return (b.refundRequestedAt||b.createdAt||0)-(a.refundRequestedAt||a.createdAt||0)});
+      if(refundsAll.length)
+        out+="<h2>↩️ Reembolsos ("+refundsAll.filter(orderRefundPending).length+" pendente(s))</h2>"+
+          refundsAll.slice(0,10).map(function(o){
+            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
+              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(refundDueCents(o))+"</span></div>"+
+              '<div class="small">'+esc(refundReasonLabel(o))+" • "+
+              (o.refundStatus==="enviado"
+                ?"✅ enviado"+(o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")
+                :"⏳ pendente desde "+fmtDate(o.refundRequestedAt||o.createdAt))+"</div>"+
+              refundProofHtml(o)+"</div>";
+          }).join("");
+      var issuesAll=S.orders.filter(function(o){return o.issueStatus})
+        .sort(function(a,b){return (b.issueAt||0)-(a.issueAt||0)});
+      if(issuesAll.length)
+        out+="<h2>⚠️ Item faltando/errado ("+
+          issuesAll.filter(function(o){return o.issueStatus==="aberto"}).length+" aberto(s))</h2>"+
+          issuesAll.slice(0,10).map(function(o){
+            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
+              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
+              issueInfoHtml(o)+"</div>";
           }).join("");
       if(cashPend.length||deductionPend>0)
         out+='<div class="card"><h3>💵 Dinheiro em espécie</h3>'+
@@ -7872,14 +8193,89 @@ async function doActionInner(action,el){
         break}
       case "refuse-app-order": {
         var orf=orderById(id);if(!orf)break;
+        var orfPaid=!!orf.pixProofData&&orf.paymentStatus!=="nao_caiu";
         if(await confirmBox("Recusar o pedido de "+orf.customerName+"? O cliente é avisado na tela dele. "+
-            "Se ele já pagou o Pix, combine a devolução pelo WhatsApp.")){
+            (orfPaid?"Como ele já pagou o Pix, o app marca o reembolso integral de "+
+              fmtBRL(orf.totalCents)+" como pendente: devolva e registre o comprovante em Pedidos."
+              :"Se ele já pagou o Pix, combine a devolução pelo WhatsApp."))){
+          var patchRf={status:"recusado",refusedAt:now()};
+          if(orfPaid)Object.assign(patchRf,{refundStatus:"pendente",
+            refundCents:orf.totalCents,refundReason:"recusado_loja",
+            refundRequestedAt:now()});
           var rr=await dbTransact("orders",id,
             function(x){return x.status==="aguardando_loja"||x.status==="aguardando_pagamento"},
-            {status:"recusado",refusedAt:now()});
+            patchRf);
           if(!rr.ok){toast("Este pedido já foi respondido — nada foi alterado.",5200);render();break}
-          render();toast("Pedido recusado.");
+          render();toast(orfPaid
+            ?"Pedido recusado. ↩️ Reembolso de "+fmtBRL(orf.totalCents)+
+             " pendente: devolva o Pix e registre o comprovante aqui em Pedidos."
+            :"Pedido recusado.",6500);
         }break}
+      case "refund-send": {
+        var orr=orderById(id);if(!orr)break;
+        if(!orderRefundPending(orr)){toast("Este reembolso já foi registrado.");render();break}
+        var proofRf=getStagedProof("refund-proof-"+id);
+        if(!proofRf){
+          toast("Faça o Pix de volta para "+orr.customerName+" ("+
+            fmtBRL(refundDueCents(orr))+") e anexe o comprovante da devolução aqui.",6500);
+          break}
+        var patchSend=Object.assign(
+          {refundStatus:"enviado",refundProofData:proofRf.data,
+           refundProofName:proofRf.name||"",refundSentAt:now(),
+           refundSentBy:m?m.name:""},
+          proofOcrDocFields("refundProof",proofRf,
+            {totalCents:refundDueCents(orr),receiverName:orr.customerName||"",pixKey:""}));
+        var rs=await dbTransact("orders",id,
+          function(x){return x.refundStatus==="pendente"},patchSend);
+        if(!rs.ok){toast("Este reembolso já foi registrado em outro aparelho.",5200);render();break}
+        linkProofDoc("orders",id,proofRf.data);
+        clearStagedProof("refund-proof-"+id);
+        render();
+        toast("↩️ Reembolso de "+fmtBRL(refundDueCents(orr))+
+          " registrado! O cliente já vê o comprovante no pedido dele. ✅",6500);
+        break}
+      case "issue-open":
+        S.issueOpenId=S.issueOpenId===id?null:id;render();break;
+      case "issue-send": {
+        var oi=orderById(id);if(!oi)break;
+        if(oi.issueStatus==="aberto"){toast("Este problema já foi enviado para a loja.");render();break}
+        var photoIssue=getStagedProof("issue-photo-"+id);
+        var ri=await dbTransact("orders",id,
+          function(x){return x.issueStatus!=="aberto"},
+          {issueStatus:"aberto",
+           issueType:fieldVal("issue-type-"+id)||"faltando",
+           issueText:fieldVal("issue-text-"+id).trim().slice(0,300),
+           issuePhotoData:photoIssue?photoIssue.data:"",
+           issuePhotoName:photoIssue?photoIssue.name||"":"",
+           issueAt:now(),issueReplyType:"",issueReplyText:"",issueResolvedAt:0});
+        if(!ri.ok){toast("Este problema já foi enviado.",5200);render();break}
+        clearStagedProof("issue-photo-"+id);
+        S.issueOpenId=null;render();
+        toast("⚠️ Problema enviado para a loja. Ela responde aqui no app: reenviar, reembolsar o item ou explicar.",7000);
+        break}
+      case "issue-resolve": {
+        var oir=orderById(id);if(!oir)break;
+        if(oir.issueStatus!=="aberto"){toast("Este problema já foi resolvido.");render();break}
+        var replyType=fieldVal("issue-reply-type-"+id)||"explicar";
+        var replyAmount=parseMoney(fieldVal("issue-reply-amount-"+id));
+        if(replyType==="reembolsar_item"&&replyAmount<=0){
+          toast("Informe o valor do item a reembolsar (ex.: 9,00).",5500);break}
+        var patchIr={issueStatus:"resolvido",issueReplyType:replyType,
+          issueReplyText:fieldVal("issue-reply-text-"+id).trim().slice(0,300),
+          issueResolvedAt:now(),issueResolvedBy:m?m.name:""};
+        if(replyType==="reembolsar_item")
+          Object.assign(patchIr,{refundStatus:"pendente",refundCents:replyAmount,
+            refundReason:"item_errado",refundRequestedAt:now(),
+            refundProofData:"",refundProofName:"",refundSentAt:0,refundSentBy:""});
+        var rir=await dbTransact("orders",id,
+          function(x){return x.issueStatus==="aberto"},patchIr);
+        if(!rir.ok){toast("Este problema já foi resolvido em outro aparelho.",5200);render();break}
+        render();
+        toast(replyType==="reembolsar_item"
+          ?"Resolução registrada. ↩️ Agora devolva "+fmtBRL(replyAmount)+
+           " no Pix do cliente e registre o comprovante em Pedidos."
+          :"Resolução registrada e visível para o cliente. ✅",7000);
+        break}
       /* --- app do cliente --- */
       case "cust-open-search":
         S.custView="pesquisa";S._focusSearch=true;render();scrollMainTop();break;
@@ -8029,12 +8425,46 @@ async function doActionInner(action,el){
       case "cust-cancel-order": {
         var oc=orderById(id);if(!oc)break;
         if(oc.status!=="aguardando_loja"&&oc.status!=="aguardando_pagamento"){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.");render();break}
-        if(await confirmBox("Cancelar este pedido?"+(oc.pixProofData?" Se já pagou o Pix, combine a devolução com a loja no WhatsApp.":""))){
+        var ocPaid=!!oc.pixProofData&&oc.paymentStatus!=="nao_caiu";
+        if(await confirmBox("Cancelar este pedido?"+(ocPaid
+            ?" "+REFUND_RULE+" A loja registra a devolução aqui e você vê o comprovante."
+            :oc.pixProofData?" Se já pagou o Pix, combine a devolução com a loja no WhatsApp.":""))){
+          var patchOc={status:"cancelado",cancelledAt:now(),cancelledBy:"cliente"};
+          if(ocPaid)Object.assign(patchOc,{refundStatus:"pendente",
+            refundCents:oc.totalCents,refundReason:"cancelado_cliente",
+            refundRequestedAt:now()});
           var ro=await dbTransact("orders",id,
             function(x){return x.status==="aguardando_loja"||x.status==="aguardando_pagamento"},
-            {status:"cancelado",cancelledAt:now(),cancelledBy:"cliente"});
+            patchOc);
           if(!ro.ok){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.",5500);render();break}
-          render();toast("Pedido cancelado.");
+          render();toast(ocPaid
+            ?"Pedido cancelado. ↩️ A loja vai devolver "+fmtBRL(oc.totalCents)+
+             " no seu Pix e o comprovante aparece aqui."
+            :"Pedido cancelado.",6500);
+        }break}
+      case "cust-cancel-late": {
+        var ol=orderById(id);if(!ol)break;
+        var liOl=orderLateInfo(ol);
+        if(!liOl||!liOl.canCancel){
+          toast("Este pedido ainda não pode ser cancelado por atraso pelo app.",5500);
+          render();break}
+        if(await confirmBox("Cancelar por atraso? O pedido está "+liOl.lateMin+
+            " min além do estimado e ainda não saiu para entrega. "+
+            REFUND_RULE)){
+          var patchOl={status:"cancelado",cancelledAt:now(),
+            cancelledBy:"cliente_atraso",refundStatus:"pendente",
+            refundCents:ol.totalCents,refundReason:"atraso",
+            refundRequestedAt:now()};
+          var rol=await dbTransact("orders",id,
+            function(x){return x.status==="aceito"},patchOl);
+          if(!rol.ok){toast("O pedido mudou agora (saiu para entrega ou foi respondido) — nada foi cancelado.",6000);render();break}
+          if(ol.deliveryId)
+            await dbTransact("deliveries",ol.deliveryId,
+              function(x){return x.status==="aguardando"||x.status==="aceita"},
+              {status:"cancelada",cancelledAt:now(),cancelledBy:"cliente_atraso"});
+          render();
+          toast("Pedido cancelado por atraso. ↩️ A loja vai devolver "+
+            fmtBRL(ol.totalCents)+" no seu Pix e o comprovante aparece aqui.",7000);
         }break}
       case "admin-delete-profile": {
         var p=profileById(id);
@@ -8511,6 +8941,10 @@ document.addEventListener("submit",async function(e){
 /* relógio: contadores, expiração da chamada, bloqueio do admin */
 setInterval(function(){
   checkIncomingCall();
+  $$("[data-elapsed-from]").forEach(function(el){
+    el.textContent=elapsedText(parseInt(el.getAttribute("data-elapsed-from"),10)||now());
+  });
+  checkLateAlerts();
   $$("[data-countdown-to]").forEach(function(el){
     var diff=parseInt(el.getAttribute("data-countdown-to"),10)-now();
     var late=diff<0;var s=Math.floor(Math.abs(diff)/1000);
@@ -8535,6 +8969,54 @@ setInterval(function(){
     if(pfLeft<=0)render();else pfLockEl.textContent=pfLeft;
   }
 },1000);
+var lastLateCheck=0;
+function checkLateAlerts(){
+  if(now()-lastLateCheck<15000)return;
+  lastLateCheck=now();
+  try{
+    if(!S.lateNotified)S.lateNotified={};
+    var m=me();
+    /* cliente acompanhando: aviso automático ao passar do estimado */
+    if(S.custOrderId){
+      var co=orderById(S.custOrderId);
+      var cli=co&&orderLateInfo(co);
+      if(cli&&cli.isLate&&!S.lateNotified["c:"+co.id]){
+        S.lateNotified["c:"+co.id]=true;
+        toast("⚠️ Seu pedido atrasou ("+cli.lateMin+
+          " min além do estimado). A loja foi avisada.",8000);
+        if(!isTyping())render();
+      }
+      if(cli&&cli.canCancel&&!S.lateNotified["cx:"+co.id]){
+        S.lateNotified["cx:"+co.id]=true;
+        if(!isTyping())render();
+      }
+    }
+    /* loja e entregador: aviso de atraso uma vez por pedido */
+    if(m&&S.authedId===S.meId&&m.role==="store"){
+      myStoreOrders().forEach(function(o){
+        var li=orderLateInfo(o);
+        if(li&&li.isLate&&o.status==="aceito"&&!S.lateNotified["s:"+o.id]){
+          S.lateNotified["s:"+o.id]=true;
+          beepBibi();
+          toast("⚠️ Pedido de "+o.customerName+" atrasou ("+li.lateMin+
+            " min além do estimado). O cliente foi avisado.",8000);
+        }
+      });
+    }
+    if(m&&S.authedId===S.meId&&m.role==="courier"){
+      S.deliveries.filter(function(d){
+        return d.courierId===m.id&&(d.status==="aceita"||d.status==="coletada")&&d.orderId;
+      }).forEach(function(d){
+        var o=orderById(d.orderId);var li=o&&orderLateInfo(o);
+        if(li&&li.isLate&&!S.lateNotified["e:"+o.id]){
+          S.lateNotified["e:"+o.id]=true;
+          toast("⚠️ Entrega de "+o.customerName+" atrasou ("+li.lateMin+
+            " min além do estimado).",8000);
+        }
+      });
+    }
+  }catch(e){}
+}
 /* trocar de aplicativo (Maps/WhatsApp) e voltar: mesma tela, mesma
    aba, mesmos campos. Só retoma localização/tela acesa e confere
    chamada nova — sem redesenhar por cima de formulário aberto. */
