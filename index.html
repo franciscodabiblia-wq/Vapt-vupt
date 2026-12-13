@@ -323,10 +323,36 @@ main.with-cart-bar{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0p
   display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(28,25,23,.16)}
 .pd-stepper button:active{transform:scale(.92)}
 .pd-stepper .q-n{min-width:44px;text-align:center;font-weight:900;font-size:22px}
-.cart-note{margin-top:8px;min-height:46px !important;padding:10px 12px !important;font-size:15px !important}
+.cart-note{margin-top:8px;min-height:42px !important;padding:9px 12px !important;
+  font-size:14.5px !important;background:var(--soft);border-color:transparent}
+.cart-note:focus{background:#fff;border-color:var(--red)}
 .remove-btn{border:0;background:#FFE7E4;color:var(--red-dark);font-weight:900;border-radius:999px;
   width:44px;height:44px;flex:none;font-size:19px;display:flex;align-items:center;justify-content:center}
 .remove-btn:active{transform:scale(.92)}
+/* carrinho do cliente: cada item em duas linhas limpas — nome inteiro
+   e subtotal em cima; preço unitário, −/+ compacto e remover embaixo.
+   Nada quebra letra por letra em largura de celular. */
+.cart-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cart-item:last-of-type{border-bottom:0}
+.cart-item-top{display:flex;align-items:baseline;gap:12px}
+.cart-item-name{flex:1;min-width:0;font-size:17px;font-weight:800;line-height:1.3;
+  overflow-wrap:break-word;word-break:normal}
+.cart-item-sub{flex:none;font-size:17px;font-weight:900;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.cart-item-controls{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.cart-unit{flex:1;min-width:0;color:var(--muted);font-size:14px;font-weight:650;
+  white-space:nowrap}
+.qty.compact button{width:38px;height:38px;font-size:20px}
+.qty.compact .q-n{min-width:26px;font-size:16px}
+.cart-remove{border:0;background:none;color:var(--red-dark);font-weight:800;
+  font-size:14.5px;padding:8px 4px;min-height:38px;flex:none}
+.cart-remove:active{opacity:.6}
+.cart-clear-row{display:flex;justify-content:flex-end;margin-top:6px}
+.co-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:12px 0 2px;margin-top:6px;border-top:2px solid var(--line)}
+.co-total-row .k{font-size:17px;font-weight:900}
+.co-total-row .v{font-size:27px;font-weight:900;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
 /* preço rápido do administrador, direto na lista do cardápio */
 .quick-price{display:flex;gap:8px;align-items:center;margin-top:10px;background:var(--soft);
   border-radius:13px;padding:8px}
@@ -495,71 +521,74 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .cmap-me.on{box-shadow:0 0 0 7px rgba(30,158,98,.35),0 5px 16px rgba(28,25,23,.35)}
 @media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:26px}}
 /* ===== entregador em corrida: navegação em tela cheia =====
-   Mapa ocupando tudo, trajeto por ruas, destino + distância grandes
-   no topo e UMA ação da etapa embaixo. Nada de cartão sobre cartão:
-   só uma faixa de destino, botões flutuantes e a folha de ação. */
-.cnav-top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
-  display:flex;align-items:stretch;gap:10px;pointer-events:none}
+   O mapa é o protagonista e o trajeto aparece de ponta a ponta:
+   no topo só uma faixa compacta (próxima curva + uma linha com
+   destino/distância/tempo), poucos botões pequenos nas bordas e,
+   embaixo, só a ação da etapa + "Mais". Nada cobre o trajeto. */
+.cnav-top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:20;
+  display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 .cnav-top>*{pointer-events:auto}
-.cnav-back{flex:none;width:58px;border:0;border-radius:19px;background:#fff;color:var(--ink);
-  font-size:32px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+.cnav-back{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);
+  font-size:28px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cnav-back:active{transform:scale(.94)}
-.cnav-dest{flex:1;min-width:0;background:var(--ink);color:#fff;border-radius:20px;
-  padding:11px 15px 12px;box-shadow:0 6px 20px rgba(28,25,23,.32)}
-.cnav-stage{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
-.cnav-name{font-size:22px;font-weight:900;line-height:1.12;letter-spacing:-.01em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cnav-addr{font-size:14px;font-weight:600;color:#E8DFD2;line-height:1.25;
+.cnav-dest{flex:1;min-width:0;background:var(--ink);color:#fff;border-radius:18px;
+  padding:9px 14px 10px;box-shadow:0 6px 20px rgba(28,25,23,.32)}
+.cnav-turn{font-size:17.5px;font-weight:900;line-height:1.25;letter-spacing:-.01em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cnav-eta{display:flex;align-items:baseline;gap:9px;margin-top:5px;flex-wrap:wrap}
-.cnav-eta .dist{font-size:27px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.cnav-eta .time{font-size:16px;font-weight:800;color:var(--yellow);font-variant-numeric:tabular-nums}
-.cnav-eta .prazo{font-size:13px;font-weight:700;color:#CFC6B8;font-variant-numeric:tabular-nums}
-.cnav-eta .prazo .countdown{display:inline;font-size:13px;color:#CFC6B8}
-.cnav-eta .prazo .countdown.late{color:#FF9B8A}
-.cnav-turn{margin-top:7px;background:rgba(255,255,255,.13);border-radius:12px;
-  padding:8px 11px;font-size:16.5px;font-weight:800;line-height:1.25;display:none}
-.cnav-turn.show{display:block}
 .cnav-turn .t-dist{color:var(--yellow);white-space:nowrap}
-.cnav-status{position:absolute;left:14px;right:86px;z-index:20;background:rgba(255,255,255,.94);
+.cnav-meta{display:flex;align-items:baseline;gap:8px;margin-top:3px;min-width:0;
+  font-size:13.5px;font-weight:700;color:#E8DFD2}
+.cnav-meta .dest-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;color:#fff;font-weight:800}
+.cnav-meta .dist{flex:none;font-size:16px;font-weight:900;color:var(--yellow);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnav-meta .time{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnav-meta .prazo{flex:none;color:#CFC6B8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnav-meta .prazo .countdown{display:inline;font-size:13.5px;color:#CFC6B8}
+.cnav-meta .prazo .countdown.late{color:#FF9B8A}
+.cnav-status{position:absolute;left:12px;right:12px;z-index:20;background:rgba(255,255,255,.95);
   border-radius:13px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);
   box-shadow:0 4px 14px rgba(28,25,23,.18);display:none;
-  top:calc(12px + env(safe-area-inset-top,0px))}
+  top:calc(10px + env(safe-area-inset-top,0px))}
 .cnav-status.show{display:block}
 .cnav-status.warn{background:#FFF3CC;color:#7A5200}
-.cnav-fabs{position:absolute;right:14px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
-  bottom:calc(var(--cnav-sheet-h,238px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cnav-fab{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:25px;
+.cnav-fabs{position:absolute;right:12px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  bottom:calc(var(--cnav-sheet-h,150px) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cnav-fab{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:21px;
   display:flex;align-items:center;justify-content:center;position:relative;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cnav-fab:active{transform:scale(.94)}
 .cnav-fab.on{background:var(--ink);color:var(--yellow);
   box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,25,23,.3)}
-.cnav-fab.sos{width:auto;border-radius:999px;padding:0 18px;color:var(--red-dark);
-  font-size:18px;font-weight:900;letter-spacing:.02em}
-.cnav-fab .fab-l{position:absolute;right:66px;top:50%;transform:translateY(-50%);
-  background:rgba(28,25,23,.88);color:#fff;font-size:12.5px;font-weight:800;
-  padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.cnav-fab.sos{width:auto;height:48px;border-radius:999px;padding:0 14px;color:var(--red-dark);
+  font-size:15px;font-weight:900;letter-spacing:.02em}
 .cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
-  border-radius:26px 26px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
-  padding:9px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cnav-bottom .cmap-grab{margin-bottom:10px}
-.cnav-alert{border-radius:13px;padding:9px 12px;font-weight:700;font-size:14.5px;margin-bottom:10px}
+  border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
+  padding:8px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cnav-bottom .cmap-grab{margin-bottom:8px}
+.cnav-bottom>.hint{display:none}
+.cnav-alert{border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnav-alert.ok{background:#E6F5ED;color:#0E5C36}
 .cnav-alert.warn{background:#FFF3CC;color:#7A5200}
 .cnav-alert.err{background:#FFE7E4;color:#AB0001}
-.cnav-code{text-align:center;margin-bottom:4px}
-.cnav-code .code-big{font-size:52px}
-.cnav-main-btn{min-height:70px;border-radius:999px;font-size:21px}
-.cnav-code-input{text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:66px}
-.cnav-secondary{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.cnav-secondary .btn{flex:1;min-width:0;min-height:48px;padding:10px 4px;font-size:13.5px;
-  letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cnav-queue{position:absolute;left:14px;z-index:20;border:0;border-radius:999px;background:var(--ink);
-  color:#fff;font-size:15px;font-weight:900;padding:12px 16px;min-height:50px;
+.cnav-code{text-align:center;margin-bottom:8px}
+.cnav-code .code-big{font-size:44px}
+.cnav-action-row{display:flex;gap:10px;align-items:stretch}
+.cnav-action-row .cnav-main-btn{flex:1;min-width:0}
+.cnav-action-row .slide{flex:1;min-width:0}
+.cnav-main-btn{min-height:62px;border-radius:999px;font-size:20px}
+.cnav-more{flex:none;width:72px;border:2px solid var(--line);border-radius:999px;
+  background:#fff;color:var(--ink);font-weight:900;font-size:15px;min-height:62px}
+.cnav-more:active{transform:scale(.96)}
+.cnav-code-label{font-size:14.5px;font-weight:700;margin:0 0 8px}
+.cnav-code-input{text-align:center;font-size:32px;font-weight:900;letter-spacing:.3em;
+  min-height:60px;margin-bottom:10px}
+.cnav-queue{position:absolute;left:12px;z-index:20;border:0;border-radius:999px;background:var(--ink);
+  color:#fff;font-size:14px;font-weight:900;padding:10px 14px;min-height:46px;
   box-shadow:0 6px 20px rgba(28,25,23,.35);
-  bottom:calc(var(--cnav-sheet-h,238px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(var(--cnav-sheet-h,150px) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cnav-queue:active{transform:scale(.97)}
 /* pinos do trajeto: loja/coleta, cliente e paradas da fila */
 .nav-pin{display:flex;flex-direction:column;align-items:center;pointer-events:none}
@@ -578,10 +607,10 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
   transition:transform .35s ease;will-change:transform}
 .cmap-me .me-moto{display:block}
 @media(prefers-reduced-motion:reduce){.cmap-me .me-arrow{transition:none}}
-@media(max-width:380px){.cnav-name{font-size:19px}.cnav-eta .dist{font-size:24px}
-  .cnav-secondary .btn{font-size:13.5px}}
+@media(max-width:380px){.cnav-turn{font-size:16px}.cnav-meta{font-size:12.5px}
+  .cnav-meta .dist{font-size:15px}.cnav-more{width:64px}}
 body:has(.cnav-bottom) .toast{
-  bottom:calc(var(--cnav-sheet-h,238px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(var(--cnav-sheet-h,150px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
 body:has(main.courier-map-main) .toast{
   bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1454,19 +1483,108 @@ function normProofText(t){
   return String(t||"").toLowerCase().normalize("NFD")
     .replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 }
+/* Valor do comprovante: só número que é valor de verdade.
+   Nunca montar valor de CPF/CNPJ mascarado, chave Pix (telefone),
+   ID da transação ou data — foi assim que um Pix de R$ 55,00 já foi
+   lido como "R$ 925,88" (dígitos do CPF). Um candidato só entra se
+   tiver "R$", rótulo de valor na linha, ou estiver sozinho na linha
+   (o valor em destaque no topo). Linha de documento nem é olhada. */
+function proofLineIsDocContext(normLine){
+  return /(cpf|cnpj|chave pix|telefone|celular|id da transacao|identificador|autenticacao|conta|agencia|documento|e2e|endtoend)/.test(normLine);
+}
 function parseProofMoneyCandidates(text){
-  var out=[],re=/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})/gi,m;
-  while((m=re.exec(text))!==null){
-    var cents=Math.round(parseFloat(m[1].replace(/\./g,"").replace(",","."))*100);
-    if(!cents||cents>100000000)continue;
-    var before=normProofText(text.slice(Math.max(0,m.index-48),m.index));
-    var score=0;
-    if(/valor|total|pago|pagamento|transferencia|enviado|pix/.test(before))score+=3;
-    if(/saldo|tarifa|taxa|limite/.test(before))score-=4;
-    if(/r\$/i.test(m[0]))score+=1;
-    out.push({cents:cents,score:score,index:m.index});
-  }
+  var lines=String(text||"").split(/\n+/);
+  var out=[],offset=0;
+  lines.forEach(function(line,li){
+    var norm=normProofText(line);
+    var docCtx=proofLineIsDocContext(norm)||/[•*]{2,}/.test(line);
+    var re=/(r\$\s*|rs\s+|r5\s*)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2}|\d+\.\d{2})/gi,m;
+    while((m=re.exec(line))!==null){
+      var hasCur=!!m[1],num=m[2];
+      /* "925.88" sem R$ é pedaço de documento/data, não valor */
+      if(/^\d+\.\d{2}$/.test(num)&&!hasCur)continue;
+      var beforeCh=m.index>0?line.charAt(m.index-1):"";
+      var afterCh=line.charAt(m.index+m[0].length)||"";
+      var after2=line.slice(m.index+m[0].length,m.index+m[0].length+2);
+      /* colado em outro número/documento: não é um valor isolado */
+      if(/[\d.,•*\-]/.test(beforeCh))continue;
+      if(/\d/.test(afterCh)||/^[-.]\d/.test(after2))continue;
+      if(docCtx)continue;
+      if(/(saldo|tarifa|taxa|limite|desconto|cashback)/.test(norm)&&
+         !/(valor total|total pago|valor pago)/.test(norm))continue;
+      var label=/(valor|total|pago|pagou|pagamento|transferencia|enviado|recebido|recebeu)/.test(norm);
+      var alone=normProofText(line.replace(m[0],""))
+        .replace(/[^a-z]/g,"").length<=3;
+      /* número solto no meio de uma frase não é o valor do Pix */
+      if(!hasCur&&!label&&!alone)continue;
+      var cents=Math.round(parseFloat(
+        num.replace(/\.(?=\d{3})/g,"").replace(",","."))*100);
+      if(!cents||cents>100000000)continue;
+      var score=0;
+      if(hasCur)score+=40;
+      if(label)score+=30;
+      if(alone)score+=25;
+      if(li<6)score+=20-li*2;
+      else if(li<12)score+=6;
+      out.push({cents:cents,score:score,index:offset+m.index,line:li,
+        hasCurrency:hasCur,label:label,alone:alone});
+    }
+    offset+=line.length+1;
+  });
   return out;
+}
+/* nome de quem recebeu: limpa e recusa rótulo ("Para", "De"…) */
+function cleanProofReceiver(s){
+  s=String(s||"").replace(/\s+/g," ").trim()
+    .replace(/^[:\-–—]\s*/,"")
+    .split(/\s+(?:cpf|cnpj|chave pix|institui|banco|conta|agencia)\b/i)[0]
+    .trim();
+  if(s.length>60)s=s.slice(0,60).trim();
+  var n=normProofText(s).trim();
+  if(s.length<3)return "";
+  if(/^(para|de|destinatario|recebedor|favorecido|remetente|pagador|nome|informacoes.*|dados.*|chave.*|cpf.*|cnpj.*)$/.test(n))
+    return "";
+  if(!/[A-Za-zÀ-ÿ]{3,}/.test(s))return "";
+  if(proofLineIsDocContext(n))return "";
+  return s;
+}
+function parseProofReceiver(lines){
+  var labelRe=/^(para|destinat[aá]rio|recebedor|favorecido|nome do recebedor|quem recebeu|recebido por)\b\s*:?\s*(.*)$/i;
+  for(var i=0;i<lines.length;i++){
+    var m=lines[i].match(labelRe);
+    if(!m)continue;
+    var inline=cleanProofReceiver(m[2]);
+    if(inline)return {receiver:inline,confidence:"alta"};
+    /* rótulo sozinho na linha: o nome está na linha seguinte,
+       pulando outros rótulos — nunca o próprio "Para" */
+    for(var j=i+1;j<Math.min(lines.length,i+4);j++){
+      var cand=cleanProofReceiver(lines[j]);
+      if(cand)return {receiver:cand,confidence:"alta"};
+      if(/^(de|remetente|pagador|origem)\b/i.test(normProofText(lines[j])))
+        break;
+    }
+  }
+  /* "Você enviou para Fulano" / "Pix para Fulano" na mesma linha */
+  for(var k=0;k<lines.length;k++){
+    var mm=lines[k].match(/\bpara\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ']+(?:\s+(?:[A-ZÀ-Ÿ][A-Za-zÀ-ÿ']+|de|da|do|das|dos)){0,4})/);
+    if(mm){
+      var r2=cleanProofReceiver(mm[1]);
+      if(r2)return {receiver:r2,confidence:"media"};
+    }
+  }
+  /* último recurso: nome em destaque no topo, antes do valor
+     (ex.: Nubank mostra o recebedor acima do R$) — confiança baixa,
+     nunca gera alerta sozinho */
+  for(var t=0;t<Math.min(lines.length,4);t++){
+    var top=lines[t].trim();
+    if(/^\d|R\$/.test(top))break;
+    if(/^[A-ZÀ-Ÿ][A-Za-zÀ-ÿ']+(?:\s+[A-ZÀ-Ÿ][A-Za-zÀ-ÿ']+){1,3}$/.test(top)){
+      var r3=cleanProofReceiver(top);
+      if(r3&&!/comprovante|transferencia|pagamento/i.test(normProofText(r3)))
+        return {receiver:r3,confidence:"baixa"};
+    }
+  }
+  return {receiver:"",confidence:"baixa"};
 }
 function parseProofText(text,expectedCents){
   var raw=String(text||"");
@@ -1478,28 +1596,25 @@ function parseProofText(text,expectedCents){
    ["valor",/valor/],["transacao",/transacao|autenticacao|id da|e2e/]
   ].forEach(function(pair){if(pair[1].test(norm))signals.push(pair[0])});
   var cands=parseProofMoneyCandidates(raw);
-  var chosen=null;
-  if(expectedCents){
-    chosen=cands.find(function(c){return Math.abs(c.cents-expectedCents)<=1})||null;
+  /* o valor esperado só desempata: nunca "procura" o total do pedido
+     no comprovante, senão um saldo igual ao pedido esconderia o erro */
+  var ranked=cands.slice().sort(function(a,b){
+    var sa=a.score+(expectedCents&&Math.abs(a.cents-expectedCents)<=1?3:0);
+    var sb=b.score+(expectedCents&&Math.abs(b.cents-expectedCents)<=1?3:0);
+    return sb-sa||a.index-b.index});
+  var chosen=ranked[0]||null;
+  var valueConfidence="baixa";
+  if(chosen){
+    valueConfidence=chosen.score>=65?"alta"
+      :chosen.score>=40?"media":"baixa";
+    /* outro valor diferente quase tão bem colocado: leitura incerta */
+    var rival=ranked.find(function(c){
+      return c.cents!==chosen.cents&&c.score>=chosen.score-8});
+    if(rival)valueConfidence="baixa";
   }
-  if(!chosen&&cands.length){
-    chosen=cands.slice().sort(function(a,b){
-      return b.score-a.score||a.index-b.index})[0];
-  }
-  /* recebedor: linha depois de recebedor/destinatário/favorecido/para */
-  var receiver="";
   var lines=raw.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean);
-  for(var i=0;i<lines.length&&!receiver;i++){
-    var ln=normProofText(lines[i]);
-    var mm=ln.match(/(?:recebedor|destinatario|favorecido|nome do recebedor)\s*:?\s*(.*)$/);
-    if(mm){
-      var rest=lines[i].slice(lines[i].toLowerCase().indexOf(mm[1]||""));
-      receiver=(mm[1]&&mm[1].length>2?rest:(lines[i+1]||"")).trim();
-    }
-  }
-  if(receiver.length>60)receiver=receiver.slice(0,60);
-  if(/^\d+$/.test(receiver.replace(/\D/g,""))&&receiver.replace(/\D/g,"").length>=10)
-    receiver=""; /* só número não é nome */
+  var recv=parseProofReceiver(lines);
+  var receiver=recv.receiver;
   var dateText="",dateTs=0;
   var dm=raw.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s*(?:as|às|-)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?)?/)||
          raw.match(/(\d{2})\/(\d{2})(?:\s*(?:as|às|-)?\s*(\d{1,2}):(\d{2}))?/);
@@ -1514,7 +1629,9 @@ function parseProofText(text,expectedCents){
   return {
     status:"lido",
     valueCents:chosen?chosen.cents:null,
-    receiver:receiver,dateText:dateText,dateTs:dateTs||null,
+    valueConfidence:valueConfidence,
+    receiver:receiver,receiverConfidence:recv.confidence,
+    dateText:dateText,dateTs:dateTs||null,
     isPix:signals.indexOf("pix")>=0||signals.length>=3,
     signals:signals,textLength:raw.trim().length,
     normText:norm.slice(0,4000)
@@ -1572,7 +1689,9 @@ function receiverMatches(ocr,ctx){
   return null;
 }
 /* veredito da leitura contra o pedido: reconhecido | divergente |
-   nao_lido | lendo, com motivos claros para cliente e loja */
+   incerto | nao_lido | lendo. Alerta vermelho (divergente) só quando
+   a leitura é confiável e realmente difere do pedido; leitura
+   incerta vira selo neutro — a loja confere na conta e decide. */
 function proofVerdict(ocr,ctx){
   ctx=ctx||{};
   if(!ocr||ocr.status==="lendo")
@@ -1585,16 +1704,22 @@ function proofVerdict(ocr,ctx){
       detail:(ocr.reason||"A imagem não ficou legível para a leitura automática.")+
         " Confira se é o comprovante certo deste pagamento — a loja confere o Pix na conta antes de confirmar."};
   var hard=[],warn=[];
-  var valueOk=null;
+  /* leitura antiga, sem confiança registrada, não vira alerta */
+  var valueConf=ocr.valueConfidence||"media";
+  var recvConf=ocr.receiverConfidence||"baixa";
+  var valueOk=null,valueHard=false;
   if(ocr.valueCents!=null&&ctx.totalCents!=null){
     valueOk=Math.abs(ocr.valueCents-ctx.totalCents)<=1;
-    if(!valueOk)hard.push("valor lido "+fmtBRL(ocr.valueCents)+
-      ", mas o pedido é "+fmtBRL(ctx.totalCents));
+    valueHard=!valueOk&&valueConf==="alta";
+    if(valueHard)
+      hard.push("valor lido "+fmtBRL(ocr.valueCents)+
+        ", mas o pedido é "+fmtBRL(ctx.totalCents));
   }
-  if(!ocr.isPix&&(ocr.textLength||0)>60)
-    hard.push("o documento não parece um comprovante Pix");
   var recvOk=receiverMatches(ocr,ctx);
-  if(recvOk===false)
+  /* recebedor diferente sozinho não é alerta vermelho: a chave pode
+     ser do dono da loja. Ele entra no alerta junto do valor errado;
+     sozinho, vira selo neutro para a loja conferir. */
+  if(recvOk===false&&recvConf==="alta"&&valueHard)
     hard.push("recebedor lido (“"+ocr.receiver+"”) não confere com "+
       (ctx.receiverName||"quem deve receber"));
   if(ocr.dateTs){
@@ -1602,16 +1727,8 @@ function proofVerdict(ocr,ctx){
     if(age>48*3600*1000||age<-24*3600*1000)
       warn.push("data lida: "+(ocr.dateText||fmtDate(ocr.dateTs))+" — confira se é de hoje");
   }
-  if(ocr.valueCents==null){
-    if(hard.length)
-      return {key:"divergente",cls:"err",
-        label:"⚠️ Confira o comprovante: "+hard.join("; "),
-        detail:"Não consegui ler o valor. Se tiver certeza de que é o comprovante certo, pode enviar mesmo assim — a loja confere o Pix na conta e decide."};
-    return {key:"nao_lido",cls:"warnbox",
-      label:"🔎 Não consegui ler o valor do comprovante",
-      detail:"Confira se é o comprovante certo deste pagamento. Pode enviar mesmo assim: a loja confere o Pix na conta antes de confirmar."};
-  }
-  var parts=[fmtBRL(ocr.valueCents)];
+  var parts=[];
+  if(ocr.valueCents!=null)parts.push(fmtBRL(ocr.valueCents));
   if(ctx.receiverName&&(valueOk||recvOk))parts.push("para "+ctx.receiverName);
   else if(ocr.receiver)parts.push("para "+ocr.receiver);
   if(ocr.isPix)parts.push("comprovante Pix");
@@ -1620,6 +1737,14 @@ function proofVerdict(ocr,ctx){
     return {key:"divergente",cls:"err",
       label:"⚠️ Confira o comprovante: "+hard.join("; "),
       detail:"Li "+parts.join(" • ")+". Se estiver tudo certo, pode enviar mesmo assim — a loja confere o Pix na conta e decide."+
+        (warn.length?" Atenção: "+warn.join("; ")+".":"")};
+  var uncertain=ocr.valueCents==null||valueConf==="baixa"||
+    (valueOk===false)||recvOk===false;
+  if(uncertain)
+    return {key:"incerto",cls:"warnbox",
+      label:"🔎 Não consegui ler com certeza — a loja confere",
+      detail:(parts.length?"Li "+parts.join(" • ")+", mas sem certeza. ":"")+
+        "Confira se é o comprovante certo deste pagamento. Pode enviar mesmo assim: a loja confere o Pix na conta antes de confirmar."+
         (warn.length?" Atenção: "+warn.join("; ")+".":"")};
   return {key:"reconhecido",cls:"okbox",
     label:"✅ Comprovante reconhecido: "+parts.join(" • "),
@@ -1643,14 +1768,19 @@ function savedProofOcrBadgeHtml(prefix,doc,ctx){
     :status==="nao_lido"?{status:"nao_lido",reason:doc[prefix+"OcrReason"]||""}
     :{status:"lido",valueCents:doc[prefix+"OcrValueCents"]!=null?
         doc[prefix+"OcrValueCents"]:null,
+      valueConfidence:doc[prefix+"OcrValueConfidence"]||"",
       receiver:doc[prefix+"OcrReceiver"]||"",
+      receiverConfidence:doc[prefix+"OcrReceiverConfidence"]||"",
       dateText:doc[prefix+"OcrDateText"]||"",
       dateTs:doc[prefix+"OcrDateTs"]||null,
       isPix:!!doc[prefix+"OcrIsPix"],textLength:200,
       normText:""};
   var v=proofVerdict(ocr,ctx);
   var stored=doc[prefix+"OcrVerdict"];
-  if(stored&&status==="lido"&&stored!==v.key){
+  /* divergente antigo, sem confiança registrada: não sustenta o
+     alerta vermelho — vale o veredito recalculado (selo neutro) */
+  if(stored&&status==="lido"&&stored!==v.key&&
+     !(stored==="divergente"&&!doc[prefix+"OcrValueConfidence"])){
     v.key=stored;
     v.cls=stored==="reconhecido"?"okbox":stored==="divergente"?"err":"warnbox";
     if(stored==="divergente")
@@ -1667,10 +1797,13 @@ function proofOcrDocFields(prefix,proof,ctx){
   var ocr=(proof&&proof.ocr)||{status:"lendo"};
   var v=proofVerdict(ocr,ctx);
   var f={};
-  f[prefix+"OcrStatus"]=v.key==="reconhecido"||v.key==="divergente"?"lido":v.key;
+  f[prefix+"OcrStatus"]=["reconhecido","divergente","incerto"]
+    .indexOf(v.key)>=0?"lido":v.key;
   f[prefix+"OcrVerdict"]=v.key;
   f[prefix+"OcrValueCents"]=ocr.valueCents!=null?ocr.valueCents:null;
+  f[prefix+"OcrValueConfidence"]=ocr.valueConfidence||"";
   f[prefix+"OcrReceiver"]=ocr.receiver||"";
+  f[prefix+"OcrReceiverConfidence"]=ocr.receiverConfidence||"";
   f[prefix+"OcrDateText"]=ocr.dateText||"";
   f[prefix+"OcrDateTs"]=ocr.dateTs||null;
   f[prefix+"OcrIsPix"]=!!ocr.isPix;
@@ -4527,7 +4660,7 @@ function custCartBarHtml(){
       "</div></div>";
   return '<div class="cart-bar"><div class="btn-row">'+
     '<button class="btn red big" style="flex:2.4" data-action="go-checkout">'+
-    "🛒 Ver carrinho • "+cartCount()+" item(ns) • "+fmtBRL(cartSubtotalCents())+
+    "🛒 Ver carrinho • "+cartCount()+(cartCount()===1?" item":" itens")+" • "+fmtBRL(cartSubtotalCents())+
     '<span style="font-weight:700;font-size:14px;display:block">'+esc(store.name)+"</span></button>"+
     '<button class="btn ghost big" style="flex:1;background:#fff" data-action="cart-clear">Limpar</button>'+
     "</div></div>";
@@ -4538,9 +4671,9 @@ function custMainClass(){
 function cartSubtotalCents(){
   return cartLines().reduce(function(s,l){return s+l.product.priceCents*l.qty},0);
 }
-function qtyHtml(pid,qty){
+function qtyHtml(pid,qty,compact){
   if(!qty)return '<button class="add-btn" data-action="cart-add" data-id="'+pid+'">Adicionar</button>';
-  return '<span class="qty"><button data-action="cart-dec" data-id="'+pid+'" aria-label="Diminuir">−</button>'+
+  return '<span class="qty'+(compact?" compact":"")+'"><button data-action="cart-dec" data-id="'+pid+'" aria-label="Diminuir">−</button>'+
     '<span class="q-n">'+qty+'</span>'+
     '<button data-action="cart-inc" data-id="'+pid+'" aria-label="Aumentar">+</button></span>';
 }
@@ -4999,24 +5132,24 @@ function viewCustCheckout(){
        '<button class="btn red big mt" data-action="cust-back-loja">Voltar ao cardápio</button></div></main>';
     return h;
   }
-  h+='<div class="card"><h2>Seu pedido ('+cartCount()+' item(ns))</h2>'+lines.map(function(l){
-    return '<div style="padding:10px 0;border-bottom:1px dashed var(--line)">'+
-      '<div class="row"><div class="grow"><strong>'+esc(l.product.name)+"</strong><br>"+
-      '<span class="small">'+fmtBRL(l.product.priceCents)+" cada</span></div>"+
-      qtyHtml(l.product.id,l.qty)+
-      '<span class="money" style="min-width:72px;text-align:right">'+
-      fmtBRL(l.product.priceCents*l.qty)+"</span>"+
-      '<button type="button" class="remove-btn" data-action="cart-remove" data-id="'+l.product.id+
-      '" aria-label="Remover '+esc(l.product.name)+' do carrinho">✕</button></div>'+
+  h+='<div class="card"><h2>Seu pedido • '+cartCount()+
+    (cartCount()===1?" item":" itens")+'</h2>'+lines.map(function(l){
+    return '<div class="cart-item">'+
+      '<div class="cart-item-top"><span class="cart-item-name">'+
+      esc(l.product.name)+'</span>'+
+      '<span class="cart-item-sub">'+fmtBRL(l.product.priceCents*l.qty)+"</span></div>"+
+      '<div class="cart-item-controls">'+
+      '<span class="cart-unit">'+fmtBRL(l.product.priceCents)+" cada</span>"+
+      qtyHtml(l.product.id,l.qty,true)+
+      '<button type="button" class="cart-remove" data-action="cart-remove" data-id="'+l.product.id+
+      '" aria-label="Remover '+esc(l.product.name)+' do carrinho">Remover</button></div>'+
       '<input type="text" class="cart-note" id="cart-note-'+l.product.id+'" maxlength="120" '+
       'data-cart-note="'+l.product.id+'" value="'+esc(l.note)+
-      '" placeholder="Observação deste item (ex.: sem cebola)" '+
+      '" placeholder="Observação (ex.: sem cebola)" '+
       'aria-label="Observação de '+esc(l.product.name)+'"></div>';
   }).join("")+
     '<button type="button" class="btn amber big mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
-    '<p class="hint center">Volta ao cardápio da '+esc(store.name)+' sem perder o carrinho nem o que você já preencheu. '+
-    'O total, a taxa de entrega e o valor do Pix recalculam na hora.</p>'+
-    '<button type="button" class="btn ghost small-btn mt" data-action="cart-clear">Limpar carrinho</button></div>';
+    '<div class="cart-clear-row"><button type="button" class="cart-remove" data-action="cart-clear">Limpar carrinho</button></div></div>';
   h+='<form id="checkout-form"><div class="card"><h2>Entregar para</h2>'+
     '<label class="fl" for="co-name">Seu nome *</label>'+
     '<input type="text" id="co-name" required value="'+esc(cust.name||"")+'" placeholder="Nome de quem vai receber" autocomplete="name">'+
@@ -5043,12 +5176,9 @@ function viewCustCheckout(){
     '<div class="card"><h2>💰 Pague primeiro no Pix</h2>'+
     (store.pixKey
       ?'<div class="pay-instructions"><ol>'+
-       '<li>Copie a chave Pix da loja e pague o <strong>total</strong> no seu banco.</li>'+
-       '<li>Banco não deixa tirar print? <strong>Baixe o comprovante</strong> no banco e anexe da galeria — '+
-       'ou, com o Vapt-vupt <strong>instalado na tela inicial</strong>, no banco toque em '+
-       '<strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai direto neste pedido.</li>'+
-       '<li>O app <strong>lê o comprovante e confere o valor</strong>: confira o selo de leitura, '+
-       'toque em <strong>Enviar pedido</strong> e a loja confirma o Pix na conta para liberar.</li>'+
+       '<li>Pague o <strong>total</strong> na chave Pix da loja, no seu banco.</li>'+
+       '<li>Anexe o <strong>comprovante</strong> aqui embaixo e toque em <strong>Enviar pedido</strong>. '+
+       'A loja confirma o Pix na conta e libera seu pedido.</li>'+
        "</ol></div>"+
        '<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
        '<div class="pay-total" id="co-pay-total">—</div>'+
@@ -5062,7 +5192,6 @@ function viewCustCheckout(){
        (store.whatsapp?'<a class="btn green big" target="_blank" rel="noopener" href="'+
          waLink(store.whatsapp,"Olá, "+store.name+"! Quero fazer um pedido pelo Vapt-vupt. Qual é a chave Pix para eu pagar?")+
          '">Pedir a chave Pix no WhatsApp</a>':""))+
-    '<button type="button" class="btn ghost big mt" data-action="cust-back-loja">➕ Adicionar mais itens antes de enviar</button>'+
     '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button>'+
     '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p>'+
     '<p class="hint center">Confira seu pedido na entrega antes de passar o código ao entregador: '+
@@ -5093,16 +5222,15 @@ function updateCheckoutTotals(){
          (benefitCk.referredByName?" — indicação de "+esc(benefitCk.referredByName):"")+
          '</span><span class="v" style="color:var(--green)">−'+fmtBRL(custFee.feeCents)+"</span></div>"
         :"")+
-      '<div class="kv"><span class="k">Taxa de serviço</span><span class="v">'+fmtBRL(0)+"</span></div>"+
-      '<div class="kv"><span class="k"><strong>Total</strong></span><span class="v" style="font-size:21px">'+
+      '<div class="co-total-row"><span class="k">Total</span><span class="v">'+
       fmtBRL(total)+"</span></div>"+
       (acPhoneCk&&acPhoneCk.freeDeliveryStatus==="disponivel"&&!benefitCk
         ?'<p class="hint">🎁 Sua entrega grátis está ligada ao WhatsApp do seu cadastro ('+
          esc(fmtPhone(acPhoneCk.phone))+'). Use esse número neste pedido para ela entrar.</p>'
         :"")+
       '<p class="hint">'+(benefitCk
-        ?"Você paga só os produtos: a entrega deste pedido é grátis. "
-        :"Sem taxa escondida: você paga produtos + entrega, e nada mais. ")+REFUND_RULE+'</p>';
+        ?"Você paga só os produtos: a entrega deste pedido é grátis."
+        :"Produtos + entrega, sem taxa escondida.")+'</p>';
     if(payTotal)payTotal.textContent=fmtBRL(total);
     if(copyValue)copyValue.setAttribute("data-text",(total/100).toFixed(2).replace(".",","));
     var proof=getStagedProof("co-checkout-proof");
@@ -6016,7 +6144,7 @@ function initCourierMap(){
   measureNavSheet();
   if(el._courierMapReady){navSyncMap();return}
   if(!window.L){navShowStatus("O mapa não carregou agora (internet fraca?). "+
-    "A ação da etapa e o botão do Google Maps continuam funcionando.","warn");return}
+    "A ação da etapa e o botão Mais continuam funcionando.","warn");return}
   el._courierMapReady=true;
   navResetLayers();
   var pos=courierPos();
@@ -6160,40 +6288,75 @@ function navWazeUrl(dest){
   if(dest.point)return "https://waze.com/ul?ll="+dest.point.lat+","+dest.point.lng+"&navigate=yes";
   return "https://waze.com/ul?q="+encodeURIComponent(dest.query||dest.name||"")+"&navigate=yes";
 }
+function navWaLinkHtml(d,cls){
+  var enc=isEncomenda(d);
+  if(d.status==="aceita"&&d.storeWhatsapp)
+    return '<a class="btn green '+(cls||"")+'" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
+      ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt-vupt, estou a caminho da coleta."
+      :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">💬 WhatsApp</a>';
+  if(d.status==="coletada"&&d.customerPhone)
+    return '<a class="btn green '+(cls||"")+'" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
+      ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
+      :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">💬 WhatsApp</a>';
+  return "";
+}
+/* tudo que não é a ação da etapa mora atrás do "Mais": endereço
+   completo, detalhes, WhatsApp, Maps/Waze, não-atende e SOS */
+function openCourierNavMore(id){
+  var d=deliveryById(id);if(!d)return;
+  var enc=isEncomenda(d);
+  var dest=navDestination(d);
+  var h="<h2>"+esc(dest.stage)+"</h2>"+
+    '<div class="card"><p style="font-size:19px;margin:0"><strong>'+
+    esc(dest.icon+" "+(dest.name||"Destino"))+"</strong>"+
+    (dest.addr?"<br>"+esc(dest.addr):"")+
+    '<br><span class="small">Pedido #'+esc(d.orderNumber||"—")+"</span></p></div>"+
+    '<button class="btn ghost big mb" data-action="open-delivery" data-id="'+d.id+'">🧾 Detalhes do pedido</button>'+
+    (navWaLinkHtml(d,"big mb")||"")+
+    '<a class="btn dark big mb" target="_blank" rel="noopener" href="'+navMapsUrl(dest)+'">🗺 Abrir no Google Maps</a>'+
+    '<a class="btn ghost big mb" target="_blank" rel="noopener" href="'+navWazeUrl(dest)+'">Abrir no Waze</a>'+
+    (d.status==="coletada"
+      ?'<button class="btn ghost big mb" data-action="no-show" data-id="'+d.id+'">'+
+       (enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button>"
+      :"")+
+    emergencyBox()+
+    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"courier-nav-more",null);
+}
 function courierNavHtml(active){
   var d=navNextStop(active);
   NAVRT.deliveryId=d.id;
   var enc=isEncomenda(d);
   var dest=navDestination(d);
-  var mapsUrl=navMapsUrl(dest);
   var dl=deadlineFor(d);
   var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
     "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
-    "A ação da etapa e o Google Maps funcionam do mesmo jeito.</span></div></div>"+
+    "A ação da etapa continua funcionando.</span></div></div>"+
     '<div class="cmap" id="courier-map" aria-label="Mapa de navegação da entrega"></div>';
+  /* faixa compacta: próxima curva em destaque e UMA linha pequena
+     com destino, distância, tempo e prazo — o resto é mapa */
+  var turnDefault="🧭 "+dest.stage+" — siga o trajeto";
   h+='<div class="cnav-top">'+
     '<button class="cnav-back" data-action="courier-nav-exit" '+
       'aria-label="Voltar para a tela da etapa">‹</button>'+
     '<div class="cnav-dest">'+
-      '<div class="cnav-stage">'+esc(dest.stage)+" • Pedido #"+esc(d.orderNumber||"—")+"</div>"+
-      '<div class="cnav-name">'+esc(dest.name||"Destino")+"</div>"+
-      (dest.addr?'<div class="cnav-addr">'+esc(dest.addr)+"</div>":"")+
-      '<div class="cnav-eta"><span class="dist" id="nav-dist">—</span>'+
+      '<div class="cnav-turn" id="nav-turn" aria-live="polite" '+
+      'data-default="'+esc(turnDefault)+'">'+esc(turnDefault)+"</div>"+
+      '<div class="cnav-meta">'+
+      '<span class="dest-name">'+esc(dest.icon+" "+(dest.name||"Destino"))+"</span>"+
+      '<span class="dist" id="nav-dist">—</span>'+
       '<span class="time" id="nav-time">calculando…</span>'+
       (dl?'<span class="prazo">prazo <span class="countdown" data-countdown-to="'+dl+'">--:--</span></span>':"")+
-      "</div>"+
-      '<div class="cnav-turn" id="nav-turn" aria-live="polite"></div>'+
-    "</div></div>";
+      "</div></div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
   if(active.length>1)
     h+='<button class="cnav-queue" data-action="courier-nav-exit">＋'+(active.length-1)+
        (active.length===2?" parada na fila":" paradas na fila")+" ›</button>";
   h+='<div class="cnav-fabs">'+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
-      'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎'+
-      '<span class="fab-l" id="nav-follow-label">'+(courierFollow?"Seguindo":"Seguir")+"</span></button>"+
+      'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
-      'aria-label="Ver o trajeto inteiro">🗺<span class="fab-l">Trajeto</span></button>'+
+      'aria-label="Ver o trajeto inteiro">🗺</button>'+
     '<button class="cnav-fab sos" data-action="courier-sos" '+
       'aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
     "</div>";
@@ -6203,51 +6366,38 @@ function courierNavHtml(active){
   else if(d.status==="aceita"&&d.readyAt&&!enc)
     h+='<div class="cnav-alert ok">✅ Pedido pronto para coleta!</div>';
   else if(d.status==="aceita"&&enc&&d.paid&&!d.courierConfirmedAt)
-    h+='<div class="cnav-alert warn">🧾 Quem envia pagou no Pix e anexou o comprovante — confira nos Detalhes.</div>';
+    h+='<div class="cnav-alert warn">🧾 Pix pago e comprovante anexado — confira em Mais › Detalhes.</div>';
   else if(d.status==="coletada"&&!enc&&d.payMethod!=="pix"&&d.chargeCents)
     h+='<div class="cnav-alert warn">💵 Receba em dinheiro: <strong>'+fmtBRL(d.chargeCents)+"</strong>"+
        (d.changeForCents?" • troco para "+fmtBRL(d.changeForCents):"")+"</div>";
+  var main="";
   if(d.status==="aceita"&&!d.arrivedStoreAt){
-    h+='<button class="btn green big cnav-main-btn" data-action="arrived-store" data-id="'+d.id+'">📍 '+
-       (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>"+
-       '<p class="hint center">O código de coleta aparece aqui quando você chegar.</p>';
+    main='<button class="btn green big cnav-main-btn" data-action="arrived-store" data-id="'+d.id+'">📍 '+
+       (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>";
   }else if(d.status==="aceita"&&d.arrivedStoreAt){
     h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+
-       (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>"+
-       slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido");
+       (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>";
+    main=slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido");
   }else if(d.status==="coletada"){
-    h+='<label class="fl" for="delivery-code-input-'+d.id+'" style="margin-top:0">'+
-       "<strong>Chegou?</strong> Entregue primeiro, confira com "+(enc?"quem recebe":"o cliente")+
+    h+='<label class="cnav-code-label" for="delivery-code-input-'+d.id+'">'+
+       "Entregue, confira com "+(enc?"quem recebe":"o cliente")+
        " e só então peça o código:</label>"+
        '<input type="tel" class="cnav-code-input" id="delivery-code-input-'+d.id+'" '+
        'inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Código informado '+
-       (enc?"por quem recebe":"pelo cliente")+'">'+
-       '<button class="btn green big cnav-main-btn mt" data-action="confirm-delivery" data-id="'+d.id+
-       '">Confirmar entrega</button>'+
-       '<button class="btn ghost mt" style="width:100%;min-height:48px" data-action="no-show" data-id="'+d.id+'">'+
-       (enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button>";
+       (enc?"por quem recebe":"pelo cliente")+'">';
+    main='<button class="btn green big cnav-main-btn" data-action="confirm-delivery" data-id="'+d.id+
+       '">Confirmar entrega</button>';
   }else if(d.status==="devolucao"&&!d.returnedArrivedAt){
-    h+='<button class="btn green big cnav-main-btn" data-action="arrived-return" data-id="'+d.id+'">📍 '+
-       (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>"+
-       '<p class="hint center">O código da devolução aparece aqui quando você chegar.</p>';
+    main='<button class="btn green big cnav-main-btn" data-action="arrived-return" data-id="'+d.id+'">📍 '+
+       (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>";
   }else if(d.status==="devolucao"&&d.returnedArrivedAt){
     h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
-       (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>"+
-       slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja");
+       (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>";
+    main=slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja");
   }
-  var wa="";
-  if(d.status==="aceita"&&d.storeWhatsapp)
-    wa='<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
-      ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt-vupt, estou a caminho da coleta."
-      :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">WhatsApp</a>';
-  else if(d.status==="coletada"&&d.customerPhone)
-    wa='<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
-      ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
-      :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">WhatsApp</a>';
-  h+='<div class="cnav-secondary">'+
-     '<button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">Detalhes</button>'+wa+
-     '<a class="btn dark" target="_blank" rel="noopener" href="'+mapsUrl+'">Google Maps</a>'+
-     '<a class="btn ghost" target="_blank" rel="noopener" href="'+navWazeUrl(dest)+'">Waze</a>'+
+  h+='<div class="cnav-action-row">'+main+
+     '<button type="button" class="cnav-more" data-action="courier-nav-more" data-id="'+d.id+
+     '" aria-label="Mais opções: detalhes, WhatsApp, Google Maps, Waze">•••<br>Mais</button>'+
      "</div></div>";
   return h;
 }
@@ -6267,9 +6417,11 @@ function navShowStatus(msg,kind){
 }
 function navUpdateFollowBtn(){
   var btn=document.getElementById("nav-follow-btn");
-  var label=document.getElementById("nav-follow-label");
-  if(btn)btn.classList.toggle("on",!!courierFollow);
-  if(label)label.textContent=courierFollow?"Seguindo":"Seguir";
+  if(btn){
+    btn.classList.toggle("on",!!courierFollow);
+    btn.setAttribute("aria-label",courierFollow
+      ?"Seguindo minha posição no mapa":"Seguir minha posição no mapa");
+  }
 }
 var navLayers=[];
 function navResetLayers(){
@@ -6435,8 +6587,9 @@ function navUpdateEta(pos){
     timeEl.textContent=timeText;
   }
   if(turnEl){
-    if(turnHtml){turnEl.innerHTML=turnHtml;turnEl.classList.add("show")}
-    else{turnEl.innerHTML="";turnEl.classList.remove("show")}
+    /* sem curva para anunciar, a faixa mostra a etapa — nunca cresce */
+    var nextTurn=turnHtml||esc(turnEl.getAttribute("data-default")||"");
+    if(turnEl.innerHTML!==nextTurn)turnEl.innerHTML=nextTurn;
     measureNavSheet();
   }
 }
@@ -6475,8 +6628,14 @@ function navFitRoute(){
     if(pts.length===1)courierMap.setView(pts[0],16);
     return;
   }
-  courierMap.fitBounds(L.latLngBounds(pts).pad(0.14),
-    {paddingTopLeft:[10,170],paddingBottomRight:[10,250]});
+  /* enquadra o trajeto inteiro entre a faixa do topo e a folha
+     de ação, sem nenhum dos dois cobrir a linha */
+  var topEl=document.querySelector(".cnav-top");
+  var sheetEl=document.getElementById("cnav-bottom");
+  var padTop=(topEl?topEl.offsetTop+topEl.offsetHeight:110)+16;
+  var padBottom=(sheetEl?sheetEl.offsetHeight:150)+70;
+  courierMap.fitBounds(L.latLngBounds(pts).pad(0.08),
+    {paddingTopLeft:[14,padTop],paddingBottomRight:[14,padBottom]});
 }
 function navDrawRouteLine(line,dashed){
   navLayers=navLayers.filter(function(l){
@@ -6531,11 +6690,11 @@ async function fetchNavRoute(force){
   var pos=courierPos();
   if(!point){
     navShowStatus("Este destino não tem ponto marcado no mapa. "+
-      "Siga pelo endereço acima ou abra no Google Maps/Waze.","warn");
+      "Veja o endereço em Mais, ou abra no Google Maps/Waze por lá.","warn");
     navGeocodeDest(d,dest);navUpdateEta(pos);return;
   }
   if(!pos){
-    navShowStatus("Sem sua localização ainda — toque em ◎ Seguir e permita "+
+    navShowStatus("Sem sua localização ainda — toque em ◎ e permita "+
       "o GPS para ver o trajeto em tempo real.","warn");
     navUpdateEta(null);return;
   }
@@ -6598,7 +6757,7 @@ async function fetchNavRoute(force){
     navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
     navDrawFutureLeg(d,dest);
     navShowStatus("Não consegui traçar a rota pelas ruas agora — a linha "+
-      "tracejada é só uma aproximação. Se precisar, abra no Google Maps/Waze.","warn");
+      "tracejada é só uma aproximação. Se precisar, abra no Google Maps/Waze em Mais.","warn");
     if(NAVRT.fitPending){NAVRT.fitPending=false;navFitRoute()}
     navUpdateEta(courierPos());
   }finally{
@@ -9119,6 +9278,7 @@ async function doActionInner(action,el){
         S.courierNav=false;render();scrollMainTop();break;
       case "courier-nav-fit":
         courierFollow=false;navUpdateFollowBtn();navFitRoute();break;
+      case "courier-nav-more": openCourierNavMore(id);break;
       case "courier-nav":
         closeSheet();S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
       case "store-sub": S.storeSub=el.getAttribute("data-sub");render();break;
@@ -9440,6 +9600,7 @@ async function doActionInner(action,el){
               fmtBRL(deliveryTotalCents(dns)*2)+").")){
           await dbUpdate("deliveries",id,{status:"devolucao",noShowAt:now(),
             returnFeeCents:deliveryTotalCents(dns)});
+          if(S.sheetHtml)closeSheet(); /* veio do "Mais" da navegação */
           render();toast(isEncomenda(dns)
             ?"Devolução registrada: volte para quem enviou."
             :"Devolução registrada: volte para a loja.");
@@ -9774,7 +9935,9 @@ async function doActionInner(action,el){
         if(ocp.pixProofOcrVerdict==="divergente"){
           var vcp=proofVerdict(
             {status:"lido",valueCents:ocp.pixProofOcrValueCents,
+             valueConfidence:ocp.pixProofOcrValueConfidence||"alta",
              receiver:ocp.pixProofOcrReceiver||"",
+             receiverConfidence:ocp.pixProofOcrReceiverConfidence||"",
              dateText:ocp.pixProofOcrDateText||"",dateTs:ocp.pixProofOcrDateTs||null,
              isPix:!!ocp.pixProofOcrIsPix,textLength:200,
              normText:""},
