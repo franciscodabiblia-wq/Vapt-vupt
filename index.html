@@ -494,13 +494,102 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
   box-shadow:0 5px 16px rgba(28,25,23,.35)}
 .cmap-me.on{box-shadow:0 0 0 7px rgba(30,158,98,.35),0 5px 16px rgba(28,25,23,.35)}
 @media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:26px}}
+/* ===== entregador em corrida: navegação em tela cheia =====
+   Mapa ocupando tudo, trajeto por ruas, destino + distância grandes
+   no topo e UMA ação da etapa embaixo. Nada de cartão sobre cartão:
+   só uma faixa de destino, botões flutuantes e a folha de ação. */
+.cnav-top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
+  display:flex;align-items:stretch;gap:10px;pointer-events:none}
+.cnav-top>*{pointer-events:auto}
+.cnav-back{flex:none;width:58px;border:0;border-radius:19px;background:#fff;color:var(--ink);
+  font-size:32px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 18px rgba(28,25,23,.25)}
+.cnav-back:active{transform:scale(.94)}
+.cnav-dest{flex:1;min-width:0;background:var(--ink);color:#fff;border-radius:20px;
+  padding:11px 15px 12px;box-shadow:0 6px 20px rgba(28,25,23,.32)}
+.cnav-stage{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+.cnav-name{font-size:22px;font-weight:900;line-height:1.12;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnav-addr{font-size:14px;font-weight:600;color:#E8DFD2;line-height:1.25;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cnav-eta{display:flex;align-items:baseline;gap:9px;margin-top:5px;flex-wrap:wrap}
+.cnav-eta .dist{font-size:27px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cnav-eta .time{font-size:16px;font-weight:800;color:var(--yellow);font-variant-numeric:tabular-nums}
+.cnav-eta .prazo{font-size:13px;font-weight:700;color:#CFC6B8;font-variant-numeric:tabular-nums}
+.cnav-eta .prazo .countdown{display:inline;font-size:13px;color:#CFC6B8}
+.cnav-eta .prazo .countdown.late{color:#FF9B8A}
+.cnav-turn{margin-top:7px;background:rgba(255,255,255,.13);border-radius:12px;
+  padding:8px 11px;font-size:16.5px;font-weight:800;line-height:1.25;display:none}
+.cnav-turn.show{display:block}
+.cnav-turn .t-dist{color:var(--yellow);white-space:nowrap}
+.cnav-status{position:absolute;left:14px;right:86px;z-index:20;background:rgba(255,255,255,.94);
+  border-radius:13px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);
+  box-shadow:0 4px 14px rgba(28,25,23,.18);display:none;
+  top:calc(12px + env(safe-area-inset-top,0px))}
+.cnav-status.show{display:block}
+.cnav-status.warn{background:#FFF3CC;color:#7A5200}
+.cnav-fabs{position:absolute;right:14px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+  bottom:calc(var(--cnav-sheet-h,238px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cnav-fab{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:25px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 5px 18px rgba(28,25,23,.25)}
+.cnav-fab:active{transform:scale(.94)}
+.cnav-fab.on{background:var(--ink);color:var(--yellow);
+  box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,25,23,.3)}
+.cnav-fab.sos{width:auto;border-radius:999px;padding:0 18px;color:var(--red-dark);
+  font-size:18px;font-weight:900;letter-spacing:.02em}
+.cnav-fab .fab-l{position:absolute;right:66px;top:50%;transform:translateY(-50%);
+  background:rgba(28,25,23,.88);color:#fff;font-size:12.5px;font-weight:800;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
+  border-radius:26px 26px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
+  padding:9px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cnav-bottom .cmap-grab{margin-bottom:10px}
+.cnav-alert{border-radius:13px;padding:9px 12px;font-weight:700;font-size:14.5px;margin-bottom:10px}
+.cnav-alert.ok{background:#E6F5ED;color:#0E5C36}
+.cnav-alert.warn{background:#FFF3CC;color:#7A5200}
+.cnav-alert.err{background:#FFE7E4;color:#AB0001}
+.cnav-code{text-align:center;margin-bottom:4px}
+.cnav-code .code-big{font-size:52px}
+.cnav-main-btn{min-height:70px;border-radius:999px;font-size:21px}
+.cnav-code-input{text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:66px}
+.cnav-secondary{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cnav-secondary .btn{flex:1;min-width:0;min-height:48px;padding:10px 4px;font-size:13.5px;
+  letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnav-queue{position:absolute;left:14px;z-index:20;border:0;border-radius:999px;background:var(--ink);
+  color:#fff;font-size:15px;font-weight:900;padding:12px 16px;min-height:50px;
+  box-shadow:0 6px 20px rgba(28,25,23,.35);
+  bottom:calc(var(--cnav-sheet-h,238px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cnav-queue:active{transform:scale(.97)}
+/* pinos do trajeto: loja/coleta, cliente e paradas da fila */
+.nav-pin{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.nav-pin .p-ic{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;
+  box-shadow:0 4px 13px rgba(28,25,23,.32)}
+.nav-pin.dest .p-ic{width:56px;height:56px;font-size:29px;background:var(--red);border-color:#fff;
+  box-shadow:0 0 0 6px rgba(252,13,26,.3),0 5px 16px rgba(28,25,23,.35)}
+.nav-pin.done .p-ic{border-color:#B9AC9C;filter:grayscale(.7);opacity:.85}
+.nav-pin.approx .p-ic{border-style:dashed;border-color:var(--red-dark);background:#FFF3CC}
+.nav-pin.queue .p-ic{width:38px;height:38px;font-size:19px;border-color:var(--ink)}
+.nav-pin .p-l{margin-top:3px;background:rgba(28,25,23,.9);color:#fff;font-size:11.5px;font-weight:800;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.nav-pin.dest .p-l{background:var(--red)}
+.cmap-me .me-arrow{display:block;font-size:27px;line-height:1;color:var(--red-dark);
+  transition:transform .35s ease;will-change:transform}
+.cmap-me .me-moto{display:block}
+@media(prefers-reduced-motion:reduce){.cmap-me .me-arrow{transition:none}}
+@media(max-width:380px){.cnav-name{font-size:19px}.cnav-eta .dist{font-size:24px}
+  .cnav-secondary .btn{font-size:13.5px}}
+body:has(.cnav-bottom) .toast{
+  bottom:calc(var(--cnav-sheet-h,238px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
 body:has(main.courier-map-main) .toast{
   bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
-  nav.tabs,.topbar,.no-print,.cmap-top,.cmap-fabs,.cmap-bottom,.cmap-board{display:none !important}
+  nav.tabs,.topbar,.no-print,.cmap-top,.cmap-fabs,.cmap-bottom,.cmap-board,
+  .cnav-top,.cnav-fabs,.cnav-bottom,.cnav-queue,.cnav-status{display:none !important}
   main{padding:0;overflow:visible}
   #splash{display:none}
   body{overflow:visible}
@@ -763,6 +852,7 @@ var S={
   adminAuthed:false, detailId:null, callId:null, callStartedAt:0, callDeclined:{}, audioBlocked:false,
   draft:lsGet("vv_draft",{}), voiceOn:lsGet("vv_voice",true),
   homeMode:lsGet("vv_home_mode",false), mapDeliveryId:null,
+  courierNav:true,         /* em corrida: navegação em tela cheia (voltar cai na tela de etapa) */
   pedidosFilter:"ativos", finFilter:"resumo", finSub:"resumo", acertoOpen:null, loading:true,
   adminDeliveryFilter:"todos", bonusSeen:{}, busyCallSeen:{}, sessionAt:lsGet("vv_session_at",0)
 };
@@ -2454,10 +2544,13 @@ function tabBadge(tab){
 }
 function viewApp(){
   var m=me();
-  /* entregador sem corrida em andamento: mapa em tela cheia, sem
-     barra de cima nem abas embaixo (menu ☰ e pílula de ganhos levam
-     ao resto). Em corrida, a tela de etapa continua como era. */
-  if(m.role==="courier"&&S.tab==="inicio"&&!courierActive().length)
+  /* entregador no Início: mapa em tela cheia, sem barra de cima nem
+     abas embaixo. Sem corrida, a tela limpa de sempre (menu ☰ e
+     pílula de ganhos levam ao resto). Em corrida, vira navegação em
+     tela cheia com o trajeto; o voltar (‹ ou botão do celular) cai
+     na tela de etapa, que continua existindo por baixo. */
+  if(m.role==="courier"&&S.tab==="inicio"&&
+     (!courierActive().length||S.courierNav))
     return '<main class="courier-map-main">'+viewCourierHome()+"</main>";
   var h=topbar(m.name+(m.role==="store"?" • Loja":" • Entregador"))+"<main>";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
@@ -5746,7 +5839,10 @@ function viewCourierHome(){
   var m=me();
   var active=courierActive();
   var h="";
+  if(active.length&&S.courierNav)return courierNavHtml(active);
   if(active.length){
+    h+='<button class="btn red big mb" data-action="courier-nav-enter">'+
+       "🧭 Navegar no app (tela cheia)</button>";
     h+=viewStage(active[0]);
     if(active.length>1){
       h+="<h2 class='mt'>Na fila ("+(active.length-1)+")</h2>"+
@@ -5888,64 +5984,678 @@ function openCourierSos(){
    guardados fora do HTML para a atualização do GPS não redesenhar
    nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
 var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,
-    courierLocalPos=null,courierFollow=true;
+    courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true;
 function courierPos(){
+  /* GPS deste aparelho manda (tempo real, sem esperar a nuvem);
+     a posição salva no perfil é só reserva ao abrir o app */
+  if(courierLocalPos&&now()-courierLocalAt<90000)return courierLocalPos;
   var m=me();
-  if(m&&m.lat!=null&&m.lng!=null)return {lat:m.lat,lng:m.lng};
+  if(m&&m.lat!=null&&m.lng!=null)return {lat:Number(m.lat),lng:Number(m.lng)};
   return courierLocalPos;
 }
 function courierMarkerIcon(){
   var m=me();
+  var nav=typeof navIsActive==="function"&&navIsActive();
   return L.divIcon({className:"",iconSize:[54,54],iconAnchor:[27,27],
-    html:'<div class="cmap-me'+(m&&m.available?" on":"")+'">🛵</div>'});
+    html:'<div class="cmap-me'+(m&&m.available?" on":"")+'">'+
+      (nav?'<span class="me-arrow" aria-hidden="true">➤</span>'
+          :'<span class="me-moto" aria-hidden="true">🛵</span>')+"</div>"});
+}
+function updateCourierHeading(){
+  var el=document.querySelector("#courier-map .me-arrow");
+  if(!el)return;
+  if(courierHeading==null||isNaN(courierHeading)){
+    el.style.transform="rotate(-45deg)";return;
+  }
+  /* ➤ aponta para a direita (leste=90°); rumo do GPS é a partir do norte */
+  el.style.transform="rotate("+(courierHeading-90)+"deg)";
 }
 function initCourierMap(){
   var el=document.getElementById("courier-map");
-  if(!el){courierMap=null;courierMarker=null;return}
-  if(el._courierMapReady)return;
-  if(!window.L)return; /* sem Leaflet, o fundo com a logo explica */
+  if(!el){courierMap=null;courierMarker=null;navResetLayers();return}
+  measureNavSheet();
+  if(el._courierMapReady){navSyncMap();return}
+  if(!window.L){navShowStatus("O mapa não carregou agora (internet fraca?). "+
+    "A ação da etapa e o botão do Google Maps continuam funcionando.","warn");return}
   el._courierMapReady=true;
+  navResetLayers();
   var pos=courierPos();
   var center=courierMapCenter||pos||IMPERATRIZ_CENTER;
   courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],courierMapZoom);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap",maxZoom:19}).addTo(courierMap);
-  if(pos)courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon()})
+  if(pos)courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
     .addTo(courierMap).bindPopup("Você está aqui");
-  courierMap.on("dragstart",function(){courierFollow=false});
+  courierMap.on("dragstart",function(){
+    courierFollow=false;navUpdateFollowBtn();
+  });
   courierMap.on("moveend",function(){
     if(!courierMap)return;
     var c=courierMap.getCenter();
     courierMapCenter={lat:c.lat,lng:c.lng};courierMapZoom=courierMap.getZoom();
   });
   setTimeout(function(){if(courierMap)courierMap.invalidateSize()},80);
+  updateCourierHeading();
+  navSyncMap();
 }
 function updateCourierMapMarker(){
   var el=document.getElementById("courier-map");
   if(!el||!courierMap||!window.L)return;
+  updateCourierHeading();
   var pos=courierPos();if(!pos)return;
   if(!courierMarker){
-    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon()})
+    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
       .addTo(courierMap).bindPopup("Você está aqui");
+    updateCourierHeading();
     if(courierFollow)courierMap.panTo([pos.lat,pos.lng]);
+    navOnGpsMove(pos,true);
     return;
   }
   var cur=courierMarker.getLatLng();
-  if(Math.abs(cur.lat-pos.lat)<0.00005&&Math.abs(cur.lng-pos.lng)<0.00005)return;
+  var movedKm=haversineKm({lat:cur.lat,lng:cur.lng},pos)||0;
+  if(movedKm<0.004)return; /* parado: nada mexe, nada pisca */
   courierMarker.setLatLng([pos.lat,pos.lng]);
-  if(courierFollow)courierMap.panTo([pos.lat,pos.lng]);
+  if(courierFollow&&movedKm>=0.02){
+    if(navIsActive()&&courierMap.getZoom()<15)
+      courierMap.setView([pos.lat,pos.lng],16);
+    else courierMap.panTo([pos.lat,pos.lng]);
+  }
+  navOnGpsMove(pos,false);
 }
 function centerCourierMap(){
-  courierFollow=true;
+  courierFollow=true;navUpdateFollowBtn();
   var pos=courierPos();
-  if(pos&&courierMap){courierMap.setView([pos.lat,pos.lng],Math.max(courierMap.getZoom(),15));return}
+  if(pos&&courierMap){
+    courierMap.setView([pos.lat,pos.lng],
+      Math.max(courierMap.getZoom(),navIsActive()?16:15));
+    navOnGpsMove(pos,true);return;
+  }
   useMyLocation(function(p){
-    courierLocalPos=p;
+    courierLocalPos=p;courierLocalAt=now();
     if(courierMap){
-      courierMap.setView([p.lat,p.lng],15);
+      courierMap.setView([p.lat,p.lng],navIsActive()?16:15);
       updateCourierMapMarker();
     }
   });
+}
+/* ================= navegação em tela cheia durante a corrida =================
+   Ao aceitar, a tela vira navegação: mapa cheio, trajeto por ruas
+   reais (OSRM) do motoboy até a próxima parada, os três pontos no
+   mapa (motoboy em movimento, loja/coleta e cliente), distância e
+   tempo restantes grandes, próxima curva quando a rota informa, e
+   UMA ação da etapa embaixo. Privacidade como sempre: antes da
+   coleta o cliente é só bairro aproximado (círculo, sem endereço nem
+   rota exata) e código só aparece na hora certa. Posição, distância
+   e rota atualizam direto no DOM/mapa, fora do HTML — sem redesenhar
+   a tela a cada GPS, sem piscada. Google Maps/Waze continuam como
+   alternativa opcional, nunca obrigação. */
+var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
+  fetching:false,fetchSeq:0,lastFetchAt:0,routeOrigin:null,fitPending:false,
+  geoCache:{},geoTried:{},lastTrimAt:0,lastEtaText:"",gpsError:""};
+function navIsActive(){
+  var m=me();
+  return !!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"&&
+    S.courierNav&&courierActive().length);
+}
+function navDestination(d){
+  var enc=isEncomenda(d);
+  if(d.status==="coletada"){
+    return {kind:"customer",icon:enc?"📦":"🏠",
+      stage:enc?"Indo entregar a encomenda":"Indo entregar ao cliente",
+      name:d.customerName||(enc?"Quem recebe":"Cliente"),
+      addr:[d.address,d.bairro?"• "+d.bairro:"",d.reference?"Ref.: "+d.reference:""]
+        .filter(Boolean).join(" "),
+      point:d.lat!=null?{lat:Number(d.lat),lng:Number(d.lng)}:null,
+      query:[d.address,d.bairro,"Imperatriz MA"].filter(Boolean).join(", "),
+      pinLabel:enc?"Quem recebe":"Cliente"};
+  }
+  if(d.status==="devolucao"){
+    return {kind:"return",icon:enc?"📦":"🏪",
+      stage:enc?"Devolvendo para quem enviou":"Voltando para a loja",
+      name:enc?(d.senderName||d.storeName):d.storeName,
+      addr:d.storeAddress||"",
+      point:d.storeLat!=null?{lat:Number(d.storeLat),lng:Number(d.storeLng)}:null,
+      query:[d.storeAddress,"Imperatriz MA"].filter(Boolean).join(", "),
+      pinLabel:enc?"Coleta":"Loja"};
+  }
+  return {kind:"pickup",icon:enc?"📦":"🏪",
+    stage:enc?"Indo buscar a encomenda":"Indo buscar na loja",
+    name:enc?(d.senderName||d.storeName):d.storeName,
+    addr:[d.storeAddress||"",enc&&d.pickupReference?"Ref.: "+d.pickupReference:""]
+      .filter(Boolean).join(" • "),
+    point:d.storeLat!=null?{lat:Number(d.storeLat),lng:Number(d.storeLng)}:null,
+    query:[d.storeAddress,"Imperatriz MA"].filter(Boolean).join(", "),
+    pinLabel:enc?"Coleta":"Loja"};
+}
+/* próxima parada: quem já coletou entrega primeiro; entre paradas do
+   mesmo tipo, a mais perto do motoboy (com folga para não trocar de
+   destino a cada esquina). As demais paradas ficam como pinos. */
+function navNextStop(active){
+  if(!active.length)return null;
+  var carrying=active.filter(function(d){
+    return d.status==="coletada"||d.status==="devolucao"});
+  var pool=carrying.length?carrying:active;
+  var pos=courierPos();
+  if(pool.length<2||!pos)return pool[0];
+  var scored=pool.map(function(d){
+    var dest=navDestination(d);
+    return {d:d,km:dest.point?haversineKm(pos,dest.point):null};
+  });
+  if(scored.some(function(x){return x.km==null}))return pool[0];
+  scored.sort(function(a,b){return a.km-b.km});
+  var current=scored.filter(function(x){return x.d.id===NAVRT.deliveryId})[0];
+  if(current&&scored[0].d.id!==current.d.id&&scored[0].km>current.km*0.6)
+    return current.d;
+  return scored[0].d;
+}
+function navMapsUrl(dest){
+  /* só o destino no link: o Google Maps usa a posição atual como
+     origem sozinho — e a coordenada do motoboy fora do HTML é o que
+     impede a tela de redesenhar/piscar a cada atualização do GPS */
+  var d=dest.point?dest.point.lat+","+dest.point.lng
+    :encodeURIComponent(dest.query||dest.name||"");
+  return "https://www.google.com/maps/dir/?api=1&destination="+d+"&travelmode=driving";
+}
+function navWazeUrl(dest){
+  if(dest.point)return "https://waze.com/ul?ll="+dest.point.lat+","+dest.point.lng+"&navigate=yes";
+  return "https://waze.com/ul?q="+encodeURIComponent(dest.query||dest.name||"")+"&navigate=yes";
+}
+function courierNavHtml(active){
+  var d=navNextStop(active);
+  NAVRT.deliveryId=d.id;
+  var enc=isEncomenda(d);
+  var dest=navDestination(d);
+  var mapsUrl=navMapsUrl(dest);
+  var dl=deadlineFor(d);
+  var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
+    "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
+    "A ação da etapa e o Google Maps funcionam do mesmo jeito.</span></div></div>"+
+    '<div class="cmap" id="courier-map" aria-label="Mapa de navegação da entrega"></div>';
+  h+='<div class="cnav-top">'+
+    '<button class="cnav-back" data-action="courier-nav-exit" '+
+      'aria-label="Voltar para a tela da etapa">‹</button>'+
+    '<div class="cnav-dest">'+
+      '<div class="cnav-stage">'+esc(dest.stage)+" • Pedido #"+esc(d.orderNumber||"—")+"</div>"+
+      '<div class="cnav-name">'+esc(dest.name||"Destino")+"</div>"+
+      (dest.addr?'<div class="cnav-addr">'+esc(dest.addr)+"</div>":"")+
+      '<div class="cnav-eta"><span class="dist" id="nav-dist">—</span>'+
+      '<span class="time" id="nav-time">calculando…</span>'+
+      (dl?'<span class="prazo">prazo <span class="countdown" data-countdown-to="'+dl+'">--:--</span></span>':"")+
+      "</div>"+
+      '<div class="cnav-turn" id="nav-turn" aria-live="polite"></div>'+
+    "</div></div>";
+  h+='<div class="cnav-status" id="nav-status" role="status"></div>';
+  if(active.length>1)
+    h+='<button class="cnav-queue" data-action="courier-nav-exit">＋'+(active.length-1)+
+       (active.length===2?" parada na fila":" paradas na fila")+" ›</button>";
+  h+='<div class="cnav-fabs">'+
+    '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
+      'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎'+
+      '<span class="fab-l" id="nav-follow-label">'+(courierFollow?"Seguindo":"Seguir")+"</span></button>"+
+    '<button class="cnav-fab" data-action="courier-nav-fit" '+
+      'aria-label="Ver o trajeto inteiro">🗺<span class="fab-l">Trajeto</span></button>'+
+    '<button class="cnav-fab sos" data-action="courier-sos" '+
+      'aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
+    "</div>";
+  h+='<div class="cnav-bottom" id="cnav-bottom"><div class="cmap-grab"></div>';
+  if(d.hurryAt&&d.status==="aceita")
+    h+='<div class="cnav-alert err">⚡ A loja pediu pressa!</div>';
+  else if(d.status==="aceita"&&d.readyAt&&!enc)
+    h+='<div class="cnav-alert ok">✅ Pedido pronto para coleta!</div>';
+  else if(d.status==="aceita"&&enc&&d.paid&&!d.courierConfirmedAt)
+    h+='<div class="cnav-alert warn">🧾 Quem envia pagou no Pix e anexou o comprovante — confira nos Detalhes.</div>';
+  else if(d.status==="coletada"&&!enc&&d.payMethod!=="pix"&&d.chargeCents)
+    h+='<div class="cnav-alert warn">💵 Receba em dinheiro: <strong>'+fmtBRL(d.chargeCents)+"</strong>"+
+       (d.changeForCents?" • troco para "+fmtBRL(d.changeForCents):"")+"</div>";
+  if(d.status==="aceita"&&!d.arrivedStoreAt){
+    h+='<button class="btn green big cnav-main-btn" data-action="arrived-store" data-id="'+d.id+'">📍 '+
+       (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>"+
+       '<p class="hint center">O código de coleta aparece aqui quando você chegar.</p>';
+  }else if(d.status==="aceita"&&d.arrivedStoreAt){
+    h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+
+       (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>"+
+       slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido");
+  }else if(d.status==="coletada"){
+    h+='<label class="fl" for="delivery-code-input-'+d.id+'" style="margin-top:0">'+
+       "<strong>Chegou?</strong> Entregue primeiro, confira com "+(enc?"quem recebe":"o cliente")+
+       " e só então peça o código:</label>"+
+       '<input type="tel" class="cnav-code-input" id="delivery-code-input-'+d.id+'" '+
+       'inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Código informado '+
+       (enc?"por quem recebe":"pelo cliente")+'">'+
+       '<button class="btn green big cnav-main-btn mt" data-action="confirm-delivery" data-id="'+d.id+
+       '">Confirmar entrega</button>'+
+       '<button class="btn ghost mt" style="width:100%;min-height:48px" data-action="no-show" data-id="'+d.id+'">'+
+       (enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button>";
+  }else if(d.status==="devolucao"&&!d.returnedArrivedAt){
+    h+='<button class="btn green big cnav-main-btn" data-action="arrived-return" data-id="'+d.id+'">📍 '+
+       (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>"+
+       '<p class="hint center">O código da devolução aparece aqui quando você chegar.</p>';
+  }else if(d.status==="devolucao"&&d.returnedArrivedAt){
+    h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
+       (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>"+
+       slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja");
+  }
+  var wa="";
+  if(d.status==="aceita"&&d.storeWhatsapp)
+    wa='<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
+      ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt-vupt, estou a caminho da coleta."
+      :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">WhatsApp</a>';
+  else if(d.status==="coletada"&&d.customerPhone)
+    wa='<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
+      ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
+      :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">WhatsApp</a>';
+  h+='<div class="cnav-secondary">'+
+     '<button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">Detalhes</button>'+wa+
+     '<a class="btn dark" target="_blank" rel="noopener" href="'+mapsUrl+'">Google Maps</a>'+
+     '<a class="btn ghost" target="_blank" rel="noopener" href="'+navWazeUrl(dest)+'">Waze</a>'+
+     "</div></div>";
+  return h;
+}
+function measureNavSheet(){
+  var sheet=document.getElementById("cnav-bottom");
+  if(sheet)document.documentElement.style.setProperty(
+    "--cnav-sheet-h",sheet.offsetHeight+"px");
+  var top=document.querySelector(".cnav-top"),st=document.getElementById("nav-status");
+  if(top&&st)st.style.top=(top.offsetTop+top.offsetHeight+10)+"px";
+}
+window.addEventListener("resize",function(){measureNavSheet()});
+function navShowStatus(msg,kind){
+  var st=document.getElementById("nav-status");if(!st)return;
+  if(!msg){st.className="cnav-status";st.textContent="";return}
+  st.className="cnav-status show"+(kind==="warn"?" warn":"");
+  st.textContent=msg;measureNavSheet();
+}
+function navUpdateFollowBtn(){
+  var btn=document.getElementById("nav-follow-btn");
+  var label=document.getElementById("nav-follow-label");
+  if(btn)btn.classList.toggle("on",!!courierFollow);
+  if(label)label.textContent=courierFollow?"Seguindo":"Seguir";
+}
+var navLayers=[];
+function navResetLayers(){
+  navLayers.forEach(function(l){
+    try{if(courierMap)courierMap.removeLayer(l)}catch(e){}
+  });
+  navLayers=[];NAVRT.pinKey="";
+}
+function navPinIcon(icon,label,cls){
+  var big=cls&&cls.indexOf("dest")>=0,small=cls&&cls.indexOf("queue")>=0;
+  var w=big?56:(small?38:46);
+  return L.divIcon({className:"",iconSize:[w,w+24],iconAnchor:[w/2,w/2],
+    html:'<div class="nav-pin '+(cls||"")+'"><div class="p-ic">'+icon+"</div>"+
+      (label?'<div class="p-l">'+esc(label)+"</div>":"")+"</div>"});
+}
+function navAddPin(point,icon,label,cls){
+  if(!point||!courierMap||!window.L)return;
+  var mk=L.marker([point.lat,point.lng],
+    {icon:navPinIcon(icon,label,cls),interactive:false}).addTo(courierMap);
+  navLayers.push(mk);
+}
+function navDrawPins(active,d,dest){
+  if(!courierMap||!window.L)return;
+  var enc=isEncomenda(d);
+  var key=active.map(function(x){
+    return x.id+":"+x.status+":"+(x.storeLat||"")+","+(x.lat||"")}).join("|")+
+    "=>"+d.id;
+  if(key===NAVRT.pinKey)return;
+  NAVRT.pinKey=key;
+  /* remove só pinos/círculos antigos, mantendo a linha da rota */
+  navLayers=navLayers.filter(function(l){
+    if(l._navRoute)return true;
+    try{courierMap.removeLayer(l)}catch(e){}
+    return false;
+  });
+  var destPoint=dest.point||NAVRT.geoCache[d.id+":"+dest.kind]||null;
+  navAddPin(destPoint,dest.icon,dest.pinLabel,"dest");
+  if(d.status==="aceita"&&d.lat!=null){
+    /* cliente antes da coleta: só bairro aproximado, nunca o ponto exato */
+    var ap=approxPoint(Number(d.lat),Number(d.lng));
+    var circle=L.circle([ap.lat,ap.lng],{radius:800,color:"#AB0001",weight:2,
+      fillColor:"#FFCC00",fillOpacity:.3,interactive:false}).addTo(courierMap);
+    navLayers.push(circle);
+    navAddPin(ap,"🏠",(d.bairro||"Entrega")+" (aprox.)","approx");
+  }else if(d.status==="coletada"&&d.storeLat!=null){
+    navAddPin({lat:Number(d.storeLat),lng:Number(d.storeLng)},
+      enc?"📦":"🏪",enc?"Coleta":"Loja","done");
+  }else if(d.status==="devolucao"&&d.lat!=null){
+    navAddPin({lat:Number(d.lat),lng:Number(d.lng)},"🏠",
+      enc?"Quem recebe":"Cliente","done");
+  }
+  active.forEach(function(x){
+    if(x.id===d.id)return;
+    var xd=navDestination(x);
+    var xp=xd.point||NAVRT.geoCache[x.id+":"+xd.kind]||null;
+    /* duas paradas no mesmo lugar (ex.: duas coletas na mesma loja):
+       afasta o pino da fila para não esconder destino nem ponto visitado */
+    var mainPts=[destPoint,
+      d.storeLat!=null?{lat:Number(d.storeLat),lng:Number(d.storeLng)}:null,
+      d.lat!=null&&d.status!=="aceita"?{lat:Number(d.lat),lng:Number(d.lng)}:null];
+    if(xp&&mainPts.some(function(p){return p&&(haversineKm(xp,p)||0)<0.08}))
+      xp={lat:xp.lat+0.0008,lng:xp.lng+0.0008};
+    navAddPin(xp,xd.icon,"#"+(x.orderNumber||"—"),"queue");
+  });
+}
+function navDestPoint(d,dest){
+  return dest.point||NAVRT.geoCache[d.id+":"+dest.kind]||null;
+}
+function fmtNavDist(m){
+  if(m==null||isNaN(m))return "—";
+  if(m<950)return Math.max(10,Math.round(m/10)*10)+" m";
+  return (m/1000).toFixed(1).replace(".",",")+" km";
+}
+function fmtNavTime(sec){
+  if(sec==null||isNaN(sec))return "";
+  var min=Math.round(sec/60);
+  if(min<1)return "menos de 1 min";
+  return "~"+min+" min";
+}
+/* projeção do motoboy sobre a linha da rota (metros, aproximação local) */
+function navProject(pos){
+  var r=NAVRT.route;if(!r||!r.line||r.line.length<2)return null;
+  var lat0=pos.lat*Math.PI/180;
+  function xy(p){return {x:(p[1]-pos.lng)*111320*Math.cos(lat0),
+                        y:(p[0]-pos.lat)*110540}}
+  var best=null;
+  for(var i=0;i<r.line.length-1;i++){
+    var a=xy(r.line[i]),b=xy(r.line[i+1]);
+    var dx=b.x-a.x,dy=b.y-a.y,len2=dx*dx+dy*dy;
+    var t=len2?Math.max(0,Math.min(1,(-a.x*dx-a.y*dy)/len2)):0;
+    var px=a.x+t*dx,py=a.y+t*dy;
+    var off=Math.sqrt(px*px+py*py);
+    var segLen=r.cum[i+1]-r.cum[i];
+    var along=r.cum[i]+t*segLen;
+    if(!best||off<best.off)best={along:along,off:off,seg:i,t:t};
+  }
+  best.total=r.cum[r.cum.length-1];
+  best.remaining=Math.max(0,best.total-best.along);
+  return best;
+}
+function navTurnText(proj){
+  var r=NAVRT.route;
+  if(!r||!proj)return "";
+  if(proj.remaining<120)return "🏁 Chegando — o destino está logo à frente";
+  if(!r.steps||!r.steps.length)return "";
+  var step=null;
+  for(var i=0;i<r.steps.length;i++){
+    var s=r.steps[i];
+    if(s.type==="depart")continue;
+    if(s.along!=null&&s.along>proj.along+20){step=s;break}
+  }
+  if(!step)return "";
+  if(step.type==="arrive"&&proj.remaining>=250)return "";
+  var dist=step.along-proj.along;
+  var arrow="⬆",verb="Siga em frente";
+  var mod=step.modifier||"";
+  if(step.type==="arrive"){arrow="🏁";verb="Você chegou ao destino"}
+  else if(step.type==="roundabout"||step.type==="rotary"){arrow="🔄";verb="Entre na rotatória"}
+  else if(mod==="uturn"){arrow="↩";verb="Faça o retorno"}
+  else if(mod.indexOf("left")>=0){arrow=mod==="slight left"?"↖":"⬅";verb="Vire à esquerda"}
+  else if(mod.indexOf("right")>=0){arrow=mod==="slight right"?"↗":"➡";verb="Vire à direita"}
+  else if(step.type==="merge"){arrow="↗";verb="Entre na via"}
+  else if(step.type==="fork"){arrow="⬆";verb="Mantenha-se na via"}
+  var street=step.name?" na "+step.name:"";
+  return arrow+" "+verb+street+' <span class="t-dist">• '+fmtNavDist(dist)+"</span>";
+}
+function navUpdateEta(pos){
+  var distEl=document.getElementById("nav-dist");
+  var timeEl=document.getElementById("nav-time");
+  var turnEl=document.getElementById("nav-turn");
+  if(!distEl||!timeEl)return;
+  var active=courierActive();
+  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  if(!d)return;
+  var dest=navDestination(d);
+  var point=navDestPoint(d,dest);
+  var distText="—",timeText="",turnHtml="";
+  if(!pos){
+    timeText="sem sua localização ainda";
+  }else if(!point){
+    timeText="destino sem ponto no mapa";
+  }else if(NAVRT.route&&NAVRT.routeKey===d.id+":"+d.status){
+    var proj=navProject(pos);
+    if(proj){
+      var remaining=proj.remaining+(proj.off>60?proj.off:0);
+      distText=fmtNavDist(remaining);
+      var total=NAVRT.route.distance||proj.total||1;
+      timeText=fmtNavTime((NAVRT.route.duration||0)*remaining/total);
+      turnHtml=navTurnText(proj);
+      navTrimRoute(proj);
+    }
+  }else{
+    var straight=(haversineKm(pos,point)||0)*1000;
+    var est=straight*1.3;
+    distText="~"+fmtNavDist(est);
+    var m=me();var speedKmh=(m&&m.vehicle==="bike")?15:25;
+    timeText=fmtNavTime(est/1000/speedKmh*3600)+(NAVRT.fallback?" (aprox.)":"");
+  }
+  var key=distText+"|"+timeText;
+  if(key!==NAVRT.lastEtaText||distEl.textContent!==distText){
+    NAVRT.lastEtaText=key;
+    distEl.textContent=distText;
+    timeEl.textContent=timeText;
+  }
+  if(turnEl){
+    if(turnHtml){turnEl.innerHTML=turnHtml;turnEl.classList.add("show")}
+    else{turnEl.innerHTML="";turnEl.classList.remove("show")}
+    measureNavSheet();
+  }
+}
+function navTrimRoute(proj){
+  var r=NAVRT.route;
+  if(!r||!r.lineLayer||!proj)return;
+  var t=now();
+  if(t-NAVRT.lastTrimAt<2500)return;
+  NAVRT.lastTrimAt=t;
+  var rest=r.line.slice(proj.seg+1);
+  if(rest.length<2)rest=[r.line[r.line.length-1],r.line[r.line.length-1]];
+  try{
+    r.lineLayer.setLatLngs(rest);
+    if(r.casingLayer)r.casingLayer.setLatLngs(rest);
+  }catch(e){}
+}
+function navFitRoute(){
+  if(!courierMap||!window.L)return;
+  var pts=[];
+  var pos=courierPos();if(pos)pts.push([pos.lat,pos.lng]);
+  var active=courierActive();
+  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  if(d){
+    var dest=navDestination(d);
+    var point=navDestPoint(d,dest);
+    if(point)pts.push([point.lat,point.lng]);
+    if(d.status==="aceita"&&d.lat!=null){
+      var ap=approxPoint(Number(d.lat),Number(d.lng));
+      pts.push([ap.lat,ap.lng]);
+    }
+    if(d.status!=="aceita"&&d.storeLat!=null)
+      pts.push([Number(d.storeLat),Number(d.storeLng)]);
+  }
+  if(NAVRT.route&&NAVRT.route.line)pts=pts.concat(NAVRT.route.line);
+  if(pts.length<2){
+    if(pts.length===1)courierMap.setView(pts[0],16);
+    return;
+  }
+  courierMap.fitBounds(L.latLngBounds(pts).pad(0.14),
+    {paddingTopLeft:[10,170],paddingBottomRight:[10,250]});
+}
+function navDrawRouteLine(line,dashed){
+  navLayers=navLayers.filter(function(l){
+    if(!l._navRoute)return true;
+    try{courierMap.removeLayer(l)}catch(e){}
+    return false;
+  });
+  if(!line||line.length<2||!courierMap)return;
+  var casing=L.polyline(line,{color:"#FFFFFF",weight:10,opacity:.9,
+    interactive:false}).addTo(courierMap);
+  casing._navRoute=true;
+  var main=L.polyline(line,{color:"#FC0D1A",weight:6,opacity:.95,
+    dashArray:dashed?"9 9":null,interactive:false}).addTo(courierMap);
+  main._navRoute=true;
+  navLayers.push(casing,main);
+  if(NAVRT.route){NAVRT.route.lineLayer=main;NAVRT.route.casingLayer=casing}
+}
+function navDrawFutureLeg(d,dest){
+  /* perna seguinte antes da coleta: tracejada até o bairro aproximado
+     do cliente — nunca a rota exata até a casa dele antes da hora */
+  if(d.status!=="aceita"||d.lat==null||!dest.point||!courierMap)return;
+  var ap=approxPoint(Number(d.lat),Number(d.lng));
+  var leg=L.polyline([[dest.point.lat,dest.point.lng],[ap.lat,ap.lng]],
+    {color:"#AB0001",weight:4,opacity:.55,dashArray:"4 10",
+     interactive:false}).addTo(courierMap);
+  leg._navRoute=true;
+  navLayers.push(leg);
+}
+async function navGeocodeDest(d,dest){
+  var key=d.id+":"+dest.kind;
+  if(NAVRT.geoCache[key]||NAVRT.geoTried[key]||!dest.query)return;
+  NAVRT.geoTried[key]=true;
+  try{
+    var r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+
+      encodeURIComponent(dest.query));
+    if(!r.ok)throw new Error("geo");
+    var j=await r.json();
+    if(j&&j[0]){
+      NAVRT.geoCache[key]={lat:parseFloat(j[0].lat),lng:parseFloat(j[0].lon)};
+      NAVRT.pinKey="";
+      navSyncMap();
+    }
+  }catch(e){/* sem ponto: o endereço e o Google Maps seguem na tela */}
+}
+async function fetchNavRoute(force){
+  if(!navIsActive()||!courierMap||!window.L)return;
+  var active=courierActive();
+  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  if(!d)return;
+  var dest=navDestination(d);
+  var point=navDestPoint(d,dest);
+  var pos=courierPos();
+  if(!point){
+    navShowStatus("Este destino não tem ponto marcado no mapa. "+
+      "Siga pelo endereço acima ou abra no Google Maps/Waze.","warn");
+    navGeocodeDest(d,dest);navUpdateEta(pos);return;
+  }
+  if(!pos){
+    navShowStatus("Sem sua localização ainda — toque em ◎ Seguir e permita "+
+      "o GPS para ver o trajeto em tempo real.","warn");
+    navUpdateEta(null);return;
+  }
+  var t=now();
+  if(NAVRT.fetching)return;
+  if(!force&&t-NAVRT.lastFetchAt<15000)return;
+  if(force===1&&NAVRT.route&&t-NAVRT.lastFetchAt<6000)return;
+  NAVRT.fetching=true;NAVRT.lastFetchAt=t;
+  var seq=++NAVRT.fetchSeq;
+  var routeKey=d.id+":"+d.status;
+  var ctrl=(window.AbortController)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},7000);
+  try{
+    var coords=pos.lng+","+pos.lat+";"+point.lng+","+point.lat;
+    var r=await fetch("https://router.project-osrm.org/route/v1/driving/"+coords+
+      "?overview=full&geometries=geojson&steps=true",
+      ctrl?{signal:ctrl.signal}:undefined);
+    if(!r.ok)throw new Error("osrm");
+    var j=await r.json();
+    var route=j.routes&&j.routes[0];
+    var geo=route&&route.geometry&&route.geometry.coordinates;
+    if(!geo||geo.length<2)throw new Error("sem geometria");
+    if(seq!==NAVRT.fetchSeq||!navIsActive())return;
+    var line=geo.map(function(c){return [c[1],c[0]]});
+    var cum=[0];
+    for(var i=1;i<line.length;i++){
+      cum.push(cum[i-1]+(haversineKm(
+        {lat:line[i-1][0],lng:line[i-1][1]},
+        {lat:line[i][0],lng:line[i][1]})||0)*1000);
+    }
+    var steps=[];
+    (route.legs||[]).forEach(function(leg){
+      (leg.steps||[]).forEach(function(s){
+        var loc=s.maneuver&&s.maneuver.location;
+        steps.push({type:s.maneuver?s.maneuver.type:"",
+          modifier:s.maneuver?s.maneuver.modifier:"",
+          name:s.name||"",along:null,
+          point:loc?{lat:loc[1],lng:loc[0]}:null});
+      });
+    });
+    NAVRT.route={line:line,cum:cum,distance:route.distance||cum[cum.length-1],
+      duration:route.duration||0,steps:steps,lineLayer:null,casingLayer:null};
+    NAVRT.routeKey=routeKey;NAVRT.fallback=false;
+    NAVRT.routeOrigin={lat:pos.lat,lng:pos.lng};
+    steps.forEach(function(s){
+      if(s.type==="arrive"){s.along=cum[cum.length-1];return}
+      if(!s.point)return;
+      var p=navProject(s.point);
+      if(p)s.along=p.along;
+    });
+    navDrawRouteLine(line,false);
+    navDrawFutureLeg(d,dest);
+    navShowStatus("");
+    if(NAVRT.fitPending){NAVRT.fitPending=false;navFitRoute()}
+    navUpdateEta(courierPos());
+  }catch(e){
+    if(seq!==NAVRT.fetchSeq||!navIsActive())return;
+    NAVRT.route=null;NAVRT.routeKey=routeKey;NAVRT.fallback=true;
+    NAVRT.routeOrigin={lat:pos.lat,lng:pos.lng};
+    navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
+    navDrawFutureLeg(d,dest);
+    navShowStatus("Não consegui traçar a rota pelas ruas agora — a linha "+
+      "tracejada é só uma aproximação. Se precisar, abra no Google Maps/Waze.","warn");
+    if(NAVRT.fitPending){NAVRT.fitPending=false;navFitRoute()}
+    navUpdateEta(courierPos());
+  }finally{
+    clearTimeout(timer);
+    if(seq===NAVRT.fetchSeq)NAVRT.fetching=false;
+  }
+}
+function navSyncMap(){
+  measureNavSheet();
+  if(!navIsActive())return;
+  startLocationWatch();updateWakeLock();
+  var active=courierActive();
+  var d=navNextStop(active);
+  if(!d)return;
+  var dest=navDestination(d);
+  var key=d.id+":"+d.status;
+  if(NAVRT.deliveryId!==d.id||NAVRT.routeKey!==key){
+    /* destino ou etapa mudou: trajeto novo, enquadrando tudo uma vez;
+       depois o mapa segue o motoboy conforme ele anda */
+    NAVRT.deliveryId=d.id;NAVRT.route=null;NAVRT.fallback=false;
+    NAVRT.routeKey="";NAVRT.pinKey="";NAVRT.fitPending=true;
+    NAVRT.lastEtaText="";courierFollow=true;navUpdateFollowBtn();
+    fetchNavRoute(2);
+  }else if(!NAVRT.route&&!NAVRT.fetching&&
+           now()-NAVRT.lastFetchAt>30000){
+    fetchNavRoute(1); /* tenta de novo se a rota falhou antes */
+  }
+  navDrawPins(active,d,dest);
+  navUpdateEta(courierPos());
+  if(NAVRT.gpsError)navShowStatus(NAVRT.gpsError,"warn");
+}
+function navOnGpsMove(pos,force){
+  if(!navIsActive()||!pos)return;
+  if(NAVRT.gpsError){
+    NAVRT.gpsError="";
+    var st=document.getElementById("nav-status");
+    if(st&&/^GPS/.test(st.textContent))navShowStatus("");
+  }
+  navUpdateEta(pos);
+  var active=courierActive();
+  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  if(!d)return;
+  var dest=navDestination(d);
+  var point=navDestPoint(d,dest);
+  if(!point||NAVRT.fetching)return;
+  var t=now();
+  if(!NAVRT.route&&!NAVRT.fallback){fetchNavRoute(1);return}
+  var fromOrigin=NAVRT.routeOrigin?
+    (haversineKm(NAVRT.routeOrigin,pos)||0)*1000:0;
+  var proj=NAVRT.route?navProject(pos):null;
+  var offRoute=proj?proj.off:0;
+  var stale=t-NAVRT.lastFetchAt>90000&&fromOrigin>60;
+  if((offRoute>90&&t-NAVRT.lastFetchAt>20000)||
+     (fromOrigin>350&&t-NAVRT.lastFetchAt>25000)||stale){
+    if(offRoute>90)navShowStatus("Você saiu do trajeto — recalculando a rota…");
+    fetchNavRoute(1);
+  }
 }
 function boardCard(d){
   var m=me();
@@ -6034,7 +6744,7 @@ function viewStage(d){
           '<div class="warnbox">Preparo estimado: '+(d.prepMinutes||0)+" min. A loja avisa quando ficar pronto.</div>"))+
        (d.hurryAt?'<div class="err">⚡ A loja pediu pressa!</div>':"")+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir rota no mapa</a>'+
+       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir no Google Maps</a>'+
        (d.storeWhatsapp?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
           ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt-vupt, estou a caminho da coleta."
           :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">'+
@@ -6065,7 +6775,7 @@ function viewStage(d){
          :(!enc?'<div class="okbox mt">✅ Nada a cobrar em espécie do cliente'+
             (d.source==="cliente"?" — pagamento Pix confirmado pela loja.":" — Pix / já pago.")+"</div>":""))+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,custPoint])+'">🧭 Abrir rota no mapa</a>'+
+       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,custPoint])+'">🧭 Abrir no Google Maps</a>'+
        (d.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
           ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
           :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">'+
@@ -6087,7 +6797,7 @@ function viewStage(d){
        '<p style="font-size:19px"><strong>'+esc(enc?(d.senderName||d.storeName):d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+"</p>"+
        '<div class="okbox">Ida e volta pagas: você recebe '+fmtBRL(deliveryTotalCents(d))+" por esta corrida.</div>"+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir rota no mapa</a></div></div>';
+       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir no Google Maps</a></div></div>';
     if(d.returnedArrivedAt){
       h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+(enc?"para quem enviou":"na loja")+"</div>"+
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
@@ -6274,16 +6984,33 @@ function expireCall(){
 var geoWatch=null,lastLocSent=0,lastLocPos=null,wakeLock=null,wakeLockBusy=false;
 function startLocationWatch(){
   var m=me();
-  if(!m||S.authedId!==S.meId||m.role!=="courier"||!m.available){stopLocationWatch();return}
+  /* GPS ligado quando disponível OU em corrida (navegação precisa da
+     posição em tempo real mesmo se ele pausar novas chamadas) */
+  if(!m||S.authedId!==S.meId||m.role!=="courier"||
+     (!m.available&&!courierActive().length)){stopLocationWatch();return}
   if(geoWatch!=null||!navigator.geolocation)return;
   geoWatch=navigator.geolocation.watchPosition(function(pos){
-    var t=now();if(t-lastLocSent<10000)return;
     var p={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    /* tempo real neste aparelho primeiro: marcador, rumo, distância e
+       rota andam na hora, sem esperar a nuvem nem redesenhar a tela */
+    courierLocalPos=p;courierLocalAt=now();
+    if(pos.coords.heading!=null&&!isNaN(pos.coords.heading)&&
+       (pos.coords.speed==null||pos.coords.speed>1))
+      courierHeading=pos.coords.heading;
+    updateCourierMapMarker();
+    var t=now();if(t-lastLocSent<10000)return;
     var movedKm=lastLocPos?haversineKm(lastLocPos,p):null;
     if(movedKm!=null&&movedKm<0.025&&t-lastLocSent<60000)return; /* parado: 1x/min basta */
     lastLocSent=t;lastLocPos=p;
     dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
-  },function(){},{enableHighAccuracy:true,maximumAge:8000,timeout:20000});
+  },function(err){
+    if(navIsActive()){
+      NAVRT.gpsError=err&&err.code===1
+        ?"GPS bloqueado neste navegador — permita a localização para navegar no app, ou abra no Google Maps/Waze."
+        :"GPS sem sinal agora — a distância pode ficar parada até o sinal voltar.";
+      navShowStatus(NAVRT.gpsError,"warn");
+    }
+  },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
 function stopLocationWatch(){
   if(geoWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(geoWatch);
@@ -7741,14 +8468,14 @@ function openMapSheet(id){
   h+='<div class="btn-row mt">'+
      (hidePickup?""
        :'<a class="btn dark" target="_blank" rel="noopener" href="'+
-        mapsDirUrl(seeCust?[myPoint,storePoint,custPoint]:[myPoint,storePoint])+'">🧭 Abrir rota</a>')+
+        mapsDirUrl(seeCust?[myPoint,storePoint,custPoint]:[myPoint,storePoint])+'">🧭 Abrir no Google Maps</a>')+
      '<button class="btn ghost" data-action="close-sheet">Fechar</button></div>'+
      (hasApprox?'<p class="hint">Traçado aproximado, só por bairros: os endereços completos aparecem na hora certa (coleta ao aceitar, entrega depois de coletar).</p>':"");
   S.mapDeliveryId=id;
   openSheet(h,"map",id);
   if(pts.length&&!window.L){
     var st=document.getElementById("map-route-status");
-    if(st)st.textContent="⚠️ O mapa não carregou agora (internet fraca?). Use “Abrir rota completa” para navegar.";
+    if(st)st.textContent="⚠️ O mapa não carregou agora (internet fraca?). Use “Abrir no Google Maps” para navegar.";
   }
   if(pts.length&&window.L){
     var seq=++mapSeq;
@@ -7798,7 +8525,7 @@ function openMapSheet(id){
         clearTimeout(timer);
         if(seq!==mapSeq||!leafletMap||!document.getElementById("map-box"))return;
         L.polyline(latlngs,{color:"#FC0D1A",weight:4,dashArray:"7 7",opacity:.85}).addTo(leafletMap);
-        if(statusEl)statusEl.textContent="⚠️ Não consegui traçar a rota pelas ruas agora — a linha tracejada é só uma aproximação. Use “Abrir rota completa” para navegar.";
+        if(statusEl)statusEl.textContent="⚠️ Não consegui traçar a rota pelas ruas agora — a linha tracejada é só uma aproximação. Use “Abrir no Google Maps” para navegar.";
       });
     },60);
   }
@@ -8376,12 +9103,22 @@ async function doActionInner(action,el){
   var m=me();
   try{
     switch(action){
-      case "tab": S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
+      case "tab":
+        S.tab=el.getAttribute("data-tab");
+        if(S.tab==="inicio"&&m&&m.role==="courier"&&courierActive().length)
+          S.courierNav=true; /* voltou ao Início em corrida: navegação */
+        render();scrollMainTop();break;
       case "courier-menu": openCourierMenu();break;
       case "courier-alerts": openCourierAlerts();break;
       case "courier-board": openCourierBoard();break;
       case "courier-sos": openCourierSos();break;
       case "courier-center": centerCourierMap();break;
+      case "courier-nav-enter":
+        S.courierNav=true;S.tab="inicio";render();scrollMainTop();break;
+      case "courier-nav-exit":
+        S.courierNav=false;render();scrollMainTop();break;
+      case "courier-nav-fit":
+        courierFollow=false;navUpdateFollowBtn();navFitRoute();break;
       case "courier-nav":
         closeSheet();S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
       case "store-sub": S.storeSub=el.getAttribute("data-sub");render();break;
@@ -8584,7 +9321,9 @@ async function doActionInner(action,el){
           S.callId=null;stopRinging();closeSheet();render();break;
         }
         d=acc.data;
-        S.callId=null;stopRinging();closeSheet();S.tab="inicio";render();updateWakeLock();
+        S.callId=null;stopRinging();closeSheet();S.tab="inicio";
+        S.courierNav=true; /* aceitou: navegação em tela cheia */
+        render();updateWakeLock();startLocationWatch();
         toast(isEncomenda(d)
           ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, toque em Cheguei na coleta para ver o código."
           :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, toque em Cheguei na loja para ver o código de coleta.",5600);
@@ -9453,7 +10192,8 @@ async function toggleAvailable(){
   await dbUpdate("profiles",m.id,{available:next,heartbeatAt:now()});
   if(next){S.callDeclined={};S.busyCallSeen={};unlockAudio();
     startLocationWatch();startHeartbeat();toast("Você está DISPONÍVEL. Boa corrida! 🛵")}
-  else{stopLocationWatch();stopHeartbeat();toast("Você está indisponível. Bom descanso!")}
+  else{stopHeartbeat();startLocationWatch(); /* em corrida o GPS continua p/ navegar */
+    toast("Você está indisponível. Bom descanso!")}
   render();checkIncomingCall();
 }
 /* sinal de vida do entregador com o app aberto (independente do GPS) */
@@ -10010,7 +10750,13 @@ function navSnapshot(){
     editingProductId:S.editingProductId||null,acertoOpen:S.acertoOpen||null,
     sheetKind:NAV.sheetCur?NAV.sheetCur.kind:null,
     sheetId:NAV.sheetCur?(NAV.sheetCur.id||null):null,
-    pinTarget:pinMapState?pinMapState.key:null
+    pinTarget:pinMapState?pinMapState.key:null,
+    /* navegação em tela cheia é uma camada sobre a tela de etapa:
+       o voltar sai dela para a etapa, sem fechar o app nem a corrida.
+       Sem corrida ativa ela não existe (vale false) para o voltar da
+       tela limpa continuar saindo como antes. */
+    courierNav:!!(S.courierNav&&S.screen==="app"&&S.tab==="inicio"&&
+      typeof courierActive==="function"&&courierActive().length)
   };
   snap.route=navRouteOf(snap);
   return snap;
@@ -10034,6 +10780,7 @@ function navDepth(snap){
     else if(snap.tab==="financas"&&snap.finSub==="acerto")d=2;
     else d=1;
   }
+  if(snap.courierNav)d+=1;
   if(snap.sheetKind)d+=1;
   if(snap.pinTarget)d+=1;
   return d;
@@ -10084,6 +10831,9 @@ function navApplySnapshot(snap){
   S.loginProfileId=snap.loginProfileId||null;
   S.editingProductId=snap.editingProductId||null;
   S.acertoOpen=snap.acertoOpen||null;
+  /* snapshot antigo (sem o campo) em corrida: entra navegando, que é
+     o comportamento novo; false explícito é a tela de etapa */
+  S.courierNav=snap.courierNav!==false;
   NAV.pendingSheet=null;NAV.pendingPin=null;
   var screen=snap.screen||"welcome";
   if(screen==="app"){
@@ -10166,8 +10916,10 @@ function navSync(){
   if(!NAV.ready||NAV.suppress>0||S.loading||S.mode==="boot")return;
   var snap=navSnapshot(),key=navKey(snap);
   if(NAV.index<0||!NAV.stack[NAV.index]){
-    NAV.stack=[snap];NAV.index=0;
-    try{history.replaceState(navState(snap,0),"",navUrl(snap.route))}catch(e){}
+    /* primeira tela já interna (ex.: abriu o app em corrida, na
+       navegação): a tela inicial/etapa fica embaixo na pilha, para o
+       primeiro voltar não sair do app de primeira */
+    navSeedHistory(snap);
     navPersist(snap);return;
   }
   var cur=NAV.stack[NAV.index],curKey=navKey(cur);
@@ -10488,9 +11240,11 @@ function navSeedChain(snap){
   function clone(patch){
     var c=Object.assign({},snap,patch||{});
     c.sheetKind=null;c.sheetId=null;c.pinTarget=null;
+    c.courierNav=false; /* embaixo da navegação fica a tela de etapa */
     c.route=navRouteOf(c);return c;
   }
   var base=clone(),chain=[];
+  base.courierNav=!!snap.courierNav;
   if(snap.screen==="cliente"){
     chain.push(clone({custView:"lojas"}));
     if(snap.custView==="checkout")chain.push(clone({custView:"loja"}));
