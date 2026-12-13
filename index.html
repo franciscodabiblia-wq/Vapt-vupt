@@ -434,10 +434,73 @@ button.prod-row{width:100%;text-align:left;font:inherit}
 .stage-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .stage-row:last-child{border-bottom:0}
 .proof-thumb{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+/* ===== entregador: mapa em tela cheia, quase nada por cima =====
+   Referência do dono (iFood/99 entregador): mapa domina, pílula de
+   ganhos no topo, uma ação grande embaixo, poucos botões flutuantes.
+   Identidade nossa: vermelho/amarelo e a logo V. */
+main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7EEE8;animation:none}
+.cmap{position:absolute;inset:0;z-index:1;background:#E7EEE8}
+.cmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.72);color:#5B554D}
+.cmap-fallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding:24px 24px 190px;text-align:center;color:var(--muted);font-weight:700}
+.cmap-fallback img{width:120px;opacity:.9}
+.cmap-top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
+  display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+.cmap-top>*{pointer-events:auto}
+.cmap-menu{flex:none;width:58px;height:58px;border:0;border-radius:19px;background:#fff;color:var(--ink);
+  font-size:27px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 18px rgba(28,25,23,.25)}
+.cmap-menu:active{transform:scale(.94)}
+.cmap-earnings{flex:1;min-width:0;min-height:58px;border:0;border-radius:999px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 18px;
+  box-shadow:0 6px 20px rgba(28,25,23,.32)}
+.cmap-earnings:active{transform:scale(.98)}
+.cmap-earnings img{width:34px;height:34px;object-fit:contain;flex:none}
+.cmap-earnings .e-l{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--yellow);line-height:1.1;text-align:left}
+.cmap-earnings .e-v{display:block;font-size:27px;font-weight:900;letter-spacing:-.01em;line-height:1.05;
+  font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+.cmap-earnings .e-chev{font-size:22px;font-weight:900;color:#CFC6B8;flex:none}
+.cmap-conn{position:absolute;top:calc(82px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
+  margin:0;box-shadow:0 5px 16px rgba(28,25,23,.2)}
+.cmap-fabs{position:absolute;right:14px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+  bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cmap-fab{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:25px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 5px 18px rgba(28,25,23,.25)}
+.cmap-fab:active{transform:scale(.94)}
+.cmap-fab.sos{width:auto;border-radius:999px;padding:0 18px;color:var(--red-dark);
+  font-size:18px;font-weight:900;letter-spacing:.02em}
+.cmap-dot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;
+  background:var(--red);border:3px solid #fff}
+.cmap-board{position:absolute;left:14px;z-index:20;border:0;border-radius:999px;background:var(--red);color:#fff;
+  font-size:16.5px;font-weight:900;padding:14px 18px;min-height:54px;max-width:calc(100% - 100px);
+  box-shadow:0 6px 20px rgba(252,13,26,.4);
+  bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cmap-board:active{transform:scale(.97)}
+.cmap-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
+  border-radius:26px 26px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
+  padding:9px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cmap-grab{width:46px;height:5px;border-radius:99px;background:#D8D0C4;margin:0 auto 8px}
+.cmap-status{text-align:center;font-size:29px;font-weight:900;letter-spacing:-.015em;line-height:1.12}
+.cmap-status .live-dot{display:inline-block;width:13px;height:13px;border-radius:50%;
+  background:var(--green);margin-right:9px;vertical-align:3px}
+.cmap-sub{text-align:center;color:var(--muted);font-weight:650;font-size:14.5px;margin:3px 0 13px}
+.cmap-bottom .hold-btn{min-height:70px;border-radius:999px;font-size:21px;background:var(--green);
+  box-shadow:0 8px 22px rgba(30,158,98,.35)}
+.cmap-bottom .hold-btn.on{background:var(--ink);box-shadow:0 8px 22px rgba(28,25,23,.3)}
+.cmap-me{width:54px;height:54px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;
+  box-shadow:0 5px 16px rgba(28,25,23,.35)}
+.cmap-me.on{box-shadow:0 0 0 7px rgba(30,158,98,.35),0 5px 16px rgba(28,25,23,.35)}
+@media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:26px}}
+/* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
+body:has(main.courier-map-main) .toast{
+  bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
-  nav.tabs,.topbar,.no-print{display:none !important}
+  nav.tabs,.topbar,.no-print,.cmap-top,.cmap-fabs,.cmap-bottom,.cmap-board{display:none !important}
   main{padding:0;overflow:visible}
   #splash{display:none}
   body{overflow:visible}
@@ -1886,6 +1949,7 @@ function updateTimerTexts(){
     el.classList.toggle("late",late);
   });
   if(typeof updatePaymentWaitingDom==="function")updatePaymentWaitingDom();
+  if(typeof updateCourierMapMarker==="function")updateCourierMapMarker();
 }
 function render(force){
   var app=$("#app");
@@ -2390,6 +2454,11 @@ function tabBadge(tab){
 }
 function viewApp(){
   var m=me();
+  /* entregador sem corrida em andamento: mapa em tela cheia, sem
+     barra de cima nem abas embaixo (menu ☰ e pílula de ganhos levam
+     ao resto). Em corrida, a tela de etapa continua como era. */
+  if(m.role==="courier"&&S.tab==="inicio"&&!courierActive().length)
+    return '<main class="courier-map-main">'+viewCourierHome()+"</main>";
   var h=topbar(m.name+(m.role==="store"?" • Loja":" • Entregador"))+"<main>";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
@@ -2486,7 +2555,7 @@ function deliveryCard(d,opts){
    - Com o app fechado, quem entrega o aviso é o Firebase Cloud Messaging
      (FCM), através do service worker "firebase-messaging-sw.js" publicado
      na RAIZ do site, ao lado do index.html (conteúdo completo e pronto em
-     assets/firebase-messaging-sw.js deste projeto; na publicação ele vai
+     firebase-messaging-sw.js deste projeto; na publicação ele vai
      para a raiz). Para isso o aparelho precisa da permissão de
      notificação e da chave pública VAPID que o administrador cola na
      área dele (settings.pushVapidKey); com os dois, o token do aparelho
@@ -5695,36 +5764,188 @@ function viewCourierHome(){
     h+=emergencyBox();
     return h;
   }
+  return courierMapHomeHtml(m);
+}
+/* tela inicial do entregador: mapa cheio + pílula de ganhos + uma
+   ação grande. Meta, rumo de casa, avisos e SOS ficam atrás do
+   menu ☰, da pílula e dos botões flutuantes — nada mais na tela.
+   As coordenadas NÃO entram no HTML: o mapa lê a posição direto e
+   se atualiza sem redesenhar a tela (sem piscada a cada GPS). */
+function courierMapHomeHtml(m){
+  var today=earningsBetween(new Date().setHours(0,0,0,0));
+  var board=boardDeliveries();
+  var alertsOff=pushPermission()!=="granted";
+  var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
+    "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
+    "O botão de disponível funciona do mesmo jeito.</span></div></div>"+
+    '<div class="cmap" id="courier-map" aria-label="Mapa da sua região"></div>';
+  h+='<div class="cmap-top">'+
+    '<button class="cmap-menu" data-action="courier-menu" aria-label="Abrir menu">☰</button>'+
+    '<button class="cmap-earnings" data-action="courier-nav" data-tab="financas" '+
+      'aria-label="Ganhos de hoje: '+esc(fmtBRL(today))+'. Toque para abrir as Finanças">'+
+      '<img src="'+LOGO+'" alt=""><span><span class="e-l">Ganhos de hoje</span>'+
+      '<span class="e-v">'+esc(fmtBRL(today))+'</span></span><span class="e-chev">›</span></button>'+
+    "</div>";
+  if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
+  if(board.length)
+    h+='<button class="cmap-board" data-action="courier-board">🛵 '+board.length+
+       (board.length===1?" chamada aberta":" chamadas abertas")+" ›</button>";
+  h+='<div class="cmap-fabs">'+
+    '<button class="cmap-fab" data-action="courier-alerts" aria-label="Avisos neste celular">🔔'+
+      (alertsOff?'<span class="cmap-dot"></span>':"")+"</button>"+
+    '<button class="cmap-fab" data-action="courier-center" aria-label="Centralizar o mapa em mim">◎</button>'+
+    '<button class="cmap-fab sos" data-action="courier-sos" aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
+    "</div>";
+  h+='<div class="cmap-bottom"><div class="cmap-grab"></div>'+
+    (m.available
+      ?'<div class="cmap-status"><span class="live-dot"></span>Buscando pedidos…</div>'+
+       '<div class="cmap-sub">Você está disponível e sua localização está com as lojas.'+
+       (S.homeMode&&m.homeBairro?" Rumo de casa: "+esc(m.homeBairro)+".":"")+"</div>"+
+       '<button class="hold-btn on" id="hold-available" aria-pressed="true" '+
+         'aria-label="Disponível, buscando pedidos. Segure para pausar">'+
+         '<span class="fill"></span><span>Segure para pausar</span></button>'
+      :'<div class="cmap-status">Pausado</div>'+
+       '<div class="cmap-sub">As lojas não te chamam enquanto você estiver pausado.</div>'+
+       '<button class="hold-btn" id="hold-available" aria-pressed="false" '+
+         'aria-label="Pausado. Toque para ficar disponível">'+
+         '<span class="fill"></span><span>Ficar disponível</span></button>')+
+    "</div>";
+  return h;
+}
+/* menu do entregador: tudo que saiu da tela do mapa mora aqui */
+function openCourierMenu(){
+  var m=me();if(!m)return;
   var today=earningsBetween(new Date().setHours(0,0,0,0));
   var goal=m.dailyGoalCents||0;
-  h+="<h1>"+(m.available?"Você está na rua 🛵":"Pronto para rodar?")+"</h1>";
-  h+='<button class="hold-btn'+(m.available?" on":"")+'" id="hold-available" aria-pressed="'+(!!m.available)+
-     '" aria-label="'+(m.available?"Disponível. Segure para pausar":"Segure para ficar disponível")+'">'+
-     '<span class="fill"></span><span>'+(m.available?"DISPONÍVEL — segure para pausar":"Segure para ficar DISPONÍVEL")+"</span></button>"+
-     '<p class="hint center">Segure o botão por 1 segundo (ou foque nele e segure Enter/Espaço). '+(m.available?"Sua localização está sendo compartilhada com as lojas.":"Ao ficar disponível, sua localização passa a ser compartilhada com as lojas.")+"</p>";
-  h+=pushCardHtml();
+  var doneToday=myDeliveries().filter(function(d){
+    return d.deliveredAt&&sameDay(d.deliveredAt,now())}).length;
+  var h="<h2>Menu</h2>"+profileItem(m,true);
+  h+='<div class="card"><div class="row"><div class="grow">'+
+     '<div class="small" style="font-weight:800;text-transform:uppercase">Ganhos de hoje</div>'+
+     '<div class="big-money" style="color:var(--green)">'+fmtBRL(today)+"</div></div>"+
+     '<div style="text-align:right"><div class="small" style="font-weight:800;text-transform:uppercase">Entregas hoje</div>'+
+     '<div class="big-money">'+doneToday+"</div></div></div>";
   if(goal>0){
     var pct=Math.min(100,Math.round(today/goal*100));
-    h+='<div class="card"><div class="row"><strong class="grow">Meta do dia</strong>'+
-       '<span class="money">'+fmtBRL(today)+" de "+fmtBRL(goal)+"</span></div>"+
-       '<div class="progress mt"><div style="width:'+pct+'%"></div></div>'+
-       '<p class="small" style="margin-top:7px">'+(pct>=100?"🎉 Meta batida!":pct+"% da meta — faltam "+fmtBRL(goal-today))+"</p></div>";
-  }else{
-    h+='<div class="grid2 mb"><div class="stat"><div class="l">Ganhos de hoje</div><div class="v">'+fmtBRL(today)+"</div></div>"+
-       '<div class="stat"><div class="l">Entregas hoje</div><div class="v">'+
-       myDeliveries().filter(function(d){return d.deliveredAt&&sameDay(d.deliveredAt,now())}).length+"</div></div></div>";
+    h+='<div class="progress mt"><div style="width:'+pct+'%"></div></div>'+
+       '<p class="small" style="margin-top:7px">Meta do dia: '+fmtBRL(goal)+" • "+
+       (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+fmtBRL(goal-today))+"</p>";
   }
+  h+="</div>";
+  var items=[["pedidos","🧾","Pedidos","Em andamento e histórico",tabBadge("pedidos")],
+             ["financas","💰","Finanças","Ganhos, acerto e pagamentos",0],
+             ["suporte","💬","Suporte","Falar com o Vapt-vupt",0],
+             ["perfil","👤","Perfil","Seus dados, voz da chamada e senha",0]];
+  h+=items.map(function(it){
+    return '<button class="profile-item" data-action="courier-nav" data-tab="'+it[0]+'">'+
+      '<span class="avatar courier">'+it[1]+"</span>"+
+      '<span class="grow"><strong style="font-size:17px">'+it[2]+"</strong><br>"+
+      '<span class="small">'+it[3]+"</span></span>"+
+      (it[4]?'<span class="chip amber">'+it[4]+"</span>":"")+
+      '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+  }).join("");
   h+='<div class="card"><div class="switch-row"><div class="grow"><strong>🏠 Rumo de casa</strong>'+
-     '<div class="small">'+(m.homeBairro?"Prioriza entregas para o bairro "+esc(m.homeBairro)+".":"Informe seu bairro no Perfil para usar.")+"</div></div>"+
-     '<label class="switch"><input type="checkbox" id="home-mode" aria-label="Rumo de casa"'+(S.homeMode?" checked":"")+(m.homeBairro?"":" disabled")+'><span class="tr"></span></label></div></div>';
-  var board=boardDeliveries();
-  h+="<h2>Chamadas abertas ("+board.length+")</h2>";
-  if(!m.available)h+='<div class="warnbox">Você está <strong>indisponível</strong>: as lojas não te chamam e a tela de chamada não aparece. Fique DISPONÍVEL para receber.</div>';
-  if(!board.length)h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
-    '<p class="muted">Nenhuma chamada agora. Quando uma loja chamar, a tela acende com som e voz.</p></div>';
+     '<div class="small">'+(m.homeBairro?"Prioriza entregas para o bairro "+esc(m.homeBairro)+"."
+       :"Informe seu bairro no Perfil para usar.")+"</div></div>"+
+     '<label class="switch"><input type="checkbox" id="home-mode" aria-label="Rumo de casa"'+
+     (S.homeMode?" checked":"")+(m.homeBairro?"":" disabled")+'><span class="tr"></span></label></div></div>';
+  h+='<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"courier-menu",null);
+  var home=document.getElementById("home-mode");
+  if(home&&!home._bound){home._bound=true;
+    home.addEventListener("change",function(){
+      S.homeMode=home.checked;lsSet("vv_home_mode",S.homeMode);
+      toast(S.homeMode?"Rumo de casa ligado: entregas para o seu bairro vêm primeiro."
+                       :"Rumo de casa desligado.");
+      render(); /* atualiza a linha de estado atrás da folha, sem fechar o menu */
+    });
+  }
+}
+function openCourierAlerts(){
+  openSheet("<h2>Avisos</h2>"+pushCardHtml()+
+    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>',
+    "courier-alerts",null);
+}
+function openCourierBoard(){
+  var m=me();var board=boardDeliveries();
+  var h="<h2>Chamadas abertas ("+board.length+")</h2>";
+  if(m&&!m.available)
+    h+='<div class="warnbox">Você está <strong>pausado</strong>: a tela de chamada não toca. '+
+       "Fique disponível no mapa para receber chamadas novas.</div>";
+  if(!board.length)
+    h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:110px">'+
+       '<p class="muted">Nenhuma chamada agora. Quando uma loja chamar, a tela acende com som e voz.</p></div>';
   h+=board.map(function(d){return boardCard(d)}).join("");
-  h+=emergencyBox();
-  return h;
+  h+='<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"courier-board",null);
+}
+function openCourierSos(){
+  openSheet("<h2>Ajuda rápida</h2>"+emergencyBox()+
+    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>',
+    "courier-sos",null);
+}
+/* mapa do entregador: criado uma vez por tela; posição e centro são
+   guardados fora do HTML para a atualização do GPS não redesenhar
+   nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
+var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,
+    courierLocalPos=null,courierFollow=true;
+function courierPos(){
+  var m=me();
+  if(m&&m.lat!=null&&m.lng!=null)return {lat:m.lat,lng:m.lng};
+  return courierLocalPos;
+}
+function courierMarkerIcon(){
+  var m=me();
+  return L.divIcon({className:"",iconSize:[54,54],iconAnchor:[27,27],
+    html:'<div class="cmap-me'+(m&&m.available?" on":"")+'">🛵</div>'});
+}
+function initCourierMap(){
+  var el=document.getElementById("courier-map");
+  if(!el){courierMap=null;courierMarker=null;return}
+  if(el._courierMapReady)return;
+  if(!window.L)return; /* sem Leaflet, o fundo com a logo explica */
+  el._courierMapReady=true;
+  var pos=courierPos();
+  var center=courierMapCenter||pos||IMPERATRIZ_CENTER;
+  courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],courierMapZoom);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {attribution:"© OpenStreetMap",maxZoom:19}).addTo(courierMap);
+  if(pos)courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon()})
+    .addTo(courierMap).bindPopup("Você está aqui");
+  courierMap.on("dragstart",function(){courierFollow=false});
+  courierMap.on("moveend",function(){
+    if(!courierMap)return;
+    var c=courierMap.getCenter();
+    courierMapCenter={lat:c.lat,lng:c.lng};courierMapZoom=courierMap.getZoom();
+  });
+  setTimeout(function(){if(courierMap)courierMap.invalidateSize()},80);
+}
+function updateCourierMapMarker(){
+  var el=document.getElementById("courier-map");
+  if(!el||!courierMap||!window.L)return;
+  var pos=courierPos();if(!pos)return;
+  if(!courierMarker){
+    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon()})
+      .addTo(courierMap).bindPopup("Você está aqui");
+    if(courierFollow)courierMap.panTo([pos.lat,pos.lng]);
+    return;
+  }
+  var cur=courierMarker.getLatLng();
+  if(Math.abs(cur.lat-pos.lat)<0.00005&&Math.abs(cur.lng-pos.lng)<0.00005)return;
+  courierMarker.setLatLng([pos.lat,pos.lng]);
+  if(courierFollow)courierMap.panTo([pos.lat,pos.lng]);
+}
+function centerCourierMap(){
+  courierFollow=true;
+  var pos=courierPos();
+  if(pos&&courierMap){courierMap.setView([pos.lat,pos.lng],Math.max(courierMap.getZoom(),15));return}
+  useMyLocation(function(p){
+    courierLocalPos=p;
+    if(courierMap){
+      courierMap.setView([p.lat,p.lng],15);
+      updateCourierMapMarker();
+    }
+  });
 }
 function boardCard(d){
   var m=me();
@@ -6899,9 +7120,9 @@ function viewSuporte(){
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
      "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
      "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir. O código de entrega só o cliente sabe: ele informa ao entregador na hora de receber. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
-     "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos na tela inicial para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
+     "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos no sino 🔔 da tela do mapa para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
-     "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na tela inicial da loja ou do entregador, toque em “Ativar avisos” e permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
+     "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na loja, toque em “Ativar avisos” na tela inicial; no entregador, toque no sino 🔔 da tela do mapa e depois em “Ativar avisos”. Permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
      "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador, anexa o comprovante no app e o entregador confirma o recebimento (ou marca que não caiu, e quem envia reenvia) — por isso encomenda não entra no acerto das lojas.</span></p>"+
      "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>O cliente paga primeiro: no fechamento do pedido ele copia a chave Pix da loja, paga produtos + entrega no banco dele, anexa o comprovante da galeria (banco não deixa print: ele baixa o comprovante no banco, ou compartilha direto do banco para o Vapt-vupt com o app instalado na tela inicial; também dá para tirar foto, enviar o PDF ou colar a imagem). O app lê o comprovante no aparelho e confere valor, recebedor e data, mostrando o selo de leitura para cliente e loja — divergência aparece em vermelho, mas o selo não prova o pagamento. Só então ele envia o pedido. O pedido aparece em “Pedidos” na tela da loja, em destaque e com som de aviso, aguardando confirmação de pagamento. O lojista confere se o Pix caiu na conta e toca em “Confirmar pagamento”: a confirmação fica registrada com data e hora, o pedido é liberado para o preparo e o entregador é chamado sozinho. Se o pagamento não caiu, o lojista toca em “Pagamento não caiu” e o cliente é avisado para conferir e reenviar o comprovante — sem preparo e sem entregador até confirmar. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p>"+
@@ -8156,6 +8377,13 @@ async function doActionInner(action,el){
   try{
     switch(action){
       case "tab": S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
+      case "courier-menu": openCourierMenu();break;
+      case "courier-alerts": openCourierAlerts();break;
+      case "courier-board": openCourierBoard();break;
+      case "courier-sos": openCourierSos();break;
+      case "courier-center": centerCourierMap();break;
+      case "courier-nav":
+        closeSheet();S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
       case "store-sub": S.storeSub=el.getAttribute("data-sub");render();break;
       case "store-toggle-open": {
         var stToggle=profileById(id);
@@ -8207,7 +8435,10 @@ async function doActionInner(action,el){
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
       case "retry-cloud": location.reload();break;
-      case "push-enable": await enablePush();break;
+      case "push-enable":
+        await enablePush();
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="courier-alerts")openCourierAlerts();
+        break;
       case "push-test": await testPush();break;
       case "push-count": await fetchPushCount();render();break;
       case "install-app": {
@@ -9192,18 +9423,29 @@ function bindHold(){
     raf=requestAnimationFrame(step);
   }
   function cancel(){if(raf)cancelAnimationFrame(raf);raf=null;fill.style.width="0"}
-  btn.addEventListener("touchstart",function(e){e.preventDefault();t0=now();step()},{passive:false});
+  /* toque para ficar disponível (fácil de luva); segurar para pausar
+     (não pausa sem querer com a moto andando) */
+  function isOn(){return btn.getAttribute("aria-pressed")==="true"}
+  btn.addEventListener("touchstart",function(e){
+    if(!isOn())return;e.preventDefault();t0=now();step()},{passive:false});
   btn.addEventListener("touchend",cancel);
-  btn.addEventListener("mousedown",function(){t0=now();step()});
+  btn.addEventListener("mousedown",function(){if(isOn()){t0=now();step()}});
   btn.addEventListener("mouseup",cancel);
   btn.addEventListener("mouseleave",cancel);
   btn.addEventListener("keydown",function(e){
-    if((e.key==="Enter"||e.key===" ")&&!raf){e.preventDefault();t0=now();step()}
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    e.preventDefault();
+    if(!isOn()){if(!e.repeat)toggleAvailable();return}
+    if(!raf){t0=now();step()}
   });
   btn.addEventListener("keyup",function(e){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();cancel()}
   });
-  btn.addEventListener("click",function(e){e.preventDefault()});
+  btn.addEventListener("click",function(e){
+    e.preventDefault();
+    if(!isOn())toggleAvailable();
+    else toast("Segure o botão para pausar.",2200);
+  });
 }
 async function toggleAvailable(){
   var m=me();if(!m)return;
@@ -9238,6 +9480,7 @@ function stopHeartbeat(){
 /* ================= pós-render e eventos globais ================= */
 function afterRender(){
   bindSlides(document);
+  if(typeof initCourierMap==="function")initCourierMap();
   bindPinCoordClearing();
   if(S.screen==="profile-login"){
     var pf=document.getElementById("pf-pass")||document.getElementById("pf-new");
