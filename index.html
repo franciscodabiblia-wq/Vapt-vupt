@@ -316,7 +316,21 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .step.done:after{background:var(--green)}
 .step.now{color:var(--red)}
 .step.now:before{background:var(--red);box-shadow:0 0 0 5px #FFE7E4}
-.proof-img{width:100%;border-radius:12px;border:1.5px solid var(--line)}
+.proof-img{width:100%;border-radius:12px;border:1.5px solid var(--line);cursor:zoom-in}
+.proof-zoom{width:100%;border-radius:14px;border:1.5px solid var(--line)}
+/* pagamento primeiro: instrução numerada curta, valor grande, comprovante fácil */
+.pay-instructions{background:var(--soft);border-radius:14px;padding:13px 15px;margin:12px 0}
+.pay-instructions ol{margin:0;padding-left:22px;font-weight:700;line-height:1.65}
+.pay-total{font-size:40px;font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.1;margin:6px 0}
+.proof-picker{margin-top:12px}
+.proof-preview{margin-top:12px}
+.proof-preview img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;
+  border:1.5px solid var(--line);background:#fff;cursor:zoom-in}
+.cash-choice{width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;
+  padding:16px;margin-bottom:12px;min-height:84px;box-shadow:0 2px 10px rgba(28,25,23,.05)}
+.cash-choice:active{transform:scale(.985);border-color:var(--green)}
+.cash-choice .c-t{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.cash-choice .c-s{display:block;font-size:14.5px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4}
 .new-order{border:2px solid var(--red);box-shadow:0 6px 20px rgba(252,13,26,.18)}
 /* botão principal da loja: chamada manual (pedido de fora do app) */
 .call-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;
@@ -781,7 +795,7 @@ function acertoEligible(d,storeId){
 }
 /* dados de um período: linhas, totais do período e o que ainda falta
    repassar (entregas fora de qualquer repasse já enviado) */
-function storePeriodData(store,period){
+function storePeriodDataRaw(store,period){
   var settled=settledByDelivery(store.id);
   var rows=S.deliveries.filter(function(d){
     return acertoEligible(d,store.id)&&d.deliveredAt>=period.start&&d.deliveredAt<period.end;
@@ -807,19 +821,49 @@ function storePeriodData(store,period){
   if(totals(pendingRows).total<=0&&docs.length)
     status=docs.some(function(x){return x.status!=="confirmado"})?"enviado":"confirmado";
   else if(docs.length&&totals(pendingRows).total>0)status="parcial";
+  var pend=totals(pendingRows);
+  pend.cashDeduction=0;
   return {period:period,rows:rows,pendingRows:pendingRows,docs:docs,
-          totals:totals(rows),pending:totals(pendingRows),status:status};
+          totals:totals(rows),pending:pend,status:status};
+}
+/* desconto em espécie no acerto da loja: o dinheiro que o entregador
+   ficou e escolheu descontar do saldo abate o repasse da loja, do
+   período da entrega em diante, sem passar do total a repassar de cada
+   período; o que sobrar carrega para o período seguinte. A alocação é
+   calculada do período mais antigo para o mais novo, para o mesmo
+   desconto nunca ser contado em dois períodos. */
+function storePeriodData(store,period){
+  var periods=storePeriods(store).slice().sort(function(a,b){return a.start-b.start});
+  if(!periods.some(function(x){return x.start===period.start}))periods.push(period);
+  var pool=0,result=null;
+  periods.forEach(function(per){
+    var data=storePeriodDataRaw(store,per);
+    pool+=S.deliveries.filter(function(d){
+      return d.storeId===store.id&&d.deliveredAt>=per.start&&d.deliveredAt<per.end;
+    }).reduce(function(sum,d){return sum+cashDeductionStorePending(d)},0);
+    var gross=data.pending.courier+data.pending.platform;
+    var applied=Math.min(pool,gross);
+    pool-=applied;
+    data.pending.cashDeduction=applied;
+    data.pending.total=gross-applied;
+    if(data.pending.total<=0&&applied>0&&!data.docs.length&&data.pendingRows.length)
+      data.status="desconto";
+    if(per.start===period.start)result=data;
+  });
+  return result||storePeriodDataRaw(store,period);
 }
 function acertoStatusChip(status){
   return {aberto:'<span class="chip amber">Aberto — a repassar</span>',
     parcial:'<span class="chip amber">Repasse parcial — falta complemento</span>',
     enviado:'<span class="chip amber">Repasse enviado, aguardando confirmação</span>',
+    desconto:'<span class="chip amber">Coberto pelo desconto em espécie — registrar o acerto</span>',
     confirmado:'<span class="chip green">Confirmado ✓</span>'}[status]||esc(status);
 }
 function proofHtml(data,name,label){
   if(!data||!isSafeProofData(data))return "";
   if(data.indexOf("data:image/")===0)
-    return '<img class="proof-thumb mt" src="'+esc(data)+'" alt="'+esc(label||"Comprovante")+'">';
+    return '<img class="proof-thumb mt" src="'+esc(data)+'" alt="'+esc(label||"Comprovante")+
+      '" data-action="proof-zoom" title="Toque para ampliar">';
   return '<div class="btn-row mt"><a class="btn dark" download="'+esc(name||"comprovante.pdf")+
     '" href="'+esc(data)+'">Baixar '+(label||"comprovante")+' (PDF)</a></div>';
 }
@@ -844,6 +888,131 @@ function courierStageOf(d){
   if(!x)return "pendente";
   return x.status==="confirmado"?"liberado":"aguardando";
 }
+/* ================= dinheiro em espécie na mão do entregador =================
+   Cliente pagou em dinheiro ao entregador (chamada manual): ao fechar a
+   entrega ele escolhe UMA de duas opções e o app acerta sozinho.
+   - "loja": o valor da loja fica pendente (cashStatus pendente_loja) até
+     a loja confirmar o recebimento com um toque.
+   - "desconto_saldo": o valor da loja (cashDeductionCents) é abatido do
+     saldo a receber do entregador e do repasse da loja no acerto, sem
+     contar duas vezes: cashDeductionStoreAppliedCents marca quanto já
+     saiu do repasse da loja e cashDeductionCourierAppliedCents quanto já
+     saiu do pagamento ao entregador; o resto carrega para o próximo
+     acerto/pagamento. A taxa do entregador, quando o cliente paga a
+     entrega, já veio dentro do dinheiro: paid=true na hora. */
+function cashStoreCentsOf(d){
+  if(!d||d.cashStoreCents==null)return 0;
+  return Math.max(0,d.cashStoreCents);
+}
+function cashDeductionOf(d){
+  if(!d||d.cashChoice!=="desconto_saldo")return 0;
+  return Math.max(0,d.cashDeductionCents||0);
+}
+function cashDeductionStorePending(d){
+  return Math.max(0,cashDeductionOf(d)-(d.cashDeductionStoreAppliedCents||0));
+}
+function cashDeductionCourierPending(d){
+  return Math.max(0,cashDeductionOf(d)-(d.cashDeductionCourierAppliedCents||0));
+}
+function pendingCashDeliveries(filterFn){
+  return S.deliveries.filter(function(d){
+    return d.cashChoice==="loja"&&d.cashStatus==="pendente_loja"&&
+      cashStoreCentsOf(d)>0&&(!filterFn||filterFn(d));
+  }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)});
+}
+function cashDeductionPendingForCourier(courierId){
+  return S.deliveries.filter(function(d){return d.courierId===courierId})
+    .reduce(function(sum,d){return sum+cashDeductionCourierPending(d)},0);
+}
+function cashStatusText(d){
+  if(!d||!d.cashChoice)return "";
+  if(d.cashChoice==="loja")
+    return d.cashStatus==="entregue_loja"
+      ?"💵 Dinheiro entregue na loja ("+fmtBRL(cashStoreCentsOf(d))+")"+
+        (d.cashReturnedAt?" em "+fmtDate(d.cashReturnedAt):"")
+      :"💵 Dinheiro a deixar na loja: "+fmtBRL(cashStoreCentsOf(d))+" (aguardando a loja confirmar)";
+  if(d.cashChoice==="desconto_saldo")
+    return "💵 Dinheiro descontado do saldo do entregador: "+fmtBRL(cashDeductionOf(d));
+  if(d.cashChoice==="sem_especie")return "Sem dinheiro em espécie nesta entrega";
+  return "";
+}
+
+/* ================= comprovante fácil (foto, câmera, PDF ou colar) =================
+   Um componente só para todos os comprovantes: botão grande, câmera,
+   colar imagem da área de transferência e prévia com trocar/remover.
+   A imagem é comprimida no aparelho (fileToProof). O comprovante fica
+   guardado na memória (stagedProofs) até a ação que o envia; o do
+   checkout também fica salvo no aparelho, para voltar/rascunho não
+   perder o que o cliente já anexou. */
+var stagedProofs={};
+function proofPreviewHtml(id,proof){
+  if(!proof||!proof.data)return "";
+  var inner=proof.data.indexOf("data:image/")===0
+    ?'<img src="'+esc(proof.data)+'" alt="Prévia do comprovante" data-action="proof-zoom" title="Toque para ampliar">'
+    :'<div class="okbox" style="margin:0">📄 PDF anexado: '+esc(proof.name||"comprovante.pdf")+"</div>";
+  return '<div class="proof-preview">'+inner+
+    '<div class="btn-row mt"><label class="btn ghost" for="'+id+'">Trocar comprovante</label>'+
+    '<button type="button" class="btn ghost" data-action="proof-clear" data-target="'+id+'">Remover</button></div></div>';
+}
+function proofPickerHtml(id,label,mode){
+  var staged=stagedProofs[id];
+  return '<div class="proof-picker" data-proof-picker="'+id+'"'+
+    (mode?' data-proof-mode="'+mode+'"':"")+'>'+
+    '<label class="btn green big" for="'+id+'">📎 '+
+      esc(staged?"Comprovante anexado ✓ — tocar para trocar":(label||"Enviar comprovante"))+"</label>"+
+    '<input class="file-hidden" type="file" id="'+id+'" accept="image/*,application/pdf" data-proof-input="'+id+'">'+
+    '<div class="btn-row mt">'+
+    '<label class="btn ghost" for="'+id+'-cam">📷 Tirar foto</label>'+
+    '<input class="file-hidden" type="file" id="'+id+'-cam" accept="image/*" capture="environment" data-proof-input="'+id+'">'+
+    '<button type="button" class="btn ghost" data-action="proof-paste" data-target="'+id+'">📋 Colar imagem</button>'+
+    "</div>"+
+    '<p class="hint">Foto da galeria, foto da câmera, PDF ou imagem colada. '+
+    'A foto é comprimida sozinha, para enviar rápido mesmo com internet fraca.</p>'+
+    '<div id="'+id+'-preview">'+proofPreviewHtml(id,staged)+"</div></div>";
+}
+function refreshProofPicker(id){
+  var box=document.getElementById(id+"-preview");
+  if(box)box.innerHTML=proofPreviewHtml(id,stagedProofs[id]);
+  var picker=document.querySelector('[data-proof-picker="'+id+'"]');
+  if(picker){
+    var mainLabel=picker.querySelector("label.btn");
+    if(mainLabel)mainLabel.textContent=stagedProofs[id]
+      ?"📎 Comprovante anexado ✓ — tocar para trocar":"📎 Enviar comprovante";
+  }
+  if(id==="co-checkout-proof")updateCheckoutTotals();
+}
+async function stageProofFile(id,file){
+  if(!file)return null;
+  var proof=await fileToProof(file,900);
+  if(!proof.data||proof.data.length>900000)
+    throw new Error("Comprovante muito grande. Mande uma foto/print menor.");
+  stagedProofs[id]={data:proof.data,name:proof.name,at:now()};
+  if(id==="co-checkout-proof")persistCheckoutProof();
+  refreshProofPicker(id);
+  return stagedProofs[id];
+}
+function clearStagedProof(id){
+  delete stagedProofs[id];
+  if(id==="co-checkout-proof"){try{lsDel("vv_checkout_proof")}catch(e){}}
+  refreshProofPicker(id);
+}
+function getStagedProof(id){
+  var p=stagedProofs[id];
+  return p&&p.data?p:null;
+}
+function persistCheckoutProof(){
+  var p=stagedProofs["co-checkout-proof"];
+  if(!p)return;
+  try{lsSet("vv_checkout_proof",{data:p.data,name:p.name,at:p.at,
+    storeId:S.custStoreId,totalCents:p.totalCents||null})}catch(e){}
+}
+function restoreCheckoutProof(){
+  if(stagedProofs["co-checkout-proof"])return;
+  var p=lsGet("vv_checkout_proof",null);
+  if(p&&p.data&&isSafeProofData(p.data))
+    stagedProofs["co-checkout-proof"]={data:p.data,name:p.name||"",at:p.at||0,
+      storeId:p.storeId||null,totalCents:p.totalCents||null};
+}
 /* entregas já liberadas para a plataforma pagar o entregador:
    repasse da loja confirmado e taxa ainda não paga */
 function courierPayableDeliveries(){
@@ -867,7 +1036,7 @@ function seedLocalDb(){
   var t=now();
   var loja={id:"demo-loja",role:"store",name:"Lanchonete Sabor da Praça (exemplo)",ownerName:"Maria",
     address:"Rua Ceará, 450 - Centro",bairro:"Centro",whatsapp:"99999990001",
-    lat:-5.5265,lng:-47.4917,locationUrl:"",pixKey:"",createdAt:t,active:true};
+    lat:-5.5265,lng:-47.4917,locationUrl:"",pixKey:"lanchonete@exemplo.com",createdAt:t,active:true};
   var ent1={id:"demo-ent1",role:"courier",name:"Carlos Motoboy (exemplo)",whatsapp:"99999990002",
     vehicle:"moto",plate:"ABC1D23",pixKey:"99999990002",available:true,homeBairro:"Bacuri",
     dailyGoalCents:15000,lat:-5.5310,lng:-47.4880,locAt:t,createdAt:t,active:true};
@@ -1327,7 +1496,7 @@ function viewRegister(){
        "</select>"+
        '<label class="fl" for="f-store-pix">Chave Pix da loja (o cliente paga nela)</label>'+
        '<input type="text" id="f-store-pix" value="'+esc(p.pixKey||"")+'" placeholder="CPF, telefone, e-mail ou chave aleatória">'+
-       '<p class="hint">Quem pede pelo app paga o pedido + a entrega direto nesta chave e anexa o comprovante.</p>';
+       '<p class="hint">Quem pede pelo app paga primeiro nesta chave (pedido + entrega), anexa o comprovante e só então envia o pedido. Você confirma o pagamento no app para liberar.</p>';
   }
   h+='<label class="fl" for="f-whats">WhatsApp *</label>'+
      '<input type="tel" id="f-whats" required inputmode="tel" value="'+esc(p.whatsapp||"")+'" placeholder="(99) 9 9999-9999">';
@@ -1587,6 +1756,10 @@ function deliveryCard(d,opts){
      '<span class="chip">'+esc(payerLabel(d))+"</span>"+
      (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
      (d.status==="entregue"?(d.paid?'<span class="chip green">Pago</span>':'<span class="chip red">A pagar</span>'):"")+
+     (d.cashChoice==="loja"&&d.cashStatus==="pendente_loja"
+       ?'<span class="chip amber">💵 Dinheiro a deixar na loja '+fmtBRL(cashStoreCentsOf(d))+"</span>":"")+
+     (d.cashChoice==="desconto_saldo"
+       ?'<span class="chip">💵 Descontado do saldo '+fmtBRL(cashDeductionOf(d))+"</span>":"")+
      (d.hurryAt&&isActive(d)?'<span class="chip red">⚡ Pressa!</span>':"")+
      (d.readyAt&&d.status==="aceita"?'<span class="chip green">Pedido pronto</span>':"")+
      "</div></button>";
@@ -1923,12 +2096,25 @@ function viewStoreHome(){
   if(S.storeSub==="loja")return h+viewMinhaLoja();
   if(S.storeSub==="cardapio")return h+viewCardapio();
   if(S.storeSub==="pedidosapp")return h+viewPedidosApp();
-  if(pend)
+  if(pend){
+    var pendPay=myStoreOrders().filter(orderAwaitingPayment).length;
     h+='<button class="store-card new-order" data-action="store-sub" data-sub="pedidosapp">'+
-       '<span style="font-size:30px">🧾</span><span class="grow"><strong>'+
-       pend+" pedido(s) novo(s) do app!</strong><br>"+
-       '<span class="small">Toque para ver, aceitar e chamar o entregador.</span></span>'+
+       '<span style="font-size:30px">'+(pendPay?"💰":"🧾")+'</span><span class="grow"><strong>'+
+       (pendPay?pendPay+" pagamento(s) para confirmar!":pend+" pedido(s) novo(s) do app!")+"</strong><br>"+
+       '<span class="small">'+(pendPay
+         ?"Confira se o Pix caiu e confirme: só então o pedido é liberado e o entregador é chamado."
+         :"Toque para ver, aceitar e chamar o entregador.")+"</span></span>"+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+  }
+  var cashHome=pendingCashDeliveries(function(d){return d.storeId===m.id});
+  if(cashHome.length){
+    var cashHomeTotal=cashHome.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
+    h+='<button class="store-card new-order" data-action="tab" data-tab="financas">'+
+       '<span style="font-size:30px">💵</span><span class="grow"><strong>'+
+       fmtBRL(cashHomeTotal)+" em dinheiro para receber do entregador</strong><br>"+
+       '<span class="small">Ele escolheu deixar o dinheiro na loja. Toque para confirmar o recebimento quando ele entregar.</span></span>'+
+       '<span style="font-size:22px;color:var(--muted)">›</span></button>';
+  }
   h+=pushCardHtml();
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(courierLive);
@@ -1982,6 +2168,11 @@ function viewCallForm(){
      '<button type="button" class="'+(draftVal("payer")!=="loja"?"on":"")+'" data-action="payer" data-payer="cliente">Cliente paga</button>'+
      '<button type="button" class="'+(draftVal("payer")==="loja"?"on":"")+'" data-action="payer" data-payer="loja">Loja paga</button></div>'+
      '<input type="hidden" id="c-payer" value="'+(draftVal("payer")==="loja"?"loja":"cliente")+'">';
+  h+='<label class="fl">Como o cliente paga?</label><div class="seg" id="c-paymethod-seg">'+
+     '<button type="button" class="'+(draftVal("payMethod")!=="pix"?"on":"")+'" data-action="pay-method" data-paymethod="dinheiro">💵 Dinheiro ao entregador</button>'+
+     '<button type="button" class="'+(draftVal("payMethod")==="pix"?"on":"")+'" data-action="pay-method" data-paymethod="pix">Pix / já pago</button></div>'+
+     '<input type="hidden" id="c-paymethod" value="'+(draftVal("payMethod")==="pix"?"pix":"dinheiro")+'">'+
+     '<p class="hint">Em dinheiro, ao fechar a entrega o entregador escolhe no app: deixar o dinheiro na loja ou descontar do saldo dele. O acerto se ajusta sozinho.</p>';
   h+='<div class="grid2"><div><label class="fl" for="c-charge">Quanto cobrar do cliente (R$)</label>'+
      '<input type="text" id="c-charge" inputmode="decimal" value="'+esc(draftVal("charge"))+'" placeholder="Automático"></div>'+
      '<div><label class="fl" for="c-change">Troco para (R$)</label>'+
@@ -2008,7 +2199,7 @@ function viewCallForm(){
 function saveDraftFromForm(){
   var ids={name:"c-name",phone:"c-phone",address:"c-address",bairro:"c-bairro",reference:"c-reference",
     locationUrl:"c-locurl",lat:"c-lat",lng:"c-lng",items:"c-items",notes:"c-notes",value:"c-value",prep:"c-prep",
-    payer:"c-payer",charge:"c-charge",change:"c-change",bonus:"c-bonus",km:"c-km",target:"c-target"};
+    payer:"c-payer",payMethod:"c-paymethod",charge:"c-charge",change:"c-change",bonus:"c-bonus",km:"c-km",target:"c-target"};
   var d={};Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)d[k]=el.value});
   S.draft=d;lsSet("vv_draft",d);
 }
@@ -2184,9 +2375,10 @@ async function submitCallForm(){
   var bonus=parseMoney(fieldVal("c-bonus"));
   if(bonus>BONUS_MAX_CENTS){toast("Bônus muito alto (máximo "+fmtBRL(BONUS_MAX_CENTS)+" por corrida). Confira o valor.",5200);return}
   var payer=fieldVal("c-payer")==="loja"?"loja":"cliente";
+  var payMethod=fieldVal("c-paymethod")==="pix"?"pix":"dinheiro";
   var fee=feeForKm(km);
   var charge=parseMoney(fieldVal("c-charge"));
-  if(!charge)charge=orderValue+(payer==="cliente"?fee+bonus:0);
+  if(!charge&&payMethod==="dinheiro")charge=orderValue+(payer==="cliente"?fee+bonus:0);
   var deliveryCode=randomCode(); /* aleatório: sem relação com o telefone, para o entregador não deduzir */
   var pickupCode=randomCode(deliveryCode);
   var to=r.to||customerPointFromForm();
@@ -2200,7 +2392,10 @@ async function submitCallForm(){
     lat:to?to.lat:null,lng:to?to.lng:null,
     items:fieldVal("c-items"),notes:fieldVal("c-notes"),
     orderValueCents:orderValue,feeCents:fee,bonusCents:bonus,returnFeeCents:0,
-    km:km,payer:payer,chargeCents:charge,changeForCents:parseMoney(fieldVal("c-change")),
+    km:km,payer:payer,payMethod:payMethod,chargeCents:charge,
+    changeForCents:payMethod==="dinheiro"?parseMoney(fieldVal("c-change")):0,
+    cashReceivedCents:0,cashStoreCents:0,cashChoice:"",cashStatus:"",
+    cashDeductionCents:0,cashDeductionStoreAppliedCents:0,cashDeductionCourierAppliedCents:0,
     pickupCode:pickupCode,deliveryCode:deliveryCode,
     prepMinutes:clampPrep(fieldVal("c-prep")||"15"),
     status:"aguardando",declinedBy:[],paid:false,paidAt:0,proofData:"",proofName:"",
@@ -2413,7 +2608,8 @@ function viewProdutosLoja(){
   var h="<h1>Meu cardápio</h1>"+
     '<p class="small mb">Estes produtos aparecem no app do cliente. Pause o que acabou e ative quando voltar.</p>';
   if(!m.pixKey)
-    h+='<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong> para o cliente pagar o pedido. '+
+    h+='<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong>: o cliente paga primeiro nela, '+
+       'anexa o comprovante e só então envia o pedido. Sem a chave, ele não consegue fechar o pedido pelo app. '+
        '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
   if(!storeOpen(m))
     h+='<div class="warnbox">🔴 Sua loja está <strong>fechada</strong> para pedidos do app. Abra em “Minha loja” quando estiver pronta.</div>';
@@ -2489,28 +2685,43 @@ function myStoreOrders(){
     .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
 }
 function pendingAppOrders(){
-  return myStoreOrders().filter(function(o){return o.status==="aguardando_loja"});
+  return myStoreOrders().filter(function(o){
+    return o.status==="aguardando_pagamento"||o.status==="aguardando_loja"});
+}
+function orderAwaitingPayment(o){
+  return !!o&&(o.status==="aguardando_pagamento"||
+    !!(o.status==="aguardando_loja"&&o.pixProofData&&!o.paymentConfirmedAt));
+}
+function paymentConfirmedText(o){
+  if(!o||!o.paymentConfirmedAt)return "";
+  return "Pagamento confirmado em "+fmtDate(o.paymentConfirmedAt)+
+    (o.paymentConfirmedBy?" por "+o.paymentConfirmedBy:"");
 }
 function checkNewCustomerOrders(){
   var m=me();
   if(!m||S.authedId!==S.meId||m.role!=="store")return;
   var pending=pendingAppOrders();
+  /* chave inclui o envio do comprovante: reenvio depois de "não caiu"
+     avisa de novo, como pedido novo */
+  function seenKey(o){return o.id+"@"+(o.pixPaidAt||0)}
   if(!S.seenOrderIds){ /* primeira leitura: não tocar para pedidos antigos */
-    S.seenOrderIds={};pending.forEach(function(o){S.seenOrderIds[o.id]=true});return;
+    S.seenOrderIds={};pending.forEach(function(o){S.seenOrderIds[seenKey(o)]=true});return;
   }
-  var fresh=pending.filter(function(o){return !S.seenOrderIds[o.id]});
-  pending.forEach(function(o){S.seenOrderIds[o.id]=true});
+  var fresh=pending.filter(function(o){return !S.seenOrderIds[seenKey(o)]});
+  pending.forEach(function(o){S.seenOrderIds[seenKey(o)]=true});
   if(fresh.length){
     beepBibi();setTimeout(beepBibi,700);
     if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
-    toast("🧾 Novo pedido do app! "+fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
-      " — abra “Pedidos” na tela da loja.",6500);
+    var payFirst=orderAwaitingPayment(fresh[0]);
+    toast((payFirst?"💰 Pagamento para confirmar! ":"🧾 Novo pedido do app! ")+
+      fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
+      (payFirst?" — confira o Pix e confirme em “Pedidos”.":" — abra “Pedidos” na tela da loja."),6500);
     if(document.hidden){
-      showLocalNotification("🧾 Novo pedido do app!",
+      showLocalNotification(payFirst?"💰 Pagamento para confirmar!":"🧾 Novo pedido do app!",
         fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
         (fresh.length>1?" • e mais "+(fresh.length-1)+" pedido(s)":"")+
-        " — toque para ver e aceitar.",
-        "vapt-pedido-"+fresh[0].id,"#/loja");
+        (payFirst?" — toque para conferir o comprovante e confirmar.":" — toque para ver e aceitar."),
+        "vapt-pedido-"+seenKey(fresh[0]),"#/loja");
     }
   }
 }
@@ -2527,19 +2738,30 @@ function orderStatusInfo(o){
     return {key:"problema",label:"Problema na entrega — fale com a loja",step:2};
   if(d&&d.status==="coletada")return {key:"saiu",label:"Saiu para entrega 🛵",step:2};
   if(o.status==="aceito")
-    return {key:"aceito",label:(d&&d.courierId)?"Entregador a caminho da loja":"Loja aceitou — preparando seu pedido",step:1};
+    return {key:"aceito",label:(d&&d.courierId)?"Entregador a caminho da loja":
+      "Pagamento confirmado — pedido liberado, a loja está preparando",step:1};
+  if(o.status==="aguardando_pagamento"&&o.paymentStatus==="nao_caiu")
+    return {key:"pagamento_nao_caiu",
+      label:"A loja não encontrou seu pagamento — confira e reenvie o comprovante",step:0};
+  if(o.status==="aguardando_pagamento")
+    return {key:"aguardando_pagamento",
+      label:"Pagamento enviado — aguardando a loja confirmar",step:0};
   return {key:"aguardando",label:"Aguardando a loja confirmar",step:0};
 }
 function appOrderCard(o){
   var info=orderStatusInfo(o);
+  var awaitingPay=orderAwaitingPayment(o);
   var waitingMin=Math.max(0,Math.floor((now()-o.createdAt)/60000));
-  var h='<div class="card'+(o.status==="aguardando_loja"?" new-order":"")+'">';
+  var h='<div class="card'+(awaitingPay||o.status==="aguardando_loja"?" new-order":"")+'">';
   h+='<div class="row"><strong class="grow" style="font-size:17px">'+
      (o.orderNumber?"#"+esc(o.orderNumber)+" • ":"")+esc(o.customerName)+"</strong>"+
      '<span class="money" style="font-size:18px">'+fmtBRL(o.totalCents)+"</span></div>";
   h+='<div class="small" style="margin:2px 0 8px">'+fmtDate(o.createdAt)+
-     (o.status==="aguardando_loja"?" • esperando há "+waitingMin+" min":"")+
+     (awaitingPay||o.status==="aguardando_loja"?" • esperando há "+waitingMin+" min":"")+
      " • <strong>"+esc(info.label)+"</strong></div>";
+  if(awaitingPay)
+    h+='<div class="row wrap" style="margin-bottom:8px"><span class="chip amber">💰 Aguardando confirmação de pagamento</span>'+
+       (o.paymentStatus==="nao_caiu"?'<span class="chip red">Você marcou: pagamento não caiu</span>':"")+"</div>";
   h+='<div class="kv"><span class="k">Itens</span><span class="v">'+
      esc(orderItemsText(o)).replace(/\n/g,"<br>")+"</span></div>"+
      (o.notes?'<div class="kv"><span class="k">Observações</span><span class="v">'+esc(o.notes)+"</span></div>":"")+
@@ -2551,14 +2773,35 @@ function appOrderCard(o){
        ')</span><span class="v">'+fmtBRL(o.deliveryFeeCents)+"</span></div>"+
      '<div class="kv"><span class="k">Total pago pelo cliente</span><span class="v">'+fmtBRL(o.totalCents)+"</span></div>"+
      '<div class="kv"><span class="k">Pagamento Pix</span><span class="v">'+
-       (o.pixProofData?"✅ comprovante anexado":"⏳ sem comprovante ainda")+"</span></div>";
+       (o.paymentConfirmedAt?"✅ "+esc(paymentConfirmedText(o))
+         :o.pixProofData?"🧾 comprovante enviado"+(o.pixPaidAt?" em "+fmtDate(o.pixPaidAt):"")
+         :"⏳ sem comprovante ainda")+"</span></div>";
   if(o.pixProofData&&isSafeProofData(o.pixProofData)){
     h+=o.pixProofData.indexOf("data:image/")===0
-      ?'<img class="proof-img mt" src="'+esc(o.pixProofData)+'" alt="Comprovante Pix do cliente">'
+      ?'<img class="proof-img mt" src="'+esc(o.pixProofData)+'" alt="Comprovante Pix do cliente" data-action="proof-zoom" title="Toque para ampliar">'+
+       '<p class="hint center">Comprovante do cliente — toque na imagem para ampliar.</p>'
       :'<a class="btn dark mt" download="'+esc(o.pixProofName||"comprovante.pdf")+'" href="'+esc(o.pixProofData)+'">Baixar comprovante (PDF)</a>';
   }
-  if(o.status==="aguardando_loja"){
+  if(awaitingPay){
+    h+='<div class="pay-instructions"><strong>Para o lojista:</strong> confira se o Pix de '+
+       fmtBRL(o.totalCents)+' caiu na sua conta e toque em <strong>Confirmar pagamento</strong>. '+
+       'Só então o pedido entra no preparo e o entregador é chamado. '+
+       'Se não caiu, toque em <strong>Pagamento não caiu</strong> que o cliente é avisado para conferir e reenviar o comprovante.</div>';
+    if(o.paymentStatus==="nao_caiu"&&o.paymentRejectedAt)
+      h+='<div class="warnbox">Você marcou que o pagamento não caiu em '+fmtDate(o.paymentRejectedAt)+
+         '. O pedido continua pendente, sem preparo e sem entregador, até o cliente reenviar o comprovante '+
+         'ou o Pix aparecer — aí é só confirmar aqui.</div>';
     h+='<label class="fl" for="prep-'+o.id+'">Tempo de preparo estimado (min)</label>'+
+       '<input type="number" id="prep-'+o.id+'" inputmode="numeric" min="0" max="120" value="20">'+
+       '<button class="btn green big mt" data-action="confirm-payment" data-id="'+o.id+'">✅ Confirmar pagamento</button>'+
+       '<button class="btn amber big mt" data-action="payment-not-received" data-id="'+o.id+'">Pagamento não caiu</button>'+
+       '<div class="btn-row mt">'+
+       (o.customerPhone?'<a class="btn dark" target="_blank" rel="noopener" href="'+
+         waLink(o.customerPhone,"Olá, "+o.customerName+"! Aqui é da "+o.storeName+", sobre seu pedido no Vapt-vupt.")+'">WhatsApp do cliente</a>':"")+
+       '<button class="btn ghost" data-action="refuse-app-order" data-id="'+o.id+'">Recusar pedido</button></div>';
+  }else if(o.status==="aguardando_loja"){
+    h+='<div class="warnbox mt">Pedido sem comprovante anexado. Confira o pagamento antes de preparar.</div>'+
+       '<label class="fl" for="prep-'+o.id+'">Tempo de preparo estimado (min)</label>'+
        '<input type="number" id="prep-'+o.id+'" inputmode="numeric" min="0" max="120" value="20">'+
        '<div class="btn-row mt">'+
        '<button class="btn green big" data-action="accept-app-order" data-id="'+o.id+'">✅ Aceitar e chamar entregador</button></div>'+
@@ -2566,7 +2809,7 @@ function appOrderCard(o){
        (o.customerPhone?'<a class="btn dark" target="_blank" rel="noopener" href="'+
          waLink(o.customerPhone,"Olá, "+o.customerName+"! Aqui é da "+o.storeName+", sobre seu pedido no Vapt-vupt.")+'">WhatsApp do cliente</a>':"")+
        '<button class="btn ghost" data-action="refuse-app-order" data-id="'+o.id+'">Recusar</button></div>'+
-       '<p class="hint">Ao aceitar, o sistema chama os entregadores sozinho. Confira o Pix antes de preparar.</p>';
+       '<p class="hint">Ao aceitar, o sistema chama os entregadores sozinho.</p>';
   }else if(o.deliveryId){
     h+='<div class="btn-row mt"><button class="btn dark" data-action="open-delivery" data-id="'+o.deliveryId+'">Ver a corrida</button>'+
        (o.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+
@@ -2578,16 +2821,22 @@ function appOrderCard(o){
 }
 function viewPedidosApp(){
   var orders=myStoreOrders();
-  var pending=orders.filter(function(o){return o.status==="aguardando_loja"});
+  var awaitingPay=orders.filter(orderAwaitingPayment);
+  var pending=orders.filter(function(o){
+    return o.status==="aguardando_loja"&&!orderAwaitingPayment(o)});
   var andamento=orders.filter(function(o){
     var i=orderStatusInfo(o);return i.step===1||i.step===2});
   var fim=orders.filter(function(o){
     var i=orderStatusInfo(o);return i.step===3||i.step===-1}).slice(0,15);
   var h="<h1>Pedidos do app</h1>"+
-    '<p class="small mb">Pedidos que os clientes fazem pelo app. Aceite e o entregador é chamado sozinho.</p>';
+    '<p class="small mb">O cliente paga primeiro e envia o comprovante. Você confere se o Pix caiu, '+
+    'confirma aqui e só então o pedido entra no preparo e o entregador é chamado.</p>';
   if(!orders.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Nenhum pedido pelo app ainda. Monte seu cardápio e divulgue o link para os clientes.</p></div>';
+  if(awaitingPay.length)
+    h+="<h2>💰 Aguardando confirmação de pagamento ("+awaitingPay.length+")</h2>"+
+       awaitingPay.map(appOrderCard).join("");
   if(pending.length)h+="<h2>🆕 Novos ("+pending.length+")</h2>"+pending.map(appOrderCard).join("");
   if(andamento.length)h+="<h2>Em andamento</h2>"+andamento.map(appOrderCard).join("");
   if(fim.length)h+="<h2>Recentes</h2>"+fim.map(appOrderCard).join("");
@@ -2601,7 +2850,7 @@ async function createDeliveryFromOrder(o,prepMinutes){
   }
   var pickupCode=randomCode(o.deliveryCode);
   var pixNote=o.pixProofData
-    ?"Pedido do app do cliente, já pago via Pix com comprovante anexado (produtos + entrega). Nada a cobrar."
+    ?"Pedido do app do cliente, pagamento Pix confirmado pela loja com comprovante anexado (produtos + entrega). Nada a cobrar."
     :"Pedido do app do cliente. Pagamento Pix ainda NÃO comprovado (sem comprovante anexado) — confira com a loja antes de cobrar qualquer valor.";
   var data={
     storeId:store.id,storeName:store.name,
@@ -2617,7 +2866,9 @@ async function createDeliveryFromOrder(o,prepMinutes){
     notes:((o.notes?o.notes+" • ":"")+pixNote),
     orderValueCents:o.subtotalCents,productsCents:o.subtotalCents,
     feeCents:o.deliveryFeeCents,bonusCents:0,returnFeeCents:0,
-    km:o.km||0,payer:"loja",chargeCents:0,changeForCents:0,
+    km:o.km||0,payer:"loja",payMethod:"pix",chargeCents:0,changeForCents:0,
+    cashReceivedCents:0,cashStoreCents:0,cashChoice:"",cashStatus:"",
+    cashDeductionCents:0,cashDeductionStoreAppliedCents:0,cashDeductionCourierAppliedCents:0,
     pickupCode:pickupCode,deliveryCode:o.deliveryCode,
     prepMinutes:clampPrep(prepMinutes==null?20:prepMinutes),
     status:"aguardando",declinedBy:[],paid:false,paidAt:0,proofData:"",proofName:"",
@@ -2637,21 +2888,31 @@ async function createDeliveryFromOrder(o,prepMinutes){
     data.createdAt=now();
     await DB.fs.runTransaction(async function(tx){
       var snap=await tx.get(ordRef);
-      if(!snap.exists||snap.data().status!=="aguardando_loja")return;
+      if(!snap.exists)return;
+      var cur=snap.data();
+      if(cur.status!=="aguardando_pagamento"&&cur.status!=="aguardando_loja")return;
       tx.set(delRef,data);
       tx.update(ordRef,{status:"aceito",deliveryId:delRef.id,
         prepMinutes:data.prepMinutes,acceptedAt:now(),
-        orderNumber:data.orderNumber,updatedAt:now()});
+        orderNumber:data.orderNumber,updatedAt:now(),
+        paymentStatus:"confirmado",
+        paymentConfirmedAt:cur.paymentConfirmedAt||now(),
+        paymentConfirmedBy:cur.paymentConfirmedBy||store.name,
+        paymentConfirmedById:cur.paymentConfirmedById||store.id});
       claimed=true;
     });
     if(!claimed)return null;
     id=delRef.id;
   }else{
     var fresh=orderById(o.id);
-    if(!fresh||fresh.status!=="aguardando_loja")return null;
+    if(!fresh||(fresh.status!=="aguardando_pagamento"&&fresh.status!=="aguardando_loja"))return null;
     id=await dbAdd("deliveries",data);
     await dbUpdate("orders",o.id,{status:"aceito",deliveryId:id,
-      prepMinutes:data.prepMinutes,acceptedAt:now(),orderNumber:data.orderNumber});
+      prepMinutes:data.prepMinutes,acceptedAt:now(),orderNumber:data.orderNumber,
+      paymentStatus:"confirmado",
+      paymentConfirmedAt:fresh.paymentConfirmedAt||now(),
+      paymentConfirmedBy:fresh.paymentConfirmedBy||store.name,
+      paymentConfirmedById:fresh.paymentConfirmedById||store.id});
   }
   /* guarda o cliente para o preenchimento automático da loja */
   var existing=S.customers.find(function(c){return c.storeId===store.id&&
@@ -2990,6 +3251,10 @@ function invalidateCustFee(){
 }
 function viewCustCheckout(){
   pruneCart(false);
+  restoreCheckoutProof();
+  var stagedCk=stagedProofs["co-checkout-proof"];
+  if(stagedCk&&stagedCk.storeId&&stagedCk.storeId!==S.custStoreId)
+    clearStagedProof("co-checkout-proof");
   var store=profileById(S.custStoreId);
   var cust=customerData();
   var lines=cartLines();
@@ -3033,9 +3298,28 @@ function viewCustCheckout(){
     '<label class="fl" for="co-notes">Observações</label>'+
     '<input type="text" id="co-notes" value="'+esc(cust.notes||"")+'" placeholder="Ex.: sem cebola, troco…">'+
     "</div>"+
-    '<div class="card"><h2>Valores</h2><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div>'+
-    '<p class="hint">Você paga produtos + entrega no Pix da loja depois de enviar, e anexa o comprovante aqui no app.</p>'+
-    '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button></div>'+
+    '<div class="card"><h2>Valores</h2><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div></div>'+
+    '<div class="card"><h2>💰 Pague primeiro no Pix</h2>'+
+    (store.pixKey
+      ?'<div class="pay-instructions"><ol>'+
+       '<li>Copie a chave Pix da loja e pague o <strong>total</strong> no seu banco.</li>'+
+       '<li>Volte aqui e anexe o comprovante (foto, print ou PDF).</li>'+
+       '<li>Toque em <strong>Enviar pedido</strong>: a loja confirma o pagamento e seu pedido é liberado.</li>'+
+       "</ol></div>"+
+       '<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
+       '<div class="pay-total" id="co-pay-total">—</div>'+
+       '<div class="kv"><span class="k">Chave Pix de '+esc(store.name)+'</span><span class="v pix-key">'+esc(store.pixKey)+"</span></div>"+
+       '<div class="btn-row mt"><button type="button" class="btn dark" data-action="copy-text" data-text="'+esc(store.pixKey)+'">Copiar chave Pix</button>'+
+       '<button type="button" class="btn ghost" id="co-copy-value" data-action="copy-text" data-text="">Copiar valor</button></div>'+
+       proofPickerHtml("co-checkout-proof","Enviar comprovante do Pix")+
+       '<div id="co-pay-warn"></div>'
+      :'<div class="warnbox">⚠️ A loja ainda não cadastrou a chave Pix no app, então o pagamento '+
+       'antecipado não está disponível aqui. Fale com a loja no WhatsApp para combinar.</div>'+
+       (store.whatsapp?'<a class="btn green big" target="_blank" rel="noopener" href="'+
+         waLink(store.whatsapp,"Olá, "+store.name+"! Quero fazer um pedido pelo Vapt-vupt. Qual é a chave Pix para eu pagar?")+
+         '">Pedir a chave Pix no WhatsApp</a>':""))+
+    '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button>'+
+    '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p></div>'+
     "</form></main>";
   return h;
 }
@@ -3043,14 +3327,32 @@ function updateCheckoutTotals(){
   var box=document.getElementById("co-totals");if(!box)return;
   var sub=cartSubtotalCents();
   var btn=document.getElementById("co-submit");
+  var store=profileById(S.custStoreId);
+  var payTotal=document.getElementById("co-pay-total");
+  var copyValue=document.getElementById("co-copy-value");
+  var warn=document.getElementById("co-pay-warn");
+  var hint=document.getElementById("co-submit-hint");
   if(custFee.feeCents!=null){
+    var total=sub+custFee.feeCents;
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
       '<div class="kv"><span class="k">Entrega ('+custFee.km.toFixed(1).replace(".",",")+" km"+
       (custFee.source?" • "+esc(custFee.source):"")+')</span><span class="v">'+fmtBRL(custFee.feeCents)+"</span></div>"+
       '<div class="kv"><span class="k"><strong>Total</strong></span><span class="v" style="font-size:21px">'+
-      fmtBRL(sub+custFee.feeCents)+"</span></div>";
-    if(btn)btn.disabled=false;
+      fmtBRL(total)+"</span></div>";
+    if(payTotal)payTotal.textContent=fmtBRL(total);
+    if(copyValue)copyValue.setAttribute("data-text",(total/100).toFixed(2).replace(".",","));
+    var proof=getStagedProof("co-checkout-proof");
+    if(proof&&proof.totalCents==null){proof.totalCents=total;proof.storeId=S.custStoreId;persistCheckoutProof()}
+    var proofOk=!!proof&&proof.totalCents===total;
+    if(warn)warn.innerHTML=(proof&&!proofOk)
+      ?'<div class="warnbox mt">⚠️ O total mudou para '+fmtBRL(total)+' depois que você anexou o comprovante. '+
+       'Confira o valor pago: se pagou outro valor, fale com a loja no WhatsApp ou pague a diferença e anexe o comprovante novo.</div>'
+      :"";
+    if(btn)btn.disabled=!(store&&store.pixKey&&proofOk);
+    if(hint)hint.textContent=proofOk
+      ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confirma o pagamento e libera seu pedido."
+      :"O botão libera depois que você anexar o comprovante do Pix.";
   }else if(custFee.calculating){
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
@@ -3140,7 +3442,21 @@ async function submitCustomerOrder(){
     toast("O endereço mudou: recalculando a taxa de entrega antes de confirmar.",5500);
     computeCustFee();return;
   }
+  if(!store.pixKey){
+    toast("A loja ainda não cadastrou a chave Pix. Peça a chave no WhatsApp da loja.",5600);return;
+  }
   var subtotal=lines.reduce(function(s,l){return s+l.product.priceCents*l.qty},0);
+  var totalCents=subtotal+custFee.feeCents;
+  var proof=getStagedProof("co-checkout-proof");
+  if(!proof){
+    toast("Pague no Pix da loja e anexe o comprovante aqui para enviar o pedido.",5600);
+    var picker=document.querySelector('[data-proof-picker="co-checkout-proof"]');
+    if(picker)picker.scrollIntoView({block:"center"});
+    return;
+  }
+  if(proof.totalCents!=null&&proof.totalCents!==totalCents){
+    toast("O total mudou depois do comprovante. Confira o valor pago antes de enviar.",5600);return;
+  }
   var deliveryCode=randomCode();
   var lat=parseFloat(fieldVal("co-lat")),lng=parseFloat(fieldVal("co-lng"));
   var data={
@@ -3153,9 +3469,13 @@ async function submitCustomerOrder(){
       priceCents:l.product.priceCents,qty:l.qty}}),
     notes:fieldVal("co-notes"),
     subtotalCents:subtotal,deliveryFeeCents:custFee.feeCents,
-    totalCents:subtotal+custFee.feeCents,km:custFee.km,
-    status:"aguardando_loja",deliveryId:null,deliveryCode:deliveryCode,
-    pixProofData:"",pixProofName:"",pixPaidAt:0,prepMinutes:0,orderNumber:null
+    totalCents:totalCents,km:custFee.km,
+    status:"aguardando_pagamento",deliveryId:null,deliveryCode:deliveryCode,
+    paymentStatus:"aguardando_confirmacao",
+    pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:proof.at||now(),
+    paymentConfirmedAt:0,paymentConfirmedBy:"",paymentConfirmedById:null,
+    paymentRejectedAt:0,paymentRejectedBy:"",
+    prepMinutes:0,orderNumber:null
   };
   try{
     var id=await dbAdd("orders",data);
@@ -3163,8 +3483,9 @@ async function submitCustomerOrder(){
       reference:data.reference,locationUrl:data.locationUrl,lat:data.lat,lng:data.lng,notes:""});
     var ids=myOrderIds();ids.unshift(id);lsSet("vv_my_orders",ids.slice(0,30));
     S.cart={storeId:null,items:{},prices:{}};saveCart();
+    clearStagedProof("co-checkout-proof");
     S.custOrderId=id;S.custView="acompanhar";render();scrollMainTop();
-    toast("Pedido enviado para "+store.name+"! Agora pague no Pix e anexe o comprovante.",6000);
+    toast("Pagamento enviado! Aguardando "+store.name+" confirmar para liberar seu pedido. 💰",6500);
   }catch(e){toast("Não consegui enviar o pedido: "+(e.message||e),5500)}
 }
 function stepsHtml(step,labels){
@@ -3187,7 +3508,7 @@ function viewCustAcompanhar(){
      " • "+fmtDate(o.createdAt)+"</p>";
   h+='<div class="card">';
   if(info.step>=0){
-    h+=stepsHtml(info.step)+
+    h+=stepsHtml(info.step,["Pagamento","Loja confirmou","Saiu p/ entrega","Entregue"])+
        '<p class="center" style="font-size:18px;margin-top:10px"><strong>'+esc(info.label)+"</strong></p>";
     if(info.key==="aceito"&&o.prepMinutes)
       h+='<p class="small center">Preparo estimado: '+o.prepMinutes+" min.</p>";
@@ -3198,7 +3519,7 @@ function viewCustAcompanhar(){
        (info.key==="recusado"?". Se você já pagou o Pix, fale com a loja no WhatsApp para combinar a devolução.":"")+"</div>";
   }
   h+="</div>";
-  if(info.step>=0&&info.step<3){
+  if(info.step>=1&&info.step<3){
     h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Seu código de entrega</div>'+
        '<div class="code-big">'+esc(o.deliveryCode)+"</div>"+
        '<p class="small">Quando o entregador chegar, <strong>informe este código</strong> para ele confirmar a entrega. '+
@@ -3216,23 +3537,44 @@ function viewCustAcompanhar(){
      '<div class="kv"><span class="k"><strong>Total</strong></span><span class="v" style="font-size:20px">'+
        fmtBRL(o.totalCents)+"</span></div></div>";
   if(info.step>=0){
-    h+='<div class="card"><h2>Pagar no Pix</h2>';
-    if(store&&store.pixKey){
-      h+='<p class="small">Pague <strong>'+fmtBRL(o.totalCents)+"</strong> na chave Pix da loja e anexe o comprovante:</p>"+
+    h+='<div class="card"><h2>💰 Pagamento</h2>';
+    if(o.paymentConfirmedAt){
+      h+='<div class="okbox">✅ Pagamento confirmado — pedido liberado.<br>'+
+         '<span class="small">'+esc(paymentConfirmedText(o))+"</span></div>";
+    }else if(o.paymentStatus==="nao_caiu"){
+      h+='<div class="err">A loja não encontrou seu pagamento'+
+         (o.paymentRejectedAt?" ("+fmtDate(o.paymentRejectedAt)+")":"")+
+         '. Confira se pagou <strong>'+fmtBRL(o.totalCents)+'</strong> na chave Pix certa '+
+         'e reenvie o comprovante aqui embaixo. Seu pedido fica pendente até a loja confirmar.</div>';
+    }else if(o.pixProofData){
+      h+='<div class="warnbox">🧾 Pagamento enviado — aguardando a loja confirmar. '+
+         'Assim que ela confirmar, seu pedido é liberado para o preparo.</div>';
+    }else{
+      h+='<div class="pay-instructions"><ol>'+
+         '<li>Copie a chave Pix da loja e pague o total no seu banco.</li>'+
+         '<li>Volte aqui e anexe o comprovante.</li>'+
+         '<li>A loja confirma e seu pedido é liberado.</li></ol></div>';
+    }
+    if(!o.paymentConfirmedAt&&store&&store.pixKey){
+      h+='<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
+         '<div class="pay-total">'+fmtBRL(o.totalCents)+"</div>"+
          '<div class="kv"><span class="k">Chave Pix de '+esc(o.storeName)+'</span><span class="v pix-key">'+esc(store.pixKey)+"</span></div>"+
          '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(store.pixKey)+'">Copiar chave Pix</button>'+
          '<button class="btn ghost" data-action="copy-text" data-text="'+(o.totalCents/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>';
-    }else{
+    }else if(!o.paymentConfirmedAt){
       h+='<p class="small">A loja ainda não cadastrou a chave Pix no app. Combine o pagamento pelo WhatsApp da loja.</p>';
     }
-    if(o.pixProofData){
-      h+='<div class="okbox mt">✅ Comprovante anexado. A loja já consegue conferir.</div>'+
-         (isSafeProofData(o.pixProofData)&&o.pixProofData.indexOf("data:image/")===0
-           ?'<img class="proof-img" src="'+esc(o.pixProofData)+'" alt="Seu comprovante Pix">':"");
+    if(o.pixProofData&&isSafeProofData(o.pixProofData)){
+      h+=o.pixProofData.indexOf("data:image/")===0
+        ?'<img class="proof-img mt" src="'+esc(o.pixProofData)+'" alt="Seu comprovante Pix" data-action="proof-zoom" title="Toque para ampliar">'+
+         '<p class="hint center">Seu comprovante — toque para ampliar.</p>'
+        :'<a class="btn dark mt" download="'+esc(o.pixProofName||"comprovante.pdf")+'" href="'+esc(o.pixProofData)+'">Baixar seu comprovante (PDF)</a>';
     }
-    if(info.step<3){
-      h+='<label class="fl" for="co-proof">'+(o.pixProofData?"Trocar o comprovante":"Anexar comprovante do Pix (foto ou print)")+"</label>"+
-         '<input type="file" id="co-proof" accept="image/*,application/pdf">';
+    if(info.step<3&&!o.paymentConfirmedAt){
+      h+=proofPickerHtml("co-proof",
+        o.paymentStatus==="nao_caiu"?"Reenviar comprovante do Pix"
+          :(o.pixProofData?"Trocar o comprovante":"Enviar comprovante do Pix"),
+        "auto-order");
     }
     h+="</div>";
   }
@@ -3240,8 +3582,9 @@ function viewCustAcompanhar(){
     h+='<a class="btn green big mb" target="_blank" rel="noopener" href="'+
        waLink(store.whatsapp,"Olá, "+store.name+"! Fiz um pedido pelo Vapt-vupt ("+fmtBRL(o.totalCents)+").")+
        '">Falar com a loja no WhatsApp</a>';
-  if(o.status==="aguardando_loja")
-    h+='<button class="btn ghost big mb" data-action="cust-cancel-order" data-id="'+o.id+'">Cancelar este pedido</button>';
+  if(o.status==="aguardando_loja"||o.status==="aguardando_pagamento")
+    h+='<button class="btn ghost big mb" data-action="cust-cancel-order" data-id="'+o.id+'">Cancelar este pedido</button>'+
+       (o.pixProofData?'<p class="hint center">Se você já pagou o Pix, fale com a loja no WhatsApp para combinar a devolução.</p>':"");
   h+='<button class="btn red big" data-action="cust-back-lojas">Pedir de outra loja</button>';
   h+="</main>";
   return h;
@@ -3493,6 +3836,7 @@ async function submitEncomenda(){
     pickupCode:pickupCode,deliveryCode:deliveryCode,
     prepMinutes:0,
     status:"aguardando",declinedBy:[],paid:false,paidAt:0,proofData:"",proofName:"",
+    paymentStatus:"",courierConfirmedAt:0,paymentRejectedAt:0,paymentRejectedBy:"",
     /* taxa de uso da plataforma, como nas demais corridas: valor fixo por
        corrida, ou porcentagem sobre a taxa (encomenda não tem valor de pedido) */
     platformFeeCents:platformFeeFor(null,fee,fee),
@@ -3566,14 +3910,32 @@ function viewCustEncomendaTrack(){
        fmtBRL(total)+"</span></div></div>";
   /* pagamento: quem envia paga direto ao entregador que aceitou */
   if(info.step>=0||d.status==="devolvida"){
-    h+='<div class="card"><h2>Pagar o entregador no Pix</h2>';
-    if(d.paid){
-      h+='<div class="okbox">✅ Pagamento registrado'+(d.paidAt?" em "+fmtDate(d.paidAt):"")+".</div>"+
+    h+='<div class="card"><h2>💰 Pagar o entregador no Pix</h2>';
+    if(d.paid&&d.courierConfirmedAt){
+      h+='<div class="okbox">✅ Pagamento confirmado pelo entregador em '+fmtDate(d.courierConfirmedAt)+'.</div>'+
          (d.proofData&&isSafeProofData(d.proofData)&&d.proofData.indexOf("data:image/")===0
-           ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Seu comprovante Pix">':"");
+           ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Seu comprovante Pix" data-action="proof-zoom" title="Toque para ampliar">':"");
+    }else if(d.paid){
+      h+='<div class="warnbox">🧾 Comprovante enviado'+(d.paidAt?" em "+fmtDate(d.paidAt):"")+
+         ' — aguardando o entregador confirmar que o Pix caiu.</div>'+
+         (d.proofData&&isSafeProofData(d.proofData)&&d.proofData.indexOf("data:image/")===0
+           ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Seu comprovante Pix" data-action="proof-zoom" title="Toque para ampliar">':"")+
+         proofPickerHtml("enc-proof","Trocar o comprovante","auto-encomenda");
+    }else if(d.paymentStatus==="nao_caiu"){
+      h+='<div class="err">O entregador não encontrou seu pagamento'+
+         (d.paymentRejectedAt?" ("+fmtDate(d.paymentRejectedAt)+")":"")+
+         '. Confira o valor e a chave Pix e reenvie o comprovante aqui embaixo.</div>'+
+         (courier&&courier.pixKey
+           ?'<div class="kv"><span class="k">Chave Pix do entregador</span><span class="v pix-key">'+esc(courier.pixKey)+"</span></div>"+
+            '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
+            '<button class="btn ghost" data-action="copy-text" data-text="'+(total/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>'
+           :"")+
+         proofPickerHtml("enc-proof","Reenviar comprovante do Pix","auto-encomenda");
     }else if(!courier){
-      h+='<p class="small">Assim que um entregador aceitar, a chave Pix dele aparece aqui. '+
-         "Você paga <strong>"+fmtBRL(total)+"</strong> direto para ele e anexa o comprovante.</p>";
+      h+='<div class="pay-instructions"><ol>'+
+         '<li>Assim que um entregador aceitar, a chave Pix dele aparece aqui.</li>'+
+         '<li>Pague <strong>'+fmtBRL(total)+'</strong> direto para ele no seu banco.</li>'+
+         '<li>Volte aqui e anexe o comprovante: ele confirma o recebimento no app.</li></ol></div>';
     }else{
       h+='<p class="small">Pague <strong>'+fmtBRL(total)+"</strong> direto ao entregador "+
          "<strong>"+esc(courier.name)+"</strong> e anexe o comprovante:</p>";
@@ -3588,8 +3950,7 @@ function viewCustEncomendaTrack(){
              ", da encomenda #"+(d.orderNumber||"")+" no Vapt-vupt. Qual é a sua chave Pix para eu pagar os "+fmtBRL(total)+"?")+
            '">Pedir a chave Pix no WhatsApp</a>';
       }
-      h+='<label class="fl" for="enc-proof">Anexar comprovante do Pix (foto ou print)</label>'+
-         '<input type="file" id="enc-proof" accept="image/*,application/pdf">';
+      h+=proofPickerHtml("enc-proof","Enviar comprovante do Pix","auto-encomenda");
     }
     h+="</div>";
   }
@@ -3695,6 +4056,7 @@ function boardCard(d){
     '<div class="row wrap" style="margin:9px 0">'+
     (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
     '<span class="chip">'+esc(payerLabel(d))+"</span>"+
+    (!enc&&d.payMethod!=="pix"&&d.chargeCents?'<span class="chip amber">💵 Cliente paga em dinheiro</span>':"")+
     (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
     (home?'<span class="chip green">🏠 Rumo de casa</span>':"")+
     (d.targetCourierId===m.id?'<span class="chip red">Chamada direta para você</span>':"")+"</div>"+
@@ -3753,8 +4115,10 @@ function viewStage(d){
        (enc&&d.pickupReference?"<br>Ref.: "+esc(d.pickupReference):"")+"</p>"+
        (enc?'<p class="small">O que é: <strong>'+esc(d.items||"encomenda")+"</strong>"+
              (d.notes?"<br>Obs.: "+esc(d.notes):"")+"</p>"+
-             ((d.paid&&d.proofData)?'<div class="okbox">✅ Quem envia já pagou no Pix e anexou o comprovante.</div>'
-                    :'<div class="warnbox">⏳ Quem envia paga no Pix direto para você ('+fmtBRL(deliveryTotalCents(d))+") e anexa o comprovante no app.</div>")
+             (d.courierConfirmedAt?'<div class="okbox">✅ Pagamento confirmado por você em '+fmtDate(d.courierConfirmedAt)+'.</div>'
+              :(d.paid&&d.proofData)?'<div class="warnbox">🧾 Quem envia pagou no Pix e anexou o comprovante. Confira se caiu e confirme o recebimento nos Detalhes da encomenda.</div>'
+              :d.paymentStatus==="nao_caiu"?'<div class="err">Você marcou que o pagamento não caiu. Quem envia foi avisado para conferir e reenviar o comprovante.</div>'
+              :'<div class="warnbox">⏳ Quem envia paga no Pix direto para você ('+fmtBRL(deliveryTotalCents(d))+") e anexa o comprovante no app. Você confirma o recebimento aqui.</div>")
         :(d.readyAt?'<div class="okbox">✅ Pedido pronto para coleta!</div>':
           '<div class="warnbox">Preparo estimado: '+(d.prepMinutes||0)+" min. A loja avisa quando ficar pronto.</div>"))+
        (d.hurryAt?'<div class="err">⚡ A loja pediu pressa!</div>':"")+
@@ -3783,8 +4147,12 @@ function viewStage(d){
        (d.items?'<p class="small">'+(enc?"O que é: ":"Itens: ")+esc(d.items)+"</p>":"")+
        (enc&&d.notes?'<p class="small">Obs.: '+esc(d.notes)+"</p>":"")+
        '<div class="kv"><span class="k">'+esc(payerLabel(d))+'</span><span class="v">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"+
-       (d.chargeCents?'<div class="kv"><span class="k">Cobrar do cliente</span><span class="v">'+fmtBRL(d.chargeCents)+"</span></div>":"")+
-       (d.changeForCents?'<div class="kv"><span class="k">Troco para</span><span class="v">'+fmtBRL(d.changeForCents)+"</span></div>":"")+
+       (!enc&&d.payMethod!=="pix"&&d.chargeCents
+         ?'<div class="warnbox mt">💵 Receba em <strong>dinheiro</strong>: <strong>'+fmtBRL(d.chargeCents)+"</strong>"+
+          (d.changeForCents?" • troco para "+fmtBRL(d.changeForCents):"")+
+          ". Ao confirmar a entrega, você escolhe: deixar o dinheiro na loja ou descontar do seu saldo.</div>"
+         :(!enc?'<div class="okbox mt">✅ Nada a cobrar em espécie do cliente'+
+            (d.source==="cliente"?" — pagamento Pix confirmado pela loja.":" — Pix / já pago.")+"</div>":""))+
        countdownHtml(d)+
        '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,custPoint])+'">🧭 Abrir rota no mapa</a>'+
        (d.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
@@ -4111,7 +4479,9 @@ function comandaHtml(d){
       fmtBRL(deliveryTotalCents(d))+"</span></div>"+
     '<div class="kv"><span class="k"><strong>Total (produtos + taxa)</strong></span><span class="v">'+
       fmtBRL(products+deliveryTotalCents(d))+"</span></div>"+
-    '<div class="kv"><span class="k">Cobrar do cliente na entrega</span><span class="v">'+fmtBRL(d.chargeCents)+"</span></div>"+
+    '<div class="kv"><span class="k">Cobrar do cliente na entrega</span><span class="v">'+fmtBRL(d.chargeCents)+
+      (d.source==="cliente"?"<br>Pix confirmado pela loja"
+        :d.payMethod==="pix"?"<br>Pix / já pago":"<br>💵 em dinheiro ao entregador")+"</span></div>"+
     (d.changeForCents?'<div class="kv"><span class="k">Troco para '+fmtBRL(d.changeForCents)+'</span><span class="v">'+fmtBRL(change)+"</span></div>":"")+
     '<p class="center" style="margin-top:12px"><strong>Código de coleta: '+esc(d.pickupCode)+
     "<br>Código de entrega: "+esc(d.deliveryCode)+"</strong></p>"+
@@ -4126,6 +4496,8 @@ function comandaText(d){
     " ("+feePayerText(d)+")\n"+
     "Total: "+fmtBRL(productsCentsOf(d)+deliveryTotalCents(d))+"\n"+
     "Cobrar do cliente na entrega: "+fmtBRL(d.chargeCents)+
+    (d.source==="cliente"?" (Pix confirmado pela loja)"
+      :d.payMethod==="pix"?" (Pix / já pago)":" (em dinheiro ao entregador)")+
     (d.changeForCents?" • Troco para "+fmtBRL(d.changeForCents):"")+"\n"+
     "Código de coleta: "+d.pickupCode+" • Código de entrega: "+d.deliveryCode;
 }
@@ -4191,18 +4563,67 @@ function openDeliverySheet(id){
   if(d.status==="entregue"||d.status==="devolvida")
     h+='<div class="kv"><span class="k">Pagamento ao entregador</span><span class="v">'+
        (d.paid?"✅ Pago em "+fmtDate(d.paidAt):"⏳ A pagar")+"</span></div>";
+  if(!enc&&d.source!=="cliente")
+    h+='<div class="kv"><span class="k">Como o cliente paga</span><span class="v">'+
+       (d.payMethod==="pix"?"Pix / já pago":"💵 Dinheiro ao entregador")+"</span></div>";
+  if(d.cashChoice)
+    h+='<div class="kv"><span class="k">Dinheiro em espécie</span><span class="v">'+
+       esc(cashStatusText(d))+
+       (d.cashReceivedCents?"<br>Recebido do cliente: "+fmtBRL(d.cashReceivedCents):"")+
+       "</span></div>";
   h+="</div>";
+  /* dinheiro a deixar na loja: loja confirma o recebimento com um toque */
+  if(d.cashChoice==="loja"&&d.cashStatus==="pendente_loja"){
+    if(isStore)
+      h+='<div class="card"><h3>💵 Dinheiro com o entregador</h3>'+
+         '<p class="small"><strong>'+esc(d.courierName||"O entregador")+'</strong> recebeu em dinheiro do cliente e '+
+         'escolheu <strong>deixar o dinheiro na loja</strong>: <strong>'+fmtBRL(cashStoreCentsOf(d))+'</strong>. '+
+         'Quando ele entregar, confira o valor e confirme aqui — sai da conta dele na hora.</p>'+
+         '<button class="btn green big" data-action="confirm-cash-received" data-id="'+d.id+'">✅ Confirmar recebimento de '+fmtBRL(cashStoreCentsOf(d))+"</button></div>";
+    else if(isCourier)
+      h+='<div class="warnbox">💵 Você tem <strong>'+fmtBRL(cashStoreCentsOf(d))+
+         '</strong> em dinheiro para deixar na loja <strong>'+esc(d.storeName)+
+         '</strong>. Entregue e peça para a loja confirmar o recebimento no app — aí sai da sua conta.</div>';
+  }
+  if(d.cashChoice==="desconto_saldo"&&(isStore||isCourier||S.adminAuthed))
+    h+='<div class="okbox">💵 O entregador ficou com o dinheiro ('+fmtBRL(d.cashReceivedCents||0)+
+       ') e escolheu <strong>descontar do saldo</strong>: '+fmtBRL(cashDeductionOf(d))+
+       ' é abatido do saldo a receber dele e do repasse da loja no acerto, automaticamente.</div>';
+  /* encomenda: entregador confirma que o Pix caiu (ou marca que não caiu) */
+  if(enc&&(isCourier||S.adminAuthed)){
+    if(d.courierConfirmedAt)
+      h+='<div class="okbox">✅ Pagamento confirmado pelo entregador em '+fmtDate(d.courierConfirmedAt)+'.</div>';
+    else if(d.paid&&d.proofData)
+      h+='<div class="card"><h3>💰 Confirmar pagamento</h3>'+
+         '<p class="small">Quem envia pagou <strong>'+fmtBRL(deliveryTotalCents(d))+
+         '</strong> no seu Pix e anexou o comprovante. Confira se o dinheiro caiu na sua conta: '+
+         'confirmando, o pagamento fecha no app. Se não caiu, marque abaixo que quem envia é avisado para reenviar.</p>'+
+         (isSafeProofData(d.proofData)&&d.proofData.indexOf("data:image/")===0
+           ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Comprovante Pix de quem enviou" data-action="proof-zoom" title="Toque para ampliar">'
+           :'<a class="btn dark" download="'+esc(d.proofName||"comprovante.pdf")+'" href="'+esc(d.proofData)+'">Baixar comprovante (PDF)</a>')+
+         (isCourier
+           ?'<button class="btn green big mt" data-action="courier-confirm-enc-payment" data-id="'+d.id+'">✅ Confirmar que recebi</button>'+
+            '<button class="btn amber big mt" data-action="courier-reject-enc-payment" data-id="'+d.id+'">Pagamento não caiu</button>'
+           :"")+"</div>";
+    else if(d.paymentStatus==="nao_caiu")
+      h+='<div class="err">Pagamento marcado como não recebido'+
+         (d.paymentRejectedAt?" em "+fmtDate(d.paymentRejectedAt):"")+
+         '. Quem envia foi avisado para conferir e reenviar o comprovante.</div>';
+  }
   /* pedido do app: só afirma "já pago" com comprovante anexado */
   if(d.source==="cliente"&&(isStore||isCourier||S.adminAuthed)){
     var appOrder=d.orderId?orderById(d.orderId):null;
-    if(appOrder&&appOrder.pixProofData)
-      h+='<div class="okbox">🧾 Pedido do app do cliente — já pago via Pix, com comprovante anexado (produtos + entrega). Nada a cobrar na entrega.</div>';
+    if(appOrder&&appOrder.paymentConfirmedAt)
+      h+='<div class="okbox">🧾 Pedido do app do cliente — ✅ '+esc(paymentConfirmedText(appOrder))+
+         ' (produtos + entrega). Nada a cobrar na entrega.</div>';
+    else if(appOrder&&appOrder.pixProofData)
+      h+='<div class="warnbox">🧾 Pedido do app do cliente — comprovante anexado, aguardando a loja confirmar o pagamento. Nada a cobrar na entrega.</div>';
     else
       h+='<div class="warnbox">🧾 Pedido do app do cliente — pagamento Pix ainda <strong>não comprovado</strong> (sem comprovante anexado). Confira com a loja antes de cobrar qualquer valor.</div>';
     if((isStore||S.adminAuthed)&&appOrder&&appOrder.pixProofData&&isSafeProofData(appOrder.pixProofData)){
       h+='<div class="card"><h3>Comprovante Pix do cliente</h3>'+
          (appOrder.pixProofData.indexOf("data:image/")===0
-           ?'<img class="proof-img" src="'+esc(appOrder.pixProofData)+'" alt="Comprovante Pix do cliente">'
+           ?'<img class="proof-img" src="'+esc(appOrder.pixProofData)+'" alt="Comprovante Pix do cliente" data-action="proof-zoom" title="Toque para ampliar">'
            :'<a class="btn dark" download="'+esc(appOrder.pixProofName||"comprovante.pdf")+'" href="'+esc(appOrder.pixProofData)+'">Baixar comprovante (PDF)</a>')+
          "</div>";
     }
@@ -4276,23 +4697,24 @@ function openDeliverySheet(id){
             '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
             '<button class="btn ghost" data-action="copy-text" data-text="'+(deliveryTotalCents(d)/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>'
            :'<p class="small">O entregador ainda não cadastrou a chave Pix. Combine pelo WhatsApp.</p>')+
-         '<label class="fl" for="proof-file">Comprovante do Pix direto (foto, print ou PDF)</label>'+
-         '<input type="file" id="proof-file" accept="image/*,application/pdf">'+
-         '<button class="btn ghost big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar pagamento direto</button>'+
-         '<p class="hint">Registrando aqui, esta taxa sai do acerto.</p></div>';
+         '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante aqui e registre. '+
+         'O pagamento só fecha com o comprovante anexado — e esta taxa sai do acerto.</p>'+
+         proofPickerHtml("proof-file","Enviar comprovante do Pix direto")+
+         '<button class="btn green big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar pagamento direto</button></div>';
     }else{
       h+='<div class="card mt"><h3>Entrega paga pelo cliente direto</h3>'+
          '<p class="small">Nesta entrega o cliente paga a taxa ('+fmtBRL(deliveryTotalCents(d))+
          ') direto ao entregador, fora do acerto. Se ele já pagou, registre aqui.</p>'+
-         '<label class="fl" for="proof-file">Comprovante (foto, print ou PDF)</label>'+
-         '<input type="file" id="proof-file" accept="image/*,application/pdf">'+
-         '<button class="btn ghost big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar como pago</button></div>';
+         proofPickerHtml("proof-file","Enviar comprovante do pagamento")+
+         '<button class="btn green big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar como pago</button>'+
+         '<p class="hint">O pagamento só fecha com o comprovante anexado.</p></div>';
     }
   }
-  if(d.proofData&&isSafeProofData(d.proofData)&&(isStore||isCourier||S.adminAuthed)){
+  if(d.proofData&&isSafeProofData(d.proofData)&&(isStore||isCourier||S.adminAuthed)&&
+     !(enc&&isCourier&&d.paid&&!d.courierConfirmedAt)){
     h+='<div class="card"><h3>Comprovante do Pix</h3>'+
        (d.proofData.indexOf("data:image/")===0
-         ?'<img src="'+esc(d.proofData)+'" alt="Comprovante do Pix" style="width:100%;border-radius:12px">'
+         ?'<img src="'+esc(d.proofData)+'" alt="Comprovante do Pix" data-action="proof-zoom" title="Toque para ampliar" style="width:100%;border-radius:12px;cursor:zoom-in">'
          :'<a class="btn dark" download="'+esc(d.proofName||"comprovante.pdf")+'" href="'+esc(d.proofData)+'">Baixar comprovante (PDF)</a>')+
        "</div>";
   }
@@ -4349,10 +4771,18 @@ function viewCourierFinance(){
     else stages[courierStageOf(d)]+=deliveryTotalCents(d);
   });
   var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
+  var cashDeduction=cashDeductionPendingForCourier(m.id);
+  var cashToLeave=pendingCashDeliveries(function(d){return d.courierId===m.id});
+  var cashToLeaveTotal=cashToLeave.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
+  var netToReceive=Math.max(0,toReceive-cashDeduction);
   var h="<h1>Meus ganhos</h1>"+limitWarningHtml();
-  h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber</div>'+
-     '<div class="big-money" style="color:var(--green)">'+fmtBRL(toReceive)+"</div>"+
-     '<p class="small">Já recebido: '+fmtBRL(received)+"</p>"+
+  h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber (saldo)</div>'+
+     '<div class="big-money" style="color:var(--green)">'+fmtBRL(netToReceive)+"</div>"+
+     (cashDeduction>0
+       ?'<p class="small">Taxas a receber '+fmtBRL(toReceive)+' − desconto do dinheiro em espécie que você ficou '+
+        fmtBRL(cashDeduction)+' = <strong>'+fmtBRL(netToReceive)+"</strong>"+
+        (cashDeduction>toReceive?" (o desconto que sobrar abate os próximos pagamentos)":"")+"</p>"
+       :'<p class="small">Já recebido: '+fmtBRL(received)+"</p>")+
      (viaPlatform>0?'<button class="btn green big" data-action="withdraw">Solicitar pagamento</button>'+
        '<p class="hint">Quem paga você é a plataforma, depois que a loja repassar o acerto. '+
        'Solicitar registra o pedido para a plataforma.</p>':"")+"</div>";
@@ -4362,10 +4792,23 @@ function viewCourierFinance(){
      '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
      '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
      '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
+     (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
+     '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
+     '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
+     '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
      (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
      (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
      (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> no Perfil para a plataforma pagar você.</div>':"")+
      "</div>";
+  if(cashToLeave.length){
+    h+='<div class="card"><h3>💵 Dinheiro a deixar na loja — '+fmtBRL(cashToLeaveTotal)+"</h3>"+
+       '<p class="small">Você escolheu deixar o dinheiro na loja nestas entregas. Entregue o valor e peça para a loja confirmar o recebimento no app: aí sai da sua conta.</p>'+
+       cashToLeave.map(function(d){
+         return '<div class="stage-row"><span><strong>'+esc(d.storeName)+"</strong> • #"+esc(d.orderNumber||"—")+
+           "<br><span class='small'>"+fmtDate(d.deliveredAt)+" • cliente "+esc(d.customerName||"")+"</span></span>"+
+           "<strong>"+fmtBRL(cashStoreCentsOf(d))+"</strong></div>";
+       }).join("")+"</div>";
+  }
   h+='<div class="grid2 mb">'+
      '<div class="stat"><div class="l">Hoje</div><div class="v">'+fmtBRL(st.hoje)+"</div></div>"+
      '<div class="stat"><div class="l">Semana</div><div class="v">'+fmtBRL(st.semana)+"</div></div>"+
@@ -4378,7 +4821,9 @@ function viewCourierFinance(){
       return '<div class="card"><div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
         '</strong><span class="chip green">Pago ✓</span></div>'+
         '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
-        fmtDate(x.paidAt||x.createdAt)+"</div>"+
+        fmtDate(x.paidAt||x.createdAt)+
+        (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
+          " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
         proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
     }).join("");
   }
@@ -4417,8 +4862,25 @@ function viewStoreFinance(){
      '<div class="big-money">'+fmtBRL(current.pending.total)+'</div>'+
      '<p class="small" style="margin:2px 0 12px">Total a repassar do período atual ('+
      esc(current.period.label)+'): taxas dos entregadores '+fmtBRL(current.pending.courier)+
-     ' + taxa da plataforma '+fmtBRL(current.pending.platform)+'.</p>'+
+     ' + taxa da plataforma '+fmtBRL(current.pending.platform)+
+     (current.pending.cashDeduction?' − desconto em espécie '+fmtBRL(current.pending.cashDeduction):"")+'.</p>'+
      '<button class="btn amber big" data-action="fin-sub" data-sub="acerto">Ver acerto e repassar</button></div>';
+  /* dinheiro em espécie que o entregador vai deixar na loja */
+  var cashPending=pendingCashDeliveries(function(d){return d.storeId===m.id});
+  if(cashPending.length){
+    var cashPendingTotal=cashPending.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
+    h+='<div class="card"><h3>💵 Dinheiro a receber do entregador — '+fmtBRL(cashPendingTotal)+"</h3>"+
+       '<p class="small">O cliente pagou em dinheiro e o entregador escolheu <strong>deixar o dinheiro na loja</strong>. '+
+       'Quando ele entregar, confira o valor e confirme com um toque — sai da conta dele na hora.</p>'+
+       cashPending.map(function(d){
+         var c=profileById(d.courierId);
+         return '<div class="stage-row"><span><strong>'+esc(c?c.name:(d.courierName||"Entregador"))+
+           "</strong> • #"+esc(d.orderNumber||"—")+"<br><span class='small'>"+fmtDate(d.deliveredAt)+
+           " • cliente "+esc(d.customerName||"")+"</span></span>"+
+           '<span style="text-align:right"><strong>'+fmtBRL(cashStoreCentsOf(d))+"</strong><br>"+
+           '<button class="btn green small-btn" data-action="confirm-cash-received" data-id="'+d.id+'">Confirmar recebimento</button></span></div>';
+       }).join("")+"</div>";
+  }
   /* pagamento direto: exceção mantida, fora do acerto */
   var byCourier={};
   unpaid.forEach(function(d){
@@ -4443,8 +4905,8 @@ function viewStoreFinance(){
       (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
       '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
       '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar direto de uma vez</button></div>'+
-      '<label class="fl" for="proof-'+cid+'">Comprovante do Pix (foto, print ou PDF)</label>'+
-      '<input type="file" id="proof-'+cid+'" accept="image/*,application/pdf"></div>';
+      '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante e registre. O pagamento só fecha com o comprovante anexado.</p>'+
+      proofPickerHtml("proof-"+cid,"Enviar comprovante do Pix")+"</div>";
   }).join("");
   /* extrato */
   var t=now();
@@ -4470,7 +4932,9 @@ function viewStoreFinance(){
      '<p class="hint">“Produtos” é só o valor dos produtos (devolução não conta como venda). '+
      "“Taxa recebida” é a entrega que o cliente do app pagou no Pix da loja. "+
      "“Entregadores” é a taxa que sai pelo acerto com a plataforma (quando o cliente paga direto ao entregador, não sai do seu caixa). "+
-     "A coluna Plataforma é a taxa do Vapt-vupt, se houver cobrança configurada.</p>"+
+     "A coluna Plataforma é a taxa do Vapt-vupt, se houver cobrança configurada. "+
+     "Dinheiro em espécie: se o entregador deixar na loja, entra no seu caixa quando você confirmar; "+
+     "se ele descontar do saldo, o valor abate o repasse no Acerto.</p>"+
      '<button class="btn dark" data-action="store-invoice">Ver acerto do período</button></div>';
   var pendingW=S.withdrawals.filter(function(w){return w.storeId===m.id&&w.status==="pendente"});
   if(pendingW.length){
@@ -4508,7 +4972,8 @@ function viewStoreAcerto(m,periods){
       (x.status==="confirmado"?'<span class="chip green">Confirmado ✓</span>'
         :'<span class="chip amber">Enviado, aguardando confirmação</span>')+
       '<span class="chip">Entregadores '+fmtBRL(x.courierFeesCents)+'</span>'+
-      '<span class="chip">Plataforma '+fmtBRL(x.platformFeesCents)+'</span></div>'+
+      '<span class="chip">Plataforma '+fmtBRL(x.platformFeesCents)+'</span>'+
+      (x.cashDeductionCents?'<span class="chip amber">💵 Desconto em espécie −'+fmtBRL(x.cashDeductionCents)+"</span>":"")+"</div>"+
       '<div class="small">Enviado em '+fmtDate(x.sentAt||x.createdAt)+
       (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+
       " • "+(x.deliveryIds||[]).length+" entrega(s)</div>"+
@@ -4530,6 +4995,9 @@ function storePeriodCardHtml(m,data,isCurrent){
       fmtBRL(data.pending.courier)+"</span></div>"+
     '<div class="kv"><span class="k">Taxa da plataforma a repassar</span><span class="v">'+
       fmtBRL(data.pending.platform)+"</span></div>"+
+    (data.pending.cashDeduction
+      ?'<div class="kv"><span class="k">💵 Desconto em espécie (dinheiro que o entregador ficou)</span><span class="v">−'+
+       fmtBRL(data.pending.cashDeduction)+"</span></div>":"")+
     '<div class="kv"><span class="k"><strong>Total a repassar</strong></span>'+
       '<span class="v" style="font-size:20px">'+fmtBRL(data.pending.total)+"</span></div>";
   if(data.docs.length)
@@ -4554,17 +5022,27 @@ function storePeriodCardHtml(m,data,isCurrent){
         (r.courierCents>0?"Entregador <strong>"+fmtBRL(r.courierCents)+"</strong><br>":"")+
         (r.courierPaidCents>0?"Já pago direto "+fmtBRL(r.courierPaidCents)+"<br>":"")+
         (r.courierDirectCents>0?"Cliente pagou direto "+fmtBRL(r.courierDirectCents)+"<br>":"")+
+        (cashDeductionOf(d)>0?"💵 Desconto em espécie −"+fmtBRL(cashDeductionOf(d))+"<br>":"")+
+        (d.cashChoice==="loja"?"💵 Dinheiro na loja "+fmtBRL(cashStoreCentsOf(d))+
+          (d.cashStatus==="entregue_loja"?" ✓":" (pendente)")+"<br>":"")+
         "Plataforma <strong>"+fmtBRL(r.platformCents)+"</strong></div></div>";
     }).join("");
   }
   if(data.pending.total>0){
     h+='<h3 class="mt">Repassar '+fmtBRL(data.pending.total)+' para a plataforma</h3>'+
+       '<div class="pay-instructions"><strong>Para o lojista:</strong> faça o Pix para a chave da plataforma, '+
+       'anexe o comprovante aqui e marque como enviado. A plataforma confirma o recebimento e paga os entregadores.</div>'+
        platformPixHtml(data.pending.total)+
-       '<label class="fl" for="acerto-proof-'+period.start+'">Comprovante do repasse (foto, print ou PDF)</label>'+
-       '<input type="file" id="acerto-proof-'+period.start+'" accept="image/*,application/pdf">'+
+       proofPickerHtml("acerto-proof-"+period.start,"Enviar comprovante do repasse")+
        '<button class="btn green big mt" data-action="acerto-send" data-id="'+period.start+'">'+
        "Anexar comprovante e marcar como enviado</button>"+
        '<p class="hint">Depois do envio, o administrador confirma o recebimento e paga os entregadores.</p>';
+  }else if(data.pending.cashDeduction>0&&data.pendingRows.length){
+    h+='<div class="okbox mt">💵 O desconto em espécie ('+fmtBRL(data.pending.cashDeduction)+
+       ') cobriu todo o repasse deste período: nada a pagar no Pix. Registre o acerto para a plataforma '+
+       'confirmar e fechar as taxas dos entregadores já com o desconto abatido.</div>'+
+       '<button class="btn green big" data-action="acerto-send" data-id="'+period.start+'">'+
+       "Registrar acerto (sem Pix — desconto cobriu)</button>";
   }else if(data.rows.length&&!data.docs.length){
     h+='<div class="okbox mt">Nada a repassar neste período. 🎉</div>';
   }
@@ -4586,6 +5064,8 @@ function openStoreInvoice(){
     '<div class="kv"><span class="k">Taxa da plataforma ('+
       (mode==="perOrder"?"por pedido":mode==="percent"?"porcentagem das vendas":"sem cobrança")+
       ')</span><span class="v">'+fmtBRL(data.pending.platform)+"</span></div>"+
+    (data.pending.cashDeduction
+      ?'<div class="kv"><span class="k">Desconto em espécie</span><span class="v">−'+fmtBRL(data.pending.cashDeduction)+"</span></div>":"")+
     '<div class="kv"><span class="k"><strong>Total a repassar</strong></span><span class="v" style="font-size:20px">'+
       fmtBRL(data.pending.total)+"</span></div></div>"+
     '<div class="btn-row mt no-print"><button class="btn red" data-action="go-acerto">Ir para o Acerto</button>'+
@@ -4618,8 +5098,9 @@ function viewSuporte(){
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na tela inicial da loja ou do entregador, toque em “Ativar avisos” e permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
-     "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador e anexa o comprovante no app — por isso encomenda não entra no acerto das lojas.</span></p>"+
-     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>A loja monta o cardápio na aba Cardápio e cadastra a chave Pix. O cliente pede pelo link, paga produtos + entrega no Pix da loja e anexa o comprovante. O pedido aparece em “Pedidos” na tela da loja, com som de aviso; ao aceitar, o sistema chama o entregador sozinho e o cliente acompanha tudo, com o código de entrega dele. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p></div>";
+     "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador, anexa o comprovante no app e o entregador confirma o recebimento (ou marca que não caiu, e quem envia reenvia) — por isso encomenda não entra no acerto das lojas.</span></p>"+
+     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>O cliente paga primeiro: no fechamento do pedido ele copia a chave Pix da loja, paga produtos + entrega no banco dele, anexa o comprovante (foto, câmera, PDF ou colar a imagem) e só então envia o pedido. O pedido aparece em “Pedidos” na tela da loja, em destaque e com som de aviso, aguardando confirmação de pagamento. O lojista confere se o Pix caiu e toca em “Confirmar pagamento”: a confirmação fica registrada com data e hora, o pedido é liberado para o preparo e o entregador é chamado sozinho. Se o pagamento não caiu, o lojista toca em “Pagamento não caiu” e o cliente é avisado para conferir e reenviar o comprovante — sem preparo e sem entregador até confirmar. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p>"+
+     "<p><strong>E quando o cliente paga em dinheiro ao entregador?</strong><br><span class='small'>Na chamada manual, a loja marca “Dinheiro ao entregador”. Ao fechar a entrega, o entregador escolhe no app uma de duas opções: deixar o dinheiro na loja (fica pendente até a loja confirmar o recebimento com um toque) ou descontar do saldo dele (a parte da loja é abatida automaticamente do saldo a receber e do repasse da loja no acerto). Nada é contado duas vezes e a escolha fica registrada em cada entrega.</span></p></div>";
   return h;
 }
 
@@ -4708,8 +5189,8 @@ function viewAdminPainel(){
     '<div class="stat"><div class="l">Em andamento</div><div class="v">'+S.deliveries.filter(isActive).length+"</div></div>"+
     '<div class="stat"><div class="l">Pedidos do app hoje</div><div class="v">'+
       S.orders.filter(function(o){return sameDay(o.createdAt,t)}).length+
-      ' <span class="small">('+S.orders.filter(function(o){return o.status==="aguardando_loja"}).length+
-      " aguardando loja)</span></div></div>"+
+      ' <span class="small">('+S.orders.filter(orderAwaitingPayment).length+
+      " aguardando confirmação de pagamento)</span></div></div>"+
     '<div class="stat"><div class="l">📦 Encomendas hoje</div><div class="v">'+
       S.deliveries.filter(function(d){return isEncomenda(d)&&sameDay(d.createdAt,t)}).length+
       ' <span class="small">('+S.deliveries.filter(function(d){return isEncomenda(d)&&isActive(d)}).length+
@@ -4724,6 +5205,32 @@ function viewAdminPainel(){
       fmtBRL(courierPayableDeliveries().reduce(function(s,d){return s+deliveryTotalCents(d)},0))+
       ' <span class="small">(repasse já confirmado)</span></div></div>'+
     '<div class="stat"><div class="l">Suporte aberto</div><div class="v">'+openSupport+"</div></div></div>"+
+    (function(){
+      var awaiting=S.orders.filter(orderAwaitingPayment)
+        .sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});
+      var cashPend=pendingCashDeliveries();
+      var cashPendTotal=cashPend.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
+      var deductionPend=S.deliveries.reduce(function(sum,d){
+        return sum+cashDeductionCourierPending(d)},0);
+      var out="";
+      if(awaiting.length)
+        out+="<h2>💰 Aguardando confirmação de pagamento ("+awaiting.length+")</h2>"+
+          awaiting.slice(0,10).map(function(o){
+            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
+              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
+              '<div class="small">'+fmtDate(o.createdAt)+" • "+
+              (o.paymentStatus==="nao_caiu"?"loja marcou que não caiu — aguardando reenvio"
+                :"comprovante enviado, aguardando a loja confirmar")+"</div>"+
+              proofHtml(o.pixProofData,o.pixProofName,"comprovante Pix do cliente")+"</div>";
+          }).join("");
+      if(cashPend.length||deductionPend>0)
+        out+='<div class="card"><h3>💵 Dinheiro em espécie</h3>'+
+          '<div class="kv"><span class="k">A deixar nas lojas (pendente)</span><span class="v">'+
+            fmtBRL(cashPendTotal)+" ("+cashPend.length+" entrega(s))</span></div>"+
+          '<div class="kv"><span class="k">Desconto do saldo a abater dos entregadores</span><span class="v">'+
+            fmtBRL(deductionPend)+"</span></div></div>";
+      return out;
+    })()+
     "<h2>Últimas entregas</h2>"+
     (S.deliveries.length?S.deliveries.slice(0,15).map(function(d){return deliveryCard(d)}).join("")
                         :'<p class="muted">Nenhuma entrega ainda.</p>');
@@ -4870,6 +5377,7 @@ function viewAdminCobranca(){
             :'<span class="chip amber">Aguardando confirmação</span>')+"</div>"+
           '<div class="small">Entregadores '+fmtBRL(x.courierFeesCents)+
           " • Plataforma "+fmtBRL(x.platformFeesCents)+
+          (x.cashDeductionCents?" • 💵 desconto em espécie −"+fmtBRL(x.cashDeductionCents):"")+
           " • "+(x.deliveryIds||[]).length+" entrega(s)<br>Enviado em "+
           fmtDate(x.sentAt||x.createdAt)+
           (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+"</div>"+
@@ -4898,28 +5406,33 @@ function viewAdminCobranca(){
     return !d.paid&&courierFeeViaStore(d)&&courierStageOf(d)==="aguardando"});
   h+="<h2>Entregadores a pagar</h2>"+
      '<p class="small mb">Só entra aqui a taxa de repasse <strong>já confirmado</strong> por você. '+
-     'Faça o Pix para a chave do entregador e marque como pago (comprovante opcional).</p>';
+     'Faça o Pix para a chave do entregador, anexe o comprovante e marque como pago — o pagamento só fecha com o comprovante. '+
+     'Se o entregador ficou com dinheiro em espécie e escolheu descontar do saldo, o desconto já vem abatido aqui.</p>';
   var ckeys=Object.keys(byCourier);
   if(!ckeys.length)
     h+='<div class="okbox">Nenhum entregador aguardando pagamento da plataforma agora.</div>';
   h+=ckeys.map(function(cid){
     var c=profileById(cid);var g=byCourier[cid];
+    var deduction=Math.min(g.total,cashDeductionPendingForCourier(cid));
+    var net=g.total-deduction;
     return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
       esc(c?c.name:"Entregador")+"</strong>"+
-      '<span class="big-money" style="font-size:24px">'+fmtBRL(g.total)+"</span></div>"+
+      '<span class="big-money" style="font-size:24px">'+fmtBRL(net)+"</span></div>"+
       '<div class="small pix-key">'+g.ids.length+" entrega(s) • lojas: "+
       esc(Object.keys(g.stores).join(", "))+
+      (deduction?"<br>Taxas "+fmtBRL(g.total)+" − 💵 desconto em espécie "+fmtBRL(deduction)+
+        " = <strong>"+fmtBRL(net)+"</strong> a pagar":"")+
       (c&&c.pixKey?"<br>Pix: "+esc(c.pixKey):"<br>sem chave Pix cadastrada — peça pelo WhatsApp")+"</div>"+
       '<div class="btn-row mt">'+
       (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
-      '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
+      '<button class="btn ghost" data-action="copy-text" data-text="'+(net/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
       (c&&validWhats(c.whatsapp)?'<a class="btn green" target="_blank" rel="noopener" href="'+
         waLink(c.whatsapp,"Olá, "+c.name+"! Aqui é do Vapt-vupt. Vou pagar suas taxas de entrega ("+
-          fmtBRL(g.total)+") pelo Pix.")+'">WhatsApp</a>':"")+"</div>"+
-      '<label class="fl" for="payout-proof-'+cid+'">Comprovante do Pix (opcional)</label>'+
-      '<input type="file" id="payout-proof-'+cid+'" accept="image/*,application/pdf">'+
+          fmtBRL(net)+") pelo Pix.")+'">WhatsApp</a>':"")+"</div>"+
+      (net>0?proofPickerHtml("payout-proof-"+cid,"Enviar comprovante do Pix")
+            :'<div class="okbox mt">💵 O desconto em espécie cobriu todo o pagamento: nada a pagar no Pix, é só marcar como pago.</div>')+
       '<button class="btn green big mt" data-action="admin-pay-courier" data-courier="'+cid+
-      '">Marcar como pago — '+fmtBRL(g.total)+"</button></div>";
+      '">Marcar como pago — '+fmtBRL(net)+"</button></div>";
   }).join("");
   if(waitingConfirm.length){
     var wTotal=waitingConfirm.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
@@ -4933,7 +5446,9 @@ function viewAdminCobranca(){
       return '<div class="card"><div class="row"><strong class="grow">'+esc(x.courierName||"Entregador")+
         '</strong><span class="money">'+fmtBRL(x.totalCents)+'</span></div>'+
         '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
-        fmtDate(x.paidAt||x.createdAt)+"</div>"+
+        fmtDate(x.paidAt||x.createdAt)+
+        (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
+          " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
         proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
     }).join("");
   }
@@ -5615,7 +6130,39 @@ async function addBonusFlow(id){
   if(!r.ok){toast("Não consegui adicionar o bônus agora (a chamada pode ter sido aceita).",5200);render();return false}
   return true;
 }
-var BUSY_ACTIONS={"accept-app-order":1,"accept-delivery":1,"withdraw":1,
+/* entrega paga em dinheiro ao entregador: ele escolhe o destino do
+   dinheiro da loja ao fechar, e o app acerta sozinho */
+function needsCashChoice(d){
+  return !!d&&!isEncomenda(d)&&d.source!=="cliente"&&
+    d.payMethod!=="pix"&&(d.chargeCents||0)>0&&!d.cashChoice;
+}
+function openCashChoiceSheet(d){
+  var fee=deliveryTotalCents(d);
+  var storePart=d.payer==="cliente"?Math.max(0,(d.chargeCents||0)-fee):(d.chargeCents||0);
+  var h="<h2>💵 Dinheiro recebido</h2>"+
+    '<p class="small">Você recebeu em dinheiro do cliente. Confira o valor e escolha o que fazer '+
+    'com a parte da loja — o app registra e acerta sozinho, sem você precisar fazer conta.</p>'+
+    '<label class="fl" for="cash-amount">Valor recebido do cliente (R$)</label>'+
+    '<input type="text" id="cash-amount" inputmode="decimal" value="'+moneyInput(d.chargeCents)+'">'+
+    '<p class="hint">Sua taxa nesta corrida: '+fmtBRL(fee)+
+    (d.payer==="cliente"?" (já veio dentro do dinheiro)":" (vem pelo acerto)")+
+    ". Parte da loja: cerca de "+fmtBRL(storePart)+".</p>"+
+    '<button class="cash-choice" data-action="cash-choice" data-choice="loja" data-id="'+d.id+'">'+
+    '<span class="c-t">🏪 Deixar o dinheiro na loja</span>'+
+    '<span class="c-s">Fica registrado como valor a entregar na '+esc(d.storeName)+
+    '. Sai da sua conta quando a loja confirmar o recebimento no app.</span></button>'+
+    '<button class="cash-choice" data-action="cash-choice" data-choice="desconto_saldo" data-id="'+d.id+'">'+
+    '<span class="c-t">💰 Descontar do meu saldo</span>'+
+    '<span class="c-s">Você fica com o dinheiro e a parte da loja é abatida automaticamente '+
+    'do saldo que você tem a receber no acerto. Não precisa voltar à loja.</span></button>'+
+    '<button class="btn ghost big" data-action="cash-choice" data-choice="sem_especie" data-id="'+d.id+'">'+
+    'Não recebi em dinheiro</button>'+
+    '<button class="btn ghost big mt" data-action="close-sheet">Voltar</button>';
+  openSheet(h,"cash-choice",d.id);
+}
+var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received":1,
+  "accept-delivery":1,"withdraw":1,"cash-choice":1,"confirm-cash-received":1,
+  "courier-confirm-enc-payment":1,"courier-reject-enc-payment":1,
   "add-bonus":1,"enc-add-bonus":1,"mark-paid":1,"pay-courier-all":1,
   "acerto-send":1,"admin-confirm-settlement":1,"admin-pay-courier":1};
 async function doAction(action,el){
@@ -5741,6 +6288,43 @@ async function doActionInner(action,el){
         $$("#c-payer-seg button").forEach(function(b){
           b.classList.toggle("on",b.getAttribute("data-payer")===el.getAttribute("data-payer"))});
         saveDraftFromForm();break}
+      case "pay-method": {
+        var inp2=document.getElementById("c-paymethod");if(inp2)inp2.value=el.getAttribute("data-paymethod");
+        $$("#c-paymethod-seg button").forEach(function(b){
+          b.classList.toggle("on",b.getAttribute("data-paymethod")===el.getAttribute("data-paymethod"))});
+        saveDraftFromForm();break}
+      /* --- comprovante fácil --- */
+      case "proof-zoom": {
+        var src=el.getAttribute("src");
+        if(src&&isSafeProofData(src))
+          openSheet("<h2>Comprovante</h2>"+
+            '<img class="proof-zoom" src="'+esc(src)+'" alt="Comprovante ampliado">'+
+            '<button class="btn red big mt" data-action="close-sheet">Fechar</button>',"proof-zoom",null);
+        break}
+      case "proof-clear":
+        clearStagedProof(el.getAttribute("data-target"));
+        toast("Comprovante removido.");break;
+      case "proof-paste": {
+        var target=el.getAttribute("data-target");
+        var pasted=false;
+        try{
+          if(navigator.clipboard&&navigator.clipboard.read){
+            var items=await navigator.clipboard.read();
+            for(var pi=0;pi<items.length&&!pasted;pi++){
+              var types=items[pi].types||[];
+              for(var pj=0;pj<types.length;pj++){
+                if(types[pj].indexOf("image/")===0){
+                  var blob=await items[pi].getType(types[pj]);
+                  await stageProofFile(target,new File([blob],"comprovante-colado.png",{type:types[pj]}));
+                  pasted=true;break;
+                }
+              }
+            }
+          }
+        }catch(e){}
+        if(pasted)toast("Imagem colada como comprovante. ✅");
+        else toast("Não achei imagem copiada. Copie o print do comprovante e toque em Colar imagem de novo, ou envie pela galeria/câmera.",6000);
+        break}
       case "open-delivery": openDeliverySheet(id);break;
       case "close-sheet": closeSheet();break;
       case "overlay-bg":
@@ -5799,9 +6383,73 @@ async function doActionInner(action,el){
         if(typed!==String(dc.deliveryCode)){toast(isEncomenda(dc)
           ?"Código não confere. Peça o código a quem recebe de novo."
           :"Código não confere. Peça o código ao cliente de novo.",4500);break}
+        if(needsCashChoice(dc)){openCashChoiceSheet(dc);break}
         await dbUpdate("deliveries",id,{status:"entregue",deliveredAt:now()});
         render();updateWakeLock();
         toast("Entrega concluída! Você ganhou "+fmtBRL(deliveryTotalCents(dc))+". 🎉",5200);
+        break}
+      case "cash-choice": {
+        var dch=deliveryById(id);if(!dch)break;
+        var choice=el.getAttribute("data-choice");
+        var amount=choice==="sem_especie"?0:parseMoney(fieldVal("cash-amount"));
+        if(choice!=="sem_especie"&&amount<=0){
+          toast("Confira o valor recebido do cliente.",4500);break}
+        var feeCh=deliveryTotalCents(dch);
+        var feeInCash=dch.payer==="cliente"?Math.min(amount,feeCh):0;
+        var storePartCh=Math.max(0,amount-feeInCash);
+        var patchCh={status:"entregue",deliveredAt:now(),
+          cashReceivedCents:amount,cashStoreCents:storePartCh,
+          cashChoice:choice,cashChoiceAt:now(),
+          cashStatus:choice==="loja"?"pendente_loja":
+                     choice==="desconto_saldo"?"descontado":"sem_especie",
+          cashDeductionCents:choice==="desconto_saldo"?storePartCh:0,
+          cashDeductionStoreAppliedCents:0,cashDeductionCourierAppliedCents:0};
+        if(feeInCash>=feeCh&&feeCh>0){
+          patchCh.paid=true;patchCh.paidAt=now();patchCh.paidVia="dinheiro_cliente";
+        }
+        var rch=await dbTransact("deliveries",id,
+          function(x){return x.status==="coletada"&&!x.cashChoice},patchCh);
+        if(!rch.ok){toast("Esta entrega já foi fechada.",5200);closeSheet();render();break}
+        closeSheet();render();updateWakeLock();
+        toast(choice==="loja"
+          ?"Entrega concluída! 💵 Deixe "+fmtBRL(storePartCh)+" na loja "+dch.storeName+": fica pendente até ela confirmar."
+          :choice==="desconto_saldo"
+          ?"Entrega concluída! 💰 "+fmtBRL(storePartCh)+" será descontado do seu saldo no acerto, automaticamente."
+          :"Entrega concluída! Você ganhou "+fmtBRL(feeCh)+". 🎉",6500);
+        break}
+      case "confirm-cash-received": {
+        var dcr=deliveryById(id);if(!dcr)break;
+        if(!m||m.role!=="store"||dcr.storeId!==m.id){toast("Só a loja dona confirma o recebimento.");break}
+        if(!(await confirmBox("Confirmar que você recebeu "+fmtBRL(cashStoreCentsOf(dcr))+
+            " em dinheiro de "+(dcr.courierName||"o entregador")+" (pedido #"+(dcr.orderNumber||"—")+")? "+
+            "O valor sai da conta dele na hora.")))break;
+        var rcr=await dbTransact("deliveries",id,
+          function(x){return x.cashChoice==="loja"&&x.cashStatus==="pendente_loja"},
+          {cashStatus:"entregue_loja",cashReturnedAt:now(),cashReturnedBy:m.name});
+        if(!rcr.ok){toast("Este recebimento já foi confirmado.",5200);render();break}
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="delivery")openDeliverySheet(id);else render();
+        toast("Recebimento confirmado. ✅ Saiu da conta do entregador.",5600);
+        break}
+      case "courier-confirm-enc-payment": {
+        var dce=deliveryById(id);if(!dce)break;
+        var rce=await dbTransact("deliveries",id,
+          function(x){return x.paid&&!x.courierConfirmedAt},
+          {courierConfirmedAt:now(),paymentStatus:"confirmado"});
+        if(!rce.ok){toast("Este pagamento já foi confirmado.",5200);render();break}
+        openDeliverySheet(id);
+        toast("Pagamento confirmado. ✅ Fechado no app.",5200);
+        break}
+      case "courier-reject-enc-payment": {
+        var dre=deliveryById(id);if(!dre)break;
+        if(!(await confirmBox("Marcar que o pagamento de "+fmtBRL(deliveryTotalCents(dre))+
+            " não caiu? Quem enviou é avisado no app para conferir e reenviar o comprovante.")))break;
+        var rre=await dbTransact("deliveries",id,
+          function(x){return x.paid&&!x.courierConfirmedAt},
+          {paid:false,paidAt:0,paymentStatus:"nao_caiu",
+           paymentRejectedAt:now(),paymentRejectedBy:m?m.name:""});
+        if(!rre.ok){toast("Este pagamento já foi confirmado.",5200);render();break}
+        openDeliverySheet(id);
+        toast("Marcado: pagamento não caiu. Quem envia foi avisado para reenviar o comprovante.",6000);
         break}
       case "no-show": {
         var dns=deliveryById(id);
@@ -5864,21 +6512,22 @@ async function doActionInner(action,el){
         if(dmp0&&settledByDelivery(dmp0.storeId)[id]){
           toast("Esta entrega já está no acerto: a plataforma paga o entregador. Não pague direto.",6000);
           openDeliverySheet(id);break}
-        var fileEl=document.getElementById("proof-file");
-        var proof=await fileToProof(fileEl&&fileEl.files[0]);
+        var proof=getStagedProof("proof-file");
+        if(!proof){toast("Anexe o comprovante do Pix para fechar o pagamento.",5600);break}
         var dmp=deliveryById(id);
         await dbUpdate("deliveries",id,{paid:true,paidAt:now(),paidVia:"direto",
           proofData:proof.data,proofName:proof.name});
+        clearStagedProof("proof-file");
         if(dmp&&dmp.courierId)await settleWithdrawals(m.id,dmp.courierId,[id]);
-        openDeliverySheet(id);toast("Pagamento registrado. ✅");break}
+        openDeliverySheet(id);toast("Pagamento registrado com comprovante. ✅");break}
       case "pay-courier-all": {
         var cid=el.getAttribute("data-courier");
         var settledMap=settledByDelivery(m.id);
         var pend=myDeliveries().filter(function(d){
           return d.courierId===cid&&(d.status==="entregue"||d.status==="devolvida")&&!d.paid&&!settledMap[d.id]});
         if(!pend.length){toast("Nada para pagar direto: o que falta já está no acerto com a plataforma.",5600);render();break}
-        var pf=document.getElementById("proof-"+cid);
-        var proof2=await fileToProof(pf&&pf.files[0]);
+        var proof2=getStagedProof("proof-"+cid);
+        if(!proof2){toast("Anexe o comprovante do Pix para fechar o pagamento.",5600);break}
         for(var i=0;i<pend.length;i++){
           await dbUpdate("deliveries",pend[i].id,{paid:true,paidAt:now(),paidVia:"direto",
             proofData:proof2.data,proofName:proof2.name});
@@ -5887,7 +6536,8 @@ async function doActionInner(action,el){
           return w.storeId===m.id&&w.courierId===cid&&w.status==="pendente"});
         for(var j=0;j<ws.length;j++)
           await dbUpdate("withdrawals",ws[j].id,{status:"pago",paidAt:now()});
-        render();toast("Pagamento direto registrado: "+pend.length+" entrega(s). Essa taxa saiu do acerto. ✅",5600);break}
+        clearStagedProof("proof-"+cid);
+        render();toast("Pagamento direto registrado com comprovante: "+pend.length+" entrega(s). Essa taxa saiu do acerto. ✅",5600);break}
       case "withdraw": {
         var unpaidByStore={};
         myDeliveries().filter(function(d){
@@ -5917,21 +6567,45 @@ async function doActionInner(action,el){
         var cycleS=billingCycleFor(m);
         var periodS=makePeriod(cycleS,parseInt(id,10));
         var dataS=storePeriodData(m,periodS);
-        if(dataS.pending.total<=0){toast("Nada a repassar neste período.");render();break}
-        var proofElS=document.getElementById("acerto-proof-"+periodS.start);
-        if(!proofElS||!proofElS.files[0]){
-          toast("Anexe o comprovante do Pix para marcar o repasse como enviado.",5200);break}
-        if(!(await confirmBox("Enviar o repasse de "+fmtBRL(dataS.pending.total)+
-            " ("+periodS.label+") para a plataforma? Entregadores "+
-            fmtBRL(dataS.pending.courier)+" + plataforma "+fmtBRL(dataS.pending.platform)+".")))break;
-        var proofS=await fileToProof(proofElS.files[0]);
+        if(dataS.pending.total<=0&&!(dataS.pending.cashDeduction>0&&dataS.pendingRows.length)){
+          toast("Nada a repassar neste período.");render();break}
+        var proofS=getStagedProof("acerto-proof-"+periodS.start);
+        if(dataS.pending.total>0&&!proofS){
+          toast("Anexe o comprovante do Pix para marcar o repasse como enviado.",5600);break}
+        if(!(await confirmBox(dataS.pending.total>0
+            ?"Enviar o repasse de "+fmtBRL(dataS.pending.total)+
+             " ("+periodS.label+") para a plataforma? Entregadores "+
+             fmtBRL(dataS.pending.courier)+" + plataforma "+fmtBRL(dataS.pending.platform)+
+             (dataS.pending.cashDeduction?" − desconto em espécie "+fmtBRL(dataS.pending.cashDeduction):"")+"."
+            :"Registrar o acerto de "+periodS.label+" sem Pix? O desconto em espécie ("+
+             fmtBRL(dataS.pending.cashDeduction)+") cobriu todo o repasse.")))break;
         await dbAdd("settlements",{type:"loja",storeId:m.id,storeName:m.name,
           cycle:cycleS,periodKey:periodS.key,periodStart:periodS.start,periodEnd:periodS.end,
           periodLabel:periodS.label,status:"enviado",
           deliveryIds:dataS.pendingRows.map(function(r){return r.d.id}),
           courierFeesCents:dataS.pending.courier,platformFeesCents:dataS.pending.platform,
+          cashDeductionCents:dataS.pending.cashDeduction||0,
+          grossTotalCents:dataS.pending.courier+dataS.pending.platform,
           totalCents:dataS.pending.total,
-          proofData:proofS.data,proofName:proofS.name,sentAt:now(),confirmedAt:0});
+          proofData:proofS?proofS.data:"",proofName:proofS?proofS.name:"",
+          sentAt:now(),confirmedAt:0});
+        /* marca quanto do desconto em espécie já saiu do repasse da loja,
+           do mais antigo para o mais novo (o resto carrega) */
+        var deductionLeft=dataS.pending.cashDeduction||0;
+        if(deductionLeft>0){
+          var deductionRows=S.deliveries.filter(function(d){
+            return d.storeId===m.id&&cashDeductionStorePending(d)>0&&
+              d.deliveredAt<periodS.end;
+          }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)});
+          for(var di=0;di<deductionRows.length&&deductionLeft>0;di++){
+            var applyS=Math.min(deductionLeft,cashDeductionStorePending(deductionRows[di]));
+            await dbUpdate("deliveries",deductionRows[di].id,
+              {cashDeductionStoreAppliedCents:
+                (deductionRows[di].cashDeductionStoreAppliedCents||0)+applyS});
+            deductionLeft-=applyS;
+          }
+        }
+        clearStagedProof("acerto-proof-"+periodS.start);
         render();
         toast("Repasse enviado! Aguardando a confirmação da plataforma. 🤝",5600);
         break}
@@ -5955,17 +6629,38 @@ async function doActionInner(action,el){
         var courierP=profileById(cidP);
         var pendP=courierPayableDeliveries().filter(function(d){return d.courierId===cidP});
         if(!pendP.length){toast("Nada liberado para pagar a este entregador agora.");render();break}
-        var totalP=pendP.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+        var grossP=pendP.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+        var deductionP=Math.min(grossP,cashDeductionPendingForCourier(cidP));
+        var totalP=grossP-deductionP;
+        var proofP=getStagedProof("payout-proof-"+cidP);
+        if(totalP>0&&!proofP){
+          toast("Anexe o comprovante do Pix para fechar o pagamento do entregador.",5600);break}
         if(!(await confirmBox("Marcar como pago "+fmtBRL(totalP)+" para "+
             (courierP?courierP.name:"o entregador")+" ("+pendP.length+
-            " entrega(s), somando as lojas)? Faça o Pix antes e anexe o comprovante se quiser.")))break;
-        var pfP=document.getElementById("payout-proof-"+cidP);
-        var proofP=await fileToProof(pfP&&pfP.files[0]);
+            " entrega(s), somando as lojas)"+
+            (deductionP?"? Taxas "+fmtBRL(grossP)+" − desconto em espécie "+fmtBRL(deductionP)+
+              " = "+fmtBRL(totalP)+"." :"? Faça o Pix antes e anexe o comprovante."))))break;
         var paidAtP=now();
         var payoutId=await dbAdd("settlements",{type:"entregador",courierId:cidP,
           courierName:courierP?courierP.name:"",status:"pago",
           deliveryIds:pendP.map(function(d){return d.id}),totalCents:totalP,
-          proofData:proofP.data,proofName:proofP.name,paidAt:paidAtP});
+          grossCents:grossP,cashDeductionCents:deductionP,
+          proofData:proofP?proofP.data:"",proofName:proofP?proofP.name:"",paidAt:paidAtP});
+        /* marca quanto do desconto já saiu do pagamento ao entregador */
+        var deductionLeftP=deductionP;
+        if(deductionLeftP>0){
+          var deductionRowsP=S.deliveries.filter(function(d){
+            return d.courierId===cidP&&cashDeductionCourierPending(d)>0;
+          }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)});
+          for(var dpi=0;dpi<deductionRowsP.length&&deductionLeftP>0;dpi++){
+            var applyP=Math.min(deductionLeftP,cashDeductionCourierPending(deductionRowsP[dpi]));
+            await dbUpdate("deliveries",deductionRowsP[dpi].id,
+              {cashDeductionCourierAppliedCents:
+                (deductionRowsP[dpi].cashDeductionCourierAppliedCents||0)+applyP});
+            deductionLeftP-=applyP;
+          }
+        }
+        clearStagedProof("payout-proof-"+cidP);
         for(var iP=0;iP<pendP.length;iP++){
           await dbUpdate("deliveries",pendP[iP].id,
             {paid:true,paidAt:paidAtP,paidVia:"plataforma",payoutId:payoutId});
@@ -6058,6 +6753,29 @@ async function doActionInner(action,el){
           render();toast("Produto excluído.");
         }break}
       /* --- pedidos do app na loja --- */
+      case "confirm-payment": {
+        var ocp=orderById(id);if(!ocp)break;
+        if(!orderAwaitingPayment(ocp)){toast("Este pedido já foi respondido.");render();break}
+        var prepElCp=document.getElementById("prep-"+id);
+        var prepCp=prepElCp?clampPrep(prepElCp.value||"20"):20;
+        var delIdCp=await createDeliveryFromOrder(ocp,prepCp);
+        if(!delIdCp){toast("Este pedido já foi respondido em outro aparelho.");render();break}
+        toast("✅ Pagamento confirmado e registrado! Pedido liberado — o sistema já está chamando os entregadores. 🛵",6500);
+        S.tab="pedidos";S.detailId=delIdCp;render();openDeliverySheet(delIdCp);
+        break}
+      case "payment-not-received": {
+        var onr=orderById(id);if(!onr)break;
+        if(!(await confirmBox("Marcar que o pagamento de "+fmtBRL(onr.totalCents)+" de "+
+            onr.customerName+" não caiu? O pedido fica pendente, sem preparo e sem entregador, "+
+            "e o cliente é avisado no app para conferir e reenviar o comprovante.")))break;
+        var rnr=await dbTransact("orders",id,
+          function(x){return x.status==="aguardando_pagamento"||x.status==="aguardando_loja"},
+          {status:"aguardando_pagamento",paymentStatus:"nao_caiu",
+           paymentRejectedAt:now(),paymentRejectedBy:m?m.name:""});
+        if(!rnr.ok){toast("Este pedido já foi respondido — nada foi alterado.",5200);render();break}
+        render();
+        toast("Marcado: pagamento não caiu. O cliente foi avisado para conferir e reenviar o comprovante.",6500);
+        break}
       case "accept-app-order": {
         var oa=orderById(id);if(!oa)break;
         if(oa.status!=="aguardando_loja"){toast("Este pedido já foi respondido.");render();break}
@@ -6073,7 +6791,7 @@ async function doActionInner(action,el){
         if(await confirmBox("Recusar o pedido de "+orf.customerName+"? O cliente é avisado na tela dele. "+
             "Se ele já pagou o Pix, combine a devolução pelo WhatsApp.")){
           var rr=await dbTransact("orders",id,
-            function(x){return x.status==="aguardando_loja"},
+            function(x){return x.status==="aguardando_loja"||x.status==="aguardando_pagamento"},
             {status:"recusado",refusedAt:now()});
           if(!rr.ok){toast("Este pedido já foi respondido — nada foi alterado.",5200);render();break}
           render();toast("Pedido recusado.");
@@ -6111,6 +6829,7 @@ async function doActionInner(action,el){
         saveCart();render();break}
       case "cart-clear":
         S.cart={storeId:null,items:{},prices:{}};saveCart();
+        clearStagedProof("co-checkout-proof");
         if(S.custView==="checkout")S.custView="loja";
         render();toast("Carrinho limpo.");break;
       case "cart-dec": {
@@ -6171,10 +6890,10 @@ async function doActionInner(action,el){
         }break}
       case "cust-cancel-order": {
         var oc=orderById(id);if(!oc)break;
-        if(oc.status!=="aguardando_loja"){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.");render();break}
-        if(await confirmBox("Cancelar este pedido?")){
+        if(oc.status!=="aguardando_loja"&&oc.status!=="aguardando_pagamento"){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.");render();break}
+        if(await confirmBox("Cancelar este pedido?"+(oc.pixProofData?" Se já pagou o Pix, combine a devolução com a loja no WhatsApp.":""))){
           var ro=await dbTransact("orders",id,
-            function(x){return x.status==="aguardando_loja"},
+            function(x){return x.status==="aguardando_loja"||x.status==="aguardando_pagamento"},
             {status:"cancelado",cancelledAt:now(),cancelledBy:"cliente"});
           if(!ro.ok){toast("A loja já respondeu: fale com ela no WhatsApp para cancelar.",5500);render();break}
           render();toast("Pedido cancelado.");
@@ -6361,21 +7080,6 @@ function afterRender(){
       toast("Sem foto por enquanto. Toque em “Tirar foto” de novo ou escolha da galeria.",4200);
     });
   });
-  var coProof=document.getElementById("co-proof");
-  if(coProof&&!coProof._bound){
-    coProof._bound=true;
-    coProof.addEventListener("change",async function(){
-      var f=coProof.files[0];if(!f||!S.custOrderId)return;
-      try{
-        toast("Enviando o comprovante…",2500);
-        var proof=await fileToProof(f,900);
-        if(proof.data.length>900000)throw new Error("Comprovante muito grande. Mande uma foto/print menor.");
-        await dbUpdate("orders",S.custOrderId,
-          {pixProofData:proof.data,pixProofName:proof.name,pixPaidAt:now()});
-        render();toast("Comprovante anexado! A loja já consegue conferir. ✅",5200);
-      }catch(e){toast(e.message||"Não consegui enviar o comprovante.",5200)}
-    });
-  }
   var coForm=document.getElementById("checkout-form");
   if(coForm&&!coForm._bound){
     coForm._bound=true;
@@ -6401,21 +7105,6 @@ function afterRender(){
       if(el)el.addEventListener("input",scheduleEncFee);
     });
     computeEncFee();
-  }
-  var encProof=document.getElementById("enc-proof");
-  if(encProof&&!encProof._bound){
-    encProof._bound=true;
-    encProof.addEventListener("change",async function(){
-      var f=encProof.files[0];if(!f||!S.custDeliveryId)return;
-      try{
-        toast("Enviando o comprovante…",2500);
-        var proof=await fileToProof(f,900);
-        if(proof.data.length>900000)throw new Error("Comprovante muito grande. Mande uma foto/print menor.");
-        await dbUpdate("deliveries",S.custDeliveryId,
-          {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name});
-        render();toast("Comprovante anexado! Pagamento registrado. ✅",5200);
-      }catch(e){toast(e.message||"Não consegui enviar o comprovante.",5200)}
-    });
   }
   /* foto do banner: câmera (capture) ou galeria, redimensionada no aparelho */
   ["menu-photo","menu-photo-cam"].forEach(function(fid){
@@ -6466,6 +7155,73 @@ function afterRender(){
     }else S.custHighlightId=null;
   }
 }
+/* comprovante fácil: um handler só para todos os seletores de arquivo.
+   Modo "auto-order"/"auto-encomenda" envia na hora para a loja/entregador;
+   os demais guardam a prévia até a ação que fecha o pagamento. */
+document.addEventListener("change",async function(e){
+  var input=e.target;
+  if(!input||!input.getAttribute||!input.getAttribute("data-proof-input"))return;
+  var id=input.getAttribute("data-proof-input");
+  var file=input.files&&input.files[0];
+  input.value="";
+  if(!file)return;
+  var picker=input.closest?input.closest("[data-proof-picker]"):null;
+  var mode=picker?picker.getAttribute("data-proof-mode"):"";
+  try{
+    toast("Preparando o comprovante…",2500);
+    var proof=await stageProofFile(id,file);
+    if(mode==="auto-order"&&S.custOrderId){
+      await dbUpdate("orders",S.custOrderId,
+        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
+         paymentStatus:"aguardando_confirmacao"});
+      clearStagedProof(id);
+      render();
+      toast("Comprovante enviado! Aguardando a loja confirmar o pagamento. 💰",6000);
+    }else if(mode==="auto-encomenda"&&S.custDeliveryId){
+      await dbUpdate("deliveries",S.custDeliveryId,
+        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
+         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0});
+      clearStagedProof(id);
+      render();
+      toast("Comprovante enviado! Aguardando o entregador confirmar o recebimento. 💰",6000);
+    }else{
+      toast("Comprovante anexado. ✅ Confira a prévia e continue.");
+    }
+  }catch(err){toast(err.message||"Não consegui ler esse comprovante. Tente uma foto/print.",5600)}
+});
+/* colar imagem copiada (print do banco) direto na tela com comprovante */
+document.addEventListener("paste",async function(e){
+  var items=(e.clipboardData&&e.clipboardData.items)||[];
+  var imageItem=null;
+  for(var i=0;i<items.length;i++)
+    if(items[i].type&&items[i].type.indexOf("image/")===0){imageItem=items[i];break}
+  if(!imageItem)return;
+  var picker=document.querySelector("[data-proof-picker]");
+  if(!picker)return;
+  var tag=e.target&&e.target.tagName;
+  if(tag==="TEXTAREA")return; /* colar texto continua normal */
+  e.preventDefault();
+  var id=picker.getAttribute("data-proof-picker");
+  var mode=picker.getAttribute("data-proof-mode");
+  try{
+    var file=imageItem.getAsFile();
+    if(!file)return;
+    var proof=await stageProofFile(id,file);
+    if(mode==="auto-order"&&S.custOrderId){
+      await dbUpdate("orders",S.custOrderId,
+        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
+         paymentStatus:"aguardando_confirmacao"});
+      clearStagedProof(id);render();
+      toast("Comprovante colado e enviado! Aguardando a loja confirmar. 💰",6000);
+    }else if(mode==="auto-encomenda"&&S.custDeliveryId){
+      await dbUpdate("deliveries",S.custDeliveryId,
+        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
+         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0});
+      clearStagedProof(id);render();
+      toast("Comprovante colado e enviado! Aguardando o entregador confirmar. 💰",6000);
+    }else toast("Imagem colada como comprovante. ✅");
+  }catch(err){toast(err.message||"Não consegui colar essa imagem.",5600)}
+});
 document.addEventListener("click",function(e){
   unlockAudio();
   if(S.callId&&S.audioBlocked){S.audioBlocked=false;startRinging()}
