@@ -28,5 +28,24 @@
   "scope": "./",
   "short_name": "Vapt-vupt",
   "start_url": "./",
-  "theme_color": "#FC0D1A"
+  "theme_color": "#FC0D1A",
+  "share_target": {
+    "action": "./compartilhar-comprovante",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "comprovante",
+          "accept": [
+            "image/*",
+            "application/pdf"
+          ]
+        }
+      ]
+    }
+  }
 }

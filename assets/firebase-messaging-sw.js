@@ -77,3 +77,58 @@ self.addEventListener("notificationclick", function (event) {
     })
   );
 });
+
+/* =====================================================================
+   COMPARTILHAR COMPROVANTE DO BANCO (Web Share Target)
+   Com o app instalado na tela inicial, no app do banco o cliente toca
+   Compartilhar comprovante -> Vapt-vupt. O Android faz POST multipart
+   para ../compartilhar-comprovante (manifest share_target); este
+   service worker guarda o arquivo no cache e redireciona para o app
+   cliente, que anexa o comprovante ao pedido em andamento
+   (checkSharedProof no index.html). Sem servidor: o arquivo nunca
+   sai do aparelho por aqui.
+   ===================================================================== */
+var SHARED_PROOF_CACHE = "vapt-vupt-comprovante-compartilhado";
+
+self.addEventListener("install", function () {
+  self.skipWaiting();
+});
+self.addEventListener("activate", function (event) {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", function (event) {
+  var url;
+  try { url = new URL(event.request.url); } catch (e) { return; }
+  if (event.request.method !== "POST" ||
+      !/\/compartilhar-comprovante\/?$/.test(url.pathname)) return;
+  event.respondWith((async function () {
+    var root = self.registration.scope.replace(/assets\/$/, "");
+    try {
+      var form = await event.request.formData();
+      var file = form.get("comprovante");
+      if (!file || typeof file === "string" || !file.size) {
+        file = null;
+        var entries = form.entries();
+        var step;
+        while (!(step = entries.next()).done) {
+          var v = step.value[1];
+          if (v && typeof v !== "string" && v.size) { file = v; break; }
+        }
+      }
+      if (file && file.size) {
+        var cache = await caches.open(SHARED_PROOF_CACHE);
+        await cache.put(root + "comprovante-compartilhado-pendente",
+          new Response(file, {
+            headers: {
+              "Content-Type": file.type || "application/octet-stream",
+              "X-Vapt-Name": encodeURIComponent(file.name || "comprovante-compartilhado"),
+              "X-Vapt-At": String(Date.now())
+            }
+          }));
+      }
+    } catch (e) { /* sem arquivo: o app avisa e pede anexo manual */ }
+    return Response.redirect(
+      root + "?comprovante=compartilhado#/cliente", 303);
+  })());
+});

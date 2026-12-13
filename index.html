@@ -323,6 +323,10 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .pay-instructions ol{margin:0;padding-left:22px;font-weight:700;line-height:1.65}
 .pay-total{font-size:40px;font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.1;margin:6px 0}
 .proof-picker{margin-top:12px}
+.proof-picker .btn-row .btn{min-height:56px;padding:10px 8px}
+.proof-status{margin-top:12px}
+.proof-status .err,.proof-status .warnbox{margin-bottom:0}
+.proof-preview .okbox{margin-bottom:10px}
 .proof-preview{margin-top:12px}
 .proof-preview img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;
   border:1.5px solid var(--line);background:#fff;cursor:zoom-in}
@@ -332,6 +336,11 @@ button.store-card:active{border-color:var(--red);transform:scale(.985)}
 .cash-choice .c-t{display:block;font-size:20px;font-weight:900;line-height:1.2}
 .cash-choice .c-s{display:block;font-size:14.5px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4}
 .new-order{border:2px solid var(--red);box-shadow:0 6px 20px rgba(252,13,26,.18)}
+.pay-waiting-urgent{border:3px solid var(--red);box-shadow:0 0 0 4px #FFE7E4,0 8px 24px rgba(252,13,26,.35);
+  animation:payPulse 1s ease-in-out infinite alternate}
+@keyframes payPulse{from{box-shadow:0 0 0 2px #FFE7E4,0 8px 24px rgba(252,13,26,.25)}
+  to{box-shadow:0 0 0 7px #FFD2CC,0 8px 24px rgba(252,13,26,.45)}}
+@media(prefers-reduced-motion:reduce){.pay-waiting-urgent{animation:none}}
 /* botão principal da loja: chamada manual (pedido de fora do app) */
 .call-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;
   background:var(--red);color:#fff;padding:16px;margin-bottom:14px;min-height:84px;
@@ -937,62 +946,123 @@ function cashStatusText(d){
   return "";
 }
 
-/* ================= comprovante fácil (foto, câmera, PDF ou colar) =================
-   Um componente só para todos os comprovantes: botão grande, câmera,
-   colar imagem da área de transferência e prévia com trocar/remover.
-   A imagem é comprimida no aparelho (fileToProof). O comprovante fica
-   guardado na memória (stagedProofs) até a ação que o envia; o do
-   checkout também fica salvo no aparelho, para voltar/rascunho não
-   perder o que o cliente já anexou. */
+/* ================= comprovante fácil (galeria, câmera, arquivo/PDF, colar, compartilhar) =================
+   Um componente só para todos os comprovantes.
+   - Botão principal: GALERIA. O input aceita só imagem (accept="image/*"),
+     que no Android abre o seletor de fotos/mídia — se o accept incluir
+     PDF, o Android abre o gerenciador de Arquivos e o cliente se perde
+     (foi o que aconteceu no teste de 13/12/2026).
+   - Secundários: Tirar foto (câmera), Arquivo ou PDF (comprovante
+     baixado do banco) e Colar imagem.
+   - A imagem é comprimida no aparelho (fileToProof) até caber; a prévia
+     grande aparece na tela com "Comprovante anexado ✓" e trocar/remover.
+   - Erro nunca é silencioso: motivo + o que fazer ficam na tela
+     (proofErrors), além do aviso passageiro.
+   - Compartilhar do banco: com o app instalado, o Web Share Target
+     (manifest + service worker) recebe o comprovante e guarda no cache;
+     checkSharedProof() anexa ao pedido em andamento ao abrir. */
 var stagedProofs={};
+var proofErrors={};
+var proofBusy={};
+function proofMainLabel(id,label){
+  return stagedProofs[id]
+    ?"✅ Comprovante anexado — tocar para trocar"
+    :"🖼️ "+(label||"Anexar comprovante")+" da galeria";
+}
 function proofPreviewHtml(id,proof){
   if(!proof||!proof.data)return "";
   var inner=proof.data.indexOf("data:image/")===0
     ?'<img src="'+esc(proof.data)+'" alt="Prévia do comprovante" data-action="proof-zoom" title="Toque para ampliar">'
     :'<div class="okbox" style="margin:0">📄 PDF anexado: '+esc(proof.name||"comprovante.pdf")+"</div>";
-  return '<div class="proof-preview">'+inner+
-    '<div class="btn-row mt"><label class="btn ghost" for="'+id+'">Trocar comprovante</label>'+
+  return '<div class="proof-preview">'+
+    '<div class="okbox">✅ <strong>Comprovante anexado</strong>'+
+    (proof.shared?" — recebido do compartilhamento do banco":"")+
+    (proof.name?'<br><span class="small">'+esc(proof.name)+"</span>":"")+"</div>"+
+    inner+proofOcrBadgeHtml(id,proof)+
+    '<div class="btn-row mt"><label class="btn ghost" for="'+id+'">Trocar (galeria)</label>'+
+    '<label class="btn ghost" for="'+id+'-file">Arquivo ou PDF</label>'+
     '<button type="button" class="btn ghost" data-action="proof-clear" data-target="'+id+'">Remover</button></div></div>';
+}
+function proofStatusHtml(id){
+  if(proofBusy[id])
+    return '<div class="warnbox">⏳ Preparando o comprovante… um instante.</div>';
+  if(proofErrors[id])
+    return '<div class="err">⚠️ '+esc(proofErrors[id])+"</div>";
+  return "";
 }
 function proofPickerHtml(id,label,mode){
   var staged=stagedProofs[id];
   return '<div class="proof-picker" data-proof-picker="'+id+'"'+
     (mode?' data-proof-mode="'+mode+'"':"")+'>'+
-    '<label class="btn green big" for="'+id+'">📎 '+
-      esc(staged?"Comprovante anexado ✓ — tocar para trocar":(label||"Enviar comprovante"))+"</label>"+
-    '<input class="file-hidden" type="file" id="'+id+'" accept="image/*,application/pdf" data-proof-input="'+id+'">'+
+    '<label class="btn green big" for="'+id+'" data-proof-main-label="'+id+'" data-proof-label="'+esc(label||"")+'">'+
+      esc(proofMainLabel(id,label))+"</label>"+
+    /* galeria: só imagem, sem capture — abre o seletor de fotos */
+    '<input class="file-hidden" type="file" id="'+id+'" accept="image/*" data-proof-input="'+id+'">'+
     '<div class="btn-row mt">'+
     '<label class="btn ghost" for="'+id+'-cam">📷 Tirar foto</label>'+
     '<input class="file-hidden" type="file" id="'+id+'-cam" accept="image/*" capture="environment" data-proof-input="'+id+'">'+
+    '<label class="btn ghost" for="'+id+'-file">📁 Arquivo ou PDF</label>'+
+    '<input class="file-hidden" type="file" id="'+id+'-file" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" data-proof-input="'+id+'">'+
     '<button type="button" class="btn ghost" data-action="proof-paste" data-target="'+id+'">📋 Colar imagem</button>'+
     "</div>"+
-    '<p class="hint">Foto da galeria, foto da câmera, PDF ou imagem colada. '+
-    'A foto é comprimida sozinha, para enviar rápido mesmo com internet fraca.</p>'+
+    '<p class="hint">Banco não deixa tirar print? Sem problema: no app do banco, '+
+    '<strong>baixe o comprovante</strong> e anexe da galeria ou de Arquivo ou PDF. '+
+    'Com o Vapt-vupt <strong>instalado na tela inicial</strong>, dá para ir direto: '+
+    'no banco, toque em <strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai aqui no pedido.</p>'+
+    '<div class="proof-status" id="'+id+'-status">'+proofStatusHtml(id)+"</div>"+
     '<div id="'+id+'-preview">'+proofPreviewHtml(id,staged)+"</div></div>";
 }
-function refreshProofPicker(id){
+function refreshProofPicker(id,skipTotals){
   var box=document.getElementById(id+"-preview");
   if(box)box.innerHTML=proofPreviewHtml(id,stagedProofs[id]);
+  var st=document.getElementById(id+"-status");
+  if(st)st.innerHTML=proofStatusHtml(id);
   var picker=document.querySelector('[data-proof-picker="'+id+'"]');
   if(picker){
-    var mainLabel=picker.querySelector("label.btn");
-    if(mainLabel)mainLabel.textContent=stagedProofs[id]
-      ?"📎 Comprovante anexado ✓ — tocar para trocar":"📎 Enviar comprovante";
+    var mainLabel=picker.querySelector("[data-proof-main-label]");
+    if(mainLabel)mainLabel.textContent=
+      proofMainLabel(id,mainLabel.getAttribute("data-proof-label")||"");
   }
-  if(id==="co-checkout-proof")updateCheckoutTotals();
+  if(id==="co-checkout-proof"&&!skipTotals&&
+     typeof updateCheckoutTotals==="function")
+    updateCheckoutTotals();
 }
-async function stageProofFile(id,file){
-  if(!file)return null;
-  var proof=await fileToProof(file,900);
-  if(!proof.data||proof.data.length>900000)
-    throw new Error("Comprovante muito grande. Mande uma foto/print menor.");
-  stagedProofs[id]={data:proof.data,name:proof.name,at:now()};
-  if(id==="co-checkout-proof")persistCheckoutProof();
+function setProofError(id,msg){
+  if(msg)proofErrors[id]=msg;else delete proofErrors[id];
   refreshProofPicker(id);
-  return stagedProofs[id];
+}
+function setProofBusy(id,busy){
+  if(busy)proofBusy[id]=true;else delete proofBusy[id];
+  refreshProofPicker(id);
+}
+async function stageProofFile(id,file,opts){
+  if(!file)return null;
+  opts=opts||{};
+  setProofError(id,"");
+  setProofBusy(id,true);
+  try{
+    var proof=await fileToProof(file,1100);
+    if(!proof.data||!isSafeProofData(proof.data))
+      throw new Error("Não reconheci esse arquivo como comprovante. Envie a foto/print da galeria, uma foto da tela ou o PDF baixado do banco.");
+    if(proof.data.length>880000)
+      throw new Error("Comprovante grande demais para enviar. Tire uma foto da tela do comprovante ou baixe a imagem no banco e anexe da galeria.");
+    stagedProofs[id]={data:proof.data,name:proof.name,at:now(),
+      shared:!!opts.shared,ocr:{status:"lendo"}};
+    if(id==="co-checkout-proof")persistCheckoutProof();
+    startProofOcr(id); /* leitura automática, sem travar o envio */
+    return stagedProofs[id];
+  }catch(err){
+    setProofError(id,(err&&err.message)||
+      "Não consegui ler esse comprovante. Tente a foto da galeria, tirar foto da tela ou o PDF do banco.");
+    throw err;
+  }finally{
+    setProofBusy(id,false);
+    refreshProofPicker(id);
+  }
 }
 function clearStagedProof(id){
   delete stagedProofs[id];
+  delete proofErrors[id];
   if(id==="co-checkout-proof"){try{lsDel("vv_checkout_proof")}catch(e){}}
   refreshProofPicker(id);
 }
@@ -1004,15 +1074,479 @@ function persistCheckoutProof(){
   var p=stagedProofs["co-checkout-proof"];
   if(!p)return;
   try{lsSet("vv_checkout_proof",{data:p.data,name:p.name,at:p.at,
-    storeId:S.custStoreId,totalCents:p.totalCents||null})}catch(e){}
+    shared:!!p.shared,ocr:p.ocr||null,
+    storeId:p.storeId||S.custStoreId||null,
+    totalCents:p.totalCents||null})}catch(e){}
 }
 function restoreCheckoutProof(){
   if(stagedProofs["co-checkout-proof"])return;
   var p=lsGet("vv_checkout_proof",null);
-  if(p&&p.data&&isSafeProofData(p.data))
+  if(p&&p.data&&isSafeProofData(p.data)){
     stagedProofs["co-checkout-proof"]={data:p.data,name:p.name||"",at:p.at||0,
+      shared:!!p.shared,ocr:p.ocr||null,
       storeId:p.storeId||null,totalCents:p.totalCents||null};
+    if(!p.ocr||p.ocr.status==="lendo")startProofOcr("co-checkout-proof");
+  }
 }
+/* comprovante compartilhado do app do banco (Web Share Target):
+   o service worker guarda o arquivo no cache e redireciona para cá;
+   aqui ele cai direto no pedido em andamento. */
+var SHARED_PROOF_CACHE="vapt-vupt-comprovante-compartilhado";
+function sharedProofCacheKey(){
+  return appRootUrl()+"comprovante-compartilhado-pendente";
+}
+async function checkSharedProof(){
+  var fromShare=/[?&]comprovante=compartilhado/.test(location.search||"");
+  var file=null;
+  try{
+    if("caches" in window){
+      var cache=await caches.open(SHARED_PROOF_CACHE);
+      var res=await cache.match(sharedProofCacheKey());
+      if(res){
+        var blob=await res.blob();
+        var name="comprovante-compartilhado";
+        try{name=decodeURIComponent(res.headers.get("x-vapt-name")||name)}catch(e){}
+        var type=res.headers.get("content-type")||blob.type||"";
+        file=new File([blob],name,{type:type});
+        await cache.delete(sharedProofCacheKey());
+      }
+    }
+  }catch(e){}
+  if(fromShare){
+    try{history.replaceState(history.state,"",
+      location.pathname+(location.hash||"#/cliente"))}catch(e){}
+  }
+  if(!file){
+    if(fromShare)
+      setTimeout(function(){toast("Não recebi o arquivo do compartilhamento. "+
+        "Anexe o comprovante da galeria ou de Arquivo ou PDF aqui no pedido.",7000)},700);
+    return;
+  }
+  try{
+    /* 1) pedido já enviado aguardando confirmação (ou "não caiu") */
+    var order=myOrderIds().map(orderById).filter(Boolean).find(function(o){
+      return o.status==="aguardando_pagamento"&&!o.paymentConfirmedAt});
+    /* 2) encomenda aguardando comprovante */
+    var enc=!order&&myEncomendaIds().map(deliveryById).filter(Boolean)
+      .find(function(d){return d.courierId&&isActive(d)&&
+        (!d.paid||d.paymentStatus==="nao_caiu")&&!d.courierConfirmedAt});
+    /* 3) checkout em andamento ou comprovante guardado p/ próximo pedido */
+    var proof=await stageProofFile("co-checkout-proof",file,{shared:true});
+    if(order){
+      linkProofDoc("orders",order.id,proof.data);
+      await dbUpdate("orders",order.id,Object.assign(
+        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
+         paymentStatus:"aguardando_confirmacao"},
+        proofOcrDocFields("pixProof",proof,
+          {totalCents:order.totalCents,receiverName:order.storeName||"",
+           pixKey:(profileById(order.storeId)||{}).pixKey||""})));
+      clearStagedProof("co-checkout-proof");
+      S.screen="cliente";S.custOrderId=order.id;S.custView="acompanhar";
+      setRoute("cliente");render();scrollMainTop();
+      toast("Comprovante recebido e enviado para a loja! ✅ Aguardando a loja confirmar o pagamento. 💰",7000);
+      return;
+    }
+    if(enc){
+      linkProofDoc("deliveries",enc.id,proof.data);
+      await dbUpdate("deliveries",enc.id,Object.assign(
+        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
+         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0},
+        proofOcrDocFields("proof",proof,
+          {totalCents:deliveryTotalCents(enc),
+           receiverName:enc.courierId?(profileById(enc.courierId)||{}).name||"":"",
+           pixKey:enc.courierId?(profileById(enc.courierId)||{}).pixKey||"":""})));
+      clearStagedProof("co-checkout-proof");
+      S.screen="cliente";S.custDeliveryId=enc.id;S.custView="encomenda-acompanhar";
+      setRoute("cliente");render();scrollMainTop();
+      toast("Comprovante recebido e enviado ao entregador! ✅ Aguardando ele confirmar. 💰",7000);
+      return;
+    }
+    S.screen="cliente";setRoute("cliente");
+    if(cartCount()>0&&S.cart.storeId&&profileById(S.cart.storeId)){
+      S.custStoreId=S.cart.storeId;S.custView="checkout";
+      render();
+      toast("Comprovante recebido do banco e anexado ao seu pedido! ✅ Confira a prévia e toque em Enviar pedido.",7000);
+      setTimeout(function(){
+        var picker=document.querySelector('[data-proof-picker="co-checkout-proof"]');
+        if(picker)picker.scrollIntoView({block:"center"});
+      },350);
+    }else{
+      S.custView="lojas";render();scrollMainTop();
+      toast("Comprovante recebido e guardado! ✅ Monte seu pedido: ele já entra anexado na tela de pagamento.",7000);
+    }
+  }catch(err){
+    S.screen="cliente";setRoute("cliente");
+    if(cartCount()>0&&S.cart.storeId&&profileById(S.cart.storeId)){
+      S.custStoreId=S.cart.storeId;S.custView="checkout";
+    }else S.custView="lojas";
+    render();
+    toast((err&&err.message)||"Não consegui ler o comprovante compartilhado. Anexe da galeria ou de Arquivo ou PDF.",7000);
+  }
+}
+
+
+/* ================= leitura automática do comprovante (OCR no aparelho) =================
+   Ao anexar/compartilhar, o app lê o comprovante no próprio celular
+   (Tesseract.js em português, carregado sob demanda; PDF tenta extrair
+   o texto com pdf.js). Nada é enviado para servidor de terceiros.
+   Extrai valor, recebedor, data/hora e sinais de comprovante Pix, e
+   confere contra o pedido. Não trava o fluxo: com limite de tempo,
+   se demorar/falhar o selo vira "não foi possível ler" e a loja decide.
+   OCR não prova pagamento (comprovante pode ser falso): a confirmação
+   final continua sendo da loja conferindo o Pix na conta. */
+var proofDocLinks=[]; /* comprovante já enviado aguardando o fim da leitura */
+function linkProofDoc(coll,id,data){
+  if(!coll||!id||!data)return;
+  proofDocLinks=proofDocLinks.filter(function(l){return l.data!==data});
+  proofDocLinks.push({coll:coll,id:id,data:data});
+  if(proofDocLinks.length>6)proofDocLinks.shift();
+}
+function loadScriptOnce(src){
+  loadScriptOnce._cache=loadScriptOnce._cache||{};
+  if(loadScriptOnce._cache[src])return loadScriptOnce._cache[src];
+  loadScriptOnce._cache[src]=new Promise(function(resolve,reject){
+    var sc=document.createElement("script");
+    sc.src=src;sc.async=true;
+    sc.onload=function(){resolve()};
+    sc.onerror=function(){delete loadScriptOnce._cache[src];
+      reject(new Error("load"))};
+    document.head.appendChild(sc);
+  });
+  return loadScriptOnce._cache[src];
+}
+function withTimeout(promise,ms){
+  return Promise.race([promise,new Promise(function(_,reject){
+    setTimeout(function(){reject(new Error("timeout"))},ms)})]);
+}
+function normProofText(t){
+  return String(t||"").toLowerCase().normalize("NFD")
+    .replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
+}
+function parseProofMoneyCandidates(text){
+  var out=[],re=/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})/gi,m;
+  while((m=re.exec(text))!==null){
+    var cents=Math.round(parseFloat(m[1].replace(/\./g,"").replace(",","."))*100);
+    if(!cents||cents>100000000)continue;
+    var before=normProofText(text.slice(Math.max(0,m.index-48),m.index));
+    var score=0;
+    if(/valor|total|pago|pagamento|transferencia|enviado|pix/.test(before))score+=3;
+    if(/saldo|tarifa|taxa|limite/.test(before))score-=4;
+    if(/r\$/i.test(m[0]))score+=1;
+    out.push({cents:cents,score:score,index:m.index});
+  }
+  return out;
+}
+function parseProofText(text,expectedCents){
+  var raw=String(text||"");
+  var norm=normProofText(raw);
+  var signals=[];
+  [["pix",/\bpix\b/],["comprovante",/comprovante/],
+   ["transferencia",/transferencia|transferido/],
+   ["pagamento",/pagamento|pago/],["recebedor",/recebedor|destinatario|favorecido/],
+   ["valor",/valor/],["transacao",/transacao|autenticacao|id da|e2e/]
+  ].forEach(function(pair){if(pair[1].test(norm))signals.push(pair[0])});
+  var cands=parseProofMoneyCandidates(raw);
+  var chosen=null;
+  if(expectedCents){
+    chosen=cands.find(function(c){return Math.abs(c.cents-expectedCents)<=1})||null;
+  }
+  if(!chosen&&cands.length){
+    chosen=cands.slice().sort(function(a,b){
+      return b.score-a.score||a.index-b.index})[0];
+  }
+  /* recebedor: linha depois de recebedor/destinatário/favorecido/para */
+  var receiver="";
+  var lines=raw.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean);
+  for(var i=0;i<lines.length&&!receiver;i++){
+    var ln=normProofText(lines[i]);
+    var mm=ln.match(/(?:recebedor|destinatario|favorecido|nome do recebedor)\s*:?\s*(.*)$/);
+    if(mm){
+      var rest=lines[i].slice(lines[i].toLowerCase().indexOf(mm[1]||""));
+      receiver=(mm[1]&&mm[1].length>2?rest:(lines[i+1]||"")).trim();
+    }
+  }
+  if(receiver.length>60)receiver=receiver.slice(0,60);
+  if(/^\d+$/.test(receiver.replace(/\D/g,""))&&receiver.replace(/\D/g,"").length>=10)
+    receiver=""; /* só número não é nome */
+  var dateText="",dateTs=0;
+  var dm=raw.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s*(?:as|às|-)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?)?/)||
+         raw.match(/(\d{2})\/(\d{2})(?:\s*(?:as|às|-)?\s*(\d{1,2}):(\d{2}))?/);
+  if(dm){
+    var year=dm[3]&&dm[3].length===4?Number(dm[3]):new Date().getFullYear();
+    var hh=dm[4]?Number(dm[4]):12,mi=dm[5]?Number(dm[5]):0;
+    var dt=new Date(year,Number(dm[2])-1,Number(dm[1]),hh,mi,0);
+    if(!isNaN(dt.getTime())&&dt.getDate()===Number(dm[1])){
+      dateTs=dt.getTime();dateText=dm[0].trim();
+    }
+  }
+  return {
+    status:"lido",
+    valueCents:chosen?chosen.cents:null,
+    receiver:receiver,dateText:dateText,dateTs:dateTs||null,
+    isPix:signals.indexOf("pix")>=0||signals.length>=3,
+    signals:signals,textLength:raw.trim().length,
+    normText:norm.slice(0,4000)
+  };
+}
+function proofContextFor(id){
+  if(id==="co-checkout-proof"){
+    var store=profileById(S.custStoreId||(S.cart&&S.cart.storeId));
+    var total=null;
+    try{
+      if(typeof custFee!=="undefined"&&custFee.feeCents!=null)
+        total=cartSubtotalCents()+custFee.feeCents;
+    }catch(e){}
+    var staged=stagedProofs[id];
+    if(total==null&&staged&&staged.totalCents!=null)total=staged.totalCents;
+    return {totalCents:total,receiverName:store?store.name:"",
+      pixKey:store?store.pixKey||"":""};
+  }
+  if(id==="co-proof"){
+    var o=orderById(S.custOrderId);if(!o)return {};
+    var st=profileById(o.storeId);
+    return {totalCents:o.totalCents,receiverName:o.storeName||"",
+      pixKey:st?st.pixKey||"":""};
+  }
+  if(id==="enc-proof"){
+    var d=deliveryById(S.custDeliveryId);if(!d)return {};
+    var c=d.courierId?profileById(d.courierId):null;
+    return {totalCents:deliveryTotalCents(d),
+      receiverName:c?c.name:"",pixKey:c?c.pixKey||"":""};
+  }
+  return {};
+}
+function receiverMatches(ocr,ctx){
+  if(!ctx||(!ctx.receiverName&&!ctx.pixKey))return null;
+  var norm=ocr.normText||"";
+  if(ctx.pixKey){
+    var key=String(ctx.pixKey).trim().toLowerCase();
+    if(key&&norm.indexOf(normProofText(key))>=0)return true;
+    var kd=key.replace(/\D/g,"");
+    if(kd.length>=10&&norm.replace(/\D/g,"").indexOf(kd)>=0)return true;
+  }
+  if(ctx.receiverName){
+    var tokens=normProofText(ctx.receiverName).split(/[^a-z0-9]+/)
+      .filter(function(t){return t.length>2&&
+        ["loja","delivery","ltda","mei"].indexOf(t)<0});
+    var hay=normProofText((ocr.receiver||"")+" "+norm);
+    if(tokens.length&&tokens.some(function(t){return hay.indexOf(t)>=0}))
+      return true;
+    if(ocr.receiver)return false;
+  }
+  return null;
+}
+/* veredito da leitura contra o pedido: reconhecido | divergente |
+   nao_lido | lendo, com motivos claros para cliente e loja */
+function proofVerdict(ocr,ctx){
+  ctx=ctx||{};
+  if(!ocr||ocr.status==="lendo")
+    return {key:"lendo",cls:"warnbox",
+      label:"🔎 Lendo o comprovante…",
+      detail:"Conferindo valor, recebedor e data. Pode seguir: se a leitura demorar, a loja confere na conta."};
+  if(ocr.status==="nao_lido")
+    return {key:"nao_lido",cls:"warnbox",
+      label:"🔎 Não foi possível ler o comprovante",
+      detail:(ocr.reason||"A imagem não ficou legível para a leitura automática.")+
+        " Confira se é o comprovante certo deste pagamento — a loja confere o Pix na conta antes de confirmar."};
+  var hard=[],warn=[];
+  var valueOk=null;
+  if(ocr.valueCents!=null&&ctx.totalCents!=null){
+    valueOk=Math.abs(ocr.valueCents-ctx.totalCents)<=1;
+    if(!valueOk)hard.push("valor lido "+fmtBRL(ocr.valueCents)+
+      ", mas o pedido é "+fmtBRL(ctx.totalCents));
+  }
+  if(!ocr.isPix&&(ocr.textLength||0)>60)
+    hard.push("o documento não parece um comprovante Pix");
+  var recvOk=receiverMatches(ocr,ctx);
+  if(recvOk===false)
+    hard.push("recebedor lido (“"+ocr.receiver+"”) não confere com "+
+      (ctx.receiverName||"quem deve receber"));
+  if(ocr.dateTs){
+    var age=now()-ocr.dateTs;
+    if(age>48*3600*1000||age<-24*3600*1000)
+      warn.push("data lida: "+(ocr.dateText||fmtDate(ocr.dateTs))+" — confira se é de hoje");
+  }
+  if(ocr.valueCents==null){
+    if(hard.length)
+      return {key:"divergente",cls:"err",
+        label:"⚠️ Confira o comprovante: "+hard.join("; "),
+        detail:"Não consegui ler o valor. Se tiver certeza de que é o comprovante certo, pode enviar mesmo assim — a loja confere o Pix na conta e decide."};
+    return {key:"nao_lido",cls:"warnbox",
+      label:"🔎 Não consegui ler o valor do comprovante",
+      detail:"Confira se é o comprovante certo deste pagamento. Pode enviar mesmo assim: a loja confere o Pix na conta antes de confirmar."};
+  }
+  var parts=[fmtBRL(ocr.valueCents)];
+  if(ctx.receiverName&&(valueOk||recvOk))parts.push("para "+ctx.receiverName);
+  else if(ocr.receiver)parts.push("para "+ocr.receiver);
+  if(ocr.isPix)parts.push("comprovante Pix");
+  if(ocr.dateText)parts.push(ocr.dateText);
+  if(hard.length)
+    return {key:"divergente",cls:"err",
+      label:"⚠️ Confira o comprovante: "+hard.join("; "),
+      detail:"Li "+parts.join(" • ")+". Se estiver tudo certo, pode enviar mesmo assim — a loja confere o Pix na conta e decide."+
+        (warn.length?" Atenção: "+warn.join("; ")+".":"")};
+  return {key:"reconhecido",cls:"okbox",
+    label:"✅ Comprovante reconhecido: "+parts.join(" • "),
+    detail:(valueOk?"Valor confere com o pedido. ":"")+
+      "A loja ainda confere o Pix na conta antes de confirmar."+
+      (warn.length?" Atenção: "+warn.join("; ")+".":"")};
+}
+function proofOcrBadgeHtml(id,proof){
+  if(!proof||!proof.data)return "";
+  var v=proofVerdict(proof.ocr,proofContextFor(id));
+  if(v.key==="lendo"&&proof.ocr&&proof.ocr.progress)
+    v.label+=" "+proof.ocr.progress+"%";
+  return '<div class="'+v.cls+'" style="margin-top:12px"><strong>'+
+    esc(v.label)+"</strong><br><span class=\"small\">"+esc(v.detail)+"</span></div>";
+}
+/* selo da leitura para documento já salvo (pedido/encomenda) */
+function savedProofOcrBadgeHtml(prefix,doc,ctx){
+  var status=doc[prefix+"OcrStatus"];
+  if(!status)return "";
+  var ocr=status==="lendo"?{status:"lendo"}
+    :status==="nao_lido"?{status:"nao_lido",reason:doc[prefix+"OcrReason"]||""}
+    :{status:"lido",valueCents:doc[prefix+"OcrValueCents"]!=null?
+        doc[prefix+"OcrValueCents"]:null,
+      receiver:doc[prefix+"OcrReceiver"]||"",
+      dateText:doc[prefix+"OcrDateText"]||"",
+      dateTs:doc[prefix+"OcrDateTs"]||null,
+      isPix:!!doc[prefix+"OcrIsPix"],textLength:200,
+      normText:""};
+  var v=proofVerdict(ocr,ctx);
+  var stored=doc[prefix+"OcrVerdict"];
+  if(stored&&status==="lido"&&stored!==v.key){
+    v.key=stored;
+    v.cls=stored==="reconhecido"?"okbox":stored==="divergente"?"err":"warnbox";
+    if(stored==="divergente")
+      v.label="⚠️ Confira o comprovante: a leitura divergiu do pedido"+
+        (ocr.valueCents!=null?" (valor lido "+fmtBRL(ocr.valueCents)+")":"");
+    if(stored==="reconhecido"&&ocr.valueCents!=null)
+      v.label="✅ Comprovante reconhecido: "+fmtBRL(ocr.valueCents)+
+        (ctx&&ctx.receiverName?" para "+ctx.receiverName:"");
+  }
+  return '<div class="'+v.cls+'" style="margin-top:12px"><strong>'+
+    esc(v.label)+"</strong><br><span class=\"small\">"+esc(v.detail)+"</span></div>";
+}
+function proofOcrDocFields(prefix,proof,ctx){
+  var ocr=(proof&&proof.ocr)||{status:"lendo"};
+  var v=proofVerdict(ocr,ctx);
+  var f={};
+  f[prefix+"OcrStatus"]=v.key==="reconhecido"||v.key==="divergente"?"lido":v.key;
+  f[prefix+"OcrVerdict"]=v.key;
+  f[prefix+"OcrValueCents"]=ocr.valueCents!=null?ocr.valueCents:null;
+  f[prefix+"OcrReceiver"]=ocr.receiver||"";
+  f[prefix+"OcrDateText"]=ocr.dateText||"";
+  f[prefix+"OcrDateTs"]=ocr.dateTs||null;
+  f[prefix+"OcrIsPix"]=!!ocr.isPix;
+  f[prefix+"OcrReason"]=ocr.reason||"";
+  /* o texto lido fica só no aparelho; no pedido vão valor/recebedor/
+     data e o veredito, sem expor o conteúdo do comprovante */
+  return f;
+}
+async function ocrImageText(dataUrl,onProgress){
+  await loadScriptOnce(
+    "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+  if(typeof Tesseract==="undefined")throw new Error("ocr-indisponivel");
+  /* amplia e reforça contraste só para a leitura (a prévia não muda) */
+  var img=await new Promise(function(resolve,reject){
+    var i=new Image();i.onload=function(){resolve(i)};
+    i.onerror=reject;i.src=dataUrl});
+  var scale=Math.min(2,Math.max(1,1400/Math.max(1,img.width)));
+  var c=document.createElement("canvas");
+  c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+  try{ctx.filter="grayscale(1) contrast(1.25)"}catch(e){}
+  ctx.drawImage(img,0,0,c.width,c.height);
+  var result=await withTimeout(Tesseract.recognize(c,"por",{
+    logger:function(m){
+      if(onProgress&&m&&m.status==="recognizing text")
+        onProgress(Math.round((m.progress||0)*100));
+    }}),35000);
+  return (result&&result.data&&result.data.text)||"";
+}
+async function pdfProofText(dataUrl){
+  await loadScriptOnce(
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  if(typeof pdfjsLib==="undefined")throw new Error("pdf-indisponivel");
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  var b64=String(dataUrl).split(",")[1]||"";
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var pdf=await withTimeout(pdfjsLib.getDocument({data:bytes}).promise,15000);
+  var text="";
+  for(var p=1;p<=Math.min(3,pdf.numPages);p++){
+    var page=await pdf.getPage(p);
+    var tc=await page.getTextContent();
+    text+=tc.items.map(function(it){return it.str}).join("\n")+"\n";
+  }
+  return text;
+}
+async function startProofOcr(id){
+  var proof=stagedProofs[id];
+  if(!proof||!proof.data||proof._ocrStarted)return;
+  proof._ocrStarted=true;
+  proof.ocr={status:"lendo",progress:0};
+  refreshProofPicker(id);
+  var ctx=proofContextFor(id);
+  try{
+    var text;
+    if(proof.data.indexOf("data:application/pdf")===0){
+      text=await pdfProofText(proof.data);
+      if(!text||text.trim().length<20)
+        throw new Error("pdf-sem-texto");
+    }else{
+      var lastPct=-1;
+      text=await ocrImageText(proof.data,function(pct){
+        if(stagedProofs[id]!==proof)return;
+        if(Math.abs(pct-lastPct)>=20){
+          lastPct=pct;proof.ocr={status:"lendo",progress:pct};
+          refreshProofPicker(id);
+        }
+      });
+    }
+    if(stagedProofs[id]!==proof&&!proofDocLinks.some(function(l){
+      return l.data===proof.data}))return; /* trocou/removeu no meio */
+    proof.ocr=parseProofText(text,ctx.totalCents);
+    if(!proof.ocr.textLength)
+      proof.ocr={status:"nao_lido",
+        reason:"Não achei texto legível nessa imagem."};
+  }catch(err){
+    proof.ocr={status:"nao_lido",reason:
+      err&&err.message==="pdf-sem-texto"
+        ?"Esse PDF não tem texto para ler (parece imagem escaneada)."
+        :err&&err.message==="timeout"
+          ?"A leitura automática demorou demais neste aparelho/internet."
+          :"A leitura automática não conseguiu ler agora (internet ou formato)."};
+  }
+  if(stagedProofs[id]===proof){
+    if(id==="co-checkout-proof")persistCheckoutProof();
+    refreshProofPicker(id);
+  }
+  /* comprovante já enviado: atualiza o selo no pedido/encomenda */
+  var link=proofDocLinks.find(function(l){return l.data===proof.data});
+  if(link){
+    try{
+      var prefix=link.coll==="orders"?"pixProof":"proof";
+      var docCtx=ctx;
+      if(link.coll==="orders"){
+        var o=orderById(link.id);
+        if(o){var st=profileById(o.storeId);
+          docCtx={totalCents:o.totalCents,receiverName:o.storeName||"",
+            pixKey:st?st.pixKey||"":""}}
+      }else{
+        var d=deliveryById(link.id);
+        if(d){var cu=d.courierId?profileById(d.courierId):null;
+          docCtx={totalCents:deliveryTotalCents(d),
+            receiverName:cu?cu.name:"",pixKey:cu?cu.pixKey||"":""}}
+      }
+      await dbUpdate(link.coll,link.id,
+        proofOcrDocFields(prefix,proof,docCtx));
+    }catch(e){}
+  }
+}
+
 /* entregas já liberadas para a plataforma pagar o entregador:
    repasse da loja confirmado e taxa ainda não paga */
 function courierPayableDeliveries(){
@@ -1208,7 +1742,7 @@ function onDataChanged(){
   validateSession();
   pruneCart(true);
   checkIncomingCall();
-  checkNewCustomerOrders();
+  syncPaymentAlerts(checkNewCustomerOrders());
   checkAcceptedDeliveries();
   if(isTyping()&&!S.callId){updateBadges();return}
   render();
@@ -1919,6 +2453,13 @@ async function ensurePushToken(){
 function pushOnEnter(){ /* ao entrar/abrir logado: prepara SW e token, sem pedir permissão */
   if(pushPermission()!=="granted")return;
   registerPushSw(false).then(function(){ensurePushToken()});
+}
+/* registra o service worker sempre (sem permissão de notificação):
+   é ele que recebe o comprovante compartilhado do app do banco
+   (Web Share Target) e sustenta a instalação do app */
+function registerServiceWorkerEarly(){
+  if(!("serviceWorker" in navigator)||window.isSecureContext===false)return;
+  registerPushSw(false);
 }
 async function deletePushTokenDoc(){ /* sair do perfil: este aparelho para de receber por ele */
   try{
@@ -2699,13 +3240,13 @@ function paymentConfirmedText(o){
 }
 function checkNewCustomerOrders(){
   var m=me();
-  if(!m||S.authedId!==S.meId||m.role!=="store")return;
+  if(!m||S.authedId!==S.meId||m.role!=="store")return false;
   var pending=pendingAppOrders();
   /* chave inclui o envio do comprovante: reenvio depois de "não caiu"
      avisa de novo, como pedido novo */
   function seenKey(o){return o.id+"@"+(o.pixPaidAt||0)}
-  if(!S.seenOrderIds){ /* primeira leitura: não tocar para pedidos antigos */
-    S.seenOrderIds={};pending.forEach(function(o){S.seenOrderIds[seenKey(o)]=true});return;
+  if(!S.seenOrderIds){ /* primeira leitura: o alerta repetido assume daqui */
+    S.seenOrderIds={};pending.forEach(function(o){S.seenOrderIds[seenKey(o)]=true});return false;
   }
   var fresh=pending.filter(function(o){return !S.seenOrderIds[seenKey(o)]});
   pending.forEach(function(o){S.seenOrderIds[seenKey(o)]=true});
@@ -2723,6 +3264,81 @@ function checkNewCustomerOrders(){
         (payFirst?" — toque para conferir o comprovante e confirmar.":" — toque para ver e aceitar."),
         "vapt-pedido-"+seenKey(fresh[0]),"#/loja");
     }
+    return payFirst;
+  }
+  return false;
+}
+/* ===== alerta repetido: pagamento aguardando confirmação =====
+   A confirmação precisa ser imediata: enquanto houver pedido
+   aguardando a loja confirmar o Pix, o aviso repete a cada 15
+   segundos (som + vibração; em segundo plano, notificação local;
+   com o app fechado, o push do worker repete a cada ciclo de
+   1 minuto). Para na hora ao confirmar, ao marcar "Pagamento não
+   caiu" ou se o pedido for cancelado. */
+var PAY_ALERT_MS=15000;
+var payAlert={timer:null,ids:""};
+function awaitingPaymentOrders(){
+  return myStoreOrders().filter(function(o){
+    return orderAwaitingPayment(o)&&o.paymentStatus!=="nao_caiu"&&
+      !o.paymentConfirmedAt});
+}
+function paymentWaitingMs(o){return Math.max(0,now()-(o.pixPaidAt||o.createdAt||now()))}
+function paymentWaitingText(o){
+  var sec=Math.floor(paymentWaitingMs(o)/1000);
+  if(sec<60)return "há "+sec+" s";
+  var min=Math.floor(sec/60);
+  if(min<60)return "há "+min+" min"+(sec%60?" "+(sec%60)+" s":"");
+  return "há "+Math.floor(min/60)+" h "+(min%60)+" min";
+}
+function firePaymentAlert(list){
+  if(!list.length)return;
+  var o=list[0];
+  beepBibi();setTimeout(beepBibi,700);
+  if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
+  toast("💰 Pagamento aguardando confirmação "+paymentWaitingText(o)+"! "+
+    o.customerName+" • "+fmtBRL(o.totalCents)+
+    (list.length>1?" (+"+(list.length-1)+" pedido(s))":"")+
+    " — confirme ou toque em Pagamento não caiu. O aviso repete a cada 15 s.",9000);
+  if(document.hidden)
+    showLocalNotification("💰 Pagamento para confirmar!",
+      o.customerName+" • "+fmtBRL(o.totalCents)+" — aguardando "+
+      paymentWaitingText(o)+". Toque para conferir o comprovante e confirmar.",
+      "vapt-pedido-"+o.id,"#/loja");
+  updatePaymentWaitingDom();
+}
+function updatePaymentWaitingDom(){
+  $$("[data-pay-waiting]").forEach(function(el){
+    var o=orderById(el.getAttribute("data-pay-waiting"));
+    if(!o)return;
+    el.textContent="⏳ Aguardando confirmação "+paymentWaitingText(o);
+    el.className="chip "+(paymentWaitingMs(o)>=120000?"red":"amber");
+  });
+}
+function stopPaymentAlerts(){
+  if(payAlert.timer){clearInterval(payAlert.timer);payAlert.timer=null}
+  payAlert.ids="";
+}
+function syncPaymentAlerts(alreadyAlerted){
+  var m=me();
+  if(!m||S.authedId!==S.meId||m.role!=="store"){stopPaymentAlerts();return}
+  var list=awaitingPaymentOrders();
+  if(!list.length){stopPaymentAlerts();return}
+  var ids=list.map(function(o){return o.id+"@"+(o.pixPaidAt||0)}).join(",");
+  if(ids!==payAlert.ids){
+    payAlert.ids=ids;
+    if(!alreadyAlerted)firePaymentAlert(list);
+  }
+  if(!payAlert.timer){
+    payAlert.timer=setInterval(function(){
+      var mm=me();
+      if(!mm||S.authedId!==S.meId||mm.role!=="store"){
+        stopPaymentAlerts();return}
+      var cur=awaitingPaymentOrders();
+      if(!cur.length){stopPaymentAlerts();return}
+      payAlert.ids=cur.map(function(o){
+        return o.id+"@"+(o.pixPaidAt||0)}).join(",");
+      firePaymentAlert(cur);
+    },PAY_ALERT_MS);
   }
 }
 function orderItemsText(o){
@@ -2752,7 +3368,10 @@ function appOrderCard(o){
   var info=orderStatusInfo(o);
   var awaitingPay=orderAwaitingPayment(o);
   var waitingMin=Math.max(0,Math.floor((now()-o.createdAt)/60000));
-  var h='<div class="card'+(awaitingPay||o.status==="aguardando_loja"?" new-order":"")+'">';
+  var urgentPay=awaitingPay&&o.paymentStatus!=="nao_caiu"&&
+    paymentWaitingMs(o)>=120000;
+  var h='<div class="card'+(urgentPay?" pay-waiting-urgent":
+    (awaitingPay||o.status==="aguardando_loja"?" new-order":""))+'">';
   h+='<div class="row"><strong class="grow" style="font-size:17px">'+
      (o.orderNumber?"#"+esc(o.orderNumber)+" • ":"")+esc(o.customerName)+"</strong>"+
      '<span class="money" style="font-size:18px">'+fmtBRL(o.totalCents)+"</span></div>";
@@ -2761,6 +3380,10 @@ function appOrderCard(o){
      " • <strong>"+esc(info.label)+"</strong></div>";
   if(awaitingPay)
     h+='<div class="row wrap" style="margin-bottom:8px"><span class="chip amber">💰 Aguardando confirmação de pagamento</span>'+
+       (o.paymentStatus!=="nao_caiu"
+         ?'<span class="chip '+(paymentWaitingMs(o)>=120000?"red":"amber")+
+          '" data-pay-waiting="'+o.id+'">⏳ Aguardando confirmação '+
+          paymentWaitingText(o)+"</span>":"")+
        (o.paymentStatus==="nao_caiu"?'<span class="chip red">Você marcou: pagamento não caiu</span>':"")+"</div>";
   h+='<div class="kv"><span class="k">Itens</span><span class="v">'+
      esc(orderItemsText(o)).replace(/\n/g,"<br>")+"</span></div>"+
@@ -2777,6 +3400,9 @@ function appOrderCard(o){
          :o.pixProofData?"🧾 comprovante enviado"+(o.pixPaidAt?" em "+fmtDate(o.pixPaidAt):"")
          :"⏳ sem comprovante ainda")+"</span></div>";
   if(o.pixProofData&&isSafeProofData(o.pixProofData)){
+    h+=savedProofOcrBadgeHtml("pixProof",o,
+      {totalCents:o.totalCents,receiverName:o.storeName||"",
+       pixKey:(profileById(o.storeId)||{}).pixKey||""});
     h+=o.pixProofData.indexOf("data:image/")===0
       ?'<img class="proof-img mt" src="'+esc(o.pixProofData)+'" alt="Comprovante Pix do cliente" data-action="proof-zoom" title="Toque para ampliar">'+
        '<p class="hint center">Comprovante do cliente — toque na imagem para ampliar.</p>'
@@ -2785,7 +3411,11 @@ function appOrderCard(o){
   if(awaitingPay){
     h+='<div class="pay-instructions"><strong>Para o lojista:</strong> confira se o Pix de '+
        fmtBRL(o.totalCents)+' caiu na sua conta e toque em <strong>Confirmar pagamento</strong>. '+
-       'Só então o pedido entra no preparo e o entregador é chamado. '+
+       'O selo de leitura acima do comprovante ajuda (valor confere, divergente ou não lido), '+
+       'mas <strong>não prova o pagamento</strong> — quem confirma é o Pix na sua conta. '+
+       'Divergência em vermelho: confira com atenção antes de confirmar. '+
+       '<strong>O aviso sonoro repete a cada 15 segundos</strong> até você confirmar ou tocar em '+
+       '<strong>Pagamento não caiu</strong> — com o app fechado, o aviso push repete a cada minuto. '+
        'Se não caiu, toque em <strong>Pagamento não caiu</strong> que o cliente é avisado para conferir e reenviar o comprovante.</div>';
     if(o.paymentStatus==="nao_caiu"&&o.paymentRejectedAt)
       h+='<div class="warnbox">Você marcou que o pagamento não caiu em '+fmtDate(o.paymentRejectedAt)+
@@ -2829,7 +3459,8 @@ function viewPedidosApp(){
   var fim=orders.filter(function(o){
     var i=orderStatusInfo(o);return i.step===3||i.step===-1}).slice(0,15);
   var h="<h1>Pedidos do app</h1>"+
-    '<p class="small mb">O cliente paga primeiro e envia o comprovante. Você confere se o Pix caiu, '+
+    '<p class="small mb">O cliente paga primeiro e envia o comprovante (o app lê e confere o valor, '+
+    'mas o selo não prova o pagamento). Você confere se o Pix caiu na conta, '+
     'confirma aqui e só então o pedido entra no preparo e o entregador é chamado.</p>';
   if(!orders.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
@@ -3137,6 +3768,11 @@ function viewCustLojas(){
      "<p>Escolha uma loja da cidade, monte o pedido e receba em casa.</p></div>"+
      '<img src="'+LOGO+'" alt=""></div>';
   h+=custTabsHtml("lojas");
+  restoreCheckoutProof();
+  var sharedWaiting=getStagedProof("co-checkout-proof");
+  if(sharedWaiting&&sharedWaiting.shared&&cartCount()===0)
+    h+='<div class="okbox">🧾 <strong>Comprovante guardado</strong> — recebido do compartilhamento do banco. '+
+       'Monte seu pedido: ele já entra anexado na tela de pagamento, com a leitura conferida.</div>';
   h+='<button class="btn amber big mb" data-action="share-app">📤 Compartilhar o app — chame seus amigos</button>';
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
   if(activeOrder){
@@ -3253,8 +3889,12 @@ function viewCustCheckout(){
   pruneCart(false);
   restoreCheckoutProof();
   var stagedCk=stagedProofs["co-checkout-proof"];
-  if(stagedCk&&stagedCk.storeId&&stagedCk.storeId!==S.custStoreId)
-    clearStagedProof("co-checkout-proof");
+  if(stagedCk&&stagedCk.storeId&&stagedCk.storeId!==S.custStoreId){
+    if(stagedCk.shared&&stagedCk.totalCents==null){
+      /* comprovante compartilhado aguardando pedido: entra neste */
+      stagedCk.storeId=S.custStoreId;persistCheckoutProof();
+    }else clearStagedProof("co-checkout-proof");
+  }
   var store=profileById(S.custStoreId);
   var cust=customerData();
   var lines=cartLines();
@@ -3303,8 +3943,11 @@ function viewCustCheckout(){
     (store.pixKey
       ?'<div class="pay-instructions"><ol>'+
        '<li>Copie a chave Pix da loja e pague o <strong>total</strong> no seu banco.</li>'+
-       '<li>Volte aqui e anexe o comprovante (foto, print ou PDF).</li>'+
-       '<li>Toque em <strong>Enviar pedido</strong>: a loja confirma o pagamento e seu pedido é liberado.</li>'+
+       '<li>Banco não deixa tirar print? <strong>Baixe o comprovante</strong> no banco e anexe da galeria — '+
+       'ou, com o Vapt-vupt <strong>instalado na tela inicial</strong>, no banco toque em '+
+       '<strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai direto neste pedido.</li>'+
+       '<li>O app <strong>lê o comprovante e confere o valor</strong>: confira o selo de leitura, '+
+       'toque em <strong>Enviar pedido</strong> e a loja confirma o Pix na conta para liberar.</li>'+
        "</ol></div>"+
        '<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
        '<div class="pay-total" id="co-pay-total">—</div>'+
@@ -3353,6 +3996,7 @@ function updateCheckoutTotals(){
     if(hint)hint.textContent=proofOk
       ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confirma o pagamento e libera seu pedido."
       :"O botão libera depois que você anexar o comprovante do Pix.";
+    refreshProofPicker("co-checkout-proof",true);
   }else if(custFee.calculating){
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
@@ -3477,8 +4121,11 @@ async function submitCustomerOrder(){
     paymentRejectedAt:0,paymentRejectedBy:"",
     prepMinutes:0,orderNumber:null
   };
+  Object.assign(data,proofOcrDocFields("pixProof",proof,
+    {totalCents:totalCents,receiverName:store.name,pixKey:store.pixKey||""}));
   try{
     var id=await dbAdd("orders",data);
+    linkProofDoc("orders",id,proof.data);
     saveCustomerData({name:name,phone:fmtPhone(phone),address:address,bairro:bairro,
       reference:data.reference,locationUrl:data.locationUrl,lat:data.lat,lng:data.lng,notes:""});
     var ids=myOrderIds();ids.unshift(id);lsSet("vv_my_orders",ids.slice(0,30));
@@ -3552,8 +4199,9 @@ function viewCustAcompanhar(){
     }else{
       h+='<div class="pay-instructions"><ol>'+
          '<li>Copie a chave Pix da loja e pague o total no seu banco.</li>'+
-         '<li>Volte aqui e anexe o comprovante.</li>'+
-         '<li>A loja confirma e seu pedido é liberado.</li></ol></div>';
+         '<li>Banco não deixa print? Baixe o comprovante e anexe da galeria — ou, com o app instalado, '+
+         'no banco toque <strong>Compartilhar comprovante → Vapt-vupt</strong>.</li>'+
+         '<li>O app lê e confere o comprovante; a loja confirma o Pix na conta e seu pedido é liberado.</li></ol></div>';
     }
     if(!o.paymentConfirmedAt&&store&&store.pixKey){
       h+='<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
@@ -3569,6 +4217,9 @@ function viewCustAcompanhar(){
         ?'<img class="proof-img mt" src="'+esc(o.pixProofData)+'" alt="Seu comprovante Pix" data-action="proof-zoom" title="Toque para ampliar">'+
          '<p class="hint center">Seu comprovante — toque para ampliar.</p>'
         :'<a class="btn dark mt" download="'+esc(o.pixProofName||"comprovante.pdf")+'" href="'+esc(o.pixProofData)+'">Baixar seu comprovante (PDF)</a>';
+      h+=savedProofOcrBadgeHtml("pixProof",o,
+        {totalCents:o.totalCents,receiverName:o.storeName||"",
+         pixKey:store?store.pixKey||"":""});
     }
     if(info.step<3&&!o.paymentConfirmedAt){
       h+=proofPickerHtml("co-proof",
@@ -3935,7 +4586,8 @@ function viewCustEncomendaTrack(){
       h+='<div class="pay-instructions"><ol>'+
          '<li>Assim que um entregador aceitar, a chave Pix dele aparece aqui.</li>'+
          '<li>Pague <strong>'+fmtBRL(total)+'</strong> direto para ele no seu banco.</li>'+
-         '<li>Volte aqui e anexe o comprovante: ele confirma o recebimento no app.</li></ol></div>';
+         '<li>Banco não deixa print? Baixe o comprovante e anexe da galeria — ou, com o app instalado, '+
+         'compartilhe do banco direto para o Vapt-vupt. O app lê e confere o valor; ele confirma o recebimento.</li></ol></div>';
     }else{
       h+='<p class="small">Pague <strong>'+fmtBRL(total)+"</strong> direto ao entregador "+
          "<strong>"+esc(courier.name)+"</strong> e anexe o comprovante:</p>";
@@ -4598,6 +5250,10 @@ function openDeliverySheet(id){
          '<p class="small">Quem envia pagou <strong>'+fmtBRL(deliveryTotalCents(d))+
          '</strong> no seu Pix e anexou o comprovante. Confira se o dinheiro caiu na sua conta: '+
          'confirmando, o pagamento fecha no app. Se não caiu, marque abaixo que quem envia é avisado para reenviar.</p>'+
+         savedProofOcrBadgeHtml("proof",d,
+           {totalCents:deliveryTotalCents(d),
+            receiverName:d.courierId?(profileById(d.courierId)||{}).name||"":"",
+            pixKey:d.courierId?(profileById(d.courierId)||{}).pixKey||"":""})+
          (isSafeProofData(d.proofData)&&d.proofData.indexOf("data:image/")===0
            ?'<img class="proof-img" src="'+esc(d.proofData)+'" alt="Comprovante Pix de quem enviou" data-action="proof-zoom" title="Toque para ampliar">'
            :'<a class="btn dark" download="'+esc(d.proofName||"comprovante.pdf")+'" href="'+esc(d.proofData)+'">Baixar comprovante (PDF)</a>')+
@@ -4622,6 +5278,9 @@ function openDeliverySheet(id){
       h+='<div class="warnbox">🧾 Pedido do app do cliente — pagamento Pix ainda <strong>não comprovado</strong> (sem comprovante anexado). Confira com a loja antes de cobrar qualquer valor.</div>';
     if((isStore||S.adminAuthed)&&appOrder&&appOrder.pixProofData&&isSafeProofData(appOrder.pixProofData)){
       h+='<div class="card"><h3>Comprovante Pix do cliente</h3>'+
+         savedProofOcrBadgeHtml("pixProof",appOrder,
+           {totalCents:appOrder.totalCents,receiverName:appOrder.storeName||"",
+            pixKey:(profileById(appOrder.storeId)||{}).pixKey||""})+
          (appOrder.pixProofData.indexOf("data:image/")===0
            ?'<img class="proof-img" src="'+esc(appOrder.pixProofData)+'" alt="Comprovante Pix do cliente" data-action="proof-zoom" title="Toque para ampliar">'
            :'<a class="btn dark" download="'+esc(appOrder.pixProofName||"comprovante.pdf")+'" href="'+esc(appOrder.pixProofData)+'">Baixar comprovante (PDF)</a>')+
@@ -4726,27 +5385,114 @@ function isSafeProofData(v){
   return typeof v==="string"&&
     /^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,[A-Za-z0-9+/=\s]+$/.test(v);
 }
-function fileToProof(file,maxDim){
+/* Lê qualquer comprovante que o cliente selecionar: foto/print da
+   galeria (jpg/png/webp/gif/heic quando o navegador converte), foto da
+   câmera, PDF baixado do banco ou arquivo compartilhado — inclusive
+   quando o Android entrega o arquivo sem tipo (type vazio), caso em
+   que o formato é reconhecido pelo conteúdo/extensão.
+   Imagem é redimensionada/comprimida em etapas até caber no envio,
+   sem rejeitar foto grande de primeira. Erro sempre explica o motivo
+   e o que fazer. */
+function proofFileKind(file){
+  var type=String(file.type||"").toLowerCase();
+  var name=String(file.name||"").toLowerCase();
+  if(type==="application/pdf"||/\.pdf$/.test(name))return "pdf";
+  if(type.indexOf("image/")===0)return "image";
+  if(/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/.test(name))return "image";
+  return "";
+}
+async function fileStartsWithPdf(file){
+  try{
+    var buf=await file.slice(0,5).arrayBuffer();
+    var t=new TextDecoder().decode(buf);
+    return t.indexOf("%PDF-")===0;
+  }catch(e){return false}
+}
+function readFileAsDataUrl(file){
   return new Promise(function(resolve,reject){
-    if(!file){resolve({data:"",name:""});return}
-    if(file.type==="application/pdf"){
-      if(file.size>850000){reject(new Error("PDF muito grande para a nuvem gratuita (máx. ~850 KB). Mande uma foto/print do comprovante."));return}
-      var r=new FileReader();
-      r.onload=function(){resolve({data:r.result,name:file.name})};
-      r.onerror=reject;r.readAsDataURL(file);return;
-    }
+    var r=new FileReader();
+    r.onload=function(){resolve(r.result)};
+    r.onerror=function(){reject(new Error(
+      "Não consegui ler esse arquivo. Tente anexar de novo da galeria ou de Arquivo ou PDF."))};
+    r.readAsDataURL(file);
+  });
+}
+async function decodeProofImage(file){
+  /* createImageBitmap respeita a orientação da foto (EXIF) e converte
+     formatos que o navegador suporta (inclusive HEIC onde houver suporte) */
+  if(window.createImageBitmap){
+    try{return await createImageBitmap(file,{imageOrientation:"from-image"})}
+    catch(e){try{return await createImageBitmap(file)}catch(e2){}}
+  }
+  return new Promise(function(resolve,reject){
     var img=new Image();var url=URL.createObjectURL(file);
-    img.onload=function(){
-      var scale=Math.min(1,(maxDim||1100)/Math.max(img.width,img.height));
-      var c=document.createElement("canvas");
-      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);
-      resolve({data:c.toDataURL("image/jpeg",0.72),name:file.name});
-    };
-    img.onerror=function(){reject(new Error("Não consegui ler essa imagem."))};
+    img.onload=function(){URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode"))};
     img.src=url;
   });
+}
+async function fileToProof(file,maxDim){
+  if(!file||!file.size)
+    throw new Error("Esse arquivo veio vazio. Selecione o comprovante de novo da galeria ou de Arquivo ou PDF.");
+  var kind=proofFileKind(file);
+  if(kind!=="pdf"&&await fileStartsWithPdf(file))kind="pdf";
+  if(kind==="pdf"){
+    if(file.size>850000){
+      var mb=(file.size/1048576).toFixed(1).replace(".",",");
+      throw new Error("Esse PDF tem "+mb+" MB e o limite é ~850 KB. "+
+        "No app do banco, baixe/compartilhe o comprovante como imagem, "+
+        "ou tire uma foto da tela dele e anexe da galeria.");
+    }
+    var data=await readFileAsDataUrl(file);
+    /* arquivo sem tipo: garante o tipo PDF no dado guardado */
+    data=String(data).replace(/^data:[^;,]*;base64,/,"data:application/pdf;base64,");
+    return {data:data,name:file.name||"comprovante.pdf"};
+  }
+  if(kind!=="image"){
+    throw new Error("Não reconheci esse arquivo como comprovante"+
+      (file.name?" ("+file.name+")":"")+
+      ". Envie a imagem da galeria, uma foto da tela ou o PDF baixado do banco.");
+  }
+  var src;
+  try{src=await decodeProofImage(file)}
+  catch(e){
+    var heic=/heic|heif/i.test(String(file.type||"")+" "+String(file.name||""));
+    throw new Error(heic
+      ?"Essa foto está em HEIC e este navegador não converte esse formato. "+
+       "No banco, baixe/compartilhe o comprovante como imagem JPG ou PDF, "+
+       "ou tire uma foto da tela e anexe da galeria."
+      :"Não consegui abrir essa imagem. Tente outra foto da galeria, "+
+       "tirar foto da tela do comprovante ou enviar o PDF do banco.");
+  }
+  var w=src.width||src.naturalWidth||0,h=src.height||src.naturalHeight||0;
+  if(!w||!h){
+    if(src.close)src.close();
+    throw new Error("Não consegui abrir essa imagem. Tente outra foto da galeria ou o PDF do banco.");
+  }
+  /* comprime em etapas: começa legível e só reduz se ainda não couber */
+  var dims=[maxDim||1100,900,760,620,500];
+  var qualities=[0.78,0.68,0.58,0.48];
+  var best="";
+  for(var di=0;di<dims.length&&!best;di++){
+    var scale=Math.min(1,dims[di]/Math.max(w,h));
+    var c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*scale));
+    c.height=Math.max(1,Math.round(h*scale));
+    var ctx=c.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(src,0,0,c.width,c.height);
+    for(var qi=0;qi<qualities.length;qi++){
+      var out=c.toDataURL("image/jpeg",qualities[qi]);
+      if(out&&out.indexOf("data:image/jpeg")===0&&out.length<=880000){
+        best=out;break;
+      }
+    }
+  }
+  if(src.close)src.close();
+  if(!best)
+    throw new Error("Essa imagem é grande demais para enviar. "+
+      "Tire uma foto da tela do comprovante (mais leve) e anexe da galeria.");
+  return {data:best,name:file.name||"comprovante.jpg"};
 }
 
 /* ================= finanças ================= */
@@ -5099,7 +5845,7 @@ function viewSuporte(){
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na tela inicial da loja ou do entregador, toque em “Ativar avisos” e permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
      "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador, anexa o comprovante no app e o entregador confirma o recebimento (ou marca que não caiu, e quem envia reenvia) — por isso encomenda não entra no acerto das lojas.</span></p>"+
-     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>O cliente paga primeiro: no fechamento do pedido ele copia a chave Pix da loja, paga produtos + entrega no banco dele, anexa o comprovante (foto, câmera, PDF ou colar a imagem) e só então envia o pedido. O pedido aparece em “Pedidos” na tela da loja, em destaque e com som de aviso, aguardando confirmação de pagamento. O lojista confere se o Pix caiu e toca em “Confirmar pagamento”: a confirmação fica registrada com data e hora, o pedido é liberado para o preparo e o entregador é chamado sozinho. Se o pagamento não caiu, o lojista toca em “Pagamento não caiu” e o cliente é avisado para conferir e reenviar o comprovante — sem preparo e sem entregador até confirmar. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p>"+
+     "<p><strong>Como funcionam os pedidos do app do cliente?</strong><br><span class='small'>O cliente paga primeiro: no fechamento do pedido ele copia a chave Pix da loja, paga produtos + entrega no banco dele, anexa o comprovante da galeria (banco não deixa print: ele baixa o comprovante no banco, ou compartilha direto do banco para o Vapt-vupt com o app instalado na tela inicial; também dá para tirar foto, enviar o PDF ou colar a imagem). O app lê o comprovante no aparelho e confere valor, recebedor e data, mostrando o selo de leitura para cliente e loja — divergência aparece em vermelho, mas o selo não prova o pagamento. Só então ele envia o pedido. O pedido aparece em “Pedidos” na tela da loja, em destaque e com som de aviso, aguardando confirmação de pagamento. O lojista confere se o Pix caiu na conta e toca em “Confirmar pagamento”: a confirmação fica registrada com data e hora, o pedido é liberado para o preparo e o entregador é chamado sozinho. Se o pagamento não caiu, o lojista toca em “Pagamento não caiu” e o cliente é avisado para conferir e reenviar o comprovante — sem preparo e sem entregador até confirmar. Depois, a loja repassa as taxas dos entregadores + a taxa da plataforma no Acerto, e a plataforma paga os entregadores.</span></p>"+
      "<p><strong>E quando o cliente paga em dinheiro ao entregador?</strong><br><span class='small'>Na chamada manual, a loja marca “Dinheiro ao entregador”. Ao fechar a entrega, o entregador escolhe no app uma de duas opções: deixar o dinheiro na loja (fica pendente até a loja confirmar o recebimento com um toque) ou descontar do saldo dele (a parte da loja é abatida automaticamente do saldo a receber e do repasse da loja no acerto). Nada é contado duas vezes e a escolha fica registrada em cada entrega.</span></p></div>";
   return h;
 }
@@ -5221,6 +5967,9 @@ function viewAdminPainel(){
               '<div class="small">'+fmtDate(o.createdAt)+" • "+
               (o.paymentStatus==="nao_caiu"?"loja marcou que não caiu — aguardando reenvio"
                 :"comprovante enviado, aguardando a loja confirmar")+"</div>"+
+              savedProofOcrBadgeHtml("pixProof",o,
+                {totalCents:o.totalCents,receiverName:o.storeName||"",
+                 pixKey:(profileById(o.storeId)||{}).pixKey||""})+
               proofHtml(o.pixProofData,o.pixProofName,"comprovante Pix do cliente")+"</div>";
           }).join("");
       if(cashPend.length||deductionPend>0)
@@ -6228,6 +6977,8 @@ async function doActionInner(action,el){
             '<strong>“Adicionar à Tela de Início”</strong>.</p></div>'+
             '<p class="small">Se você abriu o Vapt-vupt dentro de outro aplicativo, abra o link no <strong>Chrome</strong> (Android) ou no <strong>Safari</strong> (iPhone) primeiro — é de lá que o ícone sai com a logo do Vapt-vupt.</p>'+
             '<p class="small">Depois é só abrir pelo ícone do Vapt-vupt na tela inicial: ele abre em tela cheia, como aplicativo.</p>'+
+            '<p class="small">Instalado, ele também aparece no <strong>Compartilhar</strong> do app do banco: '+
+            'ao pagar um Pix, toque em <strong>Compartilhar comprovante → Vapt-vupt</strong> e o comprovante cai direto no pedido.</p>'+
             '<button class="btn red big mt" data-action="close-sheet">Entendi</button>');
         }
         break}
@@ -6306,6 +7057,8 @@ async function doActionInner(action,el){
         toast("Comprovante removido.");break;
       case "proof-paste": {
         var target=el.getAttribute("data-target");
+        var pickerEl=document.querySelector('[data-proof-picker="'+target+'"]');
+        var pasteMode=pickerEl?pickerEl.getAttribute("data-proof-mode"):"";
         var pasted=false;
         try{
           if(navigator.clipboard&&navigator.clipboard.read){
@@ -6315,15 +7068,22 @@ async function doActionInner(action,el){
               for(var pj=0;pj<types.length;pj++){
                 if(types[pj].indexOf("image/")===0){
                   var blob=await items[pi].getType(types[pj]);
-                  await stageProofFile(target,new File([blob],"comprovante-colado.png",{type:types[pj]}));
+                  await handleProofFile(target,
+                    new File([blob],"comprovante-colado.png",{type:types[pj]}),
+                    pasteMode,true);
                   pasted=true;break;
                 }
               }
             }
           }
-        }catch(e){}
-        if(pasted)toast("Imagem colada como comprovante. ✅");
-        else toast("Não achei imagem copiada. Copie o print do comprovante e toque em Colar imagem de novo, ou envie pela galeria/câmera.",6000);
+        }catch(e){
+          if(proofErrors[target]){scrollProofIntoView(target);pasted=true}
+        }
+        if(!pasted){
+          setProofError(target,"Não achei imagem copiada. Copie a imagem do comprovante e toque em Colar imagem de novo — ou anexe da galeria, tire foto ou envie o PDF do banco.");
+          scrollProofIntoView(target);
+          toast("Não achei imagem copiada. Anexe da galeria ou envie o PDF do banco.",6000);
+        }
         break}
       case "open-delivery": openDeliverySheet(id);break;
       case "close-sheet": closeSheet();break;
@@ -6756,6 +7516,20 @@ async function doActionInner(action,el){
       case "confirm-payment": {
         var ocp=orderById(id);if(!ocp)break;
         if(!orderAwaitingPayment(ocp)){toast("Este pedido já foi respondido.");render();break}
+        if(ocp.pixProofOcrVerdict==="divergente"){
+          var vcp=proofVerdict(
+            {status:"lido",valueCents:ocp.pixProofOcrValueCents,
+             receiver:ocp.pixProofOcrReceiver||"",
+             dateText:ocp.pixProofOcrDateText||"",dateTs:ocp.pixProofOcrDateTs||null,
+             isPix:!!ocp.pixProofOcrIsPix,textLength:200,
+             normText:""},
+            {totalCents:ocp.totalCents,receiverName:ocp.storeName||"",
+             pixKey:(profileById(ocp.storeId)||{}).pixKey||""});
+          if(!(await confirmBox("⚠️ A leitura do comprovante divergiu: "+
+            vcp.label.replace(/^⚠️ Confira o comprovante: /,"")+
+            ".\n\nConfira se o Pix de "+fmtBRL(ocp.totalCents)+
+            " caiu na sua conta. Confirmar o pagamento mesmo assim?")))break;
+        }
         var prepElCp=document.getElementById("prep-"+id);
         var prepCp=prepElCp?clampPrep(prepElCp.value||"20"):20;
         var delIdCp=await createDeliveryFromOrder(ocp,prepCp);
@@ -6827,11 +7601,15 @@ async function doActionInner(action,el){
         S.cart.items[id]=cartQty(id)+1;
         S.cart.prices[id]=pAdd.priceCents;
         saveCart();render();break}
-      case "cart-clear":
+      case "cart-clear": {
         S.cart={storeId:null,items:{},prices:{}};saveCart();
-        clearStagedProof("co-checkout-proof");
+        var sharedCk=getStagedProof("co-checkout-proof");
+        if(sharedCk&&sharedCk.shared){
+          sharedCk.storeId=null;sharedCk.totalCents=null;
+          persistCheckoutProof();
+        }else clearStagedProof("co-checkout-proof");
         if(S.custView==="checkout")S.custView="loja";
-        render();toast("Carrinho limpo.");break;
+        render();toast("Carrinho limpo.");break}
       case "cart-dec": {
         var q=cartQty(id)-1;
         if(q<=0)delete S.cart.items[id];else S.cart.items[id]=q;
@@ -7155,9 +7933,57 @@ function afterRender(){
     }else S.custHighlightId=null;
   }
 }
-/* comprovante fácil: um handler só para todos os seletores de arquivo.
-   Modo "auto-order"/"auto-encomenda" envia na hora para a loja/entregador;
-   os demais guardam a prévia até a ação que fecha o pagamento. */
+/* comprovante fácil: um handler só para todos os seletores de arquivo
+   (galeria, câmera e arquivo/PDF). Modo "auto-order"/"auto-encomenda"
+   envia na hora para a loja/entregador; os demais guardam a prévia até
+   a ação que fecha o pagamento. Sucesso e erro aparecem na tela, na
+   prévia/status do seletor — nunca em silêncio. */
+function scrollProofIntoView(id){
+  setTimeout(function(){
+    var el=document.getElementById(id+"-preview")||
+           document.querySelector('[data-proof-picker="'+id+'"]');
+    if(el&&el.scrollIntoView)el.scrollIntoView({block:"center"});
+  },80);
+}
+async function handleProofFile(id,file,mode,viaPaste){
+  var proof=await stageProofFile(id,file);
+  try{
+    if(mode==="auto-order"&&S.custOrderId){
+      linkProofDoc("orders",S.custOrderId,proof.data);
+      await dbUpdate("orders",S.custOrderId,Object.assign(
+        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
+         paymentStatus:"aguardando_confirmacao"},
+        proofOcrDocFields("pixProof",proof,proofContextFor(id))));
+      clearStagedProof(id);
+      render();
+      toast("Comprovante enviado! ✅ Aguardando a loja confirmar o pagamento. 💰",6500);
+    }else if(mode==="auto-encomenda"&&S.custDeliveryId){
+      linkProofDoc("deliveries",S.custDeliveryId,proof.data);
+      await dbUpdate("deliveries",S.custDeliveryId,Object.assign(
+        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
+         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0},
+        proofOcrDocFields("proof",proof,proofContextFor(id))));
+      clearStagedProof(id);
+      render();
+      toast("Comprovante enviado! ✅ Aguardando o entregador confirmar o recebimento. 💰",6500);
+    }else{
+      refreshProofPicker(id);
+      scrollProofIntoView(id);
+      var btn=document.getElementById("co-submit");
+      if(id==="co-checkout-proof"&&btn&&!btn.disabled)
+        toast("Comprovante anexado ✓ Botão Enviar pedido liberado — confira a prévia e toque nele.",6500);
+      else
+        toast((viaPaste?"Imagem colada":"Comprovante anexado")+
+          " ✓ Confira a prévia na tela e continue.",5500);
+    }
+  }catch(err){
+    /* comprovante ficou anexado na prévia; só o envio falhou */
+    setProofError(id,"Comprovante anexado, mas não consegui enviar agora "+
+      "(internet fraca?). Confira a conexão e toque em Trocar para selecionar e enviar de novo.");
+    scrollProofIntoView(id);
+    toast("Comprovante anexado, mas o envio falhou. Confira a internet e tente de novo.",6500);
+  }
+}
 document.addEventListener("change",async function(e){
   var input=e.target;
   if(!input||!input.getAttribute||!input.getAttribute("data-proof-input"))return;
@@ -7169,27 +7995,15 @@ document.addEventListener("change",async function(e){
   var mode=picker?picker.getAttribute("data-proof-mode"):"";
   try{
     toast("Preparando o comprovante…",2500);
-    var proof=await stageProofFile(id,file);
-    if(mode==="auto-order"&&S.custOrderId){
-      await dbUpdate("orders",S.custOrderId,
-        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
-         paymentStatus:"aguardando_confirmacao"});
-      clearStagedProof(id);
-      render();
-      toast("Comprovante enviado! Aguardando a loja confirmar o pagamento. 💰",6000);
-    }else if(mode==="auto-encomenda"&&S.custDeliveryId){
-      await dbUpdate("deliveries",S.custDeliveryId,
-        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
-         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0});
-      clearStagedProof(id);
-      render();
-      toast("Comprovante enviado! Aguardando o entregador confirmar o recebimento. 💰",6000);
-    }else{
-      toast("Comprovante anexado. ✅ Confira a prévia e continue.");
-    }
-  }catch(err){toast(err.message||"Não consegui ler esse comprovante. Tente uma foto/print.",5600)}
+    await handleProofFile(id,file,mode,false);
+  }catch(err){
+    /* stageProofFile já deixou o motivo na tela, no seletor */
+    scrollProofIntoView(id);
+    toast((err&&err.message)||
+      "Não consegui ler esse comprovante. Tente a foto da galeria ou o PDF do banco.",7000);
+  }
 });
-/* colar imagem copiada (print do banco) direto na tela com comprovante */
+/* colar imagem copiada direto na tela com comprovante */
 document.addEventListener("paste",async function(e){
   var items=(e.clipboardData&&e.clipboardData.items)||[];
   var imageItem=null;
@@ -7206,21 +8020,11 @@ document.addEventListener("paste",async function(e){
   try{
     var file=imageItem.getAsFile();
     if(!file)return;
-    var proof=await stageProofFile(id,file);
-    if(mode==="auto-order"&&S.custOrderId){
-      await dbUpdate("orders",S.custOrderId,
-        {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
-         paymentStatus:"aguardando_confirmacao"});
-      clearStagedProof(id);render();
-      toast("Comprovante colado e enviado! Aguardando a loja confirmar. 💰",6000);
-    }else if(mode==="auto-encomenda"&&S.custDeliveryId){
-      await dbUpdate("deliveries",S.custDeliveryId,
-        {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
-         paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0});
-      clearStagedProof(id);render();
-      toast("Comprovante colado e enviado! Aguardando o entregador confirmar. 💰",6000);
-    }else toast("Imagem colada como comprovante. ✅");
-  }catch(err){toast(err.message||"Não consegui colar essa imagem.",5600)}
+    await handleProofFile(id,file,mode,true);
+  }catch(err){
+    scrollProofIntoView(id);
+    toast((err&&err.message)||"Não consegui colar essa imagem.",6500);
+  }
 });
 document.addEventListener("click",function(e){
   unlockAudio();
@@ -7992,6 +8796,7 @@ function navBootRestore(){
 
 /* ================= início ================= */
 async function boot(){
+  registerServiceWorkerEarly();
   render();
   setTimeout(hideSplash,3500);
   var cfg=savedConfig();
@@ -8003,6 +8808,7 @@ async function boot(){
     await startCloudMode(cfg);
     navBootRestore();
     hideSplash();startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
+    checkSharedProof(); /* comprovante compartilhado do banco cai no pedido */
   }catch(e){
     if(!S.connError)S.connError=cloudErrorMessage(e);
     S.mode="cloud";S.connected=false;S.screen="welcome";S.loading=false;render();hideSplash();
