@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
+<script>(function(){try{var t=localStorage.getItem("vv_theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
 <meta name="theme-color" content="#FC0D1A" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -136,7 +137,7 @@ nav.tabs .nb{position:absolute;top:6px;right:calc(50% - 24px);background:var(--y
   border-bottom:1px solid rgba(240,226,214,.8);user-select:none;-webkit-user-select:none}
 .topbar img{width:40px;height:auto;flex:none}
 .topbar .t{font-weight:900;font-size:19px;letter-spacing:-.01em;line-height:1.15}
-.topbar .s{font-size:13px;color:var(--muted);font-weight:600}
+.topbar .s{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .money{font-variant-numeric:tabular-nums;font-weight:800}
 .big-money{font-size:34px;font-weight:900;letter-spacing:-.02em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
@@ -473,87 +474,87 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .cmap-top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
   display:flex;align-items:flex-start;gap:10px;pointer-events:none}
 .cmap-top>*{pointer-events:auto}
-.cmap-menu{flex:none;width:58px;height:58px;border:0;border-radius:19px;background:#fff;color:var(--ink);
-  font-size:27px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+.cmap-menu{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);
+  font-size:23px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cmap-menu:active{transform:scale(.94)}
-.cmap-earnings{flex:1;min-width:0;min-height:58px;border:0;border-radius:999px;background:var(--ink);color:#fff;
-  display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 18px;
+.cmap-earnings{flex:1;min-width:0;min-height:48px;border:0;border-radius:999px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:9px;padding:5px 16px;
   box-shadow:0 6px 20px rgba(28,25,23,.32)}
 .cmap-earnings:active{transform:scale(.98)}
-.cmap-earnings img{width:34px;height:34px;object-fit:contain;flex:none}
+.cmap-earnings img{width:28px;height:28px;object-fit:contain;flex:none}
 .cmap-earnings .e-l{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
   text-transform:uppercase;color:var(--yellow);line-height:1.1;text-align:left}
-.cmap-earnings .e-v{display:block;font-size:27px;font-weight:900;letter-spacing:-.01em;line-height:1.05;
+.cmap-earnings .e-v{display:block;font-size:23px;font-weight:900;letter-spacing:-.01em;line-height:1.05;
   font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
-.cmap-earnings .e-chev{font-size:22px;font-weight:900;color:#CFC6B8;flex:none}
-.cmap-conn{position:absolute;top:calc(82px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
+.cmap-earnings .e-chev{font-size:19px;font-weight:900;color:#CFC6B8;flex:none}
+.cmap-conn{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
   margin:0;box-shadow:0 5px 16px rgba(28,25,23,.2)}
-.cmap-fabs{position:absolute;right:14px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
-  bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cmap-fab{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:25px;
+.cmap-fabs{position:absolute;right:12px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cmap-fab{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:21px;
   display:flex;align-items:center;justify-content:center;position:relative;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cmap-fab:active{transform:scale(.94)}
-.cmap-fab.sos{width:auto;border-radius:999px;padding:0 18px;color:var(--red-dark);
-  font-size:18px;font-weight:900;letter-spacing:.02em}
-.cmap-dot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;
+.cmap-fab.sos{width:auto;border-radius:999px;padding:0 15px;color:var(--red-dark);
+  font-size:16px;font-weight:900;letter-spacing:.02em}
+.cmap-dot{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;
   background:var(--red);border:3px solid #fff}
 /* gaveta: puxador discreto na borda esquerda, com contador — os
    pedidos aguardando decisão moram atrás dele, sem poluir o mapa */
 .cmap-gaveta{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:20;
   border:0;border-radius:0 16px 16px 0;background:rgba(28,25,23,.92);color:#fff;
-  padding:14px 7px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:11px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;
   box-shadow:4px 4px 16px rgba(28,25,23,.35)}
 .cmap-gaveta:active{transform:translateY(-50%) scale(.95)}
-.cmap-gaveta .g-ic{font-size:21px;line-height:1}
+.cmap-gaveta .g-ic{font-size:18px;line-height:1}
 .cmap-gaveta .g-l{writing-mode:vertical-rl;font-size:11px;font-weight:900;
   letter-spacing:.22em;text-transform:uppercase;color:#E8DFD2}
-.cmap-gaveta .g-n{min-width:24px;height:24px;border-radius:999px;background:#4A423A;color:#fff;
+.cmap-gaveta .g-n{min-width:22px;height:22px;border-radius:999px;background:#4A423A;color:#fff;
   font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .cmap-gaveta.has .g-n{background:var(--red);box-shadow:0 0 0 3px rgba(252,13,26,.35)}
 /* sacola: quantos pedidos aceitos estão no trajeto agora */
-.cmap-bag-badge{position:absolute;top:-4px;right:-4px;min-width:26px;height:26px;border-radius:999px;
-  background:var(--red);color:#fff;border:3px solid #fff;font-size:14.5px;font-weight:900;
+.cmap-bag-badge{position:absolute;top:-3px;right:-3px;min-width:23px;height:23px;border-radius:999px;
+  background:var(--red);color:#fff;border:2.5px solid #fff;font-size:13px;font-weight:900;
   display:flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
 .cmap-bag-badge.zero{background:#B9AEA1}
 /* faixa branca compacta: estado à esquerda, botão circular à direita */
 .cmap-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
-  border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
-  padding:10px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;align-items:center;gap:14px}
+  border-radius:20px 20px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
+  padding:8px 14px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:12px}
 .cmap-grab{width:46px;height:5px;border-radius:99px;background:#D8D0C4;margin:0 auto 8px}
 .cmap-state{flex:1;min-width:0}
-.cmap-status{font-size:22px;font-weight:900;letter-spacing:-.015em;line-height:1.12;
+.cmap-status{font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.12;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmap-status .live-dot{display:inline-block;width:12px;height:12px;border-radius:50%;
   background:var(--green);margin-right:8px;vertical-align:2px}
 .cmap-status .live-dot.off{background:#B9AEA1}
-.cmap-sub{color:var(--muted);font-weight:650;font-size:13.5px;margin-top:2px;
+.cmap-sub{color:var(--muted);font-weight:650;font-size:12.5px;margin-top:2px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* botão circular disponível/pausar: motinha + cadeado (aberto =
    disponível, fechado = pausado); segurar enche o anel até trocar */
-.hold-circle{--p:0;position:relative;flex:none;width:82px;height:82px;border:0;border-radius:50%;
+.hold-circle{--p:0;position:relative;flex:none;width:68px;height:68px;border:0;border-radius:50%;
   background:#E9E2D6;color:var(--ink);padding:0;user-select:none;-webkit-user-select:none;
   touch-action:none;box-shadow:0 8px 22px rgba(28,25,23,.28)}
 .hold-circle.on{background:var(--green);color:#fff;
-  box-shadow:0 0 0 6px rgba(30,158,98,.28),0 8px 22px rgba(30,158,98,.4)}
+  box-shadow:0 0 0 5px rgba(30,158,98,.28),0 8px 22px rgba(30,158,98,.4)}
 .hold-circle .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .hold-circle .ring .track{fill:none;stroke:rgba(28,25,23,.14);stroke-width:6}
 .hold-circle.on .ring .track{stroke:rgba(255,255,255,.35)}
 .hold-circle .ring .prog{fill:none;stroke:var(--yellow);stroke-width:6;stroke-linecap:round;
   stroke-dasharray:226.2;stroke-dashoffset:calc(226.2 * (1 - var(--p)))}
-.hold-circle .fillc{position:absolute;inset:7px;border-radius:50%;
+.hold-circle .fillc{position:absolute;inset:6px;border-radius:50%;
   background:conic-gradient(rgba(255,204,0,.55) calc(var(--p) * 1turn),transparent 0)}
 .hold-circle .hc-moto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:36px;line-height:1}
-.hold-circle .hc-lock{position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;
+  font-size:30px;line-height:1}
+.hold-circle .hc-lock{position:absolute;right:1px;bottom:1px;width:25px;height:25px;border-radius:50%;
   background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;
   box-shadow:0 3px 9px rgba(28,25,23,.3)}
 .hold-circle.on .hc-lock{color:var(--green)}
-.hold-circle .hc-lock svg{width:17px;height:17px}
+.hold-circle .hc-lock svg{width:14px;height:14px}
 .hold-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
-.hold-label{font-size:11.5px;font-weight:800;color:var(--muted);text-align:center;line-height:1.15}
+.hold-label{font-size:11px;font-weight:800;color:var(--muted);text-align:center;line-height:1.15}
 .cmap-me{position:relative;width:56px;height:56px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
   display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;
   box-shadow:0 5px 16px rgba(28,25,23,.35)}
@@ -565,8 +566,8 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
   border-left:8px solid transparent;border-right:8px solid transparent;
   border-bottom:13px solid var(--red);filter:drop-shadow(0 2px 3px rgba(28,25,23,.4))}
 @media(prefers-reduced-motion:reduce){.cmap-me .me-dir{transition:none}}
-@media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:20px}
-  .hold-circle{width:76px;height:76px}.hold-circle .hc-moto{font-size:33px}}
+@media(max-width:380px){.cmap-earnings .e-v{font-size:21px}.cmap-status{font-size:18px}
+  .hold-circle{width:64px;height:64px}.hold-circle .hc-moto{font-size:28px}}
 /* sacola aberta: paradas na ordem que o app decidiu */
 .plan-stop{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);
   border-radius:16px;padding:12px 14px;margin-bottom:10px}
@@ -588,7 +589,7 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .cnav-top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:20;
   display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 .cnav-top>*{pointer-events:auto}
-.cnav-back{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);
+.cnav-back{flex:none;width:44px;height:44px;border:0;border-radius:16px;background:#fff;color:var(--ink);
   font-size:28px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cnav-back:active{transform:scale(.94)}
@@ -615,13 +616,13 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .cnav-status.warn{background:#FFF3CC;color:#7A5200}
 .cnav-fabs{position:absolute;right:12px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;
   bottom:calc(var(--cnav-sheet-h,150px) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cnav-fab{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:21px;
+.cnav-fab{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:19px;
   display:flex;align-items:center;justify-content:center;position:relative;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
 .cnav-fab:active{transform:scale(.94)}
 .cnav-fab.on{background:var(--ink);color:var(--yellow);
   box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,25,23,.3)}
-.cnav-fab.sos{width:auto;height:48px;border-radius:999px;padding:0 14px;color:var(--red-dark);
+.cnav-fab.sos{width:auto;height:44px;border-radius:999px;padding:0 13px;color:var(--red-dark);
   font-size:15px;font-weight:900;letter-spacing:.02em}
 .cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
   border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
@@ -670,7 +671,88 @@ body:has(.cnav-bottom) .toast{
   bottom:calc(var(--cnav-sheet-h,150px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
 body:has(main.courier-map-main) .toast{
-  bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ===== modo escuro / claro (botão sol/lua; vale nos 4 aplicativos) =====
+   O ícone troca só por CSS conforme data-theme: alternar não redesenha
+   a tela, não perde estado nem faz o mapa piscar. */
+.theme-btn{flex:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:50%;
+  background:var(--card);color:var(--ink);font-size:19px;line-height:1;
+  display:flex;align-items:center;justify-content:center}
+.theme-btn:active{transform:scale(.93)}
+.theme-ic{line-height:1}
+.theme-ic::before{content:"\1F319"}
+html[data-theme="dark"] .theme-ic::before{content:"\2600\FE0F"}
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#171310;--ink:#F6EFE5;--card:#231E1A;--line:#3B332C;--muted:#BCAE9E;
+  --soft:#2E2822;--green:#27B36E}
+html[data-theme="dark"] body{background:#0F0C0A}
+html[data-theme="dark"] a{color:#FF8A7A}
+html[data-theme="dark"] input[type=text],html[data-theme="dark"] input[type=tel],
+html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=password],
+html[data-theme="dark"] input[type=email],html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] ::placeholder{color:var(--muted);opacity:1}
+html[data-theme="dark"] .seg button.on,html[data-theme="dark"] .profile-item,
+html[data-theme="dark"] nav.tabs,html[data-theme="dark"] .stat,
+html[data-theme="dark"] .call-card,html[data-theme="dark"] .list-item,
+html[data-theme="dark"] .pin-map-head,html[data-theme="dark"] .pin-search-wrap,
+html[data-theme="dark"] .pin-my-location,html[data-theme="dark"] .pin-map-panel,
+html[data-theme="dark"] .store-card,html[data-theme="dark"] .prod-row,
+html[data-theme="dark"] .qty button,html[data-theme="dark"] .pd-stepper button,
+html[data-theme="dark"] .cart-note:focus,html[data-theme="dark"] .cash-choice,
+html[data-theme="dark"] .search-row,html[data-theme="dark"] .car-card,
+html[data-theme="dark"] .proof-thumb,html[data-theme="dark"] .proof-preview img,
+html[data-theme="dark"] .cmap-menu,html[data-theme="dark"] .cmap-fab,
+html[data-theme="dark"] .cmap-bottom,html[data-theme="dark"] .plan-stop,
+html[data-theme="dark"] .cnav-back,html[data-theme="dark"] .cnav-fab,
+html[data-theme="dark"] .cnav-bottom,html[data-theme="dark"] .cnav-more{
+  background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .plan-stop.next{background:#14301F}
+html[data-theme="dark"] .btn.dark,html[data-theme="dark"] .chip.dark,
+html[data-theme="dark"] .cmap-earnings,html[data-theme="dark"] .cnav-dest,
+html[data-theme="dark"] .pin-search-btn,html[data-theme="dark"] .cnav-queue,
+html[data-theme="dark"] .plan-stop .p-n{background:#0F0C0A;color:#fff}
+html[data-theme="dark"] .cmap-earnings{border:1px solid var(--line)}
+html[data-theme="dark"] .toast{background:#0F0C0A;color:#fff;border:1px solid var(--line)}
+html[data-theme="dark"] .store-open-hero .btn{background:#fff;color:#1C1917}
+html[data-theme="dark"] .err,html[data-theme="dark"] .cnav-alert.err{
+  background:#3D1712;border-color:#7A2E22;color:#FFB4A3}
+html[data-theme="dark"] .okbox,html[data-theme="dark"] .cnav-alert.ok{
+  background:#12301F;border-color:#1E5C3A;color:#8FE3B4}
+html[data-theme="dark"] .warnbox,html[data-theme="dark"] .chip.amber,
+html[data-theme="dark"] .cnav-alert.warn,html[data-theme="dark"] .cnav-status.warn{
+  background:#3A2E08;border-color:#8A6D00;color:#FFD94D}
+html[data-theme="dark"] .chip.red{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .chip.green{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] nav.tabs button.on .ic{background:#3D1712}
+html[data-theme="dark"] button.profile-item:active{background:#2A211C}
+html[data-theme="dark"] .prod-thumb-ph,html[data-theme="dark"] .car-img-ph{background:#3D1712}
+html[data-theme="dark"] .remove-btn{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .emergency a{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .cmap-fab.sos,html[data-theme="dark"] .cnav-fab.sos{color:#FF7A6B}
+html[data-theme="dark"] .cart-remove{color:#FF8A7A}
+html[data-theme="dark"] .hint.pin-hint{color:#8FE3B4}
+html[data-theme="dark"] .hold-circle{background:#3B332C;color:var(--ink)}
+html[data-theme="dark"] .hold-circle .ring .track{stroke:rgba(255,255,255,.25)}
+html[data-theme="dark"] .hold-btn{background:#5A4F44}
+html[data-theme="dark"] .cmap-grab,html[data-theme="dark"] .sheet .grab{background:#4A423A}
+html[data-theme="dark"] .switch .tr{background:#4A423A}
+html[data-theme="dark"] .badge-dot.off{background:#6B5F52}
+html[data-theme="dark"] .step:before{background:#4A423A}
+html[data-theme="dark"] .step:after{background:var(--line)}
+html[data-theme="dark"] .step.now:before{background:var(--red);box-shadow:0 0 0 5px #3D1712}
+html[data-theme="dark"] .topbar{border-bottom-color:var(--line)}
+html[data-theme="dark"] .comanda{color:#1C1917}
+html[data-theme="dark"] main.courier-map-main,html[data-theme="dark"] .cmap,
+html[data-theme="dark"] .pin-map-wrap,html[data-theme="dark"] .leaflet-container{background:#14181D}
+html[data-theme="dark"] .cmap .leaflet-control-attribution{
+  background:rgba(20,16,13,.78);color:#BCAE9E}
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .cnav-status{background:rgba(35,30,26,.96);color:var(--ink)}
+html[data-theme="dark"] .nav-pin.approx .p-ic{background:#3A2E08}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
@@ -873,6 +955,45 @@ function toast(msg,ms){var r=$("#toast-root");r.innerHTML='<div class="toast">'+
 function lsGet(k,fb){try{var v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return fb}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+/* tema claro/escuro: preferência salva no aparelho (vv_theme); na
+   primeira vez segue o tema do celular (script no <head>). Trocar
+   não redesenha a tela: só muda data-theme e a camada de tiles. */
+function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
+var themeTileLayers=[];
+function tileUrlFor(theme){
+  return theme==="dark"
+    ?"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+    :"https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+}
+function tileAttributionFor(theme){
+  return theme==="dark"?"© OpenStreetMap © CARTO":"© OpenStreetMap";
+}
+function themedTileLayer(map,deferAdd){
+  var t=currentTheme();
+  var layer=L.tileLayer(tileUrlFor(t),
+    {attribution:tileAttributionFor(t),maxZoom:19,subdomains:"abcd"});
+  themeTileLayers.push(layer);
+  if(themeTileLayers.length>8)themeTileLayers=themeTileLayers.slice(-8);
+  if(!deferAdd)layer.addTo(map);
+  return layer;
+}
+function toggleTheme(){
+  var next=currentTheme()==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("vv_theme",next)}catch(e){}
+  themeTileLayers.forEach(function(layer){
+    try{
+      var oldAttr=layer.options.attribution;
+      layer.options.attribution=tileAttributionFor(next);
+      layer.setUrl(tileUrlFor(next));
+      var ctl=layer._map&&layer._map.attributionControl;
+      if(ctl&&oldAttr!==layer.options.attribution){
+        ctl.removeAttribution(oldAttr);ctl.addAttribution(layer.options.attribution);
+      }
+    }catch(e){}
+  });
+  toast(next==="dark"?"🌙 Modo escuro ligado.":"☀️ Modo claro ligado.");
+}
 async function sha256(txt){try{var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));
   return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("")}
   catch(e){var h=0;for(var i=0;i<txt.length;i++){h=(h*31+txt.charCodeAt(i))|0}return "x"+h}}
@@ -2306,6 +2427,8 @@ function render(force){
 function topbar(sub){
   return '<div class="topbar"><img src="'+LOGO+'" alt="">'+
     '<div class="grow"><div class="t">Vapt-vupt</div><div class="s">'+esc(sub||"")+"</div></div>"+
+    '<button class="theme-btn" data-action="toggle-theme" '+
+      'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     (S.mode==="local"?'<span class="chip amber">Demonstração</span>':
       '<span class="chip '+(S.connected?"green":"red")+'"><span class="badge-dot'+(S.connected?"":" off")+'"></span>'+
       (S.connected?"Na nuvem":"Sem ligação")+"</span>")+
@@ -4710,16 +4833,16 @@ function custCartBarHtml(){
   if(!store)return "";
   if(!storeOpen(store))
     return '<div class="cart-bar"><div class="btn-row">'+
-      '<button class="btn big" style="flex:2.4;background:#E8DED2;color:var(--muted)" data-action="cust-open-store" data-id="'+store.id+'">'+
+      '<button class="btn big" style="flex:2.4;background:var(--soft);color:var(--muted)" data-action="cust-open-store" data-id="'+store.id+'">'+
       "🔴 "+esc(store.name)+" fechada no momento"+
       '<span style="font-weight:700;font-size:14px;display:block">Seu carrinho fica guardado — peça quando ela abrir</span></button>'+
-      '<button class="btn ghost big" style="flex:1;background:#fff" data-action="cart-clear">Limpar</button>'+
+      '<button class="btn ghost big" style="flex:1;background:var(--card)" data-action="cart-clear">Limpar</button>'+
       "</div></div>";
   return '<div class="cart-bar"><div class="btn-row">'+
     '<button class="btn red big" style="flex:2.4" data-action="go-checkout">'+
     "🛒 Ver carrinho • "+cartCount()+(cartCount()===1?" item":" itens")+" • "+fmtBRL(cartSubtotalCents())+
     '<span style="font-weight:700;font-size:14px;display:block">'+esc(store.name)+"</span></button>"+
-    '<button class="btn ghost big" style="flex:1;background:#fff" data-action="cart-clear">Limpar</button>'+
+    '<button class="btn ghost big" style="flex:1;background:var(--card)" data-action="cart-clear">Limpar</button>'+
     "</div></div>";
 }
 function custMainClass(){
@@ -6120,6 +6243,8 @@ function courierMapHomeHtml(m){
     '<button class="cmap-fab" data-action="courier-alerts" aria-label="Avisos neste celular">🔔'+
       (alertsOff?'<span class="cmap-dot"></span>':"")+"</button>"+
     '<button class="cmap-fab" data-action="courier-center" aria-label="Centralizar o mapa em mim">◎</button>'+
+    '<button class="cmap-fab" data-action="toggle-theme" '+
+      'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<button class="cmap-fab sos" data-action="courier-sos" aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
     "</div>";
   /* faixa branca compacta: só o estado e o botão circular */
@@ -6127,7 +6252,7 @@ function courierMapHomeHtml(m){
     '<div class="cmap-state">'+
     (m.available
       ?'<div class="cmap-status"><span class="live-dot"></span>Buscando pedidos…</div>'+
-       '<div class="cmap-sub">Disponível — sua localização está com as lojas.'+
+       '<div class="cmap-sub">Disponível — localização com as lojas.'+
        (S.homeMode&&m.homeBairro?" 🏠 Rumo de casa: "+esc(m.homeBairro)+".":"")+"</div>"
       :'<div class="cmap-status"><span class="live-dot off"></span>Pausado</div>'+
        '<div class="cmap-sub">As lojas não te chamam enquanto pausado.</div>')+
@@ -6178,6 +6303,11 @@ function openCourierMenu(){
       (it[4]?'<span class="chip amber">'+it[4]+"</span>":"")+
       '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   }).join("");
+  h+='<button class="profile-item" data-action="toggle-theme">'+
+     '<span class="avatar courier"><span class="theme-ic" aria-hidden="true"></span></span>'+
+     '<span class="grow"><strong style="font-size:17px">Modo escuro / claro</strong><br>'+
+     '<span class="small">Alterna o tema e fica salvo neste aparelho</span></span>'+
+     '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   h+='<div class="card"><div class="switch-row"><div class="grow"><strong>🏠 Rumo de casa</strong>'+
      '<div class="small">'+(m.homeBairro?"Prioriza entregas para o bairro "+esc(m.homeBairro)+"."
        :"Informe seu bairro no Perfil para usar.")+"</div></div>"+
@@ -6338,8 +6468,7 @@ function initCourierMap(){
   courierFollow=true;
   courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],
     navIsActive()?16:courierMapZoom);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {attribution:"© OpenStreetMap",maxZoom:19}).addTo(courierMap);
+  themedTileLayer(courierMap);
   if(pos){
     courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
       .addTo(courierMap).bindPopup("Você está aqui");
@@ -9075,8 +9204,7 @@ function openMapSheet(id){
       var el=document.getElementById("map-box");if(!el||seq!==mapSeq)return;
       if(leafletMap){leafletMap.remove();leafletMap=null}
       leafletMap=L.map(el);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {attribution:"© OpenStreetMap",maxZoom:19}).addTo(leafletMap);
+      themedTileLayer(leafletMap);
       var latlngs=pts.map(function(p){return [p.lat,p.lng]});
       pts.forEach(function(p){
         if(p.approx)L.circle([p.lat,p.lng],{radius:800,color:"#AB0001",weight:2,
@@ -9500,8 +9628,7 @@ function openPinMap(target,opener){
       pinLeafletMap=L.map(el,{zoomControl:false})
         .setView([st.center.lat,st.center.lng],saved||fromLink?17:16);
       L.control.zoom({position:"topright"}).addTo(pinLeafletMap);
-      var tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {attribution:"© OpenStreetMap",maxZoom:19});
+      var tiles=themedTileLayer(pinLeafletMap,true);
       tiles.on("tileload",function(){
         st.tileLoaded=true;
         var banner=document.getElementById("pin-map-banner");
@@ -9706,6 +9833,7 @@ async function doActionInner(action,el){
       case "courier-bag": openCourierBag();break;
       case "courier-sos": openCourierSos();break;
       case "courier-center": centerCourierMap();break;
+      case "toggle-theme": toggleTheme();break;
       case "courier-nav-enter":
         S.courierNav=true;S.tab="inicio";render();scrollMainTop();break;
       case "courier-nav-exit":
