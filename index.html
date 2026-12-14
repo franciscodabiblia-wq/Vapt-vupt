@@ -692,7 +692,10 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
    destino/distância/tempo), poucos botões pequenos nas bordas e,
    embaixo, só a ação da etapa + "Mais". Nada cobre o trajeto. */
 .cnav-top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:20;
-  display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+  display:flex;align-items:flex-start;gap:8px;pointer-events:none;
+  /* a faixa da virada mora no topo e nunca desce ate o botao de
+     deslizar: teto de altura descontando a folha de acao */
+  max-height:calc(100% - var(--cnav-sheet-h,150px) - 84px);overflow:hidden}
 .cnav-top>*{pointer-events:auto}
 .cnav-back{flex:none;width:44px;height:44px;border:0;border-radius:16px;background:#fff;color:var(--ink);
   font-size:28px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
@@ -713,9 +716,10 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-meta .prazo{flex:none;color:#CFC6B8;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnav-meta .prazo .countdown{display:inline;font-size:13.5px;color:#CFC6B8}
 .cnav-meta .prazo .countdown.late{color:#FF9B8A}
-.cnav-status{position:absolute;left:12px;right:12px;z-index:20;background:rgba(255,255,255,.95);
+.cnav-status{position:absolute;left:12px;right:12px;z-index:19;background:rgba(255,255,255,.95);
   border-radius:13px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);
-  box-shadow:0 4px 14px rgba(28,25,23,.18);display:none;
+  box-shadow:0 4px 14px rgba(28,25,23,.18);display:none;pointer-events:none;
+  max-height:66px;overflow:hidden;
   top:calc(10px + env(safe-area-inset-top,0px))}
 .cnav-status.show{display:block}
 .cnav-status.warn{background:#FFF3CC;color:#7A5200}
@@ -729,7 +733,7 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
   box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,25,23,.3)}
 .cnav-fab.sos{width:auto;height:44px;border-radius:999px;padding:0 13px;color:var(--red-dark);
   font-size:15px;font-weight:900;letter-spacing:.02em}
-.cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
+.cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;
   border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
   padding:8px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cnav-bottom .cmap-grab{margin-bottom:8px}
@@ -774,7 +778,11 @@ html[data-theme="dark"] .slide.cnav-slide .track-label{color:#8FE3B4}
 .nav-pin.dest .p-ic{width:56px;height:56px;font-size:29px;background:var(--red);border-color:#fff;
   box-shadow:0 0 0 6px rgba(252,13,26,.3),0 5px 16px rgba(28,25,23,.35)}
 .nav-pin.done .p-ic{border-color:#B9AC9C;filter:grayscale(.7);opacity:.85}
-.nav-pin.approx .p-ic{border-style:dashed;border-color:var(--red-dark);background:#FFF3CC}
+/* bairro aproximado antes da coleta: pino pequeno tracejado, sem
+   circulo cobrindo as ruas — privacidade sem esconder o trajeto */
+.nav-pin.approx .p-ic{width:34px;height:34px;font-size:17px;border-width:2.5px;
+  border-style:dashed;border-color:var(--red-dark);background:#FFF3CC}
+.nav-pin.approx .p-l{font-size:10.5px;padding:2px 7px;background:rgba(122,82,0,.92)}
 .nav-pin.queue .p-ic{width:38px;height:38px;font-size:19px;border-color:var(--ink)}
 .nav-pin .p-l{margin-top:3px;background:rgba(28,25,23,.9);color:#fff;font-size:11.5px;font-weight:800;
   padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -782,6 +790,21 @@ html[data-theme="dark"] .slide.cnav-slide .track-label{color:#8FE3B4}
 .cmap-me .me-moto{display:block}
 @media(max-width:380px){.cnav-turn{font-size:16px}.cnav-meta{font-size:12.5px}
   .cnav-meta .dist{font-size:15px}.cnav-more{width:64px}}
+/* tela pequena (360x640): faixa da virada compacta no topo e o
+   deslizar da etapa inteiro e visivel embaixo, sem um cobrir o outro */
+@media(max-width:380px) and (max-height:700px){
+  .cnav-top{top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px}
+  .cnav-back{width:40px;height:40px;font-size:25px}
+  .cnav-dest{padding:7px 12px 8px;border-radius:16px}
+  .cnav-turn{font-size:15.5px;-webkit-line-clamp:2}
+  .cnav-meta{margin-top:2px}
+  .cnav-bottom{padding:6px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .slide.cnav-slide{height:68px}
+  .slide.cnav-slide .track-label{font-size:17.5px;padding-left:66px}
+  .slide.cnav-slide .knob{width:58px;height:58px}
+  .cnav-more{width:60px;min-height:58px}
+  .cnav-fab{width:42px;height:42px}
+  .cnav-fab.sos{height:42px}}
 body:has(.cnav-bottom) .toast{
   bottom:calc(var(--cnav-sheet-h,150px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
@@ -4849,10 +4872,14 @@ function myDeliveries(){
     return m.role==="store"?d.storeId===m.id:d.courierId===m.id;
   }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
 }
+/* distancia fechada: sem km conhecido a corrida nao toca nem entra
+   no quadro — o entregador nunca aceita sem saber quantos km roda.
+   A loja confirma os km (automatico ou digitado) antes de chamar. */
+function deliveryKmKnown(d){return !!(d&&Number(d.km)>0)}
 function boardDeliveries(){
   var m=me();if(!m||m.role!=="courier")return [];
   return S.deliveries.filter(function(d){
-    return d.status==="aguardando"&&
+    return d.status==="aguardando"&&deliveryKmKnown(d)&&
       (!d.targetCourierId||d.targetCourierId===m.id)&&
       (d.declinedBy||[]).indexOf(m.id)<0;
   }).sort(function(a,b){
@@ -4966,6 +4993,7 @@ function deliveryCard(d,opts){
        ?'<span class="chip amber">💵 Dinheiro a deixar na loja '+fmtBRL(cashStoreCentsOf(d))+"</span>":"")+
      (d.cashChoice==="desconto_saldo"
        ?'<span class="chip">💵 Descontado do saldo '+fmtBRL(cashDeductionOf(d))+"</span>":"")+
+     (d.status==="aguardando"&&!deliveryKmKnown(d)?'<span class="chip red">⚠️ Confirmar km para chamar</span>':"")+
      (d.hurryAt&&isActive(d)?'<span class="chip red">⚡ Pressa!</span>':"")+
      (d.readyAt&&d.status==="aceita"?'<span class="chip green">Pedido pronto</span>':"")+
      "</div></button>";
@@ -5585,8 +5613,8 @@ function updateFeePreview(){
         "Taxa de entrega: <strong>"+fmtBRL(fee)+"</strong>"+
         (bonus?" + bônus "+fmtBRL(bonus)+" = <strong>"+fmtBRL(fee+bonus)+"</strong> para o entregador":"");
     }else{
-      box.innerHTML="Não consegui calcular a distância ainda. Toque em <strong>“Marcar no mapa”</strong> ao lado do endereço do cliente, confira o endereço/bairro, cole o link de localização ou digite o km. "+
-        "Taxa mínima: <strong>"+fmtBRL(S.settings.baseFeeCents)+"</strong> + "+fmtBRL(S.settings.perKmCents)+"/km.";
+      box.innerHTML="⚠️ <strong>Distância ainda não fechada — sem ela o entregador não é chamado.</strong> Toque em <strong>“Marcar no mapa”</strong> ao lado do endereço do cliente, confira o endereço/bairro, cole o link de localização ou digite o km no campo Distância. "+
+        "A taxa é "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+"/km, e o entregador vê os km antes de aceitar.";
     }
   },450);
 }
@@ -5597,11 +5625,17 @@ async function submitCallForm(){
   toast("Calculando a distância…",2000);
   var r=await computeKm();
   var km=r.km;
-  if(km==null){
-    if(!(await confirmBox("Não consegui calcular a distância. Volte e toque em “Marcar no mapa” ao lado do endereço do cliente para marcar o local exato. "+
-      "Chamar mesmo assim só com a taxa mínima de "+fmtBRL(S.settings.baseFeeCents)+
-      "? (Você pode ajustar depois combinando com o entregador.)")))return;
-    km=0;
+  if(km==null||!(km>0)){
+    /* causa do teste de 14/12: aqui a loja podia chamar so com a
+       taxa minima e km=0, e a tela do entregador mostrava
+       "distancia a confirmar" com o valor ja fechado. Agora nao
+       chama: a loja marca no mapa ou digita o km antes. */
+    toast("⚠️ Distância não fechada: marque o cliente no mapa, confira o endereço ou digite o km no campo Distância. Sem os km o entregador não é chamado.",6500);
+    var kmEl=document.getElementById("c-km");
+    if(kmEl){kmEl.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){try{kmEl.focus()}catch(e){}},350)}
+    updateFeePreview();
+    return;
   }
   var phoneRaw=fieldVal("c-phone");
   var phone=normalizeWhats(phoneRaw);
@@ -6520,6 +6554,10 @@ function appOrderCard(o){
       h+='<div class="warnbox">Você marcou que o pagamento não caiu em '+fmtDate(o.paymentRejectedAt)+
          '. O pedido continua pendente, sem preparo e sem entregador, até o cliente reenviar o comprovante '+
          'ou o Pix aparecer — aí é só confirmar aqui.</div>';
+    if(!deliveryKmKnown(o))
+      h+='<div class="warnbox mt">⚠️ <strong>Distância ainda não fechada.</strong> Sem os km loja → cliente o entregador não é chamado. O app tenta calcular pelas ruas ao confirmar; se não conseguir, digite o km aqui:</div>'+
+         '<label class="fl" for="km-'+o.id+'">Distância loja → cliente (km)</label>'+
+         '<input type="text" id="km-'+o.id+'" inputmode="decimal" placeholder="Ex.: 3,5">';
     h+='<label class="fl" for="prep-'+o.id+'">Tempo de preparo estimado (min)</label>'+
        '<input type="number" id="prep-'+o.id+'" inputmode="numeric" min="0" max="120" value="20">'+
        '<button class="btn green big mt" data-action="confirm-payment" data-id="'+o.id+'">✅ Confirmar pagamento</button>'+
@@ -6530,6 +6568,11 @@ function appOrderCard(o){
        '<button class="btn ghost" data-action="refuse-app-order" data-id="'+o.id+'">Recusar pedido</button></div>';
   }else if(o.status==="aguardando_loja"){
     h+='<div class="warnbox mt">Pedido sem comprovante anexado. Confira o pagamento antes de preparar.</div>'+
+       (!deliveryKmKnown(o)
+         ?'<div class="warnbox mt">⚠️ <strong>Distância ainda não fechada.</strong> Sem os km loja → cliente o entregador não é chamado. O app tenta calcular pelas ruas ao aceitar; se não conseguir, digite o km aqui:</div>'+
+          '<label class="fl" for="km-'+o.id+'">Distância loja → cliente (km)</label>'+
+          '<input type="text" id="km-'+o.id+'" inputmode="decimal" placeholder="Ex.: 3,5">'
+         :"")+
        '<label class="fl" for="prep-'+o.id+'">Tempo de preparo estimado (min)</label>'+
        '<input type="number" id="prep-'+o.id+'" inputmode="numeric" min="0" max="120" value="20">'+
        '<div class="btn-row mt">'+
@@ -6587,14 +6630,38 @@ function viewPedidosApp(){
   if(fim.length)h+="<h2>Recentes</h2>"+fim.map(appOrderCard).join("");
   return h;
 }
+var createOrderKmBlocked=false;
 async function createDeliveryFromOrder(o,prepMinutes){
+  createOrderKmBlocked=false;
   var store=profileById(o.storeId)||me();
   var storePoint=store.lat!=null?{lat:Number(store.lat),lng:Number(store.lng)}:null;
   if(!storePoint&&(store.address||store.bairro)){
     try{storePoint=await geocode([store.address,store.bairro].filter(Boolean).join(", "))}catch(e){}
   }
+  /* distancia fechada ANTES de chamar: km do pedido; se faltar,
+     calcula pelas ruas loja -> cliente; se ainda faltar, vale o km
+     que a loja digitou no card. Sem km, a corrida nao nasce. */
+  var kmKnown=deliveryKmKnown(o)?Math.round(Number(o.km)*10)/10:null;
+  if(kmKnown==null&&storePoint&&o.lat!=null&&o.lng!=null){
+    var road=await roadKm(storePoint,{lat:Number(o.lat),lng:Number(o.lng)});
+    if(road&&road>0)kmKnown=Math.round(road*10)/10;
+  }
+  if(kmKnown==null){
+    var kmEl=document.getElementById("km-"+o.id);
+    var manualKm=kmEl?parseFloat(String(kmEl.value).replace(",",".")):NaN;
+    if(manualKm>0&&manualKm<=200)kmKnown=Math.round(manualKm*10)/10;
+  }
+  if(kmKnown==null){
+    createOrderKmBlocked=true;
+    toast("⚠️ Distância não fechada: digite o km loja → cliente no card do pedido. Sem os km o entregador não é chamado.",6500);
+    var kmEl2=document.getElementById("km-"+o.id);
+    if(kmEl2){kmEl2.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){try{kmEl2.focus()}catch(e){}},350)}
+    return null;
+  }
   var pickupCode=randomCode(o.deliveryCode);
   var feeFull=o.deliveryFeeOriginalCents!=null?o.deliveryFeeOriginalCents:o.deliveryFeeCents;
+  if(!deliveryKmKnown(o))feeFull=feeForKm(kmKnown); /* taxa acompanha o km fechado agora */
   var pixNote=o.referralFreeDelivery
     ?"Pedido do app com PRIMEIRA ENTREGA GRÁTIS (indicação"+
       (o.referredByName?" de "+o.referredByName:"")+
@@ -6621,7 +6688,7 @@ async function createDeliveryFromOrder(o,prepMinutes){
     promoDeliveryCents:o.referralFreeDelivery?feeFull:0,
     referredByName:o.referredByName||"",referredByCode:o.referredByCode||"",
     appCustomerId:o.appCustomerId||"",
-    km:o.km||0,payer:"loja",payMethod:"pix",chargeCents:0,changeForCents:0,
+    km:kmKnown,payer:"loja",payMethod:"pix",chargeCents:0,changeForCents:0,
     cashReceivedCents:0,cashStoreCents:0,cashChoice:"",cashStatus:"",
     cashDeductionCents:0,cashDeductionStoreAppliedCents:0,cashDeductionCourierAppliedCents:0,
     pickupCode:pickupCode,deliveryCode:o.deliveryCode,
@@ -8993,11 +9060,32 @@ function courierAnimLoop(ts){
       courierMarker.setLatLng(
         [courierAnim.displayPos.lat,courierAnim.displayPos.lng]);
     }
-    if(courierFollow)centerOnMoto(courierAnim.displayPos,false,
-      navIsActive()&&courierMap.getZoom()<15?16:undefined);
+    if(courierFollow){
+      var zoomArg=undefined;
+      if(navIsActive()){
+        /* aproxima/afasta suave conforme a proxima virada */
+        var curZ=courierMap.getZoom(),wantZ=navTargetZoom();
+        if(Math.abs(wantZ-curZ)>0.04)
+          zoomArg=curZ+(wantZ-curZ)*(1-Math.exp(-dt/900));
+      }
+      centerOnMoto(courierAnim.displayPos,false,zoomArg);
+    }
   }
   if(moved||rotating||navIsActive())
     courierAnim.raf=requestAnimationFrame(courierAnimLoop);
+}
+/* zoom de navegacao mais perto, ajustado pela distancia ate a
+   proxima virada: longe enxerga o trajeto, perto da curva aproxima
+   para nao errar a rua. Sem rota ainda, zoom perto padrao. */
+function navTargetZoom(){
+  var turn=NAVRT.nextTurnDist,rem=NAVRT.remainingDist;
+  var d=turn!=null?turn:rem;
+  if(d==null)return 17;
+  if(d<90)return 18;
+  if(d<220)return 17.5;
+  if(d<500)return 17;
+  if(d<1200)return 16.5;
+  return 16;
 }
 function kickCourierAnim(){
   if(!courierAnim.raf&&window.requestAnimationFrame)
@@ -9039,7 +9127,18 @@ function centerOnMoto(pos,animate,zoom){
   var bottomEl=document.querySelector(".cnav-bottom")||
                document.querySelector(".cmap-bottom");
   var offset=0;
-  if(bottomEl){
+  var mapH=courierMap.getSize().y||0;
+  if(navIsActive()&&mapH){
+    /* navegando: motinha na parte inferior do centro da area livre
+       (entre a faixa da virada e a folha de acao) — mais rua a
+       frente do que atras, como nos apps de navegacao */
+    var topEl=document.querySelector(".cnav-top");
+    var topH=topEl?(topEl.offsetTop+topEl.offsetHeight):84;
+    var sheetH=bottomEl?bottomEl.offsetHeight:130;
+    var freeH=Math.max(160,mapH-topH-sheetH);
+    var motoY=topH+freeH*0.64;
+    offset=mapH/2-motoY;
+  }else if(bottomEl){
     /* folha aberta: desconta metade dela para a motinha ficar no
        centro do mapa que sobrou visível; fechada, o desconto de sempre */
     offset=bottomEl.classList.contains("open")
@@ -9078,8 +9177,8 @@ function initCourierMap(){
   var pos=courierPos();
   var center=pos||courierMapCenter||IMPERATRIZ_CENTER;
   courierFollow=true;
-  courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],
-    navIsActive()?16:courierMapZoom);
+  courierMap=L.map(el,{zoomControl:false,zoomSnap:0.25,zoomDelta:0.5})
+    .setView([center.lat,center.lng],navIsActive()?17:courierMapZoom);
   themedTileLayer(courierMap);
   if(pos){
     courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
@@ -9116,13 +9215,14 @@ function centerCourierMap(){
   courierFollow=true;navUpdateFollowBtn();
   var pos=courierPos();
   if(pos&&courierMap){
-    centerOnMoto(pos,true,Math.max(courierMap.getZoom(),navIsActive()?16:15));
+    centerOnMoto(pos,true,navIsActive()?navTargetZoom()
+      :Math.max(courierMap.getZoom(),15));
     navOnGpsMove(pos,true);return;
   }
   useMyLocation(function(p){
     courierLocalPos=p;courierLocalAt=now();
     if(courierMap){
-      centerOnMoto(p,true,navIsActive()?16:15);
+      centerOnMoto(p,true,navIsActive()?17:15);
       updateCourierMapMarker();
     }
   });
@@ -9133,14 +9233,16 @@ function centerCourierMap(){
    mapa (motoboy em movimento, loja/coleta e cliente), distância e
    tempo restantes grandes, próxima curva quando a rota informa, e
    UMA ação da etapa embaixo. Privacidade como sempre: antes da
-   coleta o cliente é só bairro aproximado (círculo, sem endereço nem
-   rota exata) e código só aparece na hora certa. Posição, distância
+   coleta o cliente é só bairro aproximado (pino pequeno tracejado,
+   sem círculo cobrindo as ruas, sem endereço nem rota exata) e
+   código só aparece na hora certa. Posição, distância
    e rota atualizam direto no DOM/mapa, fora do HTML — sem redesenhar
    a tela a cada GPS, sem piscada. Google Maps/Waze continuam como
    alternativa opcional, nunca obrigação. */
 var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   fetching:false,fetchSeq:0,lastFetchAt:0,routeOrigin:null,fitPending:false,
-  geoCache:{},geoTried:{},futureCache:{},futureFetching:{},lastTrimAt:0,lastEtaText:"",gpsError:""};
+  geoCache:{},geoTried:{},futureCache:{},futureFetching:{},lastTrimAt:0,lastEtaText:"",gpsError:"",
+  retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null};
 function navIsActive(){
   var m=me();
   return !!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"&&
@@ -9605,7 +9707,8 @@ function navResetLayers(){
 }
 function navPinIcon(icon,label,cls){
   var big=cls&&cls.indexOf("dest")>=0,small=cls&&cls.indexOf("queue")>=0;
-  var w=big?56:(small?38:46);
+  var approx=cls&&cls.indexOf("approx")>=0;
+  var w=big?56:(approx?34:(small?38:46));
   return L.divIcon({className:"",iconSize:[w,w+24],iconAnchor:[w/2,w/2],
     html:'<div class="nav-pin '+(cls||"")+'"><div class="p-ic">'+icon+"</div>"+
       (label?'<div class="p-l">'+esc(label)+"</div>":"")+"</div>"});
@@ -9633,11 +9736,10 @@ function navDrawPins(active,d,dest){
   var destPoint=dest.point||NAVRT.geoCache[d.id+":"+dest.kind]||null;
   navAddPin(destPoint,dest.icon,dest.pinLabel,"dest");
   if(d.status==="aceita"&&d.lat!=null){
-    /* cliente antes da coleta: só bairro aproximado, nunca o ponto exato */
+    /* cliente antes da coleta: so bairro aproximado, nunca o ponto
+       exato — pino pequeno tracejado com o nome do bairro, SEM o
+       circulo gigante que cobria metade das ruas no teste de rua */
     var ap=approxPoint(Number(d.lat),Number(d.lng));
-    var circle=L.circle([ap.lat,ap.lng],{radius:800,color:"#AB0001",weight:2,
-      fillColor:"#FFCC00",fillOpacity:.3,interactive:false}).addTo(courierMap);
-    navLayers.push(circle);
     navAddPin(ap,"🏠",(d.bairro||"Entrega")+" (aprox.)","approx");
   }else if(d.status==="coletada"&&d.storeLat!=null){
     navAddPin({lat:Number(d.storeLat),lng:Number(d.storeLng)},
@@ -9659,6 +9761,20 @@ function navDrawPins(active,d,dest){
       xp={lat:xp.lat+0.0008,lng:xp.lng+0.0008};
     navAddPin(xp,xd.icon,"#"+(x.orderNumber||"—"),"queue");
   });
+  navBringRouteFront();
+}
+function navBringRouteFront(){
+  /* a linha da rota desenha por cima de qualquer area/pino do mapa:
+     trecho percorrido embaixo, perna seguinte no meio, restante
+     (contorno + linha) por cima de tudo */
+  navLayers.forEach(function(l){
+    if(l._navTraveled&&l.bringToFront)l.bringToFront()});
+  navLayers.forEach(function(l){
+    if(l._navFuture&&l.bringToFront)l.bringToFront()});
+  if(NAVRT.lineLayers){
+    if(NAVRT.lineLayers.casing)NAVRT.lineLayers.casing.bringToFront();
+    if(NAVRT.lineLayers.main)NAVRT.lineLayers.main.bringToFront();
+  }
 }
 function navDestPoint(d,dest){
   return dest.point||NAVRT.geoCache[d.id+":"+dest.kind]||null;
@@ -9820,6 +9936,9 @@ function navUpdateEta(pos){
   }else if(NAVRT.route&&NAVRT.routeKey===d.id+":"+d.status){
     var proj=navProject(pos);
     if(proj){
+      var nextStep=navNextStep(proj);
+      NAVRT.nextTurnDist=nextStep?nextStep.dist:null;
+      NAVRT.remainingDist=proj.remaining;
       var remaining=proj.remaining+(proj.off>60?proj.off:0);
       distText=fmtNavDist(remaining);
       var total=NAVRT.route.distance||proj.total||1;
@@ -9829,6 +9948,8 @@ function navUpdateEta(pos){
       navVoiceAnnounce(d,dest,proj);
     }
   }else{
+    NAVRT.nextTurnDist=null;
+    NAVRT.remainingDist=(haversineKm(pos,point)||0)*1000;
     var straight=(haversineKm(pos,point)||0)*1000;
     var est=straight*1.3;
     distText="~"+fmtNavDist(est);
@@ -9852,13 +9973,17 @@ function navTrimRoute(proj){
   var r=NAVRT.route;
   if(!r||!r.lineLayer||!proj)return;
   var t=now();
-  if(t-NAVRT.lastTrimAt<2500)return;
+  if(t-NAVRT.lastTrimAt<700)return;
   NAVRT.lastTrimAt=t;
   var rest=(proj.point?[proj.point]:[]).concat(r.line.slice(proj.seg+1));
   if(rest.length<2)rest=[r.line[r.line.length-1],r.line[r.line.length-1]];
+  /* trecho ja percorrido continua no mapa, apagado; o restante
+     fica grosso e em destaque a partir da motinha */
+  var done=r.line.slice(0,proj.seg+1).concat(proj.point?[proj.point]:[]);
   try{
     r.lineLayer.setLatLngs(rest);
     if(r.casingLayer)r.casingLayer.setLatLngs(rest);
+    if(r.traveledLayer&&done.length>=2)r.traveledLayer.setLatLngs(done);
   }catch(e){}
 }
 function navFitRoute(){
@@ -9880,7 +10005,7 @@ function navFitRoute(){
   }
   if(NAVRT.route&&NAVRT.route.line)pts=pts.concat(NAVRT.route.line);
   if(pts.length<2){
-    if(pts.length===1)courierMap.setView(pts[0],16);
+    if(pts.length===1)courierMap.setView(pts[0],17);
     return;
   }
   /* enquadra o trajeto inteiro entre a faixa do topo e a folha
@@ -9898,15 +10023,28 @@ function navDrawRouteLine(line,dashed){
     try{courierMap.removeLayer(l)}catch(e){}
     return false;
   });
+  NAVRT.lineLayers=null;
   if(!line||line.length<2||!courierMap)return;
-  var casing=L.polyline(line,{color:"#FFFFFF",weight:10,opacity:.9,
+  /* linha bem visivel andando, no sol: contorno branco largo por
+     baixo e linha vermelha grossa por cima, desenhada por cima de
+     qualquer area aproximada. O percorrido entra apagado embaixo
+     (navTrimRoute alimenta ele conforme a motinha anda). */
+  var traveled=L.polyline([line[0],line[0]],{color:"#8A7F72",weight:7,
+    opacity:.45,lineCap:"round",lineJoin:"round",
     interactive:false}).addTo(courierMap);
+  traveled._navRoute=true;traveled._navTraveled=true;
+  var casing=L.polyline(line,{color:"#FFFFFF",weight:13,opacity:.95,
+    lineCap:"round",lineJoin:"round",interactive:false}).addTo(courierMap);
   casing._navRoute=true;
-  var main=L.polyline(line,{color:"#FC0D1A",weight:6,opacity:.95,
-    dashArray:dashed?"9 9":null,interactive:false}).addTo(courierMap);
+  var main=L.polyline(line,{color:"#E30613",weight:8,opacity:1,
+    lineCap:"round",lineJoin:"round",
+    dashArray:dashed?"10 10":null,interactive:false}).addTo(courierMap);
   main._navRoute=true;
-  navLayers.push(casing,main);
-  if(NAVRT.route){NAVRT.route.lineLayer=main;NAVRT.route.casingLayer=casing}
+  navLayers.push(traveled,casing,main);
+  NAVRT.lineLayers={traveled:traveled,casing:casing,main:main};
+  if(NAVRT.route){NAVRT.route.lineLayer=main;
+    NAVRT.route.casingLayer=casing;NAVRT.route.traveledLayer=traveled}
+  navBringRouteFront();
 }
 function navClearFutureLeg(){
   navLayers=navLayers.filter(function(l){
@@ -9918,8 +10056,9 @@ function navClearFutureLeg(){
 function navDrawFutureLine(line,dashed){
   navClearFutureLeg();
   if(!line||line.length<2||!courierMap||!window.L)return;
-  var leg=L.polyline(line,{color:"#AB0001",weight:4,opacity:.6,
-    dashArray:dashed?"4 10":"7 8",interactive:false}).addTo(courierMap);
+  var leg=L.polyline(line,{color:"#AB0001",weight:6,opacity:.75,
+    lineCap:"round",lineJoin:"round",
+    dashArray:dashed?"4 10":"8 8",interactive:false}).addTo(courierMap);
   leg._navFuture=true;
   navLayers.push(leg);
 }
@@ -9960,14 +10099,22 @@ function navDrawFutureLeg(d,dest){
   })
   .catch(function(){
     clearTimeout(timer);delete NAVRT.futureFetching[key];
+    /* tracejada de reserva na hora, mas sem guardar a falha: tenta
+       de novo em 12 s ate a linha pelas ruas entrar */
     var line=[[from.lat,from.lng],[ap.lat,ap.lng]];
-    NAVRT.futureCache[key]={line:line,dashed:true};
     var cur=deliveryById(d.id);
     if(cur&&cur.status==="aceita"&&NAVRT.deliveryId===d.id){
       navDrawFutureLine(line,true);
       navShowStatus("Não consegui traçar pelas ruas o trecho "+
         (isEncomenda(d)?"coleta → bairro da entrega":"loja → bairro do cliente")+
         " agora — a linha tracejada é só uma aproximação.","warn");
+      if(NAVRT.futureRetryTimer)clearTimeout(NAVRT.futureRetryTimer);
+      NAVRT.futureRetryTimer=setTimeout(function(){
+        NAVRT.futureRetryTimer=null;
+        var cur2=deliveryById(d.id);
+        if(cur2&&cur2.status==="aceita"&&NAVRT.deliveryId===d.id&&navIsActive())
+          navDrawFutureLeg(cur2,navDestination(cur2));
+      },12000);
     }
   });
 }
@@ -10009,6 +10156,10 @@ async function fetchNavRoute(force){
   if(NAVRT.fetching)return;
   if(!force&&t-NAVRT.lastFetchAt<15000)return;
   if(force===1&&NAVRT.route&&t-NAVRT.lastFetchAt<6000)return;
+  /* nunca sem linha: enquanto o OSRM nao responde, tracejada de
+     reserva ja mostra a direcao; a linha pelas ruas troca por cima */
+  if(!NAVRT.route&&!NAVRT.lineLayers)
+    navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
   NAVRT.fetching=true;NAVRT.lastFetchAt=t;
   var seq=++NAVRT.fetchSeq;
   var routeKey=d.id+":"+d.status;
@@ -10052,6 +10203,7 @@ async function fetchNavRoute(force){
       var p=navProject(s.point);
       if(p)s.along=p.along;
     });
+    if(NAVRT.retryTimer){clearTimeout(NAVRT.retryTimer);NAVRT.retryTimer=null}
     navDrawRouteLine(line,false);
     navDrawFutureLeg(d,dest);
     navShowStatus("");
@@ -10064,7 +10216,14 @@ async function fetchNavRoute(force){
     navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
     navDrawFutureLeg(d,dest);
     navShowStatus("Não consegui traçar a rota pelas ruas agora — a linha "+
-      "tracejada é só uma aproximação. Se precisar, abra no Google Maps/Waze em Mais.","warn");
+      "tracejada é só uma aproximação. Tentando de novo… Se precisar, abra no Google Maps/Waze em Mais.","warn");
+    /* tenta de novo sozinho ate a rota pelas ruas entrar */
+    if(NAVRT.retryTimer)clearTimeout(NAVRT.retryTimer);
+    NAVRT.retryTimer=setTimeout(function(){
+      NAVRT.retryTimer=null;
+      if(navIsActive()&&NAVRT.deliveryId===d.id&&!NAVRT.route)
+        fetchNavRoute(2);
+    },8000);
     if(NAVRT.fitPending){NAVRT.fitPending=false;navFitRoute()}
     navUpdateEta(courierPos());
   }finally{
@@ -10092,11 +10251,15 @@ function navSyncMap(){
     });
     NAVRT.deliveryId=d.id;NAVRT.route=null;NAVRT.fallback=false;
     NAVRT.routeKey="";NAVRT.pinKey="";NAVRT.fitPending=false;
+    NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lineLayers=null;
+    if(NAVRT.retryTimer){clearTimeout(NAVRT.retryTimer);NAVRT.retryTimer=null}
+    if(NAVRT.futureRetryTimer){clearTimeout(NAVRT.futureRetryTimer);
+      NAVRT.futureRetryTimer=null}
     NAVRT.lastEtaText="";courierFollow=true;navUpdateFollowBtn();
-    var p0=courierPos();if(p0)centerOnMoto(p0,true,16);
+    var p0=courierPos();if(p0)centerOnMoto(p0,true,17);
     fetchNavRoute(2);
   }else if(!NAVRT.route&&!NAVRT.fetching&&
-           now()-NAVRT.lastFetchAt>30000){
+           now()-NAVRT.lastFetchAt>10000){
     fetchNavRoute(1); /* tenta de novo se a rota falhou antes */
   }
   navDrawPins(active,d,dest);
@@ -10116,7 +10279,15 @@ function navOnGpsMove(pos,force){
   if(!d)return;
   var dest=navDestination(d);
   var point=navDestPoint(d,dest);
-  if(!point||NAVRT.fetching)return;
+  if(!point)return;
+  /* linha tracejada de reserva acompanha a motinha ate o OSRM entrar */
+  if(!NAVRT.route&&NAVRT.lineLayers){
+    try{
+      NAVRT.lineLayers.main.setLatLngs([[pos.lat,pos.lng],[point.lat,point.lng]]);
+      NAVRT.lineLayers.casing.setLatLngs([[pos.lat,pos.lng],[point.lat,point.lng]]);
+    }catch(e){}
+  }
+  if(NAVRT.fetching)return;
   var t=now();
   if(!NAVRT.route&&!NAVRT.fallback){fetchNavRoute(1);return}
   var fromOrigin=NAVRT.routeOrigin?
@@ -10460,7 +10631,7 @@ function renderCallOverlay(){
         :'<p style="margin:8px 0"><strong>Coletar:</strong> '+esc(d.storeName)+" — "+esc(d.storeAddress||"")+"<br>"+
          "<strong>Entregar no bairro:</strong> "+esc(d.bairro||"—")+
          "<br><span class='small'>Endereço completo e telefone do cliente aparecem depois da coleta.</span></p>")+
-      '<div class="row wrap"><span class="chip">'+(d.km?Number(d.km).toFixed(1).replace(".",",")+" km":"distância a confirmar")+"</span>"+
+      '<div class="row wrap"><span class="chip">'+(deliveryKmKnown(d)?Number(d.km).toFixed(1).replace(".",",")+" km de entrega":"⚠️ aguardando a loja confirmar os km")+"</span>"+
       (isEncomenda(d)?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
       '<span class="chip">'+esc(payerLabel(d))+"</span>"+
       (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
@@ -10917,6 +11088,16 @@ function openDeliverySheet(id){
            :'<a class="btn dark" download="'+esc(appOrder.pixProofName||"comprovante.pdf")+'" href="'+esc(appOrder.pixProofData)+'">Baixar comprovante (PDF)</a>')+
          "</div>";
     }
+  }
+  /* corrida aguardando sem km (legado): nao toca para ninguem ate a
+     loja confirmar a distancia — taxa recalculada na hora */
+  if(isStore&&d.status==="aguardando"&&!deliveryKmKnown(d)){
+    h+='<div class="card"><h3>⚠️ Confirmar a distância para chamar</h3>'+
+       '<p class="small">Esta corrida ficou <strong>sem os km</strong> loja → cliente, então ela <strong>não está tocando</strong> para nenhum entregador. '+
+       'Digite a distância: a taxa é recalculada ('+fmtBRL(S.settings.baseFeeCents)+' + '+fmtBRL(S.settings.perKmCents)+'/km) e a chamada libera com os km na tela do entregador.</p>'+
+       '<label class="fl" for="confirm-km-'+d.id+'">Distância loja → cliente (km)</label>'+
+       '<input type="text" id="confirm-km-'+d.id+'" inputmode="decimal" placeholder="Ex.: 3,5">'+
+       '<button class="btn red big mt" data-action="confirm-delivery-km" data-id="'+d.id+'">Confirmar km e chamar entregador</button></div>';
   }
   /* ações da loja */
   if(isStore&&d.status==="aguardando"){
@@ -12342,8 +12523,14 @@ function openMapSheet(id){
       themedTileLayer(leafletMap);
       var latlngs=pts.map(function(p){return [p.lat,p.lng]});
       pts.forEach(function(p){
-        if(p.approx)L.circle([p.lat,p.lng],{radius:800,color:"#AB0001",weight:2,
-          fillColor:"#FFCC00",fillOpacity:.35}).addTo(leafletMap).bindPopup(esc(p.label));
+        if(p.approx){
+          /* bairro aproximado sem cobrir as ruas: anel pequeno
+             tracejado + pino, nunca o circulo bege gigante */
+          L.circle([p.lat,p.lng],{radius:300,color:"#AB0001",weight:2,
+            dashArray:"5 6",fillColor:"#FFCC00",fillOpacity:.12})
+            .addTo(leafletMap).bindPopup(esc(p.label));
+          L.marker([p.lat,p.lng]).addTo(leafletMap).bindPopup(esc(p.label));
+        }
         else L.marker([p.lat,p.lng]).addTo(leafletMap).bindPopup(esc(p.label));
       });
       leafletMap.fitBounds(L.latLngBounds(latlngs).pad(0.18));
@@ -12367,7 +12554,10 @@ function openMapSheet(id){
         var geo=route&&route.geometry&&route.geometry.coordinates;
         if(!geo||geo.length<2)throw new Error("sem geometria");
         var line=geo.map(function(c){return [c[1],c[0]]});
-        L.polyline(line,{color:"#FC0D1A",weight:5,opacity:.92,
+        L.polyline(line,{color:"#FFFFFF",weight:11,opacity:.95,
+          lineCap:"round",lineJoin:"round"}).addTo(leafletMap);
+        L.polyline(line,{color:"#E30613",weight:7,opacity:1,
+          lineCap:"round",lineJoin:"round",
           dashArray:hasApprox?"8 7":null}).addTo(leafletMap);
         leafletMap.fitBounds(L.latLngBounds(line).pad(0.12));
         if(statusEl)statusEl.textContent=(hasApprox
@@ -12379,7 +12569,10 @@ function openMapSheet(id){
       .catch(function(){
         clearTimeout(timer);
         if(seq!==mapSeq||!leafletMap||!document.getElementById("map-box"))return;
-        L.polyline(latlngs,{color:"#FC0D1A",weight:4,dashArray:"7 7",opacity:.85}).addTo(leafletMap);
+        L.polyline(latlngs,{color:"#FFFFFF",weight:10,opacity:.95,
+          lineCap:"round",lineJoin:"round"}).addTo(leafletMap);
+        L.polyline(latlngs,{color:"#E30613",weight:6,dashArray:"8 8",opacity:.95,
+          lineCap:"round",lineJoin:"round"}).addTo(leafletMap);
         if(statusEl)statusEl.textContent="⚠️ Não consegui traçar a rota pelas ruas agora — a linha tracejada é só uma aproximação. Use “Abrir no Google Maps” para navegar.";
       });
     },60);
@@ -12941,6 +13134,7 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "accept-delivery":1,"withdraw":1,"cash-choice":1,"confirm-cash-received":1,
   "courier-confirm-enc-payment":1,"courier-reject-enc-payment":1,
   "add-bonus":1,"enc-add-bonus":1,"mark-paid":1,"pay-courier-all":1,
+  "confirm-delivery-km":1,
   "arrived-store":1,"arrived-customer":1,"arrived-return":1,"collect":1,
   "confirm-delivery":1,"confirm-return":1,
   "acerto-send":1,"admin-confirm-settlement":1,"admin-pay-courier":1,
@@ -13342,6 +13536,10 @@ async function doActionInner(action,el){
       case "open-pin-map": openPinMap(el.getAttribute("data-target"),el);break;
       case "accept-delivery": {
         var d=deliveryById(id);if(!d)break;
+        if(d.status==="aguardando"&&!deliveryKmKnown(d)){
+          toast("⚠️ A loja ainda precisa confirmar a distância (km) desta corrida. Ela só toca para você com os km fechados.",6000);
+          break;
+        }
         /* transação: só aceita se ainda estiver aguardando (sem sobrescrever) */
         var acceptPatch={status:"aceita",courierId:m.id,courierName:m.name,
           courierUid:S.authUid||null,courierPlate:m.plate||"",
@@ -13556,6 +13754,28 @@ async function doActionInner(action,el){
           await dbUpdate("deliveries",id,{status:"aguardando",courierId:null,courierName:"",acceptedAt:0,arrivedStoreAt:0,arrivedCustomerAt:0,collectedAt:0});
           render();updateWakeLock();
         }break;
+      case "confirm-delivery-km": {
+        var dkm=deliveryById(id);if(!dkm)break;
+        if(!(m&&m.role==="store"&&dkm.storeId===m.id)||dkm.status!=="aguardando"){
+          toast("Só a loja dona confirma os km de uma corrida aguardando.");break}
+        var kmIn=document.getElementById("confirm-km-"+id);
+        var kmVal=kmIn?parseFloat(String(kmIn.value).replace(",",".")):NaN;
+        if(!(kmVal>0&&kmVal<=200)){
+          toast("Digite a distância em km (ex.: 3,5) para liberar a chamada.",5200);
+          if(kmIn)try{kmIn.focus()}catch(e){}
+          break}
+        kmVal=Math.round(kmVal*10)/10;
+        var feeKm=feeForKm(kmVal);
+        var patchKm={km:kmVal,feeCents:feeKm,
+          platformFeeCents:platformFeeFor(m,feeKm,productsCentsOf(dkm))};
+        /* cobrar do cliente acompanhava a taxa antiga: recalcula junto */
+        if(dkm.payMethod!=="pix"&&dkm.payer==="cliente"&&
+           dkm.chargeCents===(dkm.orderValueCents||0)+(dkm.feeCents||0)+(dkm.bonusCents||0))
+          patchKm.chargeCents=(dkm.orderValueCents||0)+feeKm+(dkm.bonusCents||0);
+        await dbUpdate("deliveries",id,patchKm);
+        toast("✅ Distância fechada: "+kmVal.toFixed(1).replace(".",",")+" km • taxa "+fmtBRL(feeKm)+". A chamada já está tocando para os entregadores.",6000);
+        openDeliverySheet(id);
+        break}
       case "mark-ready":
         await dbUpdate("deliveries",id,{readyAt:now()});openDeliverySheet(id);
         toast("Pedido marcado como pronto. O entregador já vê o aviso.");break;
@@ -13915,7 +14135,7 @@ async function doActionInner(action,el){
         var prepElCp=document.getElementById("prep-"+id);
         var prepCp=prepElCp?clampPrep(prepElCp.value||"20"):20;
         var delIdCp=await createDeliveryFromOrder(ocp,prepCp);
-        if(!delIdCp){toast("Este pedido já foi respondido em outro aparelho.");render();break}
+        if(!delIdCp){if(!createOrderKmBlocked)toast("Este pedido já foi respondido em outro aparelho.");render();break}
         toast("✅ Pagamento confirmado e registrado! Pedido liberado — o sistema já está chamando os entregadores. 🛵",6500);
         S.tab="pedidos";S.detailId=delIdCp;render();openDeliverySheet(delIdCp);
         break}
@@ -13938,7 +14158,7 @@ async function doActionInner(action,el){
         var prepEl=document.getElementById("prep-"+id);
         var prep=prepEl?clampPrep(prepEl.value||"20"):20;
         var delId=await createDeliveryFromOrder(oa,prep);
-        if(!delId){toast("Este pedido já foi respondido em outro aparelho.");render();break}
+        if(!delId){if(!createOrderKmBlocked)toast("Este pedido já foi respondido em outro aparelho.");render();break}
         toast("Pedido aceito! O sistema já está chamando os entregadores. 🛵",5600);
         S.tab="pedidos";S.detailId=delId;render();openDeliverySheet(delId);
         break}
