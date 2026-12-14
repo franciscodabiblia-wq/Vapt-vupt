@@ -5511,10 +5511,20 @@ function customerPointFromForm(){
   /* pino marcado no mapa primeiro; link de localização continua como alternativa */
   return pointFromHidden("c-lat","c-lng")||parseLocationLink(fieldVal("c-locurl"));
 }
+/* busca de rede com prazo: sem isso, um fetch travado no 4G segura o
+   calculo da taxa para sempre e o fechamento do pedido nunca libera */
+async function fetchWithTimeout(url,opts,ms){
+  opts=opts||{};
+  if(typeof AbortController==="undefined")return fetch(url,opts);
+  var ctl=new AbortController();
+  var timer=setTimeout(function(){ctl.abort()},ms||7000);
+  try{return await fetch(url,Object.assign({},opts,{signal:ctl.signal}))}
+  finally{clearTimeout(timer)}
+}
 async function geocode(query){
   var q=encodeURIComponent(query+", Imperatriz, MA, Brasil");
-  var r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+q,
-    {headers:{"Accept":"application/json"}});
+  var r=await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+q,
+    {headers:{"Accept":"application/json"}},7000);
   if(!r.ok)throw new Error("geocode");
   var j=await r.json();
   if(!j.length)return null;
@@ -5524,7 +5534,7 @@ async function roadKm(a,b){
   try{
     var u="https://router.project-osrm.org/route/v1/driving/"+
       a.lng+","+a.lat+";"+b.lng+","+b.lat+"?overview=false";
-    var r=await fetch(u);if(!r.ok)throw new Error("osrm");
+    var r=await fetchWithTimeout(u,{},7000);if(!r.ok)throw new Error("osrm");
     var j=await r.json();
     if(j.routes&&j.routes[0])return j.routes[0].distance/1000;
   }catch(e){}
@@ -7643,6 +7653,7 @@ function viewCustCheckout(){
   }).join("")+
     '<button type="button" class="btn amber big mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
     '<div class="cart-clear-row"><button type="button" class="cart-remove" data-action="cart-clear">Limpar carrinho</button></div></div>';
+  var coProofReady=!!getStagedProof("co-checkout-proof")&&!!store.pixKey&&storeOpen(store);
   h+='<form id="checkout-form"><div class="card"><h2>Entregar para</h2>'+
     '<label class="fl" for="co-name">Seu nome *</label>'+
     '<input type="text" id="co-name" required value="'+esc(cust.name||"")+'" placeholder="Nome de quem vai receber" autocomplete="name">'+
@@ -7685,8 +7696,10 @@ function viewCustCheckout(){
        (store.whatsapp?'<a class="btn green big" target="_blank" rel="noopener" href="'+
          waLink(store.whatsapp,"Olá, "+store.name+"! Quero fazer um pedido pelo Vapt-vupt. Qual é a chave Pix para eu pagar?")+
          '">Pedir a chave Pix no WhatsApp</a>':""))+
-    '<button type="submit" class="btn red big mt" id="co-submit" disabled>Enviar pedido</button>'+
-    '<p class="hint center" id="co-submit-hint">O botão libera depois que você anexar o comprovante do Pix.</p>'+
+    '<button type="submit" class="btn red big mt" id="co-submit"'+(coProofReady?"":" disabled")+'>Enviar pedido</button>'+
+    '<p class="hint center" id="co-submit-hint">'+(coProofReady
+      ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confere se o Pix caiu na conta e confirma."
+      :"O botão libera depois que você anexar o comprovante do Pix.")+'</p>'+
     '<p class="hint center">Confira seu pedido na entrega antes de passar o código ao entregador: '+
     'só passe o código depois de receber.</p></div>'+
     "</form></main>";
@@ -7701,6 +7714,18 @@ function updateCheckoutTotals(){
   var copyValue=document.getElementById("co-copy-value");
   var warn=document.getElementById("co-pay-warn");
   var hint=document.getElementById("co-submit-hint");
+  /* regra do dono: anexou o comprovante (a leitura reconheça ou não),
+     o botão libera na hora. Quem confere se o Pix caiu na conta e
+     confirma ou recusa é o lojista, na tela da loja. Divergência de
+     total vira aviso na tela, nunca botão apagado sem explicação. */
+  var proof=getStagedProof("co-checkout-proof");
+  function syncSubmitBtn(proofHint){
+    if(btn)btn.disabled=!(store&&store.pixKey&&proof&&storeOpen(store));
+    if(hint)hint.textContent=(store&&!storeOpen(store))
+      ?"🔴 A loja fechou no momento: o botão libera quando ela abrir."
+      :proof?proofHint
+      :"O botão libera depois que você anexar o comprovante do Pix.";
+  }
   if(custFee.feeCents!=null){
     var benefitCk=referralBenefit(fieldVal("co-phone"));
     var acPhoneCk=myAppCustomer();
@@ -7726,36 +7751,33 @@ function updateCheckoutTotals(){
         :"Produtos + entrega, sem taxa escondida.")+'</p>';
     if(payTotal)payTotal.textContent=fmtBRL(total);
     if(copyValue)copyValue.setAttribute("data-text",(total/100).toFixed(2).replace(".",","));
-    var proof=getStagedProof("co-checkout-proof");
     if(proof&&proof.totalCents==null){proof.totalCents=total;proof.storeId=S.custStoreId;persistCheckoutProof()}
-    var proofOk=!!proof&&proof.totalCents===total;
     if(warn){
-      if(proof&&!proofOk&&proof.totalCents!=null&&total>proof.totalCents){
+      if(proof&&proof.totalCents!=null&&total>proof.totalCents){
         var diff=total-proof.totalCents;
         warn.innerHTML='<div class="warnbox mt">⚠️ Você adicionou itens e o total subiu de '+
           fmtBRL(proof.totalCents)+' para <strong>'+fmtBRL(total)+'</strong>. '+
           'Se <strong>ainda não pagou</strong>, pague o novo total e troque o comprovante. '+
           'Se <strong>já pagou</strong> '+fmtBRL(proof.totalCents)+', pague só a diferença de <strong>'+
           fmtBRL(diff)+'</strong> na mesma chave Pix e <strong>troque o comprovante</strong> pelo da diferença — '+
-          'e avise a loja no WhatsApp que foram dois Pix. O botão Enviar pedido libera com o comprovante novo.</div>';
-      }else if(proof&&!proofOk){
+          'e avise a loja no WhatsApp que foram dois Pix. Pode enviar mesmo assim: '+
+          'a loja confere se o Pix caiu na conta e confirma ou marca que não caiu.</div>';
+      }else if(proof&&proof.totalCents!=null&&proof.totalCents!==total){
         warn.innerHTML='<div class="warnbox mt">⚠️ O total mudou para '+fmtBRL(total)+
           ' depois que você anexou o comprovante. Confira o valor pago: se pagou outro valor, '+
-          'fale com a loja no WhatsApp ou pague a diferença e troque o comprovante pelo novo.</div>';
+          'fale com a loja no WhatsApp ou pague a diferença e troque o comprovante pelo novo. '+
+          'Pode enviar mesmo assim: a loja confere se o Pix caiu na conta e confirma ou marca que não caiu.</div>';
       }else warn.innerHTML="";
     }
-    if(btn)btn.disabled=!(store&&store.pixKey&&proofOk&&storeOpen(store));
-    if(hint)hint.textContent=(store&&!storeOpen(store))
-      ?"🔴 A loja fechou no momento: o botão libera quando ela abrir."
-      :proofOk
-      ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confirma o pagamento e libera seu pedido."
-      :"O botão libera depois que você anexar o comprovante do Pix.";
+    syncSubmitBtn("Comprovante anexado ✓ — toque em Enviar pedido. "+
+      "A loja confere se o Pix caiu na conta e confirma seu pedido.");
     refreshProofPicker("co-checkout-proof",true);
   }else if(custFee.calculating){
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
       '<p class="hint mt">Recalculando a taxa de entrega para o endereço atual…</p>';
-    if(btn)btn.disabled=true;
+    syncSubmitBtn("Comprovante anexado ✓ — toque em Enviar pedido. "+
+      "A taxa ainda está calculando: ao enviar, o app termina de calcular e a loja confere o Pix na conta.");
   }else{
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
@@ -7764,11 +7786,13 @@ function updateCheckoutTotals(){
       "ou confira o endereço e o bairro — "+
       "a taxa ("+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
       "/km) aparece aqui antes de você confirmar.</div>";
-    if(btn)btn.disabled=true;
+    syncSubmitBtn("Comprovante anexado ✓ — toque em Enviar pedido: "+
+      "o app tenta calcular a taxa de novo e a loja confere se o Pix caiu na conta antes de confirmar.");
   }
 }
 async function computeCustFee(){
   var store=profileById(S.custStoreId);if(!store)return;
+  custFee.calculating=true;
   var key=custFeeKey();
   var seq=++custFee.seq;
   var from=store.lat!=null?{lat:Number(store.lat),lng:Number(store.lng)}:null;
@@ -7839,9 +7863,19 @@ async function submitCustomerOrder(){
     saveCart();render();return;
   }
   if(custFee.feeCents==null||custFee.key!==custFeeKey()){
-    invalidateCustFee();
-    toast("O endereço mudou: recalculando a taxa de entrega antes de confirmar.",5500);
-    computeCustFee();return;
+    toast("Calculando a taxa de entrega para fechar o pedido…",3500);
+    await computeCustFee();
+    for(var wi=0;wi<20&&custFee.feeCents==null&&custFee.calculating;wi++)
+      await new Promise(function(r){setTimeout(r,300)});
+  }
+  if(custFee.feeCents==null){
+    toast("Não consegui calcular a taxa de entrega. Toque em “Marcar no mapa” ou "+
+      "“Usar minha localização”, confira o endereço e o bairro e toque em Enviar pedido "+
+      "de novo — seu comprovante continua anexado.",9000);
+    updateCheckoutTotals();
+    var addrEl=document.getElementById("co-address");
+    if(addrEl)addrEl.scrollIntoView({block:"center"});
+    return;
   }
   if(!store.pixKey){
     toast("A loja ainda não cadastrou a chave Pix. Peça a chave no WhatsApp da loja.",5600);return;
@@ -7857,9 +7891,10 @@ async function submitCustomerOrder(){
     if(picker)picker.scrollIntoView({block:"center"});
     return;
   }
-  if(proof.totalCents!=null&&proof.totalCents!==totalCents){
-    toast("O total mudou depois do comprovante. Confira o valor pago antes de enviar.",5600);return;
-  }
+  /* total diferente do momento em que o comprovante foi anexado não
+     trava o envio (o aviso já apareceu na tela): o pedido sai como
+     aguardando confirmação e o lojista confere se o Pix caiu na
+     conta antes de confirmar ou marcar que não caiu. */
   var deliveryCode=randomCode();
   var lat=parseFloat(fieldVal("co-lat")),lng=parseFloat(fieldVal("co-lng"));
   var data={
@@ -14084,7 +14119,7 @@ async function doActionInner(action,el){
         if(q<=0&&S.cart.notes)delete S.cart.notes[id];
         if(cartCount()===0)S.cart.storeId=null;
         saveCart();render();
-        if(S.custView==="checkout"&&cartCount()>0)scheduleCustFee();
+        if(S.custView==="checkout"&&cartCount()>0)updateCheckoutTotals();
         break}
       case "cart-remove": {
         var pRem=productById(id);
@@ -14093,7 +14128,7 @@ async function doActionInner(action,el){
         if(S.cart.notes)delete S.cart.notes[id];
         if(cartCount()===0)S.cart.storeId=null;
         saveCart();render();
-        if(S.custView==="checkout"&&cartCount()>0)scheduleCustFee();
+        if(S.custView==="checkout"&&cartCount()>0)updateCheckoutTotals();
         toast((pRem?pRem.name:"Item")+" removido do carrinho.");
         break}
       case "go-checkout": {
@@ -14597,7 +14632,8 @@ function afterRender(){
       var el=document.getElementById(fid);
       if(el)el.addEventListener("input",scheduleCustFee);
     });
-    computeCustFee();
+    if(custFee.feeCents!=null&&custFee.key===custFeeKey())updateCheckoutTotals();
+    else computeCustFee();
   }
   var encForm=document.getElementById("encomenda-form");
   if(encForm&&!encForm._bound){
