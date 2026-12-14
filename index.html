@@ -48,7 +48,7 @@
 :root{
   --red:#FC0D1A; --red-dark:#AB0001; --bg:#FFF9F0; --ink:#1C1917; --green:#1E9E62;
   --amber:#FFCC00; --yellow:#FFCC00; --card:#FFFFFF; --line:#F0E2D6; --muted:#6F675F; --soft:#FFF1DC;
-  --radius:16px; --nav-h:68px;
+  --radius:16px; --nav-h:62px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -147,15 +147,16 @@ nav.tabs{position:fixed;bottom:0;box-shadow:0 -4px 18px rgba(28,25,23,.07);user-
   background:#fff;border-top:1.5px solid var(--line);display:flex;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 @media(min-width:900px){nav.tabs{max-width:760px}}
-nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 7px;min-height:var(--nav-h);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  font-size:12.5px;font-weight:800;color:var(--muted);position:relative}
+nav.tabs button{flex:1;border:0;background:none;padding:6px 2px 5px;min-height:var(--nav-h);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:12px;font-weight:800;color:var(--muted);position:relative}
 nav.tabs button.on{color:var(--red)}
 nav.tabs button:active{transform:scale(.94)}
-nav.tabs .ic{font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;
-  width:54px;height:29px;border-radius:999px;transition:background .15s ease}
+nav.tabs .ic{line-height:1;display:flex;align-items:center;justify-content:center;
+  width:48px;height:26px;border-radius:999px;transition:background .15s ease}
+nav.tabs .ic svg{width:22px;height:22px}
 nav.tabs button.on .ic{background:#FFE7E4}
-nav.tabs .nb{position:absolute;top:6px;right:calc(50% - 24px);background:var(--yellow);color:#3A2703;
+nav.tabs .nb{position:absolute;top:4px;right:calc(50% - 24px);background:var(--yellow);color:#3A2703;
   font-size:11px;font-weight:900;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
 .topbar{flex:none;display:flex;align-items:center;gap:10px;background:var(--bg);
   padding:calc(9px + env(safe-area-inset-top,0px)) 16px 7px;
@@ -826,6 +827,97 @@ a.home-search{text-decoration:none}
   .home-sheet{padding-top:14px}.home-hero h1{font-size:29px}
   .home-top{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}}
 
+
+/* ===== loja limpa (mesmo espírito da tela do entregador) =====
+   Topo compacto, faixa de estado fina, atalhos pequenos, ícones
+   desenhados. Nada de bloco gigante ocupando a tela. */
+.app-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-block{width:100%}
+.topbar.store-top{padding-top:calc(7px + env(safe-area-inset-top,0px));padding-bottom:6px;gap:9px}
+.topbar.store-top img{width:34px}
+.topbar.store-top .t{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar.store-top .s{font-size:12px}
+.topbar.store-top .theme-btn{width:38px;height:38px}
+.open-switch{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--muted);border-radius:999px;padding:5px 6px 5px 11px;
+  font-size:12.5px;font-weight:900;min-height:38px}
+.open-switch .os-track{width:38px;height:22px;border-radius:999px;background:#D8D0C4;position:relative;flex:none;transition:background .15s}
+.open-switch .os-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .15s}
+.open-switch.on{color:#0E5C36;border-color:#A9DCC2}
+.open-switch.on .os-track{background:var(--green)}
+.open-switch.on .os-knob{left:19px}
+.open-switch:active{transform:scale(.96)}
+.store-status{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;
+  margin-bottom:12px;font-size:13.5px;font-weight:700;line-height:1.35}
+.store-status.aberta{background:#E6F5ED;color:#0E5C36}
+.store-status.fechada{background:#FFE7E4;color:#AB0001}
+.store-status .grow{min-width:0}
+.store-status .ss-note{font-weight:600;opacity:.85}
+.quick-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px}
+.quick-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:12px 4px 10px;
+  font-size:13px;font-weight:800;color:var(--ink);min-height:76px;justify-content:center}
+.quick-tile:active{transform:scale(.97);border-color:var(--red)}
+.quick-tile .q-ic{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--red-dark);
+  display:flex;align-items:center;justify-content:center}
+.quick-tile .q-ic .app-ic{width:21px;height:21px}
+.quick-tile .nb{position:absolute;top:7px;right:calc(50% - 30px);background:var(--yellow);color:#3A2703;
+  font-size:11px;font-weight:900;border-radius:999px;min-width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;padding:0 5px}
+.sub-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sub-back{flex:none;display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px 7px 9px;
+  font-size:14px;font-weight:800;min-height:40px}
+.sub-back:active{transform:scale(.96)}
+.sub-head .sh-t{font-size:19px;font-weight:900;letter-spacing:-.01em;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.store-main{padding-top:12px}
+main.store-main h1{font-size:23px}
+main.store-main h2{font-size:18.5px}
+main.store-main .card{border-radius:16px;padding:14px;margin-bottom:12px}
+main.store-main .btn.big{min-height:54px;font-size:16.5px;border-radius:14px}
+main.store-main .call-cta{min-height:60px;padding:11px 14px;border-radius:16px;gap:11px;
+  margin-bottom:12px;box-shadow:0 5px 16px rgba(252,13,26,.24)}
+main.store-main .call-cta .c-ic{width:40px;height:40px;color:#3A2703}
+main.store-main .call-cta .c-ic .app-ic{width:24px;height:24px}
+main.store-main .call-cta .c-t{font-size:17.5px}
+main.store-main .call-cta .c-s{font-size:12.5px;margin-top:1px}
+main.store-main .call-cta .c-arrow{font-size:22px}
+main.store-main .store-card{min-height:62px;padding:12px 13px;border-radius:15px;margin-bottom:10px}
+main.store-main .store-card .sc-ic{width:38px;height:38px;flex:none;border-radius:50%;
+  background:#FFE7E4;color:var(--red-dark);display:flex;align-items:center;justify-content:center}
+main.store-main .acerto-hero{border-radius:16px;padding:14px;margin-bottom:12px}
+main.store-main .acerto-hero .big-money{font-size:29px}
+main.store-main .prod-thumb,main.store-main .prod-thumb-ph{width:64px;height:64px;border-radius:12px}
+main.store-main .seg{margin-bottom:12px}
+main.store-main .seg button{min-height:40px;padding:8px 4px}
+main.entry-main{padding-top:16px}
+main.entry-main h1{font-size:24px;display:flex;align-items:center;gap:9px}
+main.entry-main h1 .app-ic{width:26px;height:26px;color:var(--red)}
+main.entry-main .card{border-radius:16px;padding:15px;margin-bottom:12px}
+main.entry-main .btn.big{min-height:54px;font-size:16.5px;border-radius:14px}
+.entry-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;
+  font-weight:700;margin:14px 2px 12px}
+.entry-or:before,.entry-or:after{content:"";flex:1;border-top:1.5px solid var(--line)}
+.entry-note{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--muted);
+  font-weight:600;line-height:1.45;margin:12px 2px 0}
+.entry-note .app-ic{width:18px;height:18px;margin-top:1px;color:var(--green)}
+.link-btn{border:0;background:none;color:var(--red-dark);font-weight:800;font-size:14.5px;
+  padding:10px 4px;min-height:44px}
+.link-btn:active{opacity:.6}
+.profile-item{min-height:64px;padding:12px 13px;border-radius:15px;margin-bottom:10px}
+.avatar{width:44px;height:44px;border-radius:13px;font-size:17px}
+html[data-theme="dark"] .open-switch.on{color:#8FE3B4;border-color:#1E5C3A}
+html[data-theme="dark"] .open-switch .os-track{background:#4A423A}
+html[data-theme="dark"] .open-switch.on .os-track{background:var(--green)}
+html[data-theme="dark"] .store-status.aberta{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .store-status.fechada{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .quick-tile .q-ic,html[data-theme="dark"] main.store-main .store-card .sc-ic{
+  background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .link-btn{color:#FF8A7A}
+
 /* ===== modo escuro / claro (botão sol/lua; vale nos 4 aplicativos) =====
    O ícone troca só por CSS conforme data-theme: alternar não redesenha
    a tela, não perde estado nem faz o mapa piscar. */
@@ -1113,7 +1205,7 @@ function isStandaloneApp(){
 }
 function installButtonHtml(){
   if(isStandaloneApp())return "";
-  return '<button class="btn amber big mt" data-action="install-app">📲 Instalar o app neste aparelho</button>'+
+  return '<button class="btn amber btn-block mt" data-action="install-app">'+appIcon("instalar")+'Instalar o app neste aparelho</button>'+
     '<p class="hint center">Instale para abrir o Vapt-vupt direto da tela inicial, em tela cheia.</p>';
 }
 function hideSplash(){
@@ -2542,7 +2634,7 @@ function validateSession(){
   if(resetAt&&resetAt>(S.sessionAt||0)){
     S.authedId=null;lsDel("vv_session");lsDel("vv_session_at");S.sessionAt=0;
     stopLocationWatch();stopHeartbeat();
-    if(S.screen==="app"){S.entryRole=m.role;S.screen="entrada"}
+    if(S.screen==="app"){S.entryRole=m.role;S.loginProfileId=m.id;S.screen="profile-login"}
     toast("A senha deste perfil foi redefinida. Entre de novo com a senha nova.",6000);
   }
 }
@@ -2673,6 +2765,45 @@ function topbar(sub){
       (S.connected?"Na nuvem":"Sem ligação")+"</span>")+
     "</div>";
 }
+
+/* ícones desenhados do app (traço, sem emoji) */
+function appIcon(n){
+  var p={
+    inicio:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/>',
+    pedidos:'<path d="M6 3.5h12V20l-2-1.6L14 20l-2-1.6L10 20l-2-1.6L6 20z"/><path d="M9 8h6M9 12h6"/>',
+    financas:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.8" cy="15" r="1.1"/>',
+    suporte:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+    perfil:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>',
+    loja:'<path d="M4 10.5V20h16v-9.5"/><path d="M3.6 6.5 5 3h14l1.4 3.5c0 1.8-1.4 3-3.1 3-1.5 0-2.7-.9-3.1-2.2-.4 1.3-1.6 2.2-3.1 2.2s-2.7-.9-3.1-2.2c-.4 1.3-1.6 2.2-3.1 2.2-1.7 0-3.1-1.2-3.1-3z"/><path d="M9.5 20v-5h5v5"/>',
+    cardapio:'<path d="M4 10.5a8 8 0 0 1 16 0z"/><path d="M3 14.5h18"/><path d="M5 18.5h14"/><path d="M12 5V3.5"/>',
+    moto:'<circle cx="5.5" cy="17.5" r="2.8"/><circle cx="18.5" cy="17.5" r="2.8"/><path d="M8.3 17.5h4.4l2-6h2.8"/><path d="M15 5.5h2.2l1.6 6.1a4.8 4.8 0 0 1-.3 5.9"/><path d="M3.8 11.5h4.7l1.6 3.2"/>',
+    cadeado:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/>',
+    sino:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+    dinheiro:'<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/>',
+    instalar:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/>'
+  };
+  return '<svg class="app-ic" viewBox="0 0 24 24" aria-hidden="true">'+(p[n]||"")+"</svg>";
+}
+/* topo compacto da loja: logo, nome da loja, aberto/fechado como
+   interruptor pequeno, sol/lua e o sinal da nuvem só como pontinho */
+function storeTopbar(m){
+  var aberta=storeOpen(m);
+  var sub="Loja"+(m.bairro?" • "+m.bairro:"");
+  return '<div class="topbar store-top"><img src="'+LOGO+'" alt="">'+
+    '<div class="grow"><div class="t">'+esc(m.name)+'</div>'+
+    '<div class="s">'+esc(sub)+"</div></div>"+
+    '<button type="button" class="open-switch'+(aberta?" on":"")+'" role="switch" '+
+      'aria-checked="'+(aberta?"true":"false")+'" data-action="store-toggle-open" data-id="'+m.id+'" '+
+      'aria-label="'+(aberta?"Loja aberta para pedidos. Toque para fechar a loja."
+                             :"Loja fechada para pedidos. Toque para abrir a loja.")+'">'+
+      '<span>'+(aberta?"Aberta":"Fechada")+'</span>'+
+      '<span class="os-track" aria-hidden="true"><span class="os-knob"></span></span></button>'+
+    '<button class="theme-btn" data-action="toggle-theme" '+
+      'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
+    '<span class="badge-dot'+(S.mode==="local"||S.connected?"":" off")+'" '+
+      'title="'+(S.mode==="local"?"Demonstração":S.connected?"Na nuvem":"Sem ligação")+'"></span>'+
+    "</div>";
+}
 function initials(name){var p=String(name||"?").trim().split(/\s+/);
   return ((p[0]||"?")[0]+(p[1]?p[1][0]:"")).toUpperCase()}
 function profileItem(p,plain){
@@ -2684,7 +2815,7 @@ function profileItem(p,plain){
     '<span class="grow"><strong style="font-size:17px">'+esc(p.name)+"</strong><br>"+
     '<span class="small">'+sub+"</span></span>"+
     (p.role==="courier"?'<span class="badge-dot'+(courierLive(p)?"":" off")+'"></span>':"")+
-    (plain?"":'<span style="font-size:18px" title="Protegido por senha">🔒</span>'+
+    (plain?"":'<span style="color:var(--muted);display:flex" title="Protegido por senha">'+appIcon("cadeado")+'</span>'+
     '<span style="font-size:22px;color:var(--muted)">›</span>');
   if(plain)return '<div class="profile-item">'+inner+"</div>";
   return '<button class="profile-item" data-action="enter-profile" data-id="'+p.id+'">'+inner+"</button>";
@@ -2706,8 +2837,12 @@ function applyRoute(){
   else if(r==="loja"||r==="entregador"){
     var role=r==="loja"?"store":"courier";
     var m=me();
+    S.entryRole=role;
     if(m&&m.role===role&&S.authedId===S.meId)S.screen="app";
-    else{S.entryRole=role;S.screen="entrada"}
+    /* perfil salvo neste aparelho: direto para a senha dele,
+       sem listar perfil de ninguém */
+    else if(m&&m.role===role){S.loginProfileId=m.id;S.screen="profile-login"}
+    else S.screen="entrada";
   }
   else if(r==="admin"){S.screen=S.adminAuthed?"admin":"admin-login"}
   /* endereço principal (sem área) SEMPRE abre a apresentação:
@@ -2729,8 +2864,12 @@ function goCliente(){
 function goEntrada(role){
   var m=me();
   setRoute(role==="store"?"loja":"entregador");
+  S.entryRole=role;
+  /* já entrou neste aparelho: direto para dentro, sem tela no meio */
   if(m&&m.role===role&&S.authedId===S.meId){S.screen="app";S.tab="inicio";render();scrollMainTop();return}
-  S.entryRole=role;S.screen="entrada";render();scrollMainTop();
+  /* cadastro salvo neste aparelho, sessão encerrada: só a senha */
+  if(m&&m.role===role){S.loginProfileId=m.id;S.screen="profile-login";render();scrollMainTop();return}
+  S.screen="entrada";render();scrollMainTop();
 }
 /* Tela inicial do app: uma tela só, como no desenho do dono.
    Topo escuro (logo, nome, endereço de entrega, perfil), foto grande
@@ -2872,34 +3011,89 @@ function bindHomeGestures(){
     });
   }
 }
+/* Entrada da loja/entregador SEM lista de perfis: ninguém vê nome,
+   bairro ou cadastro dos outros. Quem já entrou neste aparelho nem
+   passa por aqui (goEntrada leva direto). Quem tem cadastro entra
+   com o WhatsApp cadastrado + senha; quem não tem, cadastra. */
+function entradaLockKey(role,digits){return "vv_login_lock_"+role+"_"+digits}
+function entradaLockUntil(role,digits){return lsGet(entradaLockKey(role,digits),0)}
 function viewEntrada(){
   var role=S.entryRole;
   var isStore=role==="store";
-  var list=S.profiles.filter(function(p){return p.role===role});
-  var m=me();
-  var h=topbar(isStore?"Entrada da loja":"Entrada do entregador")+'<main class="no-nav">';
-  h+="<h1>"+(isStore?"🏪 Sou loja":"🛵 Sou entregador")+"</h1>"+
+  var h=topbar(isStore?"Entrada da loja":"Entrada do entregador")+'<main class="no-nav entry-main">';
+  h+="<h1>"+appIcon(isStore?"loja":"moto")+(isStore?"Sou loja":"Sou entregador")+"</h1>"+
      '<p class="small mb">'+(isStore
-       ?"Toque na sua loja e digite a senha para receber pedidos e chamar entregadores."
-       :"Toque no seu nome e digite a senha para ficar disponível e receber chamadas.")+"</p>";
+       ?"Entre com o WhatsApp cadastrado e a sua senha para receber pedidos e chamar entregadores."
+       :"Entre com o WhatsApp cadastrado e a sua senha para ficar disponível e receber chamadas.")+"</p>";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
-  if(m&&m.role===role)h+=profileItem(m);
-  var others=list.filter(function(p){return !m||p.id!==m.id});
-  if(others.length){
-    if(m&&m.role===role)h+='<h2 class="mt">Trocar de perfil</h2>';
-    h+=others.map(profileItem).join("");
-  }
-  if(!list.length){
-    h+='<div class="card"><h3>Nenhum cadastro ainda</h3>'+
-       '<p class="small">Cadastre '+(isStore?"a primeira loja":"o primeiro entregador")+
-       " para começar. Todo mundo que abrir este link vê os mesmos cadastros, em tempo real.</p></div>";
-  }
-  h+='<button class="btn red big mt" data-action="new-register" data-role="'+role+'">'+
+  h+='<div class="card"><h3>'+(isStore?"Já tenho loja — entrar":"Já tenho cadastro — entrar")+"</h3>"+
+     '<form id="entrada-login-form" data-role="'+role+'">'+
+     '<label class="fl" for="el-whats">WhatsApp cadastrado</label>'+
+     '<input type="tel" id="el-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
+     '<label class="fl" for="el-pass">Senha</label>'+
+     '<input type="password" id="el-pass" required autocomplete="current-password" placeholder="Sua senha">'+
+     '<button class="btn red btn-block mt" type="submit">Entrar</button>'+
+     '<p class="hint">Esqueceu a senha? Fale com o administrador do Vapt-vupt: '+
+     "ele libera a criação de uma senha nova.</p>"+
+     "</form></div>";
+  h+='<div class="entry-or">ainda não tem cadastro?</div>';
+  h+='<button class="btn ghost btn-block" data-action="new-register" data-role="'+role+'">'+
      (isStore?"Cadastrar minha loja":"Cadastrar como entregador")+"</button>";
+  h+='<p class="entry-note">'+appIcon("cadeado")+
+     "<span>Sua conta é só sua: aqui não aparece lista de "+
+     (isStore?"lojas":"entregadores")+
+     ". Neste aparelho, depois de entrar uma vez, o app lembra de você — "+
+     "e ao sair da conta, a sessão é apagada.</span></p>";
   h+=installButtonHtml();
-  h+='<button class="btn ghost big mt" data-action="back-welcome">Voltar</button>';
+  h+='<button class="link-btn" data-action="back-welcome">‹ Voltar</button>';
   h+="</main>";
   return h;
+}
+async function submitEntradaLogin(form){
+  var role=form.getAttribute("data-role");
+  var digits=normalizeWhats(fieldVal("el-whats"));
+  var pass=fieldVal("el-pass");
+  if(!digits){toast("Digite o WhatsApp cadastrado, com DDD.");return}
+  if(entradaLockUntil(role,digits)>now()){
+    toast("Muitas tentativas erradas. Espere alguns minutos e tente de novo.",5200);return}
+  var cands=S.profiles.filter(function(p){
+    return p.role===role&&normalizeWhats(p.whatsapp)===digits});
+  for(var i=0;i<cands.length;i++){
+    var p=cands[i];
+    if(!hasPassword(p))continue;
+    if(profileLockUntil(p.id)>now()){
+      toast("Muitas tentativas erradas neste perfil. Espere 1 minuto.",5200);return}
+    var hash=await hashPassword(p.passwordSalt||p.id,pass);
+    if(hash===p.passwordHash){
+      clearProfileFails(p.id);
+      lsDel(entradaLockKey(role,digits));
+      lsSet("vv_login_fails_"+role+"_"+digits,0);
+      enterProfile(p.id);
+      toast("Bem-vindo(a), "+p.name+"!");
+      return;
+    }
+  }
+  /* senha liberada pelo administrador há pouco: criar a nova agora.
+     Fora dessa janela, perfil sem senha NÃO é reivindicável por
+     quem só sabe o WhatsApp. */
+  var resetP=cands.filter(function(p){
+    return !hasPassword(p)&&p.passwordResetAt&&now()-p.passwordResetAt<24*60*60*1000})[0];
+  if(resetP){
+    S.entryRole=role;S.loginProfileId=resetP.id;S.screen="profile-login";
+    render();scrollMainTop();
+    toast("Senha liberada: crie a sua senha nova agora.",5200);
+    return;
+  }
+  var fk="vv_login_fails_"+role+"_"+digits;
+  var fails=(lsGet(fk,0)||0)+1;
+  if(fails>=5){
+    lsSet(entradaLockKey(role,digits),now()+5*60*1000);lsSet(fk,0);
+    toast("5 tentativas erradas seguidas: entrada bloqueada por 5 minutos neste aparelho.",5600);
+  }else{
+    lsSet(fk,fails);
+    /* erro genérico: não confirma se o WhatsApp tem cadastro ou não */
+    toast("WhatsApp ou senha incorretos. Tentativa "+fails+" de 5.");
+  }
 }
 
 /* ================= senha por perfil (login simples) =================
@@ -2935,10 +3129,18 @@ function enterProfile(id){
   var _p=profileById(id);if(_p)setRoute(_p.role==="store"?"loja":"entregador");
   unlockAudio();render();startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
 }
+function canCreateProfilePass(p){
+  if(!p||hasPassword(p))return false;
+  var m=me();
+  if(m&&m.id===p.id)return true; /* perfil salvo neste aparelho */
+  return !!(p.passwordResetAt&&now()-p.passwordResetAt<24*60*60*1000);
+}
 function viewProfileLogin(){
   var p=profileById(S.loginProfileId);
-  var h=topbar(p.role==="store"?"Entrar na loja":"Entrar como entregador")+'<main class="no-nav">';
-  h+="<h1>"+esc(p.name)+"</h1>"+profileItem(p,true);
+  var h=topbar(p.role==="store"?"Entrar na loja":"Entrar como entregador")+
+        '<main class="no-nav entry-main">';
+  h+="<h1>"+appIcon(p.role==="store"?"loja":"moto")+
+     (p.role==="store"?"Sou loja":"Sou entregador")+"</h1>"+profileItem(p,true);
   if(hasPassword(p)){
     var lock=profileLockUntil(p.id);
     h+='<div class="card"><form id="profile-login-form">'+
@@ -2948,12 +3150,12 @@ function viewProfileLogin(){
       h+='<div class="err mt">Muitas tentativas erradas. Tente de novo em '+
          '<span data-profile-lock-countdown>'+Math.ceil((lock-now())/1000)+"</span> segundos.</div>";
     }
-    h+='<div class="btn-row mt"><button class="btn red big" type="submit"'+
-       (lock>now()?" disabled":"")+">Entrar</button></div>"+
+    h+='<button class="btn red btn-block mt" type="submit"'+
+       (lock>now()?" disabled":"")+">Entrar</button>"+
        '<p class="hint">Esqueceu a senha? Fale com o administrador do Vapt-vupt: '+
-       "ele apaga a senha atual e você cria uma nova na próxima entrada.</p>"+
+       "ele libera a criação de uma senha nova.</p>"+
        "</form></div>";
-  }else{
+  }else if(canCreateProfilePass(p)){
     h+='<div class="card"><h3>Criar a senha deste perfil</h3>'+
        '<p class="small"><strong>Este perfil ainda não tem senha. Crie uma agora.</strong> '+
        "É ela que protege os pedidos e as finanças deste perfil: sem a senha, ninguém entra nele.</p>"+
@@ -2962,11 +3164,18 @@ function viewProfileLogin(){
        '<input type="password" id="pf-new" required autocomplete="new-password" placeholder="Nova senha">'+
        '<label class="fl" for="pf-new2">Repetir a senha</label>'+
        '<input type="password" id="pf-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
-       '<div class="btn-row mt"><button class="btn red big" type="submit">Criar senha e entrar</button></div>'+
-       '<p class="hint">Guarde bem a senha: ela será pedida ao entrar neste perfil em outro aparelho.</p>'+
+       '<button class="btn red btn-block mt" type="submit">Criar senha e entrar</button>'+
+       '<p class="hint">Guarde bem a senha: ela será pedida ao entrar neste perfil em outro aparelho, '+
+       "junto com o WhatsApp cadastrado.</p>"+
        "</form></div>";
+  }else{
+    h+='<div class="card"><h3>Senha não definida</h3>'+
+       '<p class="small">Este perfil está sem senha e a liberação para criar uma nova '+
+       "não está ativa. Fale com o administrador do Vapt-vupt para liberar.</p></div>";
   }
-  h+='<button class="btn ghost big" data-action="back-welcome">Voltar</button></main>';
+  h+='<button class="link-btn" data-action="entrada-outra" data-role="'+p.role+'">'+
+     "Não é você? Entrar com outra conta</button>"+
+     '<button class="link-btn" data-action="back-welcome">‹ Voltar</button></main>';
   return h;
 }
 async function submitProfileLogin(){
@@ -2985,7 +3194,7 @@ async function submitProfileLogin(){
 }
 async function submitProfileCreatePass(){
   var p=profileById(S.loginProfileId);if(!p)return;
-  if(hasPassword(p)){render();return}
+  if(!canCreateProfilePass(p)){render();return}
   var p1=fieldVal("pf-new"),p2=fieldVal("pf-new2");
   if(p1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
   if(p1!==p2){toast("As senhas não conferem.");return}
@@ -3005,11 +3214,11 @@ function viewRegister(){
   var role=editing?editing.role:S.registerRole;
   var p=editing||{};
   var h=topbar(editing?"Editar perfil":(role==="store"?"Cadastro da loja":"Cadastro do entregador"))+
-        '<main class="no-nav">';
+        '<main class="no-nav entry-main">';
   h+="<h1>"+(editing?"Editar perfil":(role==="store"?"Cadastrar minha loja":"Cadastrar como entregador"))+"</h1>";
   if(!editing){
-    h+='<div class="seg"><button class="'+(role==="store"?"on":"")+'" data-action="register-role" data-role="store">🏪 Loja</button>'+
-       '<button class="'+(role==="courier"?"on":"")+'" data-action="register-role" data-role="courier">🛵 Entregador</button></div>';
+    h+='<div class="seg"><button class="'+(role==="store"?"on":"")+'" data-action="register-role" data-role="store">Loja</button>'+
+       '<button class="'+(role==="courier"?"on":"")+'" data-action="register-role" data-role="courier">Entregador</button></div>';
   }
   h+='<form id="register-form" data-role="'+role+'"><div class="card">';
   h+='<label class="fl" for="f-name">'+(role==="store"?"Nome da loja":"Seu nome")+' *</label>'+
@@ -3027,7 +3236,8 @@ function viewRegister(){
        '<p class="hint">Quem pede pelo app paga primeiro nesta chave (pedido + entrega), anexa o comprovante e só então envia o pedido. Você confirma o pagamento no app para liberar.</p>';
   }
   h+='<label class="fl" for="f-whats">WhatsApp *</label>'+
-     '<input type="tel" id="f-whats" required inputmode="tel" value="'+esc(p.whatsapp||"")+'" placeholder="(99) 9 9999-9999">';
+     '<input type="tel" id="f-whats" required inputmode="tel" value="'+esc(p.whatsapp||"")+'" placeholder="(99) 9 9999-9999">'+
+     (editing?"":'<p class="hint">É com este WhatsApp e a sua senha que você entra em outro aparelho. Ninguém vê o seu cadastro numa lista.</p>');
   if(role==="store"){
     h+='<label class="fl" for="f-address">Endereço da loja *</label>'+
        '<input type="text" id="f-address" required value="'+esc(p.address||"")+'" placeholder="Rua, número">'+
@@ -3060,9 +3270,9 @@ function viewRegister(){
        '<p class="hint">É esta senha que protege o perfil: só quem sabe a senha entra nele. '+
        "Neste aparelho, depois de entrar uma vez, o app lembra de você.</p>";
   }
-  h+='<div class="btn-row mt"><button type="submit" class="btn red big">'+(editing?"Salvar alterações":"Criar cadastro e entrar")+"</button></div>";
+  h+='<button type="submit" class="btn red btn-block mt">'+(editing?"Salvar alterações":"Criar cadastro e entrar")+"</button>";
   h+="</div></form>";
-  h+='<button class="btn ghost big" data-action="'+(editing?"back-app":"back-welcome")+'">Voltar</button>';
+  h+='<button class="link-btn" data-action="'+(editing?"back-app":"back-welcome")+'">‹ Voltar</button>';
   h+="</main>";
   return h;
 }
@@ -3071,6 +3281,12 @@ async function submitRegister(form){
   var editing=S.editingProfileId?profileById(S.editingProfileId):null;
   var data={role:role,name:fieldVal("f-name"),whatsapp:normalizeWhats(fieldVal("f-whats")),active:true};
   if(!data.name||!data.whatsapp){toast("Preencha nome e WhatsApp válido com DDD (10 ou 11 dígitos).");return}
+  if(!editing&&S.profiles.some(function(x){
+       return x.role===role&&normalizeWhats(x.whatsapp)===data.whatsapp})){
+    toast("Já existe um cadastro de "+(role==="store"?"loja":"entregador")+
+      " com este WhatsApp. Volte e entre com o WhatsApp e a senha — ou fale com o administrador.",6500);
+    return;
+  }
   if(role==="store"){
     data.ownerName=fieldVal("f-owner");data.address=fieldVal("f-address");data.bairro=fieldVal("f-bairro");
     data.storeType=fieldVal("f-type")||"Lanchonete";data.pixKey=fieldVal("f-store-pix");
@@ -3218,7 +3434,9 @@ function viewApp(){
   if(m.role==="courier"&&S.tab==="inicio"&&
      (!courierActive().length||S.courierNav))
     return '<main class="courier-map-main">'+viewCourierHome()+"</main>";
-  var h=topbar(m.name+(m.role==="store"?" • Loja":" • Entregador"))+"<main>";
+  var h=(m.role==="store"?storeTopbar(m)
+        :topbar(m.name+" • Entregador"))+
+        '<main'+(m.role==="store"?' class="store-main"':"")+">";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
   else if(S.tab==="pedidos")h+=viewPedidos();
@@ -3226,12 +3444,12 @@ function viewApp(){
   else if(S.tab==="suporte")h+=viewSuporte();
   else if(S.tab==="perfil")h+=viewPerfil();
   h+="</main>";
-  var tabs=[["inicio","🏠","Início"],["pedidos","🧾","Pedidos"],["financas","💰","Finanças"],
-            ["suporte","💬","Suporte"],["perfil","👤","Perfil"]];
+  var tabs=[["inicio","inicio","Início"],["pedidos","pedidos","Pedidos"],["financas","financas","Finanças"],
+            ["suporte","suporte","Suporte"],["perfil","perfil","Perfil"]];
   h+='<nav class="tabs">'+tabs.map(function(t){
     var b=tabBadge(t[0]);
     return '<button class="'+(S.tab===t[0]?"on":"")+'" data-action="tab" data-tab="'+t[0]+'">'+
-      '<span class="ic">'+t[1]+"</span>"+t[2]+
+      '<span class="ic">'+appIcon(t[1])+"</span>"+t[2]+
       (b?'<span class="nb" data-badge="'+t[0]+'">'+b+"</span>":"")+"</button>";
   }).join("")+"</nav>";
   return h;
@@ -3535,12 +3753,12 @@ function pushCardHtml(){
       '<strong>Configurações do site → Notificações → Permitir</strong>'+
       (isIOSDevice()?' (no iPhone: <strong>Ajustes → Notificações → Vapt-vupt → Permitir</strong>)':"")+
       '. Depois volte aqui.</p>'+
-      '<button class="btn amber big" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>Já liberei — ativar avisos</button></div>';
+      '<button class="btn amber btn-block" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>Já liberei — ativar avisos</button></div>';
   if(perm!=="granted")
     return '<div class="card"><h3>🔔 Ativar avisos neste celular</h3>'+
       '<p class="small">Ative '+purpose+' Você pode recusar e continuar usando o app normalmente.</p>'+
-      '<button class="btn red big" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>'+
-      (PUSH.busy?"Ativando…":"🔔 Ativar avisos")+"</button></div>";
+      '<button class="btn red btn-block" data-action="push-enable"'+(PUSH.busy?" disabled":"")+'>'+
+      (PUSH.busy?"Ativando…":appIcon("sino")+"Ativar avisos")+"</button></div>";
   /* permissão concedida */
   var sub;
   if(!pushVapidKey())
@@ -3624,28 +3842,38 @@ function viewAdminPush(){
 function viewStoreHome(){
   var m=me();
   var pend=pendingAppOrders().length;
-  var h='<div class="seg">'+
-    '<button class="'+(S.storeSub==="chamar"?"on":"")+'" data-action="store-sub" data-sub="chamar">🛵 Chamar</button>'+
-    '<button class="'+(S.storeSub==="pedidosapp"?"on":"")+'" data-action="store-sub" data-sub="pedidosapp">🧾 Pedidos'+
-      (pend?'<span class="nb-inline">'+pend+"</span>":"")+"</button>"+
-    '<button class="'+(S.storeSub==="loja"?"on":"")+'" data-action="store-sub" data-sub="loja">🏪 Loja</button>'+
-    '<button class="'+(S.storeSub==="cardapio"?"on":"")+'" data-action="store-sub" data-sub="cardapio">🍔 Cardápio</button></div>';
-  h+=storeOpenHeroHtml(m,false);
-  /* chamada manual sempre visível no topo da tela inicial da loja,
-     junto da área de pedidos recebidos — sem precisar procurar no menu */
+  /* sub-telas (pedidos do app, minha loja, cardápio): cabeçalho fino
+     com voltar, sem fileira de abas gigante no topo */
+  if(S.storeSub!=="chamar"){
+    var titles={pedidosapp:"Pedidos do app",loja:"Minha loja",cardapio:"Cardápio"};
+    var h='<div class="sub-head"><button type="button" class="sub-back" '+
+      'data-action="store-sub" data-sub="chamar">‹ Início</button>'+
+      '<span class="sh-t">'+esc(titles[S.storeSub]||"")+"</span></div>";
+    if(S.storeSub==="loja")return h+viewMinhaLoja();
+    if(S.storeSub==="cardapio")return h+viewCardapio();
+    return h+viewPedidosApp();
+  }
+  var h=storeOpenHeroHtml(m,false);
+  /* chamada manual sempre fácil de achar, tamanho normal */
   h+='<button type="button" class="call-cta" data-action="open-manual-call" '+
      'aria-label="Chamar entregador para pedido de fora do app">'+
-     '<span class="c-ic" aria-hidden="true">🛵</span>'+
+     '<span class="c-ic" aria-hidden="true">'+appIcon("moto")+"</span>"+
      '<span class="grow"><span class="c-t">Chamar entregador</span>'+
-     '<span class="c-s">Para pedidos de fora do app — WhatsApp, telefone ou balcão</span></span>'+
+     '<span class="c-s">Pedido de fora do app — WhatsApp, telefone ou balcão</span></span>'+
      '<span class="c-arrow" aria-hidden="true">›</span></button>';
-  if(S.storeSub==="loja")return h+viewMinhaLoja();
-  if(S.storeSub==="cardapio")return h+viewCardapio();
-  if(S.storeSub==="pedidosapp")return h+viewPedidosApp();
+  h+='<div class="quick-row">'+
+     '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
+       '<span class="q-ic">'+appIcon("pedidos")+"</span>Pedidos do app"+
+       (pend?'<span class="nb">'+pend+"</span>":"")+"</button>"+
+     '<button type="button" class="quick-tile" data-action="store-sub" data-sub="cardapio">'+
+       '<span class="q-ic">'+appIcon("cardapio")+"</span>Cardápio</button>"+
+     '<button type="button" class="quick-tile" data-action="store-sub" data-sub="loja">'+
+       '<span class="q-ic">'+appIcon("loja")+"</span>Minha loja</button>"+
+     "</div>";
   if(pend){
     var pendPay=myStoreOrders().filter(orderAwaitingPayment).length;
     h+='<button class="store-card new-order" data-action="store-sub" data-sub="pedidosapp">'+
-       '<span style="font-size:30px">'+(pendPay?"💰":"🧾")+'</span><span class="grow"><strong>'+
+       '<span class="sc-ic">'+appIcon(pendPay?"dinheiro":"pedidos")+'</span><span class="grow"><strong>'+
        (pendPay?pendPay+" pagamento(s) para confirmar!":pend+" pedido(s) novo(s) do app!")+"</strong><br>"+
        '<span class="small">'+(pendPay
          ?"Confira se o Pix caiu e confirme: só então o pedido é liberado e o entregador é chamado."
@@ -3656,7 +3884,7 @@ function viewStoreHome(){
   if(cashHome.length){
     var cashHomeTotal=cashHome.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
     h+='<button class="store-card new-order" data-action="tab" data-tab="financas">'+
-       '<span style="font-size:30px">💵</span><span class="grow"><strong>'+
+       '<span class="sc-ic">'+appIcon("dinheiro")+'</span><span class="grow"><strong>'+
        fmtBRL(cashHomeTotal)+" em dinheiro para receber do entregador</strong><br>"+
        '<span class="small">Ele escolheu deixar o dinheiro na loja. Toque para confirmar o recebimento quando ele entregar.</span></span>'+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
@@ -3736,7 +3964,7 @@ function viewCallForm(){
        return '<option value="'+c.id+'"'+(draftVal("target")===c.id?" selected":"")+">"+
          esc(c.name)+" ("+courierStatusLabel(c)+")</option>"}).join("")+"</select>";
   h+='<div class="okbox mt" id="c-fee-preview">Taxa de entrega: calculando…</div>';
-  h+='<button type="submit" class="btn red big">🛵 Chamar entregador</button>';
+  h+='<button type="submit" class="btn red btn-block">Chamar entregador</button>';
   if(draftVal("name")||draftVal("address")||draftVal("locationUrl"))
     h+='<button type="button" class="btn ghost small-btn mt" data-action="clear-call-draft">Descartar rascunho</button>';
   h+="</div></form>";
@@ -3983,7 +4211,7 @@ function viewMinhaLoja(){
   }).join("");
   var aberta=m.openNow!==false;
   var h='<div class="card"><h2>'+esc(m.name)+"</h2>"+
-    '<div class="switch-row"><div class="grow"><strong>'+(aberta?"🟢 Loja aberta para pedidos":"🔴 Loja fechada")+"</strong>"+
+    '<div class="switch-row"><div class="grow"><strong>'+(aberta?"Loja aberta para pedidos":"Loja fechada")+"</strong>"+
     '<div class="small">'+(aberta?"Clientes podem pedir pelo app agora.":"Clientes veem a loja, mas não conseguem pedir.")+"</div></div>"+
     '<label class="switch"><input type="checkbox" id="store-open-toggle" aria-label="Loja aberta para pedidos"'+(aberta?" checked":"")+'><span class="tr"></span></label></div>'+
     storeOpenChangedNote(m)+
@@ -3991,9 +4219,9 @@ function viewMinhaLoja(){
     '<div class="kv"><span class="k">Endereço</span><span class="v">'+esc([m.address,m.bairro].filter(Boolean).join(" - ")||"—")+"</span></div>"+
     '<div class="kv"><span class="k">WhatsApp</span><span class="v">'+esc(fmtPhone(m.whatsapp))+"</span></div>"+
     '<div class="kv"><span class="k">Chave Pix da loja</span><span class="v pix-key">'+esc(m.pixKey||"não cadastrada")+"</span></div>"+
-    '<div class="kv"><span class="k">Localização</span><span class="v">'+(m.lat!=null?"📍 salva":"não salva")+"</span></div>"+
+    '<div class="kv"><span class="k">Localização</span><span class="v">'+(m.lat!=null?"salva":"não salva")+"</span></div>"+
     '<div class="btn-row mt"><button class="btn dark" data-action="edit-profile">Editar dados da loja</button>'+
-    '<button class="btn green" data-action="use-my-location-profile">📍 Usar minha localização</button></div></div>';
+    '<button class="btn green" data-action="use-my-location-profile">Usar minha localização</button></div></div>';
   h+='<div class="card"><h3>Distância e taxa por bairro</h3>'+
      '<p class="small">Calculada das suas entregas anteriores (média loja → cliente).</p>';
   if(rows)h+='<div class="table-wrap"><table><tr><th>Bairro</th><th>Entregas</th><th class=\'r\'>Distância</th><th class=\'r\'>Taxa</th></tr>'+rows+"</table></div>";
@@ -4021,8 +4249,8 @@ function viewCardapio(){
     'com o link do app, pronto para compartilhar e ganhar clientes novos.</p>'+
     '<label class="fl">Foto do prato</label>'+
     '<div class="btn-row">'+
-    '<label class="btn dark" for="menu-photo-cam">📷 Tirar foto</label>'+
-    '<label class="btn ghost" for="menu-photo">🖼️ Escolher da galeria</label></div>'+
+    '<label class="btn dark" for="menu-photo-cam">Tirar foto</label>'+
+    '<label class="btn ghost" for="menu-photo">Escolher da galeria</label></div>'+
     '<input type="file" id="menu-photo-cam" class="file-hidden" accept="image/*" capture="environment">'+
     '<input type="file" id="menu-photo" class="file-hidden" accept="image/*">'+
     '<p class="hint">“Tirar foto” abre a câmera do celular. Se a câmera não abrir, permita o acesso ou escolha da galeria.</p>'+
@@ -4127,7 +4355,7 @@ function orderById(id){return S.orders.find(function(o){return o.id===id})||null
 function storeOpen(store){return !!store&&store.openNow!==false}
 function storeOpenChip(store){
   return '<span class="chip '+(storeOpen(store)?"green":"red")+'">'+
-    (storeOpen(store)?"🟢 Aberta agora":"🔴 Fechada no momento")+"</span>";
+    (storeOpen(store)?"Aberta agora":"Fechada no momento")+"</span>";
 }
 function storeOpenChangedNote(store){
   if(!store||!store.openChangedAt)return "";
@@ -4137,23 +4365,27 @@ function storeOpenChangedNote(store){
 }
 /* botao grande e obvio de abrir/fechar: tela inicial da loja e,
    para o administrador, na tela do cardapio da loja */
+/* faixa compacta de estado: uma linha, com o interruptor pequeno.
+   (Na loja o mesmo interruptor fica também no topo.) */
 function storeOpenHeroHtml(store,adminMode){
   var aberta=storeOpen(store);
-  return '<div class="store-open-hero '+(aberta?"aberta":"fechada")+'">'+
-    '<div class="so-state">'+(aberta?"🟢 Loja ABERTA":"🔴 Loja FECHADA")+"</div>"+
-    '<div class="so-sub">'+(aberta
-      ?(adminMode?"Clientes podem pedir desta loja pelo app agora."
-                 :"Clientes podem pedir pelo app agora. Boa venda!")
-      :(adminMode?"Clientes veem a loja e o cardápio, mas não conseguem pedir."
-                 :"Clientes veem sua loja e o cardápio, mas não conseguem pedir."))+
-    "</div>"+
-    '<button type="button" class="btn big" data-action="store-toggle-open" data-id="'+store.id+'">'+
-    (aberta?"🔴 Fechar loja":"🟢 Abrir loja")+"</button>"+
-    (store.openChangedAt
-      ?'<div class="small" style="color:#fff;opacity:.9;margin-top:8px">'+
-       (aberta?"Aberta":"Fechada")+" em "+fmtDate(store.openChangedAt)+
-       (store.openChangedBy?" por "+esc(store.openChangedBy):"")+"</div>"
-      :"")+
+  var note=store.openChangedAt
+    ?' <span class="ss-note">('+(aberta?"aberta":"fechada")+" em "+
+      fmtDate(store.openChangedAt)+
+      (store.openChangedBy?" por "+esc(store.openChangedBy):"")+")</span>"
+    :"";
+  return '<div class="store-status '+(aberta?"aberta":"fechada")+'">'+
+    '<span class="badge-dot'+(aberta?"":" off")+'"></span>'+
+    '<span class="grow"><strong>'+(aberta?"Loja aberta":"Loja fechada")+"</strong> — "+
+    (aberta
+      ?(adminMode?"clientes podem pedir desta loja agora.":"recebendo pedidos pelo app. Boa venda!")
+      :(adminMode?"clientes veem a loja, mas não pedem.":"clientes veem o cardápio, mas não pedem."))+
+    note+"</span>"+
+    '<button type="button" class="open-switch'+(aberta?" on":"")+'" role="switch" '+
+      'aria-checked="'+(aberta?"true":"false")+'" data-action="store-toggle-open" data-id="'+store.id+'" '+
+      'aria-label="'+(aberta?"Fechar a loja":"Abrir a loja")+'">'+
+      '<span>'+(aberta?"Aberta":"Fechada")+'</span>'+
+      '<span class="os-track" aria-hidden="true"><span class="os-knob"></span></span></button>'+
     "</div>";
 }
 function storeActiveWorkCount(storeId){
@@ -4263,7 +4495,7 @@ function viewProdutosLoja(store,adminMode){
   var editing=S.editingProductId?productById(S.editingProductId):null;
   if(editing&&editing.storeId!==m.id)editing=null;
   var h=adminMode
-    ?"<h2>🍔 Cardápio de "+esc(m.name)+"</h2>"+
+    ?"<h2>Cardápio de "+esc(m.name)+"</h2>"+
      '<p class="small mb">Você está editando o cardápio desta loja como administrador: '+
      'lance pratos novos, edite, pause, exclua e altere preços. '+
      'Tudo aparece <strong>na hora</strong> no app do cliente e no app da loja. '+
@@ -4279,9 +4511,9 @@ function viewProdutosLoja(store,adminMode){
        '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
   if(!storeOpen(m))
     h+=adminMode
-      ?'<div class="warnbox">🔴 Esta loja está <strong>fechada</strong> para pedidos do app agora. '+
+      ?'<div class="warnbox">Esta loja está <strong>fechada</strong> para pedidos do app agora. '+
        'O cardápio continua editável e volta a valer quando ela abrir.</div>'
-      :'<div class="warnbox">🔴 Sua loja está <strong>fechada</strong> para pedidos do app. Abra em “Minha loja” quando estiver pronta.</div>';
+      :'<div class="warnbox">Sua loja está <strong>fechada</strong> para pedidos do app. Abra no interruptor do topo quando estiver pronta.</div>';
   var photoFor=productPhotoForId(m.id,editing?editing.id:null);
   var photo=(prodState.forId&&prodState.forId!==photoFor)?(editing?editing.photoData||"":"")
     :(prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":"")));
@@ -4294,8 +4526,8 @@ function viewProdutosLoja(store,adminMode){
     '<input type="text" id="pf-price" inputmode="decimal" required value="'+esc(editing?moneyInput(editing.priceCents):"")+'" placeholder="0,00">'+
     '<label class="fl">Foto do produto (opcional)</label>'+
     '<div class="btn-row">'+
-    '<label class="btn dark" for="pf-photo-cam">📷 Tirar foto</label>'+
-    '<label class="btn ghost" for="pf-photo">🖼️ Escolher da galeria</label></div>'+
+    '<label class="btn dark" for="pf-photo-cam">Tirar foto</label>'+
+    '<label class="btn ghost" for="pf-photo">Escolher da galeria</label></div>'+
     '<input type="file" id="pf-photo-cam" class="file-hidden" accept="image/*" capture="environment">'+
     '<input type="file" id="pf-photo" class="file-hidden" accept="image/*">'+
     '<p class="hint">“Tirar foto” abre a câmera do celular. Se a câmera não abrir, permita o acesso ou escolha da galeria.</p>'+
@@ -4306,7 +4538,7 @@ function viewProdutosLoja(store,adminMode){
     '<div class="switch-row"><div class="grow"><strong>Disponível para pedir</strong>'+
     '<div class="small">Desligado, o produto some do app do cliente.</div></div>'+
     '<label class="switch"><input type="checkbox" id="pf-available" aria-label="Disponível para pedir"'+(!editing||editing.available!==false?" checked":"")+'><span class="tr"></span></label></div>'+
-    '<div class="btn-row mt"><button type="submit" class="btn red big">'+(editing?"Salvar produto":"Adicionar ao cardápio")+"</button>"+
+    '<div class="btn-row mt"><button type="submit" class="btn red">'+(editing?"Salvar produto":"Adicionar ao cardápio")+"</button>"+
     (editing?'<button type="button" class="btn ghost" data-action="prod-cancel-edit">Cancelar</button>'
             :'<button type="button" class="btn ghost" data-action="prod-clear-draft">Limpar</button>')+
     "</div></div></form>";
@@ -4874,8 +5106,7 @@ function viewPedidosApp(){
     var i=orderStatusInfo(o);
     return (i.step===3||i.step===-1)&&!orderRefundPending(o)&&o.issueStatus!=="aberto"
   }).slice(0,15);
-  var h="<h1>Pedidos do app</h1>"+
-    '<p class="small mb">O cliente paga primeiro e envia o comprovante (o app lê e confere o valor, '+
+  var h='<p class="small mb">O cliente paga primeiro e envia o comprovante (o app lê e confere o valor, '+
     'mas o selo não prova o pagamento). Você confere se o Pix caiu na conta, '+
     'confirma aqui e só então o pedido entra no preparo e o entregador é chamado. '+
     'Taxa sem surpresa: cada pedido mostra a taxa do entregador e a taxa da plataforma separadas, '+
@@ -4884,13 +5115,13 @@ function viewPedidosApp(){
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Nenhum pedido pelo app ainda. Monte seu cardápio e divulgue o link para os clientes.</p></div>';
   if(refunds.length)
-    h+="<h2>↩️ Reembolsos pendentes ("+refunds.length+")</h2>"+refunds.map(appOrderCard).join("");
+    h+="<h2>Reembolsos pendentes ("+refunds.length+")</h2>"+refunds.map(appOrderCard).join("");
   if(issues.length)
-    h+="<h2>⚠️ Veio algo errado ("+issues.length+")</h2>"+issues.map(appOrderCard).join("");
+    h+="<h2>Veio algo errado ("+issues.length+")</h2>"+issues.map(appOrderCard).join("");
   if(awaitingPay.length)
-    h+="<h2>💰 Aguardando confirmação de pagamento ("+awaitingPay.length+")</h2>"+
+    h+="<h2>Aguardando confirmação de pagamento ("+awaitingPay.length+")</h2>"+
        awaitingPay.map(appOrderCard).join("");
-  if(pending.length)h+="<h2>🆕 Novos ("+pending.length+")</h2>"+pending.map(appOrderCard).join("");
+  if(pending.length)h+="<h2>Novos ("+pending.length+")</h2>"+pending.map(appOrderCard).join("");
   if(andamento.length)h+="<h2>Em andamento</h2>"+andamento.map(appOrderCard).join("");
   if(fim.length)h+="<h2>Recentes</h2>"+fim.map(appOrderCard).join("");
   return h;
@@ -8798,7 +9029,7 @@ function viewStoreFinance(){
   var h="<h1>Finanças da loja</h1>"+limitWarningHtml()+
     '<div class="seg">'+
     '<button class="'+(S.finSub!=="acerto"?"on":"")+'" data-action="fin-sub" data-sub="resumo">Resumo</button>'+
-    '<button class="'+(S.finSub==="acerto"?"on":"")+'" data-action="fin-sub" data-sub="acerto">🤝 Acerto</button></div>';
+    '<button class="'+(S.finSub==="acerto"?"on":"")+'" data-action="fin-sub" data-sub="acerto">Acerto</button></div>';
   if(S.finSub==="acerto")return h+viewStoreAcerto(m,periods);
   var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
   var unpaid=done.filter(function(d){return !d.paid});
@@ -8810,12 +9041,12 @@ function viewStoreFinance(){
      esc(current.period.label)+'): taxas dos entregadores '+fmtBRL(current.pending.courier)+
      ' + taxa da plataforma '+fmtBRL(current.pending.platform)+
      (current.pending.cashDeduction?' − desconto em espécie '+fmtBRL(current.pending.cashDeduction):"")+'.</p>'+
-     '<button class="btn amber big" data-action="fin-sub" data-sub="acerto">Ver acerto e repassar</button></div>';
+     '<button class="btn amber btn-block" data-action="fin-sub" data-sub="acerto">Ver acerto e repassar</button></div>';
   /* dinheiro em espécie que o entregador vai deixar na loja */
   var cashPending=pendingCashDeliveries(function(d){return d.storeId===m.id});
   if(cashPending.length){
     var cashPendingTotal=cashPending.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
-    h+='<div class="card"><h3>💵 Dinheiro a receber do entregador — '+fmtBRL(cashPendingTotal)+"</h3>"+
+    h+='<div class="card"><h3>Dinheiro a receber do entregador — '+fmtBRL(cashPendingTotal)+"</h3>"+
        '<p class="small">O cliente pagou em dinheiro e o entregador escolheu <strong>deixar o dinheiro na loja</strong>. '+
        'Quando ele entregar, confira o valor e confirme com um toque — sai da conta dele na hora.</p>'+
        cashPending.map(function(d){
@@ -8841,7 +9072,7 @@ function viewStoreFinance(){
      '<p class="small mb">O caminho normal é o <strong>Acerto</strong>: você repassa à plataforma e ela paga os entregadores. '+
      'Se um dia pagar um entregador direto no Pix dele, registre aqui: essa taxa sai do acerto para não cobrar duas vezes.</p>';
   var keys=Object.keys(byCourier);
-  if(!keys.length)h+='<div class="okbox">Nenhuma entrega aguardando pagamento direto. 🎉</div>';
+  if(!keys.length)h+='<div class="okbox">Nenhuma entrega aguardando pagamento direto.</div>';
   h+=keys.map(function(cid){
     var c=profileById(cid);var g=byCourier[cid];
     return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
@@ -9043,19 +9274,19 @@ function viewSuporte(){
     '<p class="small">Problema numa entrega, dúvida de pagamento ou sugestão? Escreva aqui que o administrador responde nesta tela.</p>'+
     '<form id="support-form"><label class="fl" for="sup-text">Sua mensagem</label>'+
     '<textarea id="sup-text" required placeholder="Descreva o que aconteceu…"></textarea>'+
-    '<button class="btn red big mt" type="submit">Enviar mensagem</button></form></div>';
+    '<button class="btn red btn-block mt" type="submit">Enviar mensagem</button></form></div>';
   if(mine.length){
     h+="<h2>Suas mensagens</h2>"+mine.map(function(s){
       return '<div class="card"><p>'+esc(s.text)+'</p><div class="small">'+fmtDate(s.createdAt)+"</div>"+
         (s.reply?'<div class="okbox mt"><strong>Resposta do Vapt-vupt:</strong><br>'+esc(s.reply)+"</div>"
-                :'<div class="small mt">⏳ Aguardando resposta…</div>')+"</div>";
+                :'<div class="small mt">Aguardando resposta…</div>')+"</div>";
     }).join("");
   }
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
      "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
      "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir. O código de entrega só o cliente sabe: ele informa ao entregador na hora de receber. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos no sino 🔔 da tela do mapa para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
-     "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador tem a sua senha, e só entra no perfil quem sabe a senha. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos — é o cuidado que mantém todo mundo seguro. Esqueceu a senha? O administrador apaga a senha atual e você cria uma nova na próxima entrada.</span></p>"+
+     "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador entra com o seu WhatsApp cadastrado e a sua senha — não existe lista de lojas ou entregadores na entrada, então ninguém vê o cadastro dos outros. Neste aparelho o app lembra de você depois de entrar; ao tocar em Sair, a sessão é apagada e a senha volta a ser pedida. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos. Esqueceu a senha? O administrador libera a criação de uma senha nova.</span></p>"+
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na loja, toque em “Ativar avisos” na tela inicial; no entregador, toque no sino 🔔 da tela do mapa e depois em “Ativar avisos”. Permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
      "<p><strong>Cliente não apareceu, e agora?</strong><br><span class='small'>O entregador toca em “Cliente não atende” e devolve na loja, recebendo ida e volta.</span></p>"+
      "<p><strong>E a encomenda avulsa (documento/objeto)?</strong><br><span class='small'>Qualquer pessoa, mesmo sem ser loja, toca em “Enviar encomenda” no app do cliente, informa onde buscar, o que é e quem recebe. A corrida toca igual às outras, marcada como 📦 encomenda: antes da coleta o entregador vê só os bairros, a distância e a taxa; o código de coleta só aparece quando ele chega; quem recebe tem o código de entrega. Quem envia paga no Pix direto ao entregador, anexa o comprovante no app e o entregador confirma o recebimento (ou marca que não caiu, e quem envia reenvia) — por isso encomenda não entra no acerto das lojas.</span></p>"+
@@ -9085,7 +9316,7 @@ function viewPerfil(){
   }
   h+='<div class="kv"><span class="k">WhatsApp</span><span class="v">'+esc(fmtPhone(m.whatsapp))+"</span></div>"+
      '<div class="btn-row mt"><button class="btn dark" data-action="edit-profile">Editar perfil</button>'+
-     (m.role==="store"?'<button class="btn green" data-action="use-my-location-profile">📍 Usar minha localização</button>':"")+
+     (m.role==="store"?'<button class="btn green" data-action="use-my-location-profile">Usar minha localização</button>':"")+
      "</div></div>";
   if(m.role==="courier"){
     h+='<div class="card"><h3>Chamada de entrega</h3>'+
@@ -9095,9 +9326,9 @@ function viewPerfil(){
        '<button class="btn ghost mt" data-action="test-voice">🔊 Testar a voz</button></div>';
   }
   h+=pushCardHtml();
-  h+='<div class="card"><h3>🔒 Senha do perfil</h3>'+
+  h+='<div class="card"><h3>Senha do perfil</h3>'+
      '<p class="small">Neste aparelho o app lembra de você. Ao tocar em <strong>Sair</strong>, '+
-     "a senha volta a ser pedida para entrar neste perfil.</p>"+
+     "a sessão deste aparelho é apagada e a entrada volta a pedir WhatsApp e senha.</p>"+
      '<form id="change-pass-form">'+
      (hasPassword(m)?'<label class="fl" for="cp-current">Senha atual</label>'+
        '<input type="password" id="cp-current" autocomplete="current-password" placeholder="Senha atual">':"")+
@@ -9107,8 +9338,7 @@ function viewPerfil(){
      '<input type="password" id="cp-new2" autocomplete="new-password" placeholder="Repita a nova senha">'+
      '<button class="btn dark mt" type="submit">Trocar minha senha</button></form></div>';
   h+=installButtonHtml();
-  h+='<button class="btn ghost big mt" data-action="switch-profile">Trocar de perfil</button>';
-  h+='<button class="btn red big mt" data-action="logout-profile">Sair deste perfil</button>';
+  h+='<button class="btn ghost btn-block mt" data-action="logout-profile">Sair da conta neste aparelho</button>';
   return h;
 }
 
@@ -10519,9 +10749,17 @@ async function doActionInner(action,el){
         break}
       case "logout-profile":
         await setCourierOffline(m);deletePushTokenDoc();
-        S.authedId=null;lsDel("vv_session");
+        /* sair apaga a sessão E o perfil salvo deste aparelho:
+           ninguém abre a conta depois sem WhatsApp e senha */
+        S.authedId=null;S.meId=null;S.sessionAt=0;
+        lsDel("vv_session");lsDel("vv_session_at");lsDel("vv_me");
+        stopLocationWatch();stopHeartbeat();updateWakeLock();
         S.screen="welcome";setRoute("");render();
-        toast("Você saiu. Para entrar de novo neste perfil, digite a senha.");break;
+        toast("Você saiu. Para entrar de novo, use o WhatsApp cadastrado e a senha.",5200);break;
+      case "entrada-outra":
+        S.entryRole=el.getAttribute("data-role");S.loginProfileId=null;
+        setRoute(S.entryRole==="store"?"loja":"entregador");
+        S.screen="entrada";render();scrollMainTop();break;
       case "new-register":
         S.registerRole=el.getAttribute("data-role");S.editingProfileId=null;S.registerFrom=(S.screen==="entrada"?"entrada":"welcome");S.screen="register";render();break;
       case "register-role": S.registerRole=el.getAttribute("data-role");render();break;
@@ -12006,6 +12244,7 @@ document.addEventListener("submit",async function(e){
       toast(resReg.msg,9000);
     }
     else if(form.id==="register-form")await submitRegister(form);
+    else if(form.id==="entrada-login-form")await submitEntradaLogin(form);
     else if(form.id==="profile-login-form")await submitProfileLogin();
     else if(form.id==="profile-create-pass-form")await submitProfileCreatePass();
     else if(form.id==="change-pass-form"){
@@ -12406,7 +12645,7 @@ function navApplySnapshot(snap){
   if(screen==="app"){
     var m=me();
     if(m&&S.authedId===S.meId)S.screen="app";
-    else if(m){S.entryRole=m.role;S.screen="entrada";
+    else if(m){S.entryRole=m.role;S.loginProfileId=m.id;S.screen="profile-login";
       msg="Entre de novo no seu perfil para continuar de onde parou."}
     else S.screen="welcome";
   }else if(screen==="cliente"){
@@ -12713,7 +12952,7 @@ function draftFieldExcluded(el){
      valor velho por cima do atual */
   if(el.id.indexOf("qp-")===0||el.id.indexOf("cart-note-")===0||
      el.id==="pd-note")return true;
-  if(["store-open-toggle","home-mode","voice-toggle"].indexOf(el.id)>=0)return true;
+  if(["store-open-toggle","home-mode","voice-toggle","el-whats"].indexOf(el.id)>=0)return true;
   return false;
 }
 /* chamada manual, checkout e encomenda já têm rascunho próprio e
