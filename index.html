@@ -725,7 +725,7 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
   border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
   padding:8px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cnav-bottom .cmap-grab{margin-bottom:8px}
-.cnav-bottom>.hint{display:none}
+.cnav-bottom>.hint,.cnav-action-row .hint{display:none} /* a dica do deslize nunca entra na fileira da acao: ela espremia o controle ate sumir */
 .cnav-alert{border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:8px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnav-alert.ok{background:#E6F5ED;color:#0E5C36}
@@ -735,8 +735,9 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-code .code-big{font-size:44px}
 .cnav-action-row{display:flex;gap:10px;align-items:stretch}
 .cnav-action-row .cnav-main-btn{flex:1;min-width:0}
-.cnav-action-row .slide{flex:1;min-width:0}
+.cnav-action-row .slide{flex:1 1 auto;min-width:0}
 .cnav-main-btn{min-height:62px;border-radius:999px;font-size:20px}
+.cnav-collect-btn{font-size:21px;font-weight:900;letter-spacing:.01em;box-shadow:0 6px 18px rgba(30,158,98,.4)}
 .cnav-more{flex:none;width:72px;border:2px solid var(--line);border-radius:999px;
   background:#fff;color:var(--ink);font-weight:900;font-size:15px;min-height:62px}
 .cnav-more:active{transform:scale(.96)}
@@ -3315,7 +3316,7 @@ async function dbUpdate(coll,id,patch){
     if(coll==="profiles")afterProfileWrite(id,patch);
     if(coll==="deliveries"){
       var d=deliveryById(id);
-      if(d)syncDeliveryBoard(Object.assign({},d,patch));
+      if(d){Object.assign(d,patch);syncDeliveryBoard(d)}
     }
     if(coll==="appCustomers"){
       var ac=S.appCustomers.find(function(x){return x.id===id});
@@ -9087,7 +9088,7 @@ function centerCourierMap(){
    alternativa opcional, nunca obrigação. */
 var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   fetching:false,fetchSeq:0,lastFetchAt:0,routeOrigin:null,fitPending:false,
-  geoCache:{},geoTried:{},lastTrimAt:0,lastEtaText:"",gpsError:""};
+  geoCache:{},geoTried:{},futureCache:{},futureFetching:{},lastTrimAt:0,lastEtaText:"",gpsError:""};
 function navIsActive(){
   var m=me();
   return !!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"&&
@@ -9480,9 +9481,19 @@ function courierNavHtml(active){
     main='<button class="btn green big cnav-main-btn" data-action="arrived-store" data-id="'+d.id+'">📍 '+
        (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>";
   }else if(d.status==="aceita"&&d.arrivedStoreAt){
+    /* etapa da coleta: codigo para falar na loja E o botao grande de
+       coletar, sempre visivel — e ele que destrava a corrida e manda
+       para o cliente. (Antes era um deslize que a dica ao lado
+       espremia ate sumir da tela: o entregador ficava parado.) */
     h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+
-       (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>";
-    main=slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido");
+       (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
+       '<div class="small" style="font-weight:700">Pegou '+(enc?"a encomenda":"o pedido")+
+       '? Toque em COLETAR para seguir até '+(enc?"quem recebe":"o cliente")+'.</div></div>';
+    main='<button class="btn green big cnav-main-btn cnav-collect-btn" data-action="collect" data-id="'+d.id+'">✅ '+
+       (enc?"COLETAR ENCOMENDA":"COLETAR PEDIDO")+"</button>";
+  }else if(d.status==="coletada"&&!d.arrivedCustomerAt){
+    main='<button class="btn green big cnav-main-btn" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
+       (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button>";
   }else if(d.status==="coletada"){
     h+='<label class="cnav-code-label" for="delivery-code-input-'+d.id+'">'+
        "Entregue, confira com "+(enc?"quem recebe":"o cliente")+
@@ -9497,9 +9508,12 @@ function courierNavHtml(active){
        (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>";
   }else if(d.status==="devolucao"&&d.returnedArrivedAt){
     h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
-       (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div></div>";
-    main=slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja");
+       (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
+       '<div class="small" style="font-weight:700">Entregou de volta? Toque para confirmar a devolução.</div></div>';
+    main='<button class="btn green big cnav-main-btn cnav-collect-btn" data-action="confirm-return" data-id="'+d.id+'">✅ CONFIRMAR DEVOLUÇÃO</button>';
   }
+  if(!main) /* nenhuma etapa sem proxima acao visivel, aconteca o que acontecer */
+    main='<button class="btn green big cnav-main-btn" data-action="open-delivery" data-id="'+d.id+'">🧾 Ver detalhes do pedido</button>';
   h+='<div class="cnav-action-row">'+main+
      '<button type="button" class="cnav-more" data-action="courier-nav-more" data-id="'+d.id+
      '" aria-label="Mais opções: detalhes, WhatsApp, Google Maps, Waze">•••<br>Mais</button>'+
@@ -9558,7 +9572,7 @@ function navDrawPins(active,d,dest){
   NAVRT.pinKey=key;
   /* remove só pinos/círculos antigos, mantendo a linha da rota */
   navLayers=navLayers.filter(function(l){
-    if(l._navRoute)return true;
+    if(l._navRoute||l._navFuture)return true;
     try{courierMap.removeLayer(l)}catch(e){}
     return false;
   });
@@ -9621,7 +9635,9 @@ function navProject(pos){
     var off=Math.sqrt(px*px+py*py);
     var segLen=r.cum[i+1]-r.cum[i];
     var along=r.cum[i]+t*segLen;
-    if(!best||off<best.off)best={along:along,off:off,seg:i,t:t};
+    if(!best||off<best.off)best={along:along,off:off,seg:i,t:t,
+      point:[r.line[i][0]+(r.line[i+1][0]-r.line[i][0])*t,
+             r.line[i][1]+(r.line[i+1][1]-r.line[i][1])*t]};
   }
   best.total=r.cum[r.cum.length-1];
   best.remaining=Math.max(0,best.total-best.along);
@@ -9784,7 +9800,7 @@ function navTrimRoute(proj){
   var t=now();
   if(t-NAVRT.lastTrimAt<2500)return;
   NAVRT.lastTrimAt=t;
-  var rest=r.line.slice(proj.seg+1);
+  var rest=(proj.point?[proj.point]:[]).concat(r.line.slice(proj.seg+1));
   if(rest.length<2)rest=[r.line[r.line.length-1],r.line[r.line.length-1]];
   try{
     r.lineLayer.setLatLngs(rest);
@@ -9824,7 +9840,7 @@ function navFitRoute(){
 }
 function navDrawRouteLine(line,dashed){
   navLayers=navLayers.filter(function(l){
-    if(!l._navRoute)return true;
+    if(!l._navRoute||l._navFuture)return true;
     try{courierMap.removeLayer(l)}catch(e){}
     return false;
   });
@@ -9838,16 +9854,68 @@ function navDrawRouteLine(line,dashed){
   navLayers.push(casing,main);
   if(NAVRT.route){NAVRT.route.lineLayer=main;NAVRT.route.casingLayer=casing}
 }
-function navDrawFutureLeg(d,dest){
-  /* perna seguinte antes da coleta: tracejada até o bairro aproximado
-     do cliente — nunca a rota exata até a casa dele antes da hora */
-  if(d.status!=="aceita"||d.lat==null||!dest.point||!courierMap)return;
-  var ap=approxPoint(Number(d.lat),Number(d.lng));
-  var leg=L.polyline([[dest.point.lat,dest.point.lng],[ap.lat,ap.lng]],
-    {color:"#AB0001",weight:4,opacity:.55,dashArray:"4 10",
-     interactive:false}).addTo(courierMap);
-  leg._navRoute=true;
+function navClearFutureLeg(){
+  navLayers=navLayers.filter(function(l){
+    if(!l._navFuture)return true;
+    try{if(courierMap)courierMap.removeLayer(l)}catch(e){}
+    return false;
+  });
+}
+function navDrawFutureLine(line,dashed){
+  navClearFutureLeg();
+  if(!line||line.length<2||!courierMap||!window.L)return;
+  var leg=L.polyline(line,{color:"#AB0001",weight:4,opacity:.6,
+    dashArray:dashed?"4 10":"7 8",interactive:false}).addTo(courierMap);
+  leg._navFuture=true;
   navLayers.push(leg);
+}
+function navDrawFutureLeg(d,dest){
+  /* perna seguinte antes da coleta: tracejada, mas ACOMPANHANDO AS
+     RUAS (rota OSRM loja -> bairro aproximado do cliente) — nunca
+     reta cortando quarteirao, e nunca a rota exata ate a casa dele
+     antes da hora. Linha reta so se a rota pelas ruas falhar, e ai
+     com aviso claro na tela. */
+  var from=navDestPoint(d,dest);
+  if(d.status!=="aceita"||d.lat==null||!from||!courierMap||!window.L){
+    navClearFutureLeg();return;
+  }
+  var ap=approxPoint(Number(d.lat),Number(d.lng));
+  var key=d.id+":"+from.lat.toFixed(5)+","+from.lng.toFixed(5)+
+          "->"+ap.lat+","+ap.lng;
+  var cached=NAVRT.futureCache[key];
+  if(cached){navDrawFutureLine(cached.line,cached.dashed);return}
+  if(NAVRT.futureFetching[key])return;
+  NAVRT.futureFetching[key]=true;
+  var ctrl=(window.AbortController)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},7000);
+  fetch("https://router.project-osrm.org/route/v1/driving/"+
+    from.lng+","+from.lat+";"+ap.lng+","+ap.lat+
+    "?overview=full&geometries=geojson",
+    ctrl?{signal:ctrl.signal}:undefined)
+  .then(function(r){if(!r.ok)throw new Error("osrm");return r.json()})
+  .then(function(j){
+    clearTimeout(timer);delete NAVRT.futureFetching[key];
+    var route=j.routes&&j.routes[0];
+    var geo=route&&route.geometry&&route.geometry.coordinates;
+    if(!geo||geo.length<2)throw new Error("sem geometria");
+    var line=geo.map(function(c){return [c[1],c[0]]});
+    NAVRT.futureCache[key]={line:line,dashed:false};
+    var cur=deliveryById(d.id);
+    if(cur&&cur.status==="aceita"&&NAVRT.deliveryId===d.id)
+      navDrawFutureLine(line,false);
+  })
+  .catch(function(){
+    clearTimeout(timer);delete NAVRT.futureFetching[key];
+    var line=[[from.lat,from.lng],[ap.lat,ap.lng]];
+    NAVRT.futureCache[key]={line:line,dashed:true};
+    var cur=deliveryById(d.id);
+    if(cur&&cur.status==="aceita"&&NAVRT.deliveryId===d.id){
+      navDrawFutureLine(line,true);
+      navShowStatus("Não consegui traçar pelas ruas o trecho "+
+        (isEncomenda(d)?"coleta → bairro da entrega":"loja → bairro do cliente")+
+        " agora — a linha tracejada é só uma aproximação.","warn");
+    }
+  });
 }
 async function navGeocodeDest(d,dest){
   var key=d.id+":"+dest.kind;
@@ -9961,7 +10029,13 @@ function navSyncMap(){
   var key=d.id+":"+d.status;
   if(NAVRT.deliveryId!==d.id||NAVRT.routeKey!==key){
     /* destino ou etapa mudou: trajeto novo, com a motinha de volta
-       ao centro — o mapa é que se move embaixo dela */
+       ao centro — o mapa é que se move embaixo dela. As linhas da
+       etapa anterior saem ja, para nao ficar trajeto velho na tela. */
+    navLayers=navLayers.filter(function(l){
+      if(!l._navRoute&&!l._navFuture)return true;
+      try{if(courierMap)courierMap.removeLayer(l)}catch(e){}
+      return false;
+    });
     NAVRT.deliveryId=d.id;NAVRT.route=null;NAVRT.fallback=false;
     NAVRT.routeKey="";NAVRT.pinKey="";NAVRT.fitPending=false;
     NAVRT.lastEtaText="";courierFollow=true;navUpdateFollowBtn();
@@ -10111,7 +10185,10 @@ function viewStage(d){
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
          '<p class="small">'+(enc?"Mostre ou fale este código para quem envia conferir antes de te entregar a encomenda."
                                 :"Mostre ou fale este código para a loja conferir. A loja não precisa digitar nada.")+"</p>"+
-         slideBtn("collect",d.id,enc?"Deslize: coletei a encomenda":"Deslize: coletei o pedido")+"</div>";
+         '<button class="btn green big" data-action="collect" data-id="'+d.id+'">✅ '+
+         (enc?"COLETAR ENCOMENDA":"COLETAR PEDIDO")+"</button>"+
+         '<p class="hint center">Pegou '+(enc?"a encomenda":"o pedido")+'? Toque em COLETAR para seguir até '+
+         (enc?"quem recebe":"o cliente")+'.</p></div>';
     }else{
       h+='<div class="card center"><p class="small">O código de coleta aparece aqui quando você chegar '+(enc?"ao local":"na loja")+" — é ele que "+(enc?"quem envia confere":"a loja confere")+" para liberar "+(enc?"a encomenda":"o pedido")+".</p>"+
          '<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 '+(enc?"Cheguei na coleta":"Cheguei na loja")+"</button></div>";
@@ -10137,16 +10214,24 @@ function viewStage(d){
           ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
           :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">'+
           (enc?"WhatsApp de quem recebe":"WhatsApp do cliente")+"</a>":"")+"</div></div>";
-    h+='<div class="card"><h3>Código de entrega</h3>'+
-       '<p class="small"><strong>Entregue primeiro, código depois:</strong> não peça o código antes de entregar. '+
-       'Deixe '+(enc?"quem recebe conferir a encomenda":"o cliente conferir o pedido e a embalagem")+
-       ', e só então peça o código '+(enc?"a quem recebe":"ao cliente")+
-       ' para confirmar a entrega aqui.</p>'+
-       '<label class="fl" for="delivery-code-input-'+d.id+'">Código informado '+(enc?"por quem recebe":"pelo cliente")+'</label>'+
-       '<input type="tel" id="delivery-code-input-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
-       'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
-       '<div class="btn-row mt"><button class="btn green big" data-action="confirm-delivery" data-id="'+d.id+'">Confirmar entrega</button></div>'+
-       '<button class="btn ghost big mt" data-action="no-show" data-id="'+d.id+'">'+(enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button></div>";
+    if(!d.arrivedCustomerAt){
+      h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local da entrega":"no cliente")+
+         ', toque abaixo: aí aparece o campo do código de entrega.</p>'+
+         '<button class="btn green big" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
+         (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button></div>";
+    }else{
+      h+='<div class="card"><h3>Código de entrega</h3>'+
+         '<p class="small"><strong>Entregue primeiro, código depois:</strong> não peça o código antes de entregar. '+
+         'Deixe '+(enc?"quem recebe conferir a encomenda":"o cliente conferir o pedido e a embalagem")+
+         ', e só então peça o código '+(enc?"a quem recebe":"ao cliente")+
+         ' para confirmar a entrega aqui.</p>'+
+         '<label class="fl" for="delivery-code-input-'+d.id+'">Código informado '+(enc?"por quem recebe":"pelo cliente")+'</label>'+
+         '<input type="tel" id="delivery-code-input-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
+         'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
+         '<div class="btn-row mt"><button class="btn green big" data-action="confirm-delivery" data-id="'+d.id+'">Confirmar entrega</button></div></div>';
+    }
+    h+='<div class="card"><button class="btn ghost big" data-action="no-show" data-id="'+d.id+'">'+
+       (enc?"Quem recebe não atende / não apareceu":"Cliente não atende / não apareceu")+"</button></div>";
   }else if(d.status==="devolucao"){
     h+='<div class="card"><span class="chip amber">Devolução</span>'+
        (enc?' <span class="chip amber">📦 Encomenda avulsa</span>':"")+
@@ -10158,12 +10243,16 @@ function viewStage(d){
     if(d.returnedArrivedAt){
       h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+(enc?"para quem enviou":"na loja")+"</div>"+
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
-         slideBtn("confirm-return",d.id,enc?"Deslize: devolvi a encomenda":"Deslize: devolvi na loja")+"</div>";
+         '<button class="btn green big" data-action="confirm-return" data-id="'+d.id+'">✅ CONFIRMAR DEVOLUÇÃO</button></div>';
     }else{
       h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local":"na loja")+", toque abaixo para ver o código da devolução.</p>"+
          '<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 '+(enc?"Cheguei na devolução":"Cheguei na loja")+"</button></div>";
     }
   }
+  if(["aceita","coletada","devolucao"].indexOf(d.status)<0)
+    h+='<div class="card center"><p class="small">Esta corrida está em uma etapa inesperada ('+
+       esc(d.status||"sem etapa")+'). Abra os detalhes para ver o pedido e falar com '+
+       (enc?"quem enviou":"a loja")+'.</p></div>';
   h+='<div class="btn-row"><button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">'+(enc?"Detalhes da encomenda":"Detalhes do pedido")+"</button>"+
      (d.status==="aceita"?'<button class="btn ghost" data-action="release-delivery" data-id="'+d.id+'">Desistir da corrida</button>':"")+"</div>";
   return h;
@@ -10575,6 +10664,12 @@ function closeSheet(){
     }
   }finally{NAV.closingSheet=false}
 }
+function closeAllSheets(){
+  NAV.sheetStack=[];NAV.sheetCur=null;S.sheetHtml=null;
+  var root=document.getElementById("overlay-root");
+  if(root)root.innerHTML="";
+  renderCallOverlay();navSync();
+}
 function customerNotice(d,kind){
   var name=d.customerName||"";
   if(kind==="codigo")return "Olá, "+name+"! Seu pedido da "+d.storeName+" foi confirmado. "+
@@ -10806,6 +10901,40 @@ function openDeliverySheet(id){
   if(isCourier&&d.status==="aguardando"){
     h+='<button class="btn green big mb" data-action="accept-delivery" data-id="'+d.id+'">'+
        (enc?"Aceitar esta encomenda":"Aceitar esta entrega")+"</button>";
+  }
+  /* entregador dono da corrida: a acao da etapa tambem mora aqui nos
+     Detalhes — abrir o detalhe no meio da corrida nunca vira beco */
+  if(isCourier&&d.courierId===m.id&&isActive(d)){
+    h+='<div class="card center"><h3 style="margin-top:0">Próxima ação</h3>';
+    if(d.status==="aceita"&&!d.arrivedStoreAt)
+      h+='<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 '+
+         (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>";
+    else if(d.status==="aceita"&&d.arrivedStoreAt)
+      h+='<div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+
+         (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
+         '<button class="btn green big" data-action="collect" data-id="'+d.id+'">✅ '+
+         (enc?"COLETAR ENCOMENDA":"COLETAR PEDIDO")+"</button>"+
+         '<p class="hint center">Pegou '+(enc?"a encomenda":"o pedido")+
+         '? Toque em COLETAR para seguir até '+(enc?"quem recebe":"o cliente")+'.</p>';
+    else if(d.status==="coletada"&&!d.arrivedCustomerAt)
+      h+='<button class="btn green big" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
+         (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button>";
+    else if(d.status==="coletada")
+      h+='<p class="small"><strong>Entregue primeiro, código depois:</strong> confira com '+
+         (enc?"quem recebe":"o cliente")+' e só então peça o código.</p>'+
+         '<label class="fl" for="delivery-code-sheet-'+d.id+'">Código informado '+
+         (enc?"por quem recebe":"pelo cliente")+'</label>'+
+         '<input type="tel" id="delivery-code-sheet-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
+         'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
+         '<button class="btn green big mt" data-action="confirm-delivery" data-id="'+d.id+'">Confirmar entrega</button>';
+    else if(d.status==="devolucao"&&!d.returnedArrivedAt)
+      h+='<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 '+
+         (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>";
+    else if(d.status==="devolucao"&&d.returnedArrivedAt)
+      h+='<div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
+         (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
+         '<button class="btn green big" data-action="confirm-return" data-id="'+d.id+'">✅ CONFIRMAR DEVOLUÇÃO</button>';
+    h+="</div>";
   }
   if(enc&&S.adminAuthed&&isActive(d)){
     h+='<button class="btn ghost big mb" data-action="cancel-delivery" data-id="'+d.id+'">Cancelar esta encomenda (administrador)</button>';
@@ -11341,7 +11470,7 @@ function viewSuporte(){
   }
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
      "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
-     "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir. O código de entrega só o cliente sabe: ele informa ao entregador na hora de receber. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
+     "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir; pegou o pedido, ele toca no botão grande “COLETAR PEDIDO” e o app já mostra o trajeto até o cliente. Ao chegar, ele toca em “Cheguei no cliente”, entrega, confere com o cliente e só então pede o código de entrega — esse código só o cliente sabe. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos no sino 🔔 da tela do mapa para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador entra com o seu WhatsApp cadastrado e a sua senha — não existe lista de lojas ou entregadores na entrada, então ninguém vê o cadastro dos outros. Neste aparelho o app lembra de você depois de entrar; ao tocar em Sair, a sessão é apagada e a senha volta a ser pedida. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos. Esqueceu a senha? O administrador libera a criação de uma senha nova.</span></p>"+
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na loja, toque em “Ativar avisos” na tela inicial; no entregador, toque no sino 🔔 da tela do mapa e depois em “Ativar avisos”. Permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
@@ -12167,13 +12296,10 @@ function openMapSheet(id){
       });
       leafletMap.fitBounds(L.latLngBounds(latlngs).pad(0.18));
       if(pts.length<2)return;
-      if(hasApprox){
-        L.polyline(latlngs,{color:"#FC0D1A",weight:4,dashArray:"7 7",opacity:.85}).addTo(leafletMap);
-        var stA=document.getElementById("map-route-status");
-        if(stA)stA.textContent="Traçado aproximado por bairros — sem endereços exatos antes da hora.";
-        return;
-      }
-      /* traçado real pelas ruas (OSRM público); linha reta só se falhar */
+      /* traçado real pelas ruas (OSRM público), inclusive quando um
+         ponto é aproximado por bairro (a rota usa o ponto aproximado,
+         nunca o endereço exato antes da hora); linha reta só se
+         falhar, com aviso. */
       var statusEl=document.getElementById("map-route-status");
       var coords=pts.map(function(p){return p.lng+","+p.lat}).join(";");
       var ctrl=(window.AbortController)?new AbortController():null;
@@ -12189,9 +12315,12 @@ function openMapSheet(id){
         var geo=route&&route.geometry&&route.geometry.coordinates;
         if(!geo||geo.length<2)throw new Error("sem geometria");
         var line=geo.map(function(c){return [c[1],c[0]]});
-        L.polyline(line,{color:"#FC0D1A",weight:5,opacity:.92}).addTo(leafletMap);
+        L.polyline(line,{color:"#FC0D1A",weight:5,opacity:.92,
+          dashArray:hasApprox?"8 7":null}).addTo(leafletMap);
         leafletMap.fitBounds(L.latLngBounds(line).pad(0.12));
-        if(statusEl)statusEl.textContent="Rota pelas ruas"+
+        if(statusEl)statusEl.textContent=(hasApprox
+          ?"Rota pelas ruas até o bairro aproximado (endereço exato só na hora certa)"
+          :"Rota pelas ruas")+
           (route.distance?" • "+(route.distance/1000).toFixed(1).replace(".",",")+" km no total":"")+
           (route.duration?" • uns "+Math.max(1,Math.round(route.duration/60))+" min":"")+".";
       })
@@ -12760,6 +12889,8 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "accept-delivery":1,"withdraw":1,"cash-choice":1,"confirm-cash-received":1,
   "courier-confirm-enc-payment":1,"courier-reject-enc-payment":1,
   "add-bonus":1,"enc-add-bonus":1,"mark-paid":1,"pay-courier-all":1,
+  "arrived-store":1,"arrived-customer":1,"arrived-return":1,"collect":1,
+  "confirm-delivery":1,"confirm-return":1,
   "acerto-send":1,"admin-confirm-settlement":1,"admin-pay-courier":1,
   "store-toggle-open":1};
 async function doAction(action,el){
@@ -13222,32 +13353,60 @@ async function doActionInner(action,el){
       case "call-listen": {var dl=deliveryById(id);if(dl){voiceRepeated=true;speakCall(dl)}break}
       case "call-mute": stopRinging();toast("Som silenciado nesta chamada.");break;
       case "arrived-store": {
-        var das=deliveryById(id);
-        await dbUpdate("deliveries",id,{arrivedStoreAt:now()});
-        render();toast(isEncomenda(das)
-          ?"Mostre o código de coleta para quem envia conferir."
-          :"Mostre o código de coleta para a loja conferir.");break}
+        var das=deliveryById(id);if(!das)break;
+        if(das.status!=="aceita"){closeAllSheets();render();
+          toast("Esta corrida já avançou de etapa.");break}
+        if(!das.arrivedStoreAt)
+          await dbUpdate("deliveries",id,{arrivedStoreAt:now()});
+        closeAllSheets();S.tab="inicio";render();toast(isEncomenda(das)
+          ?"Mostre o código de coleta para quem envia conferir. Depois toque em COLETAR."
+          :"Mostre o código de coleta para a loja conferir. Depois toque em COLETAR PEDIDO.",5600);break}
+      case "arrived-customer": {
+        var dac=deliveryById(id);if(!dac)break;
+        if(dac.status!=="coletada"){closeAllSheets();render();
+          toast("Esta corrida já avançou de etapa.");break}
+        if(!dac.arrivedCustomerAt)
+          await dbUpdate("deliveries",id,{arrivedCustomerAt:now()});
+        closeAllSheets();S.tab="inicio";render();toast(isEncomenda(dac)
+          ?"Entregue a encomenda, confira com quem recebe e só então peça o código."
+          :"Entregue o pedido, confira com o cliente e só então peça o código.",5600);break}
       case "arrived-return": {
-        var dar=deliveryById(id);
-        await dbUpdate("deliveries",id,{returnedArrivedAt:now()});
-        render();toast(isEncomenda(dar)
+        var dar=deliveryById(id);if(!dar)break;
+        if(dar.status!=="devolucao"){closeAllSheets();render();
+          toast("Esta corrida já avançou de etapa.");break}
+        if(!dar.returnedArrivedAt)
+          await dbUpdate("deliveries",id,{returnedArrivedAt:now()});
+        closeAllSheets();S.tab="inicio";render();toast(isEncomenda(dar)
           ?"Mostre o código para quem enviou conferir a devolução."
           :"Mostre o código para a loja conferir a devolução.");break}
       case "collect": {
-        var dcol=deliveryById(id);
-        await dbUpdate("deliveries",id,{status:"coletada",collectedAt:now()});
-        render();toast(isEncomenda(dcol)
+        var dcol=deliveryById(id);if(!dcol)break;
+        if(dcol.status!=="aceita"){closeAllSheets();render();
+          toast(dcol.status==="coletada"
+            ?"Pedido já coletado — siga para o cliente."
+            :"Esta corrida já avançou de etapa.");break}
+        await dbUpdate("deliveries",id,{status:"coletada",collectedAt:now(),
+          arrivedCustomerAt:0});
+        closeAllSheets();S.tab="inicio";S.courierNav=true;
+        render();updateWakeLock();toast(isEncomenda(dcol)
           ?"Encomenda coletada! Agora é entregar para "+(dcol.customerName||"quem recebe")+"."
-          :"Pedido coletado! Agora é entregar ao cliente.");break}
+          :"Pedido coletado! Agora é entregar ao cliente — o trajeto já está no mapa.",5600);break}
       case "confirm-delivery": {
-        var dc=deliveryById(id);var typed=onlyDigits(fieldVal("delivery-code-input-"+id)||fieldVal("delivery-code-input"));
+        var dc=deliveryById(id);if(!dc)break;
+        if(dc.status!=="coletada"){closeAllSheets();render();
+          toast("Esta entrega já foi fechada.");break}
+        var typed=onlyDigits(fieldVal("delivery-code-sheet-"+id)||
+          fieldVal("delivery-code-input-"+id)||fieldVal("delivery-code-input"));
         if(typed!==String(dc.deliveryCode)){toast(isEncomenda(dc)
           ?"Código não confere. Peça o código a quem recebe de novo."
           :"Código não confere. Peça o código ao cliente de novo.",4500);break}
         if(needsCashChoice(dc)){openCashChoiceSheet(dc);break}
         await dbUpdate("deliveries",id,{status:"entregue",deliveredAt:now()});
+        closeAllSheets();S.tab="inicio";
+        if(courierActive().length)S.courierNav=true;
         render();updateWakeLock();
-        toast("Entrega concluída! Você ganhou "+fmtBRL(deliveryTotalCents(dc))+". 🎉",5200);
+        toast("Entrega concluída! Você ganhou "+fmtBRL(deliveryTotalCents(dc))+". 🎉"+
+          (courierActive().length?" Próxima parada já está no mapa.":""),5600);
         break}
       case "cash-choice": {
         var dch=deliveryById(id);if(!dch)break;
@@ -13272,8 +13431,10 @@ async function doActionInner(action,el){
         }
         var rch=await dbTransact("deliveries",id,
           function(x){return x.status==="coletada"&&!x.cashChoice},patchCh);
-        if(!rch.ok){toast("Esta entrega já foi fechada.",5200);closeSheet();render();break}
-        closeSheet();render();updateWakeLock();
+        if(!rch.ok){toast("Esta entrega já foi fechada.",5200);closeAllSheets();render();break}
+        closeAllSheets();S.tab="inicio";
+        if(courierActive().length)S.courierNav=true;
+        render();updateWakeLock();
         toast(choice==="loja"
           ?"Entrega concluída! 💵 Deixe "+fmtBRL(storePartCh)+" na loja "+dch.storeName+": fica pendente até ela confirmar."
           :choice==="desconto_saldo"
@@ -13328,12 +13489,19 @@ async function doActionInner(action,el){
             ?"Devolução registrada: volte para quem enviou."
             :"Devolução registrada: volte para a loja.");
         }break}
-      case "confirm-return":
+      case "confirm-return": {
+        var dret=deliveryById(id);if(!dret)break;
+        if(dret.status!=="devolucao"){closeAllSheets();render();
+          toast("Esta devolução já foi fechada.");break}
         await dbUpdate("deliveries",id,{status:"devolvida",deliveredAt:now()});
-        render();updateWakeLock();toast("Devolução concluída. Ida e volta pagas!");break;
+        closeAllSheets();S.tab="inicio";
+        if(courierActive().length)S.courierNav=true;
+        render();updateWakeLock();
+        toast("Devolução concluída. Ida e volta pagas!"+
+          (courierActive().length?" Próxima parada já está no mapa.":""),5600);break}
       case "release-delivery":
         if(await confirmBox("Desistir desta corrida? Ela volta para a gaveta dos entregadores.")){
-          await dbUpdate("deliveries",id,{status:"aguardando",courierId:null,courierName:"",acceptedAt:0,arrivedStoreAt:0});
+          await dbUpdate("deliveries",id,{status:"aguardando",courierId:null,courierName:"",acceptedAt:0,arrivedStoreAt:0,arrivedCustomerAt:0,collectedAt:0});
           render();updateWakeLock();
         }break;
       case "mark-ready":
