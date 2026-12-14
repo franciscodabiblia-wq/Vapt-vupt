@@ -187,7 +187,12 @@ nav.tabs .nb{position:absolute;top:4px;right:calc(50% - 24px);background:var(--y
 .slide .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;
   background:rgba(30,158,98,.3);pointer-events:none}
 .slide.red .fill{background:rgba(252,13,26,.22)}
-.slide .track-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;color:var(--muted);padding-left:56px;padding-right:10px;text-align:center;line-height:1.15;z-index:1}
+.slide .track-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;color:var(--muted);padding-left:56px;padding-right:10px;text-align:center;line-height:1.15;z-index:1;pointer-events:none}
+.slide .slide-hint{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-top:1px}
+.slide .knob-arrows{display:inline-block;letter-spacing:-.12em;animation:knob-nudge 1.6s ease-in-out infinite}
+.slide.done .knob-arrows{animation:none}
+@keyframes knob-nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.slide .knob-arrows{animation:none}}
 .slide .knob{position:absolute;left:5px;top:5px;width:56px;height:56px;border-radius:50%;background:var(--green);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;z-index:2;box-shadow:0 3px 10px rgba(28,25,23,.25)}
 .slide.red .knob{background:var(--red)}
@@ -10167,7 +10172,9 @@ function slideBtn(action,id,label,cls,noHint){
     '" role="button" tabindex="0" aria-label="'+esc(label)+
     '. Deslize até o fim para confirmar.">'+
     '<div class="fill" aria-hidden="true"></div>'+
-    '<div class="track-label">'+esc(label)+'</div><div class="knob" aria-hidden="true">›</div></div>'+
+    '<div class="track-label"><span>'+esc(label)+'</span>'+
+    '<span class="slide-hint" aria-hidden="true">deslize até o fim ›››</span></div>'+
+    '<div class="knob" aria-hidden="true"><span class="knob-arrows">››</span></div></div>'+
     (noHint?"":'<p class="hint center">Deslize até o fim para confirmar (ou foque e aperte Enter).</p>');
 }
 function viewStage(d){
