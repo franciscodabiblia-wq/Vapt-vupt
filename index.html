@@ -2679,6 +2679,7 @@ function loginDirectoryData(p){
   return {profileId:p.id,role:p.role,name:p.name||"",
     bairro:p.bairro||"",vehicle:p.vehicle||"",
     authEmail:p.authEmail||"",authKeyId:p.authKeyId||"",
+    authVersion:p.authVersion||0,
     migrated:!!p.authUid,resetPending:!!p.resetPending,
     resetAt:p.passwordResetAt||0,updatedAt:now()};
 }
@@ -3074,7 +3075,7 @@ function restartScope(identity){
   DB.unsubs.forEach(function(u){try{u()}catch(e){}});
   DB.unsubs=[];
   clearScopeSources();
-  S.scopeError="";
+  S.scopeError="";S.deliveriesLoaded=false;
   var defs=scopeDefinitions(identity);
   var pending=defs.length+1; /* + settings */
   var resolveInitial;
@@ -3085,10 +3086,19 @@ function restartScope(identity){
     if(pending<=0&&!settled){settled=true;resolveInitial()}
   }
   setTimeout(function(){if(!settled){settled=true;resolveInitial()}},12000);
-  function errHandler(essential){
+  /* fonte importante negada NÃO pode virar tela vazia silenciosa
+     (ganhos R$ 0,00 sem explicação): guarda o erro para a tela
+     avisar e oferecer tentar de novo. Documento antigo de outro
+     aparelho (localDoc) negado é esperado e não alarma ninguém. */
+  var IMPORTANT_SOURCES=["ownFull","courierFull","storeFull","board",
+    "courierDirectory","storeCustomers","ownSupport","profileNotices",
+    "courierSettlements","storeSettlements","courierWithdrawals",
+    "storeWithdrawals","adminFull"];
+  function errHandler(def){
     return function(e){
-      if(essential){S.connected=false;S.connError=cloudErrorMessage(e)}
-      else S.scopeError=(e&&e.code)||"erro";
+      if(def.essential){S.connected=false;S.connError=cloudErrorMessage(e)}
+      else if(IMPORTANT_SOURCES.indexOf(def.source)>=0)
+        S.scopeError=(e&&e.code)||"erro";
       render();
     };
   }
@@ -3096,6 +3106,9 @@ function restartScope(identity){
     var first=true;
     function onSnap(snap){
       S.connected=true;
+      if(def.coll==="deliveries"&&
+         ["courierFull","storeFull","adminFull"].indexOf(def.source)>=0)
+        S.deliveriesLoaded=true;
       if(def.docId){
         DB.docSources[def.coll]=DB.docSources[def.coll]||{};
         DB.docSources[def.coll][def.source]=DB.docSources[def.coll][def.source]||{};
@@ -3120,10 +3133,10 @@ function restartScope(identity){
       var ref=def.docId?DB.fs.collection(def.coll).doc(def.docId):def.query;
       DB.unsubs.push(ref.onSnapshot(onSnap,function(e){
         if(first){first=false;doneOne()}
-        errHandler(def.essential)(e);
+        errHandler(def)(e);
       }));
     }catch(e){
-      if(first){first=false;doneOne();errHandler(def.essential)(e)}
+      if(first){first=false;doneOne();errHandler(def)(e)}
     }
   });
   var settingsFirst=true;
@@ -3138,7 +3151,7 @@ function restartScope(identity){
     if(settingsFirst){settingsFirst=false;doneOne()}
   },function(e){
     if(settingsFirst){settingsFirst=false;doneOne()}
-    errHandler(true)(e);
+    errHandler({essential:true})(e);
   }));
   DB.scopePromise=initial.then(function(){
     refreshLegacyFallbacks(true);
@@ -3431,6 +3444,14 @@ async function nextOrderNumber(){
 /* mensagem simples quando a nuvem não responde (sem detalhe técnico) */
 function cloudErrorMessage(e){
   return "Não consegui ligar na nuvem agora. Confira a sua internet e tente de novo em instantes.";
+}
+function scopeErrorHtml(cls){
+  if(!S.scopeError||S.mode!=="cloud")return "";
+  return '<div class="err'+(cls?" "+cls:"")+'">Não consegui carregar '+
+    "tudo da sua conta agora — pedidos, corridas ou ganhos podem estar "+
+    'faltando nesta tela. <button type="button" class="link-btn" '+
+    'data-action="scope-retry" style="display:inline;padding:0;font:inherit;'+
+    'font-weight:800;text-decoration:underline">Tentar de novo</button></div>';
 }
 /* ---------- Firebase Authentication ---------- */
 function authEmailForProfile(role,phone,version){
@@ -4158,41 +4179,104 @@ async function loginDirectoryEntry(role,digits){
 }
 /* Entra de verdade: tenta a conta Firebase; se ainda não existe,
    confere a senha antiga e migra o perfil na hora. */
+function authErrorMessage(e){
+  var code=(e&&e.code)||"";
+  if(code==="auth/too-many-requests")
+    return "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
+  if(code==="auth/network-request-failed")
+    return "Sem ligação com a nuvem agora. Confira a sua internet e tente de novo.";
+  if(code==="permission-denied"||code==="auth/operation-not-allowed")
+    return "Não consegui entrar agora por uma questão de permissão no servidor — "+
+      "não foi a sua senha. Tente de novo em instantes; se continuar, fale com o administrador.";
+  return "Não consegui entrar agora. Tente de novo em instantes.";
+}
+function isWrongCredential(e){
+  return !!e&&(e.code==="auth/wrong-password"||
+    e.code==="auth/invalid-credential"||
+    e.code==="auth/invalid-login-credentials"||
+    e.code==="auth/user-not-found");
+}
 async function authenticateProfile(role,digits,pass){
-  var dir=await loginDirectoryEntry(role,digits);
-  var cands=[];
-  if(dir&&dir.profileId){
-    try{
-      var one=await db.collection("profiles").doc(dir.profileId).get();
-      if(one.exists)cands=[Object.assign({id:one.id},one.data())];
-    }catch(e){}
-  }
-  if(!cands.length)cands=await legacyProfilesByWhats(role,digits);
   var kind=role==="store"?"loja":"entregador";
-  /* 1) conta já migrada: entra direto no Firebase Auth */
-  for(var i=0;i<cands.length;i++){
-    var p=cands[i];
-    if(!p.authUid)continue;
-    var email=p.authEmail||(dir&&dir.authEmail)||authEmailFor(kind,digits);
-    var key=p.authKeyId||(dir&&dir.authKeyId)||(role+":"+digits);
+  /* diretório de login exige alguma conta: visitante entra anônimo;
+     quem já está como cliente/entregador/loja usa a conta atual só
+     para ler a entrada exata (a senha errada não troca a sessão) */
+  if(auth&&!auth.currentUser)
+    await ensureAnonymousAuth().catch(function(){});
+  var dir=await loginDirectoryEntry(role,digits);
+  var resetPendente=!!(dir&&dir.resetPending&&dir.resetAt&&
+    now()-dir.resetAt<24*60*60*1000);
+  /* 1) conta já migrada: entra direto no Firebase Auth, sem ler o
+        perfil antes. Sem entrada no diretório, tenta o e-mail
+        derivado do WhatsApp (cadastro antigo sem resumo). */
+  var attempts=[];
+  if(dir&&dir.migrated&&!resetPendente&&dir.authEmail)
+    attempts.push({email:dir.authEmail,key:dir.authKeyId||(role+":"+digits)});
+  if(!dir||(dir.migrated&&!dir.authEmail)){
+    var derived={email:authEmailFor(kind,digits),key:role+":"+digits};
+    if(!attempts.some(function(a){return a.email===derived.email}))
+      attempts.push(derived);
+  }
+  for(var i=0;i<attempts.length;i++){
+    var user=null;
     try{
-      var user=await signInOrLink(email,await authPasswordFor(kind,key,pass));
-      if(user.uid!==p.authUid)continue;
-      await resolveMyIdentity();
+      user=await signInOrLink(attempts[i].email,
+        await authPasswordFor(kind,attempts[i].key,pass));
+    }catch(e){
+      if(isWrongCredential(e))continue;
+      throw e;
+    }
+    /* entrou: agora sim lê o próprio perfil e confere que a conta
+       é mesmo deste cadastro (conta órfã de reset não entra) */
+    await resolveMyIdentity();
+    var profileId=(dir&&dir.profileId)||S.authProfileId;
+    var p=null;
+    if(profileId){
+      try{
+        var one=await db.collection("profiles").doc(profileId).get();
+        if(one.exists)p=Object.assign({id:one.id},one.data());
+      }catch(e){
+        if(e.code!=="permission-denied")throw e;
+      }
+    }
+    if(p&&p.role===role&&normalizeWhats(p.whatsapp)===digits&&
+       p.authUid===user.uid){
       if(S.authProfileId!==p.id){
         await db.collection("authRoles").doc(user.uid).set(
           {role:role,profileId:p.id,updatedAt:now()},{merge:true}).catch(function(){});
         S.authRole=role;S.authProfileId=p.id;
       }
+      S.authUid=user.uid;S.authAnonymous=false;
+      await syncProfileArtifacts(p).catch(function(){});
       return p;
-    }catch(e){
-      if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"||
-         e.code==="auth/invalid-login-credentials")continue;
-      throw e;
     }
+    /* senha bateu numa conta que não é deste cadastro: não deixa a
+       sessão trocada e responde o erro genérico de sempre */
+    await signOutToAnonymous().catch(function(){});
+    S.authUid=auth&&auth.currentUser?auth.currentUser.uid:null;
+    S.authAnonymous=true;S.authRole="customer";S.authProfileId=null;
+    return null;
   }
-  /* 2) perfil antigo: confere o hash guardado e migra reaproveitando
-        a mesma senha digitada */
+  if(dir&&dir.migrated&&!resetPendente)return null; /* senha errada */
+  /* 2) reset liberado pelo administrador: pede o código (o estado
+        vem do diretório; o perfil completo continua fechado) */
+  if(resetPendente&&dir.profileId){
+    return {resetProfile:{id:dir.profileId,role:role,
+      name:dir.name||"",whatsapp:digits,resetPending:true,
+      passwordResetAt:dir.resetAt,authVersion:dir.authVersion||0}};
+  }
+  /* 3) perfil antigo ainda sem conta: confere o hash guardado e
+        migra reaproveitando a mesma senha digitada (só alcança o
+        hash onde as regras ainda permitem; com o banco fechado,
+        perfil não migrado precisa do administrador) */
+  var cands=[];
+  if(dir&&dir.profileId){
+    try{
+      var one2=await db.collection("profiles").doc(dir.profileId).get();
+      if(one2.exists)cands=[Object.assign({id:one2.id},one2.data())];
+    }catch(e){}
+  }
+  if(!cands.length)cands=await legacyProfilesByWhats(role,digits);
   for(var j=0;j<cands.length;j++){
     var old=cands[j];
     if(old.authUid||!old.passwordHash)continue;
@@ -4213,11 +4297,10 @@ async function authenticateProfile(role,digits,pass){
     await syncProfileArtifacts(old).catch(function(){});
     return old;
   }
-  /* 3) reset liberado pelo administrador: pede o código */
-  var resetP=cands.filter(function(p){
+  var resetOld=cands.filter(function(p){
     return !p.authUid&&!p.passwordHash&&p.passwordResetAt&&
       now()-p.passwordResetAt<24*60*60*1000})[0];
-  if(resetP)return {resetProfile:resetP};
+  if(resetOld)return {resetProfile:resetOld};
   return null;
 }
 async function finishProfileLogin(p){
@@ -4260,7 +4343,7 @@ async function submitEntradaLogin(form){
     lsSet("vv_login_fails_"+role+"_"+digits,0);
     await finishProfileLogin(result);
   }catch(e){
-    toast("Não consegui entrar agora: "+(e.message||e),5200);
+    toast(authErrorMessage(e),6200);
   }
 }
 
@@ -4526,7 +4609,7 @@ async function submitProfileLogin(){
     }
     clearProfileFails(p.id);
     await finishProfileLogin(result);
-  }catch(e){toast("Não consegui entrar agora: "+(e.message||e),5200)}
+  }catch(e){toast(authErrorMessage(e),6200)}
 }
 async function submitProfileCreatePass(){
   var p=profileById(S.loginProfileId);if(!p)return;
@@ -4577,9 +4660,9 @@ async function submitProfileCreatePass(){
       {role:p.role,profileId:p.id,updatedAt:now()},{merge:true}).catch(function(){});
     S.authUid=user.uid;S.authAnonymous=false;S.authRole=p.role;S.authProfileId=p.id;
     if(p.passwordResetAt){
-      p.passwordResetAt=null;
+      p.passwordResetAt=null;p.resetPending=false;
       await db.collection("profiles").doc(p.id).update({
-        passwordResetAt:null,
+        passwordResetAt:null,resetPending:false,
         resetProof:firebase.firestore.FieldValue.delete()}).catch(function(){});
       await db.collection("profileResets").doc(p.id).delete().catch(function(){});
     }
@@ -4588,7 +4671,22 @@ async function submitProfileCreatePass(){
     await restartScope();
     enterProfile(p.id);
     toast("Senha criada. Perfil protegido! 🔒");
-  }catch(e){toast("Não consegui criar a senha: "+(e.message||e),5200)}
+  }catch(e){
+    /* com o banco fechado, código errado volta como permissão
+       negada da regra que confere o verificador: conta como
+       tentativa do código, sem mostrar detalhe técnico */
+    if(e.code==="permission-denied"&&p.passwordResetAt){
+      var rf2=(lsGet("vv_reset_fails_"+p.id,0)||0)+1;
+      if(rf2>=5){
+        lsSet("vv_reset_lock_"+p.id,now()+5*60*1000);
+        lsSet("vv_reset_fails_"+p.id,0);
+        toast("5 códigos errados seguidos: espere 5 minutos para tentar de novo.",5600);
+      }else{
+        lsSet("vv_reset_fails_"+p.id,rf2);
+        toast("Código incorreto. Confira com o administrador. Tentativa "+rf2+" de 5.",5200);
+      }
+    }else toast(authErrorMessage(e),6200);
+  }
 }
 
 /* ================= cadastro / edição de perfil ================= */
@@ -4824,9 +4922,14 @@ async function submitAdminLogin(){
       S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
     }else{
       /* migração do administrador antigo: confere o hash guardado uma
-         última vez e cria a conta real com a mesma senha */
-      var oldSnap=await db.collection("admin").doc("main").get();
-      var old=oldSnap.exists?oldSnap.data():null;
+         última vez e cria a conta real com a mesma senha. Com o
+         banco fechado essa leitura é negada para quem não entrou —
+         aí é só CPF/senha incorretos, sem erro de permissão na tela */
+      var old=null;
+      try{
+        var oldSnap=await db.collection("admin").doc("main").get();
+        old=oldSnap.exists?oldSnap.data():null;
+      }catch(e2){if(e2.code!=="permission-denied")throw e2}
       var hash=await sha256(cpf+":"+pass);
       if(!old||old.cpf!==cpf||old.passwordHash!==hash){
         var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
@@ -4860,7 +4963,7 @@ async function submitAdminLogin(){
       else toast("CPF ou senha incorretos. Tentativa "+fails2+" de 5.");
       render();return;
     }
-    toast("Não consegui entrar agora: "+(e.message||e),5200);
+    toast(authErrorMessage(e),6200);
   }
 }
 
@@ -4914,6 +5017,7 @@ function viewApp(){
         :topbar(m.name+" • Entregador"))+
         '<main'+(m.role==="store"?' class="store-main"':"")+">";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  h+=scopeErrorHtml();
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
   else if(S.tab==="pedidos")h+=viewPedidos();
@@ -7003,7 +7107,7 @@ async function submitCustLogin(){
     if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"||
        e.code==="auth/invalid-login-credentials"||e.code==="auth/user-not-found")
       entradaFail("customer",digits);
-    else toast("Não consegui entrar agora: "+(e.message||e),5200);
+    else toast(authErrorMessage(e),6200);
   }
 }
 async function submitCustClaim(){
@@ -7067,7 +7171,7 @@ async function submitCustClaim(){
     toast("Senha nova criada e cadastro recuperado! 🔒",6000);
   }catch(e){
     if(e.code==="permission-denied")genericFail();
-    else toast("Não consegui recuperar agora: "+(e.message||e),5200);
+    else toast(authErrorMessage(e),6200);
   }
 }
 /* reserva o benefício no pedido (não dá para usar em dois pedidos ao
@@ -8778,6 +8882,7 @@ function courierSheetBodyHtml(m){
 }
 function courierMapHomeHtml(m){
   var today=earningsBetween(new Date().setHours(0,0,0,0));
+  var todayTxt=(S.mode==="cloud"&&!S.deliveriesLoaded)?"…":fmtBRL(today);
   var alertsOff=pushPermission()!=="granted";
   var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
     "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
@@ -8786,11 +8891,12 @@ function courierMapHomeHtml(m){
   h+='<div class="cmap-top">'+
     '<button class="cmap-menu" data-action="courier-menu" aria-label="Abrir menu">☰</button>'+
     '<button class="cmap-earnings" data-action="courier-nav" data-tab="financas" '+
-      'aria-label="Ganhos de hoje: '+esc(fmtBRL(today))+'. Toque para abrir as Finanças">'+
+      'aria-label="Ganhos de hoje: '+esc(todayTxt)+'. Toque para abrir as Finanças">'+
       '<img src="'+LOGO+'" alt=""><span><span class="e-l">Ganhos de hoje</span>'+
-      '<span class="e-v">'+esc(fmtBRL(today))+'</span></span><span class="e-chev">›</span></button>'+
+      '<span class="e-v">'+esc(todayTxt)+'</span></span><span class="e-chev">›</span></button>'+
     "</div>";
   if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
+  h+=scopeErrorHtml("cmap-conn");
   h+=bonusAlertBannerHtml(m,true);
   h+=gavetaTabHtml();
   h+='<div class="cmap-fabs">'+bagFabHtml()+
@@ -12146,17 +12252,16 @@ function viewAdminSecurity(){
   var legacy=S.profiles.filter(function(p){return !!p.passwordHash}).length;
   var c=S.securityCounts;
   function line(k,v){return '<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+"</span></div>"}
-  var h='<div class="card"><h3>🔒 Segurança do banco (etapa 2)</h3>'+
-    '<p class="small">Loja, entregador e administrador já entram com conta de verdade '+
-    "(Firebase Auth) e o cliente entra anonimamente. Cada perfil só baixa o que é dele. "+
-    "As regras do banco <strong>ainda não foram fechadas</strong>: isso é a etapa 3, "+
-    "depois de testar com a K pastel e o seu entregador.</p>"+
+  var h='<div class="card"><h3>🔒 Segurança do banco</h3>'+
+    '<p class="small">Loja, entregador e administrador entram com conta de verdade '+
+    "(Firebase Auth) e o cliente entra anonimamente. Cada perfil só baixa o que é dele, "+
+    "e as regras restritas do banco já estão valendo.</p>"+
     line("Contas migradas",migrated+" de "+total)+
     line("Senhas antigas restantes",String(legacy))+
-    (c?line("Lojas públicas (resumo)",String(c.publicProfiles))+
-       line("Entregadores (diretório)",String(c.courierDirectory))+
-       line("Corridas no quadro resumido",String(c.deliveryBoard))+
-       line("Entradas no diretório de login",String(c.loginDirectory))
+    (c?line("Lojas públicas (resumo)",c.publicProfiles<0?"—":String(c.publicProfiles))+
+       line("Entregadores (diretório)",c.courierDirectory<0?"—":String(c.courierDirectory))+
+       line("Corridas no quadro resumido",c.deliveryBoard<0?"—":String(c.deliveryBoard))+
+       line("Entradas no diretório de login",c.loginDirectory<0?"—":String(c.loginDirectory))
       :'<p class="small">Toque em sincronizar para contar os resumos.</p>')+
     '<button class="btn ghost btn-block mt" data-action="admin-sync-security">'+
     "Sincronizar resumos agora</button></div>";
@@ -13305,6 +13410,9 @@ async function doActionInner(action,el){
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
       case "retry-cloud": location.reload();break;
+      case "scope-retry":
+        DB.scopeKey="";DB.scopePromise=null;S.scopeError="";
+        restartScope().then(function(){render()});render();break;
       case "push-enable":
         await enablePush();
         if(NAV.sheetCur&&NAV.sheetCur.kind==="courier-alerts")openCourierAlerts();
