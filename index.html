@@ -184,7 +184,10 @@ nav.tabs .nb{position:absolute;top:4px;right:calc(50% - 24px);background:var(--y
 .hold-btn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}
 .hold-btn span{position:relative;z-index:1}
 .slide{position:relative;height:66px;border-radius:999px;background:var(--soft);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
-.slide .track-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;color:var(--muted);padding-left:56px}
+.slide .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;
+  background:rgba(30,158,98,.3);pointer-events:none}
+.slide.red .fill{background:rgba(252,13,26,.22)}
+.slide .track-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;color:var(--muted);padding-left:56px;padding-right:10px;text-align:center;line-height:1.15;z-index:1}
 .slide .knob{position:absolute;left:5px;top:5px;width:56px;height:56px;border-radius:50%;background:var(--green);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;z-index:2;box-shadow:0 3px 10px rgba(28,25,23,.25)}
 .slide.red .knob{background:var(--red)}
@@ -735,7 +738,16 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-code .code-big{font-size:44px}
 .cnav-action-row{display:flex;gap:10px;align-items:stretch}
 .cnav-action-row .cnav-main-btn{flex:1;min-width:0}
+/* "Cheguei na loja / no cliente": deslizar grande, fixo na parte
+   inferior do mapa, fácil com o polegar e impossível de espremer —
+   ele ocupa toda a fileira da ação, só o "Mais" fica ao lado */
 .cnav-action-row .slide{flex:1 1 auto;min-width:0}
+.slide.cnav-slide{height:72px;background:#E6F5ED;border:2.5px solid var(--green);
+  box-shadow:0 6px 18px rgba(30,158,98,.35)}
+.slide.cnav-slide .track-label{font-size:19px;color:#0E5C36;padding-left:72px}
+.slide.cnav-slide .knob{width:62px;height:62px;font-size:30px}
+html[data-theme="dark"] .slide.cnav-slide{background:#12301F}
+html[data-theme="dark"] .slide.cnav-slide .track-label{color:#8FE3B4}
 .cnav-main-btn{min-height:62px;border-radius:999px;font-size:20px}
 .cnav-collect-btn{font-size:21px;font-weight:900;letter-spacing:.01em;box-shadow:0 6px 18px rgba(30,158,98,.4)}
 .cnav-more{flex:none;width:72px;border:2px solid var(--line);border-radius:999px;
@@ -9478,8 +9490,10 @@ function courierNavHtml(active){
        (d.changeForCents?" • troco para "+fmtBRL(d.changeForCents):"")+"</div>";
   var main="";
   if(d.status==="aceita"&&!d.arrivedStoreAt){
-    main='<button class="btn green big cnav-main-btn" data-action="arrived-store" data-id="'+d.id+'">📍 '+
-       (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>";
+    /* deslizar fixo embaixo do mapa: não dispara com toque acidental
+       na moto e nunca some nem é espremido */
+    main=slideBtn("arrived-store",d.id,
+      "📍 "+(enc?"Cheguei na coleta":"Cheguei na loja"),"cnav-slide",true);
   }else if(d.status==="aceita"&&d.arrivedStoreAt){
     /* etapa da coleta: codigo para falar na loja E o botao grande de
        coletar, sempre visivel — e ele que destrava a corrida e manda
@@ -9492,8 +9506,8 @@ function courierNavHtml(active){
     main='<button class="btn green big cnav-main-btn cnav-collect-btn" data-action="collect" data-id="'+d.id+'">✅ '+
        (enc?"COLETAR ENCOMENDA":"COLETAR PEDIDO")+"</button>";
   }else if(d.status==="coletada"&&!d.arrivedCustomerAt){
-    main='<button class="btn green big cnav-main-btn" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
-       (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button>";
+    main=slideBtn("arrived-customer",d.id,
+      "📍 "+(enc?"Cheguei na entrega":"Cheguei no cliente"),"cnav-slide",true);
   }else if(d.status==="coletada"){
     h+='<label class="cnav-code-label" for="delivery-code-input-'+d.id+'">'+
        "Entregue, confira com "+(enc?"quem recebe":"o cliente")+
@@ -9504,8 +9518,8 @@ function courierNavHtml(active){
     main='<button class="btn green big cnav-main-btn" data-action="confirm-delivery" data-id="'+d.id+
        '">Confirmar entrega</button>';
   }else if(d.status==="devolucao"&&!d.returnedArrivedAt){
-    main='<button class="btn green big cnav-main-btn" data-action="arrived-return" data-id="'+d.id+'">📍 '+
-       (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>";
+    main=slideBtn("arrived-return",d.id,
+      "📍 "+(enc?"Cheguei na devolução":"Cheguei na loja"),"cnav-slide",true);
   }else if(d.status==="devolucao"&&d.returnedArrivedAt){
     h+='<div class="cnav-code"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
        (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
@@ -10148,11 +10162,13 @@ function countdownHtml(d){
   return '<div class="center"><div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.05em">Tempo para chegar</div>'+
     '<div class="countdown" data-countdown-to="'+dl+'">--:--</div></div>';
 }
-function slideBtn(action,id,label,cls){
+function slideBtn(action,id,label,cls,noHint){
   return '<div class="slide '+(cls||"")+'" data-slide-action="'+action+'" data-id="'+id+
-    '" role="button" tabindex="0" aria-label="'+esc(label)+'">'+
+    '" role="button" tabindex="0" aria-label="'+esc(label)+
+    '. Deslize até o fim para confirmar.">'+
+    '<div class="fill" aria-hidden="true"></div>'+
     '<div class="track-label">'+esc(label)+'</div><div class="knob" aria-hidden="true">›</div></div>'+
-    '<p class="hint center">Deslize até o fim para confirmar (ou foque e aperte Enter).</p>';
+    (noHint?"":'<p class="hint center">Deslize até o fim para confirmar (ou foque e aperte Enter).</p>');
 }
 function viewStage(d){
   var m=me();var h="";var enc=isEncomenda(d);
@@ -10191,7 +10207,7 @@ function viewStage(d){
          (enc?"quem recebe":"o cliente")+'.</p></div>';
     }else{
       h+='<div class="card center"><p class="small">O código de coleta aparece aqui quando você chegar '+(enc?"ao local":"na loja")+" — é ele que "+(enc?"quem envia confere":"a loja confere")+" para liberar "+(enc?"a encomenda":"o pedido")+".</p>"+
-         '<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 '+(enc?"Cheguei na coleta":"Cheguei na loja")+"</button></div>";
+         slideBtn("arrived-store",d.id,"📍 "+(enc?"Cheguei na coleta":"Cheguei na loja"))+"</div>";
     }
   }else if(d.status==="coletada"){
     h+='<div class="card"><span class="chip red">Etapa 2 de 3</span>'+
@@ -10216,9 +10232,8 @@ function viewStage(d){
           (enc?"WhatsApp de quem recebe":"WhatsApp do cliente")+"</a>":"")+"</div></div>";
     if(!d.arrivedCustomerAt){
       h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local da entrega":"no cliente")+
-         ', toque abaixo: aí aparece o campo do código de entrega.</p>'+
-         '<button class="btn green big" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
-         (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button></div>";
+         ', deslize o botão abaixo: aí aparece o campo do código de entrega.</p>'+
+         slideBtn("arrived-customer",d.id,"📍 "+(enc?"Cheguei na entrega":"Cheguei no cliente"))+"</div>";
     }else{
       h+='<div class="card"><h3>Código de entrega</h3>'+
          '<p class="small"><strong>Entregue primeiro, código depois:</strong> não peça o código antes de entregar. '+
@@ -10245,8 +10260,8 @@ function viewStage(d){
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
          '<button class="btn green big" data-action="confirm-return" data-id="'+d.id+'">✅ CONFIRMAR DEVOLUÇÃO</button></div>';
     }else{
-      h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local":"na loja")+", toque abaixo para ver o código da devolução.</p>"+
-         '<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 '+(enc?"Cheguei na devolução":"Cheguei na loja")+"</button></div>";
+      h+='<div class="card center"><p class="small">Ao chegar '+(enc?"ao local":"na loja")+", deslize o botão abaixo para ver o código da devolução.</p>"+
+         slideBtn("arrived-return",d.id,"📍 "+(enc?"Cheguei na devolução":"Cheguei na loja"))+"</div>";
     }
   }
   if(["aceita","coletada","devolucao"].indexOf(d.status)<0)
@@ -10907,8 +10922,7 @@ function openDeliverySheet(id){
   if(isCourier&&d.courierId===m.id&&isActive(d)){
     h+='<div class="card center"><h3 style="margin-top:0">Próxima ação</h3>';
     if(d.status==="aceita"&&!d.arrivedStoreAt)
-      h+='<button class="btn green big" data-action="arrived-store" data-id="'+d.id+'">📍 '+
-         (enc?"Cheguei na coleta":"Cheguei na loja")+"</button>";
+      h+=slideBtn("arrived-store",d.id,"📍 "+(enc?"Cheguei na coleta":"Cheguei na loja"));
     else if(d.status==="aceita"&&d.arrivedStoreAt)
       h+='<div class="small" style="font-weight:800;text-transform:uppercase">Código de coleta — fale '+
          (enc?"para quem envia":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
@@ -10917,8 +10931,7 @@ function openDeliverySheet(id){
          '<p class="hint center">Pegou '+(enc?"a encomenda":"o pedido")+
          '? Toque em COLETAR para seguir até '+(enc?"quem recebe":"o cliente")+'.</p>';
     else if(d.status==="coletada"&&!d.arrivedCustomerAt)
-      h+='<button class="btn green big" data-action="arrived-customer" data-id="'+d.id+'">📍 '+
-         (enc?"Cheguei na entrega":"Cheguei no cliente")+"</button>";
+      h+=slideBtn("arrived-customer",d.id,"📍 "+(enc?"Cheguei na entrega":"Cheguei no cliente"));
     else if(d.status==="coletada")
       h+='<p class="small"><strong>Entregue primeiro, código depois:</strong> confira com '+
          (enc?"quem recebe":"o cliente")+' e só então peça o código.</p>'+
@@ -10928,8 +10941,7 @@ function openDeliverySheet(id){
          'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
          '<button class="btn green big mt" data-action="confirm-delivery" data-id="'+d.id+'">Confirmar entrega</button>';
     else if(d.status==="devolucao"&&!d.returnedArrivedAt)
-      h+='<button class="btn green big" data-action="arrived-return" data-id="'+d.id+'">📍 '+
-         (enc?"Cheguei na devolução":"Cheguei na loja")+"</button>";
+      h+=slideBtn("arrived-return",d.id,"📍 "+(enc?"Cheguei na devolução":"Cheguei na loja"));
     else if(d.status==="devolucao"&&d.returnedArrivedAt)
       h+='<div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+
          (enc?"para quem enviou":"na loja")+'</div><div class="code-big">'+esc(d.pickupCode)+"</div>"+
@@ -11470,7 +11482,7 @@ function viewSuporte(){
   }
   h+='<div class="card"><h3>Perguntas rápidas</h3>'+
      "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
-     "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele toca em “Cheguei na loja”, para a loja conferir; pegou o pedido, ele toca no botão grande “COLETAR PEDIDO” e o app já mostra o trajeto até o cliente. Ao chegar, ele toca em “Cheguei no cliente”, entrega, confere com o cliente e só então pede o código de entrega — esse código só o cliente sabe. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
+     "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele desliza o botão “Cheguei na loja” embaixo do mapa, para a loja conferir; pegou o pedido, ele toca no botão grande “COLETAR PEDIDO” e o app já mostra o trajeto até o cliente. Ao chegar, ele desliza “Cheguei no cliente”, entrega, confere com o cliente e só então pede o código de entrega — esse código só o cliente sabe. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos no sino 🔔 da tela do mapa para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador entra com o seu WhatsApp cadastrado e a sua senha — não existe lista de lojas ou entregadores na entrada, então ninguém vê o cadastro dos outros. Neste aparelho o app lembra de você depois de entrar; ao tocar em Sair, a sessão é apagada e a senha volta a ser pedida. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos. Esqueceu a senha? O administrador libera a criação de uma senha nova.</span></p>"+
      "<p><strong>Como ativo os avisos no celular?</strong><br><span class='small'>Na loja, toque em “Ativar avisos” na tela inicial; no entregador, toque no sino 🔔 da tela do mapa e depois em “Ativar avisos”. Permita as notificações. Com o app aberto ou em segundo plano, o celular avisa de pedido novo (loja), corrida nova (entregador) e entregador a caminho (loja); tocando no aviso, abre a tela certa. O aviso com o app totalmente fechado já está ligado e chega em até ~1 minuto. No iPhone, primeiro instale o app na Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra pelo ícone: só assim o iPhone permite avisos.</span></p>"+
@@ -13324,8 +13336,8 @@ async function doActionInner(action,el){
           var planNow=planRoute(bagNow);
           toast("🛍️ Sacola com "+bagNow.length+" pedidos. 🧭 "+planNow.reason,7000);
         }else toast(isEncomenda(d)
-          ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, toque em Cheguei na coleta para ver o código."
-          :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, toque em Cheguei na loja para ver o código de coleta.",5600);
+          ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, deslize Cheguei na coleta embaixo do mapa para ver o código."
+          :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, deslize Cheguei na loja embaixo do mapa para ver o código de coleta.",5600);
         break}
       case "decline-delivery": {
         var dd=deliveryById(id);
@@ -14217,28 +14229,36 @@ async function doActionInner(action,el){
 function bindSlides(root){
   $$("[data-slide-action]",root).forEach(function(slide){
     if(slide._bound)return;slide._bound=true;
-    var knob=slide.querySelector(".knob");var startX=0,dragging=false,max=0,done=false;
+    var knob=slide.querySelector(".knob"),fill=slide.querySelector(".fill");
+    var startX=0,dragging=false,max=0,done=false;
     function fire(){
       if(done)return;done=true;slide.classList.add("done");
       doAction(slide.getAttribute("data-slide-action"),
                {getAttribute:function(n){return n==="data-id"?slide.getAttribute("data-id"):null}});
     }
     function down(e){
+      if(done)return;
       dragging=true;startX=e.clientX;
       max=Math.max(0,slide.clientWidth-knob.clientWidth-10);
       knob.style.transition="none";
+      if(fill)fill.style.transition="none";
       try{slide.setPointerCapture(e.pointerId)}catch(err){}
     }
     function move(e){
       if(!dragging)return;
       var x=Math.max(0,Math.min(max,e.clientX-startX));
       knob.style.transform="translateX("+x+"px)";
-      if(x>=max-4){dragging=false;fire()}
+      if(fill)fill.style.width=(x+knob.clientWidth+5)+"px";
+      /* só confirma deslizando até o fim de verdade: trilha estreita
+         demais nunca dispara com um toque qualquer */
+      if(max>40&&x>=max-4){dragging=false;fire()}
       if(e.cancelable)e.preventDefault();
     }
     function up(){
       if(!dragging)return;dragging=false;
+      /* soltou no meio: o botão volta e nada é confirmado */
       knob.style.transition="transform .25s ease";knob.style.transform="translateX(0)";
+      if(fill){fill.style.transition="width .25s ease";fill.style.width="0"}
     }
     slide.addEventListener("pointerdown",down);
     slide.addEventListener("pointermove",move);
