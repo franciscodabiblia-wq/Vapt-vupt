@@ -1058,6 +1058,7 @@ if(sp){sp.classList.add("hide");setTimeout(function(){sp.style.display="none"},3
 <noscript><style>#splash{display:none}</style></noscript>
 <!-- Firebase (nuvem gratuita) — SDK clássico via CDN -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1310,6 +1311,7 @@ var DEFAULT_SETTINGS={
   /* bônus vigente da plataforma: +R$ por corrida de loja/pedido do app
      dentro da janela; o administrador configura na aba Bônus e avisos */
   activeBonusCents:0,activeBonusStartAt:0,activeBonusEndAt:0,activeBonusDesc:"",
+  adminConfigured:false, /* marcador publico: acesso do administrador ja migrado */
   nextOrderNumber:1
 };
 var S={
@@ -1337,10 +1339,19 @@ var S={
   courierNav:true,         /* em corrida: navegação em tela cheia (voltar cai na tela de etapa) */
   pedidosFilter:"ativos", finFilter:"resumo", finSub:"resumo", acertoOpen:null, loading:true,
   adminDeliveryFilter:"todos", bonusSeen:{}, busyCallSeen:{}, sessionAt:lsGet("vv_session_at",0),
-  courierSheetOpen:false, adminNoticeEditId:null
+  courierSheetOpen:false, adminNoticeEditId:null,
+  authUid:null, authRole:null, authProfileId:null, authAnonymous:false,
+  adminExists:null, loginProfile:null, securityCounts:null, scopeError:""
 };
 function me(){return S.profiles.find(function(p){return p.id===S.meId})||null}
-function profileById(id){return S.profiles.find(function(p){return p.id===id})||null}
+function profileById(id){
+  /* perfil em redefinicao de senha: o resumo publico nao traz o
+     estado do reset, entao o perfil da entrada tem prioridade */
+  if(S.loginProfile&&S.loginProfile.id===id&&
+     (S.loginProfile.resetPending||S.loginProfile.passwordResetAt))
+    return S.loginProfile;
+  return S.profiles.find(function(p){return p.id===id})||
+    (S.loginProfile&&S.loginProfile.id===id?S.loginProfile:null)}
 function deliveryById(id){return S.deliveries.find(function(d){return d.id===id})||null}
 /* encomenda avulsa: cliente comum contrata o entregador (documento/objeto),
    sem loja no meio. É uma corrida comum marcada kind:"encomenda", para
@@ -2438,9 +2449,36 @@ function courierPayableDeliveries(){
   });
 }
 
-/* ================= camada de dados (Firestore ou demonstração local) ================= */
-var DB={fs:null, unsubs:[], sigs:{}};
+/* ================= camada de dados (Firestore ou demonstração local) =================
+   ETAPA 2 DA SEGURANCA (14/12/2026): Firebase Authentication de verdade.
+   - Loja/entregador/administrador: conta e-mail/senha interna derivada
+     do WhatsApp/CPF ja cadastrado. A pessoa digita a MESMA senha de
+     sempre; o app transforma essa senha numa senha longa para o
+     Firebase (que exige 6+ caracteres) sem pedir nada novo.
+   - Cliente convidado: login anonimo automatico e invisivel.
+   - Leitura por papel: ninguem baixa as colecoes inteiras. Cliente ve
+     lojas publicas + cardapios + os proprios pedidos; loja ve os
+     proprios pedidos/entregas/clientes/acerto e o diretorio de
+     entregadores; entregador ve o quadro RESUMIDO de corridas
+     disponiveis (sem endereco/telefone/codigo do cliente) e as suas;
+     administrador ve tudo. Hash de senha nao desce para estranho no
+     fluxo normal: perfil completo so do dono/administrador.
+   - Resumos derivados (publicProfiles, courierDirectory,
+     storePayments, deliveryBoard, loginDirectory, authRoles) sao
+     sincronizados pelo proprio app a cada escrita relevante, para as
+     regras restritas da etapa 3 poderem fechar o banco sem quebrar
+     nada. Nesta etapa as regras ainda estao abertas de proposito. */
+var auth=null,db=null; /* atalhos de DB.auth/DB.fs */
+var DB={fs:null,auth:null,unsubs:[],sigs:{},sources:{},docSources:{},
+        identity:null,scopeKey:"",scopePromise:null,authReady:false,
+        legacyAt:{},directorySyncAt:{},claiming:{}};
 var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices"];
+var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
+  localDoc:88,courierFull:90,courierDirectory:72,legacyCourierDirectory:66,
+  public:62,legacyPublic:54,board:52,legacyBoard:46,payment:64,
+  localSummary:42,deliveryCourier:34,publicProducts:60,profileNotices:60,
+  ownSupport:90,ownSettlements:90,storeSettlements:90,courierSettlements:90,
+  storeWithdrawals:90,courierWithdrawals:90,storeCustomers:90};
 function localDb(){return lsGet("vv_local_db",null)}
 function saveLocalDb(db){lsSet("vv_local_db",db)}
 function seedLocalDb(){
@@ -2481,28 +2519,648 @@ function startLocalMode(){
   var db=localDb();if(!db){db=seedLocalDb();saveLocalDb(db)}
   applyLocal(db);
 }
+function cleanDocData(data){
+  var out={};
+  Object.keys(data||{}).forEach(function(k){
+    if(data[k]!==undefined)out[k]=data[k];
+  });
+  return out;
+}
+function pickFields(obj,fields){
+  var out={};
+  fields.forEach(function(k){if(obj&&obj[k]!==undefined)out[k]=obj[k]});
+  return out;
+}
+/* ---------- resumos derivados (preparo para fechar as regras) ---------- */
+function publicProfileData(p){
+  if(!p||p.role!=="store")return null;
+  return cleanDocData(Object.assign(
+    pickFields(p,["role","name","ownerName","storeType","address","bairro",
+      "whatsapp","lat","lng","locationUrl","openNow","active","createdAt"]),
+    {profileId:p.id,updatedAt:now()}));
+}
+function courierDirectoryData(p){
+  if(!p||p.role!=="courier")return null;
+  return cleanDocData(Object.assign(
+    pickFields(p,["role","name","whatsapp","pixKey","vehicle","plate",
+      "available","heartbeatAt","locAt","lat","lng","homeBairro","active","createdAt"]),
+    {profileId:p.id,updatedAt:now()}));
+}
+function storePaymentData(p){
+  if(!p||p.role!=="store")return null;
+  return {profileId:p.id,storeName:p.name||"",pixKey:p.pixKey||"",updatedAt:now()};
+}
+function loginDirectoryData(p){
+  if(!p)return null;
+  return {profileId:p.id,role:p.role,name:p.name||"",
+    bairro:p.bairro||"",vehicle:p.vehicle||"",
+    authEmail:p.authEmail||"",authKeyId:p.authKeyId||"",
+    migrated:!!p.authUid,resetPending:!!p.resetPending,
+    resetAt:p.passwordResetAt||0,updatedAt:now()};
+}
+async function loginDirectoryKey(role,phone){
+  return (await sha256("vapt-login-v1|"+role+"|"+normalizeWhats(phone))).slice(0,48);
+}
+async function syncProfileArtifacts(p,opts){
+  if(S.mode!=="cloud"||!DB.fs||!p||!p.id)return;
+  opts=opts||{};
+  try{
+    var batch=DB.fs.batch();
+    if(p.role==="store"){
+      batch.set(DB.fs.collection("publicProfiles").doc(p.id),publicProfileData(p),{merge:true});
+      batch.set(DB.fs.collection("storePayments").doc(p.id),storePaymentData(p),{merge:true});
+      batch.delete(DB.fs.collection("courierDirectory").doc(p.id));
+    }else if(p.role==="courier"){
+      batch.set(DB.fs.collection("courierDirectory").doc(p.id),courierDirectoryData(p),{merge:true});
+      batch.delete(DB.fs.collection("publicProfiles").doc(p.id));
+      batch.delete(DB.fs.collection("storePayments").doc(p.id));
+    }
+    if(p.whatsapp&&!opts.skipLoginDirectory){
+      var key=await loginDirectoryKey(p.role,p.whatsapp);
+      batch.set(DB.fs.collection("loginDirectory").doc(key),loginDirectoryData(p),{merge:true});
+    }
+    if(p.authUid&&!opts.skipAuthRole){
+      batch.set(DB.fs.collection("authRoles").doc(p.authUid),
+        {role:p.role,profileId:p.id,updatedAt:now()},{merge:true});
+    }
+    await batch.commit();
+  }catch(e){/* resumo falhou agora: a proxima entrada/escrita sincroniza de novo */}
+}
+async function deleteProfileArtifacts(p){
+  if(S.mode!=="cloud"||!DB.fs||!p||!p.id)return;
+  try{
+    var batch=DB.fs.batch();
+    batch.delete(DB.fs.collection("publicProfiles").doc(p.id));
+    batch.delete(DB.fs.collection("courierDirectory").doc(p.id));
+    batch.delete(DB.fs.collection("storePayments").doc(p.id));
+    if(p.whatsapp){
+      var key=await loginDirectoryKey(p.role,p.whatsapp);
+      batch.delete(DB.fs.collection("loginDirectory").doc(key));
+    }
+    if(p.authUid)batch.delete(DB.fs.collection("authRoles").doc(p.authUid));
+    await batch.commit();
+  }catch(e){}
+}
+/* quadro resumido da corrida disponivel: so o que o entregador pode
+   ver antes de aceitar. Nunca endereco/telefone/nome do cliente,
+   nunca codigo, nunca comprovante. */
+function deliveryBoardData(d){
+  if(!d||d.status!=="aguardando")return null;
+  var enc=isEncomenda(d);
+  var out=pickFields(d,["kind","source","storeId","bairro","pickupBairro",
+    "km","feeCents","bonusCents","returnFeeCents","platformBonusCents",
+    "promoDeliveryCents","referralFreeDelivery","payer","payMethod",
+    "chargeCents","prepMinutes","readyAt","hurryAt","orderNumber",
+    "targetCourierId","declinedBy","status","createdAt","platformFeeCents"]);
+  out.deliveryId=d.id;
+  out.storeName=enc?"":(d.storeName||"");
+  out.storeAddress=enc?"":(d.storeAddress||"");
+  out.storeLat=d.storeLat!=null?d.storeLat:null;
+  out.storeLng=d.storeLng!=null?d.storeLng:null;
+  out.items=enc?(d.items||""):"";
+  out.updatedAt=now();
+  return cleanDocData(out);
+}
+async function syncDeliveryBoard(d){
+  if(S.mode!=="cloud"||!DB.fs||!d||!d.id)return;
+  try{
+    var ref=DB.fs.collection("deliveryBoard").doc(d.id);
+    var data=deliveryBoardData(d);
+    if(data)await ref.set(data,{merge:true});
+    else await ref.delete();
+  }catch(e){}
+}
+function settlementCourierIds(x){
+  if(!x)return [];
+  if(x.type==="entregador")return x.courierId?[x.courierId]:[];
+  var seen={},out=[];
+  (x.deliveryIds||[]).forEach(function(id){
+    var d=deliveryById(id);
+    if(d&&d.courierId&&!seen[d.courierId]){seen[d.courierId]=true;out.push(d.courierId)}
+  });
+  return out;
+}
+async function syncSettlementCourierIds(x){
+  if(S.mode!=="cloud"||!DB.fs||!x||!x.id)return;
+  var ids=settlementCourierIds(x);
+  if(!ids.length)return;
+  var cur=(x.courierIds||[]).slice().sort().join(",");
+  if(cur===ids.slice().sort().join(","))return;
+  try{await DB.fs.collection("settlements").doc(x.id)
+    .update({courierIds:ids,updatedAt:now()})}catch(e){}
+}
+async function syncReferralArtifacts(ac){
+  if(S.mode!=="cloud"||!DB.fs||!ac||!ac.id)return;
+  try{
+    var batch=DB.fs.batch();
+    if(ac.referralCode)
+      batch.set(DB.fs.collection("referralCodes").doc(ac.referralCode),
+        {appCustomerId:ac.id,referrerName:ac.name||"",active:true,updatedAt:now()},
+        {merge:true});
+    if(ac.phone){
+      var key=(await sha256("vapt-customer-v1|"+normalizeWhats(ac.phone))).slice(0,48);
+      batch.set(DB.fs.collection("customerDirectory").doc(key),
+        {appCustomerId:ac.id,referralCode:ac.referralCode||"",updatedAt:now()},
+        {merge:true});
+    }
+    await batch.commit();
+  }catch(e){}
+}
+async function syncCustomerOrderIndex(phone){
+  if(S.mode!=="cloud"||!DB.fs||!normalizeWhats(phone))return;
+  try{
+    var key=(await sha256("vapt-customer-v1|"+normalizeWhats(phone))).slice(0,48);
+    await DB.fs.collection("customerOrderIndex").doc(key)
+      .set({hasOrdered:true,updatedAt:now()},{merge:true});
+  }catch(e){}
+}
+/* administrador sincroniza TODOS os resumos de uma vez (preparo da
+   etapa 3): lojas publicas, diretorio de entregadores, pagamentos,
+   diretorio de login, quadro de corridas, acertos e indicacoes.
+   Nao apaga hash de quem ainda nao migrou: a senha atual continua
+   valendo no primeiro login da pessoa. */
+async function adminSyncSecurityArtifacts(){
+  if(S.mode!=="cloud"||!DB.fs||!S.adminAuthed)return {ok:false};
+  var profiles=S.profiles.slice(),deliveries=S.deliveries.slice(),
+      settlements=S.settlements.slice(),appCustomers=S.appCustomers.slice(),
+      orders=S.orders.slice();
+  for(var i=0;i<profiles.length;i++)await syncProfileArtifacts(profiles[i]);
+  for(var j=0;j<deliveries.length;j++)
+    if(deliveries[j].status==="aguardando")await syncDeliveryBoard(deliveries[j]);
+  for(var k=0;k<settlements.length;k++)await syncSettlementCourierIds(settlements[k]);
+  for(var a=0;a<appCustomers.length;a++)await syncReferralArtifacts(appCustomers[a]);
+  var phones={};
+  orders.forEach(function(o){if(o.customerPhone)phones[normalizeWhats(o.customerPhone)]=true});
+  var list=Object.keys(phones).filter(Boolean);
+  for(var b=0;b<list.length;b++)await syncCustomerOrderIndex(list[b]);
+  return {ok:true,profiles:profiles.length,
+    migrated:profiles.filter(function(p){return !!p.authUid}).length};
+}
+async function fetchSecurityCounts(){
+  if(S.mode!=="cloud"||!DB.fs||!S.adminAuthed)return null;
+  async function count(coll){
+    try{var snap=await DB.fs.collection(coll).get();return snap.size}
+    catch(e){return -1}
+  }
+  var counts={
+    profiles:S.profiles.length,
+    migrated:S.profiles.filter(function(p){return !!p.authUid}).length,
+    legacyHash:S.profiles.filter(function(p){return !!p.passwordHash}).length,
+    publicProfiles:await count("publicProfiles"),
+    courierDirectory:await count("courierDirectory"),
+    deliveryBoard:await count("deliveryBoard"),
+    loginDirectory:await count("loginDirectory"),
+    at:now()
+  };
+  S.securityCounts=counts;
+  return counts;
+}
+/* ---------- fontes por papel (nada de colecao inteira) ---------- */
+function recomputeCollection(coll){
+  var sources=DB.sources[coll]||{};
+  var names=Object.keys(sources).sort(function(a,b){
+    return (SOURCE_PRIORITY[a]||50)-(SOURCE_PRIORITY[b]||50);
+  });
+  var byId={},order=[];
+  names.forEach(function(name){
+    (sources[name]||[]).forEach(function(doc){
+      if(!doc||!doc.id)return;
+      if(!byId[doc.id]){byId[doc.id]={};order.push(doc.id)}
+      Object.keys(doc).forEach(function(k){
+        if(doc[k]!==undefined)byId[doc.id][k]=doc[k];
+      });
+    });
+  });
+  var arr=order.map(function(id){return byId[id]});
+  if(coll==="deliveries"||coll==="orders")
+    arr.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  S[coll]=arr;
+  if(coll==="deliveries"){
+    /* entregador da corrida/encomenda vira perfil resumido local
+       (nome/placa/WhatsApp/Pix gravados na corrida ao aceitar) */
+    var pseudo={};
+    arr.forEach(function(d){
+      if(d.courierId&&(d.courierName||d.courierPlate||d.courierPixKey)){
+        pseudo[d.courierId]={id:d.courierId,role:"courier",
+          name:d.courierName||"Entregador",plate:d.courierPlate||"",
+          whatsapp:d.courierWhatsapp||"",pixKey:d.courierPixKey||"",
+          vehicle:d.courierVehicle||"moto",available:false,heartbeatAt:0};
+      }
+    });
+    DB.sources.profiles=DB.sources.profiles||{};
+    DB.sources.profiles.deliveryCourier=Object.keys(pseudo).map(function(id){return pseudo[id]});
+    recomputeCollection("profiles");
+  }
+  return arr;
+}
+function setSourceData(coll,source,arr,quiet){
+  DB.sources[coll]=DB.sources[coll]||{};
+  DB.sources[coll][source]=arr||[];
+  var merged=recomputeCollection(coll);
+  if(quiet)return merged;
+  var sig=dataSignature(merged);
+  if(DB.sigs[coll]===sig){
+    validateSession();checkIncomingCall();updateBadges();return merged;
+  }
+  DB.sigs[coll]=sig;
+  onDataChanged();
+  return merged;
+}
+function localProfileSummary(){
+  var saved=lsGet("vv_me_profile",null);
+  if(saved&&saved.id===S.meId)return saved;
+  return null;
+}
+function saveLocalProfileSummary(p){
+  if(!p||!p.id)return;
+  lsSet("vv_me_profile",pickFields(p,["id","role","name","bairro","vehicle",
+    "whatsapp","plate","available","heartbeatAt","openNow","storeType"]));
+}
+function injectLocalProfileSummary(){
+  var summary=localProfileSummary();
+  DB.sources.profiles=DB.sources.profiles||{};
+  DB.sources.profiles.localSummary=summary?[summary]:[];
+  recomputeCollection("profiles");
+}
+function clearScopeSources(){
+  DB.sources={};DB.docSources={};DB.sigs={};
+  if(!(S.adminAuthed&&S.authRole==="admin"))S.admin=null;
+  COLLECTIONS.forEach(function(coll){S[coll]=[]});
+  injectLocalProfileSummary();
+}
+function scopeDefinitions(identity){
+  var defs=[];
+  function q(coll,source,query,essential){
+    defs.push({coll:coll,source:source,query:query,essential:!!essential});
+  }
+  function doc(coll,source,id,essential){
+    if(id)defs.push({coll:coll,source:source,docId:id,essential:!!essential});
+  }
+  var fs=DB.fs,uid=identity&&identity.uid;
+  /* publico: lojas + cardapios (sem hash, sem Pix no resumo) */
+  q("profiles","public",fs.collection("publicProfiles").where("role","==","store"),true);
+  q("products","publicProducts",fs.collection("products"),true);
+  /* cliente convidado (anonimo ou qualquer conta usando a area do
+     cliente): so os proprios pedidos/encomendas/cadastro */
+  if(uid){
+    q("orders","customerFull",fs.collection("orders").where("customerUid","==",uid));
+    q("deliveries","customerFull",fs.collection("deliveries").where("customerUid","==",uid));
+    q("appCustomers","ownFull",fs.collection("appCustomers").where("authUid","==",uid));
+  }
+  myOrderIds().slice(0,30).forEach(function(id){doc("orders","localDoc",id)});
+  myEncomendaIds().slice(0,30).forEach(function(id){doc("deliveries","localDoc",id)});
+  var cust=customerData();
+  if(cust&&cust.appCustomerId)doc("appCustomers","localDoc",cust.appCustomerId);
+  if(identity&&identity.kind==="profile"&&identity.profileId){
+    var pid=identity.profileId;
+    doc("profiles","ownFull",pid,true);
+    q("support","ownSupport",fs.collection("support").where("profileId","==",pid));
+    q("notices","profileNotices",fs.collection("notices"));
+    if(identity.role==="store"){
+      q("profiles","courierDirectory",fs.collection("courierDirectory"));
+      q("orders","storeFull",fs.collection("orders").where("storeId","==",pid));
+      q("deliveries","storeFull",fs.collection("deliveries").where("storeId","==",pid));
+      q("customers","storeCustomers",fs.collection("customers").where("storeId","==",pid));
+      q("settlements","storeSettlements",fs.collection("settlements").where("storeId","==",pid));
+      q("withdrawals","storeWithdrawals",fs.collection("withdrawals").where("storeId","==",pid));
+    }else if(identity.role==="courier"){
+      q("deliveries","board",fs.collection("deliveryBoard").where("status","==","aguardando"));
+      q("deliveries","courierFull",fs.collection("deliveries").where("courierId","==",pid));
+      q("settlements","courierSettlements",fs.collection("settlements").where("courierId","==",pid));
+      q("settlements","storeSettlements",fs.collection("settlements").where("courierIds","array-contains",pid));
+      q("withdrawals","courierWithdrawals",fs.collection("withdrawals").where("courierId","==",pid));
+    }
+  }
+  if(identity&&identity.kind==="admin"&&S.adminAuthed){
+    COLLECTIONS.forEach(function(coll){
+      var query=fs.collection(coll);
+      if(coll==="deliveries"||coll==="orders")
+        query=query.orderBy("createdAt","desc").limit(400);
+      q(coll,"adminFull",query,true);
+    });
+  }
+  return defs;
+}
+function restartScope(identity){
+  if(S.mode!=="cloud"||!DB.fs)return Promise.resolve();
+  if(!identity){
+    if(S.authRole==="admin")identity={kind:"admin",uid:S.authUid,role:"admin"};
+    else if(S.authProfileId&&(S.authRole==="store"||S.authRole==="courier"))
+      identity={kind:"profile",uid:S.authUid,role:S.authRole,profileId:S.authProfileId};
+    else identity=DB.identity||{kind:"customer",uid:S.authUid};
+  }
+  DB.identity=identity;
+  var key=[identity.uid||"",identity.kind||"",identity.role||"",
+    identity.profileId||"",S.adminAuthed?"admin":""].join("|");
+  if(DB.scopeKey===key&&DB.scopePromise)return DB.scopePromise;
+  DB.scopeKey=key;
+  DB.unsubs.forEach(function(u){try{u()}catch(e){}});
+  DB.unsubs=[];
+  clearScopeSources();
+  S.scopeError="";
+  var defs=scopeDefinitions(identity);
+  var pending=defs.length+1; /* + settings */
+  var resolveInitial;
+  var initial=new Promise(function(resolve){resolveInitial=resolve});
+  var settled=false;
+  function doneOne(){
+    pending--;
+    if(pending<=0&&!settled){settled=true;resolveInitial()}
+  }
+  setTimeout(function(){if(!settled){settled=true;resolveInitial()}},12000);
+  function errHandler(essential){
+    return function(e){
+      if(essential){S.connected=false;S.connError=cloudErrorMessage(e)}
+      else S.scopeError=(e&&e.code)||"erro";
+      render();
+    };
+  }
+  defs.forEach(function(def){
+    var first=true;
+    function onSnap(snap){
+      S.connected=true;
+      if(def.docId){
+        DB.docSources[def.coll]=DB.docSources[def.coll]||{};
+        DB.docSources[def.coll][def.source]=DB.docSources[def.coll][def.source]||{};
+        if(snap.exists){
+          var d=snap.data();d.id=snap.id;
+          DB.docSources[def.coll][def.source][snap.id]=d;
+        }else delete DB.docSources[def.coll][def.source][snap.id];
+        var map=DB.docSources[def.coll][def.source];
+        setSourceData(def.coll,def.source,
+          Object.keys(map).map(function(id){return map[id]}));
+        claimLegacyCustomerDoc(def.coll,snap);
+      }else{
+        var arr=[];
+        snap.forEach(function(docSnap){
+          var d=docSnap.data();d.id=docSnap.id;arr.push(d);
+        });
+        setSourceData(def.coll,def.source,arr);
+      }
+      if(first){first=false;doneOne()}
+    }
+    try{
+      var ref=def.docId?DB.fs.collection(def.coll).doc(def.docId):def.query;
+      DB.unsubs.push(ref.onSnapshot(onSnap,function(e){
+        if(first){first=false;doneOne()}
+        errHandler(def.essential)(e);
+      }));
+    }catch(e){
+      if(first){first=false;doneOne();errHandler(def.essential)(e)}
+    }
+  });
+  var settingsFirst=true;
+  DB.unsubs.push(DB.fs.collection("settings").doc("main").onSnapshot(function(docSnap){
+    var prevKey=pushVapidKey();
+    S.settings=Object.assign({},DEFAULT_SETTINGS,docSnap.exists?docSnap.data():{});
+    if(S.settings.adminConfigured)S.adminExists=true;
+    else if(S.adminExists==null)S.adminExists=false;
+    if(pushVapidKey()&&pushVapidKey()!==prevKey)ensurePushToken();
+    var sigS=dataSignature([S.settings]);
+    if(DB.sigs.settings!==sigS){DB.sigs.settings=sigS;onDataChanged()}
+    if(settingsFirst){settingsFirst=false;doneOne()}
+  },function(e){
+    if(settingsFirst){settingsFirst=false;doneOne()}
+    errHandler(true)(e);
+  }));
+  DB.scopePromise=initial.then(function(){
+    refreshLegacyFallbacks(true);
+    return identity;
+  });
+  return DB.scopePromise;
+}
+/* pedido/encomenda/cadastro antigo deste aparelho (sem dono gravado)
+   passa a pertencer a conta atual (anonima ou perfil) */
+function claimLegacyCustomerDoc(coll,snap){
+  try{
+    if(!snap||!snap.exists||!S.authUid)return;
+    var d=snap.data();
+    var field=coll==="appCustomers"?"authUid":"customerUid";
+    if(d[field])return;
+    if(coll==="deliveries"&&!isEncomenda(d))return;
+    var key=coll+":"+snap.id;
+    if(DB.claiming[key])return;
+    DB.claiming[key]=true;
+    var patch={updatedAt:now()};patch[field]=S.authUid;
+    DB.fs.collection(coll).doc(snap.id).update(patch).catch(function(){});
+  }catch(e){}
+}
+/* ---------- fallback de transicao sem baixar segredo ----------
+   Enquanto uma loja/entregador/corrida antiga ainda nao gerou o
+   resumo novo, a leitura de transicao usa a API REST do Firestore
+   com selecao de campos: o servidor devolve SO os campos pedidos.
+   Hash de senha, endereco/telefone/codigo do cliente nunca descem
+   nesse caminho. Depois que as regras fecharem (etapa 3), esse
+   caminho e negado pelo servidor e os resumos assumem sozinhos. */
+function firestoreValue(v){
+  if(!v||typeof v!=="object")return null;
+  if("stringValue" in v)return v.stringValue;
+  if("integerValue" in v)return Number(v.integerValue);
+  if("doubleValue" in v)return Number(v.doubleValue);
+  if("booleanValue" in v)return !!v.booleanValue;
+  if("nullValue" in v)return null;
+  if("timestampValue" in v)return Date.parse(v.timestampValue)||0;
+  if("arrayValue" in v)
+    return ((v.arrayValue&&v.arrayValue.values)||[]).map(firestoreValue);
+  if("mapValue" in v){
+    var out={},fields=(v.mapValue&&v.mapValue.fields)||{};
+    Object.keys(fields).forEach(function(k){out[k]=firestoreValue(fields[k])});
+    return out;
+  }
+  return null;
+}
+async function firestoreRestQuery(coll,field,value,selectFields){
+  if(S.mode!=="cloud"||!DB.auth||!DB.auth.currentUser)return null;
+  var token=await DB.auth.currentUser.getIdToken();
+  var url="https://firestore.googleapis.com/v1/projects/"+
+    FIREBASE_CONFIG.projectId+"/databases/(default)/documents:runQuery";
+  var body={structuredQuery:{
+    from:[{collectionId:coll}],
+    where:{fieldFilter:{field:{fieldPath:field},op:"EQUAL",
+      value:{stringValue:String(value)}}},
+    select:{fields:selectFields.map(function(f){return {fieldPath:f}})},
+    limit:400
+  }};
+  var res=await fetch(url,{method:"POST",
+    headers:{"Content-Type":"application/json",
+      "Authorization":"Bearer "+token},
+    body:JSON.stringify(body)});
+  if(!res.ok)throw new Error("rest-"+res.status);
+  var json=await res.json();
+  var out=[];
+  (json||[]).forEach(function(row){
+    if(!row.document)return;
+    var name=row.document.name||"";
+    var doc={id:name.split("/").pop()};
+    var fields=row.document.fields||{};
+    Object.keys(fields).forEach(function(k){doc[k]=firestoreValue(fields[k])});
+    out.push(doc);
+  });
+  return out;
+}
+async function firestoreRestGetMasked(coll,id,fields){
+  if(S.mode!=="cloud"||!DB.auth||!DB.auth.currentUser)return null;
+  var token=await DB.auth.currentUser.getIdToken();
+  var qs=fields.map(function(f){
+    return "mask.fieldPaths="+encodeURIComponent(f)}).join("&");
+  var url="https://firestore.googleapis.com/v1/projects/"+
+    FIREBASE_CONFIG.projectId+"/databases/(default)/documents/"+
+    coll+"/"+encodeURIComponent(id)+"?"+qs;
+  var res=await fetch(url,{headers:{"Authorization":"Bearer "+token}});
+  if(res.status===404)return null;
+  if(!res.ok)throw new Error("rest-"+res.status);
+  var json=await res.json();
+  var doc={id:id};
+  Object.keys(json.fields||{}).forEach(function(k){
+    doc[k]=firestoreValue(json.fields[k]);
+  });
+  return doc;
+}
+var PUBLIC_STORE_FIELDS=["role","name","ownerName","storeType","address",
+  "bairro","whatsapp","lat","lng","locationUrl","openNow","active","createdAt"];
+var COURIER_DIRECTORY_FIELDS=["role","name","whatsapp","pixKey","vehicle",
+  "plate","available","heartbeatAt","locAt","lat","lng","homeBairro",
+  "active","createdAt"];
+var BOARD_FIELDS=["kind","source","storeId","storeName","storeAddress",
+  "storeLat","storeLng","bairro","pickupBairro","items","km","feeCents",
+  "bonusCents","returnFeeCents","platformBonusCents","promoDeliveryCents",
+  "referralFreeDelivery","payer","payMethod","chargeCents","prepMinutes",
+  "readyAt","hurryAt","orderNumber","targetCourierId","declinedBy",
+  "status","createdAt","platformFeeCents"];
+async function refreshLegacyFallbacks(force){
+  if(S.mode!=="cloud"||!DB.auth||!DB.auth.currentUser)return;
+  var t=now();
+  async function throttled(key,ms,fn){
+    if(!force&&DB.legacyAt[key]&&t-DB.legacyAt[key]<ms)return;
+    DB.legacyAt[key]=t;
+    try{await fn()}catch(e){/* transicao: resumo novo assume quando existir */}
+  }
+  await throttled("publicStores",20000,async function(){
+    var rows=await firestoreRestQuery("profiles","role","store",PUBLIC_STORE_FIELDS);
+    if(rows)setSourceData("profiles","legacyPublic",rows);
+  });
+  var identity=DB.identity||{};
+  if(identity.kind==="profile"&&identity.role==="store"){
+    await throttled("courierDirectory",20000,async function(){
+      var rows=await firestoreRestQuery("profiles","role","courier",COURIER_DIRECTORY_FIELDS);
+      if(rows)setSourceData("profiles","legacyCourierDirectory",rows);
+    });
+  }
+  if(identity.kind==="profile"&&identity.role==="courier"){
+    await throttled("board",15000,async function(){
+      var rows=await firestoreRestQuery("deliveries","status","aguardando",BOARD_FIELDS);
+      if(rows){
+        rows=rows.map(function(d){
+          var enc=isEncomenda(d);
+          if(enc){d.storeName="";d.storeAddress=""}else d.items="";
+          return d;
+        });
+        setSourceData("deliveries","legacyBoard",rows);
+      }
+    });
+  }
+}
+setInterval(function(){
+  if(S.mode==="cloud"&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="app"))
+    refreshLegacyFallbacks(false);
+},30000);
+/* Pix da loja so desce na hora de pagar (resumo publico nao traz) */
+var storePaymentFetchedAt={};
+async function ensureStorePayment(storeId){
+  if(!storeId||S.mode!=="cloud"||!DB.fs)return null;
+  var store=profileById(storeId);
+  if(store&&store.pixKey)return store.pixKey;
+  var t=now();
+  if(storePaymentFetchedAt[storeId]&&t-storePaymentFetchedAt[storeId]<30000)
+    return store?store.pixKey||"":"";
+  storePaymentFetchedAt[storeId]=t;
+  try{
+    var snap=await DB.fs.collection("storePayments").doc(storeId).get();
+    var pix=snap.exists?(snap.data().pixKey||""):"";
+    if(!pix){
+      var legacy=await firestoreRestGetMasked("profiles",storeId,["pixKey","name"]);
+      pix=legacy?legacy.pixKey||"":"";
+    }
+    if(pix){
+      var cur=(DB.sources.profiles&&DB.sources.profiles.payment)||[];
+      cur=cur.filter(function(x){return x.id!==storeId});
+      cur.push({id:storeId,pixKey:pix});
+      setSourceData("profiles","payment",cur);
+    }
+    return pix;
+  }catch(e){return store?store.pixKey||"":""}
+}
+/* ---------- escrita generica com sincronizacao dos resumos ---------- */
 async function dbAdd(coll,data){
   data.createdAt=data.createdAt||now();
   if(S.mode==="cloud"){
-    var ref=await DB.fs.collection(coll).add(data);return ref.id;
+    if(coll==="orders"&&!data.customerUid&&S.authUid)data.customerUid=S.authUid;
+    if(coll==="deliveries"&&isEncomenda(data)&&!data.customerUid&&S.authUid)
+      data.customerUid=S.authUid;
+    if(coll==="appCustomers"&&!data.authUid&&S.authUid)data.authUid=S.authUid;
+    if(coll==="settlements"&&!data.courierIds)
+      data.courierIds=settlementCourierIds(data);
+    var ref=await DB.fs.collection(coll).add(cleanDocData(data));
+    data.id=ref.id;
+    if(coll==="profiles")syncProfileArtifacts(data);
+    if(coll==="deliveries")syncDeliveryBoard(data);
+    if(coll==="appCustomers")syncReferralArtifacts(data);
+    if(coll==="orders")syncCustomerOrderIndex(data.customerPhone);
+    return ref.id;
   }
   var db=localDb()||seedLocalDb();data.id=data.id||uid();
   db[coll]=db[coll]||[];db[coll].push(data);saveLocalDb(db);applyLocal(db);return data.id;
 }
 async function dbSet(coll,id,data){ /* cria ou substitui documento com id fixo (settings/admin) */
-  if(S.mode==="cloud"){await DB.fs.collection(coll).doc(id).set(data,{merge:true});return id}
+  if(S.mode==="cloud"){await DB.fs.collection(coll).doc(id).set(cleanDocData(data),{merge:true});return id}
   var db=localDb()||seedLocalDb();db[coll]=Object.assign({},db[coll]||{},data);
   saveLocalDb(db);applyLocal(db);return id;
 }
+async function afterProfileWrite(id,patch){
+  var p=profileById(id);
+  if(!p)return;
+  var merged=Object.assign({},p,patch||{});
+  var keys=Object.keys(patch||{});
+  var onlySignal=keys.every(function(k){
+    return ["lat","lng","locAt","heartbeatAt","updatedAt"].indexOf(k)>=0;
+  });
+  if(onlySignal){
+    var t=now();
+    if(DB.directorySyncAt[id]&&t-DB.directorySyncAt[id]<30000)return;
+    DB.directorySyncAt[id]=t;
+  }
+  if(merged.id===S.meId)saveLocalProfileSummary(merged);
+  await syncProfileArtifacts(merged);
+}
 async function dbUpdate(coll,id,patch){
   patch.updatedAt=now();
-  if(S.mode==="cloud"){await DB.fs.collection(coll).doc(id).update(patch);return}
+  if(S.mode==="cloud"){
+    await DB.fs.collection(coll).doc(id).update(cleanDocData(patch));
+    if(coll==="profiles")afterProfileWrite(id,patch);
+    if(coll==="deliveries"){
+      var d=deliveryById(id);
+      if(d)syncDeliveryBoard(Object.assign({},d,patch));
+    }
+    if(coll==="appCustomers"){
+      var ac=S.appCustomers.find(function(x){return x.id===id});
+      if(ac)syncReferralArtifacts(Object.assign({},ac,patch));
+    }
+    return;
+  }
   var db=localDb()||seedLocalDb();var arr=db[coll]||[];
   var it=arr.find(function(x){return x.id===id});
   if(it)Object.assign(it,patch);saveLocalDb(db);applyLocal(db);
 }
 async function dbDelete(coll,id){
-  if(S.mode==="cloud"){await DB.fs.collection(coll).doc(id).delete();return}
+  if(S.mode==="cloud"){
+    var before=coll==="profiles"?profileById(id):null;
+    await DB.fs.collection(coll).doc(id).delete();
+    if(before)deleteProfileArtifacts(before);
+    if(coll==="deliveries"){
+      try{await DB.fs.collection("deliveryBoard").doc(id).delete()}catch(e){}
+    }
+    return;
+  }
   var db=localDb()||seedLocalDb();db[coll]=(db[coll]||[]).filter(function(x){return x.id!==id});
   saveLocalDb(db);applyLocal(db);
 }
@@ -2521,9 +3179,11 @@ async function dbTransact(coll,id,check,patch){
       if(!check(data)){result={ok:false,data:data};return}
       var p=(typeof patch==="function")?patch(data):patch;
       p.updatedAt=now();
-      tx.update(ref,p);
+      tx.update(ref,cleanDocData(p));
       result={ok:true,data:Object.assign({},data,p)};
     });
+    if(result.ok&&coll==="deliveries")syncDeliveryBoard(result.data);
+    if(result.ok&&coll==="profiles")afterProfileWrite(id,result.data);
     return result;
   }
   var db=localDb()||seedLocalDb();var arr=db[coll]||[];
@@ -2555,65 +3215,159 @@ async function nextOrderNumber(){
 function cloudErrorMessage(e){
   return "Não consegui ligar na nuvem agora. Confira a sua internet e tente de novo em instantes.";
 }
+/* ---------- Firebase Authentication ---------- */
+function authEmailForProfile(role,phone,version){
+  var prefix=role==="store"?"loja":"entregador";
+  return prefix+"-"+normalizeWhats(phone)+
+    (version?"-r"+version:"")+"@auth.vapt-c1dc5.firebaseapp.com";
+}
+function authEmailForAdmin(cpf,version){
+  return "admin-"+onlyDigits(cpf)+(version?"-r"+version:"")+
+    "@auth.vapt-c1dc5.firebaseapp.com";
+}
+function authKeyForProfile(role,phone){return role+":"+normalizeWhats(phone)}
+async function authPasswordFor(kind,key,password){
+  return "vv-auth-v1:"+await sha256(
+    "vapt-vupt-auth-v1|"+kind+"|"+key+"|"+String(password||""));
+}
+function currentAuthUser(){return DB.auth?DB.auth.currentUser:null}
+async function ensureAnonymousAuth(){
+  if(!DB.auth)throw new Error("auth-indisponivel");
+  if(DB.auth.currentUser)return DB.auth.currentUser;
+  var cred=await DB.auth.signInAnonymously();
+  return cred.user;
+}
+async function signOutToAnonymous(){
+  if(!DB.auth)return null;
+  try{await DB.auth.signOut()}catch(e){}
+  return ensureAnonymousAuth();
+}
+/* cria a conta ligando na sessao anonima quando da: os pedidos de
+   cliente deste aparelho continuam sendo da mesma pessoa */
+async function createOrLinkAuthAccount(email,authPassword){
+  var user=currentAuthUser();
+  if(user&&user.email===email)return user;
+  if(user&&user.isAnonymous&&firebase.auth.EmailAuthProvider){
+    try{
+      var cred=firebase.auth.EmailAuthProvider.credential(email,authPassword);
+      var linked=await user.linkWithCredential(cred);
+      return linked.user;
+    }catch(e){
+      if(!e||(e.code!=="auth/email-already-in-use"&&
+               e.code!=="auth/credential-already-in-use"&&
+               e.code!=="auth/provider-already-linked"))throw e;
+    }
+  }
+  try{
+    var created=await DB.auth.createUserWithEmailAndPassword(email,authPassword);
+    return created.user;
+  }catch(e){
+    if(e&&e.code==="auth/email-already-in-use"){
+      var signed=await DB.auth.signInWithEmailAndPassword(email,authPassword);
+      return signed.user;
+    }
+    throw e;
+  }
+}
+async function resolveAuthIdentity(user){
+  if(!user)return {kind:"none",uid:null};
+  if(user.isAnonymous)return {kind:"customer",uid:user.uid,anonymous:true};
+  try{
+    var roleSnap=await DB.fs.collection("authRoles").doc(user.uid).get();
+    if(roleSnap.exists){
+      var r=roleSnap.data();
+      if(r.role==="admin")return {kind:"admin",uid:user.uid,role:"admin"};
+      if(r.profileId&&(r.role==="store"||r.role==="courier"))
+        return {kind:"profile",uid:user.uid,role:r.role,profileId:r.profileId};
+    }
+  }catch(e){}
+  try{
+    var q=await DB.fs.collection("profiles").where("authUid","==",user.uid).limit(1).get();
+    if(!q.empty){
+      var doc=q.docs[0],p=doc.data();p.id=doc.id;
+      syncProfileArtifacts(p);
+      return {kind:"profile",uid:user.uid,role:p.role,profileId:p.id};
+    }
+  }catch(e){}
+  try{
+    var adminSnap=await DB.fs.collection("admin").doc("main").get();
+    if(adminSnap.exists&&adminSnap.data().authUid===user.uid){
+      try{await DB.fs.collection("authRoles").doc(user.uid)
+        .set({role:"admin",profileId:null,updatedAt:now()},{merge:true})}catch(e2){}
+      return {kind:"admin",uid:user.uid,role:"admin"};
+    }
+  }catch(e){}
+  return {kind:"customer",uid:user.uid,anonymous:false,unlinked:true};
+}
+async function applyAuthIdentity(user,opts){
+  opts=opts||{};
+  var identity=await resolveAuthIdentity(user);
+  DB.identity=identity;
+  S.authUid=identity.uid||null;
+  S.authAnonymous=!!identity.anonymous;
+  S.authRole=identity.role||null;
+  S.authProfileId=identity.profileId||null;
+  if(identity.kind==="profile"){
+    S.meId=identity.profileId;lsSet("vv_me",S.meId);
+    S.authedId=identity.profileId;lsSet("vv_session",S.authedId);
+    if(!S.sessionAt){S.sessionAt=now();lsSet("vv_session_at",S.sessionAt)}
+    S.entryRole=identity.role;
+  }else{
+    /* sessao antiga de perfil sem conta de verdade nao entra mais
+       direto: pede a senha uma vez e migra reaproveitando a senha */
+    if(S.authedId){S.authedId=null;lsDel("vv_session")}
+    if(identity.kind!=="admin")S.adminAuthed=false;
+  }
+  injectLocalProfileSummary();
+  await restartScope(identity);
+  var m=me();
+  if(m&&identity.kind==="profile")saveLocalProfileSummary(m);
+  if(!opts.quiet)render();
+  return identity;
+}
 function startCloudMode(config){
   return new Promise(function(resolve,reject){
-    try{
-      if(typeof firebase==="undefined")throw new Error("SDK do Firebase não carregou. Verifique a internet e recarregue.");
-      if(!firebase.apps.length)firebase.initializeApp(config);
-      DB.fs=firebase.firestore();
-      try{DB.fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
-      S.mode="cloud";
-      var first=true,got=0;
-      function snapHandler(coll){
-        return function(snap){
-          var arr=[];snap.forEach(function(doc){var d=doc.data();d.id=doc.id;arr.push(d)});
-          S[coll]=arr;S.connected=true;S.connError="";
-          var wasFirst=first;
-          if(first){got++;if(got>=COLLECTIONS.length){first=false;S.loading=false;resolve()}}
-          /* piscada corrigida: sinal de vida do entregador (heartbeat) e
-             carimbos de atualizacao chegam a cada poucos segundos e nao
-             mudam nada na tela — atualiza os dados em silencio, sem
-             redesenhar. Mudanca de verdade (pedido, loja aberta/fechada,
-             posicao) tem assinatura diferente e redesenha na hora. */
-          var sig=dataSignature(arr);
-          if(!wasFirst&&DB.sigs[coll]===sig){
-            validateSession();checkIncomingCall();updateBadges();return;
+    (async function(){
+      try{
+        if(typeof firebase==="undefined")throw new Error("SDK do Firebase não carregou. Verifique a internet e recarregue.");
+        if(!firebase.apps.length)firebase.initializeApp(config);
+        DB.auth=firebase.auth();
+        DB.fs=firebase.firestore();
+        auth=DB.auth;db=DB.fs;
+        try{await DB.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
+        try{DB.fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
+        S.mode="cloud";
+        var firstUser=true;
+        var bootDone=false;
+        DB.auth.onAuthStateChanged(function(user){
+          (async function(){
+            try{
+              if(!user)user=await ensureAnonymousAuth();
+              var identity=await applyAuthIdentity(user,{quiet:true});
+              S.connected=true;S.connError="";S.loading=false;
+              if(firstUser){
+                firstUser=false;bootDone=true;DB.authReady=true;
+                resolve(identity);
+              }else{
+                render();checkIncomingCall();pushOnEnter();
+              }
+            }catch(e){
+              S.connected=false;S.loading=false;
+              S.connError=cloudErrorMessage(e);
+              if(!bootDone){bootDone=true;reject(new Error(S.connError))}
+              render();
+            }
+          })();
+        });
+        setTimeout(function(){
+          if(!bootDone){
+            bootDone=true;S.loading=false;S.connected=false;
+            S.connError=cloudErrorMessage(null);
+            reject(new Error(S.connError));render();
           }
-          DB.sigs[coll]=sig;
-          onDataChanged();
-        };
-      }
-      function errHandler(e){
-        S.connError=cloudErrorMessage(e);S.connected=false;
-        S.loading=false;
-        if(first){first=false;reject(new Error(S.connError))}
-        render();
-      }
-      COLLECTIONS.forEach(function(coll){
-        var q=DB.fs.collection(coll);
-        if(coll==="deliveries"||coll==="orders")q=q.orderBy("createdAt","desc").limit(400);
-        DB.unsubs.push(q.onSnapshot(snapHandler(coll),errHandler));
-      });
-      DB.unsubs.push(DB.fs.collection("settings").doc("main").onSnapshot(function(doc){
-        var prevKey=pushVapidKey();
-        S.settings=Object.assign({},DEFAULT_SETTINGS,doc.exists?doc.data():{});
-        if(pushVapidKey()&&pushVapidKey()!==prevKey)ensurePushToken();
-        var sigS=dataSignature([S.settings]);
-        if(DB.sigs.settings===sigS)return;
-        DB.sigs.settings=sigS;
-        onDataChanged();
-      },errHandler));
-      DB.unsubs.push(DB.fs.collection("admin").doc("main").onSnapshot(function(doc){
-        S.admin=doc.exists?doc.data():null;
-        var sigA=dataSignature([S.admin||{}]);
-        if(DB.sigs.admin===sigA)return;
-        DB.sigs.admin=sigA;
-        onDataChanged();
-      },errHandler));
-      setTimeout(function(){if(first){first=false;S.loading=false;S.connected=false;
-        S.connError=cloudErrorMessage(null);
-        reject(new Error(S.connError));render()}},15000);
-    }catch(e){reject(e)}
+        },20000);
+      }catch(e){reject(e)}
+    })();
   });
 }
 function savedConfig(){
@@ -2634,6 +3388,9 @@ function validateSession(){
   if(resetAt&&resetAt>(S.sessionAt||0)){
     S.authedId=null;lsDel("vv_session");lsDel("vv_session_at");S.sessionAt=0;
     stopLocationWatch();stopHeartbeat();
+    if(S.mode==="cloud"&&DB.auth&&DB.auth.currentUser&&
+       !DB.auth.currentUser.isAnonymous)
+      signOutToAnonymous().catch(function(){});
     if(S.screen==="app"){S.entryRole=m.role;S.loginProfileId=m.id;S.screen="profile-login"}
     toast("A senha deste perfil foi redefinida. Entre de novo com a senha nova.",6000);
   }
@@ -2838,13 +3595,13 @@ function applyRoute(){
     var role=r==="loja"?"store":"courier";
     var m=me();
     S.entryRole=role;
-    if(m&&m.role===role&&S.authedId===S.meId)S.screen="app";
+    if(m&&m.role===role&&S.authedId===S.meId&&S.authProfileId===m.id)S.screen="app";
     /* perfil salvo neste aparelho: direto para a senha dele,
        sem listar perfil de ninguém */
     else if(m&&m.role===role){S.loginProfileId=m.id;S.screen="profile-login"}
     else S.screen="entrada";
   }
-  else if(r==="admin"){S.screen=S.adminAuthed?"admin":"admin-login"}
+  else if(r==="admin"){S.screen=(S.adminAuthed&&S.authRole==="admin")?"admin":"admin-login"}
   /* endereço principal (sem área) SEMPRE abre a apresentação:
      perfil lembrado não sequestra a home — ele volta pelo
      botão "Continuar" discreto da própria tela inicial */
@@ -2866,7 +3623,7 @@ function goEntrada(role){
   setRoute(role==="store"?"loja":"entregador");
   S.entryRole=role;
   /* já entrou neste aparelho: direto para dentro, sem tela no meio */
-  if(m&&m.role===role&&S.authedId===S.meId){S.screen="app";S.tab="inicio";render();scrollMainTop();return}
+  if(m&&m.role===role&&S.authedId===S.meId&&S.authProfileId===m.id){S.screen="app";S.tab="inicio";render();scrollMainTop();return}
   /* cadastro salvo neste aparelho, sessão encerrada: só a senha */
   if(m&&m.role===role){S.loginProfileId=m.id;S.screen="profile-login";render();scrollMainTop();return}
   S.screen="entrada";render();scrollMainTop();
@@ -2941,7 +3698,7 @@ function viewWelcome(){
     h+='<button class="home-continue" data-action="enter-profile" data-id="'+m.id+'">'+
        homeIcon("pessoa")+
        '<span class="grow"><span class="ct">Continuar</span><br>'+
-       '<span class="cs">'+(S.authedId===S.meId
+       '<span class="cs">'+(S.authedId===S.meId&&S.authProfileId===m.id
          ?"Você já entrou neste aparelho"
          :"Toque para entrar no seu perfil")+'</span></span>'+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
@@ -2981,7 +3738,7 @@ function saveHomeAddress(){
   toast(haAddr?"Endereço de entrega salvo.":"Endereço apagado.");
 }
 function openAdminHidden(){
-  S.screen=S.adminAuthed?"admin":"admin-login";
+  S.screen=(S.adminAuthed&&S.authRole==="admin")?"admin":"admin-login";
   setRoute("admin");render();scrollMainTop();
 }
 function bindHomeGestures(){
@@ -3049,41 +3806,175 @@ function viewEntrada(){
   h+="</main>";
   return h;
 }
-async function submitEntradaLogin(form){
-  var role=form.getAttribute("data-role");
-  var digits=normalizeWhats(fieldVal("el-whats"));
-  var pass=fieldVal("el-pass");
-  if(!digits){toast("Digite o WhatsApp cadastrado, com DDD.");return}
-  if(entradaLockUntil(role,digits)>now()){
-    toast("Muitas tentativas erradas. Espere alguns minutos e tente de novo.",5200);return}
-  var cands=S.profiles.filter(function(p){
-    return p.role===role&&normalizeWhats(p.whatsapp)===digits});
-  for(var i=0;i<cands.length;i++){
-    var p=cands[i];
-    if(!hasPassword(p))continue;
-    if(profileLockUntil(p.id)>now()){
-      toast("Muitas tentativas erradas neste perfil. Espere 1 minuto.",5200);return}
-    var hash=await hashPassword(p.passwordSalt||p.id,pass);
-    if(hash===p.passwordHash){
-      clearProfileFails(p.id);
-      lsDel(entradaLockKey(role,digits));
-      lsSet("vv_login_fails_"+role+"_"+digits,0);
-      enterProfile(p.id);
-      toast("Bem-vindo(a), "+p.name+"!");
-      return;
+
+/* ================= contas reais (Firebase Auth) =================
+   O usuário continua digitando WhatsApp/CPF + a MESMA senha. Por
+   baixo, o e-mail é interno (derivado do cadastro) e a senha enviada
+   ao Firebase é uma derivação longa — assim senha antiga de 4
+   caracteres continua valendo, sem recadastro e sem pedir nada novo.
+   Perfil antigo migra no primeiro login certo: a conta é criada (ou
+   ligada à conta anônima do aparelho) e o hash antigo é apagado. */
+function authEmailFor(kind,key,version){
+  return kind+"-"+key+(version?"-r"+version:"")+"@auth.vapt-c1dc5.firebaseapp.com";
+}
+async function authPasswordFor(kind,key,pass){
+  return "vv-auth-v1:"+await sha256("vapt-vupt-auth-v1|"+kind+"|"+key+"|"+pass);
+}
+function authCred(email,pass){
+  return firebase.auth.EmailAuthProvider.credential(email,pass);
+}
+async function signInOrLink(email,derivedPass){
+  /* entrar NUNCA cria conta: ligar a sessao anonima a um e-mail que
+     ainda nao existe criaria a conta antes de conferir a senha
+     antiga. Quem cria/liga e a migracao (createOrLink). */
+  var cred=await auth.signInWithEmailAndPassword(email,derivedPass);
+  return cred.user;
+}
+async function createOrLink(email,derivedPass){
+  var user=auth.currentUser;
+  if(user&&user.isAnonymous){
+    try{
+      var linked=await user.linkWithCredential(authCred(email,derivedPass));
+      return linked.user;
+    }catch(e){
+      if(e.code!=="auth/email-already-in-use"&&e.code!=="auth/credential-already-in-use")throw e;
     }
   }
-  /* senha liberada pelo administrador há pouco: criar a nova agora.
-     Fora dessa janela, perfil sem senha NÃO é reivindicável por
-     quem só sabe o WhatsApp. */
-  var resetP=cands.filter(function(p){
-    return !hasPassword(p)&&p.passwordResetAt&&now()-p.passwordResetAt<24*60*60*1000})[0];
-  if(resetP){
-    S.entryRole=role;S.loginProfileId=resetP.id;S.screen="profile-login";
-    render();scrollMainTop();
-    toast("Senha liberada: crie a sua senha nova agora.",5200);
-    return;
+  try{
+    var cred=await auth.createUserWithEmailAndPassword(email,derivedPass);
+    return cred.user;
+  }catch(e){
+    if(e.code==="auth/email-already-in-use"){
+      var again=await auth.signInWithEmailAndPassword(email,derivedPass);
+      return again.user;
+    }
+    throw e;
   }
+}
+async function resolveMyIdentity(){
+  var user=auth&&auth.currentUser;
+  S.authUid=user?user.uid:null;
+  S.authAnonymous=!!(user&&user.isAnonymous);
+  S.authRole=null;S.authProfileId=null;
+  if(!user)return;
+  if(S.authAnonymous){S.authRole="customer";return}
+  try{
+    var roleDoc=await db.collection("authRoles").doc(user.uid).get();
+    if(roleDoc.exists){
+      var d=roleDoc.data()||{};
+      S.authRole=d.role||null;S.authProfileId=d.profileId||null;
+      return;
+    }
+  }catch(e){}
+  try{
+    var byUid=await db.collection("profiles").where("authUid","==",user.uid).limit(1).get();
+    if(!byUid.empty){
+      var p=byUid.docs[0].data()||{};
+      S.authRole=p.role||null;S.authProfileId=byUid.docs[0].id;
+      return;
+    }
+  }catch(e){}
+  try{
+    var adm=await db.collection("admin").doc("main").get();
+    if(adm.exists&&(adm.data()||{}).authUid===user.uid)S.authRole="admin";
+  }catch(e){}
+}
+/* Busca SÓ os perfis daquele WhatsApp (nunca a coleção inteira) —
+   usada na migração do login antigo e na checagem de duplicidade
+   enquanto as regras ainda estão abertas. */
+async function legacyProfilesByWhats(role,digits){
+  try{
+    var snap=await db.collection("profiles")
+      .where("role","==",role).where("whatsapp","==",digits).get();
+    var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+    if(out.length)return out;
+  }catch(e){}
+  /* WhatsApp antigo pode estar gravado com máscara */
+  try{
+    var all=await restQuery("profiles",[{field:"role",value:role}],
+      ["role","name","ownerName","storeType","whatsapp","address","bairro","vehicle","plate",
+       "available","active","authUid","passwordHash","passwordSalt","passwordResetAt"]);
+    return all.filter(function(p){return normalizeWhats(p.whatsapp)===digits});
+  }catch(e){return []}
+}
+async function loginDirectoryEntry(role,digits){
+  try{
+    var snap=await db.collection("loginDirectory").doc(await loginDirectoryKey(role,digits)).get();
+    return snap.exists?Object.assign({id:snap.id},snap.data()):null;
+  }catch(e){return null}
+}
+/* Entra de verdade: tenta a conta Firebase; se ainda não existe,
+   confere a senha antiga e migra o perfil na hora. */
+async function authenticateProfile(role,digits,pass){
+  var dir=await loginDirectoryEntry(role,digits);
+  var cands=[];
+  if(dir&&dir.profileId){
+    try{
+      var one=await db.collection("profiles").doc(dir.profileId).get();
+      if(one.exists)cands=[Object.assign({id:one.id},one.data())];
+    }catch(e){}
+  }
+  if(!cands.length)cands=await legacyProfilesByWhats(role,digits);
+  var kind=role==="store"?"loja":"entregador";
+  /* 1) conta já migrada: entra direto no Firebase Auth */
+  for(var i=0;i<cands.length;i++){
+    var p=cands[i];
+    if(!p.authUid)continue;
+    var email=p.authEmail||(dir&&dir.authEmail)||authEmailFor(kind,digits);
+    var key=p.authKeyId||(dir&&dir.authKeyId)||(role+":"+digits);
+    try{
+      var user=await signInOrLink(email,await authPasswordFor(kind,key,pass));
+      if(user.uid!==p.authUid)continue;
+      await resolveMyIdentity();
+      if(S.authProfileId!==p.id){
+        await db.collection("authRoles").doc(user.uid).set(
+          {role:role,profileId:p.id,updatedAt:now()},{merge:true}).catch(function(){});
+        S.authRole=role;S.authProfileId=p.id;
+      }
+      return p;
+    }catch(e){
+      if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"||
+         e.code==="auth/invalid-login-credentials")continue;
+      throw e;
+    }
+  }
+  /* 2) perfil antigo: confere o hash guardado e migra reaproveitando
+        a mesma senha digitada */
+  for(var j=0;j<cands.length;j++){
+    var old=cands[j];
+    if(old.authUid||!old.passwordHash)continue;
+    var hash=await hashPassword(old.passwordSalt||old.id,pass);
+    if(hash!==old.passwordHash)continue;
+    var keyId=role+":"+digits;
+    var email2=authEmailFor(kind,digits);
+    var user2=await createOrLink(email2,await authPasswordFor(kind,keyId,pass));
+    var patch={authUid:user2.uid,authEmail:email2,authKeyId:keyId,
+      passwordHash:firebase.firestore.FieldValue.delete(),
+      passwordSalt:firebase.firestore.FieldValue.delete()};
+    await db.collection("profiles").doc(old.id).update(patch);
+    old.authUid=user2.uid;old.authEmail=email2;old.authKeyId=keyId;
+    delete old.passwordHash;delete old.passwordSalt;
+    await db.collection("authRoles").doc(user2.uid).set(
+      {role:role,profileId:old.id,updatedAt:now()},{merge:true}).catch(function(){});
+    S.authUid=user2.uid;S.authAnonymous=false;S.authRole=role;S.authProfileId=old.id;
+    await syncProfileArtifacts(old).catch(function(){});
+    return old;
+  }
+  /* 3) reset liberado pelo administrador: pede o código */
+  var resetP=cands.filter(function(p){
+    return !p.authUid&&!p.passwordHash&&p.passwordResetAt&&
+      now()-p.passwordResetAt<24*60*60*1000})[0];
+  if(resetP)return {resetProfile:resetP};
+  return null;
+}
+async function finishProfileLogin(p){
+  if(!profileById(p.id))S.profiles.push(p);
+  else Object.assign(profileById(p.id),p);
+  await restartScope();
+  enterProfile(p.id);
+  toast("Bem-vindo(a), "+p.name+"!");
+}
+function entradaFail(role,digits){
   var fk="vv_login_fails_"+role+"_"+digits;
   var fails=(lsGet(fk,0)||0)+1;
   if(fails>=5){
@@ -3091,15 +3982,39 @@ async function submitEntradaLogin(form){
     toast("5 tentativas erradas seguidas: entrada bloqueada por 5 minutos neste aparelho.",5600);
   }else{
     lsSet(fk,fails);
-    /* erro genérico: não confirma se o WhatsApp tem cadastro ou não */
     toast("WhatsApp ou senha incorretos. Tentativa "+fails+" de 5.");
+  }
+}
+async function submitEntradaLogin(form){
+  var role=form.getAttribute("data-role");
+  var digits=normalizeWhats(fieldVal("el-whats"));
+  var pass=fieldVal("el-pass");
+  if(!digits){toast("Digite o WhatsApp cadastrado, com DDD.");return}
+  if(entradaLockUntil(role,digits)>now()){
+    toast("Muitas tentativas erradas. Espere alguns minutos e tente de novo.",5200);return}
+  try{
+    var result=await authenticateProfile(role,digits,pass);
+    if(result&&result.resetProfile){
+      S.entryRole=role;S.loginProfileId=result.resetProfile.id;
+      S.loginProfile=result.resetProfile;
+      S.screen="profile-login";render();scrollMainTop();
+      toast("Senha liberada: digite o código do administrador e crie a senha nova.",5600);
+      return;
+    }
+    if(!result){entradaFail(role,digits);return}
+    clearProfileFails(result.id);
+    lsDel(entradaLockKey(role,digits));
+    lsSet("vv_login_fails_"+role+"_"+digits,0);
+    await finishProfileLogin(result);
+  }catch(e){
+    toast("Não consegui entrar agora: "+(e.message||e),5200);
   }
 }
 
 /* ================= senha por perfil (login simples) =================
    Só o hash (SHA-256 com salt próprio de cada perfil) é guardado —
    a senha em si nunca é salva, nem na nuvem nem neste aparelho. */
-function hasPassword(p){return !!(p&&p.passwordHash)}
+function hasPassword(p){return !!(p&&(p.passwordHash||p.authUid))}
 function makeSalt(){
   try{
     var a=new Uint8Array(16);crypto.getRandomValues(a);
@@ -3126,11 +4041,13 @@ function enterProfile(id){
   S.authedId=id;lsSet("vv_session",id);
   S.sessionAt=now();lsSet("vv_session_at",S.sessionAt);
   S.loginProfileId=null;S.screen="app";S.tab="inicio";S.callDeclined={};
-  var _p=profileById(id);if(_p)setRoute(_p.role==="store"?"loja":"entregador");
+  var _p=profileById(id);if(_p){setRoute(_p.role==="store"?"loja":"entregador");saveLocalProfileSummary(_p)}
   unlockAudio();render();startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
 }
 function canCreateProfilePass(p){
   if(!p||hasPassword(p))return false;
+  /* reset do administrador exige o código que ele passa ao dono */
+  if(p.passwordResetAt&&now()-p.passwordResetAt<24*60*60*1000)return true;
   var m=me();
   if(m&&m.id===p.id)return true; /* perfil salvo neste aparelho */
   return !!(p.passwordResetAt&&now()-p.passwordResetAt<24*60*60*1000);
@@ -3157,9 +4074,16 @@ function viewProfileLogin(){
        "</form></div>";
   }else if(canCreateProfilePass(p)){
     h+='<div class="card"><h3>Criar a senha deste perfil</h3>'+
-       '<p class="small"><strong>Este perfil ainda não tem senha. Crie uma agora.</strong> '+
+       '<p class="small"><strong>'+(p.passwordResetAt
+         ?"Digite o código que o administrador passou e crie a senha nova."
+         :"Este perfil ainda não tem senha. Crie uma agora.")+"</strong> "+
        "É ela que protege os pedidos e as finanças deste perfil: sem a senha, ninguém entra nele.</p>"+
        '<form id="profile-create-pass-form">'+
+       (p.passwordResetAt
+         ?'<label class="fl" for="pf-reset-code">Código do administrador</label>'+
+          '<input type="text" id="pf-reset-code" required autocomplete="one-time-code" '+
+          'placeholder="Ex.: K7M2PX9Q" style="text-transform:uppercase">'
+         :"")+
        '<label class="fl" for="pf-new">Criar senha (mínimo 4 caracteres)</label>'+
        '<input type="password" id="pf-new" required autocomplete="new-password" placeholder="Nova senha">'+
        '<label class="fl" for="pf-new2">Repetir a senha</label>'+
@@ -3182,15 +4106,14 @@ async function submitProfileLogin(){
   var p=profileById(S.loginProfileId);if(!p)return;
   if(profileLockUntil(p.id)>now()){toast("Aguarde o bloqueio terminar.");return}
   var pass=fieldVal("pf-pass");
-  var hash=await hashPassword(p.passwordSalt||p.id,pass);
-  if(hash===p.passwordHash){
+  try{
+    var result=await authenticateProfile(p.role,normalizeWhats(p.whatsapp),pass);
+    if(!result||result.resetProfile||result.id!==p.id){
+      registerProfileFail(p.id);render();return;
+    }
     clearProfileFails(p.id);
-    enterProfile(p.id);
-    toast("Bem-vindo(a), "+p.name+"!");
-  }else{
-    registerProfileFail(p.id);
-    render();
-  }
+    await finishProfileLogin(result);
+  }catch(e){toast("Não consegui entrar agora: "+(e.message||e),5200)}
 }
 async function submitProfileCreatePass(){
   var p=profileById(S.loginProfileId);if(!p)return;
@@ -3198,13 +4121,48 @@ async function submitProfileCreatePass(){
   var p1=fieldVal("pf-new"),p2=fieldVal("pf-new2");
   if(p1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
   if(p1!==p2){toast("As senhas não conferem.");return}
-  var salt=makeSalt();
-  var hash=await hashPassword(salt,p1);
-  await dbUpdate("profiles",p.id,{passwordHash:hash,passwordSalt:salt,passwordSetAt:now()});
-  p.passwordHash=hash;p.passwordSalt=salt;
-  clearProfileFails(p.id);
-  enterProfile(p.id);
-  toast("Senha criada. Perfil protegido! 🔒");
+  var digits=normalizeWhats(p.whatsapp);
+  var kind=p.role==="store"?"loja":"entregador";
+  var version=p.authVersion||0;
+  var email=authEmailFor(kind,digits,version);
+  var keyId=p.role+":"+digits+(version?":r"+version:"");
+  try{
+    var patch={authEmail:email,authKeyId:keyId,passwordSetAt:now(),
+      passwordHash:firebase.firestore.FieldValue.delete(),
+      passwordSalt:firebase.firestore.FieldValue.delete()};
+    if(p.passwordResetAt){
+      var code=fieldVal("pf-reset-code").toUpperCase().replace(/[^A-Z0-9]/g,"");
+      if(!code){toast("Digite o código que o administrador passou.");return}
+      patch.resetProof=await sha256(p.id+":"+p.passwordResetAt+":"+code);
+      /* enquanto as regras estao abertas, confere o codigo aqui;
+         depois de fechadas, quem confere e a regra no servidor */
+      try{
+        var resetSnap=await db.collection("profileResets").doc(p.id).get();
+        if(resetSnap.exists&&resetSnap.data().verifier!==patch.resetProof){
+          toast("Código incorreto. Confira com o administrador.",5200);return}
+      }catch(e){}
+    }
+    var user=await createOrLink(email,await authPasswordFor(kind,keyId,p1));
+    patch.authUid=user.uid;
+    await db.collection("profiles").doc(p.id).update(patch);
+    p.authUid=user.uid;p.authEmail=email;p.authKeyId=keyId;p.passwordSetAt=patch.passwordSetAt;
+    delete p.passwordHash;delete p.passwordSalt;
+    await db.collection("authRoles").doc(user.uid).set(
+      {role:p.role,profileId:p.id,updatedAt:now()},{merge:true}).catch(function(){});
+    S.authUid=user.uid;S.authAnonymous=false;S.authRole=p.role;S.authProfileId=p.id;
+    if(p.passwordResetAt){
+      p.passwordResetAt=null;
+      await db.collection("profiles").doc(p.id).update({
+        passwordResetAt:null,
+        resetProof:firebase.firestore.FieldValue.delete()}).catch(function(){});
+      await db.collection("profileResets").doc(p.id).delete().catch(function(){});
+    }
+    await syncProfileArtifacts(p).catch(function(){});
+    clearProfileFails(p.id);
+    await restartScope();
+    enterProfile(p.id);
+    toast("Senha criada. Perfil protegido! 🔒");
+  }catch(e){toast("Não consegui criar a senha: "+(e.message||e),5200)}
 }
 
 /* ================= cadastro / edição de perfil ================= */
@@ -3281,11 +4239,24 @@ async function submitRegister(form){
   var editing=S.editingProfileId?profileById(S.editingProfileId):null;
   var data={role:role,name:fieldVal("f-name"),whatsapp:normalizeWhats(fieldVal("f-whats")),active:true};
   if(!data.name||!data.whatsapp){toast("Preencha nome e WhatsApp válido com DDD (10 ou 11 dígitos).");return}
-  if(!editing&&S.profiles.some(function(x){
-       return x.role===role&&normalizeWhats(x.whatsapp)===data.whatsapp})){
-    toast("Já existe um cadastro de "+(role==="store"?"loja":"entregador")+
-      " com este WhatsApp. Volte e entre com o WhatsApp e a senha — ou fale com o administrador.",6500);
-    return;
+  if(editing&&normalizeWhats(editing.whatsapp)!==data.whatsapp){
+    var dirOther=await loginDirectoryEntry(role,data.whatsapp);
+    var legacyOther=dirOther?[]:await legacyProfilesByWhats(role,data.whatsapp);
+    if((dirOther&&dirOther.profileId!==editing.id)||
+       legacyOther.some(function(x){return x.id!==editing.id})){
+      toast("Já existe outro cadastro de "+(role==="store"?"loja":"entregador")+
+        " com este WhatsApp.",6500);
+      return;
+    }
+  }
+  if(!editing){
+    var dirExisting=await loginDirectoryEntry(role,data.whatsapp);
+    var legacyExisting=dirExisting?[]:await legacyProfilesByWhats(role,data.whatsapp);
+    if(dirExisting||legacyExisting.length){
+      toast("Já existe um cadastro de "+(role==="store"?"loja":"entregador")+
+        " com este WhatsApp. Volte e entre com o WhatsApp e a senha — ou fale com o administrador.",6500);
+      return;
+    }
   }
   if(role==="store"){
     data.ownerName=fieldVal("f-owner");data.address=fieldVal("f-address");data.bairro=fieldVal("f-bairro");
@@ -3308,9 +4279,11 @@ async function submitRegister(form){
     var pass1=fieldVal("f-pass"),pass2=fieldVal("f-pass2");
     if(pass1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
     if(pass1!==pass2){toast("As senhas não conferem.");return}
-    data.passwordSalt=makeSalt();
-    data.passwordHash=await hashPassword(data.passwordSalt,pass1);
     data.passwordSetAt=now();
+    var kind=role==="store"?"loja":"entregador";
+    data.authKeyId=role+":"+data.whatsapp;
+    data.authEmail=authEmailFor(kind,data.whatsapp);
+    data._typedPass=pass1;
   }
   try{
     if(editing){
@@ -3322,7 +4295,16 @@ async function submitRegister(form){
       else{S.screen="app";S.tab="perfil"}
       render();
     }else{
+      var typedPass=data._typedPass;delete data._typedPass;
+      var kind2=role==="store"?"loja":"entregador";
+      var user=await createOrLink(data.authEmail,
+        await authPasswordFor(kind2,data.authKeyId,typedPass));
+      data.authUid=user.uid;
       var id=await dbAdd("profiles",data);
+      await db.collection("authRoles").doc(user.uid).set(
+        {role:role,profileId:id,updatedAt:now()},{merge:true}).catch(function(){});
+      S.authUid=user.uid;S.authAnonymous=false;S.authRole=role;S.authProfileId=id;
+      await restartScope();
       clearDraftContext("register:new-"+role);
       data.id=id;if(!profileById(id))S.profiles.push(data);
       toast(role==="store"?"Loja cadastrada. Bora chamar entregador!":"Cadastro criado. Fique DISPONÍVEL para receber chamadas.");
@@ -3337,7 +4319,7 @@ function viewAdminLogin(){
   var h=topbar("Acesso restrito")+'<main class="no-nav">';
   var lock=adminLockUntil();
   h+="<h1>Acesso restrito</h1>";
-  if(!S.admin){
+  if(!S.adminExists&&!S.admin){
     h+='<div class="card"><h3>Primeiro acesso</h3>'+
        '<p class="small">Primeiro acesso: crie o CPF e a senha do responsável pelo Vapt-vupt. '+
        "Guarde bem: é com eles que você entra aqui.</p>"+
@@ -3371,24 +4353,88 @@ async function submitAdminCreate(){
   if(cpf.length!==11){toast("CPF precisa ter 11 números.");return}
   if(p1.length<6){toast("Senha muito curta (mínimo 6 caracteres).");return}
   if(p1!==p2){toast("As senhas não conferem.");return}
-  var hash=await sha256(cpf+":"+p1);
-  await dbSet("admin","main",{cpf:cpf,passwordHash:hash,createdAt:now()});
-  S.admin={cpf:cpf,passwordHash:hash};
-  S.adminAuthed=true;S.screen="admin";render();
-  toast("Acesso criado.");
+  try{
+    var email=authEmailFor("admin",cpf);
+    var user=await createOrLink(email,await authPasswordFor("admin",cpf,p1));
+    var doc={cpf:cpf,authUid:user.uid,authEmail:email,createdAt:now()};
+    await dbSet("admin","main",doc);
+    await db.collection("settings").doc("main").set(
+      {adminConfigured:true},{merge:true}).catch(function(){});
+    S.settings.adminConfigured=true;
+    await db.collection("authRoles").doc(user.uid).set(
+      {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
+    S.admin=doc;S.adminExists=true;
+    S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+    S.adminAuthed=true;
+    await restartScope();
+    S.screen="admin";render();
+    toast("Acesso criado.");
+    adminSyncSecurityArtifacts().then(function(){fetchSecurityCounts();render()});
+  }catch(e){toast("Não consegui criar o acesso: "+(e.message||e),5200)}
 }
 async function submitAdminLogin(){
   if(adminLockUntil()>now()){toast("Aguarde o bloqueio terminar.");return}
   var cpf=onlyDigits(fieldVal("a-cpf")),pass=fieldVal("a-pass");
-  var hash=await sha256(cpf+":"+pass);
-  if(S.admin&&S.admin.cpf===cpf&&S.admin.passwordHash===hash){
-    lsSet("vv_admin_fails",0);S.adminAuthed=true;S.screen="admin";render();
-  }else{
-    var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
-    if(fails>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
-      toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
-    else toast("CPF ou senha incorretos. Tentativa "+fails+" de 5.");
-    render();
+  try{
+    var email=authEmailFor("admin",cpf);
+    var user=null;
+    try{
+      user=await signInOrLink(email,await authPasswordFor("admin",cpf,pass));
+    }catch(e){
+      if(e.code!=="auth/user-not-found"&&e.code!=="auth/invalid-credential"&&
+         e.code!=="auth/invalid-login-credentials"&&e.code!=="auth/wrong-password")throw e;
+    }
+    if(user){
+      var admSnap=await db.collection("admin").doc("main").get();
+      var adm=admSnap.exists?admSnap.data():null;
+      if(!adm||adm.cpf!==cpf||adm.authUid!==user.uid){
+        await auth.signOut().catch(function(){});
+        await ensureAnonymousAuth().catch(function(){});
+        throw {code:"auth/wrong-password"};
+      }
+      S.admin=adm;S.adminExists=true;
+      await db.collection("authRoles").doc(user.uid).set(
+        {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
+      S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+    }else{
+      /* migração do administrador antigo: confere o hash guardado uma
+         última vez e cria a conta real com a mesma senha */
+      var oldSnap=await db.collection("admin").doc("main").get();
+      var old=oldSnap.exists?oldSnap.data():null;
+      var hash=await sha256(cpf+":"+pass);
+      if(!old||old.cpf!==cpf||old.passwordHash!==hash){
+        var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
+        if(fails>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
+          toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
+        else toast("CPF ou senha incorretos. Tentativa "+fails+" de 5.");
+        render();return;
+      }
+      var user2=await createOrLink(email,await authPasswordFor("admin",cpf,pass));
+      var doc={cpf:cpf,authUid:user2.uid,authEmail:email,
+        createdAt:old.createdAt||now(),migratedAt:now(),
+        passwordHash:firebase.firestore.FieldValue.delete()};
+      await dbSet("admin","main",doc);
+      await db.collection("settings").doc("main").set(
+        {adminConfigured:true},{merge:true}).catch(function(){});
+      S.settings.adminConfigured=true;
+      await db.collection("authRoles").doc(user2.uid).set(
+        {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
+      S.admin=doc;S.adminExists=true;
+      S.authUid=user2.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+    }
+    lsSet("vv_admin_fails",0);S.adminAuthed=true;
+    await restartScope();
+    S.screen="admin";render();
+    adminSyncSecurityArtifacts().then(function(){fetchSecurityCounts();render()});
+  }catch(e){
+    if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"){
+      var fails2=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails2);
+      if(fails2>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
+        toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
+      else toast("CPF ou senha incorretos. Tentativa "+fails2+" de 5.");
+      render();return;
+    }
+    toast("Não consegui entrar agora: "+(e.message||e),5200);
   }
 }
 
@@ -3626,7 +4672,8 @@ async function savePushToken(token,m){
   if(PUSH.savedKey===key)return;
   var docId=(await sha256(token)).slice(0,48);
   await DB.fs.collection("pushTokens").doc(docId).set({
-    profileId:m.id,role:m.role,token:token,updatedAt:now(),platform:pushPlatform()
+    profileId:m.id,role:m.role,token:token,updatedAt:now(),platform:pushPlatform(),
+    authUid:S.authUid||null
   },{merge:true});
   PUSH.savedKey=key;
 }
@@ -5170,6 +6217,9 @@ async function createDeliveryFromOrder(o,prepMinutes){
     readyAt:0,hurryAt:0,acceptedAt:0,arrivedStoreAt:0,returnedArrivedAt:0,
     collectedAt:0,deliveredAt:0,noShowAt:0,
     source:"cliente",orderId:o.id,
+    customerUid:o.customerUid||null,
+    paymentStatus:"confirmado",
+    paymentConfirmedAt:o.paymentConfirmedAt||now(),
     orderNumber:await nextOrderNumber()
   };
   /* aceite atômico: a corrida só nasce se o pedido ainda estiver aguardando
@@ -5208,6 +6258,7 @@ async function createDeliveryFromOrder(o,prepMinutes){
       paymentConfirmedBy:fresh.paymentConfirmedBy||store.name,
       paymentConfirmedById:fresh.paymentConfirmedById||store.id});
   }
+  data.id=id;syncDeliveryBoard(data);
   /* guarda o cliente para o preenchimento automático da loja */
   var existing=S.customers.find(function(c){return c.storeId===store.id&&
     ((o.customerPhone&&onlyDigits(c.phone)===onlyDigits(o.customerPhone))||
@@ -5288,8 +6339,8 @@ async function registerAppCustomer(name,phoneRaw,codeRaw){
   var phone=normalizeWhats(phoneRaw);
   if(name.length<2)throw new Error("Escreva seu nome para fazer o cadastro.");
   if(!phone)throw new Error("Confira o WhatsApp: precisa do DDD + número (10 ou 11 dígitos).");
-  var existing=appCustomerByPhone(phone);
-  if(existing){
+  var existing=myAppCustomer();
+  if(existing&&normalizeWhats(existing.phone)===phone){
     saveCustomerData({name:existing.name,phone:fmtPhone(phone),
       appCustomerId:existing.id,referralCode:existing.referralCode});
     lsDel("vv_ref_pending");
@@ -5298,11 +6349,37 @@ async function registerAppCustomer(name,phoneRaw,codeRaw){
         existing.referralCode+"."+(codeRaw
         ?" O código de amigo só vale no primeiro cadastro, então ele não foi aplicado agora.":"")};
   }
+  /* diretorio por telefone (chave com hash, leitura so do documento
+     exato): saber o numero de alguem nao entrega codigo nem beneficio */
+  if(S.mode==="cloud"&&DB.fs){
+    try{
+      var dirKey=(await sha256("vapt-customer-v1|"+phone)).slice(0,48);
+      var dirSnap=await DB.fs.collection("customerDirectory").doc(dirKey).get();
+      if(dirSnap.exists){
+        var mine=customerData();
+        if(mine.appCustomerId&&mine.appCustomerId===dirSnap.data().appCustomerId){
+          /* mesmo aparelho: o cadastro ja esta a caminho pela leitura propria */
+        }else{
+          throw new Error("Este WhatsApp já tem cadastro no Vapt-vupt. "+
+            "Se é você, use o aparelho onde se cadastrou ou fale com o suporte.");
+        }
+      }
+    }catch(e){
+      if(e&&/já tem cadastro/.test(e.message||""))throw e;
+    }
+  }
   var code=normalizeReferralCode(codeRaw);
   var referrer=null;
   if(String(codeRaw||"").trim()){
     if(!code)throw new Error("Esse código de indicação não parece válido. Confira com seu amigo (ex.: VAPT-AB12) ou apague o campo para cadastrar sem código.");
     referrer=appCustomerByCode(code);
+    if(!referrer&&S.mode==="cloud"&&DB.fs){
+      try{
+        var refSnap=await DB.fs.collection("referralCodes").doc(code).get();
+        if(refSnap.exists)referrer={id:refSnap.data().appCustomerId,
+          name:refSnap.data().referrerName||"",referralCode:code};
+      }catch(e){}
+    }
     if(!referrer)throw new Error("Não encontrei o código "+code+". Confira as letras com seu amigo ou apague o campo para cadastrar sem código.");
   }
   /* quem já pediu pelo app antes não ganha a entrega grátis agora */
@@ -5310,9 +6387,26 @@ async function registerAppCustomer(name,phoneRaw,codeRaw){
     return normalizeWhats(o.customerPhone)===phone&&
       o.status!=="recusado"&&o.status!=="cancelado";
   });
+  if(!jaPediu&&S.mode==="cloud"&&DB.fs){
+    try{
+      var idxKey=(await sha256("vapt-customer-v1|"+phone)).slice(0,48);
+      var idxSnap=await DB.fs.collection("customerOrderIndex").doc(idxKey).get();
+      if(idxSnap.exists&&idxSnap.data().hasOrdered)jaPediu=true;
+    }catch(e){}
+  }
   var benefit=!!referrer&&!jaPediu;
+  var newCode=genReferralCode();
+  if(S.mode==="cloud"&&DB.fs){
+    for(var tries=0;tries<8;tries++){
+      try{
+        var taken=await DB.fs.collection("referralCodes").doc(newCode).get();
+        if(!taken.exists)break;
+        newCode=genReferralCode();
+      }catch(e){break}
+    }
+  }
   var data={
-    name:name,phone:phone,referralCode:genReferralCode(),
+    name:name,phone:phone,referralCode:newCode,
     referredByCode:referrer?referrer.referralCode:"",
     referredById:referrer?referrer.id:"",
     referredByName:referrer?referrer.name:"",
@@ -5326,6 +6420,7 @@ async function registerAppCustomer(name,phoneRaw,codeRaw){
   saveCustomerData({name:name,phone:fmtPhone(phone),
     appCustomerId:id,referralCode:data.referralCode});
   lsDel("vv_ref_pending");
+  restartScope();
   return {ac:data,existing:false,benefit:benefit,
     msg:benefit
       ?"Cadastro feito! 🎁 Sua primeira entrega é GRÁTIS (indicação de "+
@@ -5872,6 +6967,7 @@ function viewCustCheckout(){
     }else clearStagedProof("co-checkout-proof");
   }
   var store=profileById(S.custStoreId);
+  if(store&&!store.pixKey)ensureStorePayment(store.id);
   var cust=customerData();
   var lines=cartLines();
   var h='<main class="no-nav">';
@@ -6208,6 +7304,7 @@ function stepsHtml(step,labels){
 function viewCustAcompanhar(){
   var o=orderById(S.custOrderId);
   var store=profileById(o.storeId);
+  if(store&&!store.pixKey&&!o.paymentConfirmedAt)ensureStorePayment(store.id);
   var info=orderStatusInfo(o);
   var d=o.deliveryId?deliveryById(o.deliveryId):null;
   var h='<main class="no-nav">';
@@ -9481,7 +10578,10 @@ function viewAdminCadastros(){
         :"Entregador • "+(p.vehicle==="bike"?"Bike":"Moto")+(p.plate?" • "+esc(p.plate):"")+
          " • "+courierStatusLabel(p))+
       "<br>WhatsApp: "+esc(fmtPhone(p.whatsapp))+
-      "<br>Senha do perfil: "+(hasPassword(p)?"🔒 criada":"⚠️ ainda não criada")+"</span></div></div>"+
+      "<br>Conta: "+(p.authUid?"🔒 conta de verdade ativa (Firebase Auth)"
+        :p.resetPending?"⏳ redefinição liberada — aguardando o código"
+        :p.passwordHash?"🔑 senha antiga — migra no primeiro login da pessoa"
+        :"⚠️ ainda não criada")+"</span></div></div>"+
       (p.role==="store"
         ?'<div class="row wrap" style="margin-top:8px">'+storeOpenChip(p)+"</div>"+
          storeOpenChangedNote(p)
@@ -9640,7 +10740,29 @@ function viewAdminTaxas(){
     '<label class="fl" for="set-cancelfree">Cancelar sem custo após atraso de (min)</label>'+
     '<input type="number" id="set-cancelfree" inputmode="numeric" value="'+s.cancelFreeAfterMinutes+'">'+
     '<button class="btn red big mt" type="submit">Salvar taxas</button></div></form>';
-  return h+viewAdminPush();
+  return h+viewAdminSecurity()+viewAdminPush();
+}
+function viewAdminSecurity(){
+  var total=S.profiles.length;
+  var migrated=S.profiles.filter(function(p){return !!p.authUid}).length;
+  var legacy=S.profiles.filter(function(p){return !!p.passwordHash}).length;
+  var c=S.securityCounts;
+  function line(k,v){return '<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+"</span></div>"}
+  var h='<div class="card"><h3>🔒 Segurança do banco (etapa 2)</h3>'+
+    '<p class="small">Loja, entregador e administrador já entram com conta de verdade '+
+    "(Firebase Auth) e o cliente entra anonimamente. Cada perfil só baixa o que é dele. "+
+    "As regras do banco <strong>ainda não foram fechadas</strong>: isso é a etapa 3, "+
+    "depois de testar com a K pastel e o seu entregador.</p>"+
+    line("Contas migradas",migrated+" de "+total)+
+    line("Senhas antigas restantes",String(legacy))+
+    (c?line("Lojas públicas (resumo)",String(c.publicProfiles))+
+       line("Entregadores (diretório)",String(c.courierDirectory))+
+       line("Corridas no quadro resumido",String(c.deliveryBoard))+
+       line("Entradas no diretório de login",String(c.loginDirectory))
+      :'<p class="small">Toque em sincronizar para contar os resumos.</p>')+
+    '<button class="btn ghost btn-block mt" data-action="admin-sync-security">'+
+    "Sincronizar resumos agora</button></div>";
+  return h;
 }
 function toLocalInputValue(ts){
   if(!ts)return "";
@@ -10701,7 +11823,15 @@ async function doActionInner(action,el){
         if(S.adminNoticeEditId===id)S.adminNoticeEditId=null;
         render();toast("Aviso removido.");break}
       case "admin-tab": S.adminTab=el.getAttribute("data-tab");render();
-        if(S.adminTab==="taxas"&&PUSH.adminCount==null)fetchPushCount().then(render);break;
+        if(S.adminTab==="taxas"&&PUSH.adminCount==null)fetchPushCount().then(render);
+        if(S.adminTab==="taxas"&&!S.securityCounts)fetchSecurityCounts().then(render);
+        break;
+      case "admin-sync-security":
+        toast("Sincronizando os resumos de segurança…");
+        adminSyncSecurityArtifacts().then(function(){
+          return fetchSecurityCounts();
+        }).then(function(){render();toast("Resumos sincronizados. 🔒")});
+        break;
       case "admin-menu-store": case "admin-open-menu": {
         if(!S.adminAuthed)break;
         var menuStore=profileById(id);
@@ -10717,7 +11847,7 @@ async function doActionInner(action,el){
         if(action==="admin-open-menu")scrollMainTop();
         break}
       case "enter-profile":
-        if(S.authedId===id){enterProfile(id)}
+        if(S.authedId===id&&S.authProfileId===id){enterProfile(id)}
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
       case "retry-cloud": location.reload();break;
@@ -10748,13 +11878,14 @@ async function doActionInner(action,el){
         }
         break}
       case "logout-profile":
-        await setCourierOffline(m);deletePushTokenDoc();
-        /* sair apaga a sessão E o perfil salvo deste aparelho:
-           ninguém abre a conta depois sem WhatsApp e senha */
+        await setCourierOffline(m);await deletePushTokenDoc();
+        /* sair apaga a sessão E o perfil salvo deste aparelho e fecha
+           a conta de verdade: ninguém abre depois sem WhatsApp e senha */
         S.authedId=null;S.meId=null;S.sessionAt=0;
-        lsDel("vv_session");lsDel("vv_session_at");lsDel("vv_me");
+        lsDel("vv_session");lsDel("vv_session_at");lsDel("vv_me");lsDel("vv_me_profile");
         stopLocationWatch();stopHeartbeat();updateWakeLock();
         S.screen="welcome";setRoute("");render();
+        if(S.mode==="cloud")signOutToAnonymous().catch(function(){});
         toast("Você saiu. Para entrar de novo, use o WhatsApp cadastrado e a senha.",5200);break;
       case "entrada-outra":
         S.entryRole=el.getAttribute("data-role");S.loginProfileId=null;
@@ -10775,7 +11906,7 @@ async function doActionInner(action,el){
            para o cadastro do cliente */
         var hm=me();
         if(hm){
-          if(S.authedId===hm.id)enterProfile(hm.id);
+          if(S.authedId===hm.id&&S.authProfileId===hm.id)enterProfile(hm.id);
           else{S.loginProfileId=hm.id;S.screen="profile-login";render();scrollMainTop()}
         }else{
           S.screen="cliente";S.custView="perfil";setRoute("cliente");
@@ -10842,8 +11973,17 @@ async function doActionInner(action,el){
         else{S.screen="app";S.tab="perfil"}
         render();break;
       case "switch-profile":
-        await setCourierOffline(m);S.screen="welcome";setRoute("");render();break;
-      case "admin-logout": S.adminAuthed=false;S.screen="welcome";setRoute("");render();break;
+        await setCourierOffline(m);await deletePushTokenDoc();
+        S.authedId=null;S.meId=null;S.sessionAt=0;
+        lsDel("vv_session");lsDel("vv_session_at");lsDel("vv_me");lsDel("vv_me_profile");
+        stopLocationWatch();stopHeartbeat();updateWakeLock();
+        S.screen="welcome";setRoute("");render();
+        if(S.mode==="cloud")signOutToAnonymous().catch(function(){});
+        break;
+      case "admin-logout":
+        S.adminAuthed=false;S.admin=null;S.screen="welcome";setRoute("");render();
+        if(S.mode==="cloud")signOutToAnonymous().catch(function(){});
+        break;
       case "use-my-location":
         useMyLocation(function(p){
           var la=document.getElementById("f-lat"),ln=document.getElementById("f-lng"),
@@ -10932,10 +12072,26 @@ async function doActionInner(action,el){
       case "accept-delivery": {
         var d=deliveryById(id);if(!d)break;
         /* transação: só aceita se ainda estiver aguardando (sem sobrescrever) */
-        var acc=await dbTransact("deliveries",id,
-          function(x){return x.status==="aguardando"&&
-            (!x.targetCourierId||x.targetCourierId===m.id)},
-          {status:"aceita",courierId:m.id,courierName:m.name,acceptedAt:now()});
+        var acceptPatch={status:"aceita",courierId:m.id,courierName:m.name,
+          courierUid:S.authUid||null,courierPlate:m.plate||"",
+          courierWhatsapp:m.whatsapp||"",courierPixKey:m.pixKey||"",
+          courierVehicle:m.vehicle||"moto",acceptedAt:now()};
+        var acc;
+        try{
+          acc=await dbTransact("deliveries",id,
+            function(x){return x.status==="aguardando"&&
+              (!x.targetCourierId||x.targetCourierId===m.id)},
+            acceptPatch);
+        }catch(e){
+          /* regras fechadas (etapa 3): o entregador nao le a corrida
+             inteira antes de aceitar; a regra valida a transicao */
+          if(!e||e.code!=="permission-denied")throw e;
+          await DB.fs.collection("deliveries").doc(id)
+            .update(Object.assign({updatedAt:now()},acceptPatch));
+          var full=await DB.fs.collection("deliveries").doc(id).get();
+          acc={ok:true,data:Object.assign({id:id},full.data())};
+          syncDeliveryBoard(acc.data);
+        }
         if(!acc.ok){
           toast("Essa chamada já foi aceita por outro entregador.");
           S.callId=null;stopRinging();closeSheet();render();break;
@@ -10956,7 +12112,16 @@ async function doActionInner(action,el){
         var dd=deliveryById(id);
         S.callDeclined[id]=true;S.bonusSeen[id]=dd?(dd.bonusCents||0):0;
         S.callId=null;stopRinging();renderCallOverlay();
-        if(dd)await dbTransact("deliveries",id,
+        if(dd&&S.mode==="cloud"&&DB.fs){
+          var union=firebase.firestore.FieldValue.arrayUnion(m.id);
+          await DB.fs.collection("deliveries").doc(id)
+            .update({declinedBy:union,updatedAt:now()}).catch(function(){});
+          await DB.fs.collection("deliveryBoard").doc(id)
+            .update({declinedBy:firebase.firestore.FieldValue.arrayUnion(m.id),
+              updatedAt:now()}).catch(function(){});
+          dd.declinedBy=(dd.declinedBy||[]).concat([m.id]);
+          refreshLegacyFallbacks(true);
+        }else if(dd)await dbTransact("deliveries",id,
           function(x){return x.status==="aguardando"},
           function(x){var arr=(x.declinedBy||[]).slice();
             if(arr.indexOf(m.id)<0)arr.push(m.id);
@@ -11335,13 +12500,45 @@ async function doActionInner(action,el){
         break}
       case "admin-reset-password": {
         var pr=profileById(id);
-        if(pr&&await confirmBox("Apagar a senha de "+pr.name+"? Na próxima entrada neste perfil, "+
-            "a pessoa cria uma senha nova. Use só quando o dono do perfil pedir.")){
-          await dbUpdate("profiles",id,{passwordHash:null,passwordSalt:null,passwordResetAt:now()});
-          pr.passwordHash=null;pr.passwordSalt=null;pr.passwordResetAt=now();
+        if(pr&&await confirmBox("Redefinir a senha de "+pr.name+"? A senha atual para de valer "+
+            "e eu gero um código para você passar ao dono do perfil. "+
+            "Use só quando o dono pedir.")){
+          var alphabet="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+          var code="";
+          try{
+            var rnd=new Uint8Array(8);crypto.getRandomValues(rnd);
+            for(var ci=0;ci<8;ci++)code+=alphabet[rnd[ci]%alphabet.length];
+          }catch(e){for(var cj=0;cj<8;cj++)code+=alphabet[Math.floor(Math.random()*alphabet.length)]}
+          var resetAt=now();
+          var oldUid=pr.authUid||null;
+          var version=(pr.authVersion||0)+1;
+          var verifier=await sha256(pr.id+":"+resetAt+":"+code);
+          await DB.fs.collection("profileResets").doc(pr.id).set(
+            {verifier:verifier,resetAt:resetAt,createdAt:resetAt});
+          await dbUpdate("profiles",id,{
+            authUid:null,authVersion:version,resetPending:true,
+            passwordHash:firebase.firestore.FieldValue.delete(),
+            passwordSalt:firebase.firestore.FieldValue.delete(),
+            passwordResetAt:resetAt});
+          pr.authUid=null;pr.authVersion=version;pr.resetPending=true;
+          delete pr.passwordHash;delete pr.passwordSalt;pr.passwordResetAt=resetAt;
+          if(oldUid)await DB.fs.collection("authRoles").doc(oldUid).delete().catch(function(){});
+          await syncProfileArtifacts(pr).catch(function(){});
           clearProfileFails(id);
           if(S.authedId===id){S.authedId=null;lsDel("vv_session")}
-          render();toast("Senha apagada. A próxima entrada em "+pr.name+" pede para criar uma nova. 🔒",5600);
+          render();
+          openSheet("<h2>Código de redefinição</h2>"+
+            '<div class="card"><p class="small">Passe este código para <strong>'+esc(pr.name)+
+            "</strong> (vale por 24 horas). Na entrada, a pessoa digita o WhatsApp, "+
+            "o código e cria a senha nova.</p>"+
+            '<p style="font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;margin:14px 0">'+
+            esc(code)+"</p>"+
+            (pr.whatsapp?'<a class="btn green btn-block" target="_blank" rel="noopener" href="'+
+              waLink(pr.whatsapp,"Olá! Aqui é do Vapt-vupt. Seu código para criar a senha nova é: "+code+
+                " (vale por 24 horas). Entre no app com seu WhatsApp, digite o código e crie a senha nova.")+
+              '">Enviar pelo WhatsApp</a>':"")+
+            '<button class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button></div>',
+            "reset-code",null);
         }break}
       /* --- cardápio salvo: loja no seu, administrador em qualquer loja --- */
       case "prod-edit": {
@@ -12249,19 +13446,25 @@ document.addEventListener("submit",async function(e){
     else if(form.id==="profile-create-pass-form")await submitProfileCreatePass();
     else if(form.id==="change-pass-form"){
       var mp=me();if(!mp)return;
-      if(hasPassword(mp)){
-        var curHash=await hashPassword(mp.passwordSalt||mp.id,fieldVal("cp-current"));
-        if(curHash!==mp.passwordHash){toast("A senha atual não confere.");return}
-      }
       var np1=fieldVal("cp-new"),np2=fieldVal("cp-new2");
       if(np1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
       if(np1!==np2){toast("As senhas não conferem.");return}
-      var nsalt=makeSalt();
-      var nhash=await hashPassword(nsalt,np1);
+      var kind=mp.role==="store"?"loja":"entregador";
+      var keyId=mp.authKeyId||(mp.role+":"+normalizeWhats(mp.whatsapp));
+      var user=auth&&auth.currentUser;
+      if(!user||user.isAnonymous||S.authProfileId!==mp.id){
+        toast("Entre de novo no perfil para trocar a senha.");return}
+      try{
+        var cred=authCred(mp.authEmail||user.email,
+          await authPasswordFor(kind,keyId,fieldVal("cp-current")));
+        await user.reauthenticateWithCredential(cred);
+      }catch(e){toast("A senha atual não confere.");return}
+      await user.updatePassword(await authPasswordFor(kind,keyId,np1));
       var resetAt=now();
-      await dbUpdate("profiles",mp.id,{passwordHash:nhash,passwordSalt:nsalt,
-        passwordSetAt:resetAt,passwordResetAt:resetAt});
-      mp.passwordHash=nhash;mp.passwordSalt=nsalt;mp.passwordResetAt=resetAt;
+      await dbUpdate("profiles",mp.id,{passwordSetAt:resetAt,passwordResetAt:resetAt,
+        passwordHash:firebase.firestore.FieldValue.delete(),
+        passwordSalt:firebase.firestore.FieldValue.delete()});
+      delete mp.passwordHash;delete mp.passwordSalt;mp.passwordResetAt=resetAt;
       S.sessionAt=resetAt;lsSet("vv_session_at",resetAt);
       clearProfileFails(mp.id);
       render();toast("Senha trocada. 🔒");
@@ -12366,11 +13569,17 @@ document.addEventListener("submit",async function(e){
     }
     else if(form.id==="admin-pass-form"){
       var p1=fieldVal("ap-new"),p2=fieldVal("ap-new2");
-      if(p1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
+      if(p1.length<6){toast("Senha muito curta (mínimo 6 caracteres).");return}
       if(p1!==p2){toast("As senhas não conferem.");return}
-      var hash=await sha256(S.admin.cpf+":"+p1);
-      await dbSet("admin","main",{cpf:S.admin.cpf,passwordHash:hash});
-      S.admin.passwordHash=hash;render();toast("Senha trocada. 🔐");
+      var user=auth&&auth.currentUser;
+      if(!user||S.authRole!=="admin"||!S.admin){
+        toast("Entre de novo como administrador para trocar a senha.");return}
+      await user.updatePassword(await authPasswordFor("admin",S.admin.cpf,p1));
+      await dbSet("admin","main",{cpf:S.admin.cpf,authUid:user.uid,
+        authEmail:S.admin.authEmail||user.email,
+        passwordHash:firebase.firestore.FieldValue.delete()});
+      delete S.admin.passwordHash;
+      render();toast("Senha trocada. 🔐");
     }
   }catch(err){toast("Algo deu errado: "+(err.message||err),5200)}
   finally{if(busyForm)endBusy("form:"+form.id,submitBtn)}
