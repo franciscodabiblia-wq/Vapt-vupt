@@ -2834,7 +2834,7 @@ function profileItem(p,plain){
 function setRoute(route){
   var target=route?"#/"+route:"";
   if(location.hash!==target){
-    try{history.replaceState(null,"",target||location.pathname+location.search)}
+    try{history.replaceState(history.state,"",target||location.pathname+location.search)}
     catch(e){location.hash=target}
   }
 }
@@ -2848,7 +2848,10 @@ function applyRoute(){
     else{S.entryRole=role;S.screen="entrada"}
   }
   else if(r==="admin"){S.screen=S.adminAuthed?"admin":"admin-login"}
-  else if(r===""){S.screen=(me()&&S.authedId===S.meId)?"app":"welcome"}
+  /* endereço principal (sem área) SEMPRE abre a apresentação:
+     perfil lembrado não sequestra a home — ele volta pelo
+     botão "Continuar" discreto da própria tela inicial */
+  else if(r===""){S.screen="welcome"}
   render();scrollMainTop();
 }
 window.addEventListener("hashchange",function(){
@@ -2923,12 +2926,15 @@ function viewWelcome(){
     h+='<div class="err">'+esc(S.connError)+"</div>"+
        '<button class="btn amber big" data-action="retry-cloud">Tentar de novo</button>';
   }
-  /* quem já entrou neste aparelho continua sem expor nome de perfil */
-  if(m&&S.authedId===S.meId){
+  /* quem tem perfil salvo neste aparelho continua num toque, sem
+     expor nome de perfil; sem sessão ativa, o toque cai na senha */
+  if(m){
     h+='<button class="lp-continue" data-action="enter-profile" data-id="'+m.id+'">'+
        lpIcon("pessoa")+
        '<span class="grow"><span class="lp-ct">Continuar</span><br>'+
-       '<span class="lp-cs">Você já entrou neste aparelho</span></span>'+
+       '<span class="lp-cs">'+(S.authedId===S.meId
+         ?"Você já entrou neste aparelho"
+         :"Toque para entrar no seu perfil")+'</span></span>'+
        '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   }
 
@@ -12363,10 +12369,15 @@ window.addEventListener("beforeunload",navSaveBeforeLeave);
       interna para a anterior, de qualquer aba para a aba inicial, e
       só sai do app na tela inicial sem nada aberto.
    2. A última tela/aba/contexto fica salva no aparelho (vv_nav) e é
-      restaurada ao reabrir — inclusive se o navegador matar a aba em
-      segundo plano. Se a tela salva não fizer mais sentido (corrida/
-      pedido/loja que não existe mais, carrinho vazio), cai para a
-      tela inicial daquele app com aviso discreto, sem tela quebrada.
+      restaurada ao reabrir DENTRO da entrada da área (/cliente/
+      /loja/ /entregador/) — inclusive se o navegador matar a aba em
+      segundo plano. O endereço principal sempre abre a apresentação
+      (perfil salvo volta pelo "Continuar" discreto, sem nome), e o
+      voltar na raiz de qualquer área cai nela em vez de sair do app;
+      só sai estando na apresentação sem nada aberto. Se a tela salva
+      não fizer mais sentido (corrida/pedido/loja que não existe mais,
+      carrinho vazio), cai para a tela inicial daquele app com aviso
+      discreto, sem tela quebrada.
    3. Todo formulário relevante salva rascunho automático no aparelho
       a cada tecla (vv_form_drafts + os rascunhos que já existiam da
       chamada manual, do checkout e da encomenda, agora completos,
@@ -12383,7 +12394,7 @@ window.addEventListener("beforeunload",navSaveBeforeLeave);
 var NAV={ready:false,stack:[],index:-1,applying:false,suppress:0,
   expectIdx:null,expectAt:0,popAt:0,sheetStack:[],sheetCur:null,
   sheetHook:null,closingSheet:false,restoringSheet:false,
-  pendingSheet:null,pendingPin:null,restoreScroll:null,
+  pendingSheet:null,pendingPin:null,pendingChain:null,restoreScroll:null,
   touched:{},lastDraftJson:{},scrollTimer:null,booted:false};
 var DRAFTS_KEY="vv_form_drafts",PHOTO_DRAFTS_KEY="vv_photo_drafts";
 
@@ -12407,7 +12418,20 @@ function navRouteOf(snap){
   }
   return "";
 }
+function navWelcomeSnap(){
+  return {v:1,screen:"welcome",entryRole:null,tab:"inicio",
+    storeSub:"chamar",finSub:"resumo",finFilter:"resumo",
+    pedidosFilter:"ativos",adminTab:"painel",adminMenuStoreId:null,
+    adminDeliveryFilter:"todos",custView:"lojas",custStoreId:null,
+    custOrderId:null,custDeliveryId:null,custSearch:"",detailId:null,
+    editingProfileId:null,registerRole:"store",registerFrom:null,
+    adminReturn:false,loginProfileId:null,editingProductId:null,
+    acertoOpen:null,sheetKind:null,sheetId:null,pinTarget:null,
+    courierNav:false,courierSheetOpen:false,route:""};
+}
 function navSnapshot(){
+  if(S.screen==="welcome"&&!NAV.sheetCur&&!pinMapState)
+    return navWelcomeSnap();
   var snap={
     v:1,screen:S.screen,entryRole:S.entryRole||null,
     tab:S.tab,storeSub:S.storeSub,finSub:S.finSub,finFilter:S.finFilter,
@@ -12445,15 +12469,15 @@ function navDepth(snap){
   else if(snap.screen==="admin-login")d=1;
   else if(snap.screen==="register")
     d=snap.registerFrom==="welcome"?1:2;
-  else if(snap.screen==="admin")d=snap.adminTab==="painel"?0:1;
+  else if(snap.screen==="admin")d=snap.adminTab==="painel"?1:2;
   else if(snap.screen==="cliente"){
-    d={lojas:0,pesquisa:1,pedidos:1,perfil:1,loja:1,encomenda:1,
-       checkout:2,acompanhar:2,"encomenda-acompanhar":2}[snap.custView];
-    if(d==null)d=0;
+    d={lojas:1,pesquisa:2,pedidos:2,perfil:2,loja:2,encomenda:2,
+       checkout:3,acompanhar:3,"encomenda-acompanhar":3}[snap.custView];
+    if(d==null)d=1;
   }else if(snap.screen==="app"){
-    if(snap.tab==="inicio")d=snap.storeSub==="chamar"?0:1;
-    else if(snap.tab==="financas"&&snap.finSub==="acerto")d=2;
-    else d=1;
+    if(snap.tab==="inicio")d=snap.storeSub==="chamar"?1:2;
+    else if(snap.tab==="financas"&&snap.finSub==="acerto")d=3;
+    else d=2;
   }
   if(snap.courierNav)d+=1;
   if(snap.courierSheetOpen)d+=1;
@@ -12592,6 +12616,10 @@ function navReopenPending(){
    e ao abrir/fechar janela ou marcar no mapa. */
 function navSync(){
   if(!NAV.ready||NAV.suppress>0||S.loading||S.mode==="boot")return;
+  if(NAV.pendingChain){
+    if(now()-NAV.expectAt<4000)return; /* aguardando o history.go */
+    NAV.pendingChain=null;NAV.expectIdx=null; /* não veio: ressincroniza */
+  }
   var snap=navSnapshot(),key=navKey(snap);
   if(NAV.index<0||!NAV.stack[NAV.index]){
     /* primeira tela já interna (ex.: abriu o app em corrida, na
@@ -12632,12 +12660,34 @@ function navSync(){
   if(areaOf(snap)!==areaOf(cur)&&depthNew>0&&areaOf(snap)!=="entrada"){
     var chain=navSeedChain(snap);
     if(chain.length>1){
+      chain[chain.length-1]=snap;
+      /* vindo da porta de entrada (lista de perfis, senha, cadastro,
+         senha do admin) ou de outra área: volta o histórico até a
+         apresentação e empilha a área por cima dela. Assim o voltar
+         na raiz do perfil cai na home — sem passar de novo pela
+         senha/lista — e o próximo voltar sai do app. */
+      var wIdx=-1;
+      for(var wi=NAV.index-1;wi>=0;wi--){
+        if(NAV.stack[wi]&&NAV.stack[wi].screen==="welcome"){wIdx=wi;break}
+      }
+      if(wIdx>=0&&cur.screen!=="welcome"){
+        var oldIdx=NAV.index;
+        NAV.pendingChain=chain.slice(1);
+        NAV.expectIdx=wIdx;NAV.expectAt=now();
+        navPersist(snap);
+        try{history.go(wIdx-oldIdx)}
+        catch(e){NAV.expectIdx=null;NAV.pendingChain=null}
+        return;
+      }
       NAV.stack[NAV.index]=chain[0];
       try{history.replaceState(navState(chain[0],NAV.index),"",
         navUrl(chain[0].route))}catch(e){}
       NAV.stack=NAV.stack.slice(0,NAV.index+1);
-      NAV.stack.push(snap);NAV.index++;
-      try{history.pushState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+      for(var ci=1;ci<chain.length;ci++){
+        NAV.stack.push(chain[ci]);NAV.index++;
+        try{history.pushState(navState(chain[ci],NAV.index),"",
+          navUrl(chain[ci].route))}catch(e){}
+      }
       navPersist(snap);return;
     }
   }
@@ -12677,10 +12727,27 @@ window.addEventListener("popstate",function(e){
   if(!st||!st.vvNav||!st.snap)return; /* sair do app: tela inicial */
   if(NAV.expectIdx!=null&&st.idx===NAV.expectIdx&&now()-NAV.expectAt<4000){
     NAV.expectIdx=null;NAV.index=st.idx;
-    if(NAV.stack[NAV.index])navPersist(NAV.stack[NAV.index]);
+    if(NAV.pendingChain){
+      /* chegou na apresentação: a área entra por cima dela */
+      var pend=NAV.pendingChain;NAV.pendingChain=null;
+      NAV.stack=NAV.stack.slice(0,NAV.index+1);
+      pend.forEach(function(c){
+        NAV.stack.push(c);NAV.index++;
+        try{history.pushState(navState(c,NAV.index),"",navUrl(c.route))}catch(err){}
+      });
+      navPersist(NAV.stack[NAV.index]);
+      return;
+    }
+    if(NAV.stack[NAV.index]){
+      /* corrige o endereço da entrada (ex.: home que ficou com
+         #/loja ao sair dela pela porta da loja) */
+      try{history.replaceState(navState(NAV.stack[NAV.index],NAV.index),"",
+        navUrl(NAV.stack[NAV.index].route))}catch(err){}
+      navPersist(NAV.stack[NAV.index]);
+    }
     return; /* já estamos na tela certa (voltar dentro do app) */
   }
-  NAV.expectIdx=null;
+  NAV.expectIdx=null;NAV.pendingChain=null;
   /* chamada tocando: voltar não recusa nem fecha — fica na chamada */
   var callD=S.callId?deliveryById(S.callId):null;
   if(callD&&callD.status==="aguardando"){
@@ -12909,11 +12976,15 @@ function clearProductPhotoDraft(){
   persistPhotoDrafts();
 }
 
-/* abertura do app: volta para onde estava (respeitando o endereço
-   aberto: /cliente/ /loja/ /entregador/ mandam na área, e dentro da
-   área restaura aba/tela; endereço sem área restaura tudo) */
-/* ao reabrir numa tela interna, a tela inicial daquele app fica
-   embaixo na pilha: o primeiro voltar volta para ela, não sai */
+/* abertura do app: o endereço principal (sem área) SEMPRE abre a
+   apresentação — perfil/tela lembrados nunca sequestram a home;
+   quem tem perfil salvo volta num toque pelo "Continuar" discreto.
+   A restauração de onde parou só vale dentro das entradas
+   /cliente/ /loja/ /entregador/ (e #/admin): o endereço manda na
+   área, e dentro dela restaura aba/tela. */
+/* ao reabrir numa tela interna, a apresentação e a tela inicial
+   daquele app ficam embaixo na pilha: o voltar desce as camadas
+   até a home e só sai do app estando nela, sem nada aberto */
 function navSeedChain(snap){
   function clone(patch){
     var c=Object.assign({},snap,patch||{});
@@ -12923,6 +12994,9 @@ function navSeedChain(snap){
   }
   var base=clone(),chain=[];
   base.courierNav=!!snap.courierNav;
+  /* a apresentação fica sempre embaixo de qualquer área: o voltar
+     na raiz do perfil/cliente/admin cai nela, nunca sai do app */
+  if(snap.screen!=="welcome")chain.push(navWelcomeSnap());
   if(snap.screen==="cliente"){
     chain.push(clone({custView:"lojas"}));
     if(snap.custView==="checkout")chain.push(clone({custView:"loja"}));
@@ -12934,13 +13008,13 @@ function navSeedChain(snap){
       chain.push(clone({tab:"financas",finSub:"resumo"}));
   }else if(snap.screen==="admin"||snap.screen==="admin-login"){
     if(snap.screen==="admin")chain.push(clone({adminTab:"painel"}));
-    else chain.push(clone({screen:"welcome",entryRole:null}));
   }else if(snap.screen==="entrada"){
-    chain.push(clone({screen:"welcome",entryRole:null}));
+    /* welcome já entrou acima */
   }else if(snap.screen==="profile-login"){
-    chain.push(clone({screen:"welcome",entryRole:null,loginProfileId:null}));
     chain.push(clone({screen:"entrada",loginProfileId:null}));
   }else if(snap.screen==="register"){
+    if(snap.registerFrom==="entrada"||snap.registerFrom==="welcome"||
+       !snap.registerFrom)chain=[]; /* esses já põem o welcome abaixo */
     if(snap.registerFrom==="app"){
       chain.push(clone({screen:"app",tab:"inicio",storeSub:"chamar",
         editingProfileId:null}));
@@ -12949,9 +13023,9 @@ function navSeedChain(snap){
       chain.push(clone({screen:"admin",adminTab:"painel",editingProfileId:null}));
       chain.push(clone({screen:"admin",adminTab:"cadastros",editingProfileId:null}));
     }else if(snap.registerFrom==="entrada"){
-      chain.push(clone({screen:"welcome",entryRole:null,editingProfileId:null}));
+      chain.push(navWelcomeSnap());
       chain.push(clone({screen:"entrada",editingProfileId:null}));
-    }else chain.push(clone({screen:"welcome",entryRole:null,editingProfileId:null}));
+    }else chain.push(navWelcomeSnap());
   }
   chain.push(base);
   /* sem duplicar a tela inicial quando ela já é a restaurada */
@@ -12976,13 +13050,23 @@ function navBootRestore(){
   var saved=lsGet("vv_nav",null);
   var msg="";
   NAV.ready=true;
-  if(saved&&saved.screen&&(!route||saved.route===route||
-      (route===""&&saved.route))){
+  if(!route){
+    /* endereço principal: apresentação sempre, sem restaurar área */
+    S.screen="welcome";S.entryRole=null;
+    NAV.pendingSheet=null;NAV.pendingPin=null;
+    navSeedHistory(navSnapshot());
+    render();scrollMainTop();
+    return;
+  }
+  if(saved&&saved.screen&&saved.route===route){
     msg=navApplySnapshot(saved);
     if(typeof saved.scroll==="number")NAV.restoreScroll=saved.scroll;
-    /* endereço explícito de outra área vence o salvo */
-    if(route&&navRouteOf(navSnapshot())!==route){
-      applyRoute();NAV.pendingSheet=null;NAV.pendingPin=null;
+    /* endereço explícito de outra área vence o salvo; applyRoute já
+       desenha e semeia o histórico pelo navSync */
+    if(navRouteOf(navSnapshot())!==route){
+      NAV.pendingSheet=null;NAV.pendingPin=null;NAV.restoreScroll=null;
+      applyRoute();
+      return;
     }
   }else{
     applyRoute();
@@ -13010,7 +13094,7 @@ function captureReferralInvite(){
     lsSet("vv_ref_pending",code);
     S._inviteOpen=true;
     S.screen="cliente";S.custView="perfil";
-    try{history.replaceState(null,"",location.pathname+"#/cliente")}catch(e){}
+    try{history.replaceState(history.state,"",location.pathname+"#/cliente")}catch(e){}
   }catch(e){}
 }
 async function boot(){
