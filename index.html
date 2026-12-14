@@ -9129,14 +9129,16 @@ function centerOnMoto(pos,animate,zoom){
   var offset=0;
   var mapH=courierMap.getSize().y||0;
   if(navIsActive()&&mapH){
-    /* navegando: motinha na parte inferior do centro da area livre
-       (entre a faixa da virada e a folha de acao) — mais rua a
-       frente do que atras, como nos apps de navegacao */
+    /* navegando: piloto/motinha na PARTE DE BAIXO do mapa (como
+       Google Maps, Waze e 99Food), nao no centro — o mapa mostra
+       muito mais caminho a frente, parece mais ampliado e da a
+       impressao de estar sempre seguindo em frente. Fica a ~80% da
+       area livre entre a faixa da virada e a folha de acao. */
     var topEl=document.querySelector(".cnav-top");
     var topH=topEl?(topEl.offsetTop+topEl.offsetHeight):84;
     var sheetH=bottomEl?bottomEl.offsetHeight:130;
     var freeH=Math.max(160,mapH-topH-sheetH);
-    var motoY=topH+freeH*0.64;
+    var motoY=topH+freeH*0.80;
     offset=mapH/2-motoY;
   }else if(bottomEl){
     /* folha aberta: desconta metade dela para a motinha ficar no
