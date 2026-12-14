@@ -490,7 +490,7 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .cmap-conn{position:absolute;top:calc(82px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
   margin:0;box-shadow:0 5px 16px rgba(28,25,23,.2)}
 .cmap-fabs{position:absolute;right:14px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px;
-  bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cmap-fab{width:58px;height:58px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:25px;
   display:flex;align-items:center;justify-content:center;position:relative;
   box-shadow:0 5px 18px rgba(28,25,23,.25)}
@@ -499,27 +499,87 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
   font-size:18px;font-weight:900;letter-spacing:.02em}
 .cmap-dot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;
   background:var(--red);border:3px solid #fff}
-.cmap-board{position:absolute;left:14px;z-index:20;border:0;border-radius:999px;background:var(--red);color:#fff;
-  font-size:16.5px;font-weight:900;padding:14px 18px;min-height:54px;max-width:calc(100% - 100px);
-  box-shadow:0 6px 20px rgba(252,13,26,.4);
-  bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cmap-board:active{transform:scale(.97)}
+/* gaveta: puxador discreto na borda esquerda, com contador — os
+   pedidos aguardando decisão moram atrás dele, sem poluir o mapa */
+.cmap-gaveta{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:20;
+  border:0;border-radius:0 16px 16px 0;background:rgba(28,25,23,.92);color:#fff;
+  padding:14px 7px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  box-shadow:4px 4px 16px rgba(28,25,23,.35)}
+.cmap-gaveta:active{transform:translateY(-50%) scale(.95)}
+.cmap-gaveta .g-ic{font-size:21px;line-height:1}
+.cmap-gaveta .g-l{writing-mode:vertical-rl;font-size:11px;font-weight:900;
+  letter-spacing:.22em;text-transform:uppercase;color:#E8DFD2}
+.cmap-gaveta .g-n{min-width:24px;height:24px;border-radius:999px;background:#4A423A;color:#fff;
+  font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.cmap-gaveta.has .g-n{background:var(--red);box-shadow:0 0 0 3px rgba(252,13,26,.35)}
+/* sacola: quantos pedidos aceitos estão no trajeto agora */
+.cmap-bag-badge{position:absolute;top:-4px;right:-4px;min-width:26px;height:26px;border-radius:999px;
+  background:var(--red);color:#fff;border:3px solid #fff;font-size:14.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
+.cmap-bag-badge.zero{background:#B9AEA1}
+/* faixa branca compacta: estado à esquerda, botão circular à direita */
 .cmap-bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fff;
-  border-radius:26px 26px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
-  padding:9px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  border-radius:24px 24px 0 0;box-shadow:0 -6px 26px rgba(28,25,23,.18);
+  padding:10px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:14px}
 .cmap-grab{width:46px;height:5px;border-radius:99px;background:#D8D0C4;margin:0 auto 8px}
-.cmap-status{text-align:center;font-size:29px;font-weight:900;letter-spacing:-.015em;line-height:1.12}
-.cmap-status .live-dot{display:inline-block;width:13px;height:13px;border-radius:50%;
-  background:var(--green);margin-right:9px;vertical-align:3px}
-.cmap-sub{text-align:center;color:var(--muted);font-weight:650;font-size:14.5px;margin:3px 0 13px}
-.cmap-bottom .hold-btn{min-height:70px;border-radius:999px;font-size:21px;background:var(--green);
-  box-shadow:0 8px 22px rgba(30,158,98,.35)}
-.cmap-bottom .hold-btn.on{background:var(--ink);box-shadow:0 8px 22px rgba(28,25,23,.3)}
-.cmap-me{width:54px;height:54px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
-  display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;
+.cmap-state{flex:1;min-width:0}
+.cmap-status{font-size:22px;font-weight:900;letter-spacing:-.015em;line-height:1.12;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmap-status .live-dot{display:inline-block;width:12px;height:12px;border-radius:50%;
+  background:var(--green);margin-right:8px;vertical-align:2px}
+.cmap-status .live-dot.off{background:#B9AEA1}
+.cmap-sub{color:var(--muted);font-weight:650;font-size:13.5px;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* botão circular disponível/pausar: motinha + cadeado (aberto =
+   disponível, fechado = pausado); segurar enche o anel até trocar */
+.hold-circle{--p:0;position:relative;flex:none;width:82px;height:82px;border:0;border-radius:50%;
+  background:#E9E2D6;color:var(--ink);padding:0;user-select:none;-webkit-user-select:none;
+  touch-action:none;box-shadow:0 8px 22px rgba(28,25,23,.28)}
+.hold-circle.on{background:var(--green);color:#fff;
+  box-shadow:0 0 0 6px rgba(30,158,98,.28),0 8px 22px rgba(30,158,98,.4)}
+.hold-circle .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hold-circle .ring .track{fill:none;stroke:rgba(28,25,23,.14);stroke-width:6}
+.hold-circle.on .ring .track{stroke:rgba(255,255,255,.35)}
+.hold-circle .ring .prog{fill:none;stroke:var(--yellow);stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:226.2;stroke-dashoffset:calc(226.2 * (1 - var(--p)))}
+.hold-circle .fillc{position:absolute;inset:7px;border-radius:50%;
+  background:conic-gradient(rgba(255,204,0,.55) calc(var(--p) * 1turn),transparent 0)}
+.hold-circle .hc-moto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:36px;line-height:1}
+.hold-circle .hc-lock{position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;
+  background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 9px rgba(28,25,23,.3)}
+.hold-circle.on .hc-lock{color:var(--green)}
+.hold-circle .hc-lock svg{width:17px;height:17px}
+.hold-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hold-label{font-size:11.5px;font-weight:800;color:var(--muted);text-align:center;line-height:1.15}
+.cmap-me{position:relative;width:56px;height:56px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;
   box-shadow:0 5px 16px rgba(28,25,23,.35)}
 .cmap-me.on{box-shadow:0 0 0 7px rgba(30,158,98,.35),0 5px 16px rgba(28,25,23,.35)}
-@media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:26px}}
+/* setinha do rumo do GPS girando ao redor da motinha central */
+.cmap-me .me-dir{position:absolute;inset:-13px;pointer-events:none;
+  transition:transform .4s ease;will-change:transform}
+.cmap-me .me-dir::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+  border-left:8px solid transparent;border-right:8px solid transparent;
+  border-bottom:13px solid var(--red);filter:drop-shadow(0 2px 3px rgba(28,25,23,.4))}
+@media(prefers-reduced-motion:reduce){.cmap-me .me-dir{transition:none}}
+@media(max-width:380px){.cmap-earnings .e-v{font-size:24px}.cmap-status{font-size:20px}
+  .hold-circle{width:76px;height:76px}.hold-circle .hc-moto{font-size:33px}}
+/* sacola aberta: paradas na ordem que o app decidiu */
+.plan-stop{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.plan-stop.next{border:2.5px solid var(--green);background:#F2FBF6}
+.plan-stop .p-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.plan-stop.next .p-n{background:var(--green)}
+.plan-stop .p-t{font-weight:900;font-size:16.5px;line-height:1.25}
+.plan-stop .p-s{color:var(--muted);font-weight:650;font-size:13.5px;margin-top:2px}
+.plan-stop .p-eta{flex:none;text-align:right;font-weight:900;color:var(--green);font-size:15px;
+  font-variant-numeric:tabular-nums}
+.cnav-reason{margin-top:3px;font-size:12.5px;font-weight:700;color:var(--yellow);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ===== entregador em corrida: navegação em tela cheia =====
    O mapa é o protagonista e o trajeto aparece de ponta a ponta:
    no topo só uma faixa compacta (próxima curva + uma linha com
@@ -603,21 +663,18 @@ main.courier-map-main{padding:0;overflow:hidden;position:relative;background:#E7
 .nav-pin .p-l{margin-top:3px;background:rgba(28,25,23,.9);color:#fff;font-size:11.5px;font-weight:800;
   padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .nav-pin.dest .p-l{background:var(--red)}
-.cmap-me .me-arrow{display:block;font-size:27px;line-height:1;color:var(--red-dark);
-  transition:transform .35s ease;will-change:transform}
 .cmap-me .me-moto{display:block}
-@media(prefers-reduced-motion:reduce){.cmap-me .me-arrow{transition:none}}
 @media(max-width:380px){.cnav-turn{font-size:16px}.cnav-meta{font-size:12.5px}
   .cnav-meta .dist{font-size:15px}.cnav-more{width:64px}}
 body:has(.cnav-bottom) .toast{
   bottom:calc(var(--cnav-sheet-h,150px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
 body:has(main.courier-map-main) .toast{
-  bottom:calc(214px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media print{
   body{background:#fff}
   #app{box-shadow:none;max-width:none}
-  nav.tabs,.topbar,.no-print,.cmap-top,.cmap-fabs,.cmap-bottom,.cmap-board,
+  nav.tabs,.topbar,.no-print,.cmap-top,.cmap-fabs,.cmap-bottom,.cmap-gaveta,
   .cnav-top,.cnav-fabs,.cnav-bottom,.cnav-queue,.cnav-status{display:none !important}
   main{padding:0;overflow:visible}
   #splash{display:none}
@@ -5969,20 +6026,29 @@ function viewCourierHome(){
   var h="";
   if(active.length&&S.courierNav)return courierNavHtml(active);
   if(active.length){
+    var ordered=orderedActive(active);
+    var plan=planRoute(active);
+    h+='<div class="btn-row mb">'+
+       '<button class="btn ghost" data-action="courier-bag">🛍️ Sacola ('+active.length+")</button>"+
+       '<button class="btn ghost" data-action="courier-board">🗄️ Gaveta ('+
+       boardDeliveries().length+")</button></div>";
+    if(active.length>1&&plan.reason)
+      h+='<div class="okbox mb">🧭 '+esc(plan.reason)+"</div>";
     h+='<button class="btn red big mb" data-action="courier-nav-enter">'+
        "🧭 Navegar no app (tela cheia)</button>";
-    h+=viewStage(active[0]);
-    if(active.length>1){
-      h+="<h2 class='mt'>Na fila ("+(active.length-1)+")</h2>"+
-         '<p class="small mb">Você pode avançar as etapas das próximas corridas aqui mesmo.</p>'+
-         active.slice(1).map(function(d){
+    h+=viewStage(ordered[0]);
+    if(ordered.length>1){
+      h+="<h2 class='mt'>Próximas paradas ("+(ordered.length-1)+")</h2>"+
+         '<p class="small mb">Na ordem que o app calculou. Você pode avançar as etapas aqui mesmo.</p>'+
+         ordered.slice(1).map(function(d){
            return "<h3 class='mt'>Corrida #"+esc(d.orderNumber||"—")+"</h3>"+viewStage(d);
          }).join("");
     }
     var boardBusy=boardDeliveries();
     if(boardBusy.length&&m.available){
-      h+="<h2 class='mt'>Novas chamadas ("+boardBusy.length+")</h2>"+
-         '<p class="small mb">Você já está em corrida, mas pode aceitar outra para a fila.</p>'+
+      h+="<h2 class='mt'>🗄️ Na gaveta ("+boardBusy.length+")</h2>"+
+         '<p class="small mb">Você já está em corrida, mas pode aceitar outra para a sacola — '+
+         "o app recalcula a rota.</p>"+
          boardBusy.map(function(d){return boardCard(d)}).join("");
     }
     h+=emergencyBox();
@@ -5995,9 +6061,47 @@ function viewCourierHome(){
    menu ☰, da pílula e dos botões flutuantes — nada mais na tela.
    As coordenadas NÃO entram no HTML: o mapa lê a posição direto e
    se atualiza sem redesenhar a tela (sem piscada a cada GPS). */
+/* cadeado aberto = disponível; fechado = pausado */
+function lockIconSvg(open){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" '+
+    'stroke-linecap="round" aria-hidden="true">'+
+    (open?'<path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>':'<path d="M8 11V7a4 4 0 0 1 8 0v4"/>')+
+    '<rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor" stroke="none"/></svg>';
+}
+function holdCircleHtml(m){
+  var on=!!m.available;
+  return '<div class="hold-wrap">'+
+    '<button class="hold-circle'+(on?" on":"")+'" id="hold-available" aria-pressed="'+on+'" '+
+      'aria-label="'+(on?"Disponível, buscando pedidos. Segure para pausar"
+                        :"Pausado. Segure para ficar disponível")+'">'+
+      '<span class="fillc" aria-hidden="true"></span>'+
+      '<svg class="ring" viewBox="0 0 82 82" aria-hidden="true">'+
+      '<circle class="track" cx="41" cy="41" r="36"></circle>'+
+      '<circle class="prog" cx="41" cy="41" r="36"></circle></svg>'+
+      '<span class="hc-moto" aria-hidden="true">🛵</span>'+
+      '<span class="hc-lock" aria-hidden="true">'+lockIconSvg(on)+"</span></button>"+
+    '<span class="hold-label">'+(on?"Segure p/ pausar":"Segure p/ ficar<br>disponível")+"</span></div>";
+}
+/* puxador discreto da gaveta (pedidos aguardando decisão) */
+function gavetaTabHtml(){
+  var n=boardDeliveries().length;
+  return '<button class="cmap-gaveta'+(n?" has":"")+'" data-action="courier-board" '+
+    'aria-label="Gaveta: '+n+(n===1?" pedido aguardando":" pedidos aguardando")+
+    ' sua decisão. Toque para abrir">'+
+    '<span class="g-ic" aria-hidden="true">🗄️</span>'+
+    '<span class="g-n" aria-hidden="true">'+n+"</span>"+
+    '<span class="g-l" aria-hidden="true">Gaveta</span></button>';
+}
+/* sacola com o número de pedidos aceitos no trajeto */
+function bagFabHtml(cls){
+  var n=courierActive().length;
+  return '<button class="'+(cls||"cmap-fab")+'" data-action="courier-bag" '+
+    'aria-label="Sacola: '+n+(n===1?" pedido":" pedidos")+' no seu trajeto. Toque para ver a ordem das paradas">'+
+    '<span aria-hidden="true">🛍️</span>'+
+    '<span class="cmap-bag-badge'+(n?"":" zero")+'" aria-hidden="true">'+n+"</span></button>";
+}
 function courierMapHomeHtml(m){
   var today=earningsBetween(new Date().setHours(0,0,0,0));
-  var board=boardDeliveries();
   var alertsOff=pushPermission()!=="granted";
   var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
     "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
@@ -6011,29 +6115,23 @@ function courierMapHomeHtml(m){
       '<span class="e-v">'+esc(fmtBRL(today))+'</span></span><span class="e-chev">›</span></button>'+
     "</div>";
   if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
-  if(board.length)
-    h+='<button class="cmap-board" data-action="courier-board">🛵 '+board.length+
-       (board.length===1?" chamada aberta":" chamadas abertas")+" ›</button>";
-  h+='<div class="cmap-fabs">'+
+  h+=gavetaTabHtml();
+  h+='<div class="cmap-fabs">'+bagFabHtml()+
     '<button class="cmap-fab" data-action="courier-alerts" aria-label="Avisos neste celular">🔔'+
       (alertsOff?'<span class="cmap-dot"></span>':"")+"</button>"+
     '<button class="cmap-fab" data-action="courier-center" aria-label="Centralizar o mapa em mim">◎</button>'+
     '<button class="cmap-fab sos" data-action="courier-sos" aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
     "</div>";
-  h+='<div class="cmap-bottom"><div class="cmap-grab"></div>'+
+  /* faixa branca compacta: só o estado e o botão circular */
+  h+='<div class="cmap-bottom">'+
+    '<div class="cmap-state">'+
     (m.available
       ?'<div class="cmap-status"><span class="live-dot"></span>Buscando pedidos…</div>'+
-       '<div class="cmap-sub">Você está disponível e sua localização está com as lojas.'+
-       (S.homeMode&&m.homeBairro?" Rumo de casa: "+esc(m.homeBairro)+".":"")+"</div>"+
-       '<button class="hold-btn on" id="hold-available" aria-pressed="true" '+
-         'aria-label="Disponível, buscando pedidos. Segure para pausar">'+
-         '<span class="fill"></span><span>Segure para pausar</span></button>'
-      :'<div class="cmap-status">Pausado</div>'+
-       '<div class="cmap-sub">As lojas não te chamam enquanto você estiver pausado.</div>'+
-       '<button class="hold-btn" id="hold-available" aria-pressed="false" '+
-         'aria-label="Pausado. Toque para ficar disponível">'+
-         '<span class="fill"></span><span>Ficar disponível</span></button>')+
-    "</div>";
+       '<div class="cmap-sub">Disponível — sua localização está com as lojas.'+
+       (S.homeMode&&m.homeBairro?" 🏠 Rumo de casa: "+esc(m.homeBairro)+".":"")+"</div>"
+      :'<div class="cmap-status"><span class="live-dot off"></span>Pausado</div>'+
+       '<div class="cmap-sub">As lojas não te chamam enquanto pausado.</div>')+
+    "</div>"+holdCircleHtml(m)+"</div>";
   return h;
 }
 /* menu do entregador: tudo que saiu da tela do mapa mora aqui */
@@ -6056,6 +6154,18 @@ function openCourierMenu(){
        (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+fmtBRL(goal-today))+"</p>";
   }
   h+="</div>";
+  h+='<button class="profile-item" data-action="courier-board">'+
+     '<span class="avatar courier">🗄️</span>'+
+     '<span class="grow"><strong style="font-size:17px">Gaveta</strong><br>'+
+     '<span class="small">Pedidos aguardando você aceitar ou recusar</span></span>'+
+     (boardDeliveries().length?'<span class="chip red">'+boardDeliveries().length+"</span>":"")+
+     '<span style="font-size:22px;color:var(--muted)">›</span></button>'+
+     '<button class="profile-item" data-action="courier-bag">'+
+     '<span class="avatar courier">🛍️</span>'+
+     '<span class="grow"><strong style="font-size:17px">Sacola</strong><br>'+
+     '<span class="small">Pedidos aceitos e a ordem das paradas</span></span>'+
+     (courierActive().length?'<span class="chip green">'+courierActive().length+"</span>":"")+
+     '<span style="font-size:22px;color:var(--muted)">›</span></button>';
   var items=[["pedidos","🧾","Pedidos","Em andamento e histórico",tabBadge("pedidos")],
              ["financas","💰","Finanças","Ganhos, acerto e pagamentos",0],
              ["suporte","💬","Suporte","Falar com o Vapt-vupt",0],
@@ -6090,18 +6200,70 @@ function openCourierAlerts(){
     '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>',
     "courier-alerts",null);
 }
+/* GAVETA: pedidos que ainda não foram aceitos nem recusados —
+   inclusive os que tocaram e ele deixou passar. Recusou, sai da
+   gaveta dele; outro aceitou, some para todo mundo. */
 function openCourierBoard(){
   var m=me();var board=boardDeliveries();
-  var h="<h2>Chamadas abertas ("+board.length+")</h2>";
+  var h="<h2>🗄️ Gaveta ("+board.length+")</h2>"+
+    '<p class="small mb">Pedidos aguardando sua decisão. Aceite para entrar na sacola; '+
+    "recuse e ele sai da sua gaveta.</p>";
   if(m&&!m.available)
     h+='<div class="warnbox">Você está <strong>pausado</strong>: a tela de chamada não toca. '+
        "Fique disponível no mapa para receber chamadas novas.</div>";
+  if(courierActive().length)
+    h+='<div class="warnbox">Você já tem <strong>'+courierActive().length+
+       (courierActive().length===1?" pedido":" pedidos")+"</strong> na sacola — "+
+       "ao aceitar outro, o app recalcula a ordem das paradas para não perder tempo.</div>";
   if(!board.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:110px">'+
-       '<p class="muted">Nenhuma chamada agora. Quando uma loja chamar, a tela acende com som e voz.</p></div>';
+       '<p class="muted">Gaveta vazia. Quando uma loja chamar, a tela acende com som e voz — '+
+       "e o pedido fica aqui até você aceitar ou recusar.</p></div>";
   h+=board.map(function(d){return boardCard(d)}).join("");
   h+='<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
   openSheet(h,"courier-board",null);
+  updateTimerTexts();
+}
+/* SACOLA: pedidos aceitos, na ordem de paradas que o app decidiu */
+function openCourierBag(){
+  var active=courierActive();
+  var plan=planRoute(active);
+  var h="<h2>🛍️ Sacola ("+active.length+")</h2>";
+  if(!active.length){
+    h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:110px">'+
+       '<p class="muted">Sacola vazia. Quando você aceitar um pedido, ele aparece aqui — '+
+       "e o número na sacola do mapa acompanha quantos estão no seu trajeto.</p></div>";
+  }else{
+    if(plan.reason)h+='<div class="okbox mb">🧭 '+esc(plan.reason)+"</div>";
+    h+='<p class="small mb">Ordem das paradas calculada pelo app (distância pelas ruas, '+
+       "preparo na loja e prazos). Recalcula a cada aceite, coleta e entrega.</p>";
+    h+=plan.stops.map(function(s,i){
+      var d=s.d,enc=isEncomenda(d);
+      var title=s.kind==="pickup"?(enc?"Coletar encomenda":"Coletar na loja"):
+                s.kind==="return"?(enc?"Devolver a encomenda":"Devolver na loja"):
+                (enc?"Entregar a encomenda":"Entregar ao cliente");
+      var name=s.kind==="dropoff"
+        ?(d.status==="coletada"?(d.customerName||"Cliente"):"Bairro "+(d.bairro||"—"))
+        :(enc?(d.senderName||d.storeName):d.storeName);
+      var sub="Pedido #"+(d.orderNumber||"—")+" • "+fmtBRL(deliveryTotalCents(d));
+      if(s.kind==="pickup")
+        sub+=" • "+(d.readyAt?"✅ pronto para coleta"
+          :"preparo ~"+Math.max(0,Math.round((planReadyAt(d)-now())/60000))+" min");
+      if(s.kind==="dropoff"&&d.status!=="coletada")
+        sub+=" • endereço completo depois da coleta";
+      if(s.waitMin>=1)sub+=" • espera ~"+Math.round(s.waitMin)+" min no local";
+      return '<div class="plan-stop'+(i===0?" next":"")+'">'+
+        '<span class="p-n">'+(i+1)+"</span>"+
+        '<div class="grow"><div class="p-t">'+esc(s.icon+" "+title+" — "+name)+"</div>"+
+        '<div class="p-s">'+esc(sub)+(i===0?' • <strong style="color:var(--green)">próxima parada</strong>':"")+"</div></div>"+
+        '<div class="p-eta">'+(s.etaMin!=null?"~"+Math.max(1,Math.round(s.etaMin))+" min":"")+"</div></div>";
+    }).join("");
+    var totalFee=active.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+    h+='<div class="kv"><span class="k">Total da sacola</span><span class="v">'+
+       fmtBRL(totalFee)+"</span></div>";
+  }
+  h+='<button class="btn ghost big mt" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"courier-bag",null);
 }
 function openCourierSos(){
   openSheet("<h2>Ajuda rápida</h2>"+emergencyBox()+
@@ -6112,7 +6274,8 @@ function openCourierSos(){
    guardados fora do HTML para a atualização do GPS não redesenhar
    nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
 var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,
-    courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true;
+    courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true,
+    courierFollowTimer=null;
 function courierPos(){
   /* GPS deste aparelho manda (tempo real, sem esperar a nuvem);
      a posição salva no perfil é só reserva ao abrir o app */
@@ -6123,20 +6286,43 @@ function courierPos(){
 }
 function courierMarkerIcon(){
   var m=me();
-  var nav=typeof navIsActive==="function"&&navIsActive();
-  return L.divIcon({className:"",iconSize:[54,54],iconAnchor:[27,27],
+  return L.divIcon({className:"",iconSize:[56,56],iconAnchor:[28,28],
     html:'<div class="cmap-me'+(m&&m.available?" on":"")+'">'+
-      (nav?'<span class="me-arrow" aria-hidden="true">➤</span>'
-          :'<span class="me-moto" aria-hidden="true">🛵</span>')+"</div>"});
+      '<span class="me-dir" aria-hidden="true"></span>'+
+      '<span class="me-moto" aria-hidden="true">🛵</span></div>'});
 }
 function updateCourierHeading(){
-  var el=document.querySelector("#courier-map .me-arrow");
+  var el=document.querySelector("#courier-map .me-dir");
   if(!el)return;
-  if(courierHeading==null||isNaN(courierHeading)){
-    el.style.transform="rotate(-45deg)";return;
-  }
-  /* ➤ aponta para a direita (leste=90°); rumo do GPS é a partir do norte */
-  el.style.transform="rotate("+(courierHeading-90)+"deg)";
+  /* a setinha nasce apontando para o norte; rumo do GPS idem */
+  var deg=(courierHeading==null||isNaN(courierHeading))?0:courierHeading;
+  el.style.transform="rotate("+deg+"deg)";
+  el.style.opacity=(courierHeading==null||isNaN(courierHeading))?"0":"1";
+}
+/* a motinha fica fixa no centro da área visível e quem se move é o
+   mapa embaixo dela — ela nunca some da tela e ninguém precisa
+   centralizar na mão. O centro desconta a faixa de baixo. */
+function centerOnMoto(pos,animate,zoom){
+  if(!courierMap||!pos)return;
+  var z=zoom||courierMap.getZoom();
+  var bottomEl=document.querySelector(".cnav-bottom")||
+               document.querySelector(".cmap-bottom");
+  var offset=bottomEl?Math.min(90,bottomEl.offsetHeight/2):0;
+  var pt=courierMap.project([pos.lat,pos.lng],z);
+  var center=courierMap.unproject([pt.x,pt.y+offset],z);
+  if(animate)courierMap.panTo(center,{animate:true,duration:.6,easeLinearity:.5});
+  else courierMap.setView(center,z);
+}
+/* arrastar o mapa pausa o acompanhamento só por uns segundos:
+   depois a motinha volta sozinha para o centro (◎ volta na hora) */
+function scheduleFollowResume(ms){
+  if(courierFollowTimer)clearTimeout(courierFollowTimer);
+  courierFollowTimer=setTimeout(function(){
+    courierFollowTimer=null;
+    courierFollow=true;navUpdateFollowBtn();
+    var pos=courierPos();
+    if(pos)centerOnMoto(pos,true);
+  },ms||6000);
 }
 function initCourierMap(){
   var el=document.getElementById("courier-map");
@@ -6148,21 +6334,28 @@ function initCourierMap(){
   el._courierMapReady=true;
   navResetLayers();
   var pos=courierPos();
-  var center=courierMapCenter||pos||IMPERATRIZ_CENTER;
-  courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],courierMapZoom);
+  var center=pos||courierMapCenter||IMPERATRIZ_CENTER;
+  courierFollow=true;
+  courierMap=L.map(el,{zoomControl:false}).setView([center.lat,center.lng],
+    navIsActive()?16:courierMapZoom);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap",maxZoom:19}).addTo(courierMap);
-  if(pos)courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
-    .addTo(courierMap).bindPopup("Você está aqui");
+  if(pos){
+    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
+      .addTo(courierMap).bindPopup("Você está aqui");
+    centerOnMoto(pos,false);
+  }
   courierMap.on("dragstart",function(){
     courierFollow=false;navUpdateFollowBtn();
+    scheduleFollowResume(6000);
   });
   courierMap.on("moveend",function(){
     if(!courierMap)return;
     var c=courierMap.getCenter();
     courierMapCenter={lat:c.lat,lng:c.lng};courierMapZoom=courierMap.getZoom();
   });
-  setTimeout(function(){if(courierMap)courierMap.invalidateSize()},80);
+  setTimeout(function(){if(courierMap){courierMap.invalidateSize();
+    var p=courierPos();if(p&&courierFollow)centerOnMoto(p,false)}},80);
   updateCourierHeading();
   navSyncMap();
 }
@@ -6175,33 +6368,30 @@ function updateCourierMapMarker(){
     courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
       .addTo(courierMap).bindPopup("Você está aqui");
     updateCourierHeading();
-    if(courierFollow)courierMap.panTo([pos.lat,pos.lng]);
+    if(courierFollow)centerOnMoto(pos,true);
     navOnGpsMove(pos,true);
     return;
   }
   var cur=courierMarker.getLatLng();
   var movedKm=haversineKm({lat:cur.lat,lng:cur.lng},pos)||0;
-  if(movedKm<0.004)return; /* parado: nada mexe, nada pisca */
+  if(movedKm<0.002)return; /* parado: nada mexe, nada pisca */
   courierMarker.setLatLng([pos.lat,pos.lng]);
-  if(courierFollow&&movedKm>=0.02){
-    if(navIsActive()&&courierMap.getZoom()<15)
-      courierMap.setView([pos.lat,pos.lng],16);
-    else courierMap.panTo([pos.lat,pos.lng]);
-  }
+  if(courierFollow)centerOnMoto(pos,true,
+    navIsActive()&&courierMap.getZoom()<15?16:undefined);
   navOnGpsMove(pos,false);
 }
 function centerCourierMap(){
+  if(courierFollowTimer){clearTimeout(courierFollowTimer);courierFollowTimer=null}
   courierFollow=true;navUpdateFollowBtn();
   var pos=courierPos();
   if(pos&&courierMap){
-    courierMap.setView([pos.lat,pos.lng],
-      Math.max(courierMap.getZoom(),navIsActive()?16:15));
+    centerOnMoto(pos,true,Math.max(courierMap.getZoom(),navIsActive()?16:15));
     navOnGpsMove(pos,true);return;
   }
   useMyLocation(function(p){
     courierLocalPos=p;courierLocalAt=now();
     if(courierMap){
-      courierMap.setView([p.lat,p.lng],navIsActive()?16:15);
+      centerOnMoto(p,true,navIsActive()?16:15);
       updateCourierMapMarker();
     }
   });
@@ -6255,26 +6445,255 @@ function navDestination(d){
     query:[d.storeAddress,"Imperatriz MA"].filter(Boolean).join(", "),
     pinLabel:enc?"Coleta":"Loja"};
 }
-/* próxima parada: quem já coletou entrega primeiro; entre paradas do
-   mesmo tipo, a mais perto do motoboy (com folga para não trocar de
-   destino a cada esquina). As demais paradas ficam como pinos. */
+/* ================= rota inteligente com vários pedidos =================
+   O app decide o trajeto, não o motoboy. É o problema clássico de
+   coleta-e-entrega (pickup & delivery): cada pedido gera uma parada
+   de coleta e uma de entrega, coleta sempre antes da entrega do
+   mesmo pedido. Como a sacola tem poucas paradas, a solução viável
+   é busca exata com poda (todas as ordens válidas) sobre tempos de
+   rua reais do OSRM (serviço table, uma chamada para todos os
+   pontos); sem internet/GPS, cai para distância em linha reta com
+   fator de rua. Custo de uma ordem, em minutos:
+     tempo total do trajeto
+   + demora de cada entrega (peso maior se já está na sacola: comida
+     esfriando manda entregar antes de coletar longe)
+   + multa por passar do prazo/preparo.
+   A espera na loja entra na conta: chegar antes do preparo acabar
+   custa o tempo parado, então às vezes entregar primeiro e coletar
+   depois ganha — e vice-versa, coletar no caminho economiza a volta.
+   Recalcula a cada aceite, coleta e entrega; troca de próxima parada
+   só por ganho de verdade (>= 2 min), para não ficar mudando de ideia
+   a cada esquina. Se a ordem mudar, avisa sem travar a navegação. */
+var PLANRT={order:[],sig:"",matrix:null,fetching:false,lastFetchAt:0,announcedSig:""};
+function planReadyAt(d){
+  if(d.readyAt)return d.readyAt;
+  return (d.createdAt||now())+(d.prepMinutes||0)*60000;
+}
+function planStops(active){
+  var stops=[];
+  active.forEach(function(d){
+    var enc=isEncomenda(d);
+    if(d.status==="aceita"){
+      stops.push({key:d.id+":pickup",d:d,kind:"pickup",icon:enc?"📦":"🏪",
+        point:d.storeLat!=null?{lat:Number(d.storeLat),lng:Number(d.storeLng)}:null,
+        readyAt:planReadyAt(d),serviceMin:2});
+      stops.push({key:d.id+":dropoff",d:d,kind:"dropoff",icon:enc?"📦":"🏠",
+        point:d.lat!=null?{lat:Number(d.lat),lng:Number(d.lng)}:null,
+        after:d.id+":pickup",serviceMin:2});
+    }else if(d.status==="coletada"){
+      stops.push({key:d.id+":dropoff",d:d,kind:"dropoff",icon:enc?"📦":"🏠",
+        point:d.lat!=null?{lat:Number(d.lat),lng:Number(d.lng)}:null,
+        serviceMin:2,carrying:true});
+    }else if(d.status==="devolucao"){
+      stops.push({key:d.id+":return",d:d,kind:"return",icon:enc?"📦":"🏪",
+        point:d.storeLat!=null?{lat:Number(d.storeLat),lng:Number(d.storeLng)}:null,
+        serviceMin:2,carrying:true});
+    }
+  });
+  return stops;
+}
+function planSpeedKmh(){var m=me();return (m&&m.vehicle==="bike")?15:25}
+function planEstimateMatrix(nodes){
+  return nodes.map(function(a){
+    return nodes.map(function(b){
+      if(a===b)return 0;
+      if(!a||!b)return 10; /* sem ponto: chute neutro, não trava o plano */
+      var km=(haversineKm(a,b)||0)*1.3;
+      return Math.max(1,km/planSpeedKmh()*60);
+    });
+  });
+}
+function planTravelMatrix(pos,stops){
+  var nodes=[pos].concat(stops.map(function(s){return s.point}));
+  var key=stops.map(function(s){return s.key}).join("|")+"@"+
+    (pos?pos.lat.toFixed(3)+","+pos.lng.toFixed(3):"sem-gps");
+  if(PLANRT.matrix&&PLANRT.matrix.key===key)return PLANRT.matrix.travel;
+  /* tempos de rua reais (OSRM table): uma chamada, todos os pares.
+     Enquanto não chega, o plano usa a estimativa — nunca espera. */
+  if(pos&&stops.every(function(s){return s.point})&&!PLANRT.fetching&&
+     now()-PLANRT.lastFetchAt>20000){
+    PLANRT.fetching=true;PLANRT.lastFetchAt=now();
+    var coords=nodes.map(function(p){return p.lng+","+p.lat}).join(";");
+    var ctrl=(window.AbortController)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},7000);
+    fetch("https://router.project-osrm.org/table/v1/driving/"+coords+
+      "?annotations=duration",ctrl?{signal:ctrl.signal}:undefined)
+    .then(function(r){if(!r.ok)throw new Error("osrm-table");return r.json()})
+    .then(function(j){
+      clearTimeout(timer);PLANRT.fetching=false;
+      if(!j||!j.durations)return;
+      var est=planEstimateMatrix(nodes);
+      var travel=j.durations.map(function(row,i){
+        return row.map(function(sec,j2){
+          return (sec==null||isNaN(sec))?est[i][j2]:Math.max(0.5,sec/60);
+        });
+      });
+      var sigBefore=PLANRT.sig;
+      PLANRT.matrix={key:key,travel:travel};
+      planRoute(courierActive());
+      if(PLANRT.sig!==sigBefore&&me()&&me().role==="courier")render();
+    })
+    .catch(function(){clearTimeout(timer);PLANRT.fetching=false});
+  }
+  return planEstimateMatrix(nodes);
+}
+function planStopTarget(s){
+  var dl=deadlineFor(s.d);
+  if(s.kind==="pickup"||s.d.status==="coletada"||s.kind==="return")
+    return dl||0;
+  return (s.d.createdAt||now())+75*60000; /* entrega ainda não coletada */
+}
+function planOptimize(stops,travel,forceFirstKey){
+  var n=stops.length,t0=now();
+  var best=null;
+  function simulate(order){
+    var time=0,cost=0,node=0,arrivals={};
+    for(var i=0;i<order.length;i++){
+      var s=order[i],idx=stops.indexOf(s)+1;
+      var arrival=time+travel[node][idx];
+      var wait=s.readyAt?Math.max(0,(s.readyAt-t0)/60000-arrival):0;
+      if(s.kind==="dropoff"||s.kind==="return")
+        cost+=arrival*(s.carrying?0.5:0.25);
+      var target=planStopTarget(s);
+      if(target){
+        var late=(t0+arrival*60000-target)/60000;
+        if(late>0)cost+=late*1.5;
+      }
+      arrivals[s.key]={etaMin:arrival,waitMin:wait};
+      time=arrival+wait+(s.serviceMin||2);
+      node=idx;
+    }
+    return {order:order,cost:cost+time,totalMin:time,arrivals:arrivals};
+  }
+  if(n>10){ /* sacola improvável: vizinho mais próximo pelo custo */
+    var left=stops.slice(),order=[],done={};
+    while(left.length){
+      var eligible=left.filter(function(s){return !s.after||done[s.after]});
+      if(forceFirstKey&&!order.length)
+        eligible=eligible.filter(function(s){return s.key===forceFirstKey});
+      eligible.sort(function(a,b){
+        return simulate(order.concat([a])).cost-simulate(order.concat([b])).cost});
+      var pick=eligible[0];order.push(pick);done[pick.key]=true;
+      left.splice(left.indexOf(pick),1);
+    }
+    return simulate(order);
+  }
+  /* busca exata com poda: todas as ordens válidas (coleta antes da
+     entrega do mesmo pedido), cortando ramo que já perdeu */
+  var visited={},current=[];
+  function dfs(node,time,cost){
+    if(current.length===n){
+      var total=cost+time;
+      if(!best||total<best.cost)best=simulate(current.slice());
+      return;
+    }
+    if(best&&cost+time>=best.cost)return;
+    for(var i=0;i<n;i++){
+      var s=stops[i];
+      if(visited[s.key])continue;
+      if(s.after&&!visited[s.after])continue;
+      if(forceFirstKey&&current.length===0&&s.key!==forceFirstKey)continue;
+      var arrival=time+travel[node][i+1];
+      var wait=s.readyAt?Math.max(0,(s.readyAt-t0)/60000-arrival):0;
+      var add=0;
+      if(s.kind==="dropoff"||s.kind==="return")
+        add+=arrival*(s.carrying?0.5:0.25);
+      var target=planStopTarget(s);
+      if(target){
+        var late=(t0+arrival*60000-target)/60000;
+        if(late>0)add+=late*1.5;
+      }
+      visited[s.key]=true;current.push(s);
+      dfs(i+1,arrival+wait+(s.serviceMin||2),cost+add);
+      current.pop();visited[s.key]=false;
+    }
+  }
+  dfs(0,0,0);
+  return best;
+}
+function planStopName(s){
+  return isEncomenda(s.d)?(s.d.senderName||s.d.storeName):s.d.storeName;
+}
+function planReason(stops,travel,best){
+  if(stops.length<2)return "";
+  var first=best.order[0];
+  var carryingDrop=stops.filter(function(s){return s.carrying&&s.kind==="dropoff"});
+  var pendingPickup=stops.filter(function(s){return s.kind==="pickup"});
+  if(first.kind==="pickup"&&carryingDrop.length){
+    var alt=planOptimize(stops,travel,carryingDrop[0].key);
+    var save=alt?Math.round(alt.totalMin-best.totalMin):0;
+    return save>=2
+      ?"Coletar em "+planStopName(first)+" antes de entregar: fica no caminho e economiza ~"+save+" min no trajeto todo."
+      :"Coletar em "+planStopName(first)+" primeiro: é a parada mais perto agora, sem atrasar a entrega da sacola.";
+  }
+  if((first.kind==="dropoff"||first.kind==="return")&&pendingPickup.length){
+    var pk=pendingPickup[0];
+    var wait=Math.round((planReadyAt(pk.d)-now())/60000);
+    if(!pk.d.readyAt&&wait>=3)
+      return "Entregar primeiro: "+planStopName(pk)+" ainda está no preparo (~"+wait+" min) — nada de esperar à toa.";
+    var alt2=planOptimize(stops,travel,pk.key);
+    var save2=alt2?Math.round(alt2.totalMin-best.totalMin):0;
+    return save2>=2
+      ?"Entregar primeiro economiza ~"+save2+" min e o pedido não esfria na sacola."
+      :"Entregar primeiro: é o caminho mais curto agora.";
+  }
+  if(first.kind==="pickup"&&pendingPickup.length>1)
+    return first.d.readyAt
+      ?"Coletar em "+planStopName(first)+" primeiro: já está pronto."
+      :"Coletar em "+planStopName(first)+" primeiro: preparo e distância mandam nessa ordem.";
+  return "Ordem calculada para terminar tudo no menor tempo.";
+}
+function planRoute(active){
+  var stops=planStops(active);
+  if(!stops.length){PLANRT.order=[];PLANRT.sig="";
+    return {stops:[],reason:"",cost:0,totalMin:0,sig:""}}
+  var travel=planTravelMatrix(courierPos(),stops);
+  var best=planOptimize(stops,travel,null);
+  /* estabilidade: a próxima parada anterior continua pendente?
+     Só troca por ganho de verdade; senão mantém a ordem anunciada. */
+  var prevPending=PLANRT.order.filter(function(k){
+    return stops.some(function(s){return s.key===k})});
+  var reordered=false;
+  if(prevPending.length&&best.order[0].key!==prevPending[0]){
+    var forced=planOptimize(stops,travel,prevPending[0]);
+    if(forced&&forced.cost-best.cost<2)best=forced;
+    else reordered=true;
+  }
+  var reason=planReason(stops,travel,best);
+  best.order.forEach(function(s){
+    var a=best.arrivals[s.key]||{};
+    s.etaMin=a.etaMin;s.waitMin=a.waitMin||0;
+  });
+  var sig=best.order.map(function(s){return s.key}).join(">")+"|"+reason;
+  PLANRT.order=best.order.map(function(s){return s.key});
+  PLANRT.sig=sig;
+  if(reordered&&PLANRT.announcedSig!==sig&&active.length>1){
+    PLANRT.announcedSig=sig;
+    var f=best.order[0];
+    var what=f.kind==="pickup"?"coletar em "+planStopName(f)
+      :f.kind==="return"?"devolver em "+planStopName(f)
+      :"entregar no bairro "+(f.d.bairro||"—");
+    toast("🧭 Rota recalculada: próxima parada é "+what+". "+reason,7000);
+    if(typeof navShowStatus==="function")
+      navShowStatus("🧭 Rota recalculada: "+reason);
+  }
+  return {stops:best.order,reason:reason,cost:best.cost,
+    totalMin:best.totalMin,sig:sig};
+}
+/* pedidos da sacola na ordem em que o app vai passar por eles */
+function orderedActive(active){
+  var plan=planRoute(active),seen={},out=[];
+  plan.stops.forEach(function(s){
+    if(!seen[s.d.id]){seen[s.d.id]=true;out.push(s.d)}});
+  active.forEach(function(d){if(!seen[d.id])out.push(d)});
+  return out;
+}
+/* próxima parada: a primeira da rota inteligente. As demais paradas
+   ficam como pinos no mapa e listadas na sacola. */
 function navNextStop(active){
   if(!active.length)return null;
-  var carrying=active.filter(function(d){
-    return d.status==="coletada"||d.status==="devolucao"});
-  var pool=carrying.length?carrying:active;
-  var pos=courierPos();
-  if(pool.length<2||!pos)return pool[0];
-  var scored=pool.map(function(d){
-    var dest=navDestination(d);
-    return {d:d,km:dest.point?haversineKm(pos,dest.point):null};
-  });
-  if(scored.some(function(x){return x.km==null}))return pool[0];
-  scored.sort(function(a,b){return a.km-b.km});
-  var current=scored.filter(function(x){return x.d.id===NAVRT.deliveryId})[0];
-  if(current&&scored[0].d.id!==current.d.id&&scored[0].km>current.km*0.6)
-    return current.d;
-  return scored[0].d;
+  var plan=planRoute(active);
+  return plan.stops.length?plan.stops[0].d:active[0];
 }
 function navMapsUrl(dest){
   /* só o destino no link: o Google Maps usa a posição atual como
@@ -6324,7 +6743,8 @@ function openCourierNavMore(id){
   openSheet(h,"courier-nav-more",null);
 }
 function courierNavHtml(active){
-  var d=navNextStop(active);
+  var plan=planRoute(active);
+  var d=plan.stops.length?plan.stops[0].d:active[0];
   NAVRT.deliveryId=d.id;
   var enc=isEncomenda(d);
   var dest=navDestination(d);
@@ -6347,12 +6767,13 @@ function courierNavHtml(active){
       '<span class="dist" id="nav-dist">—</span>'+
       '<span class="time" id="nav-time">calculando…</span>'+
       (dl?'<span class="prazo">prazo <span class="countdown" data-countdown-to="'+dl+'">--:--</span></span>':"")+
-      "</div></div></div>";
+      "</div>"+
+      (active.length>1&&plan.reason
+        ?'<div class="cnav-reason">🧭 '+esc(plan.reason)+"</div>":"")+
+      "</div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
-  if(active.length>1)
-    h+='<button class="cnav-queue" data-action="courier-nav-exit">＋'+(active.length-1)+
-       (active.length===2?" parada na fila":" paradas na fila")+" ›</button>";
-  h+='<div class="cnav-fabs">'+
+  h+=gavetaTabHtml();
+  h+='<div class="cnav-fabs">'+bagFabHtml("cnav-fab")+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
       'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
@@ -6775,11 +7196,12 @@ function navSyncMap(){
   var dest=navDestination(d);
   var key=d.id+":"+d.status;
   if(NAVRT.deliveryId!==d.id||NAVRT.routeKey!==key){
-    /* destino ou etapa mudou: trajeto novo, enquadrando tudo uma vez;
-       depois o mapa segue o motoboy conforme ele anda */
+    /* destino ou etapa mudou: trajeto novo, com a motinha de volta
+       ao centro — o mapa é que se move embaixo dela */
     NAVRT.deliveryId=d.id;NAVRT.route=null;NAVRT.fallback=false;
-    NAVRT.routeKey="";NAVRT.pinKey="";NAVRT.fitPending=true;
+    NAVRT.routeKey="";NAVRT.pinKey="";NAVRT.fitPending=false;
     NAVRT.lastEtaText="";courierFollow=true;navUpdateFollowBtn();
+    var p0=courierPos();if(p0)centerOnMoto(p0,true,16);
     fetchNavRoute(2);
   }else if(!NAVRT.route&&!NAVRT.fetching&&
            now()-NAVRT.lastFetchAt>30000){
@@ -6820,6 +7242,10 @@ function boardCard(d){
   var m=me();
   var enc=isEncomenda(d);
   var home=S.homeMode&&m.homeBairro&&(d.bairro||"").toLowerCase()===m.homeBairro.toLowerCase();
+  var pos=courierPos();
+  var toStoreKm=(pos&&d.storeLat!=null)
+    ?haversineKm(pos,{lat:Number(d.storeLat),lng:Number(d.storeLng)})*1.3:null;
+  var waitingMin=Math.floor((now()-(d.createdAt||now()))/60000);
   return '<div class="card" style="'+(home?"border:2px solid var(--green)":"")+'">'+
     '<div class="row"><strong class="grow" style="font-size:17px">'+
     (enc?"📦 Encomenda: "+esc(d.items||"documento/objeto"):esc(d.storeName))+"</strong>"+
@@ -6834,6 +7260,12 @@ function boardCard(d){
        (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+
        "<br><span class='hint'>Nome, endereço completo e telefone do cliente aparecem depois que você coletar o pedido.</span></div>")+
     '<div class="row wrap" style="margin:9px 0">'+
+    '<span class="chip'+(waitingMin>=S.settings.bonusAfterMinutes?" red":"")+
+      '">⏳ esperando há <span data-elapsed-from="'+(d.createdAt||now())+'">'+
+      elapsedText(d.createdAt||now())+"</span></span>"+
+    (toStoreKm!=null?'<span class="chip">🛵 '+toStoreKm.toFixed(1).replace(".",",")+
+      " km até a coleta</span>":"")+
+    (!enc?'<span class="chip">Preparo: '+(d.prepMinutes||0)+" min</span>":"")+
     (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
     '<span class="chip">'+esc(payerLabel(d))+"</span>"+
     (!enc&&d.payMethod!=="pix"&&d.chargeCents?'<span class="chip amber">💵 Cliente paga em dinheiro</span>':"")+
@@ -6841,6 +7273,7 @@ function boardCard(d){
     (home?'<span class="chip green">🏠 Rumo de casa</span>':"")+
     (d.targetCourierId===m.id?'<span class="chip red">Chamada direta para você</span>':"")+"</div>"+
     '<div class="btn-row"><button class="btn ghost" data-action="map-delivery" data-id="'+d.id+'">Ver no mapa</button>'+
+    '<button class="btn ghost" data-action="decline-delivery" data-id="'+d.id+'">Recusar</button>'+
     '<button class="btn green" data-action="accept-delivery" data-id="'+d.id+'">Aceitar</button></div></div>';
 }
 function emergencyBox(){
@@ -7136,7 +7569,7 @@ function expireCall(){
   var d=S.callId?deliveryById(S.callId):null;
   if(d){S.callDeclined[d.id]=true;S.bonusSeen[d.id]=d.bonusCents||0} /* expirou nesta sessão; ao ficar disponível de novo, toca outra vez */
   S.callId=null;stopRinging();renderCallOverlay();render();
-  toast("Tempo esgotado: a chamada voltou para o quadro.");
+  toast("Tempo esgotado: o pedido ficou na sua gaveta 🗄️ — aceite quando quiser.");
 }
 
 /* ================= localização em tempo real + tela acesa ================= */
@@ -7208,7 +7641,7 @@ function viewPedidos(){
     '<button class="'+(S.pedidosFilter==="todos"?"on":"")+'" data-action="pedidos-filter" data-f="todos">Histórico</button></div>';
   if(m.role==="courier"){
     var board=boardDeliveries();
-    if(board.length)h+="<h2>Chamadas abertas</h2>"+board.map(boardCard).join("");
+    if(board.length)h+="<h2>🗄️ Na gaveta</h2>"+board.map(boardCard).join("");
   }
   if(!list.length)h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:110px">'+
     '<p class="muted">'+(S.pedidosFilter==="ativos"?"Nenhuma entrega em andamento agora.":"Nada por aqui ainda.")+"</p></div>";
@@ -9270,6 +9703,7 @@ async function doActionInner(action,el){
       case "courier-menu": openCourierMenu();break;
       case "courier-alerts": openCourierAlerts();break;
       case "courier-board": openCourierBoard();break;
+      case "courier-bag": openCourierBag();break;
       case "courier-sos": openCourierSos();break;
       case "courier-center": centerCourierMap();break;
       case "courier-nav-enter":
@@ -9277,7 +9711,10 @@ async function doActionInner(action,el){
       case "courier-nav-exit":
         S.courierNav=false;render();scrollMainTop();break;
       case "courier-nav-fit":
-        courierFollow=false;navUpdateFollowBtn();navFitRoute();break;
+        /* ver o trajeto inteiro é uma espiada: em 8s a motinha
+           volta sozinha para o centro */
+        courierFollow=false;navUpdateFollowBtn();navFitRoute();
+        scheduleFollowResume(8000);break;
       case "courier-nav-more": openCourierNavMore(id);break;
       case "courier-nav":
         closeSheet();S.tab=el.getAttribute("data-tab");render();scrollMainTop();break;
@@ -9484,7 +9921,11 @@ async function doActionInner(action,el){
         S.callId=null;stopRinging();closeSheet();S.tab="inicio";
         S.courierNav=true; /* aceitou: navegação em tela cheia */
         render();updateWakeLock();startLocationWatch();
-        toast(isEncomenda(d)
+        var bagNow=courierActive();
+        if(bagNow.length>1){
+          var planNow=planRoute(bagNow);
+          toast("🛍️ Sacola com "+bagNow.length+" pedidos. 🧭 "+planNow.reason,7000);
+        }else toast(isEncomenda(d)
           ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, toque em Cheguei na coleta para ver o código."
           :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, toque em Cheguei na loja para ver o código de coleta.",5600);
         break}
@@ -9497,7 +9938,11 @@ async function doActionInner(action,el){
           function(x){var arr=(x.declinedBy||[]).slice();
             if(arr.indexOf(m.id)<0)arr.push(m.id);
             return {declinedBy:arr}});
-        render();break}
+        render();
+        /* recusou de dentro da gaveta: ela se atualiza sem fechar */
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="courier-board")openCourierBoard();
+        toast("Recusado — saiu da sua gaveta.",2600);
+        break}
       case "call-listen": {var dl=deliveryById(id);if(dl){voiceRepeated=true;speakCall(dl)}break}
       case "call-mute": stopRinging();toast("Som silenciado nesta chamada.");break;
       case "arrived-store": {
@@ -9609,7 +10054,7 @@ async function doActionInner(action,el){
         await dbUpdate("deliveries",id,{status:"devolvida",deliveredAt:now()});
         render();updateWakeLock();toast("Devolução concluída. Ida e volta pagas!");break;
       case "release-delivery":
-        if(await confirmBox("Desistir desta corrida? Ela volta para o quadro aberto.")){
+        if(await confirmBox("Desistir desta corrida? Ela volta para a gaveta dos entregadores.")){
           await dbUpdate("deliveries",id,{status:"aguardando",courierId:null,courierName:"",acceptedAt:0,arrivedStoreAt:0});
           render();updateWakeLock();
         }break;
@@ -10317,36 +10762,41 @@ function bindSlides(root){
 }
 function bindHold(){
   var btn=document.getElementById("hold-available");if(!btn||btn._bound)return;btn._bound=true;
-  var fill=btn.querySelector(".fill");var t0=0,raf=null;
+  var t0=0,raf=null,firedAt=0;
+  function setP(p){btn.style.setProperty("--p",String(p))}
   function step(){
     var p=Math.min(1,(now()-t0)/900);
-    fill.style.width=(p*100)+"%";
-    if(p>=1){cancel();toggleAvailable();return}
+    setP(p);
+    if(p>=1){cancel();firedAt=now();
+      if(navigator.vibrate)navigator.vibrate(60);
+      toggleAvailable();return}
     raf=requestAnimationFrame(step);
   }
-  function cancel(){if(raf)cancelAnimationFrame(raf);raf=null;fill.style.width="0"}
-  /* toque para ficar disponível (fácil de luva); segurar para pausar
-     (não pausa sem querer com a moto andando) */
+  function cancel(){if(raf)cancelAnimationFrame(raf);raf=null;setP(0)}
+  function start(){if(!raf){t0=now();step()}}
+  /* botão circular com cadeado: segurar enche o anel e só então
+     troca o estado — nos dois sentidos. Toque curto não troca,
+     para não pausar (nem ficar disponível) sem querer na moto. */
   function isOn(){return btn.getAttribute("aria-pressed")==="true"}
   btn.addEventListener("touchstart",function(e){
-    if(!isOn())return;e.preventDefault();t0=now();step()},{passive:false});
+    e.preventDefault();start()},{passive:false});
   btn.addEventListener("touchend",cancel);
-  btn.addEventListener("mousedown",function(){if(isOn()){t0=now();step()}});
+  btn.addEventListener("touchcancel",cancel);
+  btn.addEventListener("mousedown",start);
   btn.addEventListener("mouseup",cancel);
   btn.addEventListener("mouseleave",cancel);
   btn.addEventListener("keydown",function(e){
     if(e.key!=="Enter"&&e.key!==" ")return;
-    e.preventDefault();
-    if(!isOn()){if(!e.repeat)toggleAvailable();return}
-    if(!raf){t0=now();step()}
+    e.preventDefault();start();
   });
   btn.addEventListener("keyup",function(e){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();cancel()}
   });
   btn.addEventListener("click",function(e){
     e.preventDefault();
-    if(!isOn())toggleAvailable();
-    else toast("Segure o botão para pausar.",2200);
+    if(now()-firedAt<700)return; /* clique que sobra do segurar */
+    toast(isOn()?"Segure o botão redondo para pausar 🔒"
+                :"Segure o botão redondo para ficar disponível 🔓",2600);
   });
 }
 async function toggleAvailable(){
