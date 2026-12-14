@@ -610,6 +610,17 @@ html[data-theme="dark"] .cs-bonus{background:#3A2E08;border-color:#8A6D00}
 html[data-theme="dark"] .cs-bonus .b-v{color:#FFD94D}
 html[data-theme="dark"] .cs-bonus .b-d{color:#E8D9A8}
 html[data-theme="dark"] .cs-shortcut.on{background:#12301F;color:#8FE3B4}
+/* aviso em destaque quando o administrador libera um bônus: aparece
+   na tela do entregador até ele tocar em Entendi (uma vez por bônus) */
+.bonus-alert{background:#FFF6D6;border:2px solid #E8C93C;border-radius:18px;
+  padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(122,82,0,.22)}
+.bonus-alert .ba-t{font-size:21px;font-weight:900;color:#7A5200;line-height:1.2}
+.bonus-alert .ba-d{font-weight:650;color:#6B5510;margin:3px 0 10px;line-height:1.45}
+.bonus-alert-map{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));
+  left:14px;right:14px;z-index:21;margin-bottom:0}
+html[data-theme="dark"] .bonus-alert{background:#3A2E08;border-color:#8A6D00}
+html[data-theme="dark"] .bonus-alert .ba-t{color:#FFD94D}
+html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cmap-state{flex:1;min-width:0}
 .cmap-status{font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.12;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1424,15 +1435,41 @@ function platformBonusCentsOf(d){
 function platformPaidCentsOf(d){
   return Math.min(deliveryTotalCents(d),promoCentsOf(d)+platformBonusCentsOf(d));
 }
+/* Fim escolhido só pela data cai à meia-noite (00:00) no seletor do
+   celular: "termina em 14/12" quer dizer valer o dia 14 inteiro, até
+   23:59 — nunca já nascer vencido na manhã do próprio dia. Vale na
+   leitura também, para configuração já salva desse jeito aparecer. */
+function bonusEndNormalized(ts){
+  if(!ts)return 0;
+  var d=new Date(ts);
+  if(d.getHours()===0&&d.getMinutes()===0&&d.getSeconds()===0)
+    return new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59,999).getTime();
+  return ts;
+}
 function activeBonusState(ts){
   var s=S.settings||{},cents=Math.min(BONUS_MAX_CENTS,Math.max(0,s.activeBonusCents||0));
   ts=ts||now();
   if(!cents)return {state:"none",cents:0};
-  if(s.activeBonusStartAt&&ts<s.activeBonusStartAt)
-    return {state:"scheduled",cents:cents,startAt:s.activeBonusStartAt,endAt:s.activeBonusEndAt||0,desc:s.activeBonusDesc||""};
-  if(s.activeBonusEndAt&&ts>s.activeBonusEndAt)
-    return {state:"ended",cents:cents,startAt:s.activeBonusStartAt||0,endAt:s.activeBonusEndAt,desc:s.activeBonusDesc||""};
-  return {state:"active",cents:cents,startAt:s.activeBonusStartAt||0,endAt:s.activeBonusEndAt||0,desc:s.activeBonusDesc||""};
+  var startAt=s.activeBonusStartAt||0,endAt=bonusEndNormalized(s.activeBonusEndAt||0);
+  if(startAt&&ts<startAt)
+    return {state:"scheduled",cents:cents,startAt:startAt,endAt:endAt,desc:s.activeBonusDesc||""};
+  if(endAt&&ts>endAt)
+    return {state:"ended",cents:cents,startAt:startAt,endAt:endAt,desc:s.activeBonusDesc||""};
+  return {state:"active",cents:cents,startAt:startAt,endAt:endAt,desc:s.activeBonusDesc||""};
+}
+/* chave de um bônus (valor+janela+descrição): identifica o aviso no
+   mural, o banner do entregador e a deduplicação do push */
+function bonusKeyOf(cents,startAt,endAt,desc){
+  return [cents||0,startAt||0,bonusEndNormalized(endAt||0),desc||""].join("|");
+}
+function bonusNoticeText(b){
+  return (b.state==="scheduled"
+      ?"Vai rolar bônus: começa em "+fmtDate(b.startAt)+". "
+      :"Vai rolar bônus agora! ")+
+    "+"+fmtBRL(b.cents)+" por entrega. "+bonusWindowText(b)+
+    (b.desc?" "+b.desc+".":"")+
+    " Entra sozinho no seu ganho em cada corrida de loja ou pedido do app "+
+    "neste período — quem paga é a plataforma, no acerto.";
 }
 function currentPlatformBonusCents(){
   var b=activeBonusState();return b.state==="active"?b.cents:0;
@@ -3549,6 +3586,7 @@ function onDataChanged(){
   validateSession();
   pruneCart(true);
   checkIncomingCall();
+  checkBonusAlert();
   syncPaymentAlerts(checkNewCustomerOrders());
   checkAcceptedDeliveries();
   if(isTyping()&&!S.callId){updateBadges();return}
@@ -4831,6 +4869,7 @@ function viewApp(){
         :topbar(m.name+" • Entregador"))+
         '<main'+(m.role==="store"?' class="store-main"':"")+">";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
   else if(S.tab==="pedidos")h+=viewPedidos();
   else if(S.tab==="financas")h+=m.role==="store"?viewStoreFinance():viewCourierFinance();
@@ -8506,6 +8545,51 @@ function markNoticesRead(){
   if(handle)handle.setAttribute("aria-label",
     "Arraste para cima ou toque para ver bônus vigente, avisos do administrador, resumo do dia e atalhos");
 }
+/* aviso em destaque do bônus liberado: banner na tela do entregador
+   (mapa e demais abas) até tocar em Entendi — uma vez por bônus e
+   por estado (programado avisa de novo quando começa a valer).
+   Som/vibração discretos, uma vez, e nunca por cima da chamada de
+   corrida: se a chamada estiver tocando, o aviso espera ela acabar. */
+var bonusAlertSounded={};
+function bonusAlertKey(m,b){
+  return m?("vv_bonus_seen_"+m.id+"_"+b.state+"_"+bonusKeyOf(b.cents,b.startAt,b.endAt,b.desc)):"";
+}
+function bonusAlertPending(m){
+  if(!m||m.role!=="courier")return null;
+  var b=activeBonusState();
+  if(b.state!=="active"&&b.state!=="scheduled")return null;
+  if(lsGet(bonusAlertKey(m,b),false))return null;
+  return b;
+}
+function bonusAlertBannerHtml(m,mapMode){
+  var b=bonusAlertPending(m);
+  if(!b)return "";
+  return '<div class="bonus-alert'+(mapMode?" bonus-alert-map":"")+'" role="alert">'+
+    '<div class="ba-t">⭐ '+(b.state==="scheduled"?"Bônus programado":"Bônus liberado")+
+    ": +"+fmtBRL(b.cents)+" por entrega</div>"+
+    '<div class="ba-d">'+esc(bonusNoticeText(b))+"</div>"+
+    '<button class="btn amber big" data-action="bonus-alert-dismiss">Entendi, obrigado!</button></div>';
+}
+function checkBonusAlert(){
+  var m=me();
+  if(!m||S.authedId!==S.meId||S.screen!=="app")return;
+  var b=bonusAlertPending(m);
+  if(!b||S.callId)return; /* chamada tocando tem prioridade absoluta */
+  var key=bonusAlertKey(m,b);
+  bonusAlertSounded=bonusAlertSounded||{};
+  if(bonusAlertSounded[key])return;
+  bonusAlertSounded[key]=true;
+  if(document.hidden){
+    if(!lsGet(key+"_notif",false)){
+      lsSet(key+"_notif",true);
+      showLocalNotification("⭐ Bônus por entrega: +"+fmtBRL(b.cents),
+        bonusNoticeText(b),"vapt-bonus-"+key,"#/entregador");
+    }
+    return;
+  }
+  beepBibi();
+  if(navigator.vibrate)navigator.vibrate([120,80,120]);
+}
 /* conteúdo da folha arrastável: bônus vigente, avisos, resumo, atalhos */
 function courierSheetBodyHtml(m){
   var today=earningsBetween(new Date().setHours(0,0,0,0));
@@ -8587,6 +8671,7 @@ function courierMapHomeHtml(m){
       '<span class="e-v">'+esc(fmtBRL(today))+'</span></span><span class="e-chev">›</span></button>'+
     "</div>";
   if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
+  h+=bonusAlertBannerHtml(m,true);
   h+=gavetaTabHtml();
   h+='<div class="cmap-fabs">'+bagFabHtml()+
     '<button class="cmap-fab" data-action="courier-alerts" aria-label="Avisos neste celular">🔔'+
@@ -11751,8 +11836,12 @@ function viewAdminAvisos(){
      '<input type="datetime-local" id="ab-start" value="'+toLocalInputValue(s.activeBonusStartAt)+'"></div>'+
      '<div><label class="fl" for="ab-end">Termina em</label>'+
      '<input type="datetime-local" id="ab-end" value="'+toLocalInputValue(s.activeBonusEndAt)+'"></div></div>'+
+     '<div class="btn-row mt"><button class="btn amber" type="button" '+
+       'data-action="admin-bonus-today">⭐ Valer hoje (até 23:59)</button></div>'+
      '<p class="hint">Deixe início/fim vazios para valer já e sem data para acabar. '+
-     "Valor 0,00 desliga o bônus.</p>"+
+     "Se escolher só a data do fim, vale o dia inteiro, até 23:59. "+
+     "Ao salvar, os entregadores são avisados na tela, no mural e por "+
+     "notificação no celular. Valor 0,00 desliga o bônus.</p>"+
      '<label class="fl" for="ab-desc">Descrição para o entregador</label>'+
      '<input type="text" id="ab-desc" maxlength="140" value="'+esc(s.activeBonusDesc||"")+
        '" placeholder="Ex.: Chuva forte no Centro — bônus por entrega">'+
@@ -12766,6 +12855,20 @@ async function doActionInner(action,el){
         break}
       case "pedidos-filter": S.pedidosFilter=el.getAttribute("data-f");render();break;
       case "admin-delivery-filter": S.adminDeliveryFilter=el.getAttribute("data-f");render();break;
+      case "bonus-alert-dismiss": {
+        var mBa=me(),bBa=bonusAlertPending(mBa);
+        if(mBa&&bBa)lsSet(bonusAlertKey(mBa,bBa),true);
+        render();break}
+      case "admin-bonus-today": {
+        /* atalho sem seletor de data: vale já, até hoje 23:59 */
+        var endToday=new Date();endToday.setHours(23,59,0,0);
+        var abStartEl=document.getElementById("ab-start");
+        var abEndEl=document.getElementById("ab-end");
+        if(abStartEl){abStartEl.value="";abStartEl.dispatchEvent(new Event("input",{bubbles:true}))}
+        if(abEndEl){abEndEl.value=toLocalInputValue(endToday.getTime());
+          abEndEl.dispatchEvent(new Event("input",{bubbles:true}))}
+        toast("Período ajustado: vale já, até hoje às 23:59. Confira o valor e toque em Salvar bônus vigente.",5200);
+        break}
       case "admin-bonus-end": {
         if(!S.adminAuthed)break;
         if(!(await confirmBox("Encerrar o bônus vigente agora? Corridas já criadas mantêm o bônus; as novas não recebem mais.")))break;
@@ -14456,7 +14559,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("submit",async function(e){
   e.preventDefault();
   var form=e.target;
-  var busyForm=["call-form","checkout-form","encomenda-form"].indexOf(form.id)>=0;
+  var busyForm=["call-form","checkout-form","encomenda-form","active-bonus-form"].indexOf(form.id)>=0;
   var submitBtn=busyForm?form.querySelector('[type="submit"]'):null;
   if(busyForm&&!beginBusy("form:"+form.id,submitBtn))return; /* duplo toque */
   try{
@@ -14526,7 +14629,12 @@ document.addEventListener("submit",async function(e){
       if(abCents>BONUS_MAX_CENTS){
         toast("Bônus muito alto (máximo "+fmtBRL(BONUS_MAX_CENTS)+" por entrega). Confira o valor.",5200);return}
       var abStart=fieldVal("ab-start")?new Date(fieldVal("ab-start")).getTime():0;
-      var abEnd=fieldVal("ab-end")?new Date(fieldVal("ab-end")).getTime():0;
+      /* fim só com data (00:00) = dia inteiro até 23:59: início e fim
+         no mesmo dia é "válido hoje", não erro */
+      var abEnd=bonusEndNormalized(
+        fieldVal("ab-end")?new Date(fieldVal("ab-end")).getTime():0);
+      if(abCents&&abEnd&&abEnd<=now()){
+        toast("Esse período já terminou ("+fmtDate(abEnd)+"). Para valer hoje, toque em ⭐ Valer hoje ou deixe o fim vazio.",6500);return}
       if(abStart&&abEnd&&abEnd<=abStart){
         toast("O fim do bônus precisa ser depois do início. Confira as datas.",5200);return}
       var abDesc=fieldVal("ab-desc").trim().slice(0,140);
@@ -14535,9 +14643,29 @@ document.addEventListener("submit",async function(e){
       S.settings.activeBonusCents=abCents;S.settings.activeBonusStartAt=abStart||0;
       S.settings.activeBonusEndAt=abEnd||0;S.settings.activeBonusDesc=abDesc;
       clearDraftContext("active-bonus-form");
+      /* avisa os entregadores: registro no mural (o despachante de
+         push lê daí e notifica com o app fechado) + banner na tela.
+         Mesmo bônus salvo de novo não duplica o aviso. */
+      var abNotified=false;
+      if(abCents){
+        var abState=activeBonusState();
+        var abKey=bonusKeyOf(abCents,abStart,abEnd,abDesc);
+        var abExists=(S.notices||[]).some(function(n){return n.bonusKey===abKey});
+        if(!abExists&&(abState.state==="active"||abState.state==="scheduled")){
+          try{
+            await dbAdd("notices",{title:"⭐ Bônus por entrega: +"+fmtBRL(abCents),
+              text:bonusNoticeText(abState),kind:"bonus",
+              bonusCents:abCents,bonusStartAt:abStart||0,bonusEndAt:abEnd||0,
+              bonusKey:abKey});
+            abNotified=true;
+          }catch(e){/* bônus salvo; o banner na tela avisa mesmo sem mural */}
+        }
+      }
       render();
-      toast(abCents?("Bônus vigente salvo: +"+fmtBRL(abCents)+" por entrega. ⭐")
-                    :"Bônus vigente desligado.",5200);
+      toast(abCents?("Bônus vigente salvo: +"+fmtBRL(abCents)+" por entrega. ⭐ "+
+                      (abNotified?"Entregadores avisados na tela, no mural e por notificação."
+                                 :"Ele já aparece para o entregador."))
+                    :"Bônus vigente desligado.",6500);
     }
     else if(form.id==="notice-form"){
       if(!S.adminAuthed)throw new Error("Entre como administrador.");
@@ -14623,8 +14751,15 @@ document.addEventListener("submit",async function(e){
   finally{if(busyForm)endBusy("form:"+form.id,submitBtn)}
 });
 /* relógio: contadores, expiração da chamada, bloqueio do admin */
+var lastBonusSig="";
 setInterval(function(){
   checkIncomingCall();
+  checkBonusAlert();
+  var bNow=activeBonusState();
+  var sigNow=bNow.state+"|"+(bNow.cents||0)+"|"+(bNow.startAt||0)+"|"+(bNow.endAt||0);
+  if(lastBonusSig&&sigNow!==lastBonusSig&&!isTyping()&&!S.callId&&
+     (S.screen==="app"||S.screen==="admin"))render();
+  lastBonusSig=sigNow;
   updateTimerTexts();
   checkLateAlerts();
   if(S.callId){
