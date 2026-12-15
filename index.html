@@ -1606,6 +1606,58 @@ main.cust-main .add-btn{padding:6px 10px;min-height:34px;font-size:12.5px;white-
 main.cust-main .prod-row{padding:8px 9px;margin-bottom:7px}
 main.cust-main .prod-thumb,main.cust-main .prod-thumb-ph{width:48px;height:48px;border-radius:10px}
 main.cust-main .share-card .btn-row{flex-wrap:nowrap}
+
+/* ===== 1.7.9 compactacao primeira leva: linha + folha ===== */
+.linha-row,.conta-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 12px;
+  margin-bottom:8px;min-height:54px;color:var(--ink);cursor:pointer;font:inherit;
+  box-shadow:var(--shadow-card)}
+.linha-row:active,.conta-row:active{transform:scale(.995)}
+.linha-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:19px}
+.linha-ic .app-ic{width:20px;height:20px;color:var(--red-dark)}
+.linha-t{display:block;font-weight:850;font-size:15.5px;line-height:1.25}
+.linha-s{display:block;font-size:12.5px;color:var(--muted);font-weight:650;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-chev{flex:none;color:var(--muted);font-size:20px;font-weight:900}
+.linha-row.warn{border-color:#E0A800;background:#FFF8E1}
+html[data-theme="dark"] .linha-row.warn{background:#2E2708}
+.ch-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ch-chips::-webkit-scrollbar{display:none;width:0;height:0}
+.ch-chip{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 15px;font:inherit;font-weight:850;font-size:14.5px;
+  cursor:pointer;box-shadow:var(--shadow-card)}
+.ch-chip:active{transform:scale(.97);border-color:var(--red)}
+.ch-chip .ch-chip-n{background:var(--soft);color:var(--red-dark);font-size:11.5px;
+  font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.co-submit-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;
+  max-width:600px;z-index:59;background:var(--bg);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){.co-submit-bar{max-width:760px}}
+.co-submit-bar .btn{width:100%;min-height:54px;font-size:16.5px}
+.co-submit-bar .hint{margin:6px 0 0}
+main.co-main .card{padding:12px;margin-bottom:10px}
+main.co-main h1{font-size:23px;margin-bottom:2px}
+main.co-main h2{font-size:18px;margin-bottom:6px}
+main.co-main .cart-item{padding:8px 0}
+main.co-main .okbox,main.co-main .warnbox{padding:9px 11px;margin-bottom:10px}
+main.co-main .pay-total{font-size:34px;margin:2px 0 4px}
+main.co-main{padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cart-note-open{min-height:44px;border:0;background:none;color:var(--red-dark);
+  font:inherit;font-weight:800;font-size:14px;padding:8px 2px;cursor:pointer}
+.co-resumo{display:flex;gap:10px;align-items:center}
+.co-resumo .grow{min-width:0}
+.co-edit-btn{flex:none;min-height:44px}
+.delivery-row{padding:10px 12px !important;margin-bottom:8px}
+.delivery-row .dr-top{display:flex;gap:8px;align-items:baseline}
+.delivery-row .dr-name{flex:1;min-width:0;font-weight:850;font-size:15.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delivery-row .dr-sub{font-size:12.5px;color:var(--muted);font-weight:650;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delivery-row .row.wrap{margin-top:6px}
+.sheet .card{box-shadow:none}
 @media print{nav.tabs,.cust-nav,.adm-sheet,.adm-sheet-back{display:none !important}}
 @media print{
   body{background:#fff}
@@ -1901,7 +1953,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.7.8";
+var APP_VERSION="1.7.9";
 /* endereço público do app do cliente: é este link que vai nos convites,
    no banner compartilhável e no botão compartilhar (cliente chama cliente) */
 var CLIENT_APP_URL="https://franciscodabiblia-wq.github.io/Vapt-vupt/cliente/";
@@ -2692,7 +2744,9 @@ function proofPickerHtml(id,label,mode){
     '<input class="file-hidden" type="file" id="'+id+'-file" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" data-proof-input="'+id+'">'+
     '<button type="button" class="btn ghost" data-action="proof-paste" data-target="'+id+'">📋 Colar imagem</button>'+
     "</div>"+
-    (mode==="foto"
+    (mode==="checkout"
+      ?'<p class="hint">Comprovante da galeria, foto ou PDF do banco.</p>'
+      :mode==="foto"
       ?'<p class="hint">Foto opcional: ajuda a loja a entender o problema. '+
        'Pode anexar da galeria ou tirar foto agora.</p>'
       :'<p class="hint">Banco não deixa tirar print? Sem problema: no app do banco, '+
@@ -6206,16 +6260,27 @@ function deliveryCard(d,opts){
       :esc(d.storeName||"Loja")+" → "+(seeCust?esc(d.customerName||"Cliente"):esc(d.bairro||"cliente")))
     :(enc?"📦 Encomenda de "+esc(d.senderName||d.storeName||"")+" para "+esc(d.customerName||"")
       :esc(d.customerName||"Cliente"));
-  var h='<button class="list-item" data-action="open-delivery" data-id="'+d.id+'">';
+  var compact=!!opts.compact;
+  var h='<button class="list-item'+(compact?" delivery-row":"")+
+    '" data-action="open-delivery" data-id="'+d.id+'">';
+  if(compact){
+    h+='<div class="dr-top"><span class="dr-name">#'+esc(d.orderNumber||"—")+" • "+title+"</span>"+
+       '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>";
+    h+='<div class="dr-sub">'+
+       (seeCust?esc(d.address||"")+(d.bairro?" • "+esc(d.bairro):"")
+               :"Entrega no bairro "+esc(d.bairro||"—"))+
+       (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+" • "+fmtDate(d.createdAt)+"</div>";
+  }else{
   h+='<div class="row"><strong class="grow" style="font-size:16.5px">#'+esc(d.orderNumber||"—")+" • "+title+"</strong>"+
      '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>";
   h+='<div class="small" style="margin:3px 0 8px">'+
      (seeCust?esc(d.address||"")+(d.bairro?" • "+esc(d.bairro):"")
              :"Entrega no bairro "+esc(d.bairro||"—"))+
      (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+" • "+fmtDate(d.createdAt)+"</div>";
+  }
   h+='<div class="row wrap">'+statusChip(d)+
      (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
-     '<span class="chip">'+esc(payerLabel(d))+"</span>"+
+     (compact?"":'<span class="chip">'+esc(payerLabel(d))+"</span>")+
      (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
      (platformBonusCentsOf(d)?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
      (d.status==="entregue"?(d.paid?'<span class="chip green">Pago</span>':'<span class="chip red">A pagar</span>'):"")+
@@ -6617,7 +6682,9 @@ function viewStoreHome(){
     if(S.storeSub==="cardapio")return h+viewCardapio();
     return h+viewPedidosApp();
   }
-  var h=storeOpenHeroHtml(m,false);
+  /* 1.7.9: sem faixa verde duplicada - o interruptor Aberta/Fechada
+     do topo ja diz tudo. Formulario Nova entrega mora em folha. */
+  var h="";
   /* chamada manual sempre fácil de achar, tamanho normal */
   h+='<button type="button" class="call-cta" data-action="open-manual-call" '+
      'aria-label="Chamar entregador para pedido de fora do app">'+
@@ -6653,16 +6720,60 @@ function viewStoreHome(){
        '<span class="small">Ele escolheu deixar o dinheiro na loja. Toque para confirmar o recebimento quando ele entregar.</span></span>'+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   }
-  h+=pushCardHtml();
+  h+=pushLineHtml();
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(courierLive);
   h+='<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
      fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+"/km</p>";
   if(active.length){
-    h+="<h2>Entregas em andamento</h2>"+active.map(function(d){return deliveryCard(d)}).join("");
+    h+="<h2>Entregas de hoje em andamento</h2>"+
+      active.map(function(d){return deliveryCard(d,{compact:true})}).join("");
   }
-  h+=viewCallForm();
   return h;
+}
+/* 1.7.9: avisos em linha na home da loja; a explicacao completa
+   (pushCardHtml, sem mudar nada) abre em folha ao tocar. */
+function pushLineHtml(){
+  var m=me();if(!m)return "";
+  var store=m.role==="store";
+  var titulo,sub,ic="🔔";
+  if(!pushSupported()){
+    titulo=isIOSDevice()&&!isStandaloneApp()?"Avisos neste iPhone":"Avisos não suportados aqui";
+    sub="Toque para ver como ativar";ic="🔕";
+  }else if(pushPermission()==="denied"){
+    titulo="Avisos bloqueados neste aparelho";
+    sub=store?"O celular não apita quando chega pedido novo — toque para liberar"
+             :"O celular não apita quando toca corrida nova — toque para liberar";
+    ic="🔕";
+  }else if(pushPermission()!=="granted"){
+    titulo="Ativar avisos neste celular";
+    sub=store?"Apita quando chegar pedido novo, mesmo com o app fechado"
+             :"Apita quando tocar corrida nova, mesmo com o app fechado";
+  }else{
+    titulo="Avisos ativados neste aparelho";
+    sub=pushVapidKey()?"Pedido novo apita mesmo com o app fechado":"Toque para ver a situação";
+  }
+  return '<button type="button" class="linha-row'+(ic==="🔕"?" warn":"")+
+    '" data-action="open-push-sheet" aria-label="'+esc(titulo)+' — abrir explicação">'+
+    '<span class="linha-ic" aria-hidden="true">'+ic+"</span>"+
+    '<span class="grow"><span class="linha-t">'+esc(titulo)+"</span>"+
+    '<span class="linha-s">'+esc(sub)+"</span></span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+}
+function openPushSheet(){
+  openSheet("<h2>Avisos neste celular</h2>"+pushCardHtml()+
+    '<button type="button" class="btn ghost big mt" data-action="close-sheet">Fechar</button>',
+    "avisos");
+}
+/* 1.7.9: Nova entrega em folha propria (mesmo formulario, mesmos
+   ids e rascunho de sempre - so saiu da pagina). */
+function openManualCallSheet(){
+  openSheet(viewCallForm(),"nova-entrega");
+  afterRender(); /* liga rascunho, taxa e preenchimento automatico */
+  setTimeout(function(){
+    var f=document.querySelector(".sheet #call-form");
+    if(f)f.scrollIntoView({block:"start"});
+  },60);
 }
 function draftVal(k){return S.draft&&S.draft[k]!=null?S.draft[k]:""}
 function viewCallForm(){
@@ -7056,6 +7167,7 @@ async function submitCallForm(){
     else await dbAdd("customers",cust);
     S.draft={};lsSet("vv_draft",{});clearDraftContext("call-form");
     toast("Entregador chamado! Pedido #"+data.orderNumber+" • código de coleta "+pickupCode,5200);
+    closeAllSheets();
     S.tab="pedidos";S.detailId=id;render();openDeliverySheet(id);
   }catch(e){toast("Não consegui chamar: "+(e.message||e),5200)}
 }
@@ -8442,6 +8554,7 @@ async function finishCustLogin(ac){
   S.authUid=auth&&auth.currentUser?auth.currentUser.uid:S.authUid;
   S.authAnonymous=false;S.authRole="customer";S.authProfileId=null;
   await restartScope({kind:"customer",uid:S.authUid});
+  closeAllSheets();
   render();scrollMainTop();
 }
 async function submitCustCreatePass(){
@@ -8500,6 +8613,7 @@ async function submitCustCreatePass(){
     lsDel(custClaimKey(ac.id));
     await syncCustomerDirectoryAuth(ac);
     S.authUid=user.uid;S.authAnonymous=false;S.authRole="customer";
+    closeAllSheets();
     render();
     toast("Senha criada! 🔒 Agora você recupera seu cadastro em outro aparelho com WhatsApp + senha.",6500);
   }catch(e){
@@ -8997,18 +9111,18 @@ function custCatSoonCount(q){
   }).length;
 }
 function custCatsHtml(){
-  return '<div class="ch-cats" aria-label="Fome de quê? Escolha uma categoria">'+
+  /* 1.7.9: chips numa linha so (a foto grande fica na comida);
+     contagem honesta continua, agora no selo do chip */
+  return '<div class="ch-chips" aria-label="Fome de quê? Escolha uma categoria">'+
     CUST_CATS.map(function(c){
       var n=custCatOpenCount(c.q);
       var soon=custCatSoonCount(c.q);
       var sub=(n===1?"1 loja aberta agora":n>1?n+" lojas abertas agora":"")+
         (soon?(n?" • ":"")+soon+" em breve":"")||"em breve no bairro";
-      return '<button type="button" class="ch-cat '+c.cls+'" data-action="cust-category" '+
+      var selo=n>0?n+(n===1?" aberta":" abertas"):(soon?soon+" em breve":"em breve");
+      return '<button type="button" class="ch-chip" data-action="cust-category" '+
         'data-q="'+esc(c.q)+'" aria-label="'+esc(c.name)+" — "+sub+'">'+
-        '<span class="ch-cat-bg '+(c.emoji?"":c.cls)+'" aria-hidden="true">'+
-        (c.emoji||"")+"</span>"+
-        '<span class="ch-cat-txt"><span class="ch-cat-name">'+esc(c.name)+"</span>"+
-        '<span class="ch-cat-sub">'+sub+"</span></span></button>";
+        esc(c.name)+'<span class="ch-chip-n">'+selo+"</span></button>";
     }).join("")+"</div>";
 }
 /* busca + pedir por voz (Web Speech API pt-BR quando o navegador
@@ -9488,27 +9602,18 @@ function viewCustPesquisa(){
   h+="</main>";
   return h;
 }
-function viewCustPerfil(){
+/* ===== 1.7.9 Conta em linhas: cada assunto abre sua folha ===== */
+function contaRow(kind,icon,title,sub){
+  return '<button type="button" class="conta-row" data-action="conta-open" '+
+    'data-kind="'+kind+'" aria-label="'+esc(title)+'">'+
+    '<span class="linha-ic" aria-hidden="true">'+icon+"</span>"+
+    '<span class="grow"><span class="linha-t">'+esc(title)+"</span>"+
+    (sub?'<span class="linha-s">'+esc(sub)+"</span>":"")+"</span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+}
+function custPhotoCardHtml(){
   var cust=customerData();
-  var ac=myAppCustomer();
-  var h='<main class="'+custMainClass()+'">';
-  h+=custTabsHtml("perfil");
-  h+="<h1>Meu cadastro</h1>";
-  var myOrdN=myOrderIds().map(orderById).filter(Boolean);
-  var myEncN=myEncomendaIds().map(deliveryById).filter(Boolean);
-  var hasActive=myOrdN.some(function(o){return orderStatusInfo(o).step>=0&&orderStatusInfo(o).step<3})||
-    myEncN.some(function(d){return isActive(d)});
-  h+='<button type="button" class="ch-again" data-action="cust-my-orders" '+
-     'aria-label="Meus pedidos e encomendas">'+
-     '<span class="ag-ic" aria-hidden="true">'+appIcon("pedidos")+'</span>'+
-     '<span class="grow"><span class="ag-t">Meus pedidos e encomendas'+
-     (myOrdN.length+myEncN.length?" ("+(myOrdN.length+myEncN.length)+")":"")+"</span>"+
-     '<span class="ag-s">'+(hasActive?"Você tem pedido em andamento — toque para acompanhar"
-       :"Acompanhe seus pedidos e encomendas por aqui")+"</span></span>"+
-     '<span class="sc-chev" aria-hidden="true">›</span></button>';
-  /* foto do perfil, se a pessoa preferir: fica só neste aparelho,
-     não sobe para a nuvem nem aparece para loja/entregador */
-  h+='<div class="card"><div class="cust-photo-row">'+
+  return '<div class="card"><div class="cust-photo-row">'+
      (custPhotoHtml("cust-photo")||
        '<span class="cust-photo-ph" aria-hidden="true">'+homeIcon("pessoa")+"</span>")+
      '<div class="grow"><strong>'+(cust.name?esc(cust.name):"Sua foto")+"</strong>"+
@@ -9524,7 +9629,12 @@ function viewCustPerfil(){
      '<input type="file" id="cust-photo-cam" class="file-hidden" accept="image/*" capture="user">'+
      '<input type="file" id="cust-photo-file" class="file-hidden" accept="image/*">'+
      "</div>";
-  if(ac){
+}
+function custDadosSheetHtml(){
+  var cust=customerData();var ac=myAppCustomer();
+  var saved=custSavedAddress();
+  var h="<h2>Meus dados</h2>";
+  if(ac)
     h+='<div class="card"><div class="kv"><span class="k">Nome</span><span class="v">'+
        esc(ac.name)+'</span></div>'+
        '<div class="kv"><span class="k">WhatsApp</span><span class="v">'+
@@ -9534,20 +9644,41 @@ function viewCustPerfil(){
           esc(ac.referredByName)+" ("+esc(ac.referredByCode)+")</span></div>"
          :"")+
        "</div>";
-    if(ac.freeDeliveryStatus==="disponivel")
-      h+='<div class="okbox">🎁 <strong>Sua primeira entrega é GRÁTIS</strong>'+
-         (ac.referredByName?" — indicação de "+esc(ac.referredByName):"")+
-         '. No seu primeiro pedido, a taxa de entrega é <strong>R$ 0,00</strong> '+
-         'e você paga só o valor dos produtos. É só pedir normalmente: o desconto '+
-         'aparece sozinho no fechamento do pedido.</div>';
-    else if(ac.freeDeliveryStatus==="reservada")
-      h+='<div class="warnbox">🎁 Sua entrega grátis está <strong>em uso no seu pedido</strong>. '+
-         'Se o pedido for cancelado antes de a loja confirmar o pagamento, o benefício volta para você.</div>';
-    else if(ac.freeDeliveryStatus==="usada")
-      h+='<div class="okbox">✅ Você já usou sua primeira entrega grátis'+
-         (ac.freeDeliveryUsedAt?" em "+fmtDate(ac.freeDeliveryUsedAt):"")+
-         '. Agora indique os amigos: eles ganham a deles com o seu código.</div>';
-    h+='<div class="card"><h2>🎁 Seu código de indicação</h2>'+
+  h+='<form id="cust-data-form"><div class="card"><h3>Editar nome e endereço</h3>'+
+    '<label class="fl" for="cd-name">Seu nome</label>'+
+    '<input type="text" id="cd-name" value="'+esc(cust.name||"")+'" autocomplete="name">'+
+    '<label class="fl" for="cd-phone">WhatsApp</label>'+
+    '<input type="tel" id="cd-phone" inputmode="tel" value="'+esc(cust.phone||"")+'" autocomplete="tel">'+
+    (ac?'<p class="hint">Para a entrega grátis entrar, o pedido precisa usar o WhatsApp do cadastro ('+
+        esc(fmtPhone(ac.phone))+").</p>":"")+
+    '<label class="fl" for="cd-address">Endereço salvo</label>'+
+    '<input type="text" id="cd-address" value="'+esc(saved.address)+'" placeholder="Rua, número" autocomplete="street-address">'+
+    '<label class="fl" for="cd-bairro">Bairro</label>'+
+    '<input type="text" id="cd-bairro" value="'+esc(saved.bairro)+'" placeholder="Ex.: Bacuri">'+
+    '<label class="fl" for="cd-reference">Ponto de referência</label>'+
+    '<input type="text" id="cd-reference" value="'+esc(cust.reference||"")+'" placeholder="Ex.: em frente à farmácia">'+
+    '<button type="submit" class="btn red big btn-block mt">Salvar</button>'+
+    "</div></form>";
+  return h;
+}
+function saveCustDataForm(){
+  var name=fieldVal("cd-name").trim();
+  var phoneRaw=fieldVal("cd-phone").trim();
+  var phone=normalizeWhats(phoneRaw);
+  if(phoneRaw&&!phone){toast("WhatsApp inválido: use DDD + número (10 ou 11 dígitos).",5200);return}
+  var address=fieldVal("cd-address").trim(),bairro=fieldVal("cd-bairro").trim();
+  var patch={name:name,phone:phone?fmtPhone(phone):"",address:address,
+    bairro:bairro,reference:fieldVal("cd-reference").trim()};
+  if(custAddrKeyOf(address,bairro)!==custSavedAddrKey()){
+    patch.savedLat=null;patch.savedLng=null;patch.savedAddrKey="";
+  }
+  saveCustomerData(patch);
+  closeAllSheets();render();
+  toast("Dados salvos neste aparelho. ✓");
+}
+function custCodigoSheetHtml(){
+  var ac=myAppCustomer();if(!ac)return "<h2>Meu código</h2><p class=\"small\">Faça seu cadastro primeiro.</p>";
+  return '<div class="card"><h2>🎁 Seu código de indicação</h2>'+
        '<p class="small">Envie o app para um amigo com o seu código: se ele se cadastrar '+
        'usando o código, a <strong>primeira entrega dele é grátis</strong> (paga só os produtos).</p>'+
        '<div class="ref-code">'+esc(ac.referralCode)+"</div>"+
@@ -9559,16 +9690,17 @@ function viewCustPerfil(){
        '<button class="btn ghost" data-action="copy-text" data-text="'+esc(ac.referralCode)+'">Copiar código</button>'+
        '<button class="btn ghost" data-action="copy-text" data-text="'+esc(referralLink(ac.referralCode))+'">Copiar link do convite</button>'+
        "</div></div>";
-    /* senha opcional do cadastro: protege e permite recuperar em
-       outro aparelho; esquecer tem recuperação pelo administrador */
-    if(ac.authEmail){
-      h+='<div class="card"><h3>🔒 Cadastro protegido por senha</h3>'+
+}
+function custSenhaSheetHtml(){
+  var ac=myAppCustomer();
+  if(!ac)return "<h2>Senha</h2><p class=\"small\">Faça seu cadastro primeiro — a senha é opcional e você cria depois, se quiser.</p>";
+  if(ac.authEmail)
+    return '<div class="card"><h3>🔒 Cadastro protegido por senha</h3>'+
          '<p class="small">Em outro aparelho, entre com seu WhatsApp e sua senha '+
          "para recuperar este cadastro, seu código e seu benefício.</p>"+
          '<button type="button" class="link-btn" data-action="forgot-password" '+
          'data-role="customer">Esqueci minha senha</button></div>';
-    }else{
-      h+='<div class="card"><h3>🔒 Criar senha do cadastro (opcional)</h3>'+
+  return '<div class="card"><h3>🔒 Criar senha do cadastro (opcional)</h3>'+
          '<p class="small">Com senha, você recupera este cadastro em outro '+
          "aparelho com WhatsApp + senha. Sem senha, continua pedindo normalmente "+
          "neste aparelho.</p>"+
@@ -9579,18 +9711,20 @@ function viewCustPerfil(){
          '<input type="password" id="ccp-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
          '<button type="submit" class="btn red btn-block mt">Criar senha</button>'+
          "</form></div>";
-    }
-  }else{
-    var pend=pendingReferralCode();
-    var refBy=pend?appCustomerByCode(pend):null;
-    h+='<p class="small mb">Cadastro rapidinho: só nome e WhatsApp (a senha é opcional e você cria depois, se quiser). '+
+}
+function custCadastroSheetHtml(){
+  var cust=customerData();
+  var pend=pendingReferralCode();
+  var refBy=pend?appCustomerByCode(pend):null;
+  var h="<h2>Fazer cadastro</h2>"+
+    '<p class="small mb">Cadastro rapidinho: só nome e WhatsApp (a senha é opcional e você cria depois, se quiser). '+
        'Você ganha um <strong>código de indicação</strong> para enviar aos amigos — '+
        'quem se cadastrar com o seu código ganha a <strong>primeira entrega grátis</strong>.</p>';
-    if(refBy)
-      h+='<div class="okbox">🎁 Você chegou pelo convite de <strong>'+esc(refBy.name)+
+  if(refBy)
+    h+='<div class="okbox">🎁 Você chegou pelo convite de <strong>'+esc(refBy.name)+
          '</strong> ('+esc(refBy.referralCode)+'). Complete o cadastro aqui embaixo e '+
          'sua <strong>primeira entrega é grátis</strong>: no primeiro pedido você paga só os produtos.</div>';
-    h+='<form id="cust-register-form"><div class="card">'+
+  h+='<form id="cust-register-form"><div class="card">'+
        '<label class="fl" for="cr-name">Seu nome *</label>'+
        '<input type="text" id="cr-name" required value="'+esc(cust.name||"")+
        '" placeholder="Seu nome" autocomplete="name">'+
@@ -9606,9 +9740,10 @@ function viewCustPerfil(){
        'paga só os produtos. Um benefício por pessoa/WhatsApp.</p>'+
        '<button type="submit" class="btn red big mt">Fazer meu cadastro</button>'+
        "</div></form>";
-    /* já tem cadastro em outro aparelho: entra com WhatsApp + senha,
-       ou com o código de recuperação do administrador */
-    h+='<div class="card"><h3>Já tenho cadastro</h3>'+
+  return h;
+}
+function custLoginSheetHtml(){
+  return '<div class="card"><h3>Já tenho cadastro</h3>'+
        '<p class="small">Cadastrou em outro aparelho e criou senha? Entre aqui '+
        "para recuperar seu código e seu benefício.</p>"+
        '<form id="cust-login-form">'+
@@ -9633,13 +9768,92 @@ function viewCustPerfil(){
        '<input type="password" id="ck-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
        '<button type="submit" class="btn ghost btn-block mt">Recuperar com o código</button>'+
        "</form></div>";
-  }
-  h+='<div class="card"><h3>Como funciona a indicação</h3>'+
+}
+function openContaSheet(kind){
+  var html="";
+  if(kind==="dados")html=custDadosSheetHtml();
+  else if(kind==="codigo")html=custCodigoSheetHtml();
+  else if(kind==="senha")html=custSenhaSheetHtml();
+  else if(kind==="foto")html="<h2>Sua foto</h2>"+custPhotoCardHtml();
+  else if(kind==="cadastro")html=custCadastroSheetHtml();
+  else if(kind==="login")html=custLoginSheetHtml();
+  else if(kind==="como")
+    html='<div class="card"><h3>Como funciona a indicação</h3>'+
      '<p class="small"><strong>1.</strong> Faça seu cadastro e receba seu código (ex.: VAPT-AB12).<br>'+
      '<strong>2.</strong> Toque em <strong>Compartilhar com meu código</strong> e envie para um amigo.<br>'+
      '<strong>3.</strong> Ele se cadastra usando o seu código e ganha a <strong>primeira entrega grátis</strong> — paga só os produtos.<br>'+
      '<strong>4.</strong> Você também ganha um código próprio para indicar mais gente. Quem indica não ganha desconto por enquanto: o presente é do amigo.</p></div>';
-  h+=installButtonHtml();
+  else if(kind==="instalar")
+    html="<h2>Instalar o app</h2>"+
+      (isStandaloneApp()
+        ?'<p class="small">Você já abre o Vapt-vupt pelo ícone na tela inicial. 🎉</p>'
+        :'<p class="small">Instale para abrir o Vapt-vupt direto da tela inicial, '+
+         'em tela cheia, como um aplicativo.</p>'+installButtonHtml());
+  if(!html)return;
+  openSheet(html+
+    '<button type="button" class="btn ghost big btn-block mt" '+
+    'data-action="close-sheet">Fechar</button>',"conta-"+kind);
+  afterRender(); /* liga foto e rascunhos da folha */
+}
+function viewCustPerfil(){
+  var cust=customerData();
+  var ac=myAppCustomer();
+  var h='<main class="'+custMainClass()+'">';
+  h+=custTabsHtml("perfil");
+  h+="<h1>Meu cadastro</h1>";
+  var myOrdN=myOrderIds().map(orderById).filter(Boolean);
+  var myEncN=myEncomendaIds().map(deliveryById).filter(Boolean);
+  var hasActive=myOrdN.some(function(o){return orderStatusInfo(o).step>=0&&orderStatusInfo(o).step<3})||
+    myEncN.some(function(d){return isActive(d)});
+  h+='<button type="button" class="ch-again" data-action="cust-my-orders" '+
+     'aria-label="Meus pedidos e encomendas">'+
+     '<span class="ag-ic" aria-hidden="true">'+appIcon("pedidos")+'</span>'+
+     '<span class="grow"><span class="ag-t">Meus pedidos e encomendas'+
+     (myOrdN.length+myEncN.length?" ("+(myOrdN.length+myEncN.length)+")":"")+"</span>"+
+     '<span class="ag-s">'+(hasActive?"Você tem pedido em andamento — toque para acompanhar"
+       :"Acompanhe seus pedidos e encomendas por aqui")+"</span></span>"+
+     '<span class="sc-chev" aria-hidden="true">›</span></button>';
+  if(ac){
+    if(ac.freeDeliveryStatus==="disponivel")
+      h+='<div class="okbox">🎁 <strong>Sua primeira entrega é GRÁTIS</strong>'+
+         (ac.referredByName?" — indicação de "+esc(ac.referredByName):"")+
+         '. No seu primeiro pedido, a taxa de entrega é <strong>R$ 0,00</strong> '+
+         'e você paga só o valor dos produtos. É só pedir normalmente: o desconto '+
+         'aparece sozinho no fechamento do pedido.</div>';
+    else if(ac.freeDeliveryStatus==="reservada")
+      h+='<div class="warnbox">🎁 Sua entrega grátis está <strong>em uso no seu pedido</strong>. '+
+         'Se o pedido for cancelado antes de a loja confirmar o pagamento, o benefício volta para você.</div>';
+    else if(ac.freeDeliveryStatus==="usada")
+      h+='<div class="okbox">✅ Você já usou sua primeira entrega grátis'+
+         (ac.freeDeliveryUsedAt?" em "+fmtDate(ac.freeDeliveryUsedAt):"")+
+         '. Agora indique os amigos: eles ganham a deles com o seu código.</div>';
+    var savedA=custSavedAddress();
+    h+=contaRow("dados",appIcon("perfil"),"Meus dados",
+        ac.name+" • "+fmtPhone(ac.phone)+
+        (savedA.address?" • "+savedA.address:""));
+    h+=contaRow("codigo","🎁","Meu código de indicação",
+        ac.referralCode+" — amigo ganha a 1ª entrega grátis");
+    h+=contaRow("senha","🔒","Senha",
+        ac.authEmail?"Cadastro protegido por senha":"Criar senha (opcional)");
+  }else{
+    var pend=pendingReferralCode();
+    var refBy=pend?appCustomerByCode(pend):null;
+    if(refBy)
+      h+='<div class="okbox">🎁 Você chegou pelo convite de <strong>'+esc(refBy.name)+
+         '</strong> ('+esc(refBy.referralCode)+'). Faça o cadastro e '+
+         'sua <strong>primeira entrega é grátis</strong>.</div>';
+    h+=contaRow("cadastro",appIcon("perfil"),"Fazer cadastro",
+        "Nome e WhatsApp — ganhe seu código de indicação");
+    h+=contaRow("login","🔒","Já tenho cadastro",
+        "Entrar com WhatsApp e senha, ou código do administrador");
+    if(cust.name||custSavedAddress().address)
+      h+=contaRow("dados",appIcon("pin"),"Meus dados",
+          [cust.name,custSavedAddress().address].filter(Boolean).join(" • "));
+  }
+  h+=contaRow("foto","📷","Foto","Opcional, só neste aparelho");
+  h+=contaRow("como","🎁","Como funciona a indicação","Amigo ganha a 1ª entrega grátis");
+  h+=contaRow("instalar",appIcon("instalar"),"Instalar o app",
+      isStandaloneApp()?"Já abre pelo ícone na tela inicial":"Abrir direto da tela inicial");
   h+="</main>";
   return h;
 }
@@ -9746,25 +9960,56 @@ function viewCustLojas(){
   h+=list.map(custStoreCardHtml).join("");
   var soonVisible=comingSoonVisible();
   if(soonVisible.length){
-    h+='<h2>Em breve no bairro</h2>'+
-      '<p class="small mb">Lojas do bairro que estamos convidando. Ainda não '+
-      "recebem pedidos aqui — quando entrarem, o cardápio aparece no lugar.</p>"+
-      soonVisible.map(function(x){
-        return '<button type="button" class="soon-card" data-action="cust-soon-open" '+
-          'data-id="'+esc(x.id)+'" aria-label="'+esc(x.name)+' — em breve no Vapt-vupt">'+
-          '<span class="soon-ava" aria-hidden="true">'+esc(initials(x.name))+"</span>"+
-          '<span class="grow"><strong>'+esc(x.name)+"</strong>"+
-          '<span class="sc-sub" style="display:block">'+esc(x.cat)+
-          " • Residencial Colina Park</span></span>"+
-          '<span class="soon-badge">Em breve</span></button>';
-      }).join("");
+    h+='<button type="button" class="linha-row" data-action="cust-soon-list" '+
+       'aria-label="'+soonVisible.length+' lojas em breve no bairro — ver a lista">'+
+       '<span class="linha-ic" aria-hidden="true">🕐</span>'+
+       '<span class="grow"><span class="linha-t">'+soonVisible.length+
+       ' lojas em breve no bairro</span>'+
+       '<span class="linha-s">Estamos convidando — toque para ver quais são</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }
-  h+=shareAppCardHtml();
-  h+=installButtonHtml();
+  h+=shareLineHtml();
+  /* 1.7.9: Instalar saiu da home - mora na Conta */
   h+='<button class="btn ghost ch-compact-btn" data-action="back-welcome">Voltar</button>';
   h+='<p class="cust-version">Vapt-vupt • versão '+APP_VERSION+"</p>";
   h+="</main>";
   return h;
+}
+/* 1.7.9: lista das lojas em breve em folha (mesmos cartoes de antes) */
+function openSoonListSheet(){
+  var soonVisible=comingSoonVisible();
+  openSheet("<h2>Em breve no bairro</h2>"+
+    '<p class="small mb">Lojas do bairro que estamos convidando. Ainda não '+
+    "recebem pedidos aqui — quando entrarem, o cardápio aparece no lugar.</p>"+
+    soonVisible.map(function(x){
+      return '<button type="button" class="soon-card" data-action="cust-soon-open" '+
+        'data-id="'+esc(x.id)+'" aria-label="'+esc(x.name)+' — em breve no Vapt-vupt">'+
+        '<span class="soon-ava" aria-hidden="true">'+esc(initials(x.name))+"</span>"+
+        '<span class="grow"><strong>'+esc(x.name)+"</strong>"+
+        '<span class="sc-sub" style="display:block">'+esc(x.cat)+
+        " • Residencial Colina Park</span></span>"+
+        '<span class="soon-badge">Em breve</span></button>';
+    }).join("")+
+    '<button type="button" class="btn ghost big btn-block mt" '+
+    'data-action="close-sheet">Fechar</button>',"em-breve");
+}
+/* 1.7.9: indicacao em linha discreta na home; cartao completo na folha */
+function shareLineHtml(){
+  var ac=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  var sub=(ac&&ac.referralCode)
+    ?"Seu código é "+ac.referralCode+" — toque para compartilhar"
+    :"Quem se cadastrar com seu código ganha a 1ª entrega grátis";
+  return '<button type="button" class="linha-row" data-action="cust-share-line" '+
+    'aria-label="Indique um amigo — abrir explicação">'+
+    '<span class="linha-ic" aria-hidden="true">🎁</span>'+
+    '<span class="grow"><span class="linha-t">Indique um amigo</span>'+
+    '<span class="linha-s">'+esc(sub)+"</span></span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+}
+function openShareSheet(){
+  openSheet(shareAppCardHtml()+
+    '<button type="button" class="btn ghost big btn-block mt" '+
+    'data-action="close-sheet">Fechar</button>',"indicacao");
 }
 function viewCustLoja(){
   pruneCart(false);
@@ -9868,7 +10113,7 @@ function viewCustCheckout(){
   if(store&&!store.pixKey)ensureStorePayment(store.id);
   var cust=customerData();
   var lines=cartLines();
-  var h='<main class="no-nav">';
+  var h='<main class="no-nav co-main">';
   h+=custBackBtn("cust-back-loja","Voltar ao cardápio");
   h+="<h1>Confirmar pedido</h1>"+
      '<p class="small mb">'+esc(store.name)+" • "+(storeOpen(store)
@@ -9877,14 +10122,14 @@ function viewCustCheckout(){
   if(acCk&&acCk.freeDeliveryStatus==="disponivel")
     h+='<div class="okbox">🎁 <strong>Primeira entrega grátis</strong>'+
        (acCk.referredByName?" — indicação de "+esc(acCk.referredByName):"")+
-       ': neste pedido a entrega é <strong>R$ 0,00</strong> e você paga só os produtos. '+
-       'Confira nos valores aqui embaixo.</div>';
+       ': entrega <strong>R$ 0,00</strong>, você paga só os produtos.</div>';
   else if(!acCk)
-    h+='<div class="warnbox">🎁 Tem um <strong>código de indicação</strong> de um amigo? '+
-       'Cadastre-se <strong>antes do primeiro pedido</strong> para ganhar a primeira entrega grátis '+
-       '(o código só vale no cadastro). Seu carrinho fica guardado.'+
-       '<div class="btn-row mt"><button type="button" class="btn red" data-action="cust-open-profile">'+
-       'Fazer cadastro com o código</button></div></div>';
+    h+='<button type="button" class="linha-row warn" data-action="cust-ref-line" '+
+       'aria-label="Tem código de um amigo? Abrir explicação">'+
+       '<span class="linha-ic" aria-hidden="true">🎁</span>'+
+       '<span class="grow"><span class="linha-t">Tem código de um amigo?</span>'+
+       '<span class="linha-s">Cadastre-se antes do 1º pedido e ganhe a entrega grátis</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   if(!storeOpen(store))
     h+='<div class="warnbox">🔴 <strong>'+esc(store.name)+' fechou no momento.</strong> '+
        'Seu carrinho fica guardado aqui: quando a loja abrir, você confirma o pedido sem montar de novo.</div>';
@@ -9904,12 +10149,15 @@ function viewCustCheckout(){
       qtyHtml(l.product.id,l.qty,true)+
       '<button type="button" class="cart-remove" data-action="cart-remove" data-id="'+l.product.id+
       '" aria-label="Remover '+esc(l.product.name)+' do carrinho">Remover</button></div>'+
-      '<input type="text" class="cart-note" id="cart-note-'+l.product.id+'" maxlength="120" '+
-      'data-cart-note="'+l.product.id+'" value="'+esc(l.note)+
-      '" placeholder="Observação (ex.: sem cebola)" '+
-      'aria-label="Observação de '+esc(l.product.name)+'"></div>';
+      ((l.note||(S._noteOpen&&S._noteOpen[l.product.id]))
+        ?'<input type="text" class="cart-note" id="cart-note-'+l.product.id+'" maxlength="120" '+
+         'data-cart-note="'+l.product.id+'" value="'+esc(l.note)+
+         '" placeholder="Observação (ex.: sem cebola)" '+
+         'aria-label="Observação de '+esc(l.product.name)+'">'
+        :'<button type="button" class="cart-note-open" data-action="cart-note-open" '+
+         'data-id="'+l.product.id+'">+ observação</button>')+"</div>";
   }).join("")+
-    '<button type="button" class="btn amber big mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
+    '<button type="button" class="btn amber mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
     '<div class="cart-clear-row"><button type="button" class="cart-remove" data-action="cart-clear">Limpar carrinho</button></div></div>';
   var coProofReady=!!getStagedProof("co-checkout-proof")&&!!store.pixKey&&storeOpen(store);
   if(S._pixCopiedStoreId===store.id&&store.pixKey)
@@ -9920,7 +10168,27 @@ function viewCustCheckout(){
     h+='<div class="warnbox">⚠️ Não consegui copiar a chave Pix sozinho neste '+
        'aparelho. Toque no botão <strong>Copiar chave Pix</strong> destacado '+
        "aqui embaixo, pague o total e anexe o comprovante.</div>";
+  var coAddr=custDeliveryAddress();
+  var coCompleto=!!(String(cust.name||"").trim()&&normalizeWhats(cust.phone||"")&&
+    String(coAddr.address||"").trim()&&String(coAddr.bairro||"").trim());
+  var coEditando=!coCompleto||!!S._coEditing;
   h+='<form id="checkout-form"><div class="card"><h2>Entregar para</h2>'+
+    (coCompleto&&!coEditando
+      ?'<div class="co-resumo" id="co-resumo"><span class="linha-ic" aria-hidden="true">'+
+       appIcon("pin")+'</span><span class="grow"><span class="linha-t">'+
+       esc(cust.name)+" • "+esc(fmtPhone(cust.phone))+"</span>"+
+       '<span class="linha-s" style="white-space:normal">'+
+       esc(coAddr.address)+" • "+esc(coAddr.bairro)+
+       (cust.reference?" • "+esc(cust.reference):"")+"</span></span>"+
+       '<button type="button" class="btn ghost small-btn co-edit-btn" '+
+       'data-action="co-edit-toggle">Editar</button></div>'
+      :"")+
+    '<div id="co-fields"'+(coEditando?"":' style="display:none"')+">"+
+    (coCompleto&&coEditando
+      ?'<div class="btn-row" style="justify-content:flex-end;margin-bottom:4px">'+
+       '<button type="button" class="btn ghost small-btn co-edit-btn" '+
+       'data-action="co-edit-toggle">Pronto</button></div>'
+      :"")+
     '<label class="fl" for="co-name">Seu nome *</label>'+
     '<input type="text" id="co-name" required value="'+esc(cust.name||"")+'" placeholder="Nome de quem vai receber" autocomplete="name">'+
     '<label class="fl" for="co-phone">WhatsApp *</label>'+
@@ -9943,15 +10211,11 @@ function viewCustCheckout(){
     '<input type="hidden" id="co-lng" value="'+(custDeliveryPoint()?custDeliveryPoint().lng:"")+'">'+
     '<label class="fl" for="co-notes">Observações</label>'+
     '<input type="text" id="co-notes" value="'+esc(cust.notes||"")+'" placeholder="Ex.: sem cebola, troco…">'+
-    "</div>"+
-    '<div class="card"><h2>Valores</h2><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div></div>'+
-    '<div class="card"><h2>💰 Pague primeiro no Pix</h2>'+
+    "</div></div>"+
+    '<div class="card"><h2>Valores</h2><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div>'+
+    '<h2 style="margin-top:12px">💰 Pague primeiro no Pix</h2>'+
     (store.pixKey
-      ?'<div class="pay-instructions"><ol>'+
-       '<li>Pague o <strong>total</strong> na chave Pix da loja, no seu banco.</li>'+
-       '<li>Anexe o <strong>comprovante</strong> aqui embaixo e toque em <strong>Enviar pedido</strong>. '+
-       'A loja confirma o Pix na conta e libera seu pedido.</li>'+
-       "</ol></div>"+
+      ?'<button type="button" class="cart-note-open" data-action="co-pay-how">como funciona o pagamento ›</button>'+
        '<div class="small center" style="font-weight:800;text-transform:uppercase">Total a pagar</div>'+
        '<div class="pay-total" id="co-pay-total">—</div>'+
        '<div class="kv"><span class="k">Chave Pix de '+esc(store.name)+'</span><span class="v pix-key">'+esc(store.pixKey)+"</span></div>"+
@@ -9959,19 +10223,21 @@ function viewCustCheckout(){
        (S._pixCopyFailedStoreId===store.id?" pix-copy-cta":"")+
        '" data-action="copy-text" data-text="'+esc(store.pixKey)+'">Copiar chave Pix</button>'+
        '<button type="button" class="btn ghost" id="co-copy-value" data-action="copy-text" data-text="">Copiar valor</button></div>'+
-       proofPickerHtml("co-checkout-proof","Enviar comprovante do Pix")+
+       proofPickerHtml("co-checkout-proof","Enviar comprovante do Pix","checkout")+
        '<div id="co-pay-warn"></div>'
       :'<div class="warnbox">⚠️ A loja ainda não cadastrou a chave Pix no app, então o pagamento '+
        'antecipado não está disponível aqui. Fale com a loja no WhatsApp para combinar.</div>'+
        (store.whatsapp?'<a class="btn green big" target="_blank" rel="noopener" href="'+
          waLink(store.whatsapp,"Olá, "+store.name+"! Quero fazer um pedido pelo Vapt-vupt. Qual é a chave Pix para eu pagar?")+
          '">Pedir a chave Pix no WhatsApp</a>':""))+
-    '<button type="submit" class="btn red big mt" id="co-submit"'+(coProofReady?"":" disabled")+'>Enviar pedido</button>'+
-    '<p class="hint center" id="co-submit-hint">'+(coProofReady
-      ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confere se o Pix caiu na conta e confirma."
-      :"O botão libera depois que você anexar o comprovante do Pix.")+'</p>'+
     '<p class="hint center">Confira seu pedido na entrega antes de passar o código ao entregador: '+
     'só passe o código depois de receber.</p></div>'+
+    '<div class="co-submit-bar">'+
+    '<button type="submit" class="btn red big" id="co-submit"'+(coProofReady?"":" disabled")+'>'+
+    'Enviar pedido • <span id="co-submit-total">—</span></button>'+
+    '<p class="hint center" id="co-submit-hint">'+(coProofReady
+      ?"Comprovante anexado ✓ — toque em Enviar pedido. A loja confere se o Pix caiu na conta e confirma."
+      :"O botão libera depois que você anexar o comprovante do Pix.")+"</p></div>"+
     "</form></main>";
   return h;
 }
@@ -10020,6 +10286,8 @@ function updateCheckoutTotals(){
         ?"Você paga só os produtos: a entrega deste pedido é grátis."
         :"Produtos + entrega, sem taxa escondida.")+'</p>';
     if(payTotal)payTotal.textContent=fmtBRL(total);
+    var coSubmitTotal=document.getElementById("co-submit-total");
+    if(coSubmitTotal)coSubmitTotal.textContent=fmtBRL(total);
     if(copyValue)copyValue.setAttribute("data-text",(total/100).toFixed(2).replace(".",","));
     if(proof&&proof.totalCents==null){proof.totalCents=total;proof.storeId=S.custStoreId;persistCheckoutProof()}
     if(warn){
@@ -10043,6 +10311,8 @@ function updateCheckoutTotals(){
       "A loja confere se o Pix caiu na conta e confirma seu pedido.");
     refreshProofPicker("co-checkout-proof",true);
   }else if(custFee.calculating){
+    var coSubmitTotal2=document.getElementById("co-submit-total");
+    if(coSubmitTotal2)coSubmitTotal2.textContent="calculando o total…";
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
       '<p class="hint mt">Recalculando a taxa de entrega para o endereço atual…</p>';
@@ -16197,19 +16467,14 @@ async function doActionInner(action,el){
         var ak=el.getAttribute("data-key");
         S.acertoOpen=(S.acertoOpen===ak)?null:ak;render();break}
       case "open-manual-call": {
-        /* abre o fluxo manual já existente (formulário de nova entrega);
-           se ele já está na tela, só rola até ele, sem apagar o que foi digitado */
+        /* 1.7.9: o formulario Nova entrega abre em folha propria,
+           com o rascunho guardado do mesmo jeito de sempre */
         if(S.tab!=="inicio"||S.storeSub!=="chamar"){
           S.tab="inicio";S.storeSub="chamar";render();
         }
-        setTimeout(function(){
-          var f=document.getElementById("call-form");
-          if(!f)return;
-          var reduced=false;
-          try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-          f.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-        },60);
+        openManualCallSheet();
         break}
+      case "open-push-sheet": openPushSheet();break;
       case "pedidos-filter": S.pedidosFilter=el.getAttribute("data-f");render();break;
       case "admin-delivery-filter": S.adminDeliveryFilter=el.getAttribute("data-f");render();break;
       case "bonus-alert-dismiss": {
@@ -16263,6 +16528,47 @@ async function doActionInner(action,el){
         if(adminLiveMap)adminLiveMap.zoomIn(
           parseInt(el.getAttribute("data-dir"),10)||1);break;
       case "cust-soon-open": openComingSoonCard(id);break;
+      case "cust-soon-list": openSoonListSheet();break;
+      case "conta-open": openContaSheet(el.getAttribute("data-kind")||"");break;
+      case "cust-share-line": openShareSheet();break;
+      case "cust-ref-line": {
+        openSheet('<div class="center"><span style="font-size:34px">🎁</span>'+
+          '<h2 style="margin:6px 0 4px">Tem código de um amigo?</h2></div>'+
+          '<p class="small">Cadastre-se <strong>antes do primeiro pedido</strong> usando '+
+          'o código do amigo e ganhe a <strong>primeira entrega grátis</strong> — '+
+          'você paga só os produtos. O código só vale no cadastro, depois não dá '+
+          'para aplicar. Seu carrinho fica guardado aqui.</p>'+
+          '<button type="button" class="btn red big btn-block mt" '+
+          'data-action="cust-open-profile">Fazer cadastro com o código</button>'+
+          '<button type="button" class="btn ghost big btn-block mt" '+
+          'data-action="close-sheet">Agora não</button>',"indicacao");
+        break}
+      case "cart-note-open": {
+        S._noteOpen=S._noteOpen||{};S._noteOpen[id]=true;render();
+        setTimeout(function(){
+          var el=document.getElementById("cart-note-"+id);
+          if(el)el.focus();
+        },60);
+        break}
+      case "co-pay-how": {
+        openSheet("<h2>💰 Como funciona o pagamento</h2>"+
+          '<div class="pay-instructions"><ol>'+
+          '<li>Pague o <strong>total</strong> na chave Pix da loja, no seu banco.</li>'+
+          '<li>Anexe o <strong>comprovante</strong> e toque em <strong>Enviar pedido</strong>. '+
+          'A loja confirma o Pix na conta e libera seu pedido.</li></ol></div>'+
+          '<p class="small">Banco não deixa tirar print? Sem problema: no app do banco, '+
+          '<strong>baixe o comprovante</strong> e anexe da galeria ou de Arquivo ou PDF. '+
+          'Com o Vapt-vupt <strong>instalado na tela inicial</strong>, dá para ir direto: '+
+          'no banco, toque em <strong>Compartilhar comprovante → Vapt-vupt</strong> e ele cai aqui no pedido.</p>'+
+          '<p class="small">Confira seu pedido na entrega antes de passar o código ao entregador: '+
+          'só passe o código depois de receber.</p>'+
+          '<button type="button" class="btn ghost big btn-block mt" '+
+          'data-action="close-sheet">Fechar</button>',"pagamento");
+        break}
+      case "co-edit-toggle": {
+        if(S._coEditing)saveCheckoutDraft();
+        S._coEditing=!S._coEditing;render();
+        break}
       case "admin-soon-edit": {
         if(!S.adminAuthed)break;
         S.adminTab="embreve";
@@ -17374,6 +17680,7 @@ async function doActionInner(action,el){
       case "cust-my-orders":
         S.custView="pedidos";render();scrollMainTop();break;
       case "cust-open-profile":
+        closeAllSheets();
         S.custView="perfil";render();scrollMainTop();break;
       case "cust-track":
         S.custOrderId=id;S.custView="acompanhar";render();scrollMainTop();break;
@@ -18032,6 +18339,7 @@ function afterRender(){
       try{
         var data=await compressImageFile(f,320,0.8);
         saveCustomerData({photoData:data});
+        closeAllSheets();
         render();toast("Foto de perfil salva neste aparelho. 📷");
       }catch(e){toast("Não consegui ler essa foto. Tente outra da galeria.",4500)}
     });
@@ -18215,6 +18523,9 @@ document.addEventListener("click",function(e){
   unlockAudio();
   if(S.callId&&S.audioBlocked){S.audioBlocked=false;startRinging()}
   var el=e.target.closest("[data-action]");
+  /* fundo da folha so fecha tocando NELE: toque em campo/botao dentro
+     da folha (sem data-action proprio) nao pode fechar a folha */
+  if(el&&el.getAttribute("data-action")==="overlay-bg"&&e.target!==el)return;
   if(el)doAction(el.getAttribute("data-action"),el);
 });
 document.addEventListener("submit",async function(e){
@@ -18235,6 +18546,7 @@ document.addEventListener("submit",async function(e){
       var resReg=await registerAppCustomer(
         fieldVal("cr-name"),fieldVal("cr-phone"),fieldVal("cr-refcode"));
       clearDraftContext("cust-register-form");
+      if(resReg&&resReg.ac)closeAllSheets();
       render();scrollMainTop();
       toast(resReg.msg,9000);
     }
@@ -18244,6 +18556,7 @@ document.addEventListener("submit",async function(e){
     else if(form.id==="cust-create-pass-form")await submitCustCreatePass();
     else if(form.id==="cust-login-form")await submitCustLogin();
     else if(form.id==="cust-claim-form")await submitCustClaim();
+    else if(form.id==="cust-data-form")saveCustDataForm();
     else if(form.id==="profile-login-form")await submitProfileLogin();
     else if(form.id==="profile-create-pass-form")await submitProfileCreatePass();
     else if(form.id==="change-pass-form"){
