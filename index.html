@@ -1685,6 +1685,92 @@ html[data-theme="dark"] .linha-row.pendente{background:#2E2708}
 .prod-line .pl-sub .pl-price{font-size:14px}
 .adm-add-btn{width:100%;min-height:52px;margin:2px 0 12px}
 .sheet .soon-map{height:300px;border-radius:14px;overflow:hidden;margin:8px 0}
+
+/* ===== 1.8.1 compactacao terceira leva (acabamento): linha + folha ===== */
+/* entrega em linha: numero, loja -> cliente, valor, status (~84-98px) */
+.delivery-row{border-radius:15px}
+.delivery-row .row.wrap{flex-wrap:nowrap;overflow:hidden}
+.delivery-row .chip{white-space:nowrap}
+/* filtro do Adm Entregas: uma linha so, rolavel de lado */
+.seg.seg-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;margin-bottom:10px}
+.seg.seg-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.seg.seg-scroll button{flex:none;padding:10px 14px}
+/* linha forte de dinheiro (acerto da loja, saldo do entregador, bonus) */
+.linha-forte{display:flex;gap:10px;align-items:center;width:100%;text-align:left;
+  background:var(--red);color:#fff;border:0;border-radius:16px;padding:12px 14px;
+  margin-bottom:8px;min-height:64px;cursor:pointer;font:inherit;
+  box-shadow:0 8px 22px rgba(252,13,26,.25)}
+.linha-forte:active{transform:scale(.99)}
+.linha-forte .grow{min-width:0}
+.linha-forte .lf-t{display:block;font-size:12px;font-weight:850;
+  text-transform:uppercase;letter-spacing:.04em;color:#FFDFD6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-forte .lf-v{display:block;font-size:27px;font-weight:900;line-height:1.15;
+  letter-spacing:-.02em;white-space:nowrap}
+.linha-forte .lf-s{display:block;font-size:12.5px;font-weight:700;color:#FFDFD6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-forte .lf-cta{flex:none;background:#fff;color:var(--red-dark);
+  border-radius:999px;padding:9px 13px;font-weight:900;font-size:13.5px;
+  min-height:44px;display:flex;align-items:center}
+.linha-forte.verde{background:var(--green);box-shadow:0 8px 22px rgba(30,158,98,.28)}
+.linha-forte.verde .lf-t,.linha-forte.verde .lf-s{color:#D9F5E5}
+.linha-forte.verde .lf-cta{color:#0E5C36}
+.linha-forte.amber{background:#B97A00;box-shadow:0 8px 22px rgba(185,122,0,.28)}
+.linha-forte.amber .lf-t,.linha-forte.amber .lf-s{color:#FFF0D6}
+.linha-forte.amber .lf-cta{color:#7A5200}
+/* grade compacta de numeros (financas, carteira, indicacoes) */
+.fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.fin-grid .stat{padding:9px 8px;border-radius:13px;min-width:0}
+.fin-grid .stat .l{font-size:10px;font-weight:900;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.fin-grid .stat .v{font-size:16.5px;font-weight:900;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-grid .stat .d{font-size:11px;color:var(--muted);font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-grid.g2{grid-template-columns:repeat(2,1fr)}
+.fin-grid.g3{grid-template-columns:repeat(3,1fr)}
+/* linha discreta (senha/sair do Adm, sair da conta) */
+.linha-discreta{display:flex;gap:8px;align-items:center;margin:14px 2px 4px}
+.linha-discreta .grow{min-width:0;font-size:13px;color:var(--muted);font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-discreta .pass-btn{min-height:44px}
+/* proxima etapa da corrida resumida em linha (sem toque) */
+.stage-next-line{display:flex;gap:10px;align-items:center;background:var(--soft);
+  border:1px dashed var(--line);border-radius:14px;padding:8px 12px;
+  margin-bottom:8px;min-height:48px;color:var(--muted)}
+.stage-next-line .grow{min-width:0}
+.stage-next-line .linha-t{color:var(--muted);font-size:14.5px}
+/* encomenda em 3 passos */
+.enc-steps{display:flex;gap:6px;margin:2px 0 12px}
+.enc-steps .es{flex:1;text-align:center;font-size:12px;font-weight:850;
+  color:var(--muted);background:var(--soft);border:1.5px solid var(--line);
+  border-radius:999px;padding:8px 4px;min-height:36px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enc-steps .es.on{background:var(--red);border-color:var(--red);color:#fff}
+.enc-steps .es.done{background:#E6F5ED;border-color:#BFE6D2;color:#0E5C36}
+html[data-theme="dark"] .enc-steps .es.done{background:#12301F;
+  border-color:#1E4A33;color:#8FE3B4}
+.enc-nav{display:flex;gap:9px;margin-top:12px}
+.enc-nav .btn{flex:1;min-height:54px}
+.enc-resumo .kv .v{text-align:right;overflow-wrap:anywhere}
+/* pagina da loja do cliente: so aparar respiro, foto continua 92px */
+main.cust-main .prod-row.menu-item{padding:7px 9px;margin-bottom:6px}
+main.cust-main .prod-row.menu-item .menu-desc{-webkit-line-clamp:1}
+main.cust-main .prod-row.menu-item .menu-price{margin-top:3px}
+main.cust-main .cust-fee-line{margin-bottom:6px}
+.enc-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;
+  max-width:600px;z-index:59;background:var(--bg);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  margin-top:0}
+@media(min-width:900px){.enc-nav{max-width:760px}}
+main.enc-main{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.emergency-line{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.emergency-line .grow{min-width:0;font-weight:850;font-size:14.5px}
+.emergency-line a{flex:none;min-height:44px;display:flex;align-items:center;
+  padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:900;text-decoration:none}
 @media print{nav.tabs,.cust-nav,.adm-sheet,.adm-sheet-back{display:none !important}}
 @media print{
   body{background:#fff}
@@ -1980,7 +2066,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.0";
+var APP_VERSION="1.8.1";
 /* endereço público do app do cliente: é este link que vai nos convites,
    no banner compartilhável e no botão compartilhar (cliente chama cliente) */
 var CLIENT_APP_URL="https://franciscodabiblia-wq.github.io/Vapt-vupt/cliente/";
@@ -6287,7 +6373,14 @@ function deliveryCard(d,opts){
       :esc(d.storeName||"Loja")+" → "+(seeCust?esc(d.customerName||"Cliente"):esc(d.bairro||"cliente")))
     :(enc?"📦 Encomenda de "+esc(d.senderName||d.storeName||"")+" para "+esc(d.customerName||"")
       :esc(d.customerName||"Cliente"));
-  var compact=!!opts.compact;
+  /* 1.8.1: linha compacta e o padrao em loja/entregador/Adm;
+     o detalhe completo abre ao tocar (openDeliverySheet) */
+  var compact=opts.compact!==false;
+  if(compact)
+    title=enc?"📦 "+esc(d.senderName||d.storeName||"quem envia")+" → "+
+        (seeCust?esc(d.customerName||"quem recebe"):esc(d.bairro||"quem recebe"))
+      :esc(d.storeName||"Loja")+" → "+
+        (seeCust?esc(d.customerName||"Cliente"):esc(d.bairro||"cliente"));
   var h='<button class="list-item'+(compact?" delivery-row":"")+
     '" data-action="open-delivery" data-id="'+d.id+'">';
   if(compact){
@@ -6306,18 +6399,18 @@ function deliveryCard(d,opts){
      (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+" • "+fmtDate(d.createdAt)+"</div>";
   }
   h+='<div class="row wrap">'+statusChip(d)+
-     (enc?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
-     (compact?"":'<span class="chip">'+esc(payerLabel(d))+"</span>")+
-     (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
-     (platformBonusCentsOf(d)?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
-     (d.status==="entregue"?(d.paid?'<span class="chip green">Pago</span>':'<span class="chip red">A pagar</span>'):"")+
-     (d.cashChoice==="loja"&&d.cashStatus==="pendente_loja"
-       ?'<span class="chip amber">💵 Dinheiro a deixar na loja '+fmtBRL(cashStoreCentsOf(d))+"</span>":"")+
-     (d.cashChoice==="desconto_saldo"
-       ?'<span class="chip">💵 Descontado do saldo '+fmtBRL(cashDeductionOf(d))+"</span>":"")+
-     (d.status==="aguardando"&&!deliveryKmKnown(d)?'<span class="chip red">⚠️ Confirmar km para chamar</span>':"")+
      (d.hurryAt&&isActive(d)?'<span class="chip red">⚡ Pressa!</span>':"")+
      (d.readyAt&&d.status==="aceita"?'<span class="chip green">Pedido pronto</span>':"")+
+     (d.status==="aguardando"&&!deliveryKmKnown(d)?'<span class="chip red">⚠️ Confirmar km</span>':"")+
+     (enc&&!compact?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
+     (compact?"":'<span class="chip">'+esc(payerLabel(d))+"</span>")+
+     (d.status==="entregue"?(d.paid?'<span class="chip green">Pago</span>':'<span class="chip red">A pagar</span>'):"")+
+     (d.cashChoice==="loja"&&d.cashStatus==="pendente_loja"
+       ?'<span class="chip amber">💵 '+(compact?"Dinheiro na loja ":"Dinheiro a deixar na loja ")+fmtBRL(cashStoreCentsOf(d))+"</span>":"")+
+     (d.cashChoice==="desconto_saldo"
+       ?'<span class="chip">💵 '+(compact?"Descontado ":"Descontado do saldo ")+fmtBRL(cashDeductionOf(d))+"</span>":"")+
+     (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
+     (platformBonusCentsOf(d)&&!compact?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
      "</div></button>";
   return h;
 }
@@ -10907,22 +11000,36 @@ function invalidateEncFee(){
 }
 function viewCustEncomenda(){
   var cust=customerData();
+  var ac=myAppCustomer();
   var dr=lsGet("vv_encomenda_draft",{});
   function v(k,fb){return dr[k]!=null&&dr[k]!==""?dr[k]:(fb||"")}
-  var h='<main class="'+custMainClass()+'">';
+  /* 1.8.1: 3 passos curtos. Todos os campos continuam no MESMO
+     formulario (mesmos ids): so o passo atual aparece. Assim o
+     rascunho, o calculo da taxa e o envio funcionam como antes,
+     e nenhum campo obrigatorio fica escondido do seu passo. */
+  var step=Math.min(3,Math.max(1,S.encStep||1));S.encStep=step;
+  function sec(n){return step===n?"":' style="display:none"'}
+  function stepChip(n,label){
+    return '<span class="es'+(step===n?" on":step>n?" done":"")+'">'+
+      (step>n?"✓ ":"")+n+". "+label+"</span>";
+  }
+  var h='<main class="'+custMainClass()+' enc-main">';
   h+=custBackBtn("cust-back-lojas","Voltar");
   h+="<h1>📦 Enviar encomenda</h1>"+
-     '<p class="small mb">Um entregador busca o documento ou objeto onde você estiver '+
-     "e entrega para quem você indicar. Sem cadastro: só nome e WhatsApp. "+
-     "Taxa: "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
-     "/km, mostrada antes de confirmar — quem paga é você, que envia.</p>";
+     '<div class="enc-steps" aria-label="Passo '+step+' de 3">'+
+     stepChip(1,"Quem envia")+stepChip(2,"Quem recebe")+
+     stepChip(3,"Conferir e pagar")+"</div>";
+  if(step===1)
+    h+='<p class="small mb">Um entregador busca onde você estiver e entrega para quem você indicar. '+
+       "Taxa: "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
+       "/km, mostrada antes de confirmar — quem paga é você, que envia.</p>";
   if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
-  h+='<form id="encomenda-form">'+
-    '<div class="card"><h2>Quem envia (você)</h2>'+
+  h+='<form id="encomenda-form" novalidate>'+
+    '<div'+sec(1)+'><div class="card"><h2>Quem envia (você)</h2>'+
     '<label class="fl" for="enc-sender-name">Seu nome *</label>'+
-    '<input type="text" id="enc-sender-name" required value="'+esc(v("senderName",cust.name))+'" placeholder="Seu nome" autocomplete="name">'+
+    '<input type="text" id="enc-sender-name" required value="'+esc(v("senderName",cust.name||(ac&&ac.name)))+'" placeholder="Seu nome" autocomplete="name">'+
     '<label class="fl" for="enc-sender-phone">Seu WhatsApp *</label>'+
-    '<input type="tel" id="enc-sender-phone" required inputmode="tel" value="'+esc(v("senderPhone",cust.phone))+'" placeholder="(99) 9 9999-9999" autocomplete="tel">'+
+    '<input type="tel" id="enc-sender-phone" required inputmode="tel" value="'+esc(v("senderPhone",cust.phone||(ac&&ac.phone)))+'" placeholder="(99) 9 9999-9999" autocomplete="tel">'+
     '<label class="fl" for="enc-pickup-address">Onde buscar *</label>'+
     '<div class="addr-row"><input type="text" id="enc-pickup-address" required value="'+esc(v("pickupAddress",cust.address))+'" placeholder="Rua, número" autocomplete="street-address">'+
     pinButtonHtml("enc-pickup","Marcar local de coleta no mapa")+"</div>"+
@@ -10942,10 +11049,8 @@ function viewCustEncomenda(){
     '<div class="card"><h2>O que vai ser entregue</h2>'+
     '<label class="fl" for="enc-desc">O que é *</label>'+
     '<input type="text" id="enc-desc" required value="'+esc(v("desc",""))+'" placeholder="Ex.: documento, chave, marmita, peça, remédio…">'+
-    '<label class="fl" for="enc-notes">Observações (opcional)</label>'+
-    '<input type="text" id="enc-notes" value="'+esc(v("notes",""))+'" placeholder="Ex.: frágil, entregar na portaria, ligar ao chegar…">'+
-    "</div>"+
-    '<div class="card"><h2>Quem recebe</h2>'+
+    "</div></div>"+
+    '<div'+sec(2)+'><div class="card"><h2>Quem recebe</h2>'+
     '<label class="fl" for="enc-receiver-name">Nome de quem recebe *</label>'+
     '<input type="text" id="enc-receiver-name" required value="'+esc(v("receiverName",""))+'" placeholder="Nome de quem vai receber">'+
     '<label class="fl" for="enc-receiver-phone">WhatsApp de quem recebe *</label>'+
@@ -10963,6 +11068,26 @@ function viewCustEncomenda(){
     '<input type="text" id="enc-reference" value="'+esc(v("reference",""))+'" placeholder="Ex.: casa de portão azul">'+
     '<label class="fl" for="enc-locurl">Link de localização da entrega (opcional)</label>'+
     '<input type="text" id="enc-locurl" value="'+esc(v("locUrl",""))+'" placeholder="Cole o link que quem recebe te mandou">'+
+    "</div></div>"+
+    '<div'+sec(3)+'>'+
+    '<div class="card enc-resumo"><h2>Confira</h2>'+
+    '<div class="kv"><span class="k">Quem envia</span><span class="v">'+
+      esc(v("senderName",cust.name||""))+"<br>"+esc(v("senderPhone",cust.phone||""))+"</span></div>"+
+    '<div class="kv"><span class="k">Buscar em</span><span class="v">'+
+      esc(v("pickupAddress",cust.address||""))+
+      (v("pickupBairro",cust.bairro||"")?" - "+esc(v("pickupBairro",cust.bairro||"")):"")+
+      (v("pickupReference","")?"<br>Ref.: "+esc(v("pickupReference","")):"")+"</span></div>"+
+    '<div class="kv"><span class="k">O que é</span><span class="v">'+
+      esc(v("desc",""))+"</span></div>"+
+    '<label class="fl" for="enc-notes">Observações (opcional)</label>'+
+    '<input type="text" id="enc-notes" value="'+esc(v("notes",""))+'" placeholder="Ex.: frágil, entregar na portaria, ligar ao chegar…">'+
+    '<div class="btn-row mt"><button type="button" class="btn ghost small-btn" data-action="enc-goto" data-step="1">Editar quem envia</button></div>'+
+    '<div class="kv mt"><span class="k">Quem recebe</span><span class="v">'+
+      esc(v("receiverName",""))+"<br>"+esc(v("receiverPhone",""))+"</span></div>"+
+    '<div class="kv"><span class="k">Entregar em</span><span class="v">'+
+      esc(v("address",""))+(v("bairro","")?" - "+esc(v("bairro","")):"")+
+      (v("reference","")?"<br>Ref.: "+esc(v("reference","")):"")+"</span></div>"+
+    '<div class="btn-row mt"><button type="button" class="btn ghost small-btn" data-action="enc-goto" data-step="2">Editar quem recebe</button></div>'+
     "</div>"+
     '<div class="card"><h2>Valor da corrida</h2><div id="enc-totals"><p class="muted">Calculando a distância…</p></div>'+
     '<p class="hint">Você paga no Pix direto ao entregador que aceitar, e anexa o comprovante aqui no app. '+
@@ -10970,8 +11095,44 @@ function viewCustEncomenda(){
     '<button type="submit" class="btn green big mt" id="enc-submit" disabled>Chamar entregador</button>'+
     ((dr.desc||dr.receiverName||dr.address)
       ?'<button type="button" class="btn ghost small-btn mt" data-action="clear-encomenda-draft">Descartar rascunho</button>':"")+
+    "</div></div>"+
+    '<div class="enc-nav">'+
+    (step>1?'<button type="button" class="btn ghost" data-action="enc-back">‹ Voltar</button>':"")+
+    (step<3?'<button type="button" class="btn red" data-action="enc-next">Continuar ›</button>':"")+
     "</div></form></main>";
   return h;
+}
+/* validacao de cada passo: mesma regra do envio, campo a campo */
+function encStepMissing(step){
+  var req=step===1
+    ?[["enc-sender-name","seu nome"],["enc-pickup-address","onde buscar"],
+      ["enc-pickup-bairro","o bairro da coleta"],["enc-desc","o que vai ser entregue"]]
+    :[["enc-receiver-name","o nome de quem recebe"],
+      ["enc-address","o endereço de entrega"],["enc-bairro","o bairro da entrega"]];
+  for(var i=0;i<req.length;i++)
+    if(!fieldVal(req[i][0]))return {id:req[i][0],label:req[i][1]};
+  var phoneId=step===1?"enc-sender-phone":"enc-receiver-phone";
+  if(!normalizeWhats(fieldVal(phoneId)))
+    return {id:phoneId,label:step===1?"seu WhatsApp válido (DDD + número)"
+      :"o WhatsApp válido de quem recebe (DDD + número)"};
+  return null;
+}
+function encGoStep(step){
+  if(document.getElementById("encomenda-form"))saveEncomendaDraft();
+  S.encStep=Math.min(3,Math.max(1,step));
+  render();scrollMainTop();
+}
+function encNextStep(){
+  var step=S.encStep||1;
+  if(step>=3)return;
+  var missing=encStepMissing(step);
+  if(missing){
+    toast("Falta preencher: "+missing.label+".",5200);
+    var el=document.getElementById(missing.id);
+    if(el){el.scrollIntoView({block:"center"});el.focus()}
+    return;
+  }
+  encGoStep(step+1);
 }
 function saveEncomendaDraft(){
   var la=parseFloat(fieldVal("enc-pickup-lat")),ln=parseFloat(fieldVal("enc-pickup-lng"));
@@ -11049,6 +11210,7 @@ function scheduleEncFee(){
   encFee.timer=setTimeout(computeEncFee,550);
 }
 async function submitEncomenda(){
+  if((S.encStep||1)<3){encNextStep();return}
   var senderName=fieldVal("enc-sender-name"),senderPhone=normalizeWhats(fieldVal("enc-sender-phone"));
   var pickupAddress=fieldVal("enc-pickup-address"),pickupBairro=fieldVal("enc-pickup-bairro");
   var receiverName=fieldVal("enc-receiver-name"),receiverPhone=normalizeWhats(fieldVal("enc-receiver-phone"));
@@ -11057,6 +11219,8 @@ async function submitEncomenda(){
   if(!senderName||!senderPhone||!pickupAddress||!pickupBairro||
      !receiverName||!receiverPhone||!address||!bairro||!desc){
     toast("Preencha seu nome e WhatsApp válido (DDD + 10 ou 11 dígitos), onde buscar, o que é, e quem recebe (nome, WhatsApp válido, endereço e bairro).",6000);
+    var miss1=encStepMissing(1);
+    encGoStep(miss1?1:2);
     return;
   }
   if(encFee.feeCents==null||encFee.key!==encFeeKey()){
@@ -11105,6 +11269,7 @@ async function submitEncomenda(){
     lsSet("vv_encomenda_draft",{senderName:senderName,senderPhone:fmtPhone(senderPhone)});
     encFee={km:null,feeCents:null,source:"",seq:encFee.seq,timer:null,from:null,to:null,key:""};
     var ids=myEncomendaIds();ids.unshift(id);lsSet("vv_my_encomendas",ids.slice(0,30));
+    S.encStep=1;
     S.custDeliveryId=id;S.custView="encomenda-acompanhar";render();scrollMainTop();
     toast("Entregador chamado! Guarde seu código de coleta: "+pickupCode,6500);
   }catch(e){toast("Não consegui chamar o entregador: "+(e.message||e),5500)}
@@ -11260,10 +11425,21 @@ function viewCourierHome(){
        "🧭 Navegar no app (tela cheia)</button>";
     h+=viewStage(ordered[0]);
     if(ordered.length>1){
+      /* 1.8.1: proximas paradas resumidas em linha; tocar abre a etapa */
       h+="<h2 class='mt'>Próximas paradas ("+(ordered.length-1)+")</h2>"+
-         '<p class="small mb">Na ordem que o app calculou. Você pode avançar as etapas aqui mesmo.</p>'+
+         '<p class="small mb">Na ordem que o app calculou. Toque numa parada para abrir a etapa dela aqui mesmo.</p>'+
          ordered.slice(1).map(function(d){
-           return "<h3 class='mt'>Corrida #"+esc(d.orderNumber||"—")+"</h3>"+viewStage(d);
+           var aberta=S.stageOpenId===d.id;
+           var line='<button type="button" class="linha-row'+(aberta?" pendente":"")+
+             '" data-action="stage-open" data-id="'+d.id+'">'+
+             '<span class="linha-ic" aria-hidden="true">🛵</span>'+
+             '<span class="grow"><span class="linha-t">#'+esc(d.orderNumber||"—")+" • "+
+             esc(isEncomenda(d)?(d.senderName||d.storeName||"Encomenda"):(d.storeName||"Loja"))+
+             " → "+esc(d.bairro||"cliente")+"</span>"+
+             '<span class="linha-s">'+esc(statusLabel(d))+"</span></span>"+
+             '<span class="linha-val">'+fmtBRL(deliveryTotalCents(d))+"</span>"+
+             '<span class="linha-chev" aria-hidden="true">'+(aberta?"⌄":"›")+"</span></button>";
+           return line+(aberta?viewStage(d):"");
          }).join("");
     }
     var boardBusy=boardDeliveries();
@@ -13050,10 +13226,10 @@ function boardCard(d){
     '<button class="btn green" data-action="accept-delivery" data-id="'+d.id+'">Aceitar</button></div></div>';
 }
 function emergencyBox(){
-  return '<div class="card"><h3>🚨 Ajuda rápida</h3><div class="emergency">'+
-    '<a href="tel:190">190<small>Polícia</small></a>'+
-    '<a href="tel:192">192<small>SAMU</small></a>'+
-    '<a href="tel:193">193<small>Bombeiros</small></a></div></div>';
+  return '<div class="emergency-line"><span class="grow">🚨 Ajuda rápida</span>'+
+    '<a href="tel:190" aria-label="Ligar 190, Polícia">190</a>'+
+    '<a href="tel:192" aria-label="Ligar 192, SAMU">192</a>'+
+    '<a href="tel:193" aria-label="Ligar 193, Bombeiros">193</a></div>';
 }
 /* prazo estimado: distância / velocidade + tolerância de 2min30s */
 function deadlineFor(d){
@@ -13189,6 +13365,18 @@ function viewStage(d){
     h+='<div class="card center"><p class="small">Esta corrida está em uma etapa inesperada ('+
        esc(d.status||"sem etapa")+'). Abra os detalhes para ver o pedido e falar com '+
        (enc?"quem enviou":"a loja")+'.</p></div>';
+  /* 1.8.1: proximas etapas resumidas em linha (a atual segue aberta,
+     com deslizar e codigo grandes) */
+  var proximas=d.status==="aceita"
+      ?[["Etapa 2 de 3",enc?"Entregar a encomenda a quem recebe":"Entregar ao cliente"],
+        ["Etapa 3 de 3","Código de entrega e concluir"]]
+    :d.status==="coletada"
+      ?[["Etapa 3 de 3","Código de entrega e concluir"]]:[];
+  h+=proximas.map(function(p){
+    return '<div class="stage-next-line"><span class="linha-ic" aria-hidden="true">⏭️</span>'+
+      '<span class="grow"><span class="linha-t">Depois: '+p[0]+"</span>"+
+      '<span class="linha-s">'+p[1]+"</span></span></div>";
+  }).join("");
   h+='<div class="btn-row"><button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">'+(enc?"Detalhes da encomenda":"Detalhes do pedido")+"</button>"+
      (d.status==="aceita"?'<button class="btn ghost" data-action="release-delivery" data-id="'+d.id+'">Desistir da corrida</button>':"")+"</div>";
   return h;
@@ -14191,40 +14379,41 @@ function viewCourierFinance(){
   var cashToLeaveTotal=cashToLeave.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
   var netToReceive=Math.max(0,toReceive-cashDeduction);
   var h="<h1>Meus ganhos</h1>"+limitWarningHtml()+scopeErrorHtml()+accountDiagHtml(m);
-  h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">A receber (saldo)</div>'+
-     '<div class="big-money" style="color:var(--green)">'+fmtBRL(netToReceive)+"</div>"+
-     (cashDeduction>0
-       ?'<p class="small">Taxas a receber '+fmtBRL(toReceive)+' − desconto do dinheiro em espécie que você ficou '+
-        fmtBRL(cashDeduction)+' = <strong>'+fmtBRL(netToReceive)+"</strong>"+
-        (cashDeduction>toReceive?" (o desconto que sobrar abate os próximos pagamentos)":"")+"</p>"
-       :'<p class="small">Já recebido: '+fmtBRL(received)+"</p>")+
-     (viaPlatform>0?'<button class="btn green big" data-action="withdraw">Solicitar pagamento</button>'+
-       '<p class="hint">Quem paga você é a plataforma, depois que a loja repassar o acerto. '+
-       'Solicitar registra o pedido para a plataforma.</p>':"")+"</div>";
-  h+='<div class="card"><h3>A receber via plataforma</h3>'+
-     '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix.</p>'+
-     '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
-     '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
-     '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
-     '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
-     (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
-     '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
-     '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
-     '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
-     (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
-     (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
-     (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> no Perfil para a plataforma pagar você.</div>':"")+
-     "</div>";
+  /* 1.8.1: saldo forte em linha, etapas atras de "como recebo" */
+  h+='<div class="linha-forte verde"><span class="grow">'+
+     '<span class="lf-t">A receber (saldo)</span>'+
+     '<span class="lf-v">'+fmtBRL(netToReceive)+"</span>"+
+     '<span class="lf-s">'+(cashDeduction>0
+       ?"Taxas "+fmtBRL(toReceive)+" − desconto em espécie "+fmtBRL(cashDeduction)
+       :"Já recebido: "+fmtBRL(received))+"</span></span></div>";
+  if(viaPlatform>0)
+    h+='<button class="btn green big btn-block mb" data-action="withdraw">Solicitar pagamento</button>';
+  if(!m.pixKey)
+    h+='<button type="button" class="linha-row warn" data-action="edit-profile" data-focus="f-pix">'+
+       '<span class="linha-ic" aria-hidden="true">⚠️</span>'+
+       '<span class="grow"><span class="linha-t">Cadastre sua chave Pix</span>'+
+       '<span class="linha-s">Sem Pix a plataforma não consegue pagar você</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  h+='<button type="button" class="linha-row" data-action="ganhos-como">'+
+     '<span class="linha-ic" aria-hidden="true">💰</span>'+
+     '<span class="grow"><span class="linha-t">Como recebo</span>'+
+     '<span class="linha-s">Via plataforma '+fmtBRL(viaPlatform)+
+     (stages.enc>0?" • encomendas "+fmtBRL(stages.enc):"")+
+     (stages.direto>0?" • direto do cliente "+fmtBRL(stages.direto):"")+
+     "</span></span>"+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   if(cashToLeave.length){
-    h+='<div class="card"><h3>💵 Dinheiro a deixar na loja — '+fmtBRL(cashToLeaveTotal)+"</h3>"+
-       '<p class="small">Você escolheu deixar o dinheiro na loja nestas entregas. Entregue o valor e peça para a loja confirmar o recebimento no app: aí sai da sua conta.</p>'+
+    h+="<h2>💵 Dinheiro a deixar na loja — "+fmtBRL(cashToLeaveTotal)+"</h2>"+
+       '<p class="small mb">Entregue o valor e peça para a loja confirmar o recebimento no app: aí sai da sua conta.</p>'+
        cashToLeave.map(function(d){
-         return '<div class="stage-row"><span><strong>'+esc(d.storeName)+"</strong> • #"+esc(d.orderNumber||"—")+
-           "<br><span class='small'>"+fmtDate(d.deliveredAt)+" • cliente "+esc(d.customerName||"")+"</span></span>"+
-           "<strong>"+fmtBRL(cashStoreCentsOf(d))+"</strong></div>";
-       }).join("")+"</div>";
+         return '<div class="linha-row pendente"><span class="grow">'+
+           '<span class="linha-t">'+esc(d.storeName)+" • #"+esc(d.orderNumber||"—")+"</span>"+
+           '<span class="linha-s">'+fmtDate(d.deliveredAt)+" • cliente "+
+           esc(d.customerName||"")+"</span></span>"+
+           '<span class="linha-val">'+fmtBRL(cashStoreCentsOf(d))+"</span></div>";
+       }).join("");
   }
-  h+='<div class="grid2 mb">'+
+  h+='<div class="fin-grid">'+
      '<div class="stat"><div class="l">Hoje</div><div class="v">'+fmtBRL(st.hoje)+"</div></div>"+
      '<div class="stat"><div class="l">Semana</div><div class="v">'+fmtBRL(st.semana)+"</div></div>"+
      '<div class="stat"><div class="l">Mês</div><div class="v">'+fmtBRL(st.mes)+"</div></div>"+
@@ -14233,13 +14422,13 @@ function viewCourierFinance(){
     .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)});
   if(myPayouts.length){
     h+="<h2>Pagamentos da plataforma</h2>"+myPayouts.slice(0,10).map(function(x){
-      return '<div class="card"><div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
-        '</strong><span class="chip green">Pago ✓</span></div>'+
-        '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
-        fmtDate(x.paidAt||x.createdAt)+
-        (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
-          " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
-        proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
+      return '<button type="button" class="linha-row" data-action="courier-payout-open" data-id="'+x.id+'">'+
+        '<span class="linha-ic" aria-hidden="true">✅</span>'+
+        '<span class="grow"><span class="linha-t">Pago pela plataforma</span>'+
+        '<span class="linha-s">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+        fmtDate(x.paidAt||x.createdAt)+"</span></span>"+
+        '<span class="linha-val">'+fmtBRL(x.totalCents)+"</span>"+
+        '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
   var myW=S.withdrawals.filter(function(w){return w.courierId===m.id})
@@ -14247,17 +14436,83 @@ function viewCourierFinance(){
   if(myW.length){
     h+="<h2>Pagamentos solicitados</h2>"+myW.map(function(w){
       var overdue=w.status==="pendente"&&now()>w.dueAt;
-      return '<div class="card"><div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
-        '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
-        (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
-        '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
-        (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div></div>";
+      return '<button type="button" class="linha-row'+(overdue?" pendente":"")+
+        '" data-action="withdraw-open" data-id="'+w.id+'">'+
+        '<span class="linha-ic" aria-hidden="true">⏳</span>'+
+        '<span class="grow"><span class="linha-t">'+
+        (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span>"+
+        '<span class="linha-s">Solicitado em '+fmtDate(w.createdAt)+"</span></span>"+
+        '<span class="linha-val">'+fmtBRL(w.amountCents)+"</span>"+
+        '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
   h+="<h2>Entregas concluídas</h2>";
   if(!done.length)h+='<p class="muted">Nenhuma entrega concluída ainda.</p>';
-  h+=done.slice(0,40).map(function(d){return deliveryCard(d)}).join("");
+  h+=done.slice(0,5).map(function(d){return deliveryCard(d)}).join("");
+  if(done.length>5)
+    h+='<button type="button" class="linha-row" data-action="ver-entregas">'+
+       '<span class="linha-ic" aria-hidden="true">🛵</span>'+
+       '<span class="grow"><span class="linha-t">Ver todas as entregas</span>'+
+       '<span class="linha-s">'+done.length+' concluída(s) no histórico</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   return h;
+}
+/* 1.8.1: "como recebo" com as etapas do acerto (mesmos numeros) */
+function openGanhosComo(){
+  var m=me();if(!m)return;
+  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
+  var stages={pendente:0,aguardando:0,liberado:0,direto:0,enc:0};
+  done.filter(function(d){return !d.paid}).forEach(function(d){
+    if(isEncomenda(d)){stages.enc+=deliveryTotalCents(d);return}
+    if(d.directPaidAt||d.cashFeeReceivedAt){stages.liberado+=platformPaidCentsOf(d);return}
+    stages[courierStageOf(d)]+=deliveryTotalCents(d);
+  });
+  var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
+  var cashDeduction=cashDeductionPendingForCourier(m.id);
+  openSheet("<h2>💰 Como recebo</h2>"+
+    '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix. '+
+    'Solicitar pagamento registra o pedido para a plataforma.</p>'+
+    '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
+    '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
+    '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
+    '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
+    (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
+    (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
+    (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
+    '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
+    '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
+    '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
+    (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> na Conta para a plataforma pagar você.</div>':"")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "ganhos-como");
+}
+function openCourierPayoutSheet(id){
+  var x=S.settlements.find(function(y){return y.id===id});
+  if(!x)return;
+  openSheet("<h2>✅ Pagamento da plataforma</h2>"+
+    '<div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
+    '</strong><span class="chip green">Pago ✓</span></div>'+
+    '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+    fmtDate(x.paidAt||x.createdAt)+
+    (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
+      " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
+    proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "courier-payout",id);
+  afterRender();
+}
+function openWithdrawSheet(id){
+  var w=S.withdrawals.find(function(y){return y.id===id});
+  if(!w)return;
+  var overdue=w.status==="pendente"&&now()>w.dueAt;
+  openSheet("<h2>⏳ Pagamento solicitado</h2>"+
+    '<div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
+    '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
+    (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
+    '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
+    (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "withdraw",id);
 }
 function viewStoreFinance(){
   var m=me();
@@ -14271,30 +14526,36 @@ function viewStoreFinance(){
   if(S.finSub==="acerto")return h+viewStoreAcerto(m,periods);
   var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
   var unpaid=done.filter(function(d){return !d.paid});
-  /* cartão do acerto bem visível: é o caminho normal do dinheiro agora */
-  h+='<div class="acerto-hero"><div class="small" style="font-weight:800;text-transform:uppercase">'+
-     'Acerto com a plataforma • '+cycleLabel(cycle).toLowerCase()+'</div>'+
-     '<div class="big-money">'+fmtBRL(current.pending.total)+'</div>'+
-     '<p class="small" style="margin:2px 0 12px">Total a repassar do período atual ('+
-     esc(current.period.label)+'): taxas dos entregadores '+fmtBRL(current.pending.courier)+
-     ' + taxa da plataforma '+fmtBRL(current.pending.platform)+
-     (current.pending.cashDeduction?' − desconto em espécie '+fmtBRL(current.pending.cashDeduction):"")+'.</p>'+
-     '<button class="btn amber btn-block" data-action="fin-sub" data-sub="acerto">Ver acerto e repassar</button></div>';
-  /* dinheiro em espécie que o entregador vai deixar na loja */
+  /* 1.8.1: acerto em linha forte; explicacao atras de "como funciona" */
+  h+='<button type="button" class="linha-forte" data-action="fin-sub" data-sub="acerto">'+
+     '<span class="grow"><span class="lf-t">Acerto com a plataforma • '+
+     cycleLabel(cycle).toLowerCase()+'</span>'+
+     '<span class="lf-v">'+fmtBRL(current.pending.total)+"</span>"+
+     '<span class="lf-s">'+esc(current.period.label)+": entregadores "+
+     fmtBRL(current.pending.courier)+" + plataforma "+fmtBRL(current.pending.platform)+
+     (current.pending.cashDeduction?' − desconto em espécie '+fmtBRL(current.pending.cashDeduction):"")+
+     "</span></span>"+
+     '<span class="lf-cta">Ver acerto ›</span></button>';
+  h+='<button type="button" class="linha-row" data-action="financas-como">'+
+     '<span class="linha-ic" aria-hidden="true">💰</span>'+
+     '<span class="grow"><span class="linha-t">Como funciona o dinheiro</span>'+
+     '<span class="linha-s">Quem paga quem, sem desconto escondido</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  /* dinheiro em espécie que o entregador vai deixar na loja: pendencia */
   var cashPending=pendingCashDeliveries(function(d){return d.storeId===m.id});
   if(cashPending.length){
     var cashPendingTotal=cashPending.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
-    h+='<div class="card"><h3>Dinheiro a receber do entregador — '+fmtBRL(cashPendingTotal)+"</h3>"+
-       '<p class="small">O cliente pagou em dinheiro e o entregador escolheu <strong>deixar o dinheiro na loja</strong>. '+
-       'Quando ele entregar, confira o valor e confirme com um toque — sai da conta dele na hora.</p>'+
+    h+="<h2>💵 Dinheiro a receber do entregador — "+fmtBRL(cashPendingTotal)+"</h2>"+
+       '<p class="small mb">Quando ele entregar, confira o valor e confirme: sai da conta dele na hora.</p>'+
        cashPending.map(function(d){
          var c=profileById(d.courierId);
-         return '<div class="stage-row"><span><strong>'+esc(c?c.name:(d.courierName||"Entregador"))+
-           "</strong> • #"+esc(d.orderNumber||"—")+"<br><span class='small'>"+fmtDate(d.deliveredAt)+
-           " • cliente "+esc(d.customerName||"")+"</span></span>"+
-           '<span style="text-align:right"><strong>'+fmtBRL(cashStoreCentsOf(d))+"</strong><br>"+
-           '<button class="btn green small-btn" data-action="confirm-cash-received" data-id="'+d.id+'">Confirmar recebimento</button></span></div>';
-       }).join("")+"</div>";
+         return '<div class="linha-row pendente"><span class="grow">'+
+           '<span class="linha-t">'+esc(c?c.name:(d.courierName||"Entregador"))+
+           " • #"+esc(d.orderNumber||"—")+" • "+fmtBRL(cashStoreCentsOf(d))+"</span>"+
+           '<span class="linha-s">'+fmtDate(d.deliveredAt)+" • cliente "+
+           esc(d.customerName||"")+"</span></span>"+
+           '<button class="btn green small-btn linha-edit" data-action="confirm-cash-received" data-id="'+d.id+'">Confirmar recebimento</button></div>';
+       }).join("");
   }
   /* pagamento direto: exceção mantida, fora do acerto */
   var byCourier={};
@@ -14306,68 +14567,147 @@ function viewStoreFinance(){
     byCourier[d.courierId].total+=Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d));
     byCourier[d.courierId].n++;byCourier[d.courierId].ids.push(d.id);
   });
-  h+="<h2>Pagamento direto ao entregador (exceção)</h2>"+
-     '<p class="small mb">O caminho normal é o <strong>Acerto</strong>: você repassa à plataforma e ela paga os entregadores. '+
-     'Se um dia pagar um entregador direto no Pix dele, registre aqui: essa taxa sai do acerto para não cobrar duas vezes.</p>';
+  h+="<h2>Pagamento direto ao entregador (exceção)</h2>";
   var keys=Object.keys(byCourier);
   if(!keys.length)h+='<div class="okbox">Nenhuma entrega aguardando pagamento direto.</div>';
   h+=keys.map(function(cid){
     var c=profileById(cid);var g=byCourier[cid];
-    return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
-      esc(c?c.name:"Entregador")+"</strong>"+
-      '<span class="big-money" style="font-size:24px">'+fmtBRL(g.total)+"</span></div>"+
-      '<div class="small pix-key">'+g.n+" entrega(s) pendente(s)"+
-      (c&&c.pixKey?" • Pix: "+esc(c.pixKey):" • sem chave Pix cadastrada")+"</div>"+
-      '<div class="btn-row mt">'+
-      (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
-      '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
-      '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar direto de uma vez</button></div>'+
-      '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante e registre. O pagamento só fecha com o comprovante anexado.</p>'+
-      proofPickerHtml("proof-"+cid,"Enviar comprovante do Pix")+"</div>";
+    return '<button type="button" class="linha-row" data-action="pay-direct-open" data-courier="'+cid+'">'+
+      '<span class="linha-ic" aria-hidden="true">🛵</span>'+
+      '<span class="grow"><span class="linha-t">'+esc(c?c.name:"Entregador")+"</span>"+
+      '<span class="linha-s">'+g.n+" entrega(s) pendente(s)"+
+      (c&&c.pixKey?" • Pix: "+esc(c.pixKey):" • sem chave Pix cadastrada")+"</span></span>"+
+      '<span class="linha-val">'+fmtBRL(g.total)+"</span>"+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
-  /* extrato */
+  /* extrato em grade compacta; tabela completa ao tocar */
   var t=now();
   function sumRange(from,fn){return done.filter(function(d){return d.deliveredAt>=from})
     .reduce(function(s,d){return s+fn(d)},0)}
   var periodsExt=[["Hoje",new Date().setHours(0,0,0,0)],["Semana",startOfWeek(t)],["Mês",startOfMonth(t)]];
-  h+='<div class="card"><h3>Extrato</h3><div class="table-wrap"><table><tr><th>Período</th>'+
-     '<th class="r">Produtos</th><th class="r">Taxa recebida</th>'+
-     '<th class="r">Entregadores</th><th class="r">Plataforma</th><th class="r">Líquido</th></tr>'+
-     periodsExt.map(function(p){
-       var sales=sumRange(p[1],function(d){
-         return d.status==="devolvida"?0:productsCentsOf(d)});
-       var feeIn=sumRange(p[1],function(d){
-         return (d.status==="entregue"&&d.source==="cliente")
-           ?Math.max(0,(d.feeCents||0)-promoCentsOf(d)):0});
-       var cour=sumRange(p[1],function(d){
-         return courierFeeViaStore(d)
-           ?Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d)):0});
-       var plat=sumRange(p[1],function(d){return d.platformFeeCents||0});
-       return "<tr><td><strong>"+p[0]+"</strong></td><td class='r'>"+fmtBRL(sales)+
-         "</td><td class='r'>"+fmtBRL(feeIn)+
-         "</td><td class='r'>−"+fmtBRL(cour)+"</td><td class='r'>−"+fmtBRL(plat)+
-         "</td><td class='r money'>"+fmtBRL(sales+feeIn-cour-plat)+"</td></tr>";
-     }).join("")+"</table></div>"+
-     '<p class="hint">“Produtos” é só o valor dos produtos (devolução não conta como venda). '+
-     "“Taxa recebida” é a entrega que o cliente do app pagou no Pix da loja. "+
-     "“Entregadores” é a taxa que sai pelo acerto com a plataforma (quando o cliente paga direto ao entregador, não sai do seu caixa). "+
-     "A coluna Plataforma é a taxa do Vapt-vupt, se houver cobrança configurada. "+
-     "Dinheiro em espécie: se o entregador deixar na loja, entra no seu caixa quando você confirmar; "+
-     "se ele descontar do saldo, o valor abate o repasse no Acerto.</p>"+
-     '<button class="btn dark" data-action="store-invoice">Ver acerto do período</button></div>';
+  function extRow(p){
+    var sales=sumRange(p[1],function(d){
+      return d.status==="devolvida"?0:productsCentsOf(d)});
+    var feeIn=sumRange(p[1],function(d){
+      return (d.status==="entregue"&&d.source==="cliente")
+        ?Math.max(0,(d.feeCents||0)-promoCentsOf(d)):0});
+    var cour=sumRange(p[1],function(d){
+      return courierFeeViaStore(d)
+        ?Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d)):0});
+    var plat=sumRange(p[1],function(d){return d.platformFeeCents||0});
+    return {label:p[0],sales:sales,feeIn:feeIn,cour:cour,plat:plat,
+      net:sales+feeIn-cour-plat};
+  }
+  var extRows=periodsExt.map(extRow);
+  h+="<h2>Extrato</h2>"+
+     '<div class="fin-grid g3">'+extRows.map(function(r){
+       return '<div class="stat"><div class="l">'+r.label+' • líquido</div>'+
+         '<div class="v">'+fmtBRL(r.net)+"</div>"+
+         '<div class="d">produtos '+fmtBRL(r.sales)+"</div></div>";
+     }).join("")+"</div>"+
+     '<button type="button" class="linha-row" data-action="extrato-open">'+
+     '<span class="linha-ic" aria-hidden="true">🧾</span>'+
+     '<span class="grow"><span class="linha-t">Extrato completo</span>'+
+     '<span class="linha-s">Produtos, taxa recebida, entregadores e plataforma</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   var pendingW=S.withdrawals.filter(function(w){return w.storeId===m.id&&w.status==="pendente"});
   if(pendingW.length){
     h+="<h2>Pagamento solicitado pelos entregadores</h2>"+pendingW.map(function(w){
       var c=profileById(w.courierId);
-      return '<div class="card"><div class="row"><strong class="grow">'+esc(c?c.name:"Entregador")+
-        " • "+fmtBRL(w.amountCents)+'</strong><span class="chip amber">aguardando acerto</span></div>'+
-        '<p class="small">Faça o repasse na aba <strong>Acerto</strong>: a plataforma confirma e paga o entregador.</p></div>';
+      return '<div class="linha-row pendente"><span class="linha-ic" aria-hidden="true">⏳</span>'+
+        '<span class="grow"><span class="linha-t">'+esc(c?c.name:"Entregador")+"</span>"+
+        '<span class="linha-s">Faça o repasse na aba Acerto: a plataforma confirma e paga</span></span>'+
+        '<span class="linha-val">'+fmtBRL(w.amountCents)+"</span></div>";
     }).join("");
   }
   h+="<h2>Entregas concluídas</h2>";
   if(!done.length)h+='<p class="muted">Nenhuma entrega concluída ainda.</p>';
-  h+=done.slice(0,40).map(function(d){return deliveryCard(d)}).join("");
+  h+=done.slice(0,5).map(function(d){return deliveryCard(d)}).join("");
+  if(done.length>5)
+    h+='<button type="button" class="linha-row" data-action="ver-entregas">'+
+       '<span class="linha-ic" aria-hidden="true">🛵</span>'+
+       '<span class="grow"><span class="linha-t">Ver todas as entregas</span>'+
+       '<span class="linha-s">'+done.length+' concluída(s) no histórico</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   return h;
+}
+/* 1.8.1: folhas das Financas da loja (mesmos valores e botoes) */
+function openFinancasComo(){
+  openSheet("<h2>💰 Como funciona o dinheiro</h2>"+
+    '<p class="small">O cliente paga a loja direto no Pix (produtos + entrega). '+
+    'No <strong>Acerto</strong>, você repassa à plataforma as taxas dos entregadores + '+
+    'a taxa da plataforma, anexando o comprovante; a plataforma confirma e paga cada '+
+    'entregador. O dinheiro dos produtos fica na sua conta.</p>'+
+    '<p class="small"><strong>Pagamento direto (exceção):</strong> se um dia pagar um '+
+    'entregador direto no Pix dele, registre na lista: essa taxa sai do acerto para '+
+    'não cobrar duas vezes. O pagamento só fecha com o comprovante anexado.</p>'+
+    '<p class="small"><strong>Extrato:</strong> “Produtos” é só o valor dos produtos '+
+    '(devolução não conta como venda). “Taxa recebida” é a entrega que o cliente do app '+
+    'pagou no Pix da loja. “Entregadores” é a taxa que sai pelo acerto (quando o cliente '+
+    'paga direto ao entregador, não sai do seu caixa). “Plataforma” é a taxa do '+
+    'Vapt-vupt, se houver cobrança configurada.</p>'+
+    '<p class="small"><strong>Dinheiro em espécie:</strong> se o entregador deixar na '+
+    'loja, entra no seu caixa quando você confirmar; se ele descontar do saldo, o valor '+
+    'abate o repasse no Acerto.</p>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "financas-como");
+}
+function openPayDirectSheet(cid){
+  var m=me();if(!m)return;
+  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
+  var g={total:0,n:0};
+  done.filter(function(d){return !d.paid}).forEach(function(d){
+    if(d.courierId!==cid||settledByDelivery(m.id)[d.id])return;
+    if(promoCentsOf(d)>0||d.directPaidAt)return;
+    g.total+=Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d));g.n++;
+  });
+  var c=profileById(cid);
+  openSheet("<h2>🛵 Pagar direto — "+esc(c?c.name:"Entregador")+"</h2>"+
+    '<div class="row"><strong class="grow" style="font-size:17px">'+
+    g.n+' entrega(s) pendente(s)</strong>'+
+    '<span class="big-money" style="font-size:24px">'+fmtBRL(g.total)+"</span></div>"+
+    '<div class="small pix-key">'+(c&&c.pixKey?"Pix: "+esc(c.pixKey)
+      :"Sem chave Pix cadastrada")+"</div>"+
+    '<div class="btn-row mt">'+
+    (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
+    '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
+    '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar direto de uma vez</button></div>'+
+    '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante e registre. O pagamento só fecha com o comprovante anexado.</p>'+
+    proofPickerHtml("proof-"+cid,"Enviar comprovante do Pix")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "pay-direct",cid);
+  afterRender();
+}
+function openExtratoSheet(){
+  var m=me();if(!m)return;
+  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
+  var t=now();
+  function sumRange(from,fn){return done.filter(function(d){return d.deliveredAt>=from})
+    .reduce(function(s,d){return s+fn(d)},0)}
+  var periodsExt=[["Hoje",new Date().setHours(0,0,0,0)],["Semana",startOfWeek(t)],["Mês",startOfMonth(t)]];
+  openSheet("<h2>🧾 Extrato completo</h2>"+
+    '<div class="table-wrap"><table><tr><th>Período</th>'+
+    '<th class="r">Produtos</th><th class="r">Taxa recebida</th>'+
+    '<th class="r">Entregadores</th><th class="r">Plataforma</th><th class="r">Líquido</th></tr>'+
+    periodsExt.map(function(p){
+      var sales=sumRange(p[1],function(d){
+        return d.status==="devolvida"?0:productsCentsOf(d)});
+      var feeIn=sumRange(p[1],function(d){
+        return (d.status==="entregue"&&d.source==="cliente")
+          ?Math.max(0,(d.feeCents||0)-promoCentsOf(d)):0});
+      var cour=sumRange(p[1],function(d){
+        return courierFeeViaStore(d)
+          ?Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d)):0});
+      var plat=sumRange(p[1],function(d){return d.platformFeeCents||0});
+      return "<tr><td><strong>"+p[0]+"</strong></td><td class='r'>"+fmtBRL(sales)+
+        "</td><td class='r'>"+fmtBRL(feeIn)+
+        "</td><td class='r'>−"+fmtBRL(cour)+"</td><td class='r'>−"+fmtBRL(plat)+
+        "</td><td class='r money'>"+fmtBRL(sales+feeIn-cour-plat)+"</td></tr>";
+    }).join("")+"</table></div>"+
+    '<button class="btn dark big mt" data-action="store-invoice">Ver acerto do período</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "extrato");
+  afterRender();
 }
 /* tela de acerto da loja: período atual e anteriores, pedido a pedido */
 function viewStoreAcerto(m,periods){
@@ -14567,41 +14907,56 @@ function openChangePassSheet(kind){
 }
 function viewPerfil(){
   var m=me();
+  function editLine(ic,titulo,sub,focus){
+    return '<button type="button" class="linha-row" data-action="edit-profile" data-focus="'+focus+'">'+
+      '<span class="linha-ic" aria-hidden="true">'+ic+"</span>"+
+      '<span class="grow"><span class="linha-t">'+titulo+"</span>"+
+      '<span class="linha-s">'+sub+"</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">Editar</span></button>';
+  }
   var h="<h1>Conta</h1>"+profileItem(m,true)+
     '<button class="profile-item" data-action="tab" data-tab="suporte">'+
     '<span class="avatar store" style="background:var(--dark)">'+appIcon("suporte")+"</span>"+
     '<span class="grow"><strong style="font-size:17px">Suporte</strong><br>'+
     '<span class="small">Falar com o Vapt-vupt e perguntas rápidas</span></span>'+
     '<span class="sc-chev" aria-hidden="true">›</span></button>';
-  h+='<div class="card">';
   if(m.role==="store"){
-    h+='<div class="kv"><span class="k">Endereço</span><span class="v">'+esc([m.address,m.bairro].filter(Boolean).join(" - ")||"—")+"</span></div>"+
-       '<div class="kv"><span class="k">Responsável</span><span class="v">'+esc(m.ownerName||"—")+"</span></div>";
+    h+=editLine("🏪","Dados da loja",
+        esc([m.address,m.bairro].filter(Boolean).join(" - ")||"endereço não informado")+
+        " • responsável: "+esc(m.ownerName||"—"),"f-address");
+    h+=editLine("💰","Chave Pix da loja",
+        esc(m.pixKey||"não cadastrada — o cliente paga nela"),"f-store-pix");
+    h+=editLine("📱","WhatsApp",esc(fmtPhone(m.whatsapp)),"f-whats");
+    h+='<button type="button" class="linha-row" data-action="use-my-location-profile">'+
+       '<span class="linha-ic" aria-hidden="true">📍</span>'+
+       '<span class="grow"><span class="linha-t">Estou na loja</span>'+
+       '<span class="linha-s">Fixar minha localização como o ponto da loja</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }else{
-    h+='<div class="kv"><span class="k">Veículo</span><span class="v">'+(m.vehicle==="bike"?"Bicicleta":"Moto")+
-       (m.plate?" • "+esc(m.plate):"")+"</span></div>"+
-       '<div class="kv"><span class="k">Chave Pix</span><span class="v pix-key">'+esc(m.pixKey||"não cadastrada")+"</span></div>"+
-       '<div class="kv"><span class="k">Bairro de casa</span><span class="v">'+esc(m.homeBairro||"—")+"</span></div>"+
-       '<div class="kv"><span class="k">Meta do dia</span><span class="v">'+(m.dailyGoalCents?fmtBRL(m.dailyGoalCents):"—")+"</span></div>";
+    h+=editLine("🛵","Veículo",
+        (m.vehicle==="bike"?"Bicicleta":"Moto")+(m.plate?" • "+esc(m.plate):""),"f-vehicle");
+    h+=editLine("💰","Chave Pix",
+        esc(m.pixKey||"não cadastrada — para receber da plataforma"),"f-pix");
+    h+=editLine("🏠","Bairro de casa",esc(m.homeBairro||"não informado"),"f-home");
+    h+=editLine("🎯","Meta do dia",
+        m.dailyGoalCents?fmtBRL(m.dailyGoalCents):"não definida","f-goal");
+    h+=editLine("📱","WhatsApp",esc(fmtPhone(m.whatsapp)),"f-whats");
+    /* voz como interruptor em linha (mesmo id de sempre) */
+    h+='<div class="linha-row"><span class="linha-ic" aria-hidden="true">🔊</span>'+
+       '<span class="grow"><span class="linha-t">Voz anunciando a corrida</span>'+
+       '<span class="linha-s">Depois de 5 segundos de toque, lê a corrida</span></span>'+
+       '<button type="button" class="btn ghost small-btn linha-edit" data-action="test-voice">Testar</button>'+
+       '<label class="switch"><input type="checkbox" id="voice-toggle" aria-label="Voz anunciando a corrida"'+(S.voiceOn?" checked":"")+'><span class="tr"></span></label></div>';
   }
-  h+='<div class="kv"><span class="k">WhatsApp</span><span class="v">'+esc(fmtPhone(m.whatsapp))+"</span></div>"+
-     '<div class="btn-row mt"><button class="btn dark" data-action="edit-profile">Editar perfil</button>'+
-      (m.role==="store"?'<button class="btn green" data-action="use-my-location-profile">Estou na loja: fixar minha localização</button>':"")+
-     "</div></div>";
-  if(m.role==="courier"){
-    h+='<div class="card"><h3>Chamada de entrega</h3>'+
-       '<div class="switch-row"><div class="grow"><strong>Voz anunciando a corrida</strong>'+
-       '<div class="small">Depois de 5 segundos de toque, a voz lê coleta, entrega, distância, ganho e pagamento.</div></div>'+
-       '<label class="switch"><input type="checkbox" id="voice-toggle" aria-label="Voz anunciando a corrida"'+(S.voiceOn?" checked":"")+'><span class="tr"></span></label></div>'+
-       '<button class="btn ghost mt" data-action="test-voice">🔊 Testar a voz</button></div>';
-  }
-  h+=pushCardHtml();
-  h+='<div class="card pass-row"><div class="grow"><strong>🔒 Senha do perfil</strong>'+
-     '<div class="small">Toque para trocar quando quiser.</div></div>'+
-     '<button type="button" class="pass-btn" data-action="open-change-pass" '+
-     'data-kind="perfil">Trocar senha</button></div>';
+  h+=pushLineHtml();
+  h+='<button type="button" class="linha-row" data-action="open-change-pass" data-kind="perfil">'+
+     '<span class="linha-ic" aria-hidden="true">🔒</span>'+
+     '<span class="grow"><span class="linha-t">Senha do perfil</span>'+
+     '<span class="linha-s">Toque para trocar quando quiser</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   h+=installButtonHtml();
-  h+='<button class="btn ghost btn-block mt" data-action="logout-profile">Sair da conta neste aparelho</button>';
+  h+='<div class="linha-discreta"><span class="grow">Sessão neste aparelho</span>'+
+     '<button type="button" class="pass-btn" data-action="logout-profile">Sair da conta</button></div>';
   return h;
 }
 
@@ -14697,12 +15052,12 @@ function viewAdmin(){
   else if(S.adminTab==="entregas")h+=viewAdminEntregas();
   else if(S.adminTab==="cobranca")h+=viewAdminCobranca();
   else if(S.adminTab==="suporte")h+=viewAdminSuporte();
-  if(!noMapa)h+='<div class="card mt pass-row"><div class="grow">'+
-     '<strong>🔒 Senha do Adm</strong>'+
-     '<div class="small">Toque para trocar quando quiser.</div></div>'+
+  /* 1.8.1: senha/sair em linha discreta no fim (nao somem) */
+  if(!noMapa)h+='<div class="linha-discreta">'+
+     '<span class="grow">🔒 Senha do Adm</span>'+
      '<button type="button" class="pass-btn" data-action="open-change-pass" '+
-     'data-kind="admin">Trocar senha</button></div>';
-  if(!noMapa)h+='<button class="btn ghost big" data-action="admin-logout">Sair do painel</button>';
+     'data-kind="admin">Trocar senha</button>'+
+     '<button type="button" class="pass-btn" data-action="admin-logout">Sair</button></div>';
   h+='</main>';
   h+=admSheetHtml()+admBottomNavHtml();
   return h;
@@ -15044,6 +15399,71 @@ function initSoonEditMap(){
   });
   setTimeout(function(){if(soonEditMap)soonEditMap.invalidateSize()},60);
 }
+/* 1.8.1: avisos do Adm em linha; a explicacao completa abre em folha */
+function adminPushLineHtml(){
+  var perm=pushPermission();
+  var titulo=!pushSupported()?"Avisos neste aparelho"
+    :perm!=="granted"?"Ativar avisos do Adm":"Avisos do Adm ativados";
+  var sub=!pushSupported()?"Toque para ver como ativar"
+    :perm!=="granted"?"Apita na hora quando um cliente precisar do código"
+    :"Pedido de código apita mesmo com o app fechado";
+  return '<button type="button" class="linha-row'+(perm!=="granted"?" warn":"")+
+    '" data-action="adm-push-line" aria-label="'+esc(titulo)+' — abrir explicação">'+
+    '<span class="linha-ic" aria-hidden="true">'+(perm==="granted"?"🔔":"🔕")+"</span>"+
+    '<span class="grow"><span class="linha-t">'+esc(titulo)+"</span>"+
+    '<span class="linha-s">'+esc(sub)+"</span></span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+}
+function openAdmPushSheet(){
+  openSheet("<h2>Avisos do Adm neste celular</h2>"+adminPushCardHtml()+
+    '<button type="button" class="btn ghost big mt" data-action="close-sheet">Fechar</button>',
+    "avisos-adm");
+}
+/* 1.8.1: detalhe da pendencia do Painel (mesmo conteudo de antes) */
+function openAdmPendencia(kind,id){
+  var h="";
+  if(kind==="dinheiro"){
+    var cashPend=pendingCashDeliveries();
+    var cashPendTotal=cashPend.reduce(function(sum,d){return sum+cashStoreCentsOf(d)},0);
+    var deductionPend=S.deliveries.reduce(function(sum,d){
+      return sum+cashDeductionCourierPending(d)},0);
+    h="<h2>💵 Dinheiro em espécie</h2>"+
+      '<div class="kv"><span class="k">A deixar nas lojas (pendente)</span><span class="v">'+
+        fmtBRL(cashPendTotal)+" ("+cashPend.length+" entrega(s))</span></div>"+
+      '<div class="kv"><span class="k">Desconto do saldo a abater dos entregadores</span><span class="v">'+
+        fmtBRL(deductionPend)+"</span></div>";
+  }else{
+    var o=orderById(id);if(!o)return;
+    if(kind==="pagamento")
+      h="<h2>🧾 Aguardando confirmação de pagamento</h2>"+
+        '<div class="row"><strong class="grow">'+esc(o.storeName)+" • "+
+        esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
+        '<div class="small">'+fmtDate(o.createdAt)+" • "+
+        (o.paymentStatus==="nao_caiu"?"loja marcou que não caiu — aguardando reenvio"
+          :"comprovante enviado, aguardando a loja confirmar")+"</div>"+
+        savedProofOcrBadgeHtml("pixProof",o,
+          {totalCents:o.totalCents,receiverName:o.storeName||"",
+           pixKey:(profileById(o.storeId)||{}).pixKey||""})+
+        proofHtml(o.pixProofData,o.pixProofName,"comprovante Pix do cliente");
+    else if(kind==="reembolso")
+      h="<h2>↩️ Reembolso</h2>"+
+        '<div class="row"><strong class="grow">'+esc(o.storeName)+" • "+
+        esc(o.customerName)+'</strong><span class="money">'+fmtBRL(refundDueCents(o))+"</span></div>"+
+        '<div class="small">'+esc(refundReasonLabel(o))+" • "+
+        (o.refundStatus==="enviado"
+          ?"✅ enviado"+(o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")
+          :"⏳ pendente desde "+fmtDate(o.refundRequestedAt||o.createdAt))+"</div>"+
+        refundProofHtml(o);
+    else
+      h="<h2>⚠️ Item faltando/errado</h2>"+
+        '<div class="row"><strong class="grow">'+esc(o.storeName)+" • "+
+        esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
+        issueInfoHtml(o);
+  }
+  openSheet(h+'<button type="button" class="btn ghost big mt" '+
+    'data-action="close-sheet">Fechar</button>',"adm-pendencia",id||kind);
+  afterRender();
+}
 function viewAdminPainel(){
   var t=now();
   var done=S.deliveries.filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
@@ -15051,7 +15471,7 @@ function viewAdminPainel(){
   var platformMonth=done.filter(function(d){return d.deliveredAt>=startOfMonth(t)})
     .reduce(function(s,d){return s+(d.platformFeeCents||0)},0);
   var openSupport=S.support.filter(function(s){return !s.reply}).length;
-  return (pushPermission()!=="granted"?adminPushCardHtml():"")+
+  return (pushPermission()!=="granted"?adminPushLineHtml():"")+
     limitWarningHtml()+(function(){
       var aguardando=S.orders.filter(orderAwaitingPayment).length;
       var acertos=S.settlements.filter(function(x){
@@ -15105,31 +15525,37 @@ function viewAdminPainel(){
       var deductionPend=S.deliveries.reduce(function(sum,d){
         return sum+cashDeductionCourierPending(d)},0);
       var out="";
+      /* 1.8.1: pendencia em linha com destaque; detalhe abre em folha */
+      function pendLine(kind,id,ic,titulo,sub,valor){
+        return '<button type="button" class="linha-row pendente" '+
+          'data-action="adm-pendencia" data-kind="'+kind+'" data-id="'+id+'">'+
+          '<span class="linha-ic" aria-hidden="true">'+ic+"</span>"+
+          '<span class="grow"><span class="linha-t">'+titulo+"</span>"+
+          '<span class="linha-s">'+sub+"</span></span>"+
+          '<span class="linha-val">'+valor+"</span>"+
+          '<span class="linha-chev" aria-hidden="true">›</span></button>';
+      }
       if(awaiting.length)
         out+="<h2>💰 Aguardando confirmação de pagamento ("+awaiting.length+")</h2>"+
           awaiting.slice(0,10).map(function(o){
-            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
-              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
-              '<div class="small">'+fmtDate(o.createdAt)+" • "+
+            return pendLine("pagamento",o.id,"🧾",
+              esc(o.storeName)+" • "+esc(o.customerName),
               (o.paymentStatus==="nao_caiu"?"loja marcou que não caiu — aguardando reenvio"
-                :"comprovante enviado, aguardando a loja confirmar")+"</div>"+
-              savedProofOcrBadgeHtml("pixProof",o,
-                {totalCents:o.totalCents,receiverName:o.storeName||"",
-                 pixKey:(profileById(o.storeId)||{}).pixKey||""})+
-              proofHtml(o.pixProofData,o.pixProofName,"comprovante Pix do cliente")+"</div>";
+                :"comprovante enviado, aguardando a loja confirmar")+" • "+fmtDate(o.createdAt),
+              fmtBRL(o.totalCents));
           }).join("");
       var refundsAll=S.orders.filter(function(o){return o.refundStatus})
         .sort(function(a,b){return (b.refundRequestedAt||b.createdAt||0)-(a.refundRequestedAt||a.createdAt||0)});
       if(refundsAll.length)
         out+="<h2>↩️ Reembolsos ("+refundsAll.filter(orderRefundPending).length+" pendente(s))</h2>"+
           refundsAll.slice(0,10).map(function(o){
-            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
-              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(refundDueCents(o))+"</span></div>"+
-              '<div class="small">'+esc(refundReasonLabel(o))+" • "+
+            return pendLine("reembolso",o.id,"↩️",
+              esc(o.storeName)+" • "+esc(o.customerName),
+              esc(refundReasonLabel(o))+" • "+
               (o.refundStatus==="enviado"
                 ?"✅ enviado"+(o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")
-                :"⏳ pendente desde "+fmtDate(o.refundRequestedAt||o.createdAt))+"</div>"+
-              refundProofHtml(o)+"</div>";
+                :"⏳ pendente desde "+fmtDate(o.refundRequestedAt||o.createdAt)),
+              fmtBRL(refundDueCents(o)));
           }).join("");
       var issuesAll=S.orders.filter(function(o){return o.issueStatus})
         .sort(function(a,b){return (b.issueAt||0)-(a.issueAt||0)});
@@ -15137,108 +15563,120 @@ function viewAdminPainel(){
         out+="<h2>⚠️ Item faltando/errado ("+
           issuesAll.filter(function(o){return o.issueStatus==="aberto"}).length+" aberto(s))</h2>"+
           issuesAll.slice(0,10).map(function(o){
-            return '<div class="card"><div class="row"><strong class="grow">'+esc(o.storeName)+
-              " • "+esc(o.customerName)+'</strong><span class="money">'+fmtBRL(o.totalCents)+"</span></div>"+
-              issueInfoHtml(o)+"</div>";
+            return pendLine("problema",o.id,"⚠️",
+              esc(o.storeName)+" • "+esc(o.customerName),
+              esc(issueTypeLabel(o.issueType))+" • "+
+              (o.issueStatus==="aberto"?"aberto":"resolvido"),
+              fmtBRL(o.totalCents));
           }).join("");
       if(cashPend.length||deductionPend>0)
-        out+='<div class="card"><h3>💵 Dinheiro em espécie</h3>'+
-          '<div class="kv"><span class="k">A deixar nas lojas (pendente)</span><span class="v">'+
-            fmtBRL(cashPendTotal)+" ("+cashPend.length+" entrega(s))</span></div>"+
-          '<div class="kv"><span class="k">Desconto do saldo a abater dos entregadores</span><span class="v">'+
-            fmtBRL(deductionPend)+"</span></div></div>";
+        out+=pendLine("dinheiro","","💵","Dinheiro em espécie",
+          cashPend.length+" entrega(s) a deixar nas lojas • desconto do saldo "+
+            fmtBRL(deductionPend),
+          fmtBRL(cashPendTotal));
       return out;
     })()+
     "<h2>Últimas entregas</h2>"+
-    (S.deliveries.length?S.deliveries.slice(0,15).map(function(d){return deliveryCard(d)}).join("")
+    (S.deliveries.length?S.deliveries.slice(0,3).map(function(d){return deliveryCard(d)}).join("")+
+      '<button type="button" class="linha-row" data-action="admin-tab" data-tab="entregas">'+
+      '<span class="linha-ic" aria-hidden="true">🛵</span>'+
+      '<span class="grow"><span class="linha-t">Ver todas as entregas</span>'+
+      '<span class="linha-s">'+S.deliveries.length+' entrega(s) no total</span></span>'+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>'
                         :'<p class="muted">Nenhuma entrega ainda.</p>');
 }
 function viewAdminCarteira(){
   var c=carteiraStats();
-  function kv(k,v){return '<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+"</span></div>"}
+  function stat(label,value,detail){
+    return '<div class="adm-stat"><div class="l">'+label+'</div>'+
+      '<div class="v">'+value+'</div><div class="d">'+(detail||"&nbsp;")+"</div></div>";
+  }
+  /* 1.8.1: numeros em grade compacta; texto do lojista atras de botao */
   var h="<h2>👥 Carteira de clientes</h2>"+
-    '<p class="small mb">Os números para mostrar ao lojista: quanta gente abre o app e quantos '+
+    '<div class="adm-stats">'+
+    stat("Clientes cadastrados",c.clientes,
+      c.clientes30+" novo(s) em 30 dias")+
+    stat("Acessos 30 dias",c.acessos30.total,
+      c.acessosHoje.total+" hoje")+
+    stat("Acessos 7 dias",c.acessos7.total,"aberturas do app")+
+    stat("Acessos total",c.acessosTotal.total,"desde a contagem")+
+    stat("Novos hoje",c.clientesHoje,c.clientes7+" em 7 dias")+
+    stat("Cadastrados que pediram",c.cadastradosQuePediu,
+      c.clientesQuePediu+" clientes no total")+
+    stat("Pedidos 30 dias",c.pedidos30,
+      c.pedidosHoje+" hoje • "+c.pedidos7+" em 7 dias")+
+    stat("Pedidos total",c.pedidosTotal,"desde o início")+
+    stat("Lojas",c.lojas,c.lojasAbertas+" aberta(s) agora")+
+    stat("Entregadores",c.entregadores,
+      c.entregadoresDisponiveis+" disponível(is) agora")+
+    "</div>"+
+    '<button type="button" class="linha-row" data-action="carteira-texto">'+
+    '<span class="linha-ic" aria-hidden="true">📤</span>'+
+    '<span class="grow"><span class="linha-t">Ver texto para compartilhar</span>'+
+    '<span class="linha-s">Resumo pronto para convencer o lojista, só com totais</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>'+
+    '<button type="button" class="linha-row" data-action="carteira-como">'+
+    '<span class="linha-ic" aria-hidden="true">ℹ️</span>'+
+    '<span class="grow"><span class="linha-t">Como a contagem funciona</span>'+
+    '<span class="linha-s">O que entra nos números da carteira</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  return h;
+}
+function openCarteiraTexto(){
+  openSheet("<h2>📤 Resumo para convencer o lojista</h2>"+
+    '<p class="small">Texto pronto, só com os totais — nenhum nome ou telefone de cliente.</p>'+
+    '<div class="cart-share">'+esc(carteiraShareText())+"</div>"+
+    '<div class="btn-row">'+
+      '<button class="btn red" data-action="admin-share-carteira">📤 Compartilhar resumo</button>'+
+      '<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/?text='+
+        encodeURIComponent(carteiraShareText())+'">WhatsApp</a>'+
+      '<button class="btn ghost" data-action="copy-text" data-text="'+
+        esc(carteiraShareText())+'">Copiar texto</button>'+
+    "</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "carteira-texto");
+}
+function openCarteiraComo(){
+  var c=carteiraStats();
+  openSheet("<h2>ℹ️ Como a contagem funciona</h2>"+
+    '<p class="small">Os números para mostrar ao lojista: quanta gente abre o app e quantos '+
     'clientes já têm cadastro. O cliente pode <strong>pedir sem cadastro</strong> ou '+
     '<strong>cadastrar conta</strong> (nome e WhatsApp, com código de indicação) — a carteira '+
     'conta os dois, sem mostrar nome nem telefone de ninguém.</p>'+
-    '<div class="cart-hero"><div class="nums">'+
-      '<div><div class="n">'+c.clientes+'</div><div class="l">Clientes cadastrados</div></div>'+
-      '<div><div class="n">'+c.acessos30.total+'</div><div class="l">Acessos em 30 dias</div></div>'+
-    "</div></div>"+
-    '<div class="card"><h3>📱 Acessos ao app</h3>'+
-      kv("Hoje",c.acessosHoje.total)+kv("Últimos 7 dias",c.acessos7.total)+
-      kv("Últimos 30 dias",c.acessos30.total)+kv("Desde o início da contagem",c.acessosTotal.total)+
-      '<p class="hint">Quem abriu nos últimos 30 dias: '+c.acessos30.visitante+
-      ' visitante(s) sem cadastro • '+c.acessos30.cliente+' cliente(s) cadastrado(s) • '+
-      c.acessos30.loja+' loja(s) • '+c.acessos30.entregador+' entregador(es). '+
-      'Cada abertura conta uma vez (reabrir em menos de 5 minutos não duplica) e o seu '+
-      'acesso de administrador não entra na conta. A contagem começou nesta versão do app: '+
-      'aberturas anteriores não foram registradas.</p></div>'+
-    '<div class="card"><h3>👥 Clientes cadastrados</h3>'+
-      kv("Total",c.clientes)+kv("Novos hoje",c.clientesHoje)+
-      kv("Novos nos últimos 7 dias",c.clientes7)+kv("Novos nos últimos 30 dias",c.clientes30)+
-      kv("Cadastrados que já pediram",c.cadastradosQuePediu)+
-      kv("Clientes que já pediram (com ou sem cadastro)",c.clientesQuePediu)+"</div>"+
-    '<div class="grid2 mb">'+
-      '<div class="stat"><div class="l">Pedidos em 30 dias</div><div class="v">'+c.pedidos30+
-        ' <span class="small">('+c.pedidosHoje+' hoje • '+c.pedidos7+' em 7 dias)</span></div></div>'+
-      '<div class="stat"><div class="l">Pedidos desde o início</div><div class="v">'+c.pedidosTotal+"</div></div>"+
-      '<div class="stat"><div class="l">Lojas cadastradas</div><div class="v">'+c.lojas+
-        ' <span class="small">('+c.lojasAbertas+' aberta(s) agora)</span></div></div>'+
-      '<div class="stat"><div class="l">Entregadores cadastrados</div><div class="v">'+c.entregadores+
-        ' <span class="small">('+c.entregadoresDisponiveis+' disponível(is) agora)</span></div></div>'+
-    "</div>"+
-    '<div class="card"><h3>📤 Resumo para convencer o lojista</h3>'+
-      '<p class="small">Texto pronto, só com os totais — nenhum nome ou telefone de cliente.</p>'+
-      '<div class="cart-share">'+esc(carteiraShareText())+"</div>"+
-      '<div class="btn-row">'+
-        '<button class="btn red" data-action="admin-share-carteira">📤 Compartilhar resumo</button>'+
-        '<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/?text='+
-          encodeURIComponent(carteiraShareText())+'">WhatsApp</a>'+
-        '<button class="btn ghost" data-action="copy-text" data-text="'+
-          esc(carteiraShareText())+'">Copiar texto</button>'+
-      "</div></div>";
-  return h;
+    '<p class="small">Quem abriu nos últimos 30 dias: '+c.acessos30.visitante+
+    ' visitante(s) sem cadastro • '+c.acessos30.cliente+' cliente(s) cadastrado(s) • '+
+    c.acessos30.loja+' loja(s) • '+c.acessos30.entregador+' entregador(es). '+
+    'Cada abertura conta uma vez (reabrir em menos de 5 minutos não duplica) e o seu '+
+    'acesso de administrador não entra na conta. A contagem começou nesta versão do app: '+
+    'aberturas anteriores não foram registradas.</p>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "carteira-como");
 }
 function viewAdminCadastros(){
+  /* 1.8.1: linha por cadastro; acoes abrem em folha. Pedido de
+     codigo continua em destaque no topo, como antes. */
   function row(p){
-    return '<div class="card"><div class="row"><span class="avatar '+p.role+'">'+esc(initials(p.name))+"</span>"+
-      '<div class="grow"><strong>'+esc(p.name)+"</strong><br><span class='small'>"+
-      (p.role==="store"?"Loja • "+esc([p.address,p.bairro].filter(Boolean).join(" - "))
-        :"Entregador • "+(p.vehicle==="bike"?"Bike":"Moto")+(p.plate?" • "+esc(p.plate):"")+
-         " • "+courierStatusLabel(p))+
-      "<br>WhatsApp: "+esc(fmtPhone(p.whatsapp))+
-      "<br>Conta: "+(p.authUid?"🔒 conta de verdade ativa (Firebase Auth)"
-        :p.resetPending?"⏳ redefinição liberada — aguardando o código"
-        :p.passwordHash?"🔑 senha antiga — migra no primeiro login da pessoa"
-        :"⚠️ ainda não criada")+"</span></div></div>"+
-      (p.role==="store"
-        ?'<div class="row wrap" style="margin-top:8px">'+storeOpenChip(p)+
-         '<span class="chip '+(p.lat!=null?"green":"amber")+'">'+
-         (p.lat!=null?"📍 Local confirmado":"⚠️ Local a confirmar")+"</span></div>"+
-         storeOpenChangedNote(p)
-        :"")+
-      '<div class="btn-row mt">'+
-      (p.whatsapp?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
-      (p.role==="store"?'<button class="btn red small-btn" data-action="admin-store-pin" data-id="'+p.id+'">📍 Local no mapa</button>'+
-        '<button class="btn amber small-btn" data-action="admin-open-menu" data-id="'+p.id+'">🍔 Cardápio</button>'+
-        '<button class="btn '+(storeOpen(p)?"red":"green")+' small-btn" data-action="store-toggle-open" data-id="'+p.id+'">'+
-        (storeOpen(p)?"🔴 Fechar loja":"🟢 Abrir loja")+"</button>":"")+
-      '<button class="btn ghost small-btn" data-action="admin-edit-profile" data-id="'+p.id+'">✏️ Editar dados</button>'+
-      (hasPassword(p)?'<button class="btn ghost small-btn" data-action="admin-reset-password" data-id="'+p.id+'">Redefinir senha</button>':"")+
-      '<button class="btn ghost small-btn" data-action="admin-delete-profile" data-id="'+p.id+'">Excluir</button>'+
-      "</div></div>";
+    var situacao=p.role==="store"
+      ?(storeOpen(p)?"🟢 aberta":"🔴 fechada")+" • "+
+        (p.lat!=null?"📍 local confirmado":"⚠️ local a confirmar")
+      :courierStatusLabel(p);
+    return '<button type="button" class="linha-row" data-action="cadastro-open" data-id="'+p.id+'">'+
+      '<span class="avatar '+p.role+'">'+esc(initials(p.name))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(p.name)+"</span>"+
+      '<span class="linha-s">'+(p.role==="store"?"Loja":"Entregador")+" • "+
+      esc(fmtPhone(p.whatsapp))+" • "+situacao+"</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">Abrir</span></button>';
   }
   var clientes=S.customers.slice().sort(function(a,b){
     return String(a.name||"").localeCompare(String(b.name||""))});
   var custHtml=clientes.slice(0,60).map(function(c){
     var store=profileById(c.storeId);
-    return '<div class="card"><strong>'+esc(c.name||"Cliente")+"</strong>"+
-      '<div class="small">'+esc([c.address,c.bairro].filter(Boolean).join(" - ")||"sem endereço")+
-      "<br>WhatsApp: "+esc(fmtPhone(c.phone)||"—")+
-      (store?"<br>Cliente da loja: "+esc(store.name):"")+"</div>"+
-      (validWhats(c.phone)?'<div class="btn-row mt"><a class="btn green small-btn" target="_blank" rel="noopener" href="'+
-        waLink(c.phone,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a></div>':"")+"</div>";
+    return '<button type="button" class="linha-row" data-action="cadastro-cliente-open" data-id="'+c.id+'">'+
+      '<span class="avatar customer">'+esc(initials(c.name||"Cliente"))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(c.name||"Cliente")+"</span>"+
+      '<span class="linha-s">'+esc(fmtPhone(c.phone)||"sem WhatsApp")+
+      (store?" • cliente da loja "+esc(store.name):"")+"</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">Abrir</span></button>';
   }).join("");
   var recovery=(S.recoveryRequests||[]).filter(function(r){
     return r.status!=="concluido"}).slice().sort(function(a,b){
@@ -15280,6 +15718,51 @@ function viewAdminCadastros(){
     (couriers().length?couriers().map(row).join(""):'<p class="muted">Nenhum entregador cadastrado.</p>')+
     "<h2>Clientes ("+clientes.length+")</h2>"+
     (clientes.length?custHtml:'<p class="muted">Nenhum cliente salvo ainda (clientes das lojas e do app aparecem aqui).</p>');
+}
+function openCadastroSheet(id){
+  var p=profileById(id);if(!p)return;
+  openSheet('<div class="row"><span class="avatar '+p.role+'">'+esc(initials(p.name))+"</span>"+
+    '<div class="grow"><strong style="font-size:18px">'+esc(p.name)+"</strong><br>"+
+    '<span class="small">'+
+    (p.role==="store"?"Loja • "+esc([p.address,p.bairro].filter(Boolean).join(" - "))
+      :"Entregador • "+(p.vehicle==="bike"?"Bike":"Moto")+(p.plate?" • "+esc(p.plate):"")+
+       " • "+courierStatusLabel(p))+
+    "<br>WhatsApp: "+esc(fmtPhone(p.whatsapp))+
+    "<br>Conta: "+(p.authUid?"🔒 conta de verdade ativa (Firebase Auth)"
+      :p.resetPending?"⏳ redefinição liberada — aguardando o código"
+      :p.passwordHash?"🔑 senha antiga — migra no primeiro login da pessoa"
+      :"⚠️ ainda não criada")+"</span></div></div>"+
+    (p.role==="store"
+      ?'<div class="row wrap" style="margin-top:8px">'+storeOpenChip(p)+
+       '<span class="chip '+(p.lat!=null?"green":"amber")+'">'+
+       (p.lat!=null?"📍 Local confirmado":"⚠️ Local a confirmar")+"</span></div>"+
+       storeOpenChangedNote(p)
+      :"")+
+    '<div class="btn-row mt">'+
+    (p.whatsapp?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
+    (p.role==="store"?'<button class="btn red small-btn" data-action="admin-store-pin" data-id="'+p.id+'">📍 Local no mapa</button>'+
+      '<button class="btn amber small-btn" data-action="admin-open-menu" data-id="'+p.id+'">🍔 Cardápio</button>'+
+      '<button class="btn '+(storeOpen(p)?"red":"green")+' small-btn" data-action="store-toggle-open" data-id="'+p.id+'">'+
+      (storeOpen(p)?"🔴 Fechar loja":"🟢 Abrir loja")+"</button>":"")+
+    '<button class="btn ghost small-btn" data-action="admin-edit-profile" data-id="'+p.id+'">✏️ Editar dados</button>'+
+    (hasPassword(p)?'<button class="btn ghost small-btn" data-action="admin-reset-password" data-id="'+p.id+'">Redefinir senha</button>':"")+
+    '<button class="btn ghost small-btn" data-action="admin-delete-profile" data-id="'+p.id+'">Excluir</button>'+
+    "</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "cadastro",id);
+  afterRender();
+}
+function openCadastroClienteSheet(id){
+  var c=S.customers.find(function(x){return x.id===id});if(!c)return;
+  var store=profileById(c.storeId);
+  openSheet("<h2>"+esc(c.name||"Cliente")+"</h2>"+
+    '<div class="small">'+esc([c.address,c.bairro].filter(Boolean).join(" - ")||"sem endereço")+
+    "<br>WhatsApp: "+esc(fmtPhone(c.phone)||"—")+
+    (store?"<br>Cliente da loja: "+esc(store.name):"")+"</div>"+
+    (validWhats(c.phone)?'<div class="btn-row mt"><a class="btn green small-btn" target="_blank" rel="noopener" href="'+
+      waLink(c.phone,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a></div>':"")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "cadastro-cliente",id);
 }
 /* administrador gerencia o cardápio de qualquer loja: escolhe a loja
    e usa a mesma tela da loja (lançar, editar, pausar, excluir e
@@ -15328,69 +15811,114 @@ function viewAdminIndicacoes(){
   var promoTotal=promoDone.reduce(function(sum,d){return sum+promoCentsOf(d)},0);
   var promoToPay=promoDone.filter(function(d){return !d.paid})
     .reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
+  function stat(label,value,detail){
+    return '<div class="adm-stat"><div class="l">'+label+'</div>'+
+      '<div class="v">'+value+'</div><div class="d">'+(detail||"&nbsp;")+"</div></div>";
+  }
+  /* 1.8.1: grade compacta + como funciona + clientes em linhas */
   var h="<h2>🎁 Indicações e primeira entrega grátis</h2>"+
-    '<p class="small mb">Cliente cadastrado ganha um código. O amigo que se cadastra com o código '+
-    'ganha a primeira entrega grátis (paga só os produtos) e <strong>quem paga o entregador é a '+
-    'plataforma</strong>, registrado aqui como custo de divulgação — não desconta da loja nem do entregador. '+
-    'O entregador aparece em Cobrança como liberado para pagamento assim que a entrega conclui.</p>'+
-    '<div class="grid2 mb">'+
-    '<div class="stat"><div class="l">Clientes cadastrados</div><div class="v">'+list.length+"</div></div>"+
-    '<div class="stat"><div class="l">Vieram por indicação</div><div class="v">'+
-      list.filter(function(c){return c.referredByCode}).length+"</div></div>"+
-    '<div class="stat"><div class="l">Entregas grátis disponíveis</div><div class="v">'+
-      list.filter(function(c){return c.freeDeliveryStatus==="disponivel"}).length+"</div></div>"+
-    '<div class="stat"><div class="l">Entregas grátis usadas</div><div class="v">'+
-      list.filter(function(c){return c.freeDeliveryStatus==="usada"}).length+"</div></div>"+
-    '<div class="stat"><div class="l">Custo da campanha no mês</div><div class="v">'+fmtBRL(promoMonth)+"</div></div>"+
-    '<div class="stat"><div class="l">Custo total da campanha</div><div class="v">'+fmtBRL(promoTotal)+
-      ' <span class="small">('+promoDone.length+" entrega(s) concluída(s))</span></div></div>"+
-    '<div class="stat"><div class="l">A pagar aos entregadores (promo)</div><div class="v">'+fmtBRL(promoToPay)+
-      ' <span class="small">(pague em Cobrança)</span></div></div></div>';
+    '<div class="adm-stats">'+
+    stat("Clientes cadastrados",list.length)+
+    stat("Vieram por indicação",
+      list.filter(function(c){return c.referredByCode}).length)+
+    stat("Entregas grátis disponíveis",
+      list.filter(function(c){return c.freeDeliveryStatus==="disponivel"}).length)+
+    stat("Entregas grátis usadas",
+      list.filter(function(c){return c.freeDeliveryStatus==="usada"}).length)+
+    stat("Custo no mês",fmtBRL(promoMonth))+
+    stat("Custo total",fmtBRL(promoTotal),
+      promoDone.length+" entrega(s) concluída(s)")+
+    stat("A pagar (promo)",fmtBRL(promoToPay),"pague em Cobrança")+
+    "</div>"+
+    '<button type="button" class="linha-row" data-action="indicacoes-como">'+
+    '<span class="linha-ic" aria-hidden="true">🎁</span>'+
+    '<span class="grow"><span class="linha-t">Como funciona a indicação</span>'+
+    '<span class="linha-s">Quem paga a entrega grátis e como ela é registrada</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
   if(promoDels.length){
     h+="<h2>Entregas promocionais ("+promoDels.length+")</h2>"+
-      promoDels.slice(0,30).map(function(d){
-        var ac=S.appCustomers.find(function(c){return c.id===d.appCustomerId});
-        return '<div class="card"><div class="row"><strong class="grow">'+
-          esc(d.storeName||"Loja")+" → "+esc(d.customerName||"Cliente")+
-          '</strong><span class="money">'+fmtBRL(promoCentsOf(d))+"</span></div>"+
-          '<div class="small">'+fmtDate(d.createdAt)+" • "+esc(statusLabel(d))+
-          (d.referredByName?" • indicação de "+esc(d.referredByName):"")+
-          (ac?" • código do cliente "+esc(ac.referralCode):"")+
-          "<br>Entregador: "+esc(d.courierName||"aguardando")+" • "+
-          (d.paid?"✅ taxa já paga ao entregador"
-                 :"⏳ taxa a pagar ao entregador pela plataforma")+"</div></div>";
-      }).join("");
+      promoDels.slice(0,30).map(function(d){return deliveryCard(d)}).join("");
   }
   h+="<h2>Clientes cadastrados ("+list.length+")</h2>";
   if(!list.length)
     h+='<p class="muted">Nenhum cliente cadastrado ainda. O cadastro fica na aba Perfil do app do cliente.</p>';
   h+=list.slice(0,80).map(function(c){
     var indicados=list.filter(function(x){return x.referredById===c.id}).length;
-    return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
-      esc(c.name)+'</strong><span class="chip dark">'+esc(c.referralCode)+"</span></div>"+
-      '<div class="small">WhatsApp: '+esc(fmtPhone(c.phone))+
-      " • cadastro em "+fmtDate(c.createdAt)+
-      (c.referredByName?"<br>Veio pela indicação de <strong>"+esc(c.referredByName)+
-        "</strong> ("+esc(c.referredByCode)+")":"<br>Sem indicação (cadastro direto)")+
-      "<br>Amigos indicados: "+indicados+
-      (c.freeDeliveryStatus
-        ?"<br><strong>"+esc(freeDeliveryStatusLabel(c))+"</strong>"
-        :(c.freeDeliveryDeniedReason==="ja_pediu_antes"
-          ?"<br>Sem entrega grátis: já tinha pedido antes do cadastro."
-          :"<br>Sem entrega grátis (não usou código de amigo)."))+
-      "</div>"+
-      '<div class="btn-row mt">'+
-      (validWhats(c.phone)?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
-        waLink(c.phone,"Olá, "+c.name+"! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
-      '<button class="btn ghost small-btn" data-action="admin-reset-customer" data-id="'+
-        c.id+'">'+(c.authEmail?"Redefinir senha":"Liberar acesso")+"</button>"+
-      "</div></div>";
+    return '<button type="button" class="linha-row" data-action="indicacao-cliente" data-id="'+c.id+'">'+
+      '<span class="avatar customer">'+esc(initials(c.name))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(c.name)+"</span>"+
+      '<span class="linha-s">código '+esc(c.referralCode)+" • "+indicados+
+      " amigo(s) indicado(s)"+
+      (c.freeDeliveryStatus?" • "+esc(freeDeliveryStatusLabel(c)):"")+
+      "</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">Abrir</span></button>';
   }).join("");
   return h;
 }
+function openIndicacoesComo(){
+  openSheet("<h2>🎁 Como funciona a indicação</h2>"+
+    '<p class="small">Cliente cadastrado ganha um código. O amigo que se cadastra com o código '+
+    'ganha a primeira entrega grátis (paga só os produtos) e <strong>quem paga o entregador é a '+
+    'plataforma</strong>, registrado aqui como custo de divulgação — não desconta da loja nem do entregador. '+
+    'O entregador aparece em Cobrança como liberado para pagamento assim que a entrega conclui.</p>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "indicacoes-como");
+}
+function openIndicacaoCliente(id){
+  var list=S.appCustomers;
+  var c=list.find(function(x){return x.id===id});if(!c)return;
+  var indicados=list.filter(function(x){return x.referredById===c.id}).length;
+  openSheet('<div class="row"><strong class="grow" style="font-size:18px">'+
+    esc(c.name)+'</strong><span class="chip dark">'+esc(c.referralCode)+"</span></div>"+
+    '<div class="small">WhatsApp: '+esc(fmtPhone(c.phone))+
+    " • cadastro em "+fmtDate(c.createdAt)+
+    (c.referredByName?"<br>Veio pela indicação de <strong>"+esc(c.referredByName)+
+      "</strong> ("+esc(c.referredByCode)+")":"<br>Sem indicação (cadastro direto)")+
+    "<br>Amigos indicados: "+indicados+
+    (c.freeDeliveryStatus
+      ?"<br><strong>"+esc(freeDeliveryStatusLabel(c))+"</strong>"
+      :(c.freeDeliveryDeniedReason==="ja_pediu_antes"
+        ?"<br>Sem entrega grátis: já tinha pedido antes do cadastro."
+        :"<br>Sem entrega grátis (não usou código de amigo)."))+
+    "</div>"+
+    '<div class="btn-row mt">'+
+    (validWhats(c.phone)?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
+      waLink(c.phone,"Olá, "+c.name+"! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
+    '<button class="btn ghost small-btn" data-action="admin-reset-customer" data-id="'+
+      c.id+'">'+(c.authEmail?"Redefinir senha":"Liberar acesso")+"</button>"+
+    "</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "indicacao-cliente",id);
+  afterRender();
+}
 function viewAdminTaxas(){
   var s=S.settings;
-  var h='<form id="settings-form"><div class="card"><h3>Taxa de entrega</h3>'+
+  var migrated=S.profiles.filter(function(p){return !!p.authUid}).length;
+  function linha(action,ic,titulo,sub,btn){
+    return '<button type="button" class="linha-row" data-action="'+action+'">'+
+      '<span class="linha-ic" aria-hidden="true">'+ic+"</span>"+
+      '<span class="grow"><span class="linha-t">'+titulo+"</span>"+
+      '<span class="linha-s">'+sub+"</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">'+btn+"</span></button>";
+  }
+  /* 1.8.1: cada assunto em linha com a situacao; editar abre folha */
+  return "<h2>⚙️ Taxas e avisos</h2>"+
+    linha("taxas-entrega","🛵","Taxa de entrega",
+      fmtBRL(s.baseFeeCents)+" fixa + "+fmtBRL(s.perKmCents)+"/km loja → cliente"+
+      (s.chargeCourierLeg?" • cobra também entregador → loja":""),"Editar")+
+    linha("taxas-bonus","⭐","Bônus sugerido",
+      fmtBRL(s.bonusSuggestionCents)+" após "+s.bonusAfterMinutes+
+      " min sem aceite • cancelar sem custo após "+s.cancelFreeAfterMinutes+" min","Editar")+
+    linha("taxas-seguranca","🔒","Segurança do banco",
+      migrated+" de "+S.profiles.length+" conta(s) migrada(s)","Ver")+
+    adminPushLineHtml()+
+    linha("taxas-push","🔔","Notificações push",
+      pushVapidKey()?"Chave pública configurada • servidor de envio ligado"
+        :"⚠️ Sem chave pública ainda","Ver");
+}
+function openTaxasSheet(focusId){
+  var s=S.settings;
+  openSheet('<form id="settings-form"><h2>🛵 Taxa de entrega</h2>'+
     '<div class="grid2"><div><label class="fl" for="set-base">Taxa fixa (R$)</label>'+
     '<input type="text" id="set-base" inputmode="decimal" value="'+moneyInput(s.baseFeeCents)+'"></div>'+
     '<div><label class="fl" for="set-perkm">Por km loja → cliente (R$)</label>'+
@@ -15406,8 +15934,25 @@ function viewAdminTaxas(){
     '<input type="number" id="set-bonusmin" inputmode="numeric" value="'+s.bonusAfterMinutes+'"></div></div>'+
     '<label class="fl" for="set-cancelfree">Cancelar sem custo após atraso de (min)</label>'+
     '<input type="number" id="set-cancelfree" inputmode="numeric" value="'+s.cancelFreeAfterMinutes+'">'+
-    '<button class="btn red big mt" type="submit">Salvar taxas</button></div></form>';
-  return h+viewAdminSecurity()+viewAdminPush();
+    '<button class="btn red big mt" type="submit">Salvar taxas</button></form>',
+    "taxas-entrega");
+  afterRender();
+  if(focusId)setTimeout(function(){
+    var el=document.getElementById(focusId);
+    if(el){el.scrollIntoView({block:"center"});el.focus()}
+  },120);
+}
+function openSegurancaSheet(){
+  openSheet(viewAdminSecurity()+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "taxas-seguranca");
+  afterRender();
+}
+function openPushSettingsSheet(){
+  openSheet(viewAdminPush()+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "taxas-push");
+  afterRender();
 }
 function viewAdminSecurity(){
   var total=S.profiles.length;
@@ -15438,13 +15983,9 @@ function toLocalInputValue(ts){
 }
 /* bônus vigente + mural de avisos: o que o entregador vê ao arrastar
    a folha para cima na tela do mapa */
-function viewAdminAvisos(){
+function bonusFormHtml(){
   var s=S.settings,b=activeBonusState();
-  var h="<h2>📣 Bônus e avisos</h2>"+
-    '<p class="small mb">É isto que o entregador vê ao arrastar a parte de baixo '+
-    "da tela do mapa para cima: o <strong>bônus vigente</strong> e os "+
-    "<strong>avisos do administrador</strong>.</p>";
-  h+='<form id="active-bonus-form"><div class="card"><h3>⭐ Bônus vigente</h3>';
+  var h='<form id="active-bonus-form"><h2>⭐ Bônus vigente</h2>';
   if(b.state==="active")
     h+='<div class="okbox">Ativo agora: <strong>+'+fmtBRL(b.cents)+' por entrega</strong>'+
        (b.desc?" — "+esc(b.desc):"")+"<br>"+esc(bonusWindowText(b))+"</div>";
@@ -15481,35 +16022,87 @@ function viewAdminAvisos(){
      (b.state==="active"||b.state==="scheduled"
        ?'<button class="btn ghost big mt" type="button" data-action="admin-bonus-end">Encerrar bônus agora</button>'
        :"")+
-     "</div></form>";
+     "</form>";
+  return h;
+}
+function noticeFormHtml(){
   var editing=S.adminNoticeEditId
     ?(S.notices||[]).find(function(n){return n.id===S.adminNoticeEditId}):null;
-  h+='<form id="notice-form"><div class="card"><h3>'+
-     (editing?"✏️ Editar aviso":"📣 Novo aviso para os entregadores")+"</h3>"+
-     '<label class="fl" for="nt-title">Título</label>'+
-     '<input type="text" id="nt-title" maxlength="80" value="'+
-       esc(editing?editing.title||"":"")+'" placeholder="Ex.: Atenção no bairro Colina Park">'+
-     '<label class="fl" for="nt-text">Texto</label>'+
-     '<textarea id="nt-text" maxlength="600" placeholder="Escreva o recado para os entregadores…">'+
-       esc(editing?editing.text||"":"")+"</textarea>"+
-     '<button class="btn red big mt" type="submit">'+
-       (editing?"Salvar aviso":"Publicar aviso")+"</button>"+
-     (editing?'<button class="btn ghost big mt" type="button" data-action="admin-notice-cancel">Cancelar edição</button>':"")+
-     "</div></form>";
+  return '<form id="notice-form"><h2>'+
+    (editing?"✏️ Editar aviso":"📣 Novo aviso para os entregadores")+"</h2>"+
+    '<label class="fl" for="nt-title">Título</label>'+
+    '<input type="text" id="nt-title" maxlength="80" value="'+
+      esc(editing?editing.title||"":"")+'" placeholder="Ex.: Atenção no bairro Colina Park">'+
+    '<label class="fl" for="nt-text">Texto</label>'+
+    '<textarea id="nt-text" maxlength="600" placeholder="Escreva o recado para os entregadores…">'+
+      esc(editing?editing.text||"":"")+"</textarea>"+
+    '<button class="btn red big mt" type="submit">'+
+      (editing?"Salvar aviso":"Publicar aviso")+"</button>"+
+    '<button class="btn ghost big mt" type="button" data-action="admin-notice-cancel">Cancelar</button>'+
+    "</form>";
+}
+function viewAdminAvisos(){
+  var b=activeBonusState();
+  /* 1.8.1: bonus vigente em linha forte; formularios abrem em folha */
+  var h="<h2>📣 Bônus e avisos</h2>"+
+    '<p class="small mb">É isto que o entregador vê ao arrastar a parte de baixo '+
+    "da tela do mapa para cima: o <strong>bônus vigente</strong> e os "+
+    "<strong>avisos do administrador</strong>.</p>";
+  if(b.state==="active"||b.state==="scheduled")
+    h+='<button type="button" class="linha-forte amber" data-action="bonus-open">'+
+       '<span class="grow"><span class="lf-t">⭐ Bônus '+
+       (b.state==="active"?"vigente":"programado")+'</span>'+
+       '<span class="lf-v">+'+fmtBRL(b.cents)+' por entrega</span>'+
+       '<span class="lf-s">'+esc(b.state==="active"?bonusWindowText(b)
+         :"a partir de "+fmtDate(b.startAt))+
+       (b.desc?" • "+esc(b.desc):"")+"</span></span>"+
+       '<span class="lf-cta">Editar ›</span></button>';
+  else
+    h+='<button type="button" class="linha-row warn" data-action="bonus-open">'+
+       '<span class="linha-ic" aria-hidden="true">⭐</span>'+
+       '<span class="grow"><span class="linha-t">Nenhum bônus vigente</span>'+
+       '<span class="linha-s">'+(b.state==="ended"
+         ?"O último terminou em "+fmtDate(b.endAt)
+         :"Defina um valor para incentivar os entregadores")+"</span></span>"+
+       '<span class="btn ghost small-btn linha-edit">Definir bônus</span></button>';
+  h+='<button type="button" class="linha-row" data-action="notice-new">'+
+     '<span class="linha-ic" aria-hidden="true">📣</span>'+
+     '<span class="grow"><span class="linha-t">Novo aviso</span>'+
+     '<span class="linha-s">Recado no mural dos entregadores</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   var notices=sortedNotices();
   h+="<h3>Avisos publicados ("+notices.length+")</h3>";
   if(!notices.length)
     h+='<p class="muted">Nenhum aviso publicado ainda.</p>';
   h+=notices.map(function(n){
-    return '<div class="card"><strong style="font-size:17px">'+esc(n.title||"Aviso")+"</strong>"+
-      '<div class="small">'+fmtDate(n.createdAt)+"</div>"+
-      (n.text?'<p style="white-space:pre-wrap;margin:8px 0 0">'+esc(n.text)+"</p>":"")+
-      '<div class="btn-row mt">'+
-      '<button class="btn ghost small-btn" data-action="admin-notice-edit" data-id="'+n.id+'">Editar</button>'+
-      '<button class="btn ghost small-btn" data-action="admin-notice-delete" data-id="'+n.id+'">Remover</button>'+
-      "</div></div>";
+    return '<button type="button" class="linha-row" data-action="notice-open" data-id="'+n.id+'">'+
+      '<span class="linha-ic" aria-hidden="true">📣</span>'+
+      '<span class="grow"><span class="linha-t">'+esc(n.title||"Aviso")+"</span>"+
+      '<span class="linha-s">'+fmtDate(n.createdAt)+
+      (n.text?" • "+esc(n.text):"")+"</span></span>"+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
   return h;
+}
+function openBonusSheet(){
+  openSheet(bonusFormHtml(),"bonus");
+  afterRender();
+}
+function openNoticeSheet(){
+  openSheet(noticeFormHtml(),"notice",S.adminNoticeEditId);
+  afterRender();
+}
+function openNoticeDetail(id){
+  var n=(S.notices||[]).find(function(x){return x.id===id});if(!n)return;
+  openSheet("<h2>📣 "+esc(n.title||"Aviso")+"</h2>"+
+    '<div class="small">'+fmtDate(n.createdAt)+"</div>"+
+    (n.text?'<p style="white-space:pre-wrap;margin:8px 0 0">'+esc(n.text)+"</p>":"")+
+    '<div class="btn-row mt">'+
+    '<button class="btn ghost small-btn" data-action="admin-notice-edit" data-id="'+n.id+'">Editar</button>'+
+    '<button class="btn ghost small-btn" data-action="admin-notice-delete" data-id="'+n.id+'">Remover</button>'+
+    "</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "notice-detail",id);
 }
 function viewAdminEntregas(){
   var f=S.adminDeliveryFilter||"todos";
@@ -15522,9 +16115,9 @@ function viewAdminEntregas(){
     return d.status===f;
   });
   var h=limitWarningHtml()+
-    '<div class="seg" style="flex-wrap:wrap">'+opts.map(function(o){
+    '<div class="seg seg-scroll">'+opts.map(function(o){
       return '<button class="'+(f===o[0]?"on":"")+'" data-action="admin-delivery-filter" '+
-        'data-f="'+o[0]+'" style="flex:1 1 22%">'+o[1]+"</button>"}).join("")+"</div>"+
+        'data-f="'+o[0]+'">'+o[1]+"</button>"}).join("")+"</div>"+
     '<p class="small mb">'+list.length+" entrega(s) neste filtro.</p>";
   if(!list.length)return h+'<p class="muted">Nenhuma entrega neste filtro.</p>';
   return h+list.slice(0,60).map(function(d){return deliveryCard(d)}).join("");
@@ -16638,6 +17231,8 @@ async function doActionInner(action,el){
         if(S.screen==="admin"&&S.adminAuthed)await toggleStoreOpen(id,true);
         else if(m&&m.role==="store"&&m.id===id&&S.authedId===S.meId)
           await toggleStoreOpen(id,false);
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="cadastro"&&NAV.sheetCur.id===id)
+          openCadastroSheet(id);
         break}
       case "fin-sub": S.finSub=el.getAttribute("data-sub");render();scrollMainTop();break;
       case "go-acerto":
@@ -16654,6 +17249,19 @@ async function doActionInner(action,el){
         openManualCallSheet();
         break}
       case "open-push-sheet": openPushSheet();break;
+      case "adm-push-line": openAdmPushSheet();break;
+      case "ganhos-como": openGanhosComo();break;
+      case "courier-payout-open": openCourierPayoutSheet(id);break;
+      case "withdraw-open": openWithdrawSheet(id);break;
+      case "financas-como": openFinancasComo();break;
+      case "pay-direct-open": openPayDirectSheet(el.getAttribute("data-courier"));break;
+      case "extrato-open": openExtratoSheet();break;
+      case "ver-entregas":
+        S.tab="pedidos";S.pedidosFilter="todos";render();scrollMainTop();break;
+      case "stage-open":
+        S.stageOpenId=(S.stageOpenId===id)?null:id;render();break;
+      case "adm-pendencia":
+        if(S.adminAuthed)openAdmPendencia(el.getAttribute("data-kind"),id);break;
       case "pedidos-filter": S.pedidosFilter=el.getAttribute("data-f");render();break;
       case "admin-delivery-filter": S.adminDeliveryFilter=el.getAttribute("data-f");render();break;
       case "bonus-alert-dismiss": {
@@ -16676,20 +17284,38 @@ async function doActionInner(action,el){
         await dbSet("settings","main",{activeBonusEndAt:now()});
         S.settings.activeBonusEndAt=now();
         clearDraftContext("active-bonus-form");
-        render();toast("Bônus vigente encerrado.");break}
+        closeAllSheets();render();toast("Bônus vigente encerrado.");break}
       case "admin-notice-edit": {
         if(!S.adminAuthed)break;
-        S.adminNoticeEditId=id;clearDraftContext("notice-form");render();
-        scrollMainTop();break}
+        S.adminNoticeEditId=id;clearDraftContext("notice-form");
+        openNoticeSheet();break}
       case "admin-notice-cancel":
-        S.adminNoticeEditId=null;clearDraftContext("notice-form");render();break;
+        S.adminNoticeEditId=null;clearDraftContext("notice-form");
+        closeSheet();render();break;
+      case "bonus-open": if(S.adminAuthed)openBonusSheet();break;
+      case "notice-new": {
+        if(!S.adminAuthed)break;
+        S.adminNoticeEditId=null;clearDraftContext("notice-form");
+        openNoticeSheet();break}
+      case "notice-open": if(S.adminAuthed)openNoticeDetail(id);break;
+      case "taxas-entrega": if(S.adminAuthed)openTaxasSheet();break;
+      case "taxas-bonus": if(S.adminAuthed)openTaxasSheet("set-bonus");break;
+      case "taxas-seguranca": if(S.adminAuthed)openSegurancaSheet();break;
+      case "taxas-push": if(S.adminAuthed)openPushSettingsSheet();break;
+      case "carteira-texto": if(S.adminAuthed)openCarteiraTexto();break;
+      case "carteira-como": if(S.adminAuthed)openCarteiraComo();break;
+      case "indicacoes-como": if(S.adminAuthed)openIndicacoesComo();break;
+      case "indicacao-cliente": if(S.adminAuthed)openIndicacaoCliente(id);break;
+      case "cadastro-open": if(S.adminAuthed)openCadastroSheet(id);break;
+      case "cadastro-cliente-open":
+        if(S.adminAuthed)openCadastroClienteSheet(id);break;
       case "admin-notice-delete": {
         if(!S.adminAuthed)break;
         var nDel=(S.notices||[]).find(function(n){return n.id===id});
         if(!(await confirmBox('Remover o aviso "'+(nDel?nDel.title||"Aviso":"")+'" do mural dos entregadores?')))break;
         await dbDelete("notices",id);
         if(S.adminNoticeEditId===id)S.adminNoticeEditId=null;
-        render();toast("Aviso removido.");break}
+        closeAllSheets();render();toast("Aviso removido.");break}
       case "admin-share-carteira": {
         if(!S.adminAuthed)break;
         var cartTxt=carteiraShareText();
@@ -16819,6 +17445,7 @@ async function doActionInner(action,el){
             S.editingProductId=null;clearProductPhotoDraft();
           }
         }
+        closeAllSheets();
         S.adminTab="cardapios";render();
         if(action==="admin-open-menu")scrollMainTop();
         break}
@@ -16873,9 +17500,16 @@ async function doActionInner(action,el){
       case "new-register":
         S.registerRole=el.getAttribute("data-role");S.editingProfileId=null;S.registerFrom=(S.screen==="entrada"?"entrada":"welcome");S.screen="register";render();break;
       case "register-role": S.registerRole=el.getAttribute("data-role");render();break;
-      case "edit-profile":
-        S.editingProfileId=m.id;S.registerFrom="app";S.screen="register";render();break;
+      case "edit-profile": {
+        S.editingProfileId=m.id;S.registerFrom="app";S.screen="register";render();
+        var focusId=el.getAttribute("data-focus");
+        if(focusId)setTimeout(function(){
+          var fel=document.getElementById(focusId);
+          if(fel){fel.scrollIntoView({block:"center"});fel.focus()}
+        },120);
+        break}
       case "admin-edit-profile":
+        closeAllSheets();
         S.editingProfileId=id;S.registerFrom="admin";S.screen="register";S.adminReturn=true;render();break;
       case "admin-store-pin": {
         if(!S.adminAuthed)break;
@@ -17052,7 +17686,7 @@ async function doActionInner(action,el){
         var encKeep=lsGet("vv_encomenda_draft",{});
         lsSet("vv_encomenda_draft",{senderName:encKeep.senderName||"",
           senderPhone:encKeep.senderPhone||""});
-        render();toast("Rascunho da encomenda descartado.");break}
+        S.encStep=1;render();toast("Rascunho da encomenda descartado.");break}
       case "prod-clear-draft": {
         var clearStore=menuTargetStore();
         clearDraftContext(productDraftContext(clearStore?clearStore.id:null,null));
@@ -18133,6 +18767,9 @@ async function doActionInner(action,el){
         S.custView="encomenda";render();scrollMainTop();break;
       case "cust-track-encomenda":
         S.custDeliveryId=id;S.custView="encomenda-acompanhar";render();scrollMainTop();break;
+      case "enc-next": encNextStep();break;
+      case "enc-back": encGoStep((S.encStep||1)-1);break;
+      case "enc-goto": encGoStep(parseInt(el.getAttribute("data-step"),10)||1);break;
       case "enc-use-location":
         useMyLocation(function(p){
           var la=document.getElementById("enc-pickup-lat"),ln=document.getElementById("enc-pickup-lng"),
@@ -18208,7 +18845,7 @@ async function doActionInner(action,el){
           await dbDelete("profiles",id);
           if(S.meId===id){S.meId=null;lsDel("vv_me")}
           if(S.authedId===id){S.authedId=null;lsDel("vv_session")}
-          render();toast("Cadastro excluído.");
+          closeAllSheets();render();toast("Cadastro excluído.");
         }break}
     }
   }catch(e){toast("Algo deu errado: "+(e.message||e),5200)}
@@ -18615,7 +19252,8 @@ function afterRender(){
       var el=document.getElementById(fid);
       if(el)el.addEventListener("input",scheduleEncFee);
     });
-    computeEncFee();
+    if(encFee.feeCents!=null&&encFee.key===encFeeKey())updateEncTotals();
+    else computeEncFee();
   }
   /* foto do banner: câmera (capture) ou galeria, redimensionada no aparelho */
   ["menu-photo","menu-photo-cam"].forEach(function(fid){
@@ -18875,7 +19513,7 @@ document.addEventListener("submit",async function(e){
           }catch(e){/* bônus salvo; o banner na tela avisa mesmo sem mural */}
         }
       }
-      render();
+      closeAllSheets();render();
       toast(abCents?("Bônus vigente salvo: +"+fmtBRL(abCents)+" por entrega. ⭐ "+
                       (abNotified?"Entregadores avisados na tela, no mural e por notificação."
                                  :"Ele já aparece para o entregador."))
@@ -18895,10 +19533,10 @@ document.addEventListener("submit",async function(e){
         toast("Aviso publicado no mural dos entregadores. 📣",5200);
       }
       clearDraftContext("notice-form");
-      render();
+      closeAllSheets();render();
     }
     else if(form.id==="settings-form"){
-      await dbSet("settings","main",{
+      var setPatch={
         baseFeeCents:parseMoney(fieldVal("set-base")),
         perKmCents:parseMoney(fieldVal("set-perkm")),
         chargeCourierLeg:document.getElementById("set-leg").checked,
@@ -18906,9 +19544,11 @@ document.addEventListener("submit",async function(e){
         bonusSuggestionCents:Math.min(BONUS_MAX_CENTS,parseMoney(fieldVal("set-bonus"))),
         bonusAfterMinutes:clampInt(fieldVal("set-bonusmin")||"3",0,120,3),
         cancelFreeAfterMinutes:clampInt(fieldVal("set-cancelfree")||"15",0,240,15)
-      });
+      };
+      await dbSet("settings","main",setPatch);
+      Object.assign(S.settings,setPatch);
       clearDraftContext("settings-form");
-      toast("Taxas salvas.");render();
+      closeAllSheets();toast("Taxas salvas.");render();
     }
     else if(form.id==="push-settings-form"){
       var vapidKey=fieldVal("push-vapid").replace(/\s+/g,"");
@@ -18916,7 +19556,7 @@ document.addEventListener("submit",async function(e){
       S.settings.pushVapidKey=vapidKey;
       toast(vapidKey?"Chave pública salva. 🔔 Loja e entregador já podem registrar o aparelho."
                     :"Chave removida.",5600);
-      render();ensurePushToken();
+      closeAllSheets();render();ensurePushToken();
     }
     else if(form.id==="billing-form"){
       await dbSet("settings","main",{
