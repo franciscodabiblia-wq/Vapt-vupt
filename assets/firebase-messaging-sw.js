@@ -140,7 +140,7 @@ self.addEventListener("fetch", function (event) {
    Reabertura serve a copia guardada no aparelho e atualiza em
    segundo plano: versao nova vale na proxima abertura, nunca trava
    esta. Midia/CDN/fontes: cache primeiro. Banco/login: nunca cache. */
-var VV_CACHE = "vapt-vupt-v183";
+var VV_CACHE = "vapt-vupt-v184";
 self.addEventListener("activate", function (event) {
   event.waitUntil((async function () {
     var keys = await caches.keys();
