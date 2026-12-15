@@ -136,11 +136,19 @@ self.addEventListener("fetch", function (event) {
   })());
 });
 
-/* ===== abertura instantanea (v1.6.6) =====
-   Reabertura serve a copia guardada no aparelho e atualiza em
-   segundo plano: versao nova vale na proxima abertura, nunca trava
-   esta. Midia/CDN/fontes: cache primeiro. Banco/login: nunca cache. */
-var VV_CACHE = "vapt-vupt-v186";
+/* ===== abertura instantanea + atualizacao garantida (v1.8.7) =====
+   Abertura: serve a copia guardada no aparelho na hora (nunca espera
+   a rede). Em segundo plano baixa o HTML SEM o cache HTTP
+   (cache:"no-store") — era ele, com max-age=600 do GitHub Pages,
+   que prendia o app na versao antiga por varias aberturas.
+   Versao nova baixada: entra no cache (vale no maximo na proxima
+   abertura) e as telas abertas recebem aviso para mostrar
+   "Nova versao disponivel — tocar para atualizar".
+   Midia/CDN/fontes: cache primeiro, revalidando. Banco/login: nunca. */
+var VV_CACHE = "vapt-vupt-v187";
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
+});
 self.addEventListener("activate", function (event) {
   event.waitUntil((async function () {
     var keys = await caches.keys();
@@ -148,8 +156,47 @@ self.addEventListener("activate", function (event) {
       return (k.indexOf("vapt-vupt-v") === 0 && k !== VV_CACHE)
         ? caches.delete(k) : null;
     }));
+    await self.clients.claim();
   })());
 });
+function vvVersionOf(text) {
+  var m = /APP_VERSION\s*=\s*"([^"]+)"/.exec(text || "");
+  return m ? m[1] : null;
+}
+async function vvNotifyUpdated(version) {
+  var list = await self.clients.matchAll({
+    type: "window", includeUncontrolled: true
+  });
+  list.forEach(function (c) {
+    try {
+      c.postMessage({ type: "VV_APP_UPDATED", version: version });
+    } catch (e) {}
+  });
+}
+/* baixa o app (raiz) sem cache HTTP, guarda no cache e avisa as
+   telas se a versao mudou em relacao a copia que estava guardada */
+async function vvRefreshAppShell(cache, root) {
+  var shellUrl = root + "index.html";
+  var before = await cache.match(root, { ignoreSearch: true }) ||
+               await cache.match(shellUrl, { ignoreSearch: true });
+  var beforeVersion = null;
+  if (before) {
+    try { beforeVersion = vvVersionOf(await before.clone().text()); }
+    catch (e) {}
+  }
+  var resp = await fetch(shellUrl, {
+    cache: "no-store", credentials: "same-origin"
+  });
+  if (!resp || !resp.ok) return null;
+  var text = await resp.clone().text();
+  var version = vvVersionOf(text);
+  await cache.put(root, resp.clone());
+  await cache.put(shellUrl, resp.clone());
+  var changed = !!(before && version && beforeVersion &&
+                   version !== beforeVersion);
+  if (changed) await vvNotifyUpdated(version);
+  return { resp: resp, version: version, changed: changed };
+}
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
@@ -162,24 +209,63 @@ self.addEventListener("fetch", function (event) {
   if (!isNav && !isStatic) return;
   event.respondWith((async function () {
     var cache = await caches.open(VV_CACHE);
-    var cached = await cache.match(req, { ignoreSearch: isNav });
-    var network = fetch(req).then(function (resp) {
-      if (resp && (resp.ok || resp.type === "opaque"))
-        cache.put(req, resp.clone()).catch(function () {});
-      return resp;
-    }).catch(function () { return null; });
-    if (cached) {
-      event.waitUntil(network); /* atualiza p/ proxima abertura */
-      return cached;
+    var root = self.registration.scope.replace(/assets\/$/, "");
+    if (isNav) {
+      var cached = await cache.match(req, { ignoreSearch: true });
+      /* a pagina de entrada (/cliente/ etc.) tambem se atualiza sem
+         cache HTTP, e o app da raiz e conferido em toda abertura */
+      var rootPath = new URL(root).pathname;
+      var isShell = url.pathname === rootPath ||
+                    url.pathname === rootPath + "index.html";
+      var refresh = (async function () {
+        if (!isShell) {
+          try {
+            var navResp = await fetch(req, {
+              cache: "no-store", credentials: "same-origin"
+            });
+            if (navResp && navResp.ok) await cache.put(req, navResp.clone());
+          } catch (e) {}
+        }
+        try { return await vvRefreshAppShell(cache, root); }
+        catch (e) { return null; }
+      })();
+      if (cached) {
+        /* espera no maximo 600ms (dentro da animacao de abertura):
+           se a versao nova ja baixou, ela vale NESTA abertura; se a
+           rede demorar, abre pelo cache e o aviso aparece depois */
+        var raced = await Promise.race([
+          refresh,
+          new Promise(function (r) { setTimeout(function () { r(null); }, 600); })
+        ]);
+        event.waitUntil(refresh);
+        if (raced && raced.changed && isShell && raced.resp)
+          return raced.resp.clone();
+        return cached;
+      }
+      await refresh;
+      var fresh = await cache.match(req, { ignoreSearch: true }) ||
+                  await cache.match(root, { ignoreSearch: true }) ||
+                  await cache.match(root + "index.html",
+                                    { ignoreSearch: true });
+      if (fresh) return fresh;
+      return new Response("Sem internet agora. Tente de novo em instantes.",
+        { status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
+    var cachedStatic = await cache.match(req);
+    var network = fetch(req, url.origin === self.location.origin
+        ? { cache: "no-cache", credentials: "same-origin" } : undefined)
+      .then(function (resp) {
+        if (resp && (resp.ok || resp.type === "opaque"))
+          cache.put(req, resp.clone()).catch(function () {});
+        return resp;
+      }).catch(function () { return null; });
+    if (cachedStatic) {
+      event.waitUntil(network);
+      return cachedStatic;
     }
     var resp = await network;
     if (resp) return resp;
-    if (isNav) {
-      var root = self.registration.scope.replace(/assets\/$/, "");
-      var shell = await cache.match(root, { ignoreSearch: true }) ||
-                  await cache.match(root + "index.html", { ignoreSearch: true });
-      if (shell) return shell;
-    }
     return new Response("Sem internet agora. Tente de novo em instantes.",
       { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   })());
