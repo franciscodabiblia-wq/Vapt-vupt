@@ -1046,6 +1046,25 @@ a.home-search{text-decoration:none}
 .cust-fee-banner.wait{background:var(--soft);color:var(--muted);border-color:var(--line)}
 .cust-fee-banner .btn{flex:none}
 html[data-theme="dark"] .cust-fee-banner{background:#12301F;color:#8FE3B4;border-color:#1E5C3A}
+/* 1.7.5 pagina da loja estilo 99: entrega numa linha so, comida em evidencia */
+.cust-fee-line{margin:2px 0 10px;font-size:13.5px;color:var(--muted)}
+.cust-fee-line .fee-line-btn{display:flex;align-items:center;gap:6px;width:100%;background:none;
+  border:0;padding:4px 0;font:inherit;color:inherit;text-align:left;min-height:32px}
+.cust-fee-line .fee-line-btn strong{color:var(--green);font-size:14.5px;font-weight:900}
+.cust-fee-line .fee-chev{margin-left:auto;font-size:17px;opacity:.6}
+.cust-fee-line .fee-detail{font-size:12px;opacity:.85;padding:0 0 2px 24px}
+.cust-fee-line .btn{margin-left:8px}
+main.cust-main .prod-row.menu-item{align-items:stretch;padding:10px;gap:12px;margin-bottom:9px}
+main.cust-main .prod-row.menu-item .prod-main{align-items:flex-start;gap:12px}
+main.cust-main .prod-row.menu-item .prod-thumb,
+main.cust-main .prod-row.menu-item .prod-thumb-ph{width:92px;height:92px;border-radius:14px}
+main.cust-main .prod-row.menu-item .menu-name{font-size:16.5px;line-height:1.25;display:block}
+main.cust-main .prod-row.menu-item .menu-desc{font-size:13px;line-height:1.35;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+main.cust-main .prod-row.menu-item .menu-price{color:var(--green);font-size:16px;font-weight:900;
+  display:block;margin-top:6px}
+main.cust-main .prod-row.menu-item>.add-btn,
+main.cust-main .prod-row.menu-item>.qty{align-self:flex-end}
 /* foto do perfil do cliente (opcional, só neste aparelho) */
 .cust-photo-row{display:flex;align-items:center;gap:14px}
 .cust-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
@@ -1809,7 +1828,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.7.4";
+var APP_VERSION="1.7.5";
 /* endereço público do app do cliente: é este link que vai nos convites,
    no banner compartilhável e no botão compartilhar (cliente chama cliente) */
 var CLIENT_APP_URL="https://franciscodabiblia-wq.github.io/Vapt-vupt/cliente/";
@@ -4333,6 +4352,9 @@ function loadExtrasIdle(){
       if(!isTyping())render(); /* mapa que esperava o Leaflet desenha agora */
     }).catch(function(){});
     loadMidia();
+    loadScriptOnce(appRootUrl()+"assets/lanches-kpastel-v1.js").then(function(){
+      if(!isTyping())render(); /* fotos dos lanches iniciais chegam */
+    }).catch(function(){});
   };
   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:2500});
   else setTimeout(run,600);
@@ -4442,6 +4464,7 @@ function dataSignature(arr){
   }catch(e){return String(now())}
 }
 function onDataChanged(){
+  ensureKpastelSeedMenu();
   validateSession();
   pruneCart(true);
   checkIncomingCall();
@@ -7116,7 +7139,77 @@ function roundRect(ctx,x,y,w,h,r){
    Ao aceitar, a loja dispara a corrida e o sistema chama o entregador
    pelo fluxo que já existia (códigos, mapa, chamada em tela cheia).
    ===================================================================== */
+/* 1.7.5: 5 lanches criados a pedido de Francisco para a K pastel,
+   com preco sugerido de bairro. Entram como cardapio inicial somente
+   se a loja ainda nao tiver item com o mesmo nome; quando o Adm ou a
+   loja abre Cardapios, eles sao gravados de verdade e passam a ser
+   editaveis/removiveis como qualquer produto. Sem promocao nem
+   avaliacao inventadas. */
+var KP_SEED_MENU=[
+  {seedKey:"kp-pastel-carne",name:"Pastel de carne",
+   desc:"Massa crocante, carne moída temperada",priceCents:1000,
+   photoUrl:"assets/lanche-pastel-carne.webp"},
+  {seedKey:"kp-pastel-queijo",name:"Pastel de queijo",
+   desc:"Massa crocante, queijo derretido",priceCents:1000,
+   photoUrl:"assets/lanche-pastel-queijo.webp"},
+  {seedKey:"kp-x-bacon",name:"X-Bacon",
+   desc:"Pão, carne, bacon crocante, queijo e salada",priceCents:2200,
+   photoUrl:"assets/lanche-x-bacon.webp"},
+  {seedKey:"kp-cachorro-quente",name:"Cachorro-quente",
+   desc:"Salsicha, purê, milho, ervilha e batata palha",priceCents:1200,
+   photoUrl:"assets/lanche-cachorro-quente.webp"},
+  {seedKey:"kp-suco-maracuja",name:"Suco natural de maracujá 500ml",
+   desc:"Feito na hora, bem gelado",priceCents:900,
+   photoUrl:"assets/lanche-suco-maracuja.webp"}
+];
+function normProdName(n){
+  return String(n||"").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").trim();
+}
+function ensureKpastelSeedMenu(){
+  var store=S.profiles.find(function(x){
+    return x.role==="store"&&normProdName(x.name)==="k pastel"});
+  if(!store)return null;
+  /* item ja gravado de verdade substitui o inicial do codigo */
+  S.products=S.products.filter(function(p){
+    if(!p.seedMenu)return true;
+    return !S.products.some(function(q){
+      return !q.seedMenu&&q.storeId===store.id&&
+        (q.seedKey===p.seedKey||normProdName(q.name)===normProdName(p.name))});
+  });
+  KP_SEED_MENU.forEach(function(it,i){
+    var exists=S.products.some(function(p){
+      return p.storeId===store.id&&
+        (p.seedKey===it.seedKey||normProdName(p.name)===normProdName(it.name))});
+    if(!exists)S.products.push({id:"seed-"+it.seedKey,storeId:store.id,
+      seedKey:it.seedKey,seedMenu:true,name:it.name,desc:it.desc,
+      priceCents:it.priceCents,photoData:"",photoUrl:it.photoUrl,
+      available:true,createdAt:Date.now()+60000+i});
+  });
+  return store;
+}
+var kpSeedMaterializing={};
+function materializeKpastelSeedMenu(store){
+  if(!store||kpSeedMaterializing[store.id])return;
+  var seeds=S.products.filter(function(p){
+    return p.seedMenu&&p.storeId===store.id});
+  if(!seeds.length)return;
+  kpSeedMaterializing[store.id]=true;
+  (async function(){
+    try{
+      for(var i=0;i<seeds.length;i++){
+        var p=seeds[i];
+        await dbAdd("products",{storeId:store.id,seedKey:p.seedKey,
+          name:p.name,desc:p.desc,priceCents:p.priceCents,
+          photoData:"",photoUrl:p.photoUrl,available:true,
+          createdBy:"admin"});
+      }
+      ensureKpastelSeedMenu();render();
+    }catch(e){kpSeedMaterializing[store.id]=false}
+  })();
+}
 function storeProducts(storeId,onlyAvailable){
+  ensureKpastelSeedMenu();
   return S.products.filter(function(p){
     return p.storeId===storeId&&(!onlyAvailable||p.available!==false);
   }).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});
@@ -7221,9 +7314,18 @@ function compressImageFile(file,maxDim,quality){
     img.src=url;
   });
 }
+function prodPhoto(p){
+  if(p&&p.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photoData))
+    return p.photoData;
+  if(p&&p.photoUrl&&/^assets\/(lanche-[a-z0-9-]+)\.webp$/.test(p.photoUrl)){
+    var key=p.photoUrl.slice(7,-5);
+    return (window.VV_LANCHES&&window.VV_LANCHES[key])||"";
+  }
+  return "";
+}
 function prodThumb(p,big){
-  if(p.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photoData))
-    return '<img class="prod-thumb" src="'+esc(p.photoData)+'" alt="'+esc(p.name)+'">';
+  var ph=prodPhoto(p);
+  if(ph)return '<img class="prod-thumb" src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">';
   return '<div class="prod-thumb-ph" aria-hidden="true">'+esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
 }
 
@@ -7265,6 +7367,8 @@ function productEditedNote(p){
 }
 function viewProdutosLoja(store,adminMode){
   var m=store||me();
+  if(m&&m.role==="store"&&normProdName(m.name)==="k pastel")
+    materializeKpastelSeedMenu(m);
   if(!m||m.role!=="store")
     return '<p class="muted">Escolha uma loja para ver e editar o cardápio dela.</p>';
   var list=storeProducts(m.id);
@@ -8565,8 +8669,8 @@ function openProductDetail(id){
   var inCart=S.cart.storeId===store.id?cartQty(p.id):0;
   prodDetail={id:p.id,qty:inCart>0?inCart:1,wasInCart:inCart>0};
   var aberta=storeOpen(store);
-  var photo=(p.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photoData))
-    ?'<img class="prod-detail-img" src="'+esc(p.photoData)+'" alt="'+esc(p.name)+'">'
+  var photo=prodPhoto(p)
+    ?'<img class="prod-detail-img" src="'+esc(prodPhoto(p))+'" alt="'+esc(p.name)+'">'
     :'<div class="prod-detail-ph" aria-hidden="true">'+
       esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
   var h=photo+
@@ -9004,9 +9108,8 @@ function initCustHomeMap(){
     var hasCoord=!fp.approx;
     var latlng=[fp.lat,fp.lng]; /* fixo: não depende do GPS do cliente */
     points.push(latlng);
-    var prod=storeProducts(st.id,true).find(function(pr){
-      return pr.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(pr.photoData)});
-    var inner=prod?'<img src="'+esc(prod.photoData)+'" alt="">'
+    var prod=storeProducts(st.id,true).find(function(pr){return !!prodPhoto(pr)});
+    var inner=prod?'<img src="'+esc(prodPhoto(prod))+'" alt="">'
       :esc(initials(st.name));
     var icon=storePinIcon(inner,aberta,aberta?st.name:null);
     var marker=L.marker(latlng,{icon:icon,title:st.name,
@@ -9058,7 +9161,7 @@ function custCarouselHtml(){
   if(!items.length)return ""; /* sem produto cadastrado, sem espaço vazio */
   items.sort(function(a,b){
     var ao=storeOpen(a.store)?0:1,bo=storeOpen(b.store)?0:1;if(ao!==bo)return ao-bo;
-    var ap=a.p.photoData?0:1,bp=b.p.photoData?0:1;if(ap!==bp)return ap-bp;
+    var ap=prodPhoto(a.p)?0:1,bp=prodPhoto(b.p)?0:1;if(ap!==bp)return ap-bp;
     return (b.p.createdAt||0)-(a.p.createdAt||0);
   });
   items=items.slice(0,12);
@@ -9066,8 +9169,8 @@ function custCarouselHtml(){
     '<div class="carousel" aria-label="Produtos em destaque">';
   h+=items.map(function(it){
     var p=it.p,store=it.store;
-    var photo=(p.photoData&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(p.photoData))
-      ?'<img class="car-img" src="'+esc(p.photoData)+'" alt="'+esc(p.name)+'">'
+    var photo=prodPhoto(p)
+      ?'<img class="car-img" src="'+esc(prodPhoto(p))+'" alt="'+esc(p.name)+'" loading="lazy">'
       :'<div class="car-img-ph" aria-hidden="true">'+
         esc((p.name||"?").trim().charAt(0).toUpperCase())+"</div>";
     var qty=S.cart.storeId===store.id?cartQty(p.id):0;
@@ -9476,33 +9579,26 @@ function viewCustLoja(){
      '<div class="small">'+esc(store.storeType||"Loja")+
      (store.bairro?" • "+esc(store.bairro):"")+
      (store.address?"<br>"+esc(store.address):"")+"</div></div></div>";
-  h+='<div class="row wrap" style="margin:10px 0 12px">'+storeOpenChip(store)+"</div>";
-  /* taxa já calculada pela posição atual, antes de montar o pedido */
-  var feePos=custDeliveryPoint();
-  h+='<div class="cust-fee-banner'+(feePos?"":" wait")+
-     '" id="cust-store-fee">'+custStoreFeeHtml(store)+"</div>";
+  h+='<div class="row wrap" style="margin:8px 0 2px">'+storeOpenChip(store)+"</div>";
+  /* entrega numa linha compacta logo abaixo da loja (estilo 99) */
+  h+='<div class="cust-fee-line" id="cust-store-fee">'+custStoreFeeHtml(store)+"</div>";
   if(!aberta)
     h+='<div class="warnbox">🔴 <strong>Loja fechada no momento.</strong> Você pode olhar o cardápio, '+
        'mas o pedido só sai quando ela abrir. Volte daqui a pouco!</div>';
   if(!prods.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Esta loja ainda não montou o cardápio. Volte em breve!</p></div>';
-  else
-    h+='<p class="small mb">Toque num item para ver os detalhes e escrever uma observação '+
-       '(ex.: “sem cebola”), ou use os botões <strong>+</strong> e <strong>−</strong> direto na lista. '+
-       'Pode adicionar quantos itens quiser.</p>';
   h+=prods.map(function(p){
     var qty=S.cart.storeId===store.id?cartQty(p.id):0;
     var note=qty?cartNote(p.id):"";
-    return '<div class="prod-row'+(S.custHighlightId===p.id?" destaque":"")+
+    return '<div class="prod-row menu-item'+(S.custHighlightId===p.id?" destaque":"")+
       '" id="prod-'+p.id+'">'+
       '<button type="button" class="prod-main" data-action="cust-product-detail" data-id="'+p.id+
       '" aria-label="Ver detalhes de '+esc(p.name)+'">'+prodThumb(p)+
-      '<span class="grow"><strong style="font-size:15px">'+esc(p.name)+"</strong>"+
-      (p.desc?'<span class="small" style="display:block">'+esc(p.desc)+"</span>":"")+
+      '<span class="grow"><strong class="menu-name">'+esc(p.name)+"</strong>"+
+      (p.desc?'<span class="small menu-desc">'+esc(p.desc)+"</span>":"")+
       (note?'<span class="small" style="display:block;color:var(--red-dark);font-weight:700">📝 '+esc(note)+"</span>":"")+
-      '<span class="money" style="color:var(--green);font-size:15.5px;display:block;margin-top:2px">'+
-      fmtBRL(p.priceCents)+"</span></span></button>"+
+      '<span class="menu-price">'+fmtBRL(p.priceCents)+"</span></span></button>"+
       (aberta?qtyHtml(p.id,qty):"")+"</div>";
   }).join("");
   h+="</main>";
@@ -12973,38 +13069,45 @@ async function reverseCustAddress(p){
 }
 /* faixa da taxa na tela da loja: atualiza só o texto, sem redesenhar
    a tela (não atrapalha quem está vendo o cardápio) */
+function custFeeLineHtml(km,feeCents,road){
+  var onde=custDeliveryChoice()==="current"
+    ?"onde você está agora":"no seu endereço salvo";
+  var kmTxt=km.toFixed(1).replace(".",",")+" km";
+  return '<button type="button" class="fee-line-btn" data-action="cust-fee-detail" '+
+    'aria-expanded="'+(S._feeDetailOpen?"true":"false")+'" '+
+    'aria-label="Entrega '+onde+": "+kmTxt+", "+fmtBRL(feeCents)+
+    '. Toque para ver a conta.">🛵 <span>'+kmTxt+" • Entrega <strong>"+
+    fmtBRL(feeCents)+"</strong> <span>• "+onde+'</span></span>'+
+    '<span class="fee-chev" aria-hidden="true">'+(S._feeDetailOpen?"⌄":"›")+"</span></button>"+
+    (S._feeDetailOpen
+      ?'<div class="fee-detail">Conta: '+fmtBRL(S.settings.baseFeeCents)+
+       " + "+fmtBRL(S.settings.perKmCents)+"/km"+
+       (road?" • distância pelas ruas":" • distância aproximada")+"</div>"
+      :"");
+}
 function custStoreFeeHtml(store){
   var pos=custDeliveryPoint();
   if(!pos){
     if(custDeliveryChoice()==="saved"&&custSavedAddress().address){
       ensureCustSavedPoint().then(function(){updateCustStoreFee()});
-      return '<span class="grow">🏠 Entrega no seu endereço salvo: '+
-        esc(custSavedAddress().address)+
-        '<br><span class="small" style="color:inherit;opacity:.85">'+
-        "Calculando a taxa até lá…</span></span>";
+      return '<span>🏠 Entrega no seu endereço salvo • calculando a taxa…</span>';
     }
-    return '<span class="grow">📍 '+(custGeo.denied
-      ?"Localização desligada: a taxa de entrega aparece no fechamento do pedido."
-      :"Ligue a localização para ver a taxa de entrega até você agora.")+"</span>"+
+    return '<span>📍 '+(custGeo.denied
+      ?"Localização desligada: a taxa aparece no fechamento do pedido."
+      :"Ligue a localização para ver a taxa até você.")+"</span>"+
       '<button type="button" class="btn green small-btn" data-action="cust-store-location">'+
       "Usar minha localização</button>";
   }
   var km=haversineKm(pos,storeFixedPoint(store));
   var estKm=Math.round((km||0)*1.3*10)/10;
-  return '<span class="grow">🛵 '+(custDeliveryChoice()==="current"
-    ?"Entrega onde você está agora":"Entrega no seu endereço salvo")+'<br>'+
-    '<span class="small" style="color:inherit;opacity:.85">'+
-    estKm.toFixed(1).replace(".",",")+" km • "+
-    fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
-    "/km</span></span>"+
-    '<span class="fee-v" id="cust-store-fee-v">'+fmtBRL(feeForKm(estKm))+"</span>";
+  return custFeeLineHtml(estKm,feeForKm(estKm),false);
 }
 async function updateCustStoreFee(){
   var box=document.getElementById("cust-store-fee");
   if(!box||S.screen!=="cliente"||S.custView!=="loja")return;
   var store=profileById(S.custStoreId);if(!store)return;
   var pos=custDeliveryPoint();
-  box.className="cust-fee-banner"+(pos?"":" wait");
+  box.className="cust-fee-line";
   box.innerHTML=custStoreFeeHtml(store);
   if(!pos)return;
   /* distância pelas ruas (OSRM), com freio: só recalcula se andou
@@ -13019,13 +13122,7 @@ async function updateCustStoreFee(){
   var box2=document.getElementById("cust-store-fee");
   if(!box2||S.custStoreId!==store.id)return;
   var roadKmR=Math.round(km*10)/10;
-  box2.innerHTML='<span class="grow">🛵 '+(custDeliveryChoice()==="current"
-    ?"Entrega onde você está agora":"Entrega no seu endereço salvo")+'<br>'+
-    '<span class="small" style="color:inherit;opacity:.85">'+
-    roadKmR.toFixed(1).replace(".",",")+" km pelas ruas • "+
-    fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
-    "/km</span></span>"+
-    '<span class="fee-v">'+fmtBRL(feeForKm(roadKmR))+"</span>";
+  box2.innerHTML=custFeeLineHtml(roadKmR,feeForKm(roadKmR),true);
 }
 
 
@@ -17120,6 +17217,8 @@ async function doActionInner(action,el){
           saveCustomerData({lat:p.lat,lng:p.lng,locAt:now(),addrSource:"gps",deliveryChoice:"current"});
           render();toast("Localização ligada: você vê a taxa de cada loja e ela acompanha você. 📍");
         });break;
+      case "cust-fee-detail":
+        S._feeDetailOpen=!S._feeDetailOpen;updateCustStoreFee();break;
       case "cust-store-location":
         custGeo.explicitCurrent=true;custGeo.askedFar=true;
         saveCustomerData({addrSource:"gps",deliveryChoice:"current"});
