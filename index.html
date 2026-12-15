@@ -8237,7 +8237,7 @@ function initCustHomeMap(){
     L.marker(latlng,{icon:icon,title:x.name+" (em breve)"}).addTo(map)
       .on("click",function(){openComingSoonCard(x.id)});
   });
-  if(points.length>1)map.fitBounds(L.latLngBounds(points).pad(0.35),{maxZoom:16});
+  if(points.length>1)map.fitBounds(L.latLngBounds(points).pad(0.08),{maxZoom:16});
   else map.setView(center,15);
   setTimeout(function(){if(custHomeMap===map)map.invalidateSize()},60);
 }
