@@ -20,9 +20,11 @@
    já está no index.html — não é senha nem chave de servidor. A chave
    de envio do servidor nunca entra neste arquivo nem no app.
    ===================================================================== */
+/* push e um extra: se o CDN falhar, o cache de abertura (abaixo)
+   continua funcionando e o push volta na proxima atualizacao do SW */
+try {
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
-
 firebase.initializeApp({
   apiKey: "AIzaSyDzaJM-6mmLQcrURU_jgEeLKC4Y1D6Hp2g",
   authDomain: "vapt-c1dc5.firebaseapp.com",
@@ -35,6 +37,7 @@ firebase.initializeApp({
 });
 
 var messaging = firebase.messaging();
+} catch (e) { /* sem push desta vez; cache segue vivo */ }
 
 function iconUrl() {
   /* logo nova (V/asa); funciona com o SW na raiz ou em assets/ */
@@ -42,7 +45,7 @@ function iconUrl() {
   return new URL("icon.svg", scope).href;
 }
 
-messaging.onBackgroundMessage(function (payload) {
+if (typeof messaging !== "undefined") messaging.onBackgroundMessage(function (payload) {
   var n = (payload && payload.notification) || {};
   var d = (payload && payload.data) || {};
   var title = n.title || d.title || "Vapt-vupt";
@@ -130,5 +133,54 @@ self.addEventListener("fetch", function (event) {
     } catch (e) { /* sem arquivo: o app avisa e pede anexo manual */ }
     return Response.redirect(
       root + "?comprovante=compartilhado#/cliente", 303);
+  })());
+});
+
+/* ===== abertura instantanea (v1.6.6) =====
+   Reabertura serve a copia guardada no aparelho e atualiza em
+   segundo plano: versao nova vale na proxima abertura, nunca trava
+   esta. Midia/CDN/fontes: cache primeiro. Banco/login: nunca cache. */
+var VV_CACHE = "vapt-vupt-v166";
+self.addEventListener("activate", function (event) {
+  event.waitUntil((async function () {
+    var keys = await caches.keys();
+    await Promise.all(keys.map(function (k) {
+      return (k.indexOf("vapt-vupt-v") === 0 && k !== VV_CACHE)
+        ? caches.delete(k) : null;
+    }));
+  })());
+});
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (/firestore|identitytoolkit|securetoken|firebaseio|googleapis\.com\/.*(auth|firestore)/.test(url.hostname + url.pathname)) return;
+  var isNav = req.mode === "navigate";
+  var isStatic = /\.(?:js|css|webp|png|svg|mp3|woff2?)$/.test(url.pathname) ||
+    /gstatic\.com|unpkg\.com|fonts\.googleapis\.com/.test(url.hostname);
+  if (!isNav && !isStatic) return;
+  event.respondWith((async function () {
+    var cache = await caches.open(VV_CACHE);
+    var cached = await cache.match(req, { ignoreSearch: isNav });
+    var network = fetch(req).then(function (resp) {
+      if (resp && (resp.ok || resp.type === "opaque"))
+        cache.put(req, resp.clone()).catch(function () {});
+      return resp;
+    }).catch(function () { return null; });
+    if (cached) {
+      event.waitUntil(network); /* atualiza p/ proxima abertura */
+      return cached;
+    }
+    var resp = await network;
+    if (resp) return resp;
+    if (isNav) {
+      var root = self.registration.scope.replace(/assets\/$/, "");
+      var shell = await cache.match(root, { ignoreSearch: true }) ||
+                  await cache.match(root + "index.html", { ignoreSearch: true });
+      if (shell) return shell;
+    }
+    return new Response("Sem internet agora. Tente de novo em instantes.",
+      { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   })());
 });
