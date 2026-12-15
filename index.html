@@ -1658,6 +1658,33 @@ main.co-main{padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .delivery-row .row.wrap{margin-top:6px}
 .sheet .card{box-shadow:none}
+
+/* ===== 1.8.0 compactacao segunda leva (Adm): linha + folha ===== */
+.linha-row .grow{min-width:0}
+.linha-row{padding:7px 12px;min-height:52px}
+.linha-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-val{flex:none;text-align:right;font-weight:900;font-size:15.5px;line-height:1.25}
+.linha-val .linha-s{text-align:right}
+.linha-edit{flex:none;min-height:44px}
+.linha-row.pendente{border-color:#E0A800;background:#FFF8E1}
+html[data-theme="dark"] .linha-row.pendente{background:#2E2708}
+.prod-line{display:flex;gap:11px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;padding:8px 10px;margin-bottom:8px;
+  min-height:64px;box-shadow:var(--shadow-card)}
+.prod-line .prod-thumb,.prod-line .prod-thumb-ph{width:48px;height:48px;border-radius:11px;
+  font-size:19px}
+.prod-line.pausado{opacity:.62}
+.prod-line .grow{min-width:0}
+.prod-line .pl-name{display:block;font-weight:850;font-size:15.5px;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-line .pl-sub{display:block;font-size:12.5px;color:var(--muted);font-weight:650;
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-line .pl-price{flex:none;font-weight:900;font-size:15.5px;color:var(--green)}
+.prod-line .pl-btn{flex:none;min-height:44px;padding:8px 11px}
+.prod-line .pl-icon{flex:none;min-width:44px;min-height:44px;padding:8px 6px;font-size:16px}
+.prod-line .pl-sub .pl-price{font-size:14px}
+.adm-add-btn{width:100%;min-height:52px;margin:2px 0 12px}
+.sheet .soon-map{height:300px;border-radius:14px;overflow:hidden;margin:8px 0}
 @media print{nav.tabs,.cust-nav,.adm-sheet,.adm-sheet-back{display:none !important}}
 @media print{
   body{background:#fff}
@@ -1953,7 +1980,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.7.9";
+var APP_VERSION="1.8.0";
 /* endereço público do app do cliente: é este link que vai nos convites,
    no banner compartilhável e no botão compartilhar (cliente chama cliente) */
 var CLIENT_APP_URL="https://franciscodabiblia-wq.github.io/Vapt-vupt/cliente/";
@@ -7227,7 +7254,16 @@ function viewMinhaLoja(){
 var menuState={imgData:"",desc:"",price:""};
 function viewCardapio(){
   var h=viewProdutosLoja();
-  h+='<div class="card mt"><h2>Banner promocional</h2>'+
+  h+='<button type="button" class="linha-row" data-action="banner-open" '+
+    'aria-label="Abrir o banner promocional">'+
+    '<span class="linha-ic" aria-hidden="true">🖼️</span>'+
+    '<span class="grow"><span class="linha-t">Banner promocional</span>'+
+    '<span class="linha-s">Foto do prato + preço, pronto para compartilhar</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  return h;
+}
+function openBannerSheet(){
+  openSheet('<h2>Banner promocional</h2>'+
     '<p class="small">Tire a foto do prato, escreva a descrição e o preço: o Vapt monta um banner 1080×1350 '+
     'com o link do app, pronto para compartilhar e ganhar clientes novos.</p>'+
     '<label class="fl">Foto do prato</label>'+
@@ -7245,8 +7281,10 @@ function viewCardapio(){
     '<label class="fl" for="menu-price">Preço (R$)</label>'+
     '<input type="text" id="menu-price" inputmode="decimal" placeholder="25,00" value="'+esc(menuState.price)+'">'+
     '<div class="btn-row mt"><button class="btn red" data-action="make-banner">Montar banner</button></div>'+
-    '<div id="banner-out" class="mt"></div></div>';
-  return h;
+    '<div id="banner-out" class="mt"></div>'+
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>',
+    "banner");
+  afterRender(); /* liga foto e rascunho da folha */
 }
 /* convite que acompanha o banner: cita a loja pelo nome e leva o link do
    app do cliente, sem inventar promoção que não existe */
@@ -7554,39 +7592,18 @@ function productEditedNote(p){
     return '<div class="small">✏️ Lançado pelo administrador</div>';
   return "";
 }
-function viewProdutosLoja(store,adminMode){
-  var m=store||me();
-  if(m&&m.role==="store"&&normProdName(m.name)==="k pastel")
-    materializeKpastelSeedMenu(m);
-  if(!m||m.role!=="store")
-    return '<p class="muted">Escolha uma loja para ver e editar o cardápio dela.</p>';
-  var list=storeProducts(m.id);
-  var editing=S.editingProductId?productById(S.editingProductId):null;
-  if(editing&&editing.storeId!==m.id)editing=null;
-  var h=adminMode
-    ?"<h2>Cardápio de "+esc(m.name)+"</h2>"+
-     '<p class="small mb">Você está editando o cardápio desta loja como administrador: '+
-     'lance pratos novos, edite, pause, exclua e altere preços. '+
-     'Tudo aparece <strong>na hora</strong> no app do cliente e no app da loja. '+
-     'Pedidos já feitos não mudam: eles guardam o preço da época.</p>'
-    :"<h1>Meu cardápio</h1>"+
-     '<p class="small mb">Estes produtos aparecem no app do cliente. Pause o que acabou e ative quando voltar.</p>';
-  if(!m.pixKey)
-    h+=adminMode
-      ?'<div class="warnbox">⚠️ Esta loja ainda não cadastrou a <strong>chave Pix</strong>: '+
-       'sem ela, o cliente não consegue fechar o pedido pelo app. Peça para a loja cadastrar em “Minha loja”.</div>'
-      :'<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong>: o cliente paga primeiro nela, '+
-       'anexa o comprovante e só então envia o pedido. Sem a chave, ele não consegue fechar o pedido pelo app. '+
-       '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
-  if(!storeOpen(m))
-    h+=adminMode
-      ?'<div class="warnbox">Esta loja está <strong>fechada</strong> para pedidos do app agora. '+
-       'O cardápio continua editável e volta a valer quando ela abrir.</div>'
-      :'<div class="warnbox">Sua loja está <strong>fechada</strong> para pedidos do app. Abra no interruptor do topo quando estiver pronta.</div>';
+/* 1.8.0: produto em linha (foto pequena, nome, preco, ativo/pausado);
+   o formulario de adicionar/editar mora na folha, mesmos ids e
+   rascunho de sempre. Preco rapido do Adm tambem mora na folha. */
+function productFormHtml(m,editing,adminMode){
   var photoFor=productPhotoForId(m.id,editing?editing.id:null);
   var photo=(prodState.forId&&prodState.forId!==photoFor)?(editing?editing.photoData||"":"")
     :(prodState.photoRemoved?"":(prodState.photoData||(editing?editing.photoData||"":"")));
-  h+='<form id="product-form"><div class="card"><h2>'+(editing?"Editar produto":"Adicionar produto")+"</h2>"+
+  return '<form id="product-form"><h2>'+(editing?"Editar produto":"Adicionar produto")+"</h2>"+
+    (adminMode?'<p class="small">Cardápio de <strong>'+esc(m.name)+
+      '</strong> — a mudança aparece na hora no app do cliente e no da loja. '+
+      "Pedidos já feitos não mudam.</p>":"")+
+    (editing?productEditedNote(editing):"")+
     '<label class="fl" for="pf-name">Nome *</label>'+
     '<input type="text" id="pf-name" required value="'+esc(editing?editing.name:"")+'" placeholder="Ex.: X-Tudo da casa">'+
     '<label class="fl" for="pf-desc">Descrição</label>'+
@@ -7610,30 +7627,69 @@ function viewProdutosLoja(store,adminMode){
     '<div class="btn-row mt"><button type="submit" class="btn red">'+(editing?"Salvar produto":"Adicionar ao cardápio")+"</button>"+
     (editing?'<button type="button" class="btn ghost" data-action="prod-cancel-edit">Cancelar</button>'
             :'<button type="button" class="btn ghost" data-action="prod-clear-draft">Limpar</button>')+
-    "</div></div></form>";
+    "</div></form>"+
+    (adminMode&&editing
+      ?'<div class="quick-price"><label for="qp-'+editing.id+'">Preço rápido R$</label>'+
+       '<input type="text" id="qp-'+editing.id+'" inputmode="decimal" value="'+esc(moneyInput(editing.priceCents))+
+       '" aria-label="Novo preço de '+esc(editing.name)+'">'+
+       '<button type="button" class="btn green small-btn" data-action="prod-quick-price" data-id="'+editing.id+'">Salvar preço</button></div>'
+      :"")+
+    (editing?'<button type="button" class="btn ghost btn-block mt" data-action="prod-delete" data-id="'+
+      editing.id+'">Excluir produto</button>':"");
+}
+function openProductSheet(){
+  var m=menuTargetStore();
+  if(!m){toast("Escolha a loja do cardápio primeiro.");return}
+  var adminMode=S.screen==="admin"&&S.adminAuthed;
+  var editing=S.editingProductId?productById(S.editingProductId):null;
+  if(editing&&editing.storeId!==m.id)editing=null;
+  openSheet(productFormHtml(m,editing,adminMode),
+    "produto",editing?editing.id:"novo");
+  afterRender(); /* liga foto e rascunho da folha */
+}
+function viewProdutosLoja(store,adminMode){
+  var m=store||me();
+  if(m&&m.role==="store"&&normProdName(m.name)==="k pastel")
+    materializeKpastelSeedMenu(m);
+  if(!m||m.role!=="store")
+    return '<p class="muted">Escolha uma loja para ver e editar o cardápio dela.</p>';
+  var list=storeProducts(m.id);
+  var h=adminMode
+    ?"<h2>Cardápio de "+esc(m.name)+"</h2>"
+    :"<h1>Meu cardápio</h1>"+
+     '<p class="small mb">Estes produtos aparecem no app do cliente. Pause o que acabou e ative quando voltar.</p>';
+  if(!m.pixKey)
+    h+=adminMode
+      ?'<div class="warnbox">⚠️ Esta loja ainda não cadastrou a <strong>chave Pix</strong>: '+
+       'sem ela, o cliente não consegue fechar o pedido pelo app. Peça para a loja cadastrar em “Minha loja”.</div>'
+      :'<div class="warnbox">⚠️ Cadastre a <strong>chave Pix da loja</strong>: o cliente paga primeiro nela, '+
+       'anexa o comprovante e só então envia o pedido. Sem a chave, ele não consegue fechar o pedido pelo app. '+
+       '<button class="btn dark small-btn" data-action="edit-profile" style="margin-left:6px">Cadastrar agora</button></div>';
+  if(!storeOpen(m))
+    h+=adminMode
+      ?'<div class="warnbox">Esta loja está <strong>fechada</strong> para pedidos do app agora. '+
+       'O cardápio continua editável e volta a valer quando ela abrir.</div>'
+      :'<div class="warnbox">Sua loja está <strong>fechada</strong> para pedidos do app. Abra no interruptor do topo quando estiver pronta.</div>';
+  h+='<button type="button" class="btn red adm-add-btn" data-action="prod-add-open">'+
+    "＋ Adicionar produto</button>";
   h+="<h2>Produtos ("+list.length+")</h2>";
   if(!list.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:110px">'+
-       '<p class="muted">Nenhum produto ainda. Adicione o primeiro acima para aparecer no app do cliente.</p></div>';
+       '<p class="muted">Nenhum produto ainda. Toque em Adicionar produto para aparecer no app do cliente.</p></div>';
   h+=list.map(function(p){
     var on=p.available!==false;
-    return '<div class="prod-row'+(on?"":" pausado")+'">'+prodThumb(p)+
-      '<div class="grow"><strong style="font-size:16.5px">'+esc(p.name)+"</strong>"+
-      (on?"":' <span class="chip amber">Pausado</span>')+
-      (p.desc?'<div class="small">'+esc(p.desc)+"</div>":"")+
-      productEditedNote(p)+
-      '<div class="money" style="color:var(--green);font-size:17px">'+fmtBRL(p.priceCents)+"</div>"+
-      (adminMode
-        ?'<div class="quick-price"><label for="qp-'+p.id+'">Preço R$</label>'+
-         '<input type="text" id="qp-'+p.id+'" inputmode="decimal" value="'+esc(moneyInput(p.priceCents))+
-         '" aria-label="Novo preço de '+esc(p.name)+'">'+
-         '<button type="button" class="btn green small-btn" data-action="prod-quick-price" data-id="'+p.id+'">Salvar preço</button></div>'
-        :"")+
-      '<div class="btn-row" style="margin-top:8px">'+
-      '<button class="btn '+(on?"amber":"green")+' small-btn" data-action="prod-toggle" data-id="'+p.id+'">'+(on?"Pausar":"Ativar")+"</button>"+
-      '<button class="btn ghost small-btn" data-action="prod-edit" data-id="'+p.id+'">Editar</button>'+
-      '<button class="btn ghost small-btn" data-action="prod-delete" data-id="'+p.id+'">Excluir</button>'+
-      "</div></div></div>";
+    return '<div class="prod-line'+(on?"":" pausado")+'">'+prodThumb(p)+
+      '<span class="grow"><span class="pl-name">'+esc(p.name)+
+      (on?"":' <span class="chip amber">Pausado</span>')+"</span>"+
+      '<span class="pl-sub"><span class="pl-price">'+fmtBRL(p.priceCents)+"</span> • "+
+      (on?"Ativo":"Pausado")+(p.desc?" • "+esc(p.desc):"")+"</span></span>"+
+      '<button type="button" class="btn '+(on?"amber":"green")+' small-btn pl-icon" '+
+        'data-action="prod-toggle" data-id="'+p.id+'" title="'+(on?"Pausar":"Ativar")+
+        '" aria-label="'+(on?"Pausar ":"Ativar ")+esc(p.name)+'">'+
+        (on?"⏸":"▶")+"</button>"+
+      '<button type="button" class="btn ghost small-btn pl-btn" data-action="prod-edit" '+
+        'data-id="'+p.id+'" aria-label="Editar '+esc(p.name)+'">Editar</button>'+
+      "</div>";
   }).join("");
   return h;
 }
@@ -7664,7 +7720,7 @@ async function submitProductForm(){
       toast(adminMode?"Prato lançado no cardápio de "+m.name+"! O cliente já pode pedir. 🍔"
                      :"Produto no cardápio! O cliente já pode pedir. 🍔")}
     clearDraftContext(productDraftContext(m.id,editing?editing.id:null));
-    S.editingProductId=null;clearProductPhotoDraft();render();scrollMainTop();
+    S.editingProductId=null;clearProductPhotoDraft();closeAllSheets();render();
   }catch(e){toast("Não consegui salvar o produto: "+(e.message||e),5200)}
 }
 
@@ -14894,54 +14950,78 @@ setInterval(function(){
 /* editor das lojas "em breve": renomear, categoria, pino, ocultar.
    Ajustes gravam em settings/main (admin escreve, cliente le pelas
    regras da etapa 3): valem para todos os aparelhos, sem regra nova. */
+/* 1.8.0: lista em linhas; o formulario de cada loja (nome, categoria,
+   pino no mapa, ocultar/mostrar) mora na folha dela, mesmos ids e
+   mesmas acoes de antes - so saiu da pagina. */
+function soonPinMarked(x){
+  var def=COMING_SOON_DEFAULT.find(function(d){return d.id===x.id});
+  if(!def)return true;
+  return Math.abs(x.lat-def.lat)>1e-9||Math.abs(x.lng-def.lng)>1e-9;
+}
 function viewAdminEmBreve(){
   var all=comingSoonAll();
   var realNames={};
   stores().forEach(function(st){realNames[normText(st.name)]=st.name});
-  var h="<h2>🌟 Lojas em breve</h2>"+
-    '<p class="small mb">Lojas do bairro ainda sem cadastro: o cliente vê o pino '+
-    '"em breve" no mapa, sem cardápio e sem pedir. Ajuste nome, categoria e pino '+
-    "aqui — <strong>vale para todos os aparelhos</strong> assim que salvar. Quando a "+
-    "loja real se cadastrar com o mesmo nome, a fictícia some sozinha.</p>";
+  var h="<h2>🌟 Lojas em breve ("+all.length+")</h2>"+
+    '<p class="small mb">Sem cadastro ainda: o cliente vê o pino "em breve", '+
+    "sem cardápio e sem pedir. Toque numa loja para editar nome, categoria e pino.</p>";
   h+=all.map(function(x){
     var real=realNames[normText(x.name)];
-    var editing=S.soonEditId===x.id;
-    return '<div class="soon-edit-row'+(x.hidden?" oculta":"")+'">'+
-      '<div class="row"><span class="soon-ava" aria-hidden="true">'+esc(initials(x.name))+"</span>"+
-      '<span class="grow"><strong>'+esc(x.name)+"</strong>"+
-      '<span class="sc-sub" style="display:block">'+esc(x.cat)+
-      (x.hidden?" • oculta do cliente":"")+
-      (real?" • ✅ loja real já cadastrada ("+esc(real)+") — fictícia escondida":"")+
-      "</span></span>"+
-      '<span class="soon-badge">'+(x.hidden?"Oculta":"Em breve")+"</span></div>"+
-      '<label class="fl" for="soon-name-'+esc(x.id)+'">Nome</label>'+
-      '<input type="text" id="soon-name-'+esc(x.id)+'" value="'+esc(x.name)+'">'+
-      '<label class="fl" for="soon-cat-'+esc(x.id)+'">Categoria</label>'+
-      '<input type="text" id="soon-cat-'+esc(x.id)+'" value="'+esc(x.cat)+'">'+
-      '<div class="btn-row mt">'+
-      '<button type="button" class="btn red small-btn" data-action="admin-soon-save" data-id="'+esc(x.id)+'">Salvar nome/categoria</button>'+
-      '<button type="button" class="btn dark small-btn" data-action="admin-soon-edit" data-id="'+esc(x.id)+'">'+
-      (editing?"Fechar mapa do pino":"📍 Marcar pino no mapa")+"</button>"+
-      '<button type="button" class="btn ghost small-btn" data-action="admin-soon-toggle" data-id="'+esc(x.id)+'">'+
-      (x.hidden?"Mostrar ao cliente":"Ocultar")+"</button></div>"+
-      (editing
-        ?'<p class="hint mt">Arraste o pino ou toque no mapa no lugar certo da loja, '+
-         'depois toque em <strong>Salvar pino aqui</strong>.</p>'+
-         '<div id="soon-edit-map" class="soon-map" aria-label="Mapa para marcar o pino de '+
-         esc(x.name)+'"></div>'+
-         '<button type="button" class="btn red btn-block" data-action="admin-soon-pin-save" data-id="'+
-         esc(x.id)+'">Salvar pino aqui</button>'
-        :"")+
-      "</div>";
+    var sub=esc(x.cat)+" • "+(soonPinMarked(x)?"pino marcado ✓":"pino aproximado")+
+      " • "+(x.hidden?"oculta":"visível")+
+      (real?" • ✅ loja real já cadastrada":"");
+    return '<button type="button" class="linha-row" data-action="admin-soon-open" '+
+      'data-id="'+esc(x.id)+'" aria-label="Editar '+esc(x.name)+'">'+
+      '<span class="soon-ava" aria-hidden="true">'+esc(initials(x.name))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(x.name)+"</span>"+
+      '<span class="linha-s">'+sub+"</span></span>"+
+      (x.hidden?'<span class="soon-badge">Oculta</span>':"")+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
   h+='<button type="button" class="btn ghost btn-block" data-action="admin-soon-restore">'+
     "Voltar às 11 lojas e posições originais</button>";
   return h;
 }
+function openSoonSheet(id){
+  var x=comingSoonById(id);if(!x)return;
+  var real=null;
+  stores().forEach(function(st){
+    if(normText(st.name)===normText(x.name))real=st.name});
+  var editing=S.soonEditId===x.id;
+  var h="<h2>🌟 "+esc(x.name)+"</h2>"+
+    '<p class="small">'+esc(x.cat)+" • "+
+    (soonPinMarked(x)?"pino marcado ✓":"pino aproximado — marque no mapa abaixo")+
+    " • "+(x.hidden?"oculta do cliente":"visível para o cliente")+
+    (real?'<br>✅ Loja real já cadastrada ('+esc(real)+
+      ") — a fictícia fica escondida sozinha.":"")+"</p>"+
+    '<label class="fl" for="soon-name-'+esc(x.id)+'">Nome</label>'+
+    '<input type="text" id="soon-name-'+esc(x.id)+'" value="'+esc(x.name)+'">'+
+    '<label class="fl" for="soon-cat-'+esc(x.id)+'">Categoria</label>'+
+    '<input type="text" id="soon-cat-'+esc(x.id)+'" value="'+esc(x.cat)+'">'+
+    '<div class="btn-row mt">'+
+    '<button type="button" class="btn red" data-action="admin-soon-save" data-id="'+
+      esc(x.id)+'">Salvar nome/categoria</button>'+
+    '<button type="button" class="btn ghost" data-action="admin-soon-toggle" data-id="'+
+      esc(x.id)+'">'+(x.hidden?"Mostrar ao cliente":"Ocultar")+"</button></div>"+
+    '<button type="button" class="btn dark btn-block mt" data-action="admin-soon-edit" '+
+      'data-id="'+esc(x.id)+'">'+
+      (editing?"Fechar mapa do pino":"📍 Marcar pino no mapa")+"</button>"+
+    (editing
+      ?'<p class="hint mt">Arraste o pino ou toque no mapa no lugar certo da loja, '+
+       'depois toque em <strong>Salvar pino aqui</strong>.</p>'+
+       '<div id="soon-edit-map" class="soon-map" aria-label="Mapa para marcar o pino de '+
+       esc(x.name)+'"></div>'+
+       '<button type="button" class="btn red btn-block" data-action="admin-soon-pin-save" data-id="'+
+       esc(x.id)+'">Salvar pino aqui</button>'
+      :"")+
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"admin-soon",x.id);
+  afterRender(); /* liga o mapa do pino quando ele esta aberto */
+}
 var soonEditMap=null;
 function initSoonEditMap(){
   var el=document.getElementById("soon-edit-map");
-  if(!el||typeof L==="undefined"||S.screen!=="admin"||S.adminTab!=="embreve")return;
+  if(!el||typeof L==="undefined"||S.screen!=="admin")return;
   var x=comingSoonById(S.soonEditId);if(!x)return;
   if(soonEditMap&&el._vvSoonMap)return;
   if(soonEditMap){try{soonEditMap.remove()}catch(e){}soonEditMap=null}
@@ -15207,10 +15287,7 @@ function viewAdminCadastros(){
 function viewAdminCardapios(){
   var list=stores().slice().sort(function(a,b){
     return String(a.name).localeCompare(String(b.name))});
-  var h="<h2>Cardápios das lojas</h2>"+
-    '<p class="small mb">Escolha a loja para lançar pratos novos, editar nome, descrição, '+
-    'foto e preço, pausar ou excluir itens. A mudança aparece na hora no app do cliente '+
-    '(lista, busca e destaques) e no app da loja.</p>';
+  var h="<h2>Cardápios das lojas</h2>";
   if(!list.length)
     return h+'<p class="muted">Nenhuma loja cadastrada ainda. Cadastre a loja em Cadastros e o cardápio dela aparece aqui.</p>';
   var selected=profileById(S.adminMenuStoreId);
@@ -15221,16 +15298,16 @@ function viewAdminCardapios(){
     var prods=storeProducts(store.id);
     var ativos=prods.filter(function(p){return p.available!==false}).length;
     var on=store.id===selected.id;
-    return '<button class="store-card'+(on?" new-order":"")+'" data-action="admin-menu-store" data-id="'+store.id+'">'+
+    return '<button type="button" class="linha-row'+(on?" pendente":"")+
+      '" data-action="admin-menu-store" data-id="'+store.id+
+      '" aria-label="Editar o cardápio de '+esc(store.name)+'">'+
       '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
-      '<span class="grow"><strong style="font-size:17px">'+esc(store.name)+"</strong><br>"+
-      '<span class="small">'+esc(store.storeType||"Loja")+
-      (store.bairro?" • "+esc(store.bairro):"")+"</span><br>"+
-      '<span class="chip '+(storeOpen(store)?"green":"red")+'" style="margin-top:5px">'+
-      (storeOpen(store)?"🟢 Aberta agora":"🔴 Fechada no momento")+"</span> "+
-      '<span class="chip" style="margin-top:5px">'+ativos+" de "+prods.length+" item(ns) ativo(s)</span>"+
-      (on?' <span class="chip dark" style="margin-top:5px">Editando esta loja</span>':"")+
-      '</span><span style="font-size:22px;color:var(--muted)">›</span></button>';
+      '<span class="grow"><span class="linha-t">'+esc(store.name)+"</span>"+
+      '<span class="linha-s">'+esc(store.storeType||"Loja")+" • "+
+      (storeOpen(store)?"🟢 aberta":"🔴 fechada")+" • "+
+      ativos+" de "+prods.length+" ativo(s)"+
+      (on?" • editando":"")+"</span></span>"+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
   h+=storeOpenHeroHtml(selected,true);
   h+=viewProdutosLoja(selected,true);
@@ -15466,22 +15543,31 @@ function billingFields(prefix,mode,perOrder,percent,payout){
     '<option value="semanal"'+(payout==="semanal"?" selected":"")+'>Semanal</option>'+
     '<option value="mensal"'+(payout==="mensal"?" selected":"")+'>Mensal</option></select>';
 }
-function viewAdminCobranca(){
+/* 1.8.0: Cobranca vira resumo em linhas. Formularios (taxa padrao,
+   Pix da plataforma, taxa de cada loja) e detalhes (acerto, pagamento
+   ao entregador, pagamentos feitos, encomendas) moram em folhas,
+   mesmos ids, mesmos calculos - nenhum valor muda. */
+function billingSummaryText(mode,perOrder,percent,payout){
+  var base=mode==="perOrder"?fmtBRL(perOrder||0)+" por pedido"
+    :mode==="percent"?(percent||0)+"% das vendas":"sem cobrança";
+  return base+" • repasse "+cycleLabel(payout||"semanal").toLowerCase();
+}
+function storeAcertoData(store){
+  var periods=storePeriods(store);
+  var relevant=periods.map(function(period){
+    return storePeriodData(store,period);
+  }).filter(function(data,idx){
+    return idx===0||data.pending.total>0||data.docs.length;
+  });
+  var toReceive=relevant.reduce(function(sum,data){return sum+data.pending.total},0);
+  var awaiting=storeSettlements(store.id).filter(function(x){return x.status!=="confirmado"});
+  var awaitingTotal=awaiting.reduce(function(sum,x){return sum+(x.totalCents||0)},0);
+  return {cycle:billingCycleFor(store),relevant:relevant,
+    toReceive:toReceive,awaiting:awaiting,awaitingTotal:awaitingTotal};
+}
+function openBillingSheet(){
   var s=S.settings;
-  var h="<h2>Cobrança e acertos</h2>"+
-    '<p class="small mb">O cliente paga a loja direto. A loja repassa a você a taxa da plataforma + '+
-    'as taxas dos entregadores, no ciclo configurado; você confirma o recebimento e depois paga cada entregador. '+
-    'Nada é pago automaticamente: aqui é registro e conferência.</p>';
-  var promoDoneAdm=S.deliveries.filter(function(d){
-    return promoCentsOf(d)>0&&(d.status==="entregue"||d.status==="devolvida")});
-  if(promoDoneAdm.length)
-    h+='<div class="warnbox">🎁 <strong>Entregas grátis de indicação:</strong> '+
-       promoDoneAdm.length+" concluída(s), custo de divulgação de "+
-       fmtBRL(promoDoneAdm.reduce(function(sum,d){return sum+promoCentsOf(d)},0))+
-       " para a plataforma. Essas taxas <strong>não</strong> vêm no repasse das lojas: "+
-       "os entregadores já aparecem liberados aqui embaixo para você pagar. "+
-       "Detalhe em 🎁 Indicações.</div>";
-  h+='<form id="billing-form"><div class="card"><h3>Cobrança padrão da plataforma</h3>'+
+  openSheet('<form id="billing-form"><h2>Cobrança padrão da plataforma</h2>'+
     '<p class="small">Vale para as lojas sem cobrança própria. Começa zerada: nada é cobrado até você configurar.</p>'+
     billingFields("bill",s.billingMode,s.billingPerOrderCents,s.billingPercent,s.billingPayout)+
     '<h3 class="mt">Pix da plataforma (para a loja repassar)</h3>'+
@@ -15493,58 +15579,73 @@ function viewAdminCobranca(){
     '" placeholder="Ex.: Francisco das Chagas Sousa Alencar">'+
     '<p class="hint">A loja vê esta chave na tela de Acerto dela, com botão de copiar. '+
     'Sem chave cadastrada, a loja recebe o aviso para pedir a chave a você.</p>'+
-    '<button class="btn red big mt" type="submit">Salvar cobrança e Pix</button></div></form>';
-  /* ---- acertos por loja ---- */
-  h+="<h2>Acertos por loja</h2>";
-  if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
-  h+=stores().map(function(store){
-    var cycle=billingCycleFor(store);
-    var periods=storePeriods(store);
-    var relevant=periods.map(function(period){
-      return storePeriodData(store,period);
-    }).filter(function(data,idx){
-      return idx===0||data.pending.total>0||data.docs.length;
-    });
-    var toReceive=relevant.reduce(function(sum,data){return sum+data.pending.total},0);
-    var awaiting=storeSettlements(store.id).filter(function(x){return x.status!=="confirmado"});
-    var awaitingTotal=awaiting.reduce(function(sum,x){return sum+(x.totalCents||0)},0);
-    var out='<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
-      esc(store.name)+'</strong><span class="chip">Ciclo '+cycleLabel(cycle).toLowerCase()+"</span></div>"+
-      '<div class="kv"><span class="k">A receber (períodos em aberto)</span><span class="v">'+
-        fmtBRL(toReceive)+"</span></div>"+
-      '<div class="kv"><span class="k">Enviado, aguardando sua confirmação</span><span class="v">'+
-        fmtBRL(awaitingTotal)+"</span></div>";
-    out+=relevant.map(function(data){
-      var period=data.period;
-      var line='<div class="stage-row"><span><strong>'+esc(period.label)+"</strong>"+
-        (period.current?" (atual)":"")+"<br>"+
-        '<span class="small">Entregadores '+fmtBRL(data.pending.courier)+
-        " • Plataforma "+fmtBRL(data.pending.platform)+
-        " • "+data.rows.length+" entrega(s)</span></span>"+
-        '<span style="text-align:right"><strong>'+fmtBRL(data.pending.total)+"</strong><br>"+
-        acertoStatusChip(data.status)+"</span></div>";
-      line+=data.docs.map(function(x){
-        return '<div class="card flat" style="margin:10px 0 0"><div class="row">'+
-          '<strong class="grow">Repasse de '+fmtBRL(x.totalCents)+"</strong>"+
-          (x.status==="confirmado"?'<span class="chip green">Confirmado ✓</span>'
-            :'<span class="chip amber">Aguardando confirmação</span>')+"</div>"+
-          '<div class="small">Entregadores '+fmtBRL(x.courierFeesCents)+
-          " • Plataforma "+fmtBRL(x.platformFeesCents)+
-          (x.cashDeductionCents?" • 💵 desconto em espécie −"+fmtBRL(x.cashDeductionCents):"")+
-          " • "+(x.deliveryIds||[]).length+" entrega(s)<br>Enviado em "+
-          fmtDate(x.sentAt||x.createdAt)+
-          (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+"</div>"+
-          proofHtml(x.proofData,x.proofName,"comprovante do repasse")+
-          (x.status!=="confirmado"
-            ?'<button class="btn green big mt" data-action="admin-confirm-settlement" data-id="'+x.id+
-             '">Confirmar recebimento de '+fmtBRL(x.totalCents)+"</button>"
-            :"")+"</div>";
-      }).join("");
-      return line;
+    '<button class="btn red big mt" type="submit">Salvar cobrança e Pix</button></form>',
+    "cobranca-padrao");
+  afterRender(); /* liga o rascunho da folha */
+}
+function openStoreBillingSheet(storeId){
+  var store=profileById(storeId);
+  if(!store||store.role!=="store")return;
+  var s=S.settings;
+  var month=S.deliveries.filter(function(d){
+    return d.storeId===store.id&&(d.status==="entregue"||d.status==="devolvida")&&
+           d.deliveredAt>=startOfMonth(now())});
+  var total=month.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
+  var own=store.billingMode!=null&&store.billingMode!=="";
+  openSheet('<form class="store-billing-form" data-store="'+store.id+'">'+
+    "<h2>Cobrança de "+esc(store.name)+"</h2>"+
+    '<p class="small">Taxa da plataforma no mês: <strong>'+fmtBRL(total)+"</strong></p>"+
+    (own?"":'<p class="hint">Sem cobrança própria: vale o <strong>padrão da plataforma</strong>. Salvar aqui cria a cobrança própria desta loja.</p>')+
+    billingFields("sb-"+store.id,own?store.billingMode:(s.billingMode||"none"),
+                  own?store.billingPerOrderCents:s.billingPerOrderCents,
+                  own?store.billingPercent:s.billingPercent,
+                  store.billingPayout||s.billingPayout)+
+    '<button class="btn dark big mt" type="submit">Salvar cobrança desta loja</button></form>',
+    "cobranca-loja",store.id);
+  afterRender();
+}
+function openAcertoSheet(storeId){
+  var store=profileById(storeId);
+  if(!store||store.role!=="store")return;
+  var data=storeAcertoData(store);
+  var h="<h2>Acerto — "+esc(store.name)+"</h2>"+
+    '<p class="small">Ciclo '+cycleLabel(data.cycle).toLowerCase()+
+    " • a receber (períodos em aberto): <strong>"+fmtBRL(data.toReceive)+"</strong>"+
+    " • enviado, aguardando sua confirmação: <strong>"+
+    fmtBRL(data.awaitingTotal)+"</strong></p>";
+  h+=data.relevant.map(function(pd){
+    var period=pd.period;
+    var line='<div class="stage-row"><span><strong>'+esc(period.label)+"</strong>"+
+      (period.current?" (atual)":"")+"<br>"+
+      '<span class="small">Entregadores '+fmtBRL(pd.pending.courier)+
+      " • Plataforma "+fmtBRL(pd.pending.platform)+
+      " • "+pd.rows.length+" entrega(s)</span></span>"+
+      '<span style="text-align:right"><strong>'+fmtBRL(pd.pending.total)+"</strong><br>"+
+      acertoStatusChip(pd.status)+"</span></div>";
+    line+=pd.docs.map(function(x){
+      return '<div class="card flat" style="margin:10px 0 0"><div class="row">'+
+        '<strong class="grow">Repasse de '+fmtBRL(x.totalCents)+"</strong>"+
+        (x.status==="confirmado"?'<span class="chip green">Confirmado ✓</span>'
+          :'<span class="chip amber">Aguardando confirmação</span>')+"</div>"+
+        '<div class="small">Entregadores '+fmtBRL(x.courierFeesCents)+
+        " • Plataforma "+fmtBRL(x.platformFeesCents)+
+        (x.cashDeductionCents?" • 💵 desconto em espécie −"+fmtBRL(x.cashDeductionCents):"")+
+        " • "+(x.deliveryIds||[]).length+" entrega(s)<br>Enviado em "+
+        fmtDate(x.sentAt||x.createdAt)+
+        (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+"</div>"+
+        proofHtml(x.proofData,x.proofName,"comprovante do repasse")+
+        (x.status!=="confirmado"
+          ?'<button class="btn green big mt" data-action="admin-confirm-settlement" data-id="'+x.id+
+           '">Confirmar recebimento de '+fmtBRL(x.totalCents)+"</button>"
+          :"")+"</div>";
     }).join("");
-    return out+"</div>";
+    return line;
   }).join("");
-  /* ---- entregadores a pagar (somando as lojas) ---- */
+  h+='<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"acerto",store.id);
+  afterRender();
+}
+function courierPayoutGroups(){
   var payable=courierPayableDeliveries();
   var byCourier={};
   payable.forEach(function(d){
@@ -15555,12 +15656,92 @@ function viewAdminCobranca(){
     var st=profileById(d.storeId);
     byCourier[d.courierId].stores[st?st.name:"Loja"]=true;
   });
+  return byCourier;
+}
+function openPayoutSheet(cid){
+  var g=courierPayoutGroups()[cid];
+  var c=profileById(cid);
+  if(!g){toast("Nada liberado para pagar a este entregador agora.");render();return}
+  var deduction=Math.min(g.total,cashDeductionPendingForCourier(cid));
+  var net=g.total-deduction;
+  var h="<h2>Pagar "+esc(c?c.name:"entregador")+"</h2>"+
+    '<div class="row"><strong class="grow">A pagar agora</strong>'+
+    '<span class="big-money" style="font-size:24px">'+fmtBRL(net)+"</span></div>"+
+    '<div class="small pix-key">'+g.ids.length+" entrega(s) • lojas: "+
+    esc(Object.keys(g.stores).join(", "))+
+    (deduction?"<br>Taxas "+fmtBRL(g.total)+" − 💵 desconto em espécie "+fmtBRL(deduction)+
+      " = <strong>"+fmtBRL(net)+"</strong> a pagar":"")+
+    (c&&c.pixKey?"<br>Pix: "+esc(c.pixKey):"<br>sem chave Pix cadastrada — peça pelo WhatsApp")+"</div>"+
+    '<div class="btn-row mt">'+
+    (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
+    '<button class="btn ghost" data-action="copy-text" data-text="'+(net/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
+    (c&&validWhats(c.whatsapp)?'<a class="btn green" target="_blank" rel="noopener" href="'+
+      waLink(c.whatsapp,"Olá, "+c.name+"! Aqui é do Vapt-vupt. Vou pagar suas taxas de entrega ("+
+        fmtBRL(net)+") pelo Pix.")+'">WhatsApp</a>':"")+"</div>"+
+    (net>0?proofPickerHtml("payout-proof-"+cid,"Enviar comprovante do Pix")
+          :'<div class="okbox mt">💵 O desconto em espécie cobriu todo o pagamento: nada a pagar no Pix, é só marcar como pago.</div>')+
+    '<button class="btn green big mt" data-action="admin-pay-courier" data-courier="'+cid+
+    '">Marcar como pago — '+fmtBRL(net)+"</button>"+
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"payout",cid);
+  afterRender(); /* liga o comprovante da folha */
+}
+function openPayoutDoneSheet(id){
+  var x=S.settlements.find(function(y){return y.id===id&&y.type==="entregador"});
+  if(!x)return;
+  openSheet("<h2>Pagamento feito</h2>"+
+    '<div class="row"><strong class="grow">'+esc(x.courierName||"Entregador")+
+    '</strong><span class="money">'+fmtBRL(x.totalCents)+"</span></div>"+
+    '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+    fmtDate(x.paidAt||x.createdAt)+
+    (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
+      " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
+    proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>',
+    "payout-feito",id);
+  afterRender();
+}
+function viewAdminCobranca(){
+  var s=S.settings;
+  var h="<h2>Cobrança e acertos</h2>"+
+    '<button type="button" class="linha-row" data-action="cobranca-como" '+
+    'aria-label="Como funciona a cobrança e os acertos">'+
+    '<span class="linha-ic" aria-hidden="true">💰</span>'+
+    '<span class="grow"><span class="linha-t">Como funciona o dinheiro</span>'+
+    '<span class="linha-s">Cliente paga a loja, loja repassa, você paga o entregador</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  var promoDoneAdm=S.deliveries.filter(function(d){
+    return promoCentsOf(d)>0&&(d.status==="entregue"||d.status==="devolvida")});
+  if(promoDoneAdm.length)
+    h+='<div class="warnbox">🎁 <strong>Entregas grátis de indicação:</strong> '+
+       promoDoneAdm.length+" concluída(s), custo de divulgação de "+
+       fmtBRL(promoDoneAdm.reduce(function(sum,d){return sum+promoCentsOf(d)},0))+
+       " para a plataforma. Essas taxas <strong>não</strong> vêm no repasse das lojas: "+
+       "os entregadores já aparecem liberados aqui embaixo para você pagar. "+
+       "Detalhe em 🎁 Indicações.</div>";
+  /* ---- quanto cada loja deve (resumo) ---- */
+  h+="<h2>Acertos por loja</h2>";
+  if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
+  h+=stores().map(function(store){
+    var data=storeAcertoData(store);
+    var pendente=data.awaitingTotal>0;
+    var sub=pendente?"⏳ "+fmtBRL(data.awaitingTotal)+" aguardando sua confirmação"
+               :"nada aguardando confirmação";
+    return '<button type="button" class="linha-row'+(pendente?" pendente":"")+
+      '" data-action="adm-acerto-open" data-id="'+store.id+
+      '" aria-label="Detalhes do acerto de '+esc(store.name)+'">'+
+      '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(store.name)+"</span>"+
+      '<span class="linha-s">'+esc(sub)+"</span></span>"+
+      '<span class="linha-val">'+fmtBRL(data.toReceive)+
+      '<span class="linha-s">a receber</span></span>'+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  }).join("");
+  /* ---- entregadores a pagar (resumo) ---- */
+  var byCourier=courierPayoutGroups();
   var waitingConfirm=S.deliveries.filter(function(d){
     return !d.paid&&courierFeeViaStore(d)&&courierStageOf(d)==="aguardando"});
-  h+="<h2>Entregadores a pagar</h2>"+
-     '<p class="small mb">Só entra aqui a taxa de repasse <strong>já confirmado</strong> por você. '+
-     'Faça o Pix para a chave do entregador, anexe o comprovante e marque como pago — o pagamento só fecha com o comprovante. '+
-     'Se o entregador ficou com dinheiro em espécie e escolheu descontar do saldo, o desconto já vem abatido aqui.</p>';
+  h+="<h2>Entregadores a pagar</h2>";
   var ckeys=Object.keys(byCourier);
   if(!ckeys.length)
     h+='<div class="okbox">Nenhum entregador aguardando pagamento da plataforma agora.</div>';
@@ -15568,24 +15749,13 @@ function viewAdminCobranca(){
     var c=profileById(cid);var g=byCourier[cid];
     var deduction=Math.min(g.total,cashDeductionPendingForCourier(cid));
     var net=g.total-deduction;
-    return '<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
-      esc(c?c.name:"Entregador")+"</strong>"+
-      '<span class="big-money" style="font-size:24px">'+fmtBRL(net)+"</span></div>"+
-      '<div class="small pix-key">'+g.ids.length+" entrega(s) • lojas: "+
-      esc(Object.keys(g.stores).join(", "))+
-      (deduction?"<br>Taxas "+fmtBRL(g.total)+" − 💵 desconto em espécie "+fmtBRL(deduction)+
-        " = <strong>"+fmtBRL(net)+"</strong> a pagar":"")+
-      (c&&c.pixKey?"<br>Pix: "+esc(c.pixKey):"<br>sem chave Pix cadastrada — peça pelo WhatsApp")+"</div>"+
-      '<div class="btn-row mt">'+
-      (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
-      '<button class="btn ghost" data-action="copy-text" data-text="'+(net/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
-      (c&&validWhats(c.whatsapp)?'<a class="btn green" target="_blank" rel="noopener" href="'+
-        waLink(c.whatsapp,"Olá, "+c.name+"! Aqui é do Vapt-vupt. Vou pagar suas taxas de entrega ("+
-          fmtBRL(net)+") pelo Pix.")+'">WhatsApp</a>':"")+"</div>"+
-      (net>0?proofPickerHtml("payout-proof-"+cid,"Enviar comprovante do Pix")
-            :'<div class="okbox mt">💵 O desconto em espécie cobriu todo o pagamento: nada a pagar no Pix, é só marcar como pago.</div>')+
-      '<button class="btn green big mt" data-action="admin-pay-courier" data-courier="'+cid+
-      '">Marcar como pago — '+fmtBRL(net)+"</button></div>";
+    return '<button type="button" class="linha-row pendente" data-action="payout-open" '+
+      'data-id="'+cid+'" aria-label="Pagar '+esc(c?c.name:"entregador")+'">'+
+      '<span class="avatar courier">'+esc(initials(c?c.name:"E"))+"</span>"+
+      '<span class="grow"><span class="linha-t">'+esc(c?c.name:"Entregador")+"</span>"+
+      '<span class="linha-s">'+g.ids.length+" entrega(s) liberada(s) • toque para pagar</span></span>"+
+      '<span class="linha-val">'+fmtBRL(net)+"</span>"+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
   if(waitingConfirm.length){
     var wTotal=waitingConfirm.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
@@ -15596,44 +15766,53 @@ function viewAdminCobranca(){
     .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)}).slice(0,10);
   if(recentPayouts.length){
     h+="<h2>Pagamentos feitos aos entregadores</h2>"+recentPayouts.map(function(x){
-      return '<div class="card"><div class="row"><strong class="grow">'+esc(x.courierName||"Entregador")+
-        '</strong><span class="money">'+fmtBRL(x.totalCents)+'</span></div>'+
-        '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
-        fmtDate(x.paidAt||x.createdAt)+
-        (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
-          " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
-        proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+"</div>";
+      return '<button type="button" class="linha-row" data-action="payout-done-open" '+
+        'data-id="'+x.id+'" aria-label="Detalhe do pagamento a '+
+        esc(x.courierName||"entregador")+'">'+
+        '<span class="linha-ic" aria-hidden="true">✅</span>'+
+        '<span class="grow"><span class="linha-t">'+esc(x.courierName||"Entregador")+"</span>"+
+        '<span class="linha-s">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+        fmtDate(x.paidAt||x.createdAt)+"</span></span>"+
+        '<span class="linha-val">'+fmtBRL(x.totalCents)+"</span>"+
+        '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
+  /* ---- taxas: padrao + por loja, em linhas Editar ---- */
+  h+="<h2>Taxas da plataforma</h2>"+
+    '<button type="button" class="linha-row" data-action="billing-open" '+
+    'aria-label="Editar a cobrança padrão e o Pix da plataforma">'+
+    '<span class="linha-ic" aria-hidden="true">🧾</span>'+
+    '<span class="grow"><span class="linha-t">Cobrança padrão + Pix</span>'+
+    '<span class="linha-s">'+
+    esc(billingSummaryText(s.billingMode,s.billingPerOrderCents,
+      s.billingPercent,s.billingPayout))+
+    " • Pix "+(s.platformPixKey?"cadastrado ✓":"não cadastrado")+"</span></span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  h+=stores().map(function(store){
+    var own=store.billingMode!=null&&store.billingMode!=="";
+    var sub=own?billingSummaryText(store.billingMode,
+        store.billingPerOrderCents,store.billingPercent,store.billingPayout)
+      :"vale a cobrança padrão";
+    return '<button type="button" class="linha-row" data-action="store-billing-open" '+
+      'data-id="'+store.id+'" aria-label="Editar a cobrança de '+esc(store.name)+'">'+
+      '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
+      '<span class="grow"><span class="linha-t">Cobrança de '+esc(store.name)+"</span>"+
+      '<span class="linha-s">'+esc(sub)+"</span></span>"+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  }).join("");
   /* ---- encomendas avulsas (fora do acerto da loja) ---- */
   var encMonth=S.deliveries.filter(function(d){
     return isEncomenda(d)&&(d.status==="entregue"||d.status==="devolvida")&&
            d.deliveredAt>=startOfMonth(now())});
   var encFeeTotal=encMonth.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
-  h+='<div class="card"><h3>📦 Encomendas avulsas</h3>'+
-     '<p class="small">Corridas de documento/objeto pedidas por clientes comuns, sem loja: quem envia paga o entregador direto, '+
-     "fora do acerto. A taxa de uso segue a cobrança padrão acima (valor fixo por corrida, ou porcentagem sobre a taxa da corrida).</p>"+
-     '<div class="kv"><span class="k">Encomendas concluídas no mês</span><span class="v">'+encMonth.length+"</span></div>"+
-     '<div class="kv"><span class="k">Taxa da plataforma no mês</span><span class="v">'+fmtBRL(encFeeTotal)+"</span></div></div>";
-  /* ---- cobrança própria por loja (mesma fonte do acerto) ---- */
-  h+="<h2>Cobrança por loja</h2>";
-  if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
-  h+=stores().map(function(store){
-    var month=S.deliveries.filter(function(d){
-      return d.storeId===store.id&&(d.status==="entregue"||d.status==="devolvida")&&
-             d.deliveredAt>=startOfMonth(now())});
-    var total=month.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
-    var own=store.billingMode!=null&&store.billingMode!=="";
-    return '<form class="store-billing-form" data-store="'+store.id+'"><div class="card">'+
-      '<div class="row"><strong class="grow" style="font-size:17px">'+esc(store.name)+"</strong>"+
-      '<span class="chip">Taxa da plataforma no mês: '+fmtBRL(total)+"</span></div>"+
-      (own?"":'<p class="hint">Sem cobrança própria: vale o <strong>padrão da plataforma</strong> mostrado acima. Salvar aqui cria a cobrança própria desta loja.</p>')+
-      billingFields("sb-"+store.id,own?store.billingMode:(s.billingMode||"none"),
-                    own?store.billingPerOrderCents:s.billingPerOrderCents,
-                    own?store.billingPercent:s.billingPercent,
-                    store.billingPayout||s.billingPayout)+
-      '<button class="btn dark mt" type="submit">Salvar cobrança desta loja</button></div></form>';
-  }).join("");
+  h+='<button type="button" class="linha-row" data-action="encomendas-open" '+
+    'aria-label="Detalhe das encomendas avulsas">'+
+    '<span class="linha-ic" aria-hidden="true">📦</span>'+
+    '<span class="grow"><span class="linha-t">Encomendas avulsas</span>'+
+    '<span class="linha-s">'+encMonth.length+" concluída(s) no mês</span></span>"+
+    '<span class="linha-val">'+fmtBRL(encFeeTotal)+
+    '<span class="linha-s">taxa no mês</span></span>'+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
   return h;
 }
 function viewAdminSuporte(){
@@ -16569,13 +16748,18 @@ async function doActionInner(action,el){
         if(S._coEditing)saveCheckoutDraft();
         S._coEditing=!S._coEditing;render();
         break}
+      case "admin-soon-open": {
+        if(!S.adminAuthed)break;
+        S.adminTab="embreve";
+        openSoonSheet(id);
+        break}
       case "admin-soon-edit": {
         if(!S.adminAuthed)break;
         S.adminTab="embreve";
         S.soonEditId=S.soonEditId===id?null:id;
         S.soonPinPos=null;
         if(soonEditMap){try{soonEditMap.remove()}catch(e){}soonEditMap=null}
-        render();
+        openSoonSheet(id);
         if(S.soonEditId)setTimeout(function(){
           var m=document.getElementById("soon-edit-map");
           if(m)m.scrollIntoView({behavior:"smooth",block:"center"});
@@ -16587,13 +16771,14 @@ async function doActionInner(action,el){
         if(!soonName){toast("Escreva o nome da loja.");break}
         await saveComingSoon(comingSoonAll().map(function(x){
           return x.id===id?Object.assign({},x,{name:soonName,cat:soonCat||x.cat}):x}));
-        render();toast("✅ "+soonName+" atualizado para todos os aparelhos.");break}
+        closeAllSheets();render();
+        toast("✅ "+soonName+" atualizado para todos os aparelhos.");break}
       case "admin-soon-toggle": {
         if(!S.adminAuthed)break;
         var soonT=comingSoonById(id);if(!soonT)break;
         await saveComingSoon(comingSoonAll().map(function(x){
           return x.id===id?Object.assign({},x,{hidden:!x.hidden}):x}));
-        render();toast(soonT.hidden?"🌟 "+soonT.name+" voltou ao mapa do cliente."
+        closeAllSheets();render();toast(soonT.hidden?"🌟 "+soonT.name+" voltou ao mapa do cliente."
                                    :"🙈 "+soonT.name+" oculta do cliente.");break}
       case "admin-soon-pin-save": {
         if(!S.adminAuthed)break;
@@ -16604,14 +16789,14 @@ async function doActionInner(action,el){
             {lat:S.soonPinPos.lat,lng:S.soonPinPos.lng}):x}));
         S.soonEditId=null;S.soonPinPos=null;
         if(soonEditMap){try{soonEditMap.remove()}catch(e){}soonEditMap=null}
-        render();toast("📍 Pino de "+(soonP?soonP.name:"loja")+
+        closeAllSheets();render();toast("📍 Pino de "+(soonP?soonP.name:"loja")+
           " salvo — o cliente já vê no lugar novo.");break}
       case "admin-soon-restore": {
         if(!S.adminAuthed)break;
         if(!(await confirmBox("Voltar às 11 lojas em breve e posições originais? Seus ajustes de nome, pino e visibilidade serão apagados.")))break;
         await saveComingSoon(COMING_SOON_DEFAULT.map(function(x){
           return Object.assign({},x)}));
-        S.soonEditId=null;render();toast("Lojas em breve restauradas.");break}
+        S.soonEditId=null;closeAllSheets();render();toast("Lojas em breve restauradas.");break}
         if(S.adminTab==="taxas"&&PUSH.adminCount==null)fetchPushCount().then(render);
         if(S.adminTab==="taxas"&&!S.securityCounts)fetchSecurityCounts().then(render);
         break;
@@ -17319,6 +17504,46 @@ async function doActionInner(action,el){
         render();
         toast("Repasse enviado! Aguardando a confirmação da plataforma. 🤝",5600);
         break}
+      case "cobranca-como": {
+        openSheet("<h2>💰 Como funciona o dinheiro</h2>"+
+          '<p class="small">O cliente paga a loja direto. A loja repassa a você a '+
+          "taxa da plataforma + as taxas dos entregadores, no ciclo configurado; "+
+          "você confirma o recebimento e depois paga cada entregador. "+
+          "Nada é pago automaticamente: aqui é registro e conferência.</p>"+
+          '<p class="small">Só entra em <strong>Entregadores a pagar</strong> a taxa de '+
+          "repasse <strong>já confirmado</strong> por você. Faça o Pix para a chave do "+
+          "entregador, anexe o comprovante e marque como pago — o pagamento só fecha "+
+          "com o comprovante. Se o entregador ficou com dinheiro em espécie e escolheu "+
+          "descontar do saldo, o desconto já vem abatido.</p>"+
+          '<p class="small">📦 <strong>Encomendas avulsas</strong> (documento/objeto, sem '+
+          "loja): quem envia paga o entregador direto, fora do acerto. A taxa de uso "+
+          "segue a cobrança padrão (valor fixo por corrida, ou porcentagem sobre a "+
+          "taxa da corrida).</p>"+
+          '<button type="button" class="btn ghost big btn-block mt" '+
+          'data-action="close-sheet">Fechar</button>',"cobranca-como");
+        break}
+      case "billing-open": if(S.adminAuthed)openBillingSheet();break;
+      case "store-billing-open": if(S.adminAuthed)openStoreBillingSheet(id);break;
+      case "adm-acerto-open": if(S.adminAuthed)openAcertoSheet(id);break;
+      case "payout-open": if(S.adminAuthed)openPayoutSheet(id);break;
+      case "payout-done-open": if(S.adminAuthed)openPayoutDoneSheet(id);break;
+      case "encomendas-open": {
+        if(!S.adminAuthed)break;
+        var encList=S.deliveries.filter(function(d){
+          return isEncomenda(d)&&(d.status==="entregue"||d.status==="devolvida")&&
+                 d.deliveredAt>=startOfMonth(now())});
+        var encTotal=encList.reduce(function(sum,d){return sum+(d.platformFeeCents||0)},0);
+        openSheet("<h2>📦 Encomendas avulsas</h2>"+
+          '<p class="small">Corridas de documento/objeto pedidas por clientes comuns, sem loja: '+
+          "quem envia paga o entregador direto, fora do acerto. A taxa de uso segue a "+
+          "cobrança padrão (valor fixo por corrida, ou porcentagem sobre a taxa da corrida).</p>"+
+          '<div class="kv"><span class="k">Encomendas concluídas no mês</span><span class="v">'+
+            encList.length+"</span></div>"+
+          '<div class="kv"><span class="k">Taxa da plataforma no mês</span><span class="v">'+
+            fmtBRL(encTotal)+"</span></div>"+
+          '<button type="button" class="btn ghost big btn-block mt" '+
+          'data-action="close-sheet">Fechar</button>',"encomendas");
+        break}
       case "admin-confirm-settlement": {
         if(!S.adminAuthed)break;
         var docC=S.settlements.find(function(x){return x.id===id});
@@ -17331,7 +17556,7 @@ async function doActionInner(action,el){
           function(x){return x.status!=="confirmado"},
           {status:"confirmado",confirmedAt:confAt});
         if(!rc2.ok){toast("Este repasse já foi confirmado em outro aparelho.");render();break}
-        render();toast("Recebimento confirmado em "+fmtDate(confAt)+". ✅ Entregadores liberados para pagamento.",5600);
+        closeAllSheets();render();toast("Recebimento confirmado em "+fmtDate(confAt)+". ✅ Entregadores liberados para pagamento.",5600);
         break}
       case "admin-pay-courier": {
         if(!S.adminAuthed)break;
@@ -17389,8 +17614,9 @@ async function doActionInner(action,el){
           for(var jP=0;jP<wsP.length;jP++)
             await dbUpdate("withdrawals",wsP[jP].id,{status:"pago",paidAt:paidAtP});
         }
-        render();toast("Pago: "+fmtBRL(totalP)+" para "+(courierP?courierP.name:"o entregador")+". ✅",5600);
+        closeAllSheets();render();toast("Pago: "+fmtBRL(totalP)+" para "+(courierP?courierP.name:"o entregador")+". ✅",5600);
         break}
+      case "banner-open": openBannerSheet();break;
       case "make-banner": makeBanner();break;
       case "share-banner": {
         if(!menuState.bannerUrl){toast("Monte o banner primeiro.");break}
@@ -17456,6 +17682,16 @@ async function doActionInner(action,el){
           toast("Pedido de recuperação concluído.");
         }break;
       /* --- cardápio salvo: loja no seu, administrador em qualquer loja --- */
+      case "prod-add-open": {
+        var addStore=menuTargetStore();
+        if(!addStore){toast("Escolha a loja do cardápio primeiro.");break}
+        S.editingProductId=null;
+        var addFor=productPhotoForId(addStore.id,null);
+        if(prodState.forId!==addFor){
+          prodState.forId=addFor;prodState.photoData="";
+          prodState.photoRemoved=false;persistPhotoDrafts();
+        }
+        openProductSheet();break}
       case "prod-edit": {
         var pe=productById(id);
         if(!pe||!canManageProduct(pe))break;
@@ -17465,11 +17701,12 @@ async function doActionInner(action,el){
           prodState.forId=id;prodState.photoData=pe.photoData||"";
           prodState.photoRemoved=false;persistPhotoDrafts();
         }
-        render();scrollMainTop();break}
+        openProductSheet();break}
       case "prod-cancel-edit": {
         var cancelStore=menuTargetStore();
         clearDraftContext(productDraftContext(cancelStore?cancelStore.id:null,S.editingProductId));
-        S.editingProductId=null;clearProductPhotoDraft();render();break}
+        S.editingProductId=null;clearProductPhotoDraft();
+        closeAllSheets();render();break}
       case "prod-remove-photo": {
         var rmStore=menuTargetStore();
         prodState.forId=productPhotoForId(rmStore?rmStore.id:null,S.editingProductId);
@@ -17485,7 +17722,9 @@ async function doActionInner(action,el){
         await dbUpdate("products",id,{available:pt.available===false,
           updatedBy:ptAdmin?"admin":"loja",
           updatedByName:ptAdmin?"Administrador":(profileById(pt.storeId)||{}).name||""});
-        render();toast(pt.available===false?"Produto ativado no cardápio. ✅":"Produto pausado: sumiu do app do cliente.");break}
+        render();
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="produto")openProductSheet();
+        toast(pt.available===false?"Produto ativado no cardápio. ✅":"Produto pausado: sumiu do app do cliente.");break}
       case "prod-quick-price": {
         var pq=productById(id);
         if(!pq||!canManageProduct(pq))break;
@@ -17498,6 +17737,7 @@ async function doActionInner(action,el){
           updatedBy:pqAdmin?"admin":"loja",
           updatedByName:pqAdmin?"Administrador":(profileById(pq.storeId)||{}).name||""});
         render();
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="produto")openProductSheet();
         toast("💰 Preço de "+pq.name+" atualizado: "+fmtBRL(pq.priceCents)+" → "+fmtBRL(newPrice)+
           ". Já vale no app do cliente. ✅",5600);
         break}
@@ -17512,7 +17752,7 @@ async function doActionInner(action,el){
           if(S.editingProductId===id){
             clearDraftContext(productDraftContext(pd.storeId,id));
             S.editingProductId=null;clearProductPhotoDraft()}
-          render();toast("Produto excluído.");
+          closeAllSheets();render();toast("Produto excluído.");
         }break}
       /* --- pedidos do app na loja --- */
       case "confirm-payment": {
@@ -18232,7 +18472,7 @@ function afterRender(){
   if(S.screen==="cliente"&&(S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
     initCustLiveMap();
   if(S.screen==="admin"&&S.adminTab==="mapa")initAdminMap();
-  if(S.screen==="admin"&&S.adminTab==="embreve")initSoonEditMap();
+  if(S.screen==="admin")initSoonEditMap();
   var homeSearch=document.getElementById("cust-home-search");
   if(homeSearch&&!homeSearch._bound){
     homeSearch._bound=true;
@@ -18688,6 +18928,7 @@ document.addEventListener("submit",async function(e){
         platformPixName:fieldVal("bill-pixname").trim()
       });
       clearDraftContext("billing-form");
+      closeAllSheets();
       toast("Cobrança e Pix da plataforma salvos.");render();
     }
     else if(form.classList.contains("store-billing-form")){
@@ -18699,6 +18940,7 @@ document.addEventListener("submit",async function(e){
         billingPayout:fieldVal(pre+"-payout")
       });
       clearDraftContext("store-billing:"+sid);
+      closeAllSheets();
       toast("Cobrança da loja salva.");render();
     }
     else if(form.classList.contains("support-reply-form")){
