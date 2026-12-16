@@ -1007,6 +1007,15 @@ main.courier-map-main.map-clean .pilot-rail button:not(.map-clean-toggle),
 main.courier-map-main.map-clean .cmap-fabs button:not(.sos),
 main.courier-map-main.map-clean .cnav-fabs button:not(.sos):not(.map-clean-toggle),
 main.courier-map-main.map-clean .cmap-gaveta:not(.has){display:none}
+/* 1.8.51: valor de ganhos tocavel (olho discreto dentro da
+   pilula/linha que ja existem, sem botao novo na tela) */
+.gain-tap{background:none;border:0;padding:0;margin:0;font:inherit;
+  color:inherit;cursor:pointer;text-align:inherit;min-height:0}
+.gain-tap .app-ic{width:16px;height:16px;vertical-align:-2px;
+  margin-left:5px;opacity:.7}
+.cmap-earnings .gain-tap{display:block;padding:2px 0}
+.pilot-row-btn .gain-tap{flex:none;font-weight:800}
+.pg-card .gain-tap{display:block;width:100%}
 .pg-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 10px}
 .pg-card{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;
   padding:10px 8px;text-align:center;min-width:0}
@@ -2794,7 +2803,12 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.50";
+var APP_VERSION="1.8.51";
+/* 1.8.51: olho nos ganhos sem poluir (pedido do dono): tocar no
+   proprio valor (pilula do entregador, linha/folha do piloto,
+   resumo, menu e Financas) oculta/mostra com R$ ••••, escolha
+   lembrada no aparelho; nenhum botao novo na tela. Taxa da
+   corrida atual e valor a cobrar/deixar nunca somem. */
 /* 1.8.38: print 11:12 + pedido do dono (menos poluido).
    Atalhos afastados da gaveta, icone de calculadora desenhado
    (o emoji parecia calendario) e botao olho que fecha todos os
@@ -3020,6 +3034,24 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
 function now(){return Date.now()}
 function fmtBRL(cents){var v=(Number(cents)||0)/100;return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+/* 1.8.51: ganhos ocultos/mostrados tocando no proprio valor,
+   escolha lembrada no aparelho (piloto e entregador juntos).
+   So ganhos: taxa da corrida e valor a cobrar nunca somem. */
+function gainsHidden(){return !!lsGet("vv_gains_hidden",false)}
+function gainBRL(cents){return gainsHidden()?"R$ \u2022\u2022\u2022\u2022":fmtBRL(cents)}
+function gainEyeIc(){return appIcon(gainsHidden()?"olho":"olho-fechado")}
+function gainTapAttrs(){var h=gainsHidden();
+  return 'type="button" class="gain-tap" data-action="gains-eye" '
+    +'aria-pressed="'+h+'" aria-label="'+(h?"Mostrar os valores dos ganhos"
+    :"Ocultar os valores dos ganhos")+'">'}
+function gainsEyeToggle(){
+  lsSet("vv_gains_hidden",!gainsHidden());
+  var k=(typeof NAV!=="undefined"&&NAV.sheetCur)?NAV.sheetCur.kind:"";
+  if(k==="pilot-earnings")openPilotEarnings();
+  else if(k==="pilot")openPilotSheet();
+  else if(k==="courier-menu")openCourierMenu();
+  else render();
+}
 function parseMoney(s){if(s==null)return 0;var t=String(s).replace(/[^\d,.-]/g,"").trim();if(!t)return 0;
   if(t.indexOf(",")>=0){t=t.replace(/\./g,"").replace(",",".")}var n=parseFloat(t);
   return isNaN(n)?0:Math.max(0,Math.round(n*100))} /* dinheiro nunca negativo */
@@ -8205,6 +8237,11 @@ function deliveryCard(d,opts){
   /* 1.8.1: linha compacta e o padrao em loja/entregador/Adm;
      o detalhe completo abre ao tocar (openDeliverySheet) */
   var compact=opts.compact!==false;
+  /* 1.8.51: entrega concluida do entregador e ganho — acompanha o
+     olho; corrida atual/aguardando mostra a taxa sempre */
+  var feeTxt=(m&&m.role==="courier"&&
+    (d.status==="entregue"||d.status==="devolvida"))
+    ?gainBRL(deliveryTotalCents(d)):fmtBRL(deliveryTotalCents(d));
   if(compact)
     title=enc?"📦 "+esc(d.senderName||d.storeName||"quem envia")+" → "+
         (seeCust?esc(d.customerName||"quem recebe"):esc(d.bairro||"quem recebe"))
@@ -8214,14 +8251,14 @@ function deliveryCard(d,opts){
     '" data-action="open-delivery" data-id="'+d.id+'">';
   if(compact){
     h+='<div class="dr-top"><span class="dr-name">#'+esc(d.orderNumber||"—")+" • "+title+"</span>"+
-       '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>";
+       '<span class="money">'+feeTxt+"</span></div>";
     h+='<div class="dr-sub">'+
        (seeCust?esc(d.address||"")+(d.bairro?" • "+esc(d.bairro):"")
                :"Entrega no bairro "+esc(d.bairro||"—"))+
        (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")+" • "+fmtDate(d.createdAt)+"</div>";
   }else{
   h+='<div class="row"><strong class="grow" style="font-size:16.5px">#'+esc(d.orderNumber||"—")+" • "+title+"</strong>"+
-     '<span class="money">'+fmtBRL(deliveryTotalCents(d))+"</span></div>";
+     '<span class="money">'+feeTxt+"</span></div>";
   h+='<div class="small" style="margin:3px 0 8px">'+
      (seeCust?esc(d.address||"")+(d.bairro?" • "+esc(d.bairro):"")
              :"Entrega no bairro "+esc(d.bairro||"—"))+
@@ -14769,13 +14806,14 @@ function courierSheetBodyHtml(m){
   }).join("");
   h+='</div><div class="cs-sec"><h3>📊 Resumo do dia</h3>'+
      '<div class="grid2">'+
-     '<div class="stat"><div class="l">Ganhos de hoje</div><div class="v">'+fmtBRL(today)+"</div></div>"+
+     '<div class="stat"><div class="l">Ganhos de hoje</div><button '+gainTapAttrs()+
+     '<span class="v">'+gainBRL(today)+gainEyeIc()+'</span></button></div>'+
      '<div class="stat"><div class="l">Entregas hoje</div><div class="v">'+doneToday+"</div></div></div>";
   if(goal>0){
     var pct=Math.min(100,Math.round(today/goal*100));
     h+='<div class="progress mt"><div style="width:'+pct+'%"></div></div>'+
-       '<p class="small" style="margin-top:7px">Meta do dia: '+fmtBRL(goal)+" • "+
-       (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+fmtBRL(goal-today))+"</p>";
+       '<p class="small" style="margin-top:7px">Meta do dia: '+gainBRL(goal)+" • "+
+       (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+gainBRL(goal-today))+"</p>";
   }
   var bagN=courierActive().length,boardN=boardDeliveries().length;
   h+='</div><div class="cs-sec"><h3>⚡ Atalhos</h3><div class="cs-shortcuts">'+
@@ -14822,11 +14860,17 @@ function courierMapHomeHtml(m){
     '<div class="cmap" id="courier-map" aria-label="Mapa da sua região"></div>'+
     '<div class="cmap-attrib">© OpenStreetMap</div>';
   h+='<div class="cmap-top">'+
-    '<button class="cmap-earnings" data-action="courier-nav" data-tab="financas" '+
-      'aria-label="Ganhos de hoje de '+esc(m.name||"entregador")+': '+esc(todayTxt)+
+    '<div class="cmap-earnings">'+
+      '<button type="button" class="gain-tap" data-action="courier-nav" data-tab="financas" '+
+      'aria-label="Ganhos de hoje de '+esc(m.name||"entregador")+
+      (gainsHidden()?" ocultos":': '+esc(todayTxt))+
       '. Toque para abrir as Finanças">'+
-      '<img src="'+LOGO+'" alt=""><span><span class="e-l">Ganhos de hoje</span>'+
-      '<span class="e-v">'+esc(todayTxt)+'</span></span><span class="e-chev">›</span></button>'+
+      '<img src="'+LOGO+'" alt="" style="vertical-align:middle"></button>'+
+      '<span><span class="e-l">Ganhos de hoje</span>'+
+      '<button '+gainTapAttrs()+'<span class="e-v">'+esc(gainBRL(today))+
+      gainEyeIc()+'</span></button></span>'+
+      '<button type="button" class="gain-tap e-chev" data-action="courier-nav" '+
+      'data-tab="financas" aria-label="Abrir as Finanças">›</button></div>'+
     "</div>";
   if(pilotActive()&&pilotLoad().minimized)
     h+='<div class="pilot-banner"><div class="pb-t">'+pilotHelmetIcon("sm")+' Trajeto particular'+
@@ -14914,14 +14958,15 @@ function openCourierMenu(){
   var h="<h2>Menu</h2>"+profileItem(m,true);
   h+='<div class="card"><div class="row"><div class="grow">'+
      '<div class="small" style="font-weight:800;text-transform:uppercase">Ganhos de hoje</div>'+
-     '<div class="big-money" style="color:var(--green)">'+fmtBRL(today)+"</div></div>"+
+     '<button '+gainTapAttrs()+'<span class="big-money" style="color:var(--green)">'+
+     gainBRL(today)+gainEyeIc()+'</span></button></div>'+
      '<div style="text-align:right"><div class="small" style="font-weight:800;text-transform:uppercase">Entregas hoje</div>'+
      '<div class="big-money">'+doneToday+"</div></div></div>";
   if(goal>0){
     var pct=Math.min(100,Math.round(today/goal*100));
     h+='<div class="progress mt"><div style="width:'+pct+'%"></div></div>'+
-       '<p class="small" style="margin-top:7px">Meta do dia: '+fmtBRL(goal)+" • "+
-       (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+fmtBRL(goal-today))+"</p>";
+       '<p class="small" style="margin-top:7px">Meta do dia: '+gainBRL(goal)+" • "+
+       (pct>=100?"🎉 Meta batida!":pct+"% — faltam "+gainBRL(goal-today))+"</p>";
   }
   h+=accountDiagHtml(m)+"</div>";
   h+='<button class="profile-item" data-action="courier-board">'+
@@ -16035,9 +16080,10 @@ function openPilotEarnings(){
   var g=pilotGainsLoad(),st=pilotGainsStats();
   function card(t,r,cls){
     return '<div class="pg-card '+(cls||"")+'"><div class="pg-t">'+t+
-      '</div><div class="pg-v">'+fmtBRL(r.cents)+'</div>'+
+      '</div><button '+gainTapAttrs()+'<span class="pg-v">'+gainBRL(r.cents)+
+      gainEyeIc()+'</span></button>'+
       '<div class="pg-s">'+r.n+(r.n===1?" corrida":" corridas")+
-      "<br>"+pilotKmTxt(r.km)+"<br>sobra "+fmtBRL(r.left)+"</div></div>";
+      "<br>"+pilotKmTxt(r.km)+"<br>sobra "+gainBRL(r.left)+"</div></div>";
   }
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
     appIcon("dinheiro")+" Meus ganhos do piloto</h2>"+
@@ -16049,17 +16095,17 @@ function openPilotEarnings(){
   /* meta do dia, opcional e simples */
   if(g.goalCents>0){
     var pct=Math.min(100,Math.round(st.hoje.cents/g.goalCents*100));
-    h+="<h3>🎯 Meta de hoje: "+fmtBRL(g.goalCents)+"</h3>"+
+    h+="<h3>🎯 Meta de hoje: "+gainBRL(g.goalCents)+"</h3>"+
       '<div class="pg-goalbar"><i style="width:'+pct+'%"></i></div>'+
       '<p class="small">'+(st.hoje.cents>=g.goalCents
-        ?"✅ Meta batida! Você fez "+fmtBRL(st.hoje.cents)+" hoje."
-        :"Faltam "+fmtBRL(g.goalCents-st.hoje.cents)+" ("+pct+"% da meta).")+
+        ?"✅ Meta batida! Você fez "+gainBRL(st.hoje.cents)+" hoje."
+        :"Faltam "+gainBRL(g.goalCents-st.hoje.cents)+" ("+pct+"% da meta).")+
       "</p>";
   }
   h+='<div class="pilot-quick-km">'+
     '<input type="text" id="pg-goal" inputmode="decimal" '+
     'placeholder="Meta do dia (R$), se quiser" aria-label="Meta do dia em reais" value="'+
-    (g.goalCents?pilotMoneyInputVal(g.goalCents):"")+'">'+
+    (g.goalCents&&!gainsHidden()?pilotMoneyInputVal(g.goalCents):"")+'">'+
     '<button type="button" class="btn red" data-action="pilot-goal-save">'+
     (g.goalCents?"Salvar meta":"Definir meta")+"</button></div>";
   if(g.list.length){
@@ -16068,9 +16114,9 @@ function openPilotEarnings(){
         '<div class="pg-name">👤 '+esc(x.name)+"</div>"+
         '<div class="pg-sub">'+pilotGainWhen(x.at)+" • "+
         pilotKmTxt(x.km)+(x.roundTrip?" ida e volta":"")+
-        " • gasolina "+fmtBRL(x.fuelCents)+"</div></div>"+
-        '<div class="pg-val"><strong>'+fmtBRL(x.chargeCents)+"</strong>"+
-        '<span class="pg-sub">sobra '+fmtBRL(x.leftCents)+"</span></div>"+
+        " • gasolina "+gainBRL(x.fuelCents)+"</div></div>"+
+        '<div class="pg-val"><strong>'+gainBRL(x.chargeCents)+"</strong>"+
+        '<span class="pg-sub">sobra '+gainBRL(x.leftCents)+"</span></div>"+
         '<button type="button" class="pg-del" data-action="pilot-gain-del" '+
         'data-id="'+esc(x.id)+'" aria-label="Apagar esta corrida dos ganhos">✕</button></div>';
     }).join("");
@@ -16720,11 +16766,12 @@ function openPilotSheet(){
   }
   var ganhosHoje=pilotGainsStats().hoje;
   h+='</div><div class="pilot-sheet-foot">'+
-    '<button type="button" class="pilot-row-btn" style="margin-bottom:6px" data-action="pilot-earnings">'+
-    '<span class="grow">💰 Meus ganhos do piloto</span>'+
-    '<span class="vals">hoje '+fmtBRL(ganhosHoje.cents)+
+    '<div class="pilot-row-btn" style="margin-bottom:6px">'+
+    '<button type="button" class="gain-tap grow" style="text-align:left" data-action="pilot-earnings">'+
+    '💰 Meus ganhos do piloto</button>'+
+    '<button '+gainTapAttrs()+'<span class="vals">hoje '+gainBRL(ganhosHoje.cents)+
     (ganhosHoje.n?" • "+ganhosHoje.n+(ganhosHoje.n===1?" corrida":" corridas"):"")+
-    '</span><span class="chev">›</span></button>'+
+    gainEyeIc()+'</span></button><span class="chev">›</span></div>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
     '<span class="grow">⚙️ Meus valores</span>'+
     '<span class="vals">'+fmtBRL(cfg.perKmCents)+'/km • mínima '+
@@ -19689,10 +19736,11 @@ function viewCourierFinance(){
   /* 1.8.1: saldo forte em linha, etapas atras de "como recebo" */
   h+='<div class="linha-forte verde"><span class="grow">'+
      '<span class="lf-t">A receber (saldo)</span>'+
-     '<span class="lf-v">'+fmtBRL(netToReceive)+"</span>"+
+     '<button '+gainTapAttrs()+'<span class="lf-v">'+gainBRL(netToReceive)+
+     gainEyeIc()+'</span></button>'+
      '<span class="lf-s">'+(cashDeduction>0
-       ?"Taxas "+fmtBRL(toReceive)+" − desconto em espécie "+fmtBRL(cashDeduction)
-       :"Já recebido: "+fmtBRL(received))+"</span></span></div>";
+       ?"Taxas "+gainBRL(toReceive)+" − desconto em espécie "+gainBRL(cashDeduction)
+       :"Já recebido: "+gainBRL(received))+"</span></span></div>";
   if(viaPlatform>0)
     h+='<button class="btn green big btn-block mb" data-action="withdraw">Solicitar pagamento</button>';
   if(!m.pixKey)
@@ -19704,9 +19752,9 @@ function viewCourierFinance(){
   h+='<button type="button" class="linha-row" data-action="ganhos-como">'+
      '<span class="linha-ic" aria-hidden="true">💰</span>'+
      '<span class="grow"><span class="linha-t">Como recebo</span>'+
-     '<span class="linha-s">Via plataforma '+fmtBRL(viaPlatform)+
-     (stages.enc>0?" • encomendas "+fmtBRL(stages.enc):"")+
-     (stages.direto>0?" • direto do cliente "+fmtBRL(stages.direto):"")+
+     '<span class="linha-s">Via plataforma '+gainBRL(viaPlatform)+
+     (stages.enc>0?" • encomendas "+gainBRL(stages.enc):"")+
+     (stages.direto>0?" • direto do cliente "+gainBRL(stages.direto):"")+
      "</span></span>"+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   if(cashToLeave.length){
@@ -19721,10 +19769,10 @@ function viewCourierFinance(){
        }).join("");
   }
   h+='<div class="fin-grid g2">'+
-     '<div class="stat"><div class="l">Hoje</div><div class="v">'+fmtBRL(st.hoje)+"</div></div>"+
-     '<div class="stat"><div class="l">Semana</div><div class="v">'+fmtBRL(st.semana)+"</div></div>"+
-     '<div class="stat"><div class="l">Mês</div><div class="v">'+fmtBRL(st.mes)+"</div></div>"+
-     '<div class="stat"><div class="l">Total</div><div class="v">'+fmtBRL(st.total)+"</div></div></div>";
+     '<div class="stat"><div class="l">Hoje</div><button '+gainTapAttrs()+'<span class="v">'+gainBRL(st.hoje)+gainEyeIc()+'</span></button></div>'+
+     '<div class="stat"><div class="l">Semana</div><div class="v">'+gainBRL(st.semana)+"</div></div>"+
+     '<div class="stat"><div class="l">Mês</div><div class="v">'+gainBRL(st.mes)+"</div></div>"+
+     '<div class="stat"><div class="l">Total</div><div class="v">'+gainBRL(st.total)+"</div></div></div>";
   var myPayouts=S.settlements.filter(function(x){return x.type==="entregador"&&x.courierId===m.id})
     .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)});
   if(myPayouts.length){
@@ -19734,7 +19782,7 @@ function viewCourierFinance(){
         '<span class="grow"><span class="linha-t">Pago pela plataforma</span>'+
         '<span class="linha-s">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
         fmtDate(x.paidAt||x.createdAt)+"</span></span>"+
-        '<span class="linha-val">'+fmtBRL(x.totalCents)+"</span>"+
+        '<span class="linha-val">'+gainBRL(x.totalCents)+"</span>"+
         '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
@@ -19749,7 +19797,7 @@ function viewCourierFinance(){
         '<span class="grow"><span class="linha-t">'+
         (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span>"+
         '<span class="linha-s">Solicitado em '+fmtDate(w.createdAt)+"</span></span>"+
-        '<span class="linha-val">'+fmtBRL(w.amountCents)+"</span>"+
+        '<span class="linha-val">'+gainBRL(w.amountCents)+"</span>"+
         '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
@@ -23291,6 +23339,7 @@ async function doActionInner(action,el){
       case "pilot-favorites": openPilotFavorites();break;
       case "pilot-quick-calc": openPilotQuickCalc();break;
       case "pilot-earnings": openPilotEarnings();break;
+      case "gains-eye": gainsEyeToggle();break;
       case "pilot-gain-del": await pilotGainDelete(id);break;
       case "pilot-goal-save": pilotGoalSave();break;
       case "map-clean-toggle": {
