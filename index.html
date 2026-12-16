@@ -1101,6 +1101,18 @@ html[data-theme="dark"] .rua-item{background:#241C15;border-color:#4A3B2C}
 html.vv-eco *{animation:none!important;transition:none!important}
 .rua-toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line,#E7DCC8);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:800}
 .rua-toggle input{width:22px;height:22px;flex:0 0 auto}
+/* 1.8.61: perfil do piloto */
+.pp-head{display:flex;align-items:center;gap:14px;margin:2px 0 4px}
+.pp-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
+  border:3px solid var(--amber,#E0A800);background:var(--soft,#F6EEDD)}
+.pp-photo-ph{width:76px;height:76px;border-radius:50%;flex:none;display:flex;
+  align-items:center;justify-content:center;background:var(--soft,#F6EEDD);
+  border:3px dashed var(--line,#E7DCC8);color:var(--muted,#7A6A55)}
+.pp-photo-ph .app-ic{width:34px;height:34px}
+.pp-name{font-size:19px;font-weight:950;line-height:1.15}
+.pp-sub{font-size:12.5px;color:var(--muted,#7A6A55);font-weight:700;margin-top:2px}
+.pp-photo-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
 /* 1.8.59: receber a corrida (Pix/dinheiro) */
 .pr-amount{font-size:40px;font-weight:950;line-height:1.05;text-align:center;
   letter-spacing:-.02em;margin:2px 0 0}
@@ -2869,7 +2881,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.60";
+var APP_VERSION="1.8.61";
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -15458,7 +15470,9 @@ function courierGpsWarningText(){
 }
 function courierMarkerIcon(){
   var m=me();
-  var ph=courierPhoto(m);
+  /* 1.8.61: piloto sem cadastro tambem ve a foto dele no
+     marcador (guardada so neste aparelho) */
+  var ph=(typeof pilotPhoto==="function")?pilotPhoto():courierPhoto(m);
   return L.divIcon({className:"",iconSize:[56,56],iconAnchor:[28,28],
     html:'<div class="cmap-me'+(m&&m.available?" on":"")+'">'+
       '<span class="me-dir" aria-hidden="true"></span>'+
@@ -16108,6 +16122,230 @@ async function pilotUserSave(){
   toast(ok?"Obrigado, "+name.split(" ")[0]+"! Bom caminho 🪖"
     :"Guardado neste aparelho. Bom caminho 🪖",3600);
   pilotUserContinue();
+  render();
+}
+/* ---------- perfil do piloto (1.8.61) ----------
+   Foto, nome, WhatsApp, moto/placa, chave Pix, valores, ganhos
+   e ocorrencias num lugar so, sem poluir a navegacao (entrada
+   pela folha do piloto e pela saudacao). O cadastro simples
+   (nome + WhatsApp) e a base: continua contando na Carteira do
+   Adm e NAO vira entregador aprovado nem recebe chamada. Foto,
+   moto e placa de quem nao e entregador ficam SO neste aparelho
+   (a foto aparece no marcador dele, igual a do entregador; sem
+   nuvem, sem regra nova). Quem ja e entregador reaproveita
+   foto/nome/WhatsApp/veiculo/placa do cadastro de entregador,
+   sem duplicar: aqui so ve e troca a foto no mesmo campo. */
+function pilotProfileLocal(){
+  var p=lsGet("vv_pilot_profile",null);
+  return p&&typeof p==="object"?p:{};
+}
+function pilotProfileSaveLocal(p){
+  try{lsSet("vv_pilot_profile",p);return true}catch(e){return false}
+}
+function pilotIsCourier(){
+  var m=me();
+  return !!(m&&m.role==="courier"&&S.authedId===S.meId);
+}
+function pilotPhoto(){
+  if(pilotIsCourier())return courierPhoto(me());
+  return validPhotoData(pilotProfileLocal().photoData);
+}
+function pilotProfileData(){
+  var m=me(),isC=pilotIsCourier(),u=pilotUserLocal(),
+      p=pilotProfileLocal(),cfg=pilotCfg();
+  return {isCourier:isC,
+    name:isC?(m.name||""):(u?u.name:""),
+    phone:isC?(m.whatsapp||""):(u?u.phone:""),
+    photo:pilotPhoto(),
+    photoBlocked:!!(isC&&m.photoBlocked),
+    moto:isC?(m.vehicle==="bike"?"Bicicleta":"Moto"):(p.moto||""),
+    plate:isC?(m.plate||""):(p.plate||""),
+    pixKey:cfg.pixKey||(isC?(m.pixKey||""):"")};
+}
+function pilotProfilePhotoBoxHtml(d){
+  return d.photo
+    ?'<img class="pp-photo" src="'+esc(d.photo)+'" alt="Sua foto do piloto">'
+    :'<span class="pp-photo-ph" aria-hidden="true">'+appIcon("moto")+"</span>";
+}
+function openPilotProfile(){
+  if(pilotGuestMode())S._pilotGuest=true;
+  var d=pilotProfileData(),cfg=pilotCfg();
+  var ganhosHoje=pilotGainsStats().hoje;
+  var occN=occurrencesLoad().length;
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Meu perfil do piloto</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar o perfil">✕</button></div>'+
+    '<p class="pilot-sub">'+(d.isCourier
+      ?"Seus dados de entregador e do piloto, num lugar só."
+      :"Foto, dados e valores num lugar só. Isso não te torna "+
+       "entregador das lojas nem traz chamadas.")+"</p></div>"+
+    '<div class="pilot-sheet-body">'+
+    '<div class="pp-head"><div id="pp-photo-box">'+
+    pilotProfilePhotoBoxHtml(d)+"</div>"+
+    '<div class="grow"><div class="pp-name">'+
+    esc(d.name||"Piloto sem nome ainda")+"</div>"+
+    '<div class="pp-sub">'+(d.isCourier
+      ?"Entregador"+(courierApproved(me())?" aprovado":" aguardando aprovação")+
+       (d.plate?" • "+esc(d.plate):"")
+      :(d.phone?"WhatsApp "+esc(fmtPhone(d.phone)):"Sem cadastro ainda")+
+       (d.plate?" • "+esc(d.plate):""))+"</div>"+
+    (d.photoBlocked
+      ?'<div class="pp-sub">Foto impedida pela administração. '+
+       'Fale com o Vapt-vupt pelo Suporte.</div>'
+      :'<div class="pp-photo-btns">'+
+       '<label class="btn dark small-btn" for="pp-photo-cam">📷 Foto</label>'+
+       '<label class="btn ghost small-btn" for="pp-photo-file">Galeria</label>'+
+       (d.photo?'<button type="button" class="btn ghost small-btn" '+
+         'data-action="pilot-profile-photo-del">Remover</button>':"")+
+       "</div>")+
+    "</div></div>"+
+    '<input type="file" id="pp-photo-cam" class="file-hidden" accept="image/*" capture="user">'+
+    '<input type="file" id="pp-photo-file" class="file-hidden" accept="image/*">'+
+    '<p class="small">A foto aparece no seu marcador no mapa, '+
+    (d.isCourier?"e para o cliente da entrega.":"só neste celular.")+"</p>";
+  if(d.isCourier){
+    h+='<div class="rua-item"><div class="t">'+esc(d.name)+"</div>"+
+      '<div class="s">📱 '+esc(fmtPhone(d.phone))+" • 🛵 "+
+      esc(d.moto)+(d.plate?" • placa "+esc(d.plate):"")+
+      "<br>Nome, WhatsApp e veículo vêm do seu cadastro de "+
+      "entregador — sem duplicar.</div></div>";
+  }else{
+    h+='<label class="fl" for="pp-name">Seu nome</label>'+
+      '<input type="text" id="pp-name" autocomplete="name" '+
+      'placeholder="Como você se chama" value="'+esc(d.name)+'">'+
+      '<label class="fl" for="pp-phone">Seu WhatsApp</label>'+
+      '<input type="tel" id="pp-phone" inputmode="tel" '+
+      'autocomplete="tel" placeholder="(99) 9 9999-9999" value="'+
+      esc(d.phone?fmtPhone(d.phone):"")+'">'+
+      '<div class="pp-grid">'+
+      '<label style="font-size:13px;font-weight:850;color:var(--muted)">'+
+      'Minha moto (opcional)<input type="text" id="pp-moto" '+
+      'placeholder="Ex.: Honda CG 160" value="'+esc(d.moto)+'"></label>'+
+      '<label style="font-size:13px;font-weight:850;color:var(--muted)">'+
+      'Placa (opcional)<input type="text" id="pp-plate" maxlength="8" '+
+      'autocapitalize="characters" placeholder="ABC1D23" value="'+
+      esc(d.plate)+'"></label></div>';
+  }
+  h+='<label style="font-size:13px;font-weight:850;color:var(--muted);display:block">'+
+    'Minha chave Pix (para receber a corrida)<input type="text" id="pp-pixkey" '+
+    'class="pr-pixkey" autocomplete="off" '+
+    'placeholder="CPF, celular, e-mail ou chave aleatória" value="'+
+    esc(d.pixKey)+'"></label>'+
+    '<div id="pp-err"></div>'+
+    "<h3>Num lugar só</h3>"+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
+    '<span class="grow">⚙️ Meus valores</span><span class="vals">'+
+    fmtBRL(cfg.perKmCents)+"/km • mínima "+fmtBRL(cfg.minCents)+
+    '</span><span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-earnings">'+
+    '<span class="grow">💰 Meus ganhos do piloto</span>'+
+    '<span class="vals">hoje '+
+    esc(gainsHidden()?"R$ ••••":fmtBRL(ganhosHoje.cents))+pilotPendingTxt()+
+    '</span><span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="rua-occurrence-open">'+
+    '<span class="grow">📸 Minhas ocorrências</span><span class="vals">'+
+    (occN?occN+(occN===1?" guardada":" guardadas"):"nenhuma ainda")+
+    '</span><span class="chev">›</span></button>'+
+    '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button class="btn ghost pilot-back" data-action="close-sheet">Voltar</button>'+
+    '<button class="btn green big" data-action="pilot-profile-save">'+
+    "Salvar perfil</button></div></div>";
+  openSheet(h,"pilot-profile",null);
+  ["pp-photo-cam","pp-photo-file"].forEach(function(fid){
+    var inp=document.getElementById(fid);
+    if(!inp)return;
+    inp.addEventListener("change",async function(){
+      var f=inp.files[0];inp.value="";if(!f)return;
+      await pilotProfilePhotoPick(f);
+    });
+  });
+}
+function pilotProfileRefreshPhoto(){
+  var box=document.getElementById("pp-photo-box");
+  if(box)box.innerHTML=pilotProfilePhotoBoxHtml(pilotProfileData());
+  if(courierMarker&&courierMarker.setIcon)
+    courierMarker.setIcon(courierMarkerIcon());
+}
+async function pilotProfilePhotoPick(file){
+  var d=pilotProfileData();
+  if(d.photoBlocked){
+    toast("Foto impedida pela administração. Fale com o Vapt-vupt pelo Suporte.",5200);
+    return;
+  }
+  try{
+    var data=await compressSquarePhoto(file,256,0.75);
+    if(d.isCourier){
+      var m=me();
+      await dbUpdate("profiles",m.id,{photoData:data,
+        photoNoticeAckAt:m.photoRemovedAt||now()});
+      m.photoData=data;m.photoNoticeAckAt=m.photoRemovedAt||now();
+    }else{
+      var p=pilotProfileLocal();p.photoData=data;
+      if(!pilotProfileSaveLocal(p)){
+        toast("Foto grande demais para guardar neste celular. Tente outra.",5200);
+        return;
+      }
+    }
+    pilotProfileRefreshPhoto();
+    toast("Foto salva! Ela já aparece no seu marcador. 📷");
+  }catch(e){toast("Não consegui salvar essa foto. Tente outra da galeria.",4500)}
+}
+async function pilotProfilePhotoDelete(){
+  var d=pilotProfileData();
+  try{
+    if(d.isCourier){
+      var m=me();
+      await dbUpdate("profiles",m.id,{photoData:""});
+      m.photoData="";
+    }else{
+      var p=pilotProfileLocal();delete p.photoData;
+      pilotProfileSaveLocal(p);
+    }
+    pilotProfileRefreshPhoto();
+    toast("Foto removida. O marcador volta a ser a motinha. 🛵");
+  }catch(e){toast("Não consegui remover a foto agora. Tente de novo.",4500)}
+}
+async function pilotProfileSave(){
+  var d=pilotProfileData();
+  var err=document.getElementById("pp-err");
+  function fail(msg){
+    if(err)err.innerHTML='<div class="err">'+esc(msg)+"</div>";
+    toast("⚠️ "+msg,5200);
+  }
+  var cfg=pilotCfg();
+  var pixRaw=(fieldVal("pp-pixkey")||"").trim();
+  if(pixRaw){
+    var pv=pixKeyValidate(pixRaw);
+    if(!pv.ok){fail(pv.msg);return}
+    cfg.pixKey=pv.key;
+  }else cfg.pixKey="";
+  if(!d.isCourier){
+    var name=String(fieldVal("pp-name")||"").trim().replace(/\s+/g," ");
+    var phoneRaw=String(fieldVal("pp-phone")||"").trim();
+    var phone=normalizeWhats(phoneRaw);
+    var old=pilotUserLocal();
+    if(name||phoneRaw||old){
+      if(name.length<2||!phone){
+        fail("Confira o nome e o WhatsApp com DDD, por favor.");
+        return;
+      }
+      lsSet("vv_pilot_user",{name:name,phone:phone,at:old?old.at:now()});
+      lsDel("vv_pilot_user_skipped");
+      pilotUserSync();
+    }
+    var p=pilotProfileLocal();
+    p.moto=String(fieldVal("pp-moto")||"").trim().slice(0,40);
+    p.plate=String(fieldVal("pp-plate")||"").trim().toUpperCase()
+      .replace(/[^A-Z0-9]/g,"").slice(0,7);
+    if(!pilotProfileSaveLocal(p)){
+      fail("Não consegui guardar neste celular. Libere espaço e tente de novo.");
+      return;
+    }
+  }
+  pilotCfgSave(cfg);
+  toast("✅ Perfil do piloto salvo.");
+  openPilotProfile();
   render();
 }
 function pilotKey(){return "vv_pilot_"+pilotOwnerId()}
@@ -17724,6 +17962,10 @@ function openPilotSheet(){
     (ganhosHoje.n?" • "+ganhosHoje.n+(ganhosHoje.n===1?" corrida":" corridas"):"")+
     pilotPendingTxt()+
     gainEyeIc()+'</span></button><span class="chev">›</span></div>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-profile-open">'+
+    '<span class="grow">👤 Meu perfil do piloto</span>'+
+    '<span class="vals">'+esc((pilotProfileData().name||"foto e dados"))+
+    '</span><span class="chev">›</span></button>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
     '<span class="grow">⚙️ Meus valores</span>'+
     '<span class="vals">'+fmtBRL(cfg.perKmCents)+'/km • mínima '+
@@ -18151,12 +18393,13 @@ function viewPilotGuest(){
     pilotRailHtml(false,false);
   h+='<div class="cnav-bottom"><div class="cmap-grab"></div>'+
     (pilotUserLocal()
-      ?'<p class="pilot-guest-note">🪖 Olá, '+
+      ?'<button type="button" class="pilot-guest-note pilot-guest-ask" '+
+        'data-action="pilot-profile-open">🪖 Olá, '+
         esc(pilotUserLocal().name.split(" ")[0])+
-        ' • sem chamadas das lojas.</p>'
+        ' • sem chamadas das lojas. Toque para o seu perfil.</button>'
       :'<button type="button" class="pilot-guest-note pilot-guest-ask" '+
-        'data-action="pilot-user-ask">🪖 Sem cadastro, sem chamadas '+
-        'das lojas. Toque para deixar nome e WhatsApp.</button>')+
+        'data-action="pilot-profile-open">🪖 Sem cadastro, sem chamadas '+
+        'das lojas. Toque para montar seu perfil do piloto.</button>')+
     '<div class="pilot-guest-row">'+
     '<button type="button" class="btn red pilot-guest-go" data-action="pilot-open">'+
     'Ir para um lugar</button>'+
@@ -24328,6 +24571,9 @@ async function doActionInner(action,el){
         else pilotUserTouch();
         break;
       case "pilot-user-ask": openPilotUserSheet(null);break;
+      case "pilot-profile-open": openPilotProfile();break;
+      case "pilot-profile-save": await pilotProfileSave();break;
+      case "pilot-profile-photo-del": await pilotProfilePhotoDelete();break;
       case "pilot-user-save": await pilotUserSave();break;
       case "pilot-user-skip":
         if(!pilotUserLocal())lsSet("vv_pilot_user_skipped",now());
