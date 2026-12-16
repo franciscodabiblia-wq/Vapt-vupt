@@ -14,7 +14,7 @@
     "@capacitor/status-bar": "^9.0.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0",
-    "capacitor-assets": "file:tools/capacitor-assets"
+    "capacitor-assets": "file:tools/capacitor-assets",
+    "cap-cli": "file:tools/cap-cli"
   }
 }
