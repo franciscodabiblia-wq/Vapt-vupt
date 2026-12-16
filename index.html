@@ -948,6 +948,26 @@ html[data-theme="dark"] .cmap-fab.pilot-fab{background:#3A1512;border-color:#7A2
   font-size:16.5px;padding:8px 14px;line-height:1.15;white-space:nowrap}
 .pilot-guest-row .pilot-guest-go{flex:1;width:auto}
 .pilot-guest-row .pilot-guest-back{flex:none;width:104px}
+/* 1.8.37: atalhos do piloto (pedido do dono: Casa, Favoritos,
+   Calculadora rapida, Compartilhar ao vivo e Centralizar, sem
+   exageros). Coluna propria a esquerda no padrao lateral de 46px;
+   a direita continua como estava (capacete/voz/dia-noite/bag/
+   alvo/SOS), sem cobrir instrucao nem deslize. */
+.pilot-rail{position:absolute;left:12px;z-index:20;display:flex;
+  flex-direction:column;gap:8px;
+  top:calc(86px + env(safe-area-inset-top,0px))}
+.pilot-rail.nav{top:calc(152px + env(safe-area-inset-top,0px))}
+.pilot-rail .cmap-fab{font-size:20px}
+.pilot-quick-km{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+.pilot-quick-km input{flex:1;min-width:0;min-height:52px;padding:10px 14px;
+  font-size:20px;font-weight:800;border-radius:14px}
+.pilot-quick-result{background:#0E5C36;color:#fff;border-radius:15px;
+  padding:12px 14px;margin:8px 0}
+.pilot-quick-result .pc-charge{font-size:30px;font-weight:900;line-height:1.1}
+.pilot-quick-result .pc-sub{font-size:13.5px;opacity:.92;margin-top:4px;line-height:1.45}
+.pilot-seg.light{background:var(--soft);margin:0 0 8px}
+.pilot-seg.light button{color:var(--muted);min-height:44px;font-weight:800}
+.pilot-seg.light button.on{background:var(--yellow);color:var(--ink)}
 .sheet.pilot-sheet .btn{line-height:1.15}
 .sheet.pilot-sheet .btn .pilot-helmet{width:22px;height:22px;vertical-align:0}
 .pilot-foot-row{display:flex;gap:8px;align-items:stretch}
@@ -2593,7 +2613,11 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.36";
+var APP_VERSION="1.8.37";
+/* 1.8.37: cinco atalhos do piloto sem exageros (pedido do dono):
+   Casa, Favoritos, Calculadora rapida e Compartilhar ao vivo em
+   coluna propria a esquerda; Centralizar no alvo da direita.
+   Folha curta de favoritos e preco por km sem comecar trajeto. */
 /* 1.8.36: piloto sem cadastro compacto (print 11:05): explicacao
    em uma linha curta, botao principal de 52px, Voltar discreto e
    pilula do topo sem duplicar o titulo do botao. */
@@ -14244,7 +14268,7 @@ function courierMapHomeHtml(m){
     bagFabHtml()+
     '<button class="cmap-fab sos" data-action="courier-sos" aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
     '<button class="cmap-fab" data-action="courier-center" aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
-    "</div>";
+    "</div>"+pilotRailHtml(false,false);
   /* folha arrastável: fechada é a faixa compacta de sempre (estado +
      botão circular + alça); arrastar para cima abre bônus vigente,
      avisos do administrador, resumo do dia e atalhos */
@@ -15647,6 +15671,111 @@ function pilotHudUpdate(d,proj){
     if(label&&st.textContent!==label)st.textContent=label;
   }
 }
+/* atalhos do piloto na lateral esquerda (1.8.37) */
+function pilotRailHtml(withShare,nav){
+  return '<div class="pilot-rail'+(nav?" nav":"")+'" role="group" '+
+    'aria-label="Atalhos do modo piloto">'+
+    '<button class="cmap-fab" data-action="pilot-go-home" '+
+      'aria-label="Casa: calcular e navegar para casa">🏠</button>'+
+    '<button class="cmap-fab" data-action="pilot-favorites" '+
+      'aria-label="Favoritos e lugares salvos">⭐</button>'+
+    '<button class="cmap-fab" data-action="pilot-quick-calc" '+
+      'aria-label="Calculadora rápida de corrida">🧮</button>'+
+    (withShare
+      ?'<button class="cmap-fab" data-action="pilot-share-direct" '+
+       'aria-label="Compartilhar minha localização ao vivo">🔗</button>'
+      :"")+
+    "</div>";
+}
+function openPilotFavorites(){
+  if(pilotGuestMode())S._pilotGuest=true;
+  var places=pilotPlaces(),clients=pilotClients();
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    '⭐ Favoritos</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar favoritos">✕</button></div>'+
+    '<p class="pilot-sub">Um toque calcula e prepara o trajeto.</p></div>'+
+    '<div class="pilot-sheet-body">';
+  if(clients.length)
+    h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
+      return '<button type="button" class="pilot-row-btn" data-action="pilot-client" '+
+        'data-idx="'+i+'"><span class="grow">👤 '+esc(x.name)+
+        (x.addr?'<span class="s-sub">'+esc(x.addr)+"</span>":"")+
+        '</span><span class="chev">›</span></button>';
+    }).join("");
+  if(places.length)
+    h+="<h3>📍 Lugares salvos</h3>"+
+      places.map(function(x){return pilotPlaceRowHtml(x,places.indexOf(x))}).join("");
+  if(!places.length&&!clients.length)
+    h+='<p class="small">Nenhum lugar salvo ainda. Busque um destino e '+
+      'toque na estrela para guardar aqui.</p>'+
+      '<button type="button" class="btn red big" data-action="pilot-open">'+
+      'Ir para um lugar</button>';
+  h+="</div>";
+  openSheet(h,"pilot-favorites",null);
+}
+function pilotQuickCalcResultHtml(){
+  var cfg=pilotCfg();
+  var el=document.getElementById("pilot-quick-km");
+  var km=el?parseFloat(String(el.value||"").replace(",",".")):NaN;
+  if(!km||km<=0)
+    return '<div class="pc-sub">Digite os km da corrida para ver '+
+      'quanto cobrar ('+fmtBRL(cfg.perKmCents)+'/km • mínima '+
+      fmtBRL(cfg.minCents)+').</div>';
+  var c=pilotCalcNumbers(km,Math.max(1,Math.round(km*2)));
+  return '<div class="pc-charge">'+fmtBRL(c.chargeCents)+'</div>'+
+    '<div class="pc-sub">'+pilotKmTxt(c.chargeKm)+
+    (c.roundTrip?" (ida e volta)":"")+" • "+fmtBRL(cfg.perKmCents)+"/km"+
+    (c.minApplied?" • taxa mínima":"")+
+    '<br>⛽ Gasolina: <strong>'+fmtBRL(c.fuelCents)+
+    '</strong> • Sobra pra você: <strong>'+fmtBRL(c.leftCents)+
+    "</strong></div>";
+}
+function openPilotQuickCalc(){
+  if(pilotGuestMode())S._pilotGuest=true;
+  var cfg=pilotCfg();
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    '🧮 Calculadora rápida</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar a calculadora">✕</button></div>'+
+    '<p class="pilot-sub">Preço da corrida por fora, sem começar trajeto.</p></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<div class="pilot-quick-km">'+
+    '<input type="number" id="pilot-quick-km" inputmode="decimal" min="0" step="0.1" '+
+    'placeholder="Quantos km?" aria-label="Quilômetros da corrida"></div>'+
+    '<div class="pilot-seg light" role="group" aria-label="Ida ou ida e volta">'+
+    '<button type="button" data-action="pilot-quick-roundtrip" data-val="ida" '+
+      'class="'+(cfg.roundTrip?"":"on")+'">Só ida</button>'+
+    '<button type="button" data-action="pilot-quick-roundtrip" data-val="volta" '+
+      'class="'+(cfg.roundTrip?"on":"")+'">Ida e volta</button></div>'+
+    '<div class="pilot-quick-result" id="pilot-quick-result">'+
+    pilotQuickCalcResultHtml()+"</div>"+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
+    '<span class="grow">⚙️ Meus valores</span>'+
+    '<span class="vals">'+fmtBRL(cfg.perKmCents)+'/km • mínima '+
+    fmtBRL(cfg.minCents)+'</span><span class="chev">›</span></button>'+
+    "</div>";
+  openSheet(h,"pilot-quick-calc",null);
+  var inp=document.getElementById("pilot-quick-km");
+  if(inp)inp.addEventListener("input",function(){
+    var box=document.getElementById("pilot-quick-result");
+    if(box)box.innerHTML=pilotQuickCalcResultHtml();
+  });
+}
+async function pilotShareDirect(){
+  if(pilotGuestMode()||!me()){
+    toast("🔗 Compartilhar localização ao vivo é do entregador "+
+      "cadastrado. No piloto sem cadastro, o trajeto fica só "+
+      "neste aparelho.",7000);
+    return;
+  }
+  var p=pilotLoad();
+  if(!p){toast("Comece um trajeto para compartilhar sua localização ao vivo.");return}
+  if(p.shareToken){openPilotMore();return}
+  await pilotShareProbe();
+  if(S._pilotShareOk===false){openPilotMore();return}
+  await pilotShareStart();
+}
 function openPilotSheet(){
   var m=me();
   if(pilotGuestMode())S._pilotGuest=true;
@@ -16094,9 +16223,10 @@ function viewPilotGuest(){
     '<button class="cmap-fab" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<button class="cmap-fab" data-action="courier-center" '+
-      'aria-label="Seguir minha posição no mapa">◎</button>'+
+      'aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
     '<button class="cmap-fab sos" data-action="courier-sos" '+
-      'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>';
+      'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>'+
+    pilotRailHtml(false,false);
   h+='<div class="cnav-bottom"><div class="cmap-grab"></div>'+
     '<p class="pilot-guest-note">🪖 Sem cadastro, sem chamadas das lojas.</p>'+
     '<div class="pilot-guest-row">'+
@@ -16144,12 +16274,12 @@ function pilotNavHtml(){
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
     (pilotGuestMode()?"":bagFabHtml("cnav-fab"))+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
-      'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎</button>'+
+      'data-action="courier-center" aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
       'aria-label="Ver o trajeto inteiro">🗺</button>'+
     '<button class="cnav-fab sos" data-action="courier-sos" '+
       'aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
-    "</div>";
+    "</div>"+pilotRailHtml(true,true);
   h+='<div class="cnav-bottom" id="cnav-bottom"><div class="cmap-grab"></div>';
   var gpsWarn=courierGpsWarningText();
   if(gpsWarn)h+='<div class="cnav-alert warn" id="cnav-gps-alert">'+esc(gpsWarn)+"</div>";
@@ -21940,6 +22070,24 @@ async function doActionInner(action,el){
           await pilotFinish(true);
         break}
       case "pilot-more": openPilotMore();break;
+      case "pilot-go-home": {
+        var casa=pilotPlaces().find(function(x){return x.casa});
+        if(casa)openPilotConfirm(casa);
+        else openPinMap("pilot-home",el);
+        break}
+      case "pilot-favorites": openPilotFavorites();break;
+      case "pilot-quick-calc": openPilotQuickCalc();break;
+      case "pilot-quick-roundtrip": {
+        var cfgQ=pilotCfg();
+        cfgQ.roundTrip=el.getAttribute("data-val")==="volta";
+        pilotCfgSave(cfgQ);
+        $$(".pilot-seg.light button").forEach(function(b){
+          b.classList.toggle("on",
+            b.getAttribute("data-val")===(cfgQ.roundTrip?"volta":"ida"))});
+        var qb=document.getElementById("pilot-quick-result");
+        if(qb)qb.innerHTML=pilotQuickCalcResultHtml();
+        break}
+      case "pilot-share-direct": await pilotShareDirect();break;
       case "pilot-voice": pilotVoiceSearch();break;
       case "pilot-settings": openPilotSettings();break;
       case "pilot-settings-save": pilotSettingsSave();break;
