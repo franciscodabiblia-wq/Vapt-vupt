@@ -145,7 +145,7 @@ self.addEventListener("fetch", function (event) {
    abertura) e as telas abertas recebem aviso para mostrar
    "Nova versao disponivel — tocar para atualizar".
    Midia/CDN/fontes: cache primeiro, revalidando. Banco/login: nunca. */
-var VV_CACHE = "vapt-vupt-v1810";
+var VV_CACHE = "vapt-vupt-v1811";
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
