@@ -163,6 +163,13 @@ self.addEventListener("fetch", function (event) {
    "Nova versao disponivel — tocar para atualizar".
    Midia/CDN/fontes: cache primeiro, revalidando. Banco/login: nunca. */
 var VV_CACHE = "vapt-vupt-v1825";
+/* 1.8.69: blocos do mapa guardados no aparelho, cache primeiro
+   SEM revalidar em segundo plano (revalidar todo bloco martelava
+   o servidor de mapas e ajudou no bloqueio 418). So guarda
+   resposta boa de verdade (tiles vem com CORS, resp.ok real). */
+var VV_TILES = "vapt-vupt-tiles-v1";
+var vvTilePuts = 0;
+var VV_TILE_HOSTS = /basemaps\.cartocdn\.com|tile\.openstreetmap\.(org|de)|server\.arcgisonline\.com/;
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
@@ -170,7 +177,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil((async function () {
     var keys = await caches.keys();
     await Promise.all(keys.map(function (k) {
-      return (k.indexOf("vapt-vupt-v") === 0 && k !== VV_CACHE)
+      return (k.indexOf("vapt-vupt-v") === 0 && k !== VV_CACHE && k !== VV_TILES)
         ? caches.delete(k) : null;
     }));
     await self.clients.claim();
@@ -238,6 +245,29 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (/firestore|identitytoolkit|securetoken|firebaseio|googleapis\.com\/.*(auth|firestore)/.test(url.hostname + url.pathname)) return;
+  if (VV_TILE_HOSTS.test(url.hostname)) {
+    event.respondWith((async function () {
+      var tc = await caches.open(VV_TILES);
+      var hit = await tc.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      var resp = await fetch(req);
+      if (resp && resp.ok) {
+        tc.put(req, resp.clone()).catch(function () {});
+        /* 1.8.70: teto de 3000 blocos (bairro + rotas guardados de
+           verdade; 700 apagava o bairro) e limpeza so de vez em
+           quando — keys() a cada bloco pesava e atrasava o mapa */
+        vvTilePuts++;
+        if (vvTilePuts % 80 === 0) {
+          tc.keys().then(function (ks) {
+            if (ks.length > 3000)
+              ks.slice(0, ks.length - 3000).forEach(function (k) { tc.delete(k); });
+          }).catch(function () {});
+        }
+      }
+      return resp;
+    })());
+    return;
+  }
   var isNav = req.mode === "navigate";
   var isStatic = /\.(?:js|css|webp|png|svg|mp3|woff2?)$/.test(url.pathname) ||
     /gstatic\.com|unpkg\.com|fonts\.googleapis\.com/.test(url.hostname);
