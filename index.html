@@ -970,6 +970,10 @@ html[data-theme="dark"] .cmap-fab.pilot-fab{background:#3A1512;border-color:#7A2
    tela inicial do piloto usava .btn.big de 60px com texto em duas
    linhas e explicacao longa. Agora explicacao em uma linha curta,
    principal proporcional de 52px e Voltar discreto. */
+/* 1.8.48: convite discreto ao cadastro simples do piloto */
+.pilot-user-row .linha-s{white-space:normal}
+.pilot-guest-ask{display:block;width:100%;background:none;border:0;
+  font:inherit;cursor:pointer;padding:2px 0;text-align:left}
 .pilot-guest-note{margin:2px 2px 8px;font-size:13px;line-height:1.35;
   color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pilot-guest-row{display:flex;gap:8px;align-items:stretch}
@@ -2764,7 +2768,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.47";
+var APP_VERSION="1.8.48";
 /* 1.8.38: print 11:12 + pedido do dono (menos poluido).
    Atalhos afastados da gaveta, icone de calculadora desenhado
    (o emoji parecia calendario) e botao olho que fecha todos os
@@ -3232,7 +3236,7 @@ var S={
   mode:"boot",            /* boot | setup | local | cloud */
   connected:false, connError:"",
   profiles:[], deliveries:[], customers:[], appCustomers:[], withdrawals:[], support:[], recoveryRequests:[],
-  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[],
+  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
   custView:"lojas",        /* lojas | pesquisa | pedidos | perfil | loja | checkout | acompanhar | encomenda | encomenda-acompanhar */
   custStoreId:null, custOrderId:null, custDeliveryId:null,
@@ -4989,7 +4993,7 @@ var auth=null,db=null; /* atalhos de DB.auth/DB.fs */
 var DB={fs:null,auth:null,unsubs:[],sigs:{},sources:{},docSources:{},
         identity:null,scopeKey:"",scopePromise:null,authReady:false,
         legacyAt:{},directorySyncAt:{},claiming:{}};
-var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard"];
+var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers"];
 var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   localDoc:88,courierFull:90,courierDirectory:72,legacyCourierDirectory:66,
   public:62,legacyPublic:54,board:52,legacyBoard:46,payment:64,
@@ -5029,7 +5033,7 @@ function applyLocal(db){
   S.withdrawals=db.withdrawals||[];S.support=db.support||[];
   S.products=db.products||[];S.orders=db.orders||[];S.settlements=db.settlements||[];
   S.notices=db.notices||[];S.accessStats=db.accessStats||[];S.recoveryRequests=db.recoveryRequests||[];
-  S.rescueBoards=db.rescueBoard||[];
+  S.rescueBoards=db.rescueBoard||[];S.pilotUsers=db.pilotUsers||[];
   S.settings=Object.assign({},DEFAULT_SETTINGS,db.settings||{});S.admin=db.admin||null;
   S.loading=false;onDataChanged();
 }
@@ -5336,6 +5340,9 @@ function carteiraStats(){
     pedidos7:countSince(validOrders,starts.d7),
     pedidos30:countSince(validOrders,starts.d30),
     pedidosTotal:validOrders.length,
+    pilotos:(S.pilotUsers||[]).length,
+    pilotosHoje:countSince(S.pilotUsers||[],starts.hoje),
+    pilotos30:countSince(S.pilotUsers||[],starts.d30),
     lojas:allStores.length,
     lojasAbertas:allStores.filter(storeOpen).length,
     entregadores:allCouriers.length,
@@ -5350,6 +5357,8 @@ function carteiraShareText(){
     "📱 "+c.acessos30.total+" acesso(s) ao app nos últimos 30 dias"+
       (c.acessosHoje.total?" ("+c.acessosHoje.total+" hoje)":"")];
   if(c.pedidos30)lines.push("🍔 "+c.pedidos30+" pedido(s) nos últimos 30 dias");
+  if(c.pilotos)lines.push("🪖 "+c.pilotos+
+    " pessoa(s) usando o modo piloto do app");
   if(c.lojas)lines.push("🏪 "+c.lojas+" loja(s) cadastrada(s)"+
     (c.entregadores?" • 🛵 "+c.entregadores+" entregador(es)":""));
   lines.push("Quer sua loja recebendo pedidos aqui também? 👉 "+CLIENT_APP_URL);
@@ -15742,6 +15751,98 @@ function pilotOwnerId(){
   var m=me();
   return pilotGuestMode()?"local":m.id;
 }
+/* ---------- cadastro simples do piloto (1.8.48) ----------
+   Quem ja e entregador entra pelo app do entregador e nao ve
+   pedido nenhum. Quem usa o piloto sem ser entregador e convidado
+   UMA vez a deixar nome + WhatsApp (sem senha, sem travar: "agora
+   nao" continua usando). Serve so para o Adm contabilizar o uso
+   do piloto e para passos futuros: nao vira entregador, nao
+   recebe chamada de loja e nao mistura com os aprovados. Fica
+   guardado no aparelho e registrado na nuvem em "pilotUsers"
+   (documento = conta anonima deste aparelho); so o Adm le. */
+function pilotUserLocal(){
+  var u=lsGet("vv_pilot_user",null);
+  return (u&&u.name&&u.phone)?u:null;
+}
+function pilotUserShouldAsk(){
+  return pilotGuestMode()&&!pilotUserLocal()&&
+    !lsGet("vv_pilot_user_skipped",0);
+}
+function pilotUserSync(){
+  var u=pilotUserLocal();
+  if(!u||S.mode!=="cloud"||!DB.fs||typeof firebase==="undefined")
+    return Promise.resolve(false);
+  var uid=S.authUid||(DB.auth&&DB.auth.currentUser&&DB.auth.currentUser.uid);
+  if(!uid)return Promise.resolve(false);
+  var t=now();
+  var data={authUid:uid,name:u.name,phone:u.phone,
+    createdAt:u.at||t,lastUsedAt:t,updatedAt:t,
+    uses:firebase.firestore.FieldValue.increment(1)};
+  return DB.fs.collection("pilotUsers").doc(uid).set(data,{merge:true})
+    .then(function(){lsSet("vv_pilot_user_sync_at",t);return true})
+    .catch(function(){return false});
+}
+/* registra o uso no maximo de 6 em 6 horas (ultimo uso honesto,
+   sem escrever na nuvem a cada abertura) */
+function pilotUserTouch(){
+  if(!pilotGuestMode()||!pilotUserLocal())return;
+  if(now()-(lsGet("vv_pilot_user_sync_at",0)||0)<6*3600*1000)return;
+  pilotUserSync();
+}
+function openPilotUserSheet(depois){
+  S._pilotUserDepois=depois||null;
+  var u=pilotUserLocal();
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Modo piloto</h2>"+
+    '<button type="button" class="pilot-x" data-action="pilot-user-skip" '+
+    'aria-label="Agora não, só usar o piloto">✕</button></div>'+
+    '<p class="pilot-sub">Deixe seu nome e WhatsApp para a gente '+
+    'saber quantas pessoas usam o piloto. Sem senha e sem '+
+    'compromisso — você continua usando do mesmo jeito.</p></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<label class="fl" for="pu-name">Seu nome</label>'+
+    '<input type="text" id="pu-name" autocomplete="name" '+
+    'placeholder="Como você se chama" value="'+esc(u?u.name:"")+'">'+
+    '<label class="fl" for="pu-phone">Seu WhatsApp</label>'+
+    '<input type="tel" id="pu-phone" inputmode="tel" '+
+    'autocomplete="tel" placeholder="(99) 9 9999-9999" value="'+
+    esc(u?fmtPhone(u.phone):"")+'">'+
+    '<p class="small">Só nome e WhatsApp, só para contar o uso do '+
+    'piloto. Isso não te torna entregador das lojas.</p>'+
+    '<div id="pu-err"></div></div>'+
+    '<div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn red big btn-block" '+
+    'data-action="pilot-user-save">Salvar e usar o piloto</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" '+
+    'data-action="pilot-user-skip">Agora não, só usar</button></div>';
+  openSheet(h,"pilot-user",null);
+}
+function pilotUserContinue(){
+  var depois=S._pilotUserDepois;S._pilotUserDepois=null;
+  closeAllSheets();
+  if(depois==="sheet")openPilotSheet();
+  else if(S.screen==="piloto")render();
+}
+async function pilotUserSave(){
+  var nameEl=document.getElementById("pu-name");
+  var phoneEl=document.getElementById("pu-phone");
+  var name=String(nameEl?nameEl.value:"").trim().replace(/\s+/g," ");
+  var phone=normalizeWhats(phoneEl?phoneEl.value:"");
+  var err=document.getElementById("pu-err");
+  if(name.length<2||!phone){
+    if(err)err.innerHTML='<div class="err">Confira o nome e o '+
+      'WhatsApp com DDD, por favor.</div>';
+    return;
+  }
+  var old=pilotUserLocal();
+  lsSet("vv_pilot_user",{name:name,phone:phone,at:old?old.at:now()});
+  lsDel("vv_pilot_user_skipped");
+  var ok=await pilotUserSync();
+  toast(ok?"Obrigado, "+name.split(" ")[0]+"! Bom caminho 🪖"
+    :"Guardado neste aparelho. Bom caminho 🪖",3600);
+  pilotUserContinue();
+  render();
+}
 function pilotKey(){return "vv_pilot_"+pilotOwnerId()}
 function pilotPlacesKey(){return "vv_pilot_places_"+pilotOwnerId()}
 function pilotLoad(){
@@ -16400,6 +16501,9 @@ async function pilotShareDirect(){
 function openPilotSheet(){
   var m=me();
   if(pilotGuestMode())S._pilotGuest=true;
+  /* 1.8.48: cadastro simples, uma vez, sem travar o uso */
+  if(pilotUserShouldAsk()){openPilotUserSheet("sheet");return}
+  pilotUserTouch();
   if(m&&m.role==="courier"&&courierActive().length){
     toast(pilotActive()
       ?"Você está em corrida — o trajeto particular está guardado e volta quando ela terminar."
@@ -16855,7 +16959,13 @@ function viewPilotGuest(){
       'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>'+
     pilotRailHtml(false,false);
   h+='<div class="cnav-bottom"><div class="cmap-grab"></div>'+
-    '<p class="pilot-guest-note">🪖 Sem cadastro, sem chamadas das lojas.</p>'+
+    (pilotUserLocal()
+      ?'<p class="pilot-guest-note">🪖 Olá, '+
+        esc(pilotUserLocal().name.split(" ")[0])+
+        ' • sem chamadas das lojas.</p>'
+      :'<button type="button" class="pilot-guest-note pilot-guest-ask" '+
+        'data-action="pilot-user-ask">🪖 Sem cadastro, sem chamadas '+
+        'das lojas. Toque para deixar nome e WhatsApp.</button>')+
     '<div class="pilot-guest-row">'+
     '<button type="button" class="btn red pilot-guest-go" data-action="pilot-open">'+
     'Ir para um lugar</button>'+
@@ -20910,13 +21020,43 @@ function viewAdminCarteira(){
     stat("Lojas",c.lojas,c.lojasAbertas+" aberta(s) agora")+
     stat("Entregadores",c.entregadores,
       c.entregadoresDisponiveis+" disponível(is) agora")+
-    "</div>"+
+    stat("Pilotos",c.pilotos,
+      "cadastrados • "+c.pilotos30+" novo(s) em 30 dias")+
+    "</div>"+adminPilotUsersHtml()+
     '<button type="button" class="linha-row" data-action="carteira-texto">'+
     '<span class="linha-ic" aria-hidden="true">📤</span>'+
     '<span class="grow"><span class="linha-t">Ver texto para compartilhar</span>'+
     '<span class="linha-s">Resumo pronto para convencer o lojista, só com totais</span></span>'+
     '<span class="linha-chev" aria-hidden="true">›</span></button>'+
     '<button type="button" class="como-link" data-action="carteira-como">? Como a contagem funciona</button>';
+  return h;
+}
+function adminPilotUsersHtml(){
+  var list=(S.pilotUsers||[]).slice().sort(function(a,b){
+    return (b.lastUsedAt||b.createdAt||0)-(a.lastUsedAt||a.createdAt||0)});
+  if(!list.length)
+    return '<h3>🪖 Pilotos (modo piloto sem ser entregador)</h3>'+
+      '<p class="small">Ninguém deixou nome e WhatsApp ainda. '+
+      'Quem entra no piloto sem ser entregador é convidado uma vez, '+
+      'sem travar o uso.</p>';
+  var h="<h3>🪖 Pilotos (modo piloto sem ser entregador)</h3>"+
+    '<p class="small">Só contabiliza o uso do piloto: não são '+
+    'entregadores aprovados e não recebem chamadas das lojas.</p>';
+  list.slice(0,50).forEach(function(u){
+    h+='<div class="linha-row pilot-user-row"><span class="linha-ic" '+
+      'aria-hidden="true">🪖</span><span class="grow">'+
+      '<span class="linha-t">'+esc(u.name||"Sem nome")+"</span>"+
+      '<span class="linha-s">'+esc(fmtPhone(u.phone||""))+
+      " • entrou em "+fmtDate(u.createdAt)+
+      " • último uso "+fmtDate(u.lastUsedAt||u.createdAt)+
+      (u.uses?" • "+u.uses+" uso(s)":"")+"</span></span>"+
+      (normalizeWhats(u.phone)
+        ?'<a class="btn green" target="_blank" rel="noopener" href="'+
+          waLink(u.phone,"Olá! Aqui é do Vapt-vupt 🛵")+
+          '">WhatsApp</a>':"")+"</div>";
+  });
+  if(list.length>50)
+    h+='<p class="small">Mostrando 50 de '+list.length+' pilotos.</p>';
   return h;
 }
 function openCarteiraTexto(){
@@ -22925,7 +23065,15 @@ async function doActionInner(action,el){
       case "courier-nav-more": openCourierNavMore(id);break;
       case "go-piloto":
         S._pilotGuest=true;S.screen="piloto";render();scrollMainTop();
-        startLocationWatch();updateWakeLock();break;
+        startLocationWatch();updateWakeLock();
+        if(pilotUserShouldAsk())openPilotUserSheet(null);
+        else pilotUserTouch();
+        break;
+      case "pilot-user-ask": openPilotUserSheet(null);break;
+      case "pilot-user-save": await pilotUserSave();break;
+      case "pilot-user-skip":
+        if(!pilotUserLocal())lsSet("vv_pilot_user_skipped",now());
+        pilotUserContinue();render();break;
       case "pilot-exit":
         S.screen="welcome";S._pilotGuest=false;render();scrollMainTop();break;
       case "pilot-open":
