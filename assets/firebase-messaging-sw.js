@@ -93,8 +93,25 @@ self.addEventListener("notificationclick", function (event) {
    ===================================================================== */
 var SHARED_PROOF_CACHE = "vapt-vupt-comprovante-compartilhado";
 
-self.addEventListener("install", function () {
-  self.skipWaiting();
+self.addEventListener("install", function (event) {
+  /* 1.8.25: a PRIMEIRA abertura ja deixa o app guardado no aparelho.
+     Sem isto, ficar offline antes da segunda abertura caia numa
+     pagina seca de erro em vez de abrir o app. */
+  event.waitUntil((async function () {
+    try {
+      var root = self.registration.scope.replace(/assets\/$/, "");
+      var cache = await caches.open(VV_CACHE);
+      await vvRefreshAppShell(cache, root);
+      try {
+        var iconResp = await fetch(root + "icon.svg", {
+          cache: "no-store", credentials: "same-origin"
+        });
+        if (iconResp && iconResp.ok)
+          await cache.put(root + "icon.svg", iconResp.clone());
+      } catch (e) {}
+    } catch (e) { /* offline na instalacao: proxima abertura guarda */ }
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim());
@@ -145,7 +162,7 @@ self.addEventListener("fetch", function (event) {
    abertura) e as telas abertas recebem aviso para mostrar
    "Nova versao disponivel — tocar para atualizar".
    Midia/CDN/fontes: cache primeiro, revalidando. Banco/login: nunca. */
-var VV_CACHE = "vapt-vupt-v1813";
+var VV_CACHE = "vapt-vupt-v1825";
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
@@ -159,6 +176,24 @@ self.addEventListener("activate", function (event) {
     await self.clients.claim();
   })());
 });
+function vvOfflinePage(root) {
+  var html = "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">" +
+    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+    "<title>Vapt-vupt — sem internet</title></head>" +
+    "<body style=\"font-family:system-ui,sans-serif;background:#FFF7E8;color:#241A12;" +
+    "text-align:center;padding:48px 24px\">" +
+    "<img src=\"" + root + "icon.svg\" alt=\"\" width=\"96\" height=\"96\">" +
+    "<h1>Sem internet agora</h1>" +
+    "<p>Abra de novo quando a internet voltar — seus pedidos, sacola e " +
+    "rascunhos estão guardados neste aparelho.</p>" +
+    "<p><a href=\"" + root + "\" style=\"display:inline-block;background:#FC0D1A;" +
+    "color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;" +
+    "text-decoration:none\">Tentar de novo</a></p></body></html>";
+  return new Response(html, {
+    status: 503,
+    headers: { "Content-Type": "text/html; charset=utf-8" }
+  });
+}
 function vvVersionOf(text) {
   var m = /APP_VERSION\s*=\s*"([^"]+)"/.exec(text || "");
   return m ? m[1] : null;
@@ -248,9 +283,7 @@ self.addEventListener("fetch", function (event) {
                   await cache.match(root + "index.html",
                                     { ignoreSearch: true });
       if (fresh) return fresh;
-      return new Response("Sem internet agora. Tente de novo em instantes.",
-        { status: 503,
-          headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      return vvOfflinePage(root);
     }
     var cachedStatic = await cache.match(req);
     var network = fetch(req, url.origin === self.location.origin
