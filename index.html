@@ -680,7 +680,7 @@ main.courier-map-main .nav-pin{transform:rotate(var(--map-rot))}
 main.courier-map-main .cmap-me{transform:rotate(var(--map-rot))}
 main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-rot));
   transform-origin:bottom right}
-.cnav-fab.voice{width:56px;height:56px;font-size:24px}
+.cnav-fab.voice{width:44px;height:44px;font-size:20px}
 .cnav-fab.voice.off{opacity:.55;filter:grayscale(1)}
 .cmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.72);color:#5B554D}
 .cmap-fallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;
@@ -854,6 +854,29 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
 .pilot-hud .ph-speed small{font-size:13px;font-weight:850;color:#FFD94D}
 .pilot-hud .ph-street{font-size:13.5px;font-weight:800;color:#EDE6DA;margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmap-fab.pilot-fab .pilot-helmet{width:31px;height:31px;vertical-align:0}
+.cmap-fab.pilot-fab{background:#FFF1F1;border:2px solid #F3C1C4}
+html[data-theme="dark"] .cmap-fab.pilot-fab{background:#3A1512;border-color:#7A2A2E}
+/* folha do piloto (1.8.28): cabecalho fixo com fundo solido, corpo
+   que rola sozinho e rodape com a acao sempre visivel — nada de
+   titulo e conteudo se misturando ao rolar, nem folha gigante */
+.sheet:has(>.pilot-sheet-body){display:flex;flex-direction:column;overflow:hidden;
+  max-height:min(88dvh,760px);padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pilot-sheet-head{flex:none;background:var(--bg);padding-bottom:8px;
+  border-bottom:1.5px solid var(--line);margin-bottom:10px;position:relative;z-index:2}
+.pilot-sheet-head h2{margin:0}
+.pilot-sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;padding-right:2px}
+.pilot-sheet-foot{flex:none;background:var(--bg);padding-top:10px;
+  border-top:1.5px solid var(--line);margin-top:10px;position:relative;z-index:2}
+.pilot-sheet-foot .btn{margin-bottom:8px}
+.pilot-sheet-foot .btn:last-child{margin-bottom:0}
+.pilot-calc .pc-head{display:flex;align-items:center;gap:8px}
+.pilot-calc .pc-head .pc-t{flex:1;min-width:0}
+.pilot-calc .pc-values{flex:none;border:1.5px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);color:#fff;border-radius:999px;
+  padding:6px 11px;font-weight:900;font-size:12.5px;min-height:34px}
+.pilot-dist{font-weight:900;color:var(--green)}
 .share-wrap{max-width:560px;margin:0 auto;padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .share-map{height:52dvh;min-height:300px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);z-index:0}
 .share-moto{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
@@ -966,12 +989,12 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-turn .t-dist{color:var(--yellow);white-space:nowrap}
 .cnav-meta{display:flex;align-items:baseline;gap:8px;margin-top:3px;min-width:0;
   font-size:13.5px;font-weight:700;color:#E8DFD2}
-.cnav-meta .dest-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
+.cnav-meta .dest-name{flex:1 1 96px;min-width:96px;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;color:#fff;font-weight:800}
 .cnav-meta .dist{flex:none;font-size:16px;font-weight:900;color:var(--yellow);
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnav-meta .time{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cnav-meta .prazo{flex:none;color:#CFC6B8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnav-meta .prazo{flex:none;color:#CFC6B8;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnav-meta .prazo .countdown{display:inline;font-size:13.5px;color:#CFC6B8}
 .cnav-meta .prazo .countdown.late{color:#FF9B8A}
 .cnav-status{position:absolute;left:12px;right:12px;z-index:19;background:rgba(255,255,255,.95);
@@ -1063,7 +1086,9 @@ html[data-theme="dark"] .slide.cnav-slide .track-label{color:#8FE3B4}
   .cnav-more{width:60px;min-height:58px}
   .cnav-fab{width:42px;height:42px}
   .cnav-fab.sos{height:42px}}
-body:has(.cnav-bottom) .toast{top:calc(10px + env(safe-area-inset-top,0px))}
+/* aviso nunca cobre a faixa de instrucao: o toast() mede a faixa
+   e desce o aviso para baixo dela; este top e so o ponto de partida */
+body:has(.cnav-bottom) .toast{top:calc(116px + env(safe-area-inset-top,0px))}
 /* no mapa do entregador não há abas: o aviso sobe para não cobrir o estado */
 body:has(main.courier-map-main) .toast{top:calc(10px + env(safe-area-inset-top,0px))}
 
@@ -2387,7 +2412,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.27";
+var APP_VERSION="1.8.28";
 /* 1.8.25: LEVA 4 da revisao geral (fluxos, textos e atualizacao).
    Loja: pedido urgente compacto (resumo e Confirmar sem rolar),
    codigo so no momento certo, Pix invalido barrado, banner sem
@@ -2700,6 +2725,19 @@ window.addEventListener("appinstalled",function(){
   if(!isTyping())render();
 });
 function toast(msg,ms){var r=$("#toast-root");r.innerHTML='<div class="toast">'+esc(msg)+"</div>";
+  /* aviso nao cobre instrucao nem botao: na navegacao ele desce
+     para baixo da faixa da virada; no mapa do entregador, para
+     baixo da pilula de ganhos */
+  function place(){
+    var t=r.firstChild,anchor=document.querySelector(".cnav-top")||
+      document.querySelector(".cmap-top");
+    if(t&&anchor){var rect=anchor.getBoundingClientRect();
+      if(rect.bottom>0)t.style.top=Math.round(rect.bottom+8)+"px"}
+  }
+  place();
+  /* a faixa da virada pode crescer para duas linhas logo depois
+     que a rota chega: mede de novo para o aviso descer junto */
+  setTimeout(place,450);
   clearTimeout(toast._t);toast._t=setTimeout(function(){r.innerHTML=""},Math.min(ms||3400,5000))}
 function lsGet(k,fb){try{var v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return fb}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -13759,6 +13797,9 @@ function courierMapHomeHtml(m){
      avisos, sacola, SOS discreto e centralizar */
   h+='<div class="cmap-fabs">'+
     '<button class="cmap-fab" data-action="courier-menu" aria-label="Abrir menu e ajustes">☰</button>'+
+    '<button class="cmap-fab pilot-fab" data-action="pilot-open" '+
+      'aria-label="Modo piloto: ir para um lugar, entrega por fora ou qualquer destino">'+
+      pilotHelmetIcon("")+"</button>"+
     '<button class="cmap-fab" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<button class="cmap-fab" data-action="courier-alerts" aria-label="Avisos neste celular">'+appIcon("sino")+
@@ -14184,7 +14225,9 @@ function centerOnMoto(pos,animate,zoom){
   var mainEl=document.querySelector("main.courier-map-main");
   if(mainEl&&y!=null)
     mainEl.style.setProperty("--moto-y",Math.round(y)+"px");
-  if(animate)courierMap.panTo([pos.lat,pos.lng],
+  if(animate&&zoom&&Math.abs(courierMap.getZoom()-z)>0.01)
+    courierMap.flyTo([pos.lat,pos.lng],z,{duration:.6});
+  else if(animate)courierMap.panTo([pos.lat,pos.lng],
     {animate:true,duration:.6,easeLinearity:.5});
   else courierMap.setView([pos.lat,pos.lng],z);
 }
@@ -14286,6 +14329,13 @@ function navIsActive(){
   if(S.courierNav&&courierActive().length)return true;
   /* piloto particular navega igual, mas a corrida tem prioridade */
   return !courierActive().length&&pilotActive()&&!pilotLoad().minimized;
+}
+function navRouteKey(d,dest){
+  if(d&&d.kind==="piloto"){
+    var p=pilotLoad();
+    return "piloto:"+(p?Number(p.lat).toFixed(5)+","+Number(p.lng).toFixed(5):"");
+  }
+  return d.id+":"+d.status;
 }
 function navCurrentDelivery(){
   var active=courierActive();
@@ -14775,6 +14825,9 @@ function pilotMinTxt(min){
    Cobra por km (valor dele), com taxa mínima dele, ida ou ida e
    volta; mostra quanto é gasolina e quanto sobra. Arredonda o
    preço para cima de 50 em 50 centavos, fácil de falar e cobrar. */
+function pilotDestKey(dest){
+  return dest?Number(dest.lat).toFixed(5)+","+Number(dest.lng).toFixed(5):"";
+}
 function pilotCalcNumbers(km,min){
   var cfg=pilotCfg();
   var chargeKm=km*(cfg.roundTrip?2:1);
@@ -14788,6 +14841,8 @@ function pilotCalcNumbers(km,min){
 async function pilotRouteCalc(dest){
   var pos=courierPos()||courierLastKnownPos();
   if(!pos||!dest)return null;
+  var dk=pilotDestKey(dest);
+  function bind(c){if(c)c.destKey=dk;return c}
   var to={lat:Number(dest.lat),lng:Number(dest.lng)};
   try{
     var u="https://router.project-osrm.org/route/v1/driving/"+
@@ -14798,14 +14853,14 @@ async function pilotRouteCalc(dest){
     if(j.routes&&j.routes[0]){
       var km=j.routes[0].distance/1000;
       var min=Math.max(j.routes[0].duration*1.3/60,km/30*60);
-      return pilotCalcNumbers(km,min);
+      return bind(pilotCalcNumbers(km,min));
     }
     throw new Error("sem rota");
   }catch(e){
     var h=haversineKm(pos,to);
     if(h==null)return null;
     var km2=h*1.3;
-    return pilotCalcNumbers(km2,km2/30*60);
+    return bind(pilotCalcNumbers(km2,km2/30*60));
   }
 }
 function pilotMessageText(){
@@ -14822,7 +14877,8 @@ function pilotCalcHtml(){
     '<div class="pc-sub" style="margin-top:6px">Calculando km, tempo e quanto cobrar…</div></div>';
   var msg=pilotMessageText();
   return '<div class="pilot-calc">'+
-    '<div class="pc-t">💰 Quanto cobrar nesta corrida</div>'+
+    '<div class="pc-head"><div class="pc-t">💰 Quanto cobrar nesta corrida</div>'+
+    '<button type="button" class="pc-values" data-action="pilot-settings">⚙️ Meus valores</button></div>'+
     '<div class="pc-charge">'+fmtBRL(c.chargeCents)+'</div>'+
     '<div class="pc-sub"><strong>'+pilotKmTxt(c.km)+'</strong> • '+pilotMinTxt(c.min)+
       ' • '+fmtBRL(cfg.perKmCents)+'/km'+
@@ -14838,15 +14894,18 @@ function pilotCalcHtml(){
       '<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/?text='+
         encodeURIComponent(msg)+'">WhatsApp</a>'+
     '</div>'+
-    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-settings">⚙️ Meus valores (km, mínima, gasolina)</button>'+
     '</div>';
 }
 async function pilotCalcLoad(dest){
   S._pilotCalc=null;
+  var seq=(S._pilotCalcSeq=(S._pilotCalcSeq||0)+1);
   var box=document.getElementById("pilot-calc-box");
   if(box)box.innerHTML=pilotCalcHtml();
   var c=await pilotRouteCalc(dest);
-  if(!S._pilotDest||Number(S._pilotDest.lat)!==Number(dest.lat))return;
+  /* resposta velha de outro destino nunca entra: km, tempo e preco
+     sao sempre do mesmo calculo, do destino que esta na tela */
+  if(seq!==S._pilotCalcSeq)return;
+  if(!S._pilotDest||pilotDestKey(S._pilotDest)!==pilotDestKey(dest))return;
   S._pilotCalc=c;
   var box2=document.getElementById("pilot-calc-box");
   if(box2)box2.innerHTML=c?pilotCalcHtml()
@@ -15093,21 +15152,22 @@ async function initPilotShareViewer(){
 function pilotHudHtml(){
   return '<div class="pilot-hud" id="pilot-hud" aria-live="off">'+
     '<div class="ph-speed"><span id="pilot-speed">0</span> <small>km/h</small></div>'+
-    '<div class="ph-street" id="pilot-street">Rua atual…</div></div>';
+    '<div class="ph-street" id="pilot-street">Localizando a rua…</div></div>';
 }
 function pilotHudUpdate(d,proj){
   var hud=document.getElementById("pilot-hud");
   if(!hud)return;
   var sp=document.getElementById("pilot-speed");
-  if(sp)sp.textContent=String(Math.max(0,
-    Math.round((courierSpeed||0)*3.6)));
+  if(sp)sp.textContent=courierSpeed==null?"—"
+    :String(Math.max(0,Math.round(courierSpeed*3.6)));
   var st=document.getElementById("pilot-street");
   if(st&&proj&&NAVRT.route&&NAVRT.route.steps){
     var name="";
     NAVRT.route.steps.forEach(function(s){
       if(s.name&&s.along!=null&&s.along<=proj.along+30)name=s.name;
     });
-    if(name&&st.textContent!==name)st.textContent=name;
+    var label=name?("📍 "+name):"";
+    if(label&&st.textContent!==label)st.textContent=label;
   }
 }
 function openPilotSheet(){
@@ -15127,9 +15187,10 @@ function openPilotSheet(){
   var casa=places.find(function(x){return x.casa});
   var clients=pilotClients();
   var cfg=pilotCfg();
-  var h="<h2>"+pilotHelmetIcon("lg")+" Ir para um lugar</h2>"+
-    '<p class="small">Modo piloto particular: o app guia você igual a uma '+
-    "entrega, mas <strong>sem pedido e sem ninguém vendo</strong>. "+
+  var h='<div class="pilot-sheet-head"><h2>'+pilotHelmetIcon("lg")+
+    " Ir para um lugar</h2>"+
+    '<p class="small">Modo piloto particular: guia igual a uma entrega, '+
+    "<strong>sem pedido e sem ninguém vendo</strong>. "+
     "Antes de sair, a calculadora mostra km, tempo e quanto cobrar.</p>"+
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
@@ -15137,8 +15198,8 @@ function openPilotSheet(){
     '<button type="button" class="pilot-mic" id="pilot-voice-btn" data-action="pilot-voice" '+
     'aria-label="Falar o destino">'+appIcon("mic")+"</button>"+
     '<button class="btn red" data-action="pilot-search">Buscar</button></div>'+
-    '<div id="pilot-voice-status" class="small" aria-live="polite"></div>'+
-    '<div id="pilot-results"></div>'+
+    '<div id="pilot-voice-status" class="small" aria-live="polite"></div></div>'+
+    '<div class="pilot-sheet-body"><div id="pilot-results"></div>'+
     '<button class="btn ghost big mb" data-action="pilot-pin">📍 Marcar no mapa</button>';
   if(clients.length){
     h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
@@ -15160,13 +15221,125 @@ function openPilotSheet(){
     h+="<h3>⭐ Favoritos e recentes</h3>"+
       rest.map(function(x){return pilotPlaceRowHtml(x,places.indexOf(x))}).join("");
   }
-  h+='<button class="btn ghost big mb" data-action="pilot-settings">⚙️ Meus valores — '+
+  h+='</div><div class="pilot-sheet-foot">'+
+    '<button class="btn ghost big" data-action="pilot-settings">⚙️ Meus valores — '+
     fmtBRL(cfg.perKmCents)+'/km • mínima '+fmtBRL(cfg.minCents)+"</button>"+
-    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
+    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button></div>';
   openSheet(h,"pilot",null);
   var q=document.getElementById("pilot-q");
   if(q)q.addEventListener("keydown",function(e){
     if(e.key==="Enter"){e.preventDefault();pilotSearch()}});
+}
+/* busca de destino que entende o jeito de falar (1.8.28): a voz
+   entendia certo e a busca respondia "nao achei" — frase inteira
+   com "bairro", numero com zero e nome de lugar nao casam com o
+   cadastro do mapa. Agora tenta variacoes (sem "bairro", sem
+   acento, numero por extenso vira algarismo, 05 vira 5, sem o
+   numero da casa, bairro/lugar sozinho, UPA por extenso), com
+   vies para Imperatriz e para onde ele esta, mostra os lugares
+   salvos dele primeiro e nunca descarta o que foi entendido. */
+function pilotNormTxt(t){
+  return String(t||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
+function pilotCleanQuery(q){
+  var t=" "+pilotNormTxt(q)+" ";
+  t=t.replace(/\s(me\s+)?(leva|levar|ir|vai|navega|destino)\s+(para|pra|ao|a)?\s+/," ");
+  t=t.replace(/\s(em|no|na)\s+imperatriz(\s+(ma|maranhao|brasil))?\s*$/," ");
+  var units={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,
+    seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,
+    quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,
+    dezoito:18,dezenove:19};
+  var tens={vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,
+    setenta:70,oitenta:80,noventa:90,cem:100};
+  t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa)\s+e\s+(um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,
+    function(_,a,b){return String(tens[a]+units[b])});
+  Object.keys(tens).forEach(function(w){
+    t=t.replace(new RegExp("\\b"+w+"\\b","g"),String(tens[w]))});
+  Object.keys(units).forEach(function(w){
+    t=t.replace(new RegExp("\\b"+w+"\\b","g"),String(units[w]))});
+  t=t.replace(/\b0+(\d+)\b/g,"$1");
+  return t.replace(/\s+/g," ").trim();
+}
+function pilotQueryVariants(q){
+  var city="Imperatriz, MA, Brasil";
+  var clean=pilotCleanQuery(q);
+  var noBairro=clean.replace(/\bbairro\b/g," ").replace(/\s+/g," ").trim();
+  var list=[];
+  var seenQ={};
+  function add(x){
+    x=String(x||"").replace(/\s+/g," ").trim();
+    var k=pilotNormTxt(x);
+    if(x.length>=3&&!seenQ[k]){seenQ[k]=1;list.push(x)}
+  }
+  add(noBairro+", "+city);
+  add(clean+", "+city);
+  /* nome no mapa pode estar no singular: Colinas Park x Colina Park */
+  var singular=noBairro.split(" ").map(function(w){
+    return w.length>4&&/s$/.test(w)?w.slice(0,-1):w}).join(" ");
+  add(singular+", "+city);
+  /* sem o numero: a rua/bairro aparece e ele confere o ponto */
+  var semNum=noBairro.replace(/\b\d{1,5}\b/g," ").replace(/\s+/g," ").trim();
+  add(semNum+", "+city);
+  add(singular.replace(/\b\d{1,5}\b/g," ").replace(/\s+/g," ").trim()+", "+city);
+  /* numero com zero de volta (05) e grafia que varia no cadastro */
+  add(noBairro.replace(/\b(\d)\b/g,"0$1")+", "+city);
+  if(/longitudinal/.test(noBairro))
+    add(noBairro.replace(/longitudinal/g,"longitudina")+", "+city);
+  if(/longitudina(?!l)/.test(noBairro))
+    add(noBairro.replace(/longitudina(?!l)/g,"longitudinal")+", "+city);
+  /* lugar conhecido por sigla: procura o nome inteiro tambem */
+  if(/\bupa\b/.test(clean)){
+    add("Unidade de Pronto Atendimento, "+city);
+    add("UPA, "+city);
+  }
+  if(/\bubs\b/.test(clean))add("Unidade Basica de Saude, "+city);
+  if(/\bupa\b/.test(clean)||/\bhospital\b/.test(clean))
+    add("Hospital, "+city);
+  /* pedacos da frase: comeco (rua + nome) e fim (bairro/lugar) */
+  var stop={rua:1,avenida:1,av:1,travessa:1,alameda:1,estrada:1,
+    rodovia:1,de:1,da:1,do:1,das:1,dos:1,e:1,em:1,no:1,na:1};
+  var words=noBairro.split(" ").filter(function(w){
+    return w&&!stop[w]&&!/^\d+$/.test(w)});
+  if(words.length>2)add(words.slice(0,3).join(" ")+", "+city);
+  if(words.length>1)add(words.slice(-2).join(" ")+", "+city);
+  var placeOnly=noBairro.replace(
+    /^(rua|avenida|av|travessa|alameda|estrada|rodovia)\s+/,"");
+  add(placeOnly+", "+city);
+  add(String(q||"").trim()+", "+city);
+  add(noBairro);
+  return list.slice(0,8);
+}
+function pilotLocalMatches(q){
+  var words=pilotCleanQuery(q).split(" ").filter(function(w){
+    return w.length>2&&["rua","avenida","bairro"].indexOf(w)<0});
+  if(!words.length)return [];
+  var pool=[];
+  pilotPlaces().forEach(function(x){
+    pool.push({name:x.name,addr:x.addr,lat:x.lat,lng:x.lng,
+      icon:x.casa?"🏠":"⭐"})});
+  pilotClients().forEach(function(x){
+    pool.push({name:x.name,addr:x.addr,lat:x.lat,lng:x.lng,icon:"👤"})});
+  return pool.map(function(x){
+    var hay=pilotNormTxt(x.name+" "+(x.addr||""));
+    var score=words.filter(function(w){return hay.indexOf(w)>=0}).length;
+    return {x:x,score:score};
+  }).filter(function(r){return r.score>0})
+    .sort(function(a,b){return b.score-a.score})
+    .slice(0,3).map(function(r){return r.x});
+}
+function pilotResultRow(x,i,pos){
+  var dist="";
+  if(pos){
+    var km=haversineKm(pos,x);
+    if(km!=null)dist=' • <span class="pilot-dist">a '+
+      pilotKmTxt(km)+" de você</span>";
+  }
+  return '<div class="pilot-place"><button class="pilot-place-main" '+
+    'data-action="pilot-pick" data-idx="'+i+'">'+(x.icon||"📍")+" "+
+    esc(x.name)+'<span class="s-sub">'+esc(x.addr||"")+dist+
+    "</span></button></div>";
 }
 async function pilotSearch(){
   var qEl=document.getElementById("pilot-q");
@@ -15174,43 +15347,96 @@ async function pilotSearch(){
   if(!qEl||!box)return;
   var q=qEl.value.trim();
   if(q.length<3){box.innerHTML='<p class="small">Digite pelo menos a rua ou o nome do lugar.</p>';return}
-  box.innerHTML='<p class="small">Buscando…</p>';
-  try{
-    var url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5"+
-      "&addressdetails=1&viewbox=-47.70,-5.32,-47.28,-5.72&bounded=0&q="+
-      encodeURIComponent(q+", Imperatriz, MA, Brasil");
-    var r=await fetchWithTimeout(url,{headers:{"Accept":"application/json"}},6000);
-    if(!r.ok)throw new Error("busca");
-    var j=await r.json();
-    S._pilotResults=(j||[]).map(function(x){
-      var parts=String(x.display_name||"").split(",").map(function(t){return t.trim()});
-      return {name:x.name||parts[0]||q,
-        addr:parts.slice(0,4).join(", "),
-        lat:parseFloat(x.lat),lng:parseFloat(x.lon)};
-    }).filter(function(x){return !isNaN(x.lat)&&!isNaN(x.lng)});
-    if(!S._pilotResults.length){
-      box.innerHTML='<p class="small">Não achei esse lugar. Confira a rua e o número, '+
-        'ou toque em <strong>Marcar no mapa</strong>.</p>';
-      return;
-    }
-    box.innerHTML=S._pilotResults.map(function(x,i){
-      return '<div class="pilot-place"><button class="pilot-place-main" '+
-        'data-action="pilot-pick" data-idx="'+i+'">📍 '+esc(x.name)+
-        '<span class="s-sub">'+esc(x.addr)+"</span></button></div>";
-    }).join("");
-  }catch(e){
-    box.innerHTML='<p class="small">A busca não respondeu agora (internet fraca?). '+
-      'Toque em <strong>Marcar no mapa</strong> para escolher o ponto na mão.</p>';
+  var seq=(S._pilotSearchSeq=(S._pilotSearchSeq||0)+1);
+  var pos=courierPos()||courierLastKnownPos();
+  var local=pilotLocalMatches(q);
+  S._pilotResults=local.slice();
+  function paint(msg){
+    if(seq!==S._pilotSearchSeq)return;
+    var h="";
+    if(S._pilotResults.length)
+      h+=S._pilotResults.map(function(x,i){
+        return pilotResultRow(x,i,pos)}).join("");
+    if(msg)h+='<p class="small">'+msg+"</p>";
+    box.innerHTML=h;
   }
+  paint("Buscando na região…");
+  var viewbox=pos
+    ?(pos.lng-0.28).toFixed(3)+","+(pos.lat+0.22).toFixed(3)+","+
+     (pos.lng+0.28).toFixed(3)+","+(pos.lat-0.22).toFixed(3)
+    :"-47.70,-5.32,-47.28,-5.72";
+  var seen={};
+  S._pilotResults.forEach(function(x){
+    seen[Number(x.lat).toFixed(4)+","+Number(x.lng).toFixed(4)]=1});
+  var variants=pilotQueryVariants(q),tried=0,netFail=false,foundAt=-1;
+  for(var vi=0;vi<variants.length;vi++){
+    if(S._pilotResults.length>=6)break;
+    if(foundAt>=0&&S._pilotResults.length>=3)break;
+    /* achou: tenta no maximo mais duas grafias por candidatos
+       melhores, sem martelar o servico de busca a toa */
+    if(foundAt>=0&&vi>foundAt+2)break;
+    tried++;
+    try{
+      var url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8"+
+        "&addressdetails=1&accept-language=pt-BR&viewbox="+viewbox+
+        "&bounded=0&q="+encodeURIComponent(variants[vi]);
+      var r=await fetchWithTimeout(url,{headers:{"Accept":"application/json"}},4500);
+      if(!r.ok)throw new Error("busca");
+      var j=await r.json();
+      if(seq!==S._pilotSearchSeq)return;
+      (j||[]).forEach(function(x){
+        var lat=parseFloat(x.lat),lng=parseFloat(x.lon);
+        if(isNaN(lat)||isNaN(lng))return;
+        var k=lat.toFixed(4)+","+lng.toFixed(4);
+        if(seen[k])return;
+        seen[k]=1;
+        var parts=String(x.display_name||"").split(",")
+          .map(function(t){return t.trim()});
+        S._pilotResults.push({name:x.name||parts[0]||q,
+          addr:parts.slice(0,4).join(", "),lat:lat,lng:lng});
+      });
+      if(S._pilotResults.length){
+        if(foundAt<0)foundAt=vi;
+        paint("");
+      }
+      else if(vi<variants.length-1)
+        paint("Buscando de outro jeito de escrever…");
+    }catch(e){
+      netFail=true;
+      if(seq!==S._pilotSearchSeq)return;
+    }
+  }
+  if(seq!==S._pilotSearchSeq)return;
+  if(pos&&S._pilotResults.length>1){
+    var first=S._pilotResults.slice(0,local.length);
+    var rest=S._pilotResults.slice(local.length).sort(function(a,b){
+      return (haversineKm(pos,a)||999)-(haversineKm(pos,b)||999)});
+    S._pilotResults=first.concat(rest);
+  }
+  if(S._pilotResults.length){paint("");return}
+  /* beco sem saida nao: mostra o que entendeu e os jeitos de sair */
+  var clean=pilotCleanQuery(q).replace(/\bbairro\b/g," ")
+    .replace(/\s+/g," ").trim();
+  var semNum=clean.replace(/\b\d{1,5}\b/g," ").replace(/\s+/g," ").trim();
+  box.innerHTML='<p class="small">Não achei <strong>“'+esc(q)+'”</strong> no mapa'+
+    (netFail?" (a internet também falhou agora)":"")+
+    ". Tente um destes jeitos, ou marque o ponto na mão:</p>"+
+    (semNum&&semNum!==clean
+      ?'<button class="btn ghost big mb" data-action="pilot-search-alt" '+
+       'data-q="'+esc(semNum)+'">🔎 Buscar só “'+esc(semNum)+'”</button>':"")+
+    '<button class="btn amber big mb" data-action="pilot-pin">📍 Marcar no mapa</button>';
 }
 function openPilotConfirm(dest){
   var m=me();if(!m||!dest)return;
   S._pilotDest=dest;S.pilotChoice="pausar";S._pilotCalc=null;
   var avail=!!m.available;
-  var h="<h2>"+pilotHelmetIcon("lg")+" Começar trajeto particular</h2>"+
-    '<div class="card"><p style="font-size:18px;margin:0"><strong>📍 '+
+  var h='<div class="pilot-sheet-head"><h2>'+pilotHelmetIcon("lg")+
+    " Começar trajeto particular</h2>"+
+    '<p style="font-size:17px;margin:4px 0 0"><strong>📍 '+
     esc(dest.name||"Destino")+"</strong>"+
-    (dest.addr?"<br>"+esc(dest.addr):"")+"</p></div>"+
+    (dest.addr?'<span class="small" style="display:block">'+
+      esc(dest.addr)+"</span>":"")+"</p></div>"+
+    '<div class="pilot-sheet-body">'+
     '<div id="pilot-calc-box">'+pilotCalcHtml()+"</div>"+
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-client-name" placeholder="Nome do cliente (se for corrida por fora)" '+
@@ -15225,9 +15451,10 @@ function openPilotConfirm(dest){
     (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
     '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
     "o trajeto particular fica guardado e volta depois da entrega.</span></button>"+
-    '<button class="btn green big mb" data-action="pilot-start">'+
+    '</div><div class="pilot-sheet-foot">'+
+    '<button class="btn green big" data-action="pilot-start">'+
     pilotHelmetIcon("sm")+" Começar trajeto</button>"+
-    '<button class="btn ghost big" data-action="pilot-open">Voltar</button>';
+    '<button class="btn ghost big" data-action="pilot-open">Voltar</button></div>';
   openSheet(h,"pilot-confirm",null);
   pilotCalcLoad(dest);
 }
@@ -15243,6 +15470,9 @@ async function pilotStart(){
     else{stopHeartbeat();checkIncomingCall()}
   }
   var c=S._pilotCalc;
+  /* km, tempo, preco e destino do MESMO calculo: se a calculadora
+     ainda nao terminou ou e de outro destino, calcula agora */
+  if(!c||c.destKey!==pilotDestKey(dest))c=await pilotRouteCalc(dest);
   var clientName=(fieldVal("pilot-client-name")||"").trim();
   if(clientName)pilotClientSave(dest,clientName);
   pilotSave({name:dest.name||"Destino",addr:dest.addr||"",
@@ -15250,10 +15480,16 @@ async function pilotStart(){
     wasAvailable:wasAvailable,changedAvail:wantAvail!==wasAvailable,
     minimized:false,
     chargeCents:c?c.chargeCents:null,km:c?c.km:null,
-    roundTrip:c?!!c.roundTrip:false,
+    min:c?c.min:null,roundTrip:c?!!c.roundTrip:false,
     clientName:clientName||dest.clientName||""});
   pilotRemember(dest,false);
   S._pilotDest=null;
+  /* trajeto novo: nenhuma rota, distancia ou tempo do destino
+     anterior pode sobreviver para a tela de navegacao */
+  NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
+  NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
+  NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
+  navResetLayers();courierFollow=true;
   closeAllSheets();S.tab="inicio";S.courierSheetOpen=false;
   render();startLocationWatch();updateWakeLock();
   toast(wantAvail
@@ -15331,8 +15567,10 @@ function pilotNavHtml(){
       'data-default="'+esc(turnDefault)+'">'+esc(turnDefault)+"</div>"+
       '<div class="cnav-meta">'+
       '<span class="dest-name">📍 '+esc(dest.name||"Destino")+"</span>"+
-      '<span class="dist" id="nav-dist">—</span>'+
-      '<span class="time" id="nav-time">calculando…</span>'+
+      '<span class="dist" id="nav-dist">'+
+        (p.km?pilotKmTxt(p.km):"—")+"</span>"+
+      '<span class="time" id="nav-time">'+
+        (p.min?pilotMinTxt(p.min):"calculando…")+"</span>"+
       '<span class="prazo">'+(p.chargeCents
         ?"cobrar "+fmtBRL(p.chargeCents):"particular")+"</span>"+
       "</div></div></div>";
@@ -15833,12 +16071,12 @@ function navUpdateEta(pos){
     timeText="sem sua localização ainda";
   }else if(!point){
     timeText="destino sem ponto no mapa";
-  }else if(NAVRT.route&&NAVRT.routeKey===(d.kind==="piloto"?"piloto":d.id+":"+d.status)){
+  }else if(NAVRT.route&&NAVRT.routeKey===navRouteKey(d,dest)){
     var proj=navProject(pos);
     if(proj){
       var nextStep=navNextStep(proj);
       var remaining=proj.remaining+(proj.off>60?proj.off:0);
-      var disp=navSmoothDisplay(d.kind==="piloto"?"piloto":d.id+":"+d.status,remaining,nextStep);
+      var disp=navSmoothDisplay(navRouteKey(d,dest),remaining,nextStep);
       NAVRT.nextTurnDist=disp.turn?disp.turn.dist
         :(nextStep?nextStep.dist:null);
       NAVRT.remainingDist=disp.remaining;
@@ -16084,7 +16322,7 @@ async function fetchNavRoute(force){
     navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
   NAVRT.fetching=true;NAVRT.lastFetchAt=t;
   var seq=++NAVRT.fetchSeq;
-  var routeKey=d.kind==="piloto"?"piloto":d.id+":"+d.status;
+  var routeKey=navRouteKey(d,dest);
   var ctrl=(window.AbortController)?new AbortController():null;
   var timer=setTimeout(function(){if(ctrl)ctrl.abort()},2500);
   try{
@@ -16098,6 +16336,8 @@ async function fetchNavRoute(force){
     var geo=route&&route.geometry&&route.geometry.coordinates;
     if(!geo||geo.length<2)throw new Error("sem geometria");
     if(seq!==NAVRT.fetchSeq||!navIsActive())return;
+    var curD=navCurrentDelivery();
+    if(!curD||navRouteKey(curD,navDestination(curD))!==routeKey)return;
     var line=geo.map(function(c){return [c[1],c[0]]});
     var cum=[0];
     for(var i=1;i<line.length;i++){
@@ -16161,7 +16401,7 @@ function navSyncMap(){
   var d=active.length?navNextStop(active):pilotDelivery();
   if(!d)return;
   var dest=navDestination(d);
-  var key=d.kind==="piloto"?"piloto":d.id+":"+d.status;
+  var key=navRouteKey(d,dest);
   if(NAVRT.deliveryId!==d.id||NAVRT.routeKey!==key){
     /* destino ou etapa mudou: trajeto novo, com a motinha de volta
        ao centro — o mapa é que se move embaixo dela. As linhas da
@@ -21034,6 +21274,11 @@ async function doActionInner(action,el){
         else openPilotSheet();
         break;
       case "pilot-search": await pilotSearch();break;
+      case "pilot-search-alt": {
+        var pq=document.getElementById("pilot-q");
+        if(pq)pq.value=el.getAttribute("data-q")||"";
+        await pilotSearch();
+        break}
       case "pilot-pick": {
         var pr=(S._pilotResults||[])[Number(el.getAttribute("data-idx"))];
         if(pr)openPilotConfirm(pr);
