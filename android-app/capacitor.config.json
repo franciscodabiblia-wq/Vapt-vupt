@@ -5,7 +5,7 @@
   "backgroundColor": "#FFF9F0",
   "android": { "allowMixedContent": false },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#FFF9F0", "showSpinner": false, "androidSplashResourceName": "splash", "splashFullScreen": true, "splashImmersive": true },
+    "SplashScreen": { "launchShowDuration": 300, "backgroundColor": "#FFF9F0", "showSpinner": false, "androidSplashResourceName": "splash", "splashFullScreen": true, "splashImmersive": true },
     "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
   }
 }

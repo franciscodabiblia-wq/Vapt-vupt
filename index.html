@@ -44,6 +44,11 @@
     else if(!nav&&(localStorage.getItem("vv_me")||localStorage.getItem("vv_me_profile")||
       localStorage.getItem("vv_known_customer")||
       (cust&&(cust.appCustomerId||cust.name||cust.phone||cust.address))))saved=true;
+    /* 1.8.67 retomada: qualquer uso anterior neste aparelho (chave
+       vv_*) e retomada — sem animacao/logo de entrada, direto onde
+       estava. Animacao aprovada so no primeiro uso de verdade. */
+    if(!saved){try{for(var i=0;i<localStorage.length;i++){
+      if((localStorage.key(i)||"").indexOf("vv_")===0){saved=true;break}}}catch(e){}}
     if(saved)document.documentElement.classList.add("vv-boot-saved");
     window.__vvBootSaved=saved;
   }catch(e){}
@@ -68,6 +73,8 @@
 <link rel="preconnect" href="https://unpkg.com" crossorigin />
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<link rel="preconnect" href="https://tile.openstreetmap.de" crossorigin />
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
 <style>
 :root{
@@ -273,7 +280,9 @@ td.r,th.r{text-align:right}
      a apresentacao estatica nunca aparece no caminho. */
 }
 #splash.play{animation:splashOut .28s ease 1.18s forwards}
-html.vv-boot-saved #splash.play{animation-delay:7s}
+html.vv-boot-saved #splash{display:none!important}
+html.vv-boot-saved body{background:#FFF9F0}
+html.vv-boot-saved[data-theme="dark"] body{background:#171310}
 html.vv-boot-saved:not(.vv-boot-ready) #app{visibility:hidden}
 #splash:not(.play) *{animation:none!important}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -1300,7 +1309,8 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-meta .prazo{flex:none;color:#CFC6B8;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cnav-meta .prazo .countdown{display:inline;font-size:13.5px;color:#CFC6B8}
 .cnav-meta .prazo .countdown.late{color:#FF9B8A}
-.cnav-status{position:absolute;left:12px;right:12px;z-index:19;background:rgba(255,255,255,.95);
+/* 1.8.68: aviso entre as colunas laterais, nunca atras delas */
+.cnav-status{position:absolute;left:62px;right:62px;z-index:21;background:rgba(255,255,255,.95);
   border-radius:13px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);
   box-shadow:0 4px 14px rgba(28,23,18,.18);display:none;pointer-events:none;
   max-height:66px;overflow:hidden;
@@ -1714,7 +1724,8 @@ main.entry-main .btn.big{min-height:54px;font-size:16.5px;border-radius:14px}
 .entry-note{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--muted);
   font-weight:600;line-height:1.45;margin:12px 2px 0}
 .entry-note .app-ic{width:18px;height:18px;margin-top:1px;color:var(--green)}
-.link-btn{border:0;background:none;color:var(--red-dark);font-weight:800;font-size:14.5px;
+.link-btn{border:0;background:none;color:var(--red-dark);font-weight:800;font-size:15.5px;
+  min-height:44px;padding:8px 6px;text-decoration:underline;cursor:pointer;
   padding:10px 4px;min-height:44px}
 .link-btn:active{opacity:.6}
 .profile-item{min-height:64px;padding:12px 13px;border-radius:15px;margin-bottom:10px}
@@ -2165,6 +2176,9 @@ main.courier-map-main{isolation:isolate}
 @media(min-width:900px){.adm-sheet{max-width:740px}}
 .adm-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .adm-sheet-head strong{font-size:16px;font-weight:900}
+.sheet-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-x{border:0;background:var(--soft);color:var(--text);width:38px;height:38px;flex:none;
+  border-radius:50%;font-size:16px;font-weight:900;cursor:pointer}
 .adm-sheet-close{border:0;background:var(--soft);color:var(--text);width:34px;height:34px;
   border-radius:50%;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .adm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -2276,7 +2290,7 @@ main.co-main h2{font-size:18px;margin-bottom:6px}
 main.co-main .cart-item{padding:8px 0}
 main.co-main .okbox,main.co-main .warnbox{padding:9px 11px;margin-bottom:10px}
 main.co-main .pay-total{font-size:34px;margin:2px 0 4px}
-main.co-main{padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.co-main{padding-bottom:calc(265px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cart-note-open{min-height:44px;border:0;background:none;color:var(--red-dark);
   font:inherit;font-weight:800;font-size:14px;padding:8px 2px;cursor:pointer}
 .co-resumo{display:flex;gap:10px;align-items:center}
@@ -2423,12 +2437,15 @@ main.cust-main .prod-row.menu-item{padding:7px 9px;margin-bottom:6px}
 main.cust-main .prod-row.menu-item .menu-desc{-webkit-line-clamp:1}
 main.cust-main .prod-row.menu-item .menu-price{margin-top:3px}
 main.cust-main .cust-fee-line{margin-bottom:6px}
-.enc-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;
-  max-width:600px;z-index:59;background:var(--bg);border-top:1px solid var(--line);
-  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+/* 1.8.66: Continuar acima do menu do cliente — nao cobre os botoes */
+.enc-nav{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100% - 20px);
+  max-width:580px;z-index:59;background:var(--bg);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 10px 28px rgba(10,8,5,.18);
+  padding:10px 12px;
   margin-top:0}
 @media(min-width:900px){.enc-nav{max-width:760px}}
-main.enc-main{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.enc-main{padding-bottom:calc(215px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .emergency-line{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .emergency-line .grow{min-width:0;font-weight:850;font-size:14.5px}
 .emergency-line a{flex:none;min-height:44px;display:flex;align-items:center;
@@ -2835,7 +2852,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=reduced?450:1150,MAX=saved?7000:1500;
+  var MIN=saved?0:(reduced?450:1150),MAX=saved?7000:1500;
   function hideNow(){
     if(gone)return;gone=true;
     document.documentElement.classList.add("vv-boot-ready");
@@ -2850,6 +2867,10 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
     if(saved&&!window.__vvBootReady)return;
     hideNow();
   });
+  if(saved){/* sem logo e sem revelar a apresentacao estatica:
+       #app so aparece quando o boot desenha onde ele estava;
+       teto de 7s so para nunca prender se algo falhar */
+    sp.style.display="none";setTimeout(hideNow,MAX);return}
   requestAnimationFrame(function(){
     t0=performance.now();
     sp.classList.add("play");
@@ -2885,7 +2906,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.65";
+var APP_VERSION="1.8.69";
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -3362,31 +3383,56 @@ var themeTileLayers=[];
    escuro, trajeto/marcadores fora do filtro. A fonte escura anterior
    (CARTO) passou a exigir chave e mostrava "API KEY REQUIRED" com a
    tela preta no teste do dono (14/12/2026) — nunca mais. */
-var TILE_URL="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-var TILE_URL_FALLBACK="https://tile.openstreetmap.de/{z}/{x}/{y}.png";
+/* 1.8.69 — CAUSA REAL do "internet fraca" (audio do dono 20:05,
+   outros apps normais): o servidor principal tile.openstreetmap.org
+   BLOQUEOU o app (HTTP 418 "Access blocked — not following the tile
+   usage policy") e manda cache-control:no-cache. Nosso app ainda
+   martelava: retry com ?vvr= furando o cache ate 10x por bloco e o
+   service worker revalidando todo bloco guardado em segundo plano.
+   Correcao: fonte principal com cache longo (espelho OSM alemao,
+   mesmo visual), reserva automatica (Esri CDN, depois OSM) quando
+   os erros se acumulam — mesmo se alguns blocos carregaram —,
+   blocos guardados no aparelho pelo SW sem revalidar, retry curto
+   sem furar cache e aviso honesto sem culpar a internet do dono. */
+var TILE_SOURCES=[
+ "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+ "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+ "https://tile.openstreetmap.org/{z}/{x}/{y}.png"];
+var TILE_URL=TILE_SOURCES[0];
+var TILE_URL_FALLBACK=TILE_SOURCES[1];
 function themedTileLayer(map,deferAdd,opts){
   var layer=L.tileLayer(TILE_URL,Object.assign(
-    {attribution:"© OpenStreetMap",maxZoom:19},opts||{}));
-  /* se a fonte principal falhar de verdade (erro de rede, não tile
-     vazio), cai para o espelho OSM alemão — mapa nunca fica preto */
-  var errs=0,loaded=false,fellBack=false;
-  layer.on("tileload",function(){loaded=true});
+    {attribution:"© OpenStreetMap",maxZoom:19,crossOrigin:true,
+     updateWhenIdle:true,updateWhenZooming:false,keepBuffer:1},opts||{}));
+  var srcIdx=0,errTimes=[];
+  layer.on("tileload",function(e){
+    if(e&&e.tile)e.tile.dataset.vvRetry="0";
+    if(window.__vvMapWarn){window.__vvMapWarn=false;
+      if(typeof navShowStatus==="function")navShowStatus("","");}});
   layer.on("tileerror",function(e){
-    /* bloco que falhou tenta de novo sozinho (rede de rua oscila):
-       sem isso ele fica vazio ate o mapa mexer de novo */
     var t=e&&e.tile;
+    /* reserva: 6 erros em 12s troca a fonte, mesmo com blocos ok */
+    var now=Date.now();errTimes.push(now);
+    errTimes=errTimes.filter(function(x){return now-x<12000});
+    if(errTimes.length>=6&&srcIdx<TILE_SOURCES.length-1){
+      srcIdx++;errTimes=[];
+      try{layer.setUrl(TILE_SOURCES[srcIdx])}catch(e2){}
+      return;}
+    /* retry curto e SEM furar o cache (?vvr= martelava o servidor
+       e ajudou no bloqueio): no maximo 3, espera crescente */
     if(t&&t.src){
       var tries=Number(t.dataset.vvRetry||0);
       if(tries<3){t.dataset.vvRetry=String(tries+1);
-        var src=t.src.replace(/[?&]vvr=\d+/,"");
-        setTimeout(function(){try{t.src=src+(src.indexOf("?")>=0?"&":"?")+
-          "vvr="+(tries+1)}catch(err){}},2500*(tries+1));}
+        var src=t.src;
+        setTimeout(function(){try{if(t.src===src)t.src=src}catch(err){}},
+          Math.min(20000,4000*Math.pow(2,tries)));}
     }
-    if(loaded||fellBack)return;
-    if(++errs>=4){fellBack=true;errs=0;
-      try{layer.setUrl(TILE_URL_FALLBACK)}catch(e2){}}
   });
   themeTileLayers.push(layer);
+  if(!themedTileLayer._online){themedTileLayer._online=true;
+    window.addEventListener("online",function(){
+      themeTileLayers.forEach(function(l){try{l.redraw()}catch(e){}});
+    });}
   if(themeTileLayers.length>8)themeTileLayers=themeTileLayers.slice(-8);
   if(!deferAdd)layer.addTo(map);
   return layer;
@@ -9183,7 +9229,8 @@ function draftVal(k){return S.draft&&S.draft[k]!=null?S.draft[k]:""}
 function viewCallForm(){
   var m=me();var d=S.draft||{};
   var myCustomers=S.customers.filter(function(c){return c.storeId===m.id});
-  var h='<form id="call-form"><div class="card"><h2>Nova entrega</h2>';
+  var h='<form id="call-form"><div class="card"><div class="sheet-head-row"><h2>Nova entrega</h2>'+
+    '<button type="button" class="sheet-x" data-action="close-sheet" aria-label="Fechar nova entrega">✕</button></div>';
   h+='<label class="fl" for="c-paste">Colar mensagem do WhatsApp do cliente</label>'+
      '<textarea id="c-paste" placeholder="Cole aqui a mensagem do pedido — nome, telefone, endereço, valor e itens são preenchidos sozinhos."></textarea>'+
      '<div class="btn-row mt"><button type="button" class="btn dark" data-action="parse-paste">Preencher a partir da mensagem</button></div>';
@@ -9255,6 +9302,27 @@ function saveDraftFromForm(){
     payer:"c-payer",payMethod:"c-paymethod",charge:"c-charge",change:"c-change",bonus:"c-bonus",km:"c-km",target:"c-target"};
   var d={};Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)d[k]=el.value});
   S.draft=d;lsSet("vv_draft",d);
+}
+/* 1.8.66: cliente conhecido pelo telefone tambem preenche sozinho
+   (so campos vazios, nunca apaga o que a loja ja digitou) */
+function fillCustomerByPhone(phone){
+  var m=me();if(!m)return;
+  var digits=onlyDigits(phone||"");if(digits.length<10)return;
+  var c=S.customers.find(function(x){return x.storeId===m.id&&
+    onlyDigits(x.phone||"").slice(-11)===digits.slice(-11)});
+  if(!c)return;
+  function setIfEmpty(id,v){var el=document.getElementById(id);
+    if(el&&v&&!el.value.trim())el.value=v}
+  setIfEmpty("c-name",c.name);setIfEmpty("c-address",c.address);
+  setIfEmpty("c-bairro",c.bairro);setIfEmpty("c-reference",c.reference);
+  setIfEmpty("c-locurl",c.locationUrl);
+  var cla=document.getElementById("c-lat"),cln=document.getElementById("c-lng"),
+      chint=document.getElementById("c-pin-hint");
+  if(cla&&!cla.value&&c.lat!=null)cla.value=c.lat;
+  if(cln&&!cln.value&&c.lng!=null)cln.value=c.lng;
+  if(chint&&c.lat!=null&&c.lng!=null)chint.textContent="📍 Local marcado no mapa";
+  saveDraftFromForm();updateFeePreview();
+  toast("Cliente conhecido: dados preenchidos pelo telefone.");
 }
 function fillCustomerByName(name){
   var m=me();if(!m)return;
@@ -15582,13 +15650,30 @@ function scheduleFollowResume(ms){
     if(pos)centerOnMoto(pos,true);
   },ms||6000);
 }
+var _leafletRetry=0,_leafletRetryTimer=null;
+function ensureLeafletRetry(){
+  if(window.L||_leafletRetryTimer||_leafletRetry>=8)return;
+  var wait=Math.min(30000,3000*Math.pow(1.8,_leafletRetry));
+  _leafletRetryTimer=setTimeout(function(){
+    _leafletRetryTimer=null;_leafletRetry++;
+    loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
+      .then(function(){_leafletRetry=0;window.__vvMapWarn=false;
+        if(typeof navShowStatus==="function")navShowStatus("","");
+        if(!isTyping())render();})
+      .catch(function(){ensureLeafletRetry()});
+  },wait);
+}
+window.addEventListener("online",function(){
+  if(!window.L){_leafletRetry=0;ensureLeafletRetry()}});
 function initCourierMap(){
   var el=document.getElementById("courier-map");
   if(!el){courierMap=null;courierMarker=null;navResetLayers();return}
   measureNavSheet();
   if(el._courierMapReady){navSyncMap();return}
-  if(!window.L){navShowStatus("O mapa não carregou agora (internet fraca?). "+
-    "A ação da etapa e o botão Mais continuam funcionando.","warn");return}
+  if(!window.L){window.__vvMapWarn=true;
+    navShowStatus("O mapa demorou para carregar. "+
+    "Tentando de novo sozinho — a ação da etapa continua funcionando.","warn");
+    ensureLeafletRetry();return}
   el._courierMapReady=true;
   navResetLayers();
   var pos=courierPos();
@@ -15601,7 +15686,7 @@ function initCourierMap(){
      rotacao/zoom com rede lenta os blocos ja carregados nao sao
      apagados antes dos novos chegarem (mapa nunca em branco) */
   themedTileLayer(courierMap,false,
-    {keepBuffer:2,updateWhenIdle:false,updateWhenZooming:false});
+    {keepBuffer:1,updateWhenIdle:false,updateWhenZooming:false});
   if(pos){
     courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
       .addTo(courierMap).bindPopup("Você está aqui");
@@ -17495,17 +17580,41 @@ function pilotCalcHtml(){
     '</div>'+
     '</div>';
 }
-async function pilotCalcLoad(dest){
+/* 1.8.66: sem posicao, procura o GPS uma vez (e liga o acompanhamento)
+   antes de desistir — "calcular de novo" nunca parece morto */
+function pilotEnsureLocation(){
+  try{startLocationWatch()}catch(e){}
+  if(courierPos()||!navigator.geolocation)return Promise.resolve(!!courierPos());
+  return new Promise(function(resolve){
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;resolve(false)}},9000);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      courierLocalPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      courierLocalAt=now();
+      if(!done){done=true;clearTimeout(timer);resolve(true)}
+    },function(){if(!done){done=true;clearTimeout(timer);resolve(false)}},
+    {enableHighAccuracy:true,timeout:8000,maximumAge:30000});
+  });
+}
+async function pilotCalcLoad(dest,manual){
   S._pilotCalc=null;
   var seq=(S._pilotCalcSeq=(S._pilotCalcSeq||0)+1);
   var box=document.getElementById("pilot-calc-box");
   if(box)box.innerHTML=pilotCalcHtml();
+  if(!courierPos()&&!courierLastKnownPos()){
+    if(box)box.innerHTML='<div class="warnbox">📡 Procurando sua localização…'+
+      ' confira se o GPS do celular está ligado.</div>';
+    await pilotEnsureLocation();
+    if(seq!==S._pilotCalcSeq)return;
+  }
   var c=await pilotRouteCalc(dest);
   /* resposta velha de outro destino nunca entra: km, tempo e preco
      sao sempre do mesmo calculo, do destino que esta na tela */
   if(seq!==S._pilotCalcSeq)return;
   if(!S._pilotDest||pilotDestKey(S._pilotDest)!==pilotDestKey(dest))return;
   S._pilotCalc=c;
+  if(manual&&!c)toast("📡 Ainda sem sua localização. Ligue o GPS do celular, permita a localização e toque em calcular de novo.",6000);
+  if(manual&&c)toast("✅ Calculado com sua localização atual.");
   var box2=document.getElementById("pilot-calc-box");
   if(box2)box2.innerHTML=c?pilotCalcHtml()
     :'<div class="warnbox">Sem sua localização agora, não deu para calcular km'+
@@ -17823,6 +17932,14 @@ function pilotHudUpdate(d,proj){
   if(sp)sp.textContent=courierSpeed==null?"—"
     :String(Math.max(0,Math.round(courierSpeed*3.6)));
   var st=document.getElementById("pilot-street");
+  if(st&&!(proj&&NAVRT.route&&NAVRT.route.steps)){
+    /* 1.8.68: sem rota (internet fraca) nao fica "Localizando a
+       rua..." parado — diz o que ja sabe e o que falta */
+    var pos=(typeof courierPos==="function")?courierPos():null;
+    var label=pos?"📍 GPS ok — rua quando a rota carregar"
+      :"📍 Procurando GPS…";
+    if(st.textContent!==label)st.textContent=label;
+  }
   if(st&&proj&&NAVRT.route&&NAVRT.route.steps){
     var name="";
     NAVRT.route.steps.forEach(function(s){
@@ -20038,7 +20155,9 @@ function startLocationWatch(){
   /* GPS ligado quando disponível, em corrida ou no piloto particular
      (navegação precisa da posição em tempo real mesmo pausado).
      Piloto sem cadastro: GPS so neste aparelho, nada sobe. */
-  var guestPilot=S.screen==="piloto"&&pilotActive();
+  /* 1.8.66: na tela do piloto o GPS ja procura posicao (a calculadora
+     da folha Comecar trajeto precisa dela antes de sair) */
+  var guestPilot=S.screen==="piloto";
   if(!guestPilot&&(!m||S.authedId!==S.meId||m.role!=="courier"||
      (!m.available&&!courierActive().length&&!pilotActive()&&
       !(typeof rescueAcceptedBoard==="function"&&rescueAcceptedBoard())))){
@@ -23819,7 +23938,7 @@ function openMapSheet(id){
   openSheet(h,"map",id);
   if(pts.length&&!window.L){
     var st=document.getElementById("map-route-status");
-    if(st)st.textContent="⚠️ O mapa não carregou agora (internet fraca?). Feche e abra de novo quando a internet voltar.";
+    if(st)st.textContent="⚠️ O mapa demorou para carregar. Tentando de novo sozinho — feche e abra se continuar.";
   }
   if(pts.length&&window.L){
     var seq=++mapSeq;
@@ -23985,7 +24104,7 @@ function updatePinPanel(){
   else if(st.status==="no-address")
     status.textContent="Não identifiquei a rua deste ponto. Você pode confirmar só a localização — o endereço digitado continua no formulário.";
   else if(st.status==="fail")
-    status.textContent="Não consegui identificar a rua agora (internet fraca?). Você pode confirmar só a localização — o endereço digitado continua no formulário.";
+    status.textContent="Não consegui identificar a rua agora — o serviço de endereços demorou. Você pode confirmar só a localização — o endereço digitado continua no formulário.";
   else if(st.status==="no-map")
     status.textContent="Volte e digite o endereço ou cole o link de localização — nada do formulário se perde.";
   if(confirm){confirm.disabled=!st.mapReady||!!st.confirming;
@@ -24095,7 +24214,7 @@ async function searchPinPlace(){
     });
   }catch(e){
     if(st.closed||seq!==st.searchSeq||pinMapState!==st)return;
-    pinSearchMessage("A busca não respondeu agora (internet fraca?). Arraste o mapa até o local ou volte e digite o endereço.");
+    pinSearchMessage("A busca não respondeu agora — o serviço de endereços demorou. Arraste o mapa até o local ou volte e digite o endereço.");
   }finally{clearTimeout(timer)}
 }
 function requestPinGps(manual){
@@ -24310,7 +24429,7 @@ function openPinMap(target,opener){
       '<div class="pin-map-wrap">'+
         '<div id="pin-map"></div>'+
         '<div class="pin-map-fallback" id="pin-map-fallback" style="display:none">'+
-          '<div class="warnbox" style="margin:0">⚠️ O mapa não carregou agora (internet fraca?). '+
+          '<div class="warnbox" style="margin:0">⚠️ O mapa demorou para carregar. '+
           "Volte e digite o endereço ou cole o link de localização — nada do que você já preencheu se perde.</div>"+
         "</div>"+
         '<div class="pin-center" id="pin-center" aria-hidden="true">'+
@@ -24781,7 +24900,7 @@ async function doActionInner(action,el){
         }
         break}
       case "pilot-calc-refresh":
-        if(S._pilotDest)pilotCalcLoad(S._pilotDest);
+        if(S._pilotDest)pilotCalcLoad(S._pilotDest,true);
         break;
       case "pilot-copy-msg": {
         var msgTxt=pilotMessageText();
@@ -27471,6 +27590,9 @@ function afterRender(){
     });
     var nameEl=document.getElementById("c-name");
     if(nameEl)nameEl.addEventListener("change",function(){fillCustomerByName(nameEl.value)});
+    var phoneEl=document.getElementById("c-phone");
+    if(phoneEl){phoneEl.addEventListener("change",function(){fillCustomerByPhone(phoneEl.value)});
+      phoneEl.addEventListener("blur",function(){fillCustomerByPhone(phoneEl.value)});}
     updateFeePreview();
   }
   var openT=document.getElementById("store-open-toggle");
