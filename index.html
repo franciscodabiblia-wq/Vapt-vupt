@@ -789,6 +789,36 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
 .cs-notice .n-date{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:1px}
 .cs-notice .n-x{margin-top:4px;font-weight:600;line-height:1.45;white-space:pre-wrap}
 .cs-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs-shortcut.wide{grid-column:1/-1}
+/* modo piloto particular (1.8.26): busca, lugares e escolha de pausa */
+.pilot-search-row{display:flex;gap:8px;margin:10px 0}
+.pilot-search-row input{flex:1;min-width:0}
+.pilot-place{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.pilot-place-main{flex:1;min-width:0;text-align:left;border:1.5px solid var(--line);
+  background:var(--soft);color:var(--ink);border-radius:14px;padding:9px 12px;
+  font-weight:800;font-size:15px;min-height:48px}
+.pilot-place-main .s-sub{display:block;font-size:12.5px;font-weight:650;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilot-fav{flex:none;width:48px;border:1.5px solid var(--line);background:var(--soft);
+  border-radius:14px;font-size:19px;color:var(--muted)}
+.pilot-fav.on{color:#B8860B;border-color:#E8C93C;background:#FFF6D6}
+.pilot-choice{display:block;width:100%;text-align:left;border:2px solid var(--line);
+  background:var(--soft);color:var(--ink);border-radius:16px;padding:11px 13px;
+  font-weight:900;font-size:16px;margin-bottom:8px;min-height:56px}
+.pilot-choice .s-sub{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:2px}
+.pilot-choice.sel{border-color:var(--green);background:#E6F5ED;color:#0E5C36}
+.pilot-banner{position:absolute;left:12px;right:12px;z-index:20;background:var(--ink);
+  color:#fff;border-radius:16px;padding:10px 12px;display:flex;gap:8px;align-items:center;
+  box-shadow:0 8px 22px rgba(28,23,18,.35);
+  bottom:calc(var(--cmap-sheet-h,120px) + 12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pilot-banner .pb-t{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.3}
+.pilot-banner .pb-t .s-sub{display:block;font-weight:650;font-size:12px;opacity:.8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilot-banner button{flex:none;border:0;border-radius:999px;padding:9px 13px;
+  font-weight:900;font-size:13.5px;background:var(--yellow);color:var(--ink)}
+.pilot-banner button.ghostb{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .pilot-choice.sel{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .pilot-fav.on{background:#3A2E08;color:#FFD94D}
 .cmap-sheet-body .grid2{gap:8px}
 .cmap-sheet-body .stat{padding:8px 11px;border-radius:13px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F6EFE5}
 .cmap-sheet-body .stat .v{font-size:17px}
@@ -2316,7 +2346,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.25";
+var APP_VERSION="1.8.26";
 /* 1.8.25: LEVA 4 da revisao geral (fluxos, textos e atualizacao).
    Loja: pedido urgente compacto (resumo e Confirmar sem rolar),
    codigo so no momento certo, Pix invalido barrado, banner sem
@@ -2744,6 +2774,8 @@ var S={
   navVoiceOn:lsGet("vv_nav_voice",true),
   homeMode:lsGet("vv_home_mode",false), mapDeliveryId:null,
   courierNav:true,         /* em corrida: navegação em tela cheia (voltar cai na tela de etapa) */
+  pilotChoice:"pausar",    /* modo piloto: pausar | disponivel (padrao pausado) */
+  _pilotDest:null,_pilotResults:null,
   pedidosFilter:"ativos", finFilter:"resumo", finSub:"resumo", acertoOpen:null, loading:true,
   adminDeliveryFilter:"todos", bonusSeen:{}, busyCallSeen:{}, sessionAt:lsGet("vv_session_at",0),
   courierSheetOpen:false, adminNoticeEditId:null,
@@ -13389,7 +13421,15 @@ function viewCourierHome(){
   if(active.length)S.courierSheetOpen=false;
   var h="";
   if(active.length&&S.courierNav)return courierNavHtml(active);
+  /* modo piloto particular: sem corrida, a navegacao particular
+     ocupa o Inicio; com corrida, a corrida manda e o trajeto
+     particular fica guardado para voltar depois */
+  if(!active.length&&pilotActive()&&!pilotLoad().minimized)
+    return pilotNavHtml();
   if(active.length){
+    if(pilotActive())
+      h+='<div class="okbox mb">🧭 Trajeto particular guardado para <strong>'+
+        esc(pilotLoad().name)+'</strong> — ele volta sozinho quando a corrida terminar.</div>';
     h+=photoRemovedNoticeHtml(m);
     var ordered=orderedActive(active);
     var plan=planRoute(active);
@@ -13626,6 +13666,10 @@ function courierSheetBodyHtml(m){
        '<span class="s-sub">'+bagN+(bagN===1?" pedido no trajeto":" pedidos no trajeto")+"</span></button>"+
      '<button class="cs-shortcut" data-action="courier-board">🗄️ Gaveta'+
        '<span class="s-sub">'+boardN+(boardN===1?" aguardando decisão":" aguardando decisão")+"</span></button>"+
+     '<button class="cs-shortcut wide" data-action="pilot-open">🧭 Ir para um lugar'+
+       '<span class="s-sub">'+(pilotActive()
+         ?"Trajeto particular em andamento — toque para continuar"
+         :"Modo piloto particular: entrega por fora ou qualquer destino, só seu")+"</span></button>"+
      '<button class="cs-shortcut" data-action="courier-nav" data-tab="financas">💰 Finanças'+
        '<span class="s-sub">Ganhos, acerto e pagamentos</span></button>'+
      '<button class="cs-shortcut'+(S.homeMode?" on":"")+'" data-action="courier-home-toggle" '+
@@ -13652,6 +13696,11 @@ function courierMapHomeHtml(m){
       '<img src="'+LOGO+'" alt=""><span><span class="e-l">Ganhos de hoje</span>'+
       '<span class="e-v">'+esc(todayTxt)+'</span></span><span class="e-chev">›</span></button>'+
     "</div>";
+  if(pilotActive()&&pilotLoad().minimized)
+    h+='<div class="pilot-banner"><div class="pb-t">🧭 Trajeto particular'+
+      '<span class="s-sub">Para '+esc(pilotLoad().name)+'</span></div>'+
+      '<button data-action="pilot-resume">Continuar</button>'+
+      '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
   if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml("cmap-conn");
   h+=bonusAlertBannerHtml(m,true);
@@ -13751,6 +13800,13 @@ function openCourierMenu(){
      '<span class="grow"><strong style="font-size:17px">Bag</strong><br>'+
      '<span class="small">Pedidos aceitos e a ordem das paradas</span></span>'+
      (courierActive().length?'<span class="chip green">'+courierActive().length+"</span>":"")+
+     '<span class="sc-chev" aria-hidden="true">›</span></button>';
+  h+='<button class="profile-item" data-action="pilot-open">'+
+     '<span class="avatar courier">🧭</span>'+
+     '<span class="grow"><strong style="font-size:17px">Ir para um lugar</strong><br>'+
+     '<span class="small">'+(pilotActive()
+       ?"Trajeto particular em andamento — toque para continuar"
+       :"Modo piloto particular, sem pedido e sem taxa")+'</span></span>'+
      '<span class="sc-chev" aria-hidden="true">›</span></button>';
   var items=[["pedidos","🧾","Pedidos","Em andamento e histórico",tabBadge("pedidos")],
              ["financas","💰","Finanças","Ganhos, acerto e pagamentos",0],
@@ -14171,10 +14227,19 @@ var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null};
 function navIsActive(){
   var m=me();
-  return !!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"&&
-    S.courierNav&&courierActive().length);
+  if(!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"))return false;
+  if(S.courierNav&&courierActive().length)return true;
+  /* piloto particular navega igual, mas a corrida tem prioridade */
+  return !courierActive().length&&pilotActive()&&!pilotLoad().minimized;
+}
+function navCurrentDelivery(){
+  var active=courierActive();
+  if(active.length)
+    return deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  return pilotDelivery();
 }
 function navDestination(d){
+  if(d&&d.kind==="piloto")return pilotDest();
   var enc=isEncomenda(d);
   if(d.status==="coletada"){
     return {kind:"customer",icon:enc?"📦":"🏠",
@@ -14533,6 +14598,281 @@ function openCourierAddressProblem(id){
     '<button class="btn ghost big" data-action="courier-nav-more" data-id="'+d.id+'">Voltar</button>';
   openSheet(h,"courier-address-problem",id);
 }
+
+/* ================= modo piloto particular (1.8.26) =================
+   O entregador usa a mesma navegacao da corrida para ir a qualquer
+   lugar ou fazer entrega por fora. Particular de verdade: o trajeto
+   mora SO neste aparelho (localStorage por perfil), sem pedido, sem
+   taxa, sem registro de entrega e sem mandar a posicao para loja,
+   cliente ou Adm por causa dele. Se ele escolher continuar
+   disponivel e aceitar uma corrida, a corrida manda na tela e o
+   trajeto particular volta sozinho quando ela terminar. */
+function pilotKey(){var m=me();return m?("vv_pilot_"+m.id):null}
+function pilotPlacesKey(){var m=me();return m?("vv_pilot_places_"+m.id):null}
+function pilotLoad(){
+  var k=pilotKey();if(!k)return null;
+  var p=lsGet(k,null);
+  if(!p||p.lat==null||p.lng==null||isNaN(Number(p.lat))||isNaN(Number(p.lng)))
+    return null;
+  return p;
+}
+function pilotActive(){
+  var m=me();
+  return !!(m&&m.role==="courier"&&S.authedId===S.meId&&pilotLoad());
+}
+function pilotSave(p){var k=pilotKey();if(k)lsSet(k,p)}
+function pilotClear(){
+  var k=pilotKey();if(k)lsDel(k);
+  NAVRT.deliveryId=null;NAVRT.route=null;NAVRT.routeKey="";
+  NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;
+  navResetLayers();
+}
+function pilotPlaces(){
+  var k=pilotPlacesKey();var a=k?lsGet(k,[]):[];
+  if(!Array.isArray(a))return [];
+  return a.slice().sort(function(x,y){
+    return ((y.fav?1:0)-(x.fav?1:0))||((y.at||0)-(x.at||0))});
+}
+function pilotRemember(dest,fav){
+  var k=pilotPlacesKey();if(!k||!dest)return;
+  var list=pilotPlaces().filter(function(x){
+    return !(Math.abs(Number(x.lat)-Number(dest.lat))<0.0005&&
+             Math.abs(Number(x.lng)-Number(dest.lng))<0.0005)});
+  var old=pilotPlaces().find(function(x){
+    return Math.abs(Number(x.lat)-Number(dest.lat))<0.0005&&
+           Math.abs(Number(x.lng)-Number(dest.lng))<0.0005});
+  list.unshift({name:dest.name||"Destino",addr:dest.addr||"",
+    lat:Number(dest.lat),lng:Number(dest.lng),
+    fav:!!(fav||(old&&old.fav)),casa:!!(dest.casa||(old&&old.casa)),
+    at:now()});
+  lsSet(k,list.slice(0,8));
+}
+function pilotDelivery(){
+  var p=pilotLoad();if(!p)return null;
+  return {id:"piloto-particular",status:"piloto",kind:"piloto",
+    storeName:p.name,customerName:p.name,address:p.addr||"",
+    lat:Number(p.lat),lng:Number(p.lng),createdAt:p.startedAt||now()};
+}
+function pilotDest(){
+  var p=pilotLoad();if(!p)return null;
+  return {kind:"piloto",icon:"📍",stage:"Trajeto particular",
+    name:p.name,addr:p.addr||"",
+    point:{lat:Number(p.lat),lng:Number(p.lng)},
+    query:p.addr||p.name,pinLabel:"Destino"};
+}
+function pilotPlaceRowHtml(x,i){
+  return '<div class="pilot-place">'+
+    '<button class="pilot-place-main" data-action="pilot-place" data-idx="'+i+'">'+
+    (x.casa?"🏠 ":x.fav?"⭐ ":"🕘 ")+esc(x.name)+
+    (x.addr?'<span class="s-sub">'+esc(x.addr)+"</span>":"")+"</button>"+
+    '<button class="pilot-fav'+(x.fav?" on":"")+'" data-action="pilot-fav" data-idx="'+i+'" '+
+    'aria-label="'+(x.fav?"Tirar dos favoritos":"Guardar nos favoritos")+'">'+
+    (x.fav?"★":"☆")+"</button></div>";
+}
+function openPilotSheet(){
+  var m=me();if(!m||m.role!=="courier")return;
+  if(courierActive().length){
+    toast(pilotActive()
+      ?"Você está em corrida — o trajeto particular está guardado e volta quando ela terminar."
+      :"Você está em corrida. Termine a entrega para usar o modo piloto particular.",5600);
+    return;
+  }
+  if(pilotActive()){
+    var p=pilotLoad();p.minimized=false;pilotSave(p);
+    closeAllSheets();S.tab="inicio";S.courierSheetOpen=false;render();
+    startLocationWatch();updateWakeLock();return;
+  }
+  var places=pilotPlaces();
+  var casa=places.find(function(x){return x.casa});
+  var h="<h2>🧭 Ir para um lugar</h2>"+
+    '<p class="small">Modo piloto particular: o app guia você igual a uma '+
+    "entrega, mas <strong>sem pedido, sem taxa e sem ninguém vendo</strong>. "+
+    "O trajeto fica só neste celular.</p>"+
+    '<div class="pilot-search-row">'+
+    '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
+    'autocomplete="off" enterkeyhint="search" aria-label="Buscar destino">'+
+    '<button class="btn red" data-action="pilot-search">Buscar</button></div>'+
+    '<div id="pilot-results"></div>'+
+    '<button class="btn ghost big mb" data-action="pilot-pin">📍 Marcar no mapa</button>';
+  if(casa){
+    h+="<h3>🏠 Casa</h3>"+pilotPlaceRowHtml(casa,places.indexOf(casa));
+  }else{
+    h+='<button class="btn ghost big mb" data-action="pilot-home-pin">🏠 Marcar minha casa'+
+      (m.homeBairro?" (bairro "+esc(m.homeBairro)+")":"")+"</button>";
+  }
+  var rest=places.filter(function(x){return !x.casa});
+  if(rest.length){
+    h+="<h3>⭐ Favoritos e recentes</h3>"+
+      rest.map(function(x){return pilotPlaceRowHtml(x,places.indexOf(x))}).join("");
+  }
+  h+='<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"pilot",null);
+  var q=document.getElementById("pilot-q");
+  if(q)q.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();pilotSearch()}});
+}
+async function pilotSearch(){
+  var qEl=document.getElementById("pilot-q");
+  var box=document.getElementById("pilot-results");
+  if(!qEl||!box)return;
+  var q=qEl.value.trim();
+  if(q.length<3){box.innerHTML='<p class="small">Digite pelo menos a rua ou o nome do lugar.</p>';return}
+  box.innerHTML='<p class="small">Buscando…</p>';
+  try{
+    var url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5"+
+      "&addressdetails=1&viewbox=-47.70,-5.32,-47.28,-5.72&bounded=0&q="+
+      encodeURIComponent(q+", Imperatriz, MA, Brasil");
+    var r=await fetchWithTimeout(url,{headers:{"Accept":"application/json"}},6000);
+    if(!r.ok)throw new Error("busca");
+    var j=await r.json();
+    S._pilotResults=(j||[]).map(function(x){
+      var parts=String(x.display_name||"").split(",").map(function(t){return t.trim()});
+      return {name:x.name||parts[0]||q,
+        addr:parts.slice(0,4).join(", "),
+        lat:parseFloat(x.lat),lng:parseFloat(x.lon)};
+    }).filter(function(x){return !isNaN(x.lat)&&!isNaN(x.lng)});
+    if(!S._pilotResults.length){
+      box.innerHTML='<p class="small">Não achei esse lugar. Confira a rua e o número, '+
+        'ou toque em <strong>Marcar no mapa</strong>.</p>';
+      return;
+    }
+    box.innerHTML=S._pilotResults.map(function(x,i){
+      return '<div class="pilot-place"><button class="pilot-place-main" '+
+        'data-action="pilot-pick" data-idx="'+i+'">📍 '+esc(x.name)+
+        '<span class="s-sub">'+esc(x.addr)+"</span></button></div>";
+    }).join("");
+  }catch(e){
+    box.innerHTML='<p class="small">A busca não respondeu agora (internet fraca?). '+
+      'Toque em <strong>Marcar no mapa</strong> para escolher o ponto na mão.</p>';
+  }
+}
+function openPilotConfirm(dest){
+  var m=me();if(!m||!dest)return;
+  S._pilotDest=dest;S.pilotChoice="pausar";
+  var pos=courierPos();
+  var km=pos?haversineKm(pos,{lat:Number(dest.lat),lng:Number(dest.lng)})*1.3:null;
+  var avail=!!m.available;
+  var h="<h2>🧭 Começar trajeto particular</h2>"+
+    '<div class="card"><p style="font-size:18px;margin:0"><strong>📍 '+
+    esc(dest.name||"Destino")+"</strong>"+
+    (dest.addr?"<br>"+esc(dest.addr):"")+
+    (km!=null?'<br><span class="small">Mais ou menos '+
+      km.toFixed(1).replace(".",",")+" km daqui</span>":"")+"</p></div>"+
+    "<h3>Durante o trajeto, as lojas podem te chamar?</h3>"+
+    '<button class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar">'+
+    (avail?"⏸ Pausar para as lojas":"⏸ Continuar pausado")+
+    '<span class="s-sub">Ninguém te chama durante o trajeto.'+
+    (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>"+
+    '<button class="pilot-choice" data-action="pilot-choice" data-choice="disponivel">'+
+    (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
+    '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
+    "o trajeto particular fica guardado e volta depois da entrega.</span></button>"+
+    '<button class="btn green big mb" data-action="pilot-start">🧭 Começar trajeto</button>'+
+    '<button class="btn ghost big" data-action="pilot-open">Voltar</button>';
+  openSheet(h,"pilot-confirm",null);
+}
+async function pilotStart(){
+  var m=me(),dest=S._pilotDest;
+  if(!m||!dest)return;
+  var wasAvailable=!!m.available;
+  var wantAvail=S.pilotChoice==="disponivel";
+  if(wantAvail!==wasAvailable){
+    await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
+    m.available=wantAvail;
+    if(wantAvail){S.callDeclined={};S.busyCallSeen={};unlockAudio();startHeartbeat()}
+    else{stopHeartbeat();checkIncomingCall()}
+  }
+  pilotSave({name:dest.name||"Destino",addr:dest.addr||"",
+    lat:Number(dest.lat),lng:Number(dest.lng),startedAt:now(),
+    wasAvailable:wasAvailable,changedAvail:wantAvail!==wasAvailable,
+    minimized:false});
+  pilotRemember(dest,false);
+  S._pilotDest=null;
+  closeAllSheets();S.tab="inicio";S.courierSheetOpen=false;
+  render();startLocationWatch();updateWakeLock();
+  toast(wantAvail
+    ?"🧭 Trajeto particular começando — você continua disponível para as lojas."
+    :"🧭 Trajeto particular começando — pausado para as lojas. Bom caminho!",5600);
+}
+async function pilotFinish(cancelled){
+  var m=me(),p=pilotLoad();
+  pilotClear();
+  closeAllSheets();
+  if(m&&p&&p.changedAvail&&!!m.available!==!!p.wasAvailable){
+    await dbUpdate("profiles",m.id,{available:!!p.wasAvailable,heartbeatAt:now()});
+    m.available=!!p.wasAvailable;
+    if(m.available){S.callDeclined={};S.busyCallSeen={};startHeartbeat()}
+    else stopHeartbeat();
+  }
+  S.tab="inicio";render();checkIncomingCall();updateWakeLock();
+  toast(cancelled?"Trajeto particular cancelado."
+    :"🏁 Você chegou! Trajeto particular encerrado"+
+     (p&&p.changedAvail&&p.wasAvailable?" — você voltou a ficar disponível.":"."),5600);
+}
+function openPilotMore(){
+  var p=pilotLoad();if(!p)return;
+  var dest=pilotDest();
+  var h="<h2>🧭 Trajeto particular</h2>"+
+    '<div class="card"><p style="font-size:18px;margin:0"><strong>📍 '+
+    esc(p.name)+"</strong>"+(p.addr?"<br>"+esc(p.addr):"")+
+    '<br><span class="small">Sem pedido e sem taxa — só neste celular.</span></p></div>'+
+    '<a class="btn dark big mb" target="_blank" rel="noopener" href="'+
+    navMapsUrl(dest)+'">🗺 Abrir no Google Maps</a>'+
+    '<a class="btn ghost big mb" target="_blank" rel="noopener" href="'+
+    navWazeUrl(dest)+'">Abrir no Waze</a>'+
+    emergencyBox()+
+    slideBtn("pilot-cancel","piloto","✕ Cancelar trajeto particular")+
+    '<button class="btn ghost big mt" data-action="close-sheet">Voltar ao mapa</button>';
+  openSheet(h,"pilot-more",null);
+}
+function pilotNavHtml(){
+  var p=pilotLoad();if(!p)return courierMapHomeHtml(me());
+  var dest=pilotDest();
+  NAVRT.deliveryId="piloto-particular";
+  var turnDefault="🧭 Trajeto particular — siga o trajeto";
+  var h='<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
+    "<div>Carregando o mapa…<br><span class='small'>Se não aparecer, confira a internet. "+
+    "O botão Cheguei continua funcionando.</span></div></div>"+
+    '<div class="cmap" id="courier-map" aria-label="Mapa do trajeto particular"></div>'+
+    '<div class="cmap-attrib">© OpenStreetMap</div>';
+  h+='<div class="cnav-top">'+
+    '<button class="cnav-back" data-action="pilot-minimize" '+
+      'aria-label="Voltar ao mapa sem cancelar o trajeto">‹</button>'+
+    '<div class="cnav-dest">'+
+      '<div class="cnav-turn" id="nav-turn" aria-live="polite" '+
+      'data-default="'+esc(turnDefault)+'">'+esc(turnDefault)+"</div>"+
+      '<div class="cnav-meta">'+
+      '<span class="dest-name">📍 '+esc(dest.name||"Destino")+"</span>"+
+      '<span class="dist" id="nav-dist">—</span>'+
+      '<span class="time" id="nav-time">calculando…</span>'+
+      '<span class="prazo">particular</span>'+
+      "</div></div></div>";
+  h+='<div class="cnav-status" id="nav-status" role="status"></div>';
+  h+=gavetaTabHtml();
+  h+='<div class="cnav-fabs">'+
+    '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
+      'data-action="nav-voice-toggle" aria-label="'+
+      (S.navVoiceOn?"Voz do trajeto ligada. Toque para desligar."
+                   :"Voz do trajeto desligada. Toque para ligar.")+'">'+
+      (S.navVoiceOn?"🔊":"🔇")+"</button>"+
+    bagFabHtml("cnav-fab")+
+    '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
+      'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎</button>'+
+    '<button class="cnav-fab" data-action="courier-nav-fit" '+
+      'aria-label="Ver o trajeto inteiro">🗺</button>'+
+    '<button class="cnav-fab sos" data-action="courier-sos" '+
+      'aria-label="Ajuda rápida, emergência">⚠ SOS</button>'+
+    "</div>";
+  h+='<div class="cnav-bottom" id="cnav-bottom"><div class="cmap-grab"></div>';
+  var gpsWarn=courierGpsWarningText();
+  if(gpsWarn)h+='<div class="cnav-alert warn">'+esc(gpsWarn)+"</div>";
+  h+='<div class="cnav-action-row">'+
+     slideBtn("pilot-arrived","piloto","📍 Cheguei","cnav-slide",true)+
+     '<button type="button" class="cnav-more" data-action="pilot-more" '+
+     'aria-label="Mais opções: Google Maps, Waze, emergência e cancelar trajeto">•••<br>Mais</button>'+
+     "</div></div>";
+  return h;
+}
 function courierNavHtml(active){
   var plan=planRoute(active);
   var d=plan.stops.length?plan.stops[0].d:active[0];
@@ -14715,6 +15055,19 @@ function navAddPin(point,icon,label,cls){
 }
 function navDrawPins(active,d,dest){
   if(!courierMap||!window.L)return;
+  if(d.kind==="piloto"){
+    var pkey="piloto:"+dest.point.lat+","+dest.point.lng;
+    if(pkey===NAVRT.pinKey)return;
+    NAVRT.pinKey=pkey;
+    navLayers=navLayers.filter(function(l){
+      if(l._navRoute||l._navFuture)return true;
+      try{courierMap.removeLayer(l)}catch(e){}
+      return false;
+    });
+    navAddPin(dest.point,dest.icon,dest.pinLabel,"dest");
+    navBringRouteFront();
+    return;
+  }
   var enc=isEncomenda(d);
   var key=active.map(function(x){
     return x.id+":"+x.status+":"+(x.storeLat||"")+","+(x.lat||"")}).join("|")+
@@ -14932,7 +15285,8 @@ function navVoiceAnnounce(d,dest,proj){
     var kmTxt=proj.remaining>=950
       ?(proj.remaining/1000).toFixed(1).replace(".",",")+" quilômetros"
       :Math.round(proj.remaining/50)*50+" metros";
-    var where=dest.kind==="pickup"
+    var where=dest.kind==="piloto"?"Rumo a "+(dest.name||"seu destino")
+      :dest.kind==="pickup"
       ?(isEncomenda(d)?"Rumo à coleta":"Rumo à loja "+(dest.name||""))
       :dest.kind==="return"?"Voltando para a loja"
       :"Rumo ao cliente";
@@ -14941,7 +15295,8 @@ function navVoiceAnnounce(d,dest,proj){
   }
   /* chegada */
   if(proj.remaining<60&&!st.arrived){
-    var arrivedTxt=dest.kind==="pickup"
+    var arrivedTxt=dest.kind==="piloto"?"Você chegou ao destino."
+      :dest.kind==="pickup"
       ?(isEncomenda(d)?"Você chegou na coleta.":"Você chegou na loja.")
       :dest.kind==="return"?"Você chegou na loja."
       :"Você chegou no cliente.";
@@ -14975,8 +15330,7 @@ function navUpdateEta(pos){
   var timeEl=document.getElementById("nav-time");
   var turnEl=document.getElementById("nav-turn");
   if(!distEl||!timeEl)return;
-  var active=courierActive();
-  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  var d=navCurrentDelivery();
   if(!d)return;
   var dest=navDestination(d);
   var point=navDestPoint(d,dest);
@@ -14985,12 +15339,12 @@ function navUpdateEta(pos){
     timeText="sem sua localização ainda";
   }else if(!point){
     timeText="destino sem ponto no mapa";
-  }else if(NAVRT.route&&NAVRT.routeKey===d.id+":"+d.status){
+  }else if(NAVRT.route&&NAVRT.routeKey===(d.kind==="piloto"?"piloto":d.id+":"+d.status)){
     var proj=navProject(pos);
     if(proj){
       var nextStep=navNextStep(proj);
       var remaining=proj.remaining+(proj.off>60?proj.off:0);
-      var disp=navSmoothDisplay(d.id+":"+d.status,remaining,nextStep);
+      var disp=navSmoothDisplay(d.kind==="piloto"?"piloto":d.id+":"+d.status,remaining,nextStep);
       NAVRT.nextTurnDist=disp.turn?disp.turn.dist
         :(nextStep?nextStep.dist:null);
       NAVRT.remainingDist=disp.remaining;
@@ -15055,8 +15409,7 @@ function navFitRoute(){
   if(!courierMap||!window.L)return;
   var pts=[];
   var pos=courierPos();if(pos)pts.push([pos.lat,pos.lng]);
-  var active=courierActive();
-  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  var d=navCurrentDelivery();
   if(d){
     var dest=navDestination(d);
     var point=navDestPoint(d,dest);
@@ -15137,6 +15490,7 @@ function navDrawFutureLine(line,dashed){
   navLayers.push(leg);
 }
 function navDrawFutureLeg(d,dest){
+  if(d.kind==="piloto"){navClearFutureLeg();return}
   /* perna seguinte antes da coleta: tracejada, mas ACOMPANHANDO AS
      RUAS (rota OSRM loja -> bairro aproximado do cliente) — nunca
      reta cortando quarteirao, e nunca a rota exata ate a casa dele
@@ -15210,8 +15564,7 @@ async function navGeocodeDest(d,dest){
 }
 async function fetchNavRoute(force){
   if(!navIsActive()||!courierMap||!window.L)return;
-  var active=courierActive();
-  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  var d=navCurrentDelivery();
   if(!d)return;
   var dest=navDestination(d);
   var point=navDestPoint(d,dest);
@@ -15236,7 +15589,7 @@ async function fetchNavRoute(force){
     navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
   NAVRT.fetching=true;NAVRT.lastFetchAt=t;
   var seq=++NAVRT.fetchSeq;
-  var routeKey=d.id+":"+d.status;
+  var routeKey=d.kind==="piloto"?"piloto":d.id+":"+d.status;
   var ctrl=(window.AbortController)?new AbortController():null;
   var timer=setTimeout(function(){if(ctrl)ctrl.abort()},2500);
   try{
@@ -15310,10 +15663,10 @@ function navSyncMap(){
   if(!navIsActive())return;
   startLocationWatch();updateWakeLock();
   var active=courierActive();
-  var d=navNextStop(active);
+  var d=active.length?navNextStop(active):pilotDelivery();
   if(!d)return;
   var dest=navDestination(d);
-  var key=d.id+":"+d.status;
+  var key=d.kind==="piloto"?"piloto":d.id+":"+d.status;
   if(NAVRT.deliveryId!==d.id||NAVRT.routeKey!==key){
     /* destino ou etapa mudou: trajeto novo, com a motinha de volta
        ao centro — o mapa é que se move embaixo dela. As linhas da
@@ -15361,8 +15714,7 @@ function navOnGpsMove(pos,force){
     if(st&&/^GPS/.test(st.textContent))navShowStatus("");
   }
   navUpdateEta(pos);
-  var active=courierActive();
-  var d=deliveryById(NAVRT.deliveryId)||navNextStop(active);
+  var d=navCurrentDelivery();
   if(!d)return;
   var dest=navDestination(d);
   var point=navDestPoint(d,dest);
@@ -15791,10 +16143,11 @@ function expireCall(){
 var geoWatch=null,lastLocSent=0,lastLocPos=null,wakeLock=null,wakeLockBusy=false;
 function startLocationWatch(){
   var m=me();
-  /* GPS ligado quando disponível OU em corrida (navegação precisa da
-     posição em tempo real mesmo se ele pausar novas chamadas) */
+  /* GPS ligado quando disponível, em corrida ou no piloto particular
+     (navegação precisa da posição em tempo real mesmo pausado) */
   if(!m||S.authedId!==S.meId||m.role!=="courier"||
-     (!m.available&&!courierActive().length)){stopLocationWatch();return}
+     (!m.available&&!courierActive().length&&!pilotActive())){
+    stopLocationWatch();return}
   if(geoWatch!=null||!navigator.geolocation)return;
   geoWatch=navigator.geolocation.watchPosition(function(pos){
     var p={lat:pos.coords.latitude,lng:pos.coords.longitude};
@@ -15819,7 +16172,10 @@ function startLocationWatch(){
     var movedKm=lastLocPos?haversineKm(lastLocPos,p):null;
     if(movedKm!=null&&movedKm<0.025&&t-lastLocSent<60000)return; /* parado: 1x/min basta */
     lastLocSent=t;lastLocPos=p;
-    dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
+    /* piloto particular pausado: a posicao NAO sobe para a nuvem.
+       Disponivel, vale o compartilhamento normal de quem esta online. */
+    if(m.available)
+      dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
     /* acompanhamento ao vivo (1.5): a posicao vai SO para as
        entregas coletadas deste entregador — o cliente daquela
        entrega ve a motinha; ninguem mais ve. */
@@ -15848,7 +16204,8 @@ function stopLocationWatch(){
 }
 async function updateWakeLock(){
   try{
-    var need=me()&&me().role==="courier"&&(courierActive().length>0||!!S.callId);
+    var need=me()&&me().role==="courier"&&
+      (courierActive().length>0||!!S.callId||pilotActive());
     if(need&&!wakeLock&&!wakeLockBusy&&navigator.wakeLock){
       wakeLockBusy=true;
       try{wakeLock=await navigator.wakeLock.request("screen")}finally{wakeLockBusy=false}
@@ -19464,6 +19821,12 @@ var PIN_TARGETS={
   "admin-store":{title:"Marcar endereço fixo da loja",panelLabel:"Endereço fixo da loja",
     subtitle:"Arraste o mapa até a porta da loja — salva direto, sem entrar na conta dela",
     addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
+  "pilot-dest":{title:"Marcar destino",panelLabel:"Seu destino",
+    subtitle:"Busque ou arraste o mapa até onde você quer ir",
+    addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
+  "pilot-home":{title:"Marcar minha casa",panelLabel:"Minha casa",
+    subtitle:"Arraste o mapa até a sua casa — fica só neste celular",
+    addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
   "store-customer":{title:"Marcar endereço do cliente",panelLabel:"Endereço do cliente",
     subtitle:"Busque ou arraste até a casa do cliente (◎ só se você estiver lá)",
     addressId:"c-address",bairroId:"c-bairro",
@@ -19699,6 +20062,20 @@ async function confirmPinMap(){
   }
   var point={lat:center.lat,lng:center.lng};
   var foundAddress=st.foundAddress,foundBairro=st.foundBairro,key=st.key,opener=st.opener;
+  if(key==="pilot-dest"||key==="pilot-home"){
+    closePinMap(false);
+    var addrTxt=[foundAddress,foundBairro].filter(Boolean).join(" • ");
+    if(key==="pilot-home"){
+      pilotRemember({name:"Casa",addr:addrTxt,lat:point.lat,lng:point.lng,
+        casa:true},true);
+      toast("🏠 Casa guardada neste celular.",4200);
+      openPilotSheet();
+    }else{
+      openPilotConfirm({name:foundAddress||"Local marcado no mapa",
+        addr:addrTxt,lat:point.lat,lng:point.lng});
+    }
+    return;
+  }
   if(key==="admin-store"){
     var storeId=st.storeId,storeName=st.storeName||"loja";
     closePinMap(false);
@@ -20153,6 +20530,50 @@ async function doActionInner(action,el){
         courierFollow=false;navUpdateFollowBtn();navFitRoute();
         scheduleFollowResume(8000);break;
       case "courier-nav-more": openCourierNavMore(id);break;
+      case "pilot-open":
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-confirm")closeSheet();
+        else openPilotSheet();
+        break;
+      case "pilot-search": await pilotSearch();break;
+      case "pilot-pick": {
+        var pr=(S._pilotResults||[])[Number(el.getAttribute("data-idx"))];
+        if(pr)openPilotConfirm(pr);
+        break}
+      case "pilot-place": {
+        var pp=pilotPlaces()[Number(el.getAttribute("data-idx"))];
+        if(pp)openPilotConfirm(pp);
+        break}
+      case "pilot-fav": {
+        var pf=pilotPlaces()[Number(el.getAttribute("data-idx"))];
+        if(pf){pf.fav=!pf.fav;pilotRemember(pf,pf.fav);openPilotSheet()}
+        break}
+      case "pilot-pin": openPinMap("pilot-dest",el);break;
+      case "pilot-home-pin": openPinMap("pilot-home",el);break;
+      case "pilot-choice": {
+        S.pilotChoice=el.getAttribute("data-choice");
+        $$(".pilot-choice").forEach(function(b){
+          b.classList.toggle("sel",
+            b.getAttribute("data-choice")===S.pilotChoice)});
+        break}
+      case "pilot-start": await pilotStart();break;
+      case "pilot-arrived": await pilotFinish(false);break;
+      case "pilot-cancel": await pilotFinish(true);break;
+      case "pilot-cancel-ask": {
+        if(await confirmBox("Cancelar o trajeto particular? O destino sai da tela e nada fica registrado."))
+          await pilotFinish(true);
+        break}
+      case "pilot-more": openPilotMore();break;
+      case "pilot-minimize": {
+        var pm=pilotLoad();
+        if(pm){pm.minimized=true;pilotSave(pm)}
+        render();
+        toast("Trajeto particular guardado — toque em Continuar quando quiser voltar a ele.",5200);
+        break}
+      case "pilot-resume": {
+        var prr=pilotLoad();
+        if(prr){prr.minimized=false;pilotSave(prr)}
+        S.tab="inicio";render();startLocationWatch();updateWakeLock();
+        break}
       case "courier-address-problem": openCourierAddressProblem(id);break;
       case "courier-address-issue": {
         var dai=deliveryById(id);if(!dai)break;
@@ -20818,9 +21239,11 @@ async function doActionInner(action,el){
         if(bagNow.length>1){
           var planNow=planRoute(bagNow);
           toast("🎒 Bag com "+bagNow.length+" pedidos. 🧭 "+planNow.reason,7000);
-        }else toast(isEncomenda(d)
+        }else toast((isEncomenda(d)
           ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, deslize Cheguei na coleta embaixo do mapa para ver o código."
-          :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, deslize Cheguei na loja embaixo do mapa para ver o código de coleta.",5600);
+          :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, deslize Cheguei na loja embaixo do mapa para ver o código de coleta.")+
+          (pilotActive()?" 🧭 Seu trajeto particular ficou guardado e volta depois da entrega.":""),
+          pilotActive()?8000:5600);
         break}
       case "decline-delivery": {
         var dd=deliveryById(id);
@@ -23199,6 +23622,9 @@ function navRouteOf(snap){
    celular nao perde a compra, e ninguem le dado do outro. O cadastro
    do cliente (vv_customer) e os pedidos dele nao sao rascunho e ficam. */
 function clearPersonalDraftsOnLogout(){
+  /* trajeto e lugares particulares sao dado pessoal: saem no logout */
+  var pk=pilotKey(),ppk=pilotPlacesKey();
+  if(pk)lsDel(pk);if(ppk)lsDel(ppk);
   S.draft={};lsDel("vv_draft");
   lsDel(DRAFTS_KEY);lsDel(PHOTO_DRAFTS_KEY);
   lsDel("vv_encomenda_draft");
