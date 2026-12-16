@@ -168,7 +168,8 @@ var VV_CACHE = "vapt-vupt-v1825";
    o servidor de mapas e ajudou no bloqueio 418). So guarda
    resposta boa de verdade (tiles vem com CORS, resp.ok real). */
 var VV_TILES = "vapt-vupt-tiles-v1";
-var VV_TILE_HOSTS = /tile\.openstreetmap\.(org|de)|server\.arcgisonline\.com/;
+var vvTilePuts = 0;
+var VV_TILE_HOSTS = /basemaps\.cartocdn\.com|tile\.openstreetmap\.(org|de)|server\.arcgisonline\.com/;
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
@@ -252,11 +253,16 @@ self.addEventListener("fetch", function (event) {
       var resp = await fetch(req);
       if (resp && resp.ok) {
         tc.put(req, resp.clone()).catch(function () {});
-        /* teto simples: passa de ~700 blocos, apaga os mais velhos */
-        tc.keys().then(function (ks) {
-          if (ks.length > 700)
-            ks.slice(0, ks.length - 700).forEach(function (k) { tc.delete(k); });
-        }).catch(function () {});
+        /* 1.8.70: teto de 3000 blocos (bairro + rotas guardados de
+           verdade; 700 apagava o bairro) e limpeza so de vez em
+           quando — keys() a cada bloco pesava e atrasava o mapa */
+        vvTilePuts++;
+        if (vvTilePuts % 80 === 0) {
+          tc.keys().then(function (ks) {
+            if (ks.length > 3000)
+              ks.slice(0, ks.length - 3000).forEach(function (k) { tc.delete(k); });
+          }).catch(function () {});
+        }
       }
       return resp;
     })());
