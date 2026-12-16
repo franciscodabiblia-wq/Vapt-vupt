@@ -874,6 +874,55 @@ html[data-theme="dark"] .cmap-fab.pilot-fab{background:#3A1512;border-color:#7A2
 .pilot-sheet-foot .btn:last-child{margin-bottom:0}
 .pilot-calc .pc-head{display:flex;align-items:center;gap:8px}
 .pilot-calc .pc-head .pc-t{flex:1;min-width:0}
+/* folha do piloto compacta (1.8.31, pedido do dono: os botoes
+   gigantes atrapalhavam a rolagem): titulo curto com X, busca em
+   uma linha, lugares em linhas finas, Meus valores como linha
+   discreta e nada de bloco enorme ocupando a tela */
+.sheet.pilot-sheet{padding:8px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet.pilot-sheet>.grab{margin:0 auto 8px}
+.pilot-head-row{display:flex;align-items:center;gap:8px}
+.pilot-head-row h2{flex:1;min-width:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.pilot-x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--soft);color:var(--ink);font-size:16px;font-weight:900;
+  display:flex;align-items:center;justify-content:center}
+.pilot-sub{font-size:13px;color:var(--muted);font-weight:650;margin:3px 0 0;line-height:1.35}
+.pilot-sheet-head{padding-bottom:6px;margin-bottom:8px}
+.pilot-sheet-body h3{font-size:14px;margin:12px 0 6px}
+.pilot-sheet-body h3:first-child{margin-top:2px}
+.pilot-search-row{margin:8px 0 2px;gap:7px}
+.pilot-search-row input{min-height:44px;padding:9px 12px;border-radius:12px}
+.pilot-search-row .btn{min-height:44px;padding:9px 14px;border-radius:12px}
+.pilot-mic{width:46px;border-radius:12px}
+.pilot-place{margin-bottom:6px;gap:6px}
+.pilot-place-main{min-height:44px;padding:6px 11px;font-size:14.5px;border-radius:12px;
+  line-height:1.2;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilot-fav{width:44px;border-radius:12px;font-size:17px}
+.pilot-row-btn{width:100%;display:flex;align-items:center;gap:8px;text-align:left;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:12px;padding:8px 12px;min-height:44px;font-weight:800;
+  font-family:inherit;font-size:14.5px;line-height:1.2;margin-bottom:6px}
+.pilot-row-btn .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilot-row-btn .vals{font-weight:700;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.pilot-row-btn .chev{color:var(--muted);font-size:18px;font-weight:900}
+.pilot-sheet-foot{padding-top:8px;margin-top:8px}
+.pilot-sheet-foot .pilot-row-btn{margin-bottom:0}
+.sheet.pilot-sheet .btn.big{min-height:52px;font-size:16.5px;border-radius:14px;padding:8px 14px}
+.sheet.pilot-sheet .btn{line-height:1.15}
+.sheet.pilot-sheet .btn .pilot-helmet{width:22px;height:22px;vertical-align:0}
+.pilot-foot-row{display:flex;gap:8px;align-items:stretch}
+.pilot-foot-row .btn{height:52px}
+.pilot-foot-row .btn.big{flex:1;width:auto}
+.pilot-foot-row .pilot-back{flex:none;width:104px;min-height:52px;padding:8px 10px}
+.pilot-choice{min-height:50px;padding:9px 12px;font-size:15px;border-radius:13px;margin-bottom:6px}
+.pilot-calc{padding:11px 13px;margin:6px 0;border-radius:15px}
+.pilot-calc .pc-charge{font-size:30px}
+.pilot-seg button{min-height:38px;padding:7px 6px}
+.pilot-calc .pc-actions{margin-top:9px}
+.pilot-calc .pc-actions .btn{min-height:44px;padding:9px 12px}
+.pilot-cfg-grid{gap:8px;margin:8px 0}
+.pilot-cfg-grid input{min-height:44px;padding:9px 12px;font-size:17px}
+.sheet.pilot-sheet .card{padding:11px 13px;margin-bottom:8px;border-radius:14px}
+.sheet.pilot-sheet .okbox,.sheet.pilot-sheet .warnbox{padding:9px 12px;margin-bottom:8px}
 .pilot-calc .pc-values{flex:none;border:1.5px solid rgba(255,255,255,.45);
   background:rgba(255,255,255,.12);color:#fff;border-radius:999px;
   padding:6px 11px;font-weight:900;font-size:12.5px;min-height:34px}
@@ -2413,7 +2462,14 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.30";
+var APP_VERSION="1.8.31";
+/* 1.8.31: voltar ao app sem passar por outra tela. A primeira
+   pintura ja e o perfil/tela salvos (entregador no piloto, loja,
+   cliente, Adm): o boot aplica o estado salvo com o resumo local
+   ANTES de desenhar e o render de carregamento nao troca mais
+   para apresentacao/cliente enquanto a nuvem nao chega. Antes,
+   quem era cliente conhecido e estava como entregador via a
+   tela do cliente piscar ao reabrir. */
 /* 1.8.25: LEVA 4 da revisao geral (fluxos, textos e atualizacao).
    Loja: pedido urgente compacto (resumo e Confirmar sem rolar),
    codigo so no momento certo, Pix invalido barrado, banner sem
@@ -5339,8 +5395,16 @@ function render(force){
     html=viewPilotShare();
   }else if(S.screen==="cliente"&&(S.mode==="boot"||S.loading)){
     html=viewCliente(); /* esqueleto do cliente com "carregando lojas" */
-  }else if(S.mode==="boot"||S.loading){
-    html=viewWelcome(); /* home util na hora; dados chegam depois */
+  }else if((S.mode==="boot"||S.loading)&&
+      !(S.screen==="app"&&me()&&S.authedId===S.meId)&&
+      S.screen!=="admin-login"&&S.screen!=="register"&&
+      !(S.screen==="entrada"&&S.entryRole)&&
+      !(S.screen==="profile-login"&&profileById(S.loginProfileId))){
+    /* 1.8.31: carregando NAO troca de perfil: quem voltou como
+       entregador/loja/Adm continua na tela dele (esqueleto com o
+       resumo local) ate a nuvem chegar; apresentacao so para
+       quem realmente esta nela */
+    html=viewWelcome();
   }else if(S.screen==="admin"){
     html=viewAdmin();
   }else if(S.screen==="admin-login"){
@@ -14896,9 +14960,12 @@ function pilotMoneyInputVal(cents){
 }
 function openPilotSettings(){
   var cfg=pilotCfg();
-  var h="<h2>"+pilotHelmetIcon("sm")+" Meus valores do piloto</h2>"+
-    '<p class="small">Estes valores são <strong>seus</strong>, ficam só neste celular e '+
-    'servem para calcular corrida por fora. Mude quando quiser.</p>'+
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Meus valores</h2>"+
+    '<button type="button" class="pilot-x" data-action="pilot-settings-back" '+
+    'aria-label="Voltar sem salvar">✕</button></div>'+
+    '<p class="pilot-sub">Seus valores, só neste celular, para calcular '+
+    'corrida por fora.</p></div><div class="pilot-sheet-body">'+
     '<div class="pilot-cfg-grid">'+
     '<label>Quanto cobro por km (R$)<input type="text" id="pc-perkm" inputmode="decimal" value="'+
       pilotMoneyInputVal(cfg.perKmCents)+'"></label>'+
@@ -14908,9 +14975,10 @@ function openPilotSettings(){
       pilotMoneyInputVal(cfg.fuelCents)+'"></label>'+
     '<label>Minha moto faz (km por litro)<input type="text" id="pc-kml" inputmode="decimal" value="'+
       String(cfg.kmPerLiter).replace(".",",")+'"></label>'+
-    '</div>'+
-    '<button class="btn green big mb" data-action="pilot-settings-save">Salvar meus valores</button>'+
-    '<button class="btn ghost big" data-action="pilot-settings-back">Voltar</button>';
+    '</div></div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button class="btn ghost pilot-back" data-action="pilot-settings-back">Voltar</button>'+
+    '<button class="btn green big" data-action="pilot-settings-save">Salvar meus valores</button>'+
+    '</div></div>';
   openSheet(h,"pilot-settings",null);
 }
 function pilotSettingsSave(){
@@ -15027,8 +15095,9 @@ function pilotShareBoxHtml(){
       'depois disso, o botão aparece aqui. O trajeto segue normal.</div>';
   if(S._pilotShareOk==null)
     return '<p class="small">🔗 Conferindo o compartilhar ao vivo…</p>';
-  return '<button class="btn amber big mb" data-action="pilot-share-start">'+
-    '🔗 Compartilhar minha localização ao vivo</button>'+
+  return '<button type="button" class="pilot-row-btn" data-action="pilot-share-start">'+
+    '<span class="grow">🔗 Compartilhar minha localização ao vivo</span>'+
+    '<span class="chev">›</span></button>'+
     '<p class="small">Gera um link para a pessoa acompanhar sua motinha. '+
     'Vale só neste trajeto e apaga ao chegar ou cancelar.</p>';
 }
@@ -15195,11 +15264,12 @@ function openPilotSheet(){
   var casa=places.find(function(x){return x.casa});
   var clients=pilotClients();
   var cfg=pilotCfg();
-  var h='<div class="pilot-sheet-head"><h2>'+pilotHelmetIcon("lg")+
-    " Ir para um lugar</h2>"+
-    '<p class="small">Modo piloto particular: guia igual a uma entrega, '+
-    "<strong>sem pedido e sem ninguém vendo</strong>. "+
-    "Antes de sair, a calculadora mostra km, tempo e quanto cobrar.</p>"+
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Ir para um lugar</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
+    '<p class="pilot-sub">Particular, sem pedido e sem ninguém vendo. '+
+    "A calculadora mostra quanto cobrar antes de sair.</p>"+
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
     'autocomplete="off" enterkeyhint="search" aria-label="Buscar destino">'+
@@ -15208,7 +15278,8 @@ function openPilotSheet(){
     '<button class="btn red" data-action="pilot-search">Buscar</button></div>'+
     '<div id="pilot-voice-status" class="small" aria-live="polite"></div></div>'+
     '<div class="pilot-sheet-body"><div id="pilot-results"></div>'+
-    '<button class="btn ghost big mb" data-action="pilot-pin">📍 Marcar no mapa</button>';
+    '<button type="button" class="pilot-row-btn" data-action="pilot-pin">'+
+    '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
   if(clients.length){
     h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
       return '<div class="pilot-place">'+
@@ -15221,8 +15292,10 @@ function openPilotSheet(){
   if(casa){
     h+="<h3>🏠 Casa</h3>"+pilotPlaceRowHtml(casa,places.indexOf(casa));
   }else{
-    h+='<button class="btn ghost big mb" data-action="pilot-home-pin">🏠 Marcar minha casa'+
-      (m.homeBairro?" (bairro "+esc(m.homeBairro)+")":"")+"</button>";
+    h+='<button type="button" class="pilot-row-btn" data-action="pilot-home-pin">'+
+      '<span class="grow">🏠 Marcar minha casa'+
+      (m.homeBairro?" (bairro "+esc(m.homeBairro)+")":"")+
+      '</span><span class="chev">›</span></button>';
   }
   var rest=places.filter(function(x){return !x.casa});
   if(rest.length){
@@ -15230,9 +15303,10 @@ function openPilotSheet(){
       rest.map(function(x){return pilotPlaceRowHtml(x,places.indexOf(x))}).join("");
   }
   h+='</div><div class="pilot-sheet-foot">'+
-    '<button class="btn ghost big" data-action="pilot-settings">⚙️ Meus valores — '+
-    fmtBRL(cfg.perKmCents)+'/km • mínima '+fmtBRL(cfg.minCents)+"</button>"+
-    '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button></div>';
+    '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
+    '<span class="grow">⚙️ Meus valores</span>'+
+    '<span class="vals">'+fmtBRL(cfg.perKmCents)+'/km • mínima '+
+    fmtBRL(cfg.minCents)+'</span><span class="chev">›</span></button></div>';
   openSheet(h,"pilot",null);
   var q=document.getElementById("pilot-q");
   if(q)q.addEventListener("keydown",function(e){
@@ -15440,20 +15514,22 @@ async function pilotSearch(){
     (netFail?" (a internet também falhou agora)":"")+
     ". Tente um destes jeitos, ou marque o ponto na mão:</p>"+
     (semNum&&semNum!==clean
-      ?'<button class="btn ghost big mb" data-action="pilot-search-alt" '+
-       'data-q="'+esc(semNum)+'">🔎 Buscar só “'+esc(semNum)+'”</button>':"")+
-    '<button class="btn amber big mb" data-action="pilot-pin">📍 Marcar no mapa</button>';
+      ?'<button type="button" class="pilot-row-btn" data-action="pilot-search-alt" '+
+       'data-q="'+esc(semNum)+'"><span class="grow">🔎 Buscar só “'+esc(semNum)+
+       '”</span><span class="chev">›</span></button>':"")+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-pin">'+
+    '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
 }
 function openPilotConfirm(dest){
   var m=me();if(!m||!dest)return;
   S._pilotDest=dest;S.pilotChoice="pausar";S._pilotCalc=null;
   var avail=!!m.available;
-  var h='<div class="pilot-sheet-head"><h2>'+pilotHelmetIcon("lg")+
-    " Começar trajeto particular</h2>"+
-    '<p style="font-size:17px;margin:4px 0 0"><strong>📍 '+
-    esc(dest.name||"Destino")+"</strong>"+
-    (dest.addr?'<span class="small" style="display:block">'+
-      esc(dest.addr)+"</span>":"")+"</p></div>"+
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Começar trajeto</h2>"+
+    '<button type="button" class="pilot-x" data-action="pilot-open" '+
+    'aria-label="Voltar para escolher o destino">✕</button></div>'+
+    '<p class="pilot-sub"><strong>📍 '+esc(dest.name||"Destino")+"</strong>"+
+    (dest.addr?" • "+esc(dest.addr):"")+"</p></div>"+
     '<div class="pilot-sheet-body">'+
     '<div id="pilot-calc-box">'+pilotCalcHtml()+"</div>"+
     '<div class="pilot-search-row">'+
@@ -15469,10 +15545,10 @@ function openPilotConfirm(dest){
     (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
     '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
     "o trajeto particular fica guardado e volta depois da entrega.</span></button>"+
-    '</div><div class="pilot-sheet-foot">'+
+    '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button class="btn ghost pilot-back" data-action="pilot-open">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-start">'+
-    pilotHelmetIcon("sm")+" Começar trajeto</button>"+
-    '<button class="btn ghost big" data-action="pilot-open">Voltar</button></div>';
+    pilotHelmetIcon("sm")+" Começar trajeto</button></div></div>";
   openSheet(h,"pilot-confirm",null);
   pilotCalcLoad(dest);
 }
@@ -15536,10 +15612,12 @@ async function pilotFinish(cancelled){
 function openPilotMore(){
   var p=pilotLoad();if(!p)return;
   var dest=pilotDest();
-  var h='<div class="pilot-sheet-head"><h2>'+pilotHelmetIcon("sm")+
-    " Trajeto particular</h2></div>"+
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Trajeto particular</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar e voltar ao mapa">✕</button></div></div>'+
     '<div class="pilot-sheet-body">'+
-    '<div class="card"><p style="font-size:18px;margin:0"><strong>📍 '+
+    '<div class="card"><p style="font-size:16px;margin:0"><strong>📍 '+
     esc(p.name)+"</strong>"+(p.addr?"<br>"+esc(p.addr):"")+
     (p.chargeCents?'<br><span class="small">💰 Cobrar <strong>'+
       fmtBRL(p.chargeCents)+"</strong>"+
@@ -15553,15 +15631,15 @@ function openPilotMore(){
       '<div class="pilot-search-row"><input type="text" id="pilot-share-url" readonly value="'+
       esc(url)+'" aria-label="Link para acompanhar">'+
       '<button class="btn red" data-action="pilot-share-copy">Copiar</button></div>'+
-      '<a class="btn green big mb" target="_blank" rel="noopener" href="https://wa.me/?text='+
-      encodeURIComponent("Acompanhe minha chegada ao vivo: "+url)+'">Mandar no WhatsApp</a>';
+      '<a class="pilot-row-btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://wa.me/?text='+
+      encodeURIComponent("Acompanhe minha chegada ao vivo: "+url)+
+      '"><span class="grow">💬 Mandar no WhatsApp</span><span class="chev">›</span></a>';
   }else{
     h+='<div id="pilot-share-box">'+pilotShareBoxHtml()+"</div>";
   }
   h+=emergencyBox()+"</div>"+
     '<div class="pilot-sheet-foot">'+
-    slideBtn("pilot-cancel","piloto","✕ Cancelar trajeto particular")+
-    '<button class="btn ghost big mt" data-action="close-sheet">Voltar ao mapa</button></div>';
+    slideBtn("pilot-cancel","piloto","✕ Cancelar trajeto particular")+"</div>";
   openSheet(h,"pilot-more",null);
   if(!p.shareToken&&S._pilotShareOk==null)
     pilotShareProbe().then(function(){
@@ -25266,11 +25344,75 @@ async function connectCloud(){
     navBootRestore();
   }
 }
+/* 1.8.31: primeira pintura = onde a pessoa estava. Aplica a tela
+   salva (vv_nav) com o resumo local do perfil ANTES do primeiro
+   desenho, sem validar contra dados que ainda nao chegaram da
+   nuvem (a validacao completa continua no navBootRestore). Assim
+   reabrir/voltar nunca pisca apresentacao nem outro perfil —
+   era o defeito: cliente conhecido + entregador no piloto via a
+   tela do cliente passar antes de pousar no trajeto. */
+function bootEarlyScreen(){
+  injectLocalProfileSummary();
+  var parts=(location.hash||"").replace(/^#\/?/,"").split("/");
+  var route=parts[0];
+  if(route==="acompanhar"){S.screen="pilot-share";
+    S._shareToken=parts[1]||"";return}
+  var saved=lsGet("vv_nav",null);
+  if(saved&&saved.screen&&saved.screen!=="welcome"&&
+     (!route||saved.route===route)){
+    S.entryRole=saved.entryRole||null;
+    if(["inicio","pedidos","financas","suporte","perfil"].indexOf(saved.tab)>=0)
+      S.tab=saved.tab;
+    if(["chamar","pedidosapp","loja","cardapio"].indexOf(saved.storeSub)>=0)
+      S.storeSub=saved.storeSub;
+    S.finSub=saved.finSub==="acerto"?"acerto":"resumo";
+    S.pedidosFilter=saved.pedidosFilter==="todos"?"todos":"ativos";
+    if(saved.adminTab)S.adminTab=saved.adminTab;
+    if(saved.custView)S.custView=saved.custView;
+    S.custStoreId=saved.custStoreId||null;
+    S.custOrderId=saved.custOrderId||null;
+    S.custDeliveryId=saved.custDeliveryId||null;
+    S.loginProfileId=saved.loginProfileId||null;
+    S.registerRole=saved.registerRole==="courier"?"courier":"store";
+    S.editingProfileId=saved.editingProfileId||null;
+    S.courierNav=saved.courierNav!==false;
+    var m=me();
+    if(saved.screen==="app"){
+      if(m&&S.authedId===S.meId)S.screen="app";
+      else if(m){S.entryRole=m.role;S.loginProfileId=m.id;
+        S.screen="profile-login"}
+      else S.screen=S.entryRole?"entrada":"welcome";
+    }else if(saved.screen==="admin"||saved.screen==="admin-login"){
+      S.screen="admin-login"; /* senha do Adm nunca fica salva */
+    }else if(saved.screen==="cliente")S.screen="cliente";
+    else if(saved.screen==="entrada")
+      S.screen=S.entryRole?"entrada":"welcome";
+    else if(saved.screen==="register")S.screen="register";
+    else if(saved.screen==="profile-login")
+      S.screen=profileById(S.loginProfileId)?"profile-login":
+        (S.entryRole?"entrada":"welcome");
+    else S.screen="welcome";
+    return;
+  }
+  if(route==="cliente"||(!route&&knownCustomer())){
+    S.screen="cliente";S.custView="lojas";return;
+  }
+  if(route==="loja"||route==="entregador"){
+    var role=route==="loja"?"store":"courier";var mm=me();
+    S.entryRole=role;
+    if(mm&&mm.role===role&&S.authedId===S.meId)S.screen="app";
+    else if(mm&&mm.role===role){S.loginProfileId=mm.id;
+      S.screen="profile-login"}
+    else S.screen="entrada";
+    return;
+  }
+  if(route==="admin"){S.screen="admin-login";return}
+  S.screen="welcome";
+}
 async function boot(){
-  /* tela util ANTES da nuvem: rota do cliente abre o esqueleto dele,
-     o resto abre a home; splash sai no primeiro desenho */
-  var route=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
-  if(route==="cliente"||(!route&&knownCustomer())){S.screen="cliente";S.custView="lojas"}
+  /* tela util ANTES da nuvem: a tela onde a pessoa estava, ja na
+     primeira pintura; splash sai no primeiro desenho */
+  bootEarlyScreen();
   captureReferralInvite();
   render();
   requestAnimationFrame(function(){hideSplash()});
