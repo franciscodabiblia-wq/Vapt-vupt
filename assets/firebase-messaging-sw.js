@@ -136,7 +136,7 @@ self.addEventListener("fetch", function (event) {
   })());
 });
 
-/* ===== abertura instantanea + atualizacao garantida (v1.8.7) =====
+/* ===== abertura instantanea + atualizacao garantida (v1.8.8) =====
    Abertura: serve a copia guardada no aparelho na hora (nunca espera
    a rede). Em segundo plano baixa o HTML SEM o cache HTTP
    (cache:"no-store") — era ele, com max-age=600 do GitHub Pages,
@@ -145,7 +145,7 @@ self.addEventListener("fetch", function (event) {
    abertura) e as telas abertas recebem aviso para mostrar
    "Nova versao disponivel — tocar para atualizar".
    Midia/CDN/fontes: cache primeiro, revalidando. Banco/login: nunca. */
-var VV_CACHE = "vapt-vupt-v187";
+var VV_CACHE = "vapt-vupt-v188";
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
