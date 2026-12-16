@@ -27,7 +27,27 @@
 <meta name="twitter:image" content="https://vapt-vupt-imagem.franciscodabiblia.workers.dev/og-vapt-vupt.png?v=173" />
 <meta name="twitter:image:alt" content="Logo do Vapt-vupt e o slogan: O delivery do seu bairro" />
 <meta name="color-scheme" content="light dark" />
-<script>(function(){try{var t=localStorage.getItem("vv_theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+<script>(function(){try{var t=localStorage.getItem("vv_theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}
+  /* 1.8.45 abertura fria: quem ja tem perfil/trajeto/tela salva
+     neste aparelho NAO ve a apresentacao estatica que fica embaixo
+     da logo enquanto o script grande carrega. A classe esconde o
+     #app ate a primeira tela de verdade ser desenhada (boot).
+     Apresentacao so para primeiro uso ou troca de perfil, que
+     grava vv_nav=welcome de proposito. */
+  try{
+    var route=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
+    var nav=null;try{nav=JSON.parse(localStorage.getItem("vv_nav")||"null")}catch(e){}
+    var cust=null;try{cust=JSON.parse(localStorage.getItem("vv_customer")||"null")}catch(e){}
+    var saved=false;
+    if(["cliente","loja","entregador","admin","acompanhar"].indexOf(route)>=0)saved=true;
+    else if(nav&&nav.screen&&nav.screen!=="welcome")saved=true;
+    else if(!nav&&(localStorage.getItem("vv_me")||localStorage.getItem("vv_me_profile")||
+      localStorage.getItem("vv_known_customer")||
+      (cust&&(cust.appCustomerId||cust.name||cust.phone||cust.address))))saved=true;
+    if(saved)document.documentElement.classList.add("vv-boot-saved");
+    window.__vvBootSaved=saved;
+  }catch(e){}
+})();</script>
 <meta name="theme-color" content="#FC0D1A" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -246,10 +266,16 @@ td.r,th.r{text-align:right}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:24px;text-align:center;transition:opacity .3s ease;user-select:none;-webkit-user-select:none;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  /* 1.8.33: a logo sai sozinha em ~1,2s pela animacao (compositor),
-     mesmo se o script grande ou a rede demorarem — nunca logo
-     estatica esperando; a tela do perfil ja esta atras dela */
-  animation:splashOut .28s ease 1.18s forwards}
+  /* 1.8.45: a animacao comeca quando a logo e pintada (.play,
+     posto pelo script da abertura), nao durante o download — era
+     a logo parada por segundos com a animacao ja gasta. Quem tem
+     destino salvo fica na logo ate a tela dele estar desenhada:
+     a apresentacao estatica nunca aparece no caminho. */
+}
+#splash.play{animation:splashOut .28s ease 1.18s forwards}
+html.vv-boot-saved #splash.play{animation-delay:7s}
+html.vv-boot-saved:not(.vv-boot-ready) #app{visibility:hidden}
+#splash:not(.play) *{animation:none!important}
 @keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 html[data-theme="dark"] #splash{background:#171310;color:#FFF7E8}
 #splash .splash-logo{position:relative;width:min(46vw,190px);aspect-ratio:512/462;
@@ -2649,18 +2675,22 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
 <div id="toast-root"></div>
 <audio id="bibi-audio" preload="none" loop></audio>
 
-<script>/* abertura (1.7.1): animacao roda enquanto o app carrega e sai
-   direto para a tela do app. Tela pronta antes da hora: espera so o
-   minimo elegante (~1,2s; ~0,5s com reduzir movimento). Toque pula.
-   Teto de 2,4s: nunca fica preso na logo, mesmo sem rede. */
+<script>/* abertura (1.7.1/1.8.45): animacao aprovada de ~1,2s comeca
+   quando a logo e pintada e sai direto para a tela onde a pessoa
+   estava. Com destino salvo, a logo segura ate o boot desenhar
+   essa tela (teto de 7s so para nunca prender); sem destino
+   salvo (primeiro uso/troca de perfil), teto curto de 1,5s.
+   Toque pula — mas nunca revela a apresentacao de quem ja entrou. */
 (function(){
   var sp=document.getElementById("splash");if(!sp)return;
+  var saved=!!window.__vvBootSaved;
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=reduced?450:1150,MAX=1500;
+  var MIN=reduced?450:1150,MAX=saved?7000:1500;
   function hideNow(){
     if(gone)return;gone=true;
+    document.documentElement.classList.add("vv-boot-ready");
     sp.classList.add("hide");
     setTimeout(function(){sp.style.display="none"},320);
   }
@@ -2668,8 +2698,15 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
     var wait=Math.max(0,MIN-(performance.now()-t0));
     setTimeout(hideNow,wait);
   };
-  sp.addEventListener("pointerdown",hideNow);
-  setTimeout(hideNow,MAX);
+  sp.addEventListener("pointerdown",function(){
+    if(saved&&!window.__vvBootReady)return;
+    hideNow();
+  });
+  requestAnimationFrame(function(){
+    t0=performance.now();
+    sp.classList.add("play");
+    setTimeout(hideNow,MAX);
+  });
 })();
 </script>
 <noscript><style>#splash{display:none}</style></noscript>
@@ -2700,7 +2737,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.44";
+var APP_VERSION="1.8.45";
 /* 1.8.38: print 11:12 + pedido do dono (menos poluido).
    Atalhos afastados da gaveta, icone de calculadora desenhado
    (o emoji parecia calendario) e botao olho que fecha todos os
@@ -25658,6 +25695,10 @@ function navApplySnapshot(snap){
     }
     if(["lojas","pesquisa","pedidos","perfil","loja","checkout","acompanhar",
         "encomenda","encomenda-acompanhar"].indexOf(S.custView)<0)S.custView="lojas";
+  }else if(screen==="piloto"){
+    /* 1.8.45: piloto sem cadastro reabre no trajeto, nao na
+       apresentacao */
+    S._pilotGuest=true;S.screen="piloto";
   }else if(screen==="entrada"){
     S.screen=S.entryRole?"entrada":"welcome";
   }else if(screen==="register"){
@@ -26225,6 +26266,32 @@ function navBootRestore(){
     return;
   }
   if(!route){
+    if(saved&&saved.screen==="welcome"){
+      /* troca de perfil / voltou para a apresentacao de proposito:
+         ela e a tela, mesmo com cliente conhecido no aparelho */
+      S.screen="welcome";S.entryRole=null;
+      NAV.pendingSheet=null;NAV.pendingPin=null;
+      navSeedHistory(navSnapshot());
+      render();scrollMainTop();
+      return;
+    }
+    var mm=me();
+    if(mm&&S.authedId===S.meId){
+      /* 1.8.45: perfil salvo neste aparelho, mesmo sem tela salva,
+         abre direto dentro dele (entregador/loja), sem apresentacao */
+      S.screen="app";S.tab="inicio";S.entryRole=mm.role;
+      NAV.pendingSheet=null;NAV.pendingPin=null;
+      navSeedHistory(navSnapshot());
+      render();scrollMainTop();
+      return;
+    }
+    if(mm){
+      S.entryRole=mm.role;S.loginProfileId=mm.id;S.screen="profile-login";
+      NAV.pendingSheet=null;NAV.pendingPin=null;
+      navSeedHistory(navSnapshot());
+      render();scrollMainTop();
+      return;
+    }
     if(knownCustomer()){
       /* quem ja usou como cliente cai direto na home do cliente;
          a apresentacao fica embaixo no voltar (trocar de perfil) */
@@ -26326,6 +26393,10 @@ function bootEarlyScreen(){
   if(route==="acompanhar"){S.screen="pilot-share";
     S._shareToken=parts[1]||"";return}
   var saved=lsGet("vv_nav",null);
+  if(!route&&saved&&saved.screen==="welcome"){
+    /* apresentacao de proposito (primeiro uso/troca de perfil) */
+    S.screen="welcome";S.entryRole=null;return;
+  }
   if(saved&&saved.screen&&saved.screen!=="welcome"&&
      (!route||saved.route===route)){
     S.entryRole=saved.entryRole||null;
@@ -26352,7 +26423,8 @@ function bootEarlyScreen(){
       else S.screen=S.entryRole?"entrada":"welcome";
     }else if(saved.screen==="admin"||saved.screen==="admin-login"){
       S.screen="admin-login"; /* senha do Adm nunca fica salva */
-    }else if(saved.screen==="cliente")S.screen="cliente";
+    }else if(saved.screen==="piloto"){S._pilotGuest=true;S.screen="piloto"}
+    else if(saved.screen==="cliente")S.screen="cliente";
     else if(saved.screen==="entrada")
       S.screen=S.entryRole?"entrada":"welcome";
     else if(saved.screen==="register")S.screen="register";
@@ -26361,6 +26433,14 @@ function bootEarlyScreen(){
         (S.entryRole?"entrada":"welcome");
     else S.screen="welcome";
     return;
+  }
+  if(!route){
+    /* 1.8.45: perfil salvo sem tela salva abre direto nele */
+    var m0=me();
+    if(m0&&S.authedId===S.meId){S.screen="app";S.tab="inicio";
+      S.entryRole=m0.role;return}
+    if(m0){S.entryRole=m0.role;S.loginProfileId=m0.id;
+      S.screen="profile-login";return}
   }
   if(route==="cliente"||(!route&&knownCustomer())){
     S.screen="cliente";S.custView="lojas";return;
@@ -26383,6 +26463,10 @@ async function boot(){
   bootEarlyScreen();
   captureReferralInvite();
   render();
+  /* 1.8.45: a tela de verdade ja esta desenhada atras da logo;
+     so agora ela pode sair (e o #app salvo, aparecer) */
+  window.__vvBootReady=true;
+  document.documentElement.classList.add("vv-boot-ready");
   requestAnimationFrame(function(){hideSplash()});
   startAppUpdateWatch();
   registerServiceWorkerEarly();
