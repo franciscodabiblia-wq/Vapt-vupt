@@ -2184,6 +2184,15 @@ body.tela-seguinte main.co-main .cart-item-controls{margin-top:4px;gap:8px}
 body.tela-seguinte main.co-main .kv{padding:4px 0}
 body.tela-seguinte main.co-main .hint{margin-top:4px}
 body.tela-seguinte .pix-steps-t{font-size:16.5px}
+
+/* 1.8.18 limpeza de botoes: discreto, dois blocos, como-funciona */
+.quick-row.dois{grid-template-columns:1fr 1fr}
+.quick-row.dois .quick-tile{min-height:64px}
+.como-link{border:0;background:none;color:var(--muted);font:inherit;
+  font-size:13px;font-weight:800;padding:8px 2px;min-height:40px;cursor:pointer}
+.como-link:active{opacity:.6}
+.cart-clear-row .cart-remove{font-size:12.5px;color:var(--muted)}
+.cust-avatar-btn.sem-toque{cursor:default}
 </style>
 </head>
 <body>
@@ -2277,7 +2286,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.17";
+var APP_VERSION="1.8.18";
 /* endereço público do app do cliente: é este link que vai nos convites,
    no banner compartilhável e no botão compartilhar (cliente chama cliente) */
 var CLIENT_APP_URL="https://franciscodabiblia-wq.github.io/Vapt-vupt/cliente/";
@@ -5352,8 +5361,8 @@ function custAddrPillHtml(){
 }
 function custTopbar(){
   return '<div class="topbar cust-top"><img src="'+LOGO+'" alt="">'+
-    '<button type="button" class="cust-avatar-btn" data-action="cust-open-profile" '+
-      'aria-label="Minha conta">'+custAvatarHtml("","cust-avatar-ini")+"</button>"+
+    '<span class="cust-avatar-btn sem-toque" aria-hidden="true">'+
+      custAvatarHtml("","cust-avatar-ini")+"</span>"+
     '<div class="grow"><div class="t">'+esc(custGreeting())+'</div>'+
     '<div class="s">Lojas de Imperatriz-MA</div></div>'+
     '<button class="theme-btn" data-action="toggle-theme" '+
@@ -6670,7 +6679,8 @@ function viewApp(){
   h+="</main>";
   /* mesmo menu inferior do cliente: pilula escura, centro amarelo
      elevado = acao principal do perfil. Suporte mora dentro de Conta. */
-  var tabs=[["inicio","inicio","Início"],["pedidos","pedidos","Pedidos"],
+  var tabs=[["inicio","inicio","Início"],
+            ["pedidos","pedidos",m.role==="store"?"Entregas":"Pedidos"],
             ["financas","financas","Finanças"],["perfil","perfil","Conta"]];
   function tabBtn(t){
     var b=tabBadge(t[0]);
@@ -7241,7 +7251,7 @@ function viewStoreHome(){
   /* sub-telas (pedidos do app, minha loja, cardápio): cabeçalho fino
      com voltar, sem fileira de abas gigante no topo */
   if(S.storeSub!=="chamar"){
-    var titles={pedidosapp:"Pedidos do app",loja:"Minha loja",cardapio:"Cardápio"};
+    var titles={pedidosapp:"Pedidos dos clientes",loja:"Minha loja",cardapio:"Cardápio"};
     var h='<div class="sub-head"><button type="button" class="sub-back" '+
       'data-action="store-sub" data-sub="chamar">‹ Início</button>'+
       '<span class="sh-t">'+esc(titles[S.storeSub]||"")+"</span></div>";
@@ -7252,21 +7262,13 @@ function viewStoreHome(){
   /* 1.7.9: sem faixa verde duplicada - o interruptor Aberta/Fechada
      do topo ja diz tudo. Formulario Nova entrega mora em folha. */
   var h="";
-  /* chamada manual sempre fácil de achar, tamanho normal */
-  h+='<button type="button" class="call-cta" data-action="open-manual-call" '+
-     'aria-label="Chamar entregador para pedido de fora do app">'+
-     '<span class="c-ic" aria-hidden="true">'+appIcon("moto")+"</span>"+
-     '<span class="grow"><span class="c-t">Chamar entregador</span>'+
-     '<span class="c-s">Pedido de fora do app — WhatsApp, telefone ou balcão</span></span>'+
-     '<span class="c-arrow" aria-hidden="true">›</span></button>';
-  h+='<div class="quick-row">'+
+  /* 1.8.18: chamar mora no botao central Chamar do menu */
+  h+='<div class="quick-row dois">'+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
-       '<span class="q-ic">'+appIcon("pedidos")+"</span>Pedidos do app"+
+       '<span class="q-ic">'+appIcon("pedidos")+"</span>Pedidos dos clientes"+
        (pend?'<span class="nb">'+pend+"</span>":"")+"</button>"+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="cardapio">'+
        '<span class="q-ic">'+appIcon("cardapio")+"</span>Cardápio</button>"+
-     '<button type="button" class="quick-tile" data-action="store-sub" data-sub="loja">'+
-       '<span class="q-ic">'+appIcon("loja")+"</span>Minha loja</button>"+
      "</div>";
   if(pend){
     var pendPay=myStoreOrders().filter(orderAwaitingPayment).length;
@@ -7291,11 +7293,9 @@ function viewStoreHome(){
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(courierLive);
   h+='<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
-     fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+"/km</p>";
-  if(active.length){
-    h+="<h2>Entregas de hoje em andamento</h2>"+
-      active.map(function(d){return deliveryCard(d,{compact:true})}).join("");
-  }
+     fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+"/km"+
+     (active.length?" • "+active.length+" entrega(s) em andamento (aba Entregas)":"")+"</p>";
+  /* 1.8.18: lista de entregas mora na aba Entregas */
   return h;
 }
 /* 1.7.9: avisos em linha na home da loja; a explicacao completa
@@ -9938,7 +9938,7 @@ function cartNote(pid){return (S.cart.notes&&S.cart.notes[pid])||""}
    confirmação, onde o carrinho já está na tela) */
 function custCartBarHtml(){
   if(cartCount()===0||!S.cart.storeId)return "";
-  if(["lojas","pesquisa","pedidos","perfil","loja"].indexOf(S.custView)<0)return "";
+  if(["lojas","loja"].indexOf(S.custView)<0)return ""; /* 1.8.18: barra so na home e na loja */
   var store=profileById(S.cart.storeId);
   if(!store)return "";
   if(!storeOpen(store))
@@ -9958,7 +9958,9 @@ function custCartBarHtml(){
     "</div></div>";
 }
 function custMainClass(){
-  return cartCount()>0&&S.cart.storeId?"no-nav cust-main with-cart-bar":"no-nav cust-main";
+  var comBarra=cartCount()>0&&S.cart.storeId&&
+    ["lojas","loja"].indexOf(S.custView)>=0;
+  return comBarra?"no-nav cust-main with-cart-bar":"no-nav cust-main";
 }
 function cartSubtotalCents(){
   return cartLines().reduce(function(s,l){return s+l.product.priceCents*l.qty},0);
@@ -10924,14 +10926,7 @@ function viewCustPerfil(){
   var myEncN=myEncomendaIds().map(deliveryById).filter(Boolean);
   var hasActive=myOrdN.some(function(o){return orderStatusInfo(o).step>=0&&orderStatusInfo(o).step<3})||
     myEncN.some(function(d){return isActive(d)});
-  h+='<button type="button" class="ch-again" data-action="cust-my-orders" '+
-     'aria-label="Meus pedidos e encomendas">'+
-     '<span class="ag-ic" aria-hidden="true">'+appIcon("pedidos")+'</span>'+
-     '<span class="grow"><span class="ag-t">Meus pedidos e encomendas'+
-     (myOrdN.length+myEncN.length?" ("+(myOrdN.length+myEncN.length)+")":"")+"</span>"+
-     '<span class="ag-s">'+(hasActive?"Você tem pedido em andamento — toque para acompanhar"
-       :"Acompanhe seus pedidos e encomendas por aqui")+"</span></span>"+
-     '<span class="sc-chev" aria-hidden="true">›</span></button>';
+  /* 1.8.18: pedidos moram no menu de baixo */
   if(ac){
     var cuponsConta=validCouponsOf(ac);
     var aguardandoConta=referralEntriesFor(ac)
@@ -10974,14 +10969,13 @@ function viewCustPerfil(){
         "Nome e WhatsApp — ganhe seu código de indicação");
     h+=contaRow("login","🔒","Já tenho cadastro",
         "Entrar com WhatsApp e senha, ou código do administrador");
-    if(cust.name||custSavedAddress().address)
-      h+=contaRow("dados",appIcon("pin"),"Meus dados",
-          [cust.name,custSavedAddress().address].filter(Boolean).join(" • "));
+    /* 1.8.18: sem cadastro, Meus dados duplicava o Fazer cadastro */
   }
   h+=contaRow("foto","📷","Foto","Opcional, só neste aparelho");
   h+=contaRow("como","🎁","Como funciona a indicação","Amigo comprou: você ganha cupom (vale 7 dias)");
-  h+=contaRow("instalar",appIcon("instalar"),"Instalar o app",
-      isStandaloneApp()?"Já abre pelo ícone na tela inicial":"Abrir direto da tela inicial");
+  if(!isStandaloneApp())
+    h+=contaRow("instalar",appIcon("instalar"),"Instalar o app",
+        "Abrir direto da tela inicial");
   h+='<div class="btn-row mt">'+
      '<button type="button" class="btn ghost" data-action="go-entrada" data-role="store">Sou loja</button>'+
      '<button type="button" class="btn ghost" data-action="go-entrada" data-role="courier">Sou entregador</button>'+
@@ -11105,7 +11099,13 @@ function viewCustLojas(){
        '<p class="muted">Nenhuma loja cadastrada ainda. Volte em breve!</p></div>';
   h+=list.map(custStoreCardHtml).join("");
   var soonVisible=comingSoonVisible();
-  if(soonVisible.length){
+  /* 1.8.18: banners da home aparecem no primeiro dia e recolhem;
+     indicacao mora na Conta, em breve mora nos pinos do mapa */
+  var bannerDia=new Date().toDateString();
+  var bannerVisto=lsGet("vv_home_banners_dia","");
+  if(!bannerVisto)lsSet("vv_home_banners_dia",bannerDia);
+  var mostrarBanners=!bannerVisto||bannerVisto===bannerDia;
+  if(soonVisible.length&&mostrarBanners){
     h+='<button type="button" class="linha-row" data-action="cust-soon-list" '+
        'aria-label="'+soonVisible.length+' lojas em breve no bairro — ver a lista">'+
        '<span class="linha-ic" aria-hidden="true">🕐</span>'+
@@ -11114,7 +11114,7 @@ function viewCustLojas(){
        '<span class="linha-s">Estamos convidando — toque para ver quais são</span></span>'+
        '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }
-  h+=shareLineHtml();
+  if(mostrarBanners)h+=shareLineHtml();
   /* 1.7.9: Instalar saiu da home - mora na Conta */
   h+='<button class="btn ghost ch-compact-btn" data-action="back-welcome">Voltar</button>';
   h+='<p class="cust-version">Vapt-vupt • versão '+APP_VERSION+"</p>";
@@ -11367,13 +11367,7 @@ function viewCustCheckout(){
     h+='<div class="okbox">🎁 <strong>Entrega grátis</strong>'+
        (acCk.referredByName?" — indicação de "+esc(acCk.referredByName):"")+
        ': entrega <strong>R$ 0,00</strong>, você paga só os produtos.</div>';
-  else if(!acCk)
-    h+='<button type="button" class="linha-row warn" data-action="cust-ref-line" '+
-       'aria-label="Tem código de um amigo? Abrir explicação">'+
-       '<span class="linha-ic" aria-hidden="true">🎁</span>'+
-       '<span class="grow"><span class="linha-t">Tem código de um amigo?</span>'+
-       '<span class="linha-s">Cadastre-se com o código: na sua 1ª compra ele ganha um cupom — e você ganha o seu código para indicar</span></span>'+
-       '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  /* 1.8.18: indicacao saiu do confirmar (mora na Conta e na home) */
   if(!storeOpen(store))
     h+='<div class="warnbox">🔴 <strong>'+esc(store.name)+' fechou no momento.</strong> '+
        'Seu carrinho fica guardado aqui: quando a loja abrir, você confirma o pedido sem montar de novo.</div>';
@@ -11401,7 +11395,6 @@ function viewCustCheckout(){
         :'<button type="button" class="cart-note-open" data-action="cart-note-open" '+
          'data-id="'+l.product.id+'">+ observação</button>')+"</div>";
   }).join("")+
-    '<button type="button" class="btn amber mt" data-action="cust-back-loja">➕ Adicionar mais itens</button>'+
     '<div class="cart-clear-row"><button type="button" class="cart-remove" data-action="cart-clear">Limpar carrinho</button></div></div>';
   var coProofReady=!!store.pixKey&&storeOpen(store); /* comprovante opcional (1.8.8) */
   if(S._pixCopiedStoreId===store.id&&store.pixKey)
@@ -12152,7 +12145,6 @@ function viewCustPedidos(){
   var encs=myEncomendaIds().map(deliveryById).filter(Boolean)
     .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
   var h='<main class="'+custMainClass()+'">';
-  h+=custBackBtn("cust-back-lojas","Voltar às lojas");
   h+="<h1>Meus pedidos e encomendas</h1>";
   if(!orders.length&&!encs.length)
     h+='<div class="card center"><p class="muted">Nenhum pedido ou encomenda neste aparelho ainda.</p></div>';
@@ -14651,7 +14643,7 @@ function viewStage(d){
           '<div class="warnbox">Preparo estimado: '+(d.prepMinutes||0)+" min. A loja avisa quando ficar pronto.</div>"))+
        (d.hurryAt?'<div class="err">⚡ A loja pediu pressa!</div>':"")+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir no Google Maps</a>'+
+       '<div class="btn-row mt">'+
        (d.storeWhatsapp?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.storeWhatsapp,enc
           ?"Olá, "+(d.senderName||"")+"! Sou o entregador da sua encomenda #"+d.orderNumber+" no Vapt-vupt, estou a caminho da coleta."
           :"Olá! Sou o entregador do pedido #"+d.orderNumber+", estou a caminho.")+'">'+
@@ -14688,7 +14680,7 @@ function viewStage(d){
          :(!enc?'<div class="okbox mt">✅ Nada a cobrar em espécie do cliente'+
             (d.source==="cliente"?" — pagamento Pix confirmado pela loja.":" — Pix / já pago.")+"</div>":""))+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,custPoint])+'">🧭 Abrir no Google Maps</a>'+
+       '<div class="btn-row mt">'+
        (d.customerPhone?'<a class="btn green" target="_blank" rel="noopener" href="'+waLink(d.customerPhone,enc
           ?"Olá, "+d.customerName+"! Sou o entregador do Vapt-vupt, estou a caminho com sua encomenda ("+(d.items||"encomenda")+")."
           :"Olá, "+d.customerName+"! Sou o entregador da "+d.storeName+", estou a caminho com seu pedido.")+'">'+
@@ -14717,7 +14709,7 @@ function viewStage(d){
        '<p style="font-size:19px"><strong>'+esc(enc?(d.senderName||d.storeName):d.storeName)+"</strong><br>"+esc(d.storeAddress||"")+"</p>"+
        '<div class="okbox">Ida e volta pagas: você recebe '+fmtBRL(deliveryTotalCents(d))+" por esta corrida.</div>"+
        countdownHtml(d)+
-       '<div class="btn-row mt"><a class="btn dark" target="_blank" rel="noopener" href="'+mapsDirUrl([myPoint,storePoint])+'">🧭 Abrir no Google Maps</a></div></div>';
+       '<div class="btn-row mt"></div></div>';
     if(d.returnedArrivedAt){
       h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Código para falar '+(enc?"para quem enviou":"na loja")+"</div>"+
          '<div class="code-big">'+esc(d.pickupCode)+"</div>"+
@@ -14744,6 +14736,7 @@ function viewStage(d){
       '<span class="linha-s">'+p[1]+"</span></span></div>";
   }).join("");
   h+='<div class="btn-row"><button class="btn ghost" data-action="open-delivery" data-id="'+d.id+'">'+(enc?"Detalhes da encomenda":"Detalhes do pedido")+"</button>"+
+     '<button class="btn ghost" data-action="courier-nav-more" data-id="'+d.id+'">••• Mais</button>'+
      (d.status==="aceita"?'<button class="btn ghost" data-action="release-delivery" data-id="'+d.id+'">Desistir da corrida</button>':"")+"</div>";
   return h;
 }
@@ -15217,12 +15210,10 @@ async function updateCustStoreFee(){
 function viewPedidos(){
   var m=me();
   var all=myDeliveries();
-  var list=S.pedidosFilter==="ativos"?all.filter(isActive):
-           S.pedidosFilter==="hoje"?all.filter(function(d){return sameDay(d.createdAt,now())}):
-           all;
-  var h="<h1>Pedidos</h1>"+
+  var list=S.pedidosFilter==="ativos"?all.filter(isActive):all;
+  var h="<h1>"+(m.role==="store"?"Entregas":"Pedidos")+"</h1>"+
     '<div class="seg"><button class="'+(S.pedidosFilter==="ativos"?"on":"")+'" data-action="pedidos-filter" data-f="ativos">Em andamento</button>'+
-    '<button class="'+(S.pedidosFilter==="hoje"?"on":"")+'" data-action="pedidos-filter" data-f="hoje">Hoje</button>'+
+
     '<button class="'+(S.pedidosFilter==="todos"?"on":"")+'" data-action="pedidos-filter" data-f="todos">Histórico</button></div>';
   if(m.role==="courier"){
     var board=boardDeliveries();
@@ -15845,63 +15836,6 @@ function viewCourierFinance(){
        '<span class="linha-chev" aria-hidden="true">›</span></button>';
   return h;
 }
-/* 1.8.1: "como recebo" com as etapas do acerto (mesmos numeros) */
-function openGanhosComo(){
-  var m=me();if(!m)return;
-  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
-  var stages={pendente:0,aguardando:0,liberado:0,direto:0,enc:0};
-  done.filter(function(d){return !d.paid}).forEach(function(d){
-    if(isEncomenda(d)){stages.enc+=deliveryTotalCents(d);return}
-    if(d.directPaidAt||d.cashFeeReceivedAt){stages.liberado+=platformPaidCentsOf(d);return}
-    stages[courierStageOf(d)]+=deliveryTotalCents(d);
-  });
-  var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
-  var cashDeduction=cashDeductionPendingForCourier(m.id);
-  openSheet("<h2>💰 Como recebo</h2>"+
-    '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix. '+
-    'Solicitar pagamento registra o pedido para a plataforma.</p>'+
-    '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
-    '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
-    '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
-    '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
-    (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
-    (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
-    (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
-    '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
-    '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
-    '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
-    (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> na Conta para a plataforma pagar você.</div>':"")+
-    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
-    "ganhos-como");
-}
-function openCourierPayoutSheet(id){
-  var x=S.settlements.find(function(y){return y.id===id});
-  if(!x)return;
-  openSheet("<h2>✅ Pagamento da plataforma</h2>"+
-    '<div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
-    '</strong><span class="chip green">Pago ✓</span></div>'+
-    '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
-    fmtDate(x.paidAt||x.createdAt)+
-    (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
-      " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
-    proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+
-    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
-    "courier-payout",id);
-  afterRender();
-}
-function openWithdrawSheet(id){
-  var w=S.withdrawals.find(function(y){return y.id===id});
-  if(!w)return;
-  var overdue=w.status==="pendente"&&now()>w.dueAt;
-  openSheet("<h2>⏳ Pagamento solicitado</h2>"+
-    '<div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
-    '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
-    (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
-    '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
-    (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div>"+
-    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
-    "withdraw",id);
-}
 function viewStoreFinance(){
   var m=me();
   var cycle=billingCycleFor(m);
@@ -16008,17 +15942,69 @@ function viewStoreFinance(){
         '<span class="linha-val">'+fmtBRL(w.amountCents)+"</span></div>";
     }).join("");
   }
-  h+="<h2>Entregas concluídas</h2>";
-  if(!done.length)h+='<p class="muted">Nenhuma entrega concluída ainda.</p>';
-  h+=done.slice(0,5).map(function(d){return deliveryCard(d)}).join("");
-  if(done.length>5)
-    h+='<button type="button" class="linha-row" data-action="ver-entregas">'+
-       '<span class="linha-ic" aria-hidden="true">🛵</span>'+
-       '<span class="grow"><span class="linha-t">Ver todas as entregas</span>'+
-       '<span class="linha-s">'+done.length+' concluída(s) no histórico</span></span>'+
-       '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  /* 1.8.18: entregas concluidas moram em Entregas > Historico */
+  h+='<button type="button" class="como-link" data-action="financas-como">? Como funciona o dinheiro</button>';
   return h;
 }
+function openGanhosComo(){
+  var m=me();if(!m)return;
+  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
+  var stages={pendente:0,aguardando:0,liberado:0,direto:0,enc:0};
+  done.filter(function(d){return !d.paid}).forEach(function(d){
+    if(isEncomenda(d)){stages.enc+=deliveryTotalCents(d);return}
+    if(d.directPaidAt||d.cashFeeReceivedAt){stages.liberado+=platformPaidCentsOf(d);return}
+    stages[courierStageOf(d)]+=deliveryTotalCents(d);
+  });
+  var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
+  var cashDeduction=cashDeductionPendingForCourier(m.id);
+  openSheet("<h2>💰 Como recebo</h2>"+
+    '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix. '+
+    'Solicitar pagamento registra o pedido para a plataforma.</p>'+
+    '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
+    '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
+    '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
+    '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
+    (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
+    (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
+    (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
+    '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
+    '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
+    '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
+    (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> na Conta para a plataforma pagar você.</div>':"")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "ganhos-como");
+}
+
+function openWithdrawSheet(id){
+  var w=S.withdrawals.find(function(y){return y.id===id});
+  if(!w)return;
+  var overdue=w.status==="pendente"&&now()>w.dueAt;
+  openSheet("<h2>⏳ Pagamento solicitado</h2>"+
+    '<div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
+    '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
+    (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
+    '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
+    (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "withdraw",id);
+}
+
+function openCourierPayoutSheet(id){
+  var x=S.settlements.find(function(y){return y.id===id});
+  if(!x)return;
+  openSheet("<h2>✅ Pagamento da plataforma</h2>"+
+    '<div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
+    '</strong><span class="chip green">Pago ✓</span></div>'+
+    '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
+    fmtDate(x.paidAt||x.createdAt)+
+    (x.cashDeductionCents?"<br>Taxas "+fmtBRL(x.grossCents||x.totalCents)+
+      " − desconto em espécie "+fmtBRL(x.cashDeductionCents)+" = "+fmtBRL(x.totalCents):"")+"</div>"+
+    proofHtml(x.proofData,x.proofName,"comprovante do pagamento")+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "courier-payout",id);
+  afterRender();
+}
+
 /* 1.8.1: folhas das Financas da loja (mesmos valores e botoes) */
 function openFinancasComo(){
   openSheet("<h2>💰 Como funciona o dinheiro</h2>"+
@@ -16314,6 +16300,11 @@ function viewPerfil(){
     '<span class="small">Falar com o Vapt-vupt e perguntas rápidas</span></span>'+
     '<span class="sc-chev" aria-hidden="true">›</span></button>';
   if(m.role==="store"){
+    h+='<button type="button" class="linha-row" data-action="minha-loja">'+
+       '<span class="linha-ic" aria-hidden="true">🏪</span>'+
+       '<span class="grow"><span class="linha-t">Minha loja</span>'+
+       '<span class="linha-s">Aberta/fechada, pino no mapa e distância por bairro</span></span>'+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
     h+=editLine("🏪","Dados da loja",
         esc([m.address,m.bairro].filter(Boolean).join(" - ")||"endereço não informado")+
         " • responsável: "+esc(m.ownerName||"—"),"f-address");
@@ -16357,10 +16348,10 @@ function viewPerfil(){
     h+='<div class="linha-row"><span class="linha-ic" aria-hidden="true">🔊</span>'+
        '<span class="grow"><span class="linha-t">Voz anunciando a corrida</span>'+
        '<span class="linha-s">Depois de 5 segundos de toque, lê a corrida</span></span>'+
-       '<button type="button" class="btn ghost small-btn linha-edit" data-action="test-voice">Testar</button>'+
+       '<button type="button" class="btn ghost small-btn linha-edit" data-action="test-voice">Testar a voz</button>'+
        '<label class="switch"><input type="checkbox" id="voice-toggle" aria-label="Voz anunciando a corrida"'+(S.voiceOn?" checked":"")+'><span class="tr"></span></label></div>';
   }
-  h+=pushLineHtml();
+  /* 1.8.18: avisos moram no Inicio; na Conta duplicava */
   h+='<button type="button" class="linha-row" data-action="open-change-pass" data-kind="perfil">'+
      '<span class="linha-ic" aria-hidden="true">🔒</span>'+
      '<span class="grow"><span class="linha-t">Senha do perfil</span>'+
@@ -16381,7 +16372,8 @@ var ADMIN_SECTIONS=[
   ["cadastros","Cadastros","lista"],["cardapios","Cardápios","cardapio"],
   ["indicacoes","Indicações","presente"],["avisos","Bônus e avisos","megafone"],
   ["taxas","Taxas","dinheiro"],["entregas","Entregas","moto"],
-  ["cobranca","Cobrança","financas"],["suporte","Suporte","suporte"]];
+  ["cobranca","Cobrança","financas"],["suporte","Suporte","suporte"],
+  ["configuracao","Configuração","grade"]];
 function adminSectionLabel(tab){
   var f=ADMIN_SECTIONS.find(function(t){return t[0]===tab});
   return f?f[1]:"Painel";
@@ -16443,7 +16435,9 @@ function admSheetHtml(){
     '<div class="pass-row" style="margin-top:12px"><div class="grow">'+
     '<strong>🔒 Senha do Adm</strong></div>'+
     '<button type="button" class="pass-btn" data-action="open-change-pass" '+
-    'data-kind="admin">Trocar senha</button></div></div>';
+    'data-kind="admin">Trocar senha</button>'+
+    '<button type="button" class="pass-btn" data-action="admin-logout">Sair</button>'+
+    "</div></div>";
 }
 function viewAdmin(){
   if(!S.adminAuthed){S.screen="admin-login";return viewAdminLogin()}
@@ -16464,12 +16458,8 @@ function viewAdmin(){
   else if(S.adminTab==="entregas")h+=viewAdminEntregas();
   else if(S.adminTab==="cobranca")h+=viewAdminCobranca();
   else if(S.adminTab==="suporte")h+=viewAdminSuporte();
-  /* 1.8.1: senha/sair em linha discreta no fim (nao somem) */
-  if(!noMapa)h+='<div class="linha-discreta">'+
-     '<span class="grow">🔒 Senha do Adm</span>'+
-     '<button type="button" class="pass-btn" data-action="open-change-pass" '+
-     'data-kind="admin">Trocar senha</button>'+
-     '<button type="button" class="pass-btn" data-action="admin-logout">Sair</button></div>';
+  else if(S.adminTab==="configuracao")h+=viewAdminConfiguracao();
+  /* 1.8.18: trocar senha/sair moram so no balao Mais */
   h+='</main>';
   h+=admSheetHtml()+admBottomNavHtml();
   return h;
@@ -16603,7 +16593,7 @@ function viewAdminMapa(){
   var data=adminMapData();
   return '<div class="admin-map-wrap"><div id="admin-live-map" class="admin-map" '+
       'aria-label="Mapa ao vivo do administrador"></div>'+
-    '<div class="admin-moment" id="admin-moment">'+adminMomentChipsHtml()+"</div>"+
+    /* 1.8.18: fileira de chips saiu; filtros laterais ficam */
     '<div class="admin-side" id="admin-side">'+adminSideHtml(data.filter)+"</div>"+
     mapLegendHtml()+"</div>";
 }
@@ -16703,8 +16693,6 @@ function initAdminMap(){
 setInterval(function(){
   if(S.screen==="admin"&&S.adminTab==="mapa"&&S.adminAuthed){
     adminLiveKey="";initAdminMap();
-    var moment=document.getElementById("admin-moment");
-    if(moment)moment.innerHTML=adminMomentChipsHtml();
     var side=document.getElementById("admin-side");
     if(side)side.innerHTML=adminSideHtml(S.adminMapFilter||"tudo");
   }
@@ -16752,8 +16740,11 @@ function viewAdminEmBreve(){
       (x.hidden?'<span class="soon-badge">Oculta</span>':"")+
       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
-  h+='<button type="button" class="btn ghost btn-block" data-action="admin-soon-restore">'+
-    "Voltar às 11 lojas e posições originais</button>";
+  h+='<details class="faq-item"><summary>Ajustes avançados</summary>'+
+    '<p class="small">Voltar às 11 lojas originais apaga todos os ajustes de '+
+    "nome, pino e visibilidade que você fez.</p>"+
+    '<button type="button" class="btn ghost btn-block" data-action="admin-soon-restore">'+
+    "Voltar às 11 lojas e posições originais</button></details>";
   return h;
 }
 function openSoonSheet(id){
@@ -16996,12 +16987,7 @@ function viewAdminPainel(){
       return out;
     })()+
     "<h2>Últimas entregas</h2>"+
-    (S.deliveries.length?S.deliveries.slice(0,3).map(function(d){return deliveryCard(d)}).join("")+
-      '<button type="button" class="linha-row" data-action="admin-tab" data-tab="entregas">'+
-      '<span class="linha-ic" aria-hidden="true">🛵</span>'+
-      '<span class="grow"><span class="linha-t">Ver todas as entregas</span>'+
-      '<span class="linha-s">'+S.deliveries.length+' entrega(s) no total</span></span>'+
-      '<span class="linha-chev" aria-hidden="true">›</span></button>'
+    (S.deliveries.length?S.deliveries.slice(0,3).map(function(d){return deliveryCard(d)}).join("")
                         :'<p class="muted">Nenhuma entrega ainda.</p>');
 }
 function viewAdminCarteira(){
@@ -17034,11 +17020,7 @@ function viewAdminCarteira(){
     '<span class="grow"><span class="linha-t">Ver texto para compartilhar</span>'+
     '<span class="linha-s">Resumo pronto para convencer o lojista, só com totais</span></span>'+
     '<span class="linha-chev" aria-hidden="true">›</span></button>'+
-    '<button type="button" class="linha-row" data-action="carteira-como">'+
-    '<span class="linha-ic" aria-hidden="true">ℹ️</span>'+
-    '<span class="grow"><span class="linha-t">Como a contagem funciona</span>'+
-    '<span class="linha-s">O que entra nos números da carteira</span></span>'+
-    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+    '<button type="button" class="como-link" data-action="carteira-como">? Como a contagem funciona</button>';
   return h;
 }
 function openCarteiraTexto(){
@@ -17333,11 +17315,7 @@ function viewAdminIndicacoes(){
       costs.totalN+" entrega(s) concluída(s)")+
     "</div>"+
     referralBearerHtml()+
-    '<button type="button" class="linha-row" data-action="indicacoes-como">'+
-    '<span class="linha-ic" aria-hidden="true">🎁</span>'+
-    '<span class="grow"><span class="linha-t">Como funciona a indicação</span>'+
-    '<span class="linha-s">Regra nova, validade e quem arca (a decidir)</span></span>'+
-    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+    '<button type="button" class="como-link" data-action="indicacoes-como">? Como funciona a indicação</button>';
   if(waiting.length){
     h+="<h2>Aguardando a primeira compra ("+waiting.length+")</h2>"+
       waiting.slice(0,30).map(function(c){
@@ -17427,13 +17405,26 @@ function viewAdminTaxas(){
       '<span class="btn ghost small-btn linha-edit">'+btn+"</span></button>";
   }
   /* 1.8.1: cada assunto em linha com a situacao; editar abre folha */
-  return "<h2>⚙️ Taxas e avisos</h2>"+
+  return "<h2>⚙️ Taxas</h2>"+
     linha("taxas-entrega","🛵","Taxa de entrega",
       fmtBRL(s.baseFeeCents)+" fixa + "+fmtBRL(s.perKmCents)+"/km loja → cliente"+
       (s.chargeCourierLeg?" • cobra também entregador → loja":""),"Editar")+
     linha("taxas-bonus","⭐","Bônus sugerido",
       fmtBRL(s.bonusSuggestionCents)+" após "+s.bonusAfterMinutes+
-      " min sem aceite • cancelar sem custo após "+s.cancelFreeAfterMinutes+" min","Editar")+
+      " min sem aceite • cancelar sem custo após "+s.cancelFreeAfterMinutes+" min","Editar");
+}
+/* 1.8.18: restos de instalacao escondidos em Configuracao (Mais) */
+function viewAdminConfiguracao(){
+  var migrated=S.profiles.filter(function(p){return !!p.authUid}).length;
+  function linha(action,ic,titulo,sub,btn){
+    return '<button type="button" class="linha-row" data-action="'+action+'">'+
+      '<span class="linha-ic" aria-hidden="true">'+ic+"</span>"+
+      '<span class="grow"><span class="linha-t">'+titulo+"</span>"+
+      '<span class="linha-s">'+sub+"</span></span>"+
+      '<span class="btn ghost small-btn linha-edit">'+btn+"</span></button>";
+  }
+  return "<h2>⚙️ Configuração</h2>"+
+    '<p class="small mb">Segurança e avisos já instalados. Não precisa mexer no dia a dia.</p>'+
     linha("taxas-seguranca","🔒","Segurança do banco",
       migrated+" de "+S.profiles.length+" conta(s) migrada(s)","Ver")+
     adminPushLineHtml()+
@@ -17632,13 +17623,20 @@ function openNoticeDetail(id){
 }
 function viewAdminEntregas(){
   var f=S.adminDeliveryFilter||"todos";
-  var opts=[["todos","Todas"],["aguardando","Aguardando"],["aceita","Aceitas"],
-    ["coletada","Coletadas"],["entregue","Entregues"],["devolvida","Devolvidas"],
-    ["cancelada","Canceladas"],["encomendas","📦 Encomendas"]];
+  /* 1.8.18: 8 filtros viram 5 grupos; filtro antigo cai no grupo */
+  if(["aguardando","aceita","coletada"].indexOf(f)>=0)f="andamento";
+  else if(f==="entregue")f="concluidas";
+  else if(["devolvida","cancelada"].indexOf(f)>=0)f="problemas";
+  var opts=[["todos","Todas"],["andamento","Em andamento"],
+    ["concluidas","Concluídas"],["problemas","Problemas"],
+    ["encomendas","📦 Encomendas"]];
   var list=S.deliveries.filter(function(d){
     if(f==="todos")return true;
     if(f==="encomendas")return isEncomenda(d);
-    return d.status===f;
+    if(f==="andamento")return isActive(d);
+    if(f==="concluidas")return d.status==="entregue";
+    if(f==="problemas")return d.status==="devolvida"||d.status==="cancelada";
+    return true;
   });
   var h=limitWarningHtml()+
     '<div class="seg seg-scroll">'+opts.map(function(o){
@@ -17823,12 +17821,7 @@ function openPayoutDoneSheet(id){
 function viewAdminCobranca(){
   var s=S.settings;
   var h="<h2>Cobrança e acertos</h2>"+
-    '<button type="button" class="linha-row" data-action="cobranca-como" '+
-    'aria-label="Como funciona a cobrança e os acertos">'+
-    '<span class="linha-ic" aria-hidden="true">💰</span>'+
-    '<span class="grow"><span class="linha-t">Como funciona o dinheiro</span>'+
-    '<span class="linha-s">Cliente paga a loja, loja repassa, você paga o entregador</span></span>'+
-    '<span class="linha-chev" aria-hidden="true">›</span></button>';
+    '<button type="button" class="como-link" data-action="cobranca-como">? Como funciona o dinheiro</button>';
   var costsAdm=referralCostTotals();
   h+='<div class="warnbox">🎁 <strong>Cupons de indicação usados</strong> '+
      '(quem arca: <strong>'+esc(referralCostBearerLabel())+'</strong>): '+
@@ -17839,23 +17832,38 @@ function viewAdminCobranca(){
      ' grátis, '+costsAdm.metade+' de 50%). A parte do desconto '+
      '<strong>não</strong> vem no repasse das lojas e o entregador recebe '+
      'a taxa cheia — nada é cobrado automaticamente. Detalhe em 🎁 Indicações.</div>';
-  /* ---- quanto cada loja deve (resumo) ---- */
-  h+="<h2>Acertos por loja</h2>";
+  /* ---- 1.8.18: uma lista so por loja: acerto + cobranca ---- */
+  h+="<h2>Lojas: acerto e cobrança</h2>"+
+    '<button type="button" class="linha-row" data-action="billing-open" '+
+    'aria-label="Editar a cobrança padrão e o Pix da plataforma">'+
+    '<span class="linha-ic" aria-hidden="true">🧾</span>'+
+    '<span class="grow"><span class="linha-t">Cobrança padrão + Pix</span>'+
+    '<span class="linha-s">'+
+    esc(billingSummaryText(s.billingMode,s.billingPerOrderCents,
+      s.billingPercent,s.billingPayout))+
+    " • Pix "+(s.platformPixKey?"cadastrado ✓":"não cadastrado")+"</span></span>"+
+    '<span class="linha-chev" aria-hidden="true">›</span></button>';
   if(!stores().length)h+='<p class="muted">Nenhuma loja cadastrada.</p>';
   h+=stores().map(function(store){
     var data=storeAcertoData(store);
     var pendente=data.awaitingTotal>0;
-    var sub=pendente?"⏳ "+fmtBRL(data.awaitingTotal)+" aguardando sua confirmação"
-               :"nada aguardando confirmação";
-    return '<button type="button" class="linha-row'+(pendente?" pendente":"")+
-      '" data-action="adm-acerto-open" data-id="'+store.id+
-      '" aria-label="Detalhes do acerto de '+esc(store.name)+'">'+
+    var own=store.billingMode!=null&&store.billingMode!=="";
+    var cobranca=own?billingSummaryText(store.billingMode,
+        store.billingPerOrderCents,store.billingPercent,store.billingPayout)
+      :"vale a cobrança padrão";
+    var sub=(pendente?"⏳ "+fmtBRL(data.awaitingTotal)+" aguardando sua confirmação"
+               :"nada aguardando confirmação")+" • "+cobranca;
+    return '<div class="linha-row'+(pendente?" pendente":"")+'">'+
       '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
       '<span class="grow"><span class="linha-t">'+esc(store.name)+"</span>"+
       '<span class="linha-s">'+esc(sub)+"</span></span>"+
       '<span class="linha-val">'+fmtBRL(data.toReceive)+
       '<span class="linha-s">a receber</span></span>'+
-      '<span class="linha-chev" aria-hidden="true">›</span></button>';
+      '<button type="button" class="btn ghost small-btn" data-action="adm-acerto-open" '+
+      'data-id="'+store.id+'" aria-label="Acerto de '+esc(store.name)+'">Acerto</button>'+
+      '<button type="button" class="btn ghost small-btn" data-action="store-billing-open" '+
+      'data-id="'+store.id+'" aria-label="Cobrança de '+esc(store.name)+'">Cobrança</button>'+
+      "</div>";
   }).join("");
   /* ---- entregadores a pagar (resumo) ---- */
   var byCourier=courierPayoutGroups();
@@ -17897,29 +17905,6 @@ function viewAdminCobranca(){
         '<span class="linha-chev" aria-hidden="true">›</span></button>';
     }).join("");
   }
-  /* ---- taxas: padrao + por loja, em linhas Editar ---- */
-  h+="<h2>Taxas da plataforma</h2>"+
-    '<button type="button" class="linha-row" data-action="billing-open" '+
-    'aria-label="Editar a cobrança padrão e o Pix da plataforma">'+
-    '<span class="linha-ic" aria-hidden="true">🧾</span>'+
-    '<span class="grow"><span class="linha-t">Cobrança padrão + Pix</span>'+
-    '<span class="linha-s">'+
-    esc(billingSummaryText(s.billingMode,s.billingPerOrderCents,
-      s.billingPercent,s.billingPayout))+
-    " • Pix "+(s.platformPixKey?"cadastrado ✓":"não cadastrado")+"</span></span>"+
-    '<span class="linha-chev" aria-hidden="true">›</span></button>';
-  h+=stores().map(function(store){
-    var own=store.billingMode!=null&&store.billingMode!=="";
-    var sub=own?billingSummaryText(store.billingMode,
-        store.billingPerOrderCents,store.billingPercent,store.billingPayout)
-      :"vale a cobrança padrão";
-    return '<button type="button" class="linha-row" data-action="store-billing-open" '+
-      'data-id="'+store.id+'" aria-label="Editar a cobrança de '+esc(store.name)+'">'+
-      '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
-      '<span class="grow"><span class="linha-t">Cobrança de '+esc(store.name)+"</span>"+
-      '<span class="linha-s">'+esc(sub)+"</span></span>"+
-      '<span class="linha-chev" aria-hidden="true">›</span></button>';
-  }).join("");
   /* ---- encomendas avulsas (fora do acerto da loja) ---- */
   var encMonth=S.deliveries.filter(function(d){
     return isEncomenda(d)&&(d.status==="entregue"||d.status==="devolvida")&&
@@ -18725,6 +18710,8 @@ async function doActionInner(action,el){
   var m=me();
   try{
     switch(action){
+      case "minha-loja":
+        S.tab="inicio";S.storeSub="loja";render();scrollMainTop();break;
       case "tab":
         S.tab=el.getAttribute("data-tab");
         if(S.tab==="inicio"&&m&&m.role==="courier"&&courierActive().length)
@@ -18971,7 +18958,8 @@ async function doActionInner(action,el){
           " salvo — o cliente já vê no lugar novo.");break}
       case "admin-soon-restore": {
         if(!S.adminAuthed)break;
-        if(!(await confirmBox("Voltar às 11 lojas em breve e posições originais? Seus ajustes de nome, pino e visibilidade serão apagados.")))break;
+        if(!(await confirmBox("APAGAR os ajustes e voltar às 11 lojas originais? Nome, pino e visibilidade voltam ao começo e não tem desfazer.")))break;
+        if(!(await confirmBox("Tem certeza mesmo? Toque OK só se quer apagar todos os ajustes das lojas em breve.")))break;
         await saveComingSoon(COMING_SOON_DEFAULT.map(function(x){
           return Object.assign({},x)}));
         S.soonEditId=null;closeAllSheets();render();toast("Lojas em breve restauradas.");break}
@@ -21585,8 +21573,8 @@ function navApplySnapshot(snap){
   S.storeSub=["chamar","pedidosapp","loja","cardapio"].indexOf(snap.storeSub)>=0?snap.storeSub:"chamar";
   S.finSub=snap.finSub==="acerto"?"acerto":"resumo";
   S.finFilter=snap.finFilter||S.finFilter;
-  S.pedidosFilter=["ativos","hoje","todos"].indexOf(snap.pedidosFilter)>=0?snap.pedidosFilter:"ativos";
-  S.adminTab=["painel","mapa","embreve","carteira","cadastros","cardapios","indicacoes","avisos","taxas","entregas","cobranca","suporte"].indexOf(snap.adminTab)>=0?snap.adminTab:"mapa";
+  S.pedidosFilter=snap.pedidosFilter==="todos"?"todos":"ativos";
+  S.adminTab=["painel","mapa","embreve","carteira","cadastros","cardapios","indicacoes","avisos","taxas","entregas","cobranca","suporte","configuracao"].indexOf(snap.adminTab)>=0?snap.adminTab:"mapa";
   S.adminMenuStoreId=snap.adminMenuStoreId||null;
   if(S.adminMenuStoreId&&!profileById(S.adminMenuStoreId))S.adminMenuStoreId=null;
   S.adminDeliveryFilter=snap.adminDeliveryFilter||"todos";
