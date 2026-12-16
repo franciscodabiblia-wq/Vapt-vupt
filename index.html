@@ -1073,6 +1073,24 @@ main.courier-map-main.map-clean .cmap-gaveta:not(.has){display:none}
 .pilot-seg.light button{color:var(--muted);min-height:44px;font-weight:800}
 .pilot-seg.light button.on{background:var(--yellow);color:var(--ink)}
 .sheet.pilot-sheet .btn{line-height:1.15}
+/* 1.8.59: receber a corrida (Pix/dinheiro) */
+.pr-amount{font-size:40px;font-weight:950;line-height:1.05;text-align:center;
+  letter-spacing:-.02em;margin:2px 0 0}
+.pr-who{text-align:center;color:var(--muted);font-weight:750;margin:2px 0 8px}
+.pr-qr{background:#fff;border-radius:18px;padding:14px;width:min(272px,78vw);
+  margin:10px auto 6px;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.pr-qr svg{display:block;width:100%;height:auto}
+.pr-hint{text-align:center;font-size:13px;color:var(--muted);font-weight:700;
+  line-height:1.45;margin:6px 4px 10px}
+.pr-code{width:100%;font-size:11.5px;font-weight:650;padding:10px 12px;
+  border-radius:12px;border:1.5px solid var(--line);background:var(--soft);
+  color:var(--muted);word-break:break-all;text-align:left}
+.pg-pending{background:#FFF3D6;border:1.5px solid #F2C94C;border-radius:14px;
+  padding:10px 12px;margin:0 0 10px}
+html[data-theme="dark"] .pg-pending{background:#3A2E12;border-color:#8A6D1F}
+.pg-pending .pg-row{border-bottom:0;padding:6px 0}
+.pr-pixkey{width:100%;min-height:52px;padding:10px 14px;font-size:16px;
+  font-weight:800;border-radius:14px;margin:6px 0}
 .sheet.pilot-sheet .btn .pilot-helmet{width:22px;height:22px;vertical-align:0}
 .pilot-foot-row{display:flex;gap:8px;align-items:stretch}
 .pilot-foot-row .btn{height:52px}
@@ -2823,7 +2841,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.58";
+var APP_VERSION="1.8.59";
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -14658,7 +14676,7 @@ function earningsBetween(from,to,soLoja){
 }
 function pilotGainsBetween(from,to){
   return pilotGainsLoad().list.reduce(function(s,x){
-    return s+((x.at>=from&&(!to||x.at<to))?(x.chargeCents||0):0)},0);
+    return s+((!x.pending&&x.at>=from&&(!to||x.at<to))?(x.chargeCents||0):0)},0);
 }
 function viewCourierHome(){
   var m=me();
@@ -16139,6 +16157,7 @@ function pilotCfg(){
     minCents:c.minCents>=0&&c.minCents!=null?c.minCents:1000,
     fuelCents:c.fuelCents>0?c.fuelCents:650,
     kmPerLiter:c.kmPerLiter>0?c.kmPerLiter:35,
+    pixKey:String(c.pixKey||""),
     roundTrip:!!c.roundTrip};
 }
 function pilotCfgSave(c){var k=pilotCfgKey();if(k)lsSet(k,c)}
@@ -16218,7 +16237,10 @@ function pilotGainRecord(p){
     name:p.clientName||p.name||"Corrida por fora",
     km:Math.round(km*10)/10,roundTrip:!!p.roundTrip,
     chargeCents:charge,fuelCents:fuel,
-    leftCents:charge-fuel};
+    leftCents:charge-fuel,
+    /* 1.8.59: nasce PENDENTE — so entra nos ganhos (e a pilula
+       so conta) depois que o piloto confirma que recebeu */
+    pending:true,paidMethod:null,paidAt:null};
   g.list.unshift(rec);
   g.list=g.list.slice(0,300);
   pilotGainsSave(g);
@@ -16234,7 +16256,7 @@ function pilotGainsStats(){
   function soma(desde){
     var r={cents:0,n:0,km:0,left:0};
     list.forEach(function(x){
-      if(x.at>=desde){r.cents+=x.chargeCents||0;r.n++;
+      if(!x.pending&&x.at>=desde){r.cents+=x.chargeCents||0;r.n++;
         r.km+=(x.km||0)*(x.roundTrip?2:1);r.left+=x.leftCents||0}});
     r.km=Math.round(r.km*10)/10;
     return r;
@@ -16250,6 +16272,321 @@ function pilotGainWhen(at){
   if(at>=ontem)return "ontem "+hora;
   return String(d.getDate()).padStart(2,"0")+"/"+
     String(d.getMonth()+1).padStart(2,"0")+" "+hora;
+}
+
+/* ---------- receber a corrida: Pix/dinheiro (1.8.59) ----------
+   Ideia do Francisco: piloto cadastra a chave Pix; ao chegar,
+   folha Receber com QR/copia e cola no valor da corrida ou
+   dinheiro. O valor SO entra nos ganhos (e a pilula so conta)
+   depois que ele confirma "Recebi" — o app nao confirma pelo
+   banco. "Receber depois" deixa pendente, sem travar. */
+function pilotPendingList(){
+  return pilotGainsLoad().list.filter(function(x){return x.pending});
+}
+function pilotPendingTxt(){
+  var pend=pilotPendingList();
+  if(!pend.length)return "";
+  var total=pend.reduce(function(s,x){return s+(x.chargeCents||0)},0);
+  return " • ⏳ "+fmtBRL(total)+" a receber";
+}
+function pixCpfOk(d){
+  if(/^(\d)\1{10}$/.test(d))return false;
+  for(var t=9;t<11;t++){
+    var sum=0;
+    for(var i=0;i<t;i++)sum+=Number(d[i])*(t+1-i);
+    var dv=(sum*10)%11;if(dv===10)dv=0;
+    if(dv!==Number(d[t]))return false;
+  }
+  return true;
+}
+function pixCnpjOk(d){
+  if(/^(\d)\1{13}$/.test(d))return false;
+  var w1=[5,4,3,2,9,8,7,6,5,4,3,2],w2=[6,5,4,3,2,9,8,7,6,5,4,3,2];
+  function dv(w){var s=0;for(var i=0;i<w.length;i++)s+=Number(d[i])*w[i];
+    var r=s%11;return r<2?0:11-r}
+  return dv(w1)===Number(d[12])&&dv(w2)===Number(d[13]);
+}
+function pixKeyValidate(raw){
+  var k=String(raw||"").trim();
+  if(!k)return {ok:false,msg:"Digite sua chave Pix."};
+  if(k.indexOf("@")>0){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k))
+      return {ok:false,msg:"Esse e-mail não parece válido. Confira a chave Pix."};
+    return {ok:true,key:k.toLowerCase(),type:"e-mail"};
+  }
+  if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k))
+    return {ok:true,key:k.toLowerCase(),type:"chave aleatória"};
+  var digits=k.replace(/\D/g,"");
+  if(k.charAt(0)==="+"||k.indexOf("(")>=0){
+    var ph=digits;
+    if(ph.length===10||ph.length===11)ph="55"+ph;
+    if(ph.length===12||ph.length===13){
+      if(ph.slice(0,2)!=="55")
+        return {ok:false,msg:"Celular Pix precisa ser brasileiro, com DDD."};
+      return {ok:true,key:"+"+ph,type:"celular"};
+    }
+    return {ok:false,msg:"Celular Pix incompleto. Use DDD + número."};
+  }
+  if(digits.length===11){
+    /* 11 digitos: pode ser CPF ou celular com DDD. CPF valido
+       ganha; senao, celular (DDD + 9). Formatado com ponto/traco
+       e CPF mesmo: se nao confere, barra em vez de virar celular. */
+    if(pixCpfOk(digits))return {ok:true,key:digits,type:"CPF"};
+    if(/[.-]/.test(k))
+      return {ok:false,msg:"Esse CPF não confere. Confira os números da chave."};
+    if(digits[2]==="9")return {ok:true,key:"+55"+digits,type:"celular"};
+    return {ok:false,msg:"Esse CPF não confere. Confira os números da chave."};
+  }
+  if(digits.length===14){
+    if(pixCnpjOk(digits))return {ok:true,key:digits,type:"CNPJ"};
+    return {ok:false,msg:"Esse CNPJ não confere. Confira os números da chave."};
+  }
+  if(digits.length===10)
+    return {ok:true,key:"+55"+digits,type:"celular"};
+  return {ok:false,msg:"Chave Pix não reconhecida. Use CPF, CNPJ, celular com DDD, e-mail ou chave aleatória."};
+}
+function pilotPixPayload(cents){
+  var cfg=pilotCfg();
+  if(!cfg.pixKey||!(cents>0))return "";
+  var m=me();
+  var nome=(m&&m.name)||(pilotUserLocal()&&pilotUserLocal().name)||"Piloto";
+  return pixBrCode({pixKey:cfg.pixKey,name:nome,city:"Imperatriz"},cents);
+}
+/* QR Code compacto (modo byte, correcao M, versoes 1-10):
+   gera a matriz e desenha em SVG, sem biblioteca nem rede. */
+var QR_ECC_M=[0,10,16,26,18,24,16,18,22,22,26];
+var QR_BLK_M=[0,1,1,1,2,2,4,4,4,5,5];
+var QR_ALIGN=[[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],
+  [6,24,42],[6,26,46],[6,28,50]];
+var QR_REM=[0,0,7,7,7,7,7,0,0,0,0];
+var QR_EXP=[],QR_LOG=[];
+(function(){var x=1;for(var i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;
+  x<<=1;if(x&0x100)x^=0x11D}for(var j=255;j<512;j++)QR_EXP[j]=QR_EXP[j-255]})();
+function qrGfMul(a,b){return (a&&b)?QR_EXP[QR_LOG[a]+QR_LOG[b]]:0}
+function qrRsDivisor(deg){
+  var r=[];for(var i=0;i<deg-1;i++)r.push(0);r.push(1);
+  var root=1;
+  for(var i2=0;i2<deg;i2++){
+    for(var j=0;j<r.length;j++){
+      r[j]=qrGfMul(r[j],root);
+      if(j+1<r.length)r[j]^=r[j+1];
+    }
+    root=qrGfMul(root,2);
+  }
+  return r;
+}
+function qrRsRemainder(data,div){
+  var r=div.map(function(){return 0});
+  data.forEach(function(b){
+    var f=b^r.shift();r.push(0);
+    div.forEach(function(c,i){r[i]^=qrGfMul(c,f)});
+  });
+  return r;
+}
+function qrDataCapacity(ver){
+  var result=(16*ver+128)*ver+64;
+  if(ver>=2){
+    var na=Math.floor(ver/7)+2;
+    result-=(25*na-10)*na-55;
+    if(ver>=7)result-=36;
+  }
+  return Math.floor(result/8)-QR_ECC_M[ver]*QR_BLK_M[ver];
+}
+function qrEncode(text){
+  var bytes=[];
+  for(var i=0;i<text.length;i++){
+    var c=text.charCodeAt(i);
+    if(c<128)bytes.push(c);
+    else if(c<2048){bytes.push(0xC0|(c>>6),0x80|(c&63))}
+    else{bytes.push(0xE0|(c>>12),0x80|((c>>6)&63),0x80|(c&63))}
+  }
+  var ver=0;
+  for(var v=1;v<=10;v++){
+    var capBits=qrDataCapacity(v)*8;
+    var need=4+(v<=9?8:16)+bytes.length*8;
+    if(need<=capBits){ver=v;break}
+  }
+  if(!ver)return null;
+  var bits=[];
+  function push(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  push(4,4);push(bytes.length,ver<=9?8:16);
+  bytes.forEach(function(b){push(b,8)});
+  var cap=qrDataCapacity(ver)*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  for(var pad=0xEC;bits.length<cap;pad^=0xEC^0x11)push(pad,8);
+  var data=[];
+  for(var i2=0;i2<bits.length;i2+=8){
+    var byte=0;for(var j=0;j<8;j++)byte=(byte<<1)|bits[i2+j];
+    data.push(byte);
+  }
+  var nb=QR_BLK_M[ver],ecc=QR_ECC_M[ver];
+  var shortLen=Math.floor(data.length/nb),longCount=data.length%nb;
+  var blocks=[],div=qrRsDivisor(ecc),k=0;
+  for(var b2=0;b2<nb;b2++){
+    var len=shortLen+(b2>=nb-longCount?1:0);
+    var block=data.slice(k,k+len);k+=len;
+    blocks.push({data:block,ecc:qrRsRemainder(block,div)});
+  }
+  var out=[];
+  var maxLen=Math.max.apply(null,blocks.map(function(x){return x.data.length}));
+  for(var i3=0;i3<maxLen;i3++)blocks.forEach(function(x){
+    if(i3<x.data.length)out.push(x.data[i3])});
+  for(var i4=0;i4<ecc;i4++)blocks.forEach(function(x){out.push(x.ecc[i4])});
+  var size=ver*4+17,mod=[],fn=[];
+  for(var y=0;y<size;y++){mod.push(new Array(size).fill(0));
+    fn.push(new Array(size).fill(false))}
+  function set(x,y,v2){if(x>=0&&x<size&&y>=0&&y<size){mod[y][x]=v2?1:0;fn[y][x]=true}}
+  for(var i5=0;i5<size;i5++){set(6,i5,i5%2===0);set(i5,6,i5%2===0)}
+  function finder(x,y){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var d=Math.max(Math.abs(dx),Math.abs(dy));
+      set(x+dx,y+dy,d!==2&&d!==4);
+    }
+  }
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  var align=QR_ALIGN[ver];
+  align.forEach(function(ax){align.forEach(function(ay){
+    var skip=(ax===align[0]&&ay===align[0])||
+      (ax===align[0]&&ay===align[align.length-1])||
+      (ax===align[align.length-1]&&ay===align[0]);
+    if(skip&&align.length>1)return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  })});
+  for(var i6=0;i6<9;i6++){set(8,i6,false);set(i6,8,false)}
+  for(var i7=0;i7<8;i7++){set(size-1-i7,8,false);set(8,size-1-i7,false)}
+  set(8,size-8,true);
+  if(ver>=7){
+    var rem2=ver;
+    for(var i8=0;i8<12;i8++)rem2=(rem2<<1)^(((rem2>>>11)&1)?0x1F25:0);
+    var vbits=(ver<<12)|(rem2&0xFFF);
+    for(var i9=0;i9<18;i9++){
+      var bit=((vbits>>>i9)&1)===1;
+      set(size-11+(i9%3),Math.floor(i9/3),bit);
+      set(Math.floor(i9/3),size-11+(i9%3),bit);
+    }
+  }
+  var allBits=[];
+  out.forEach(function(b3){for(var i10=7;i10>=0;i10--)allBits.push((b3>>>i10)&1)});
+  for(var r2=0;r2<QR_REM[ver];r2++)allBits.push(0);
+  var bi=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var j2=0;j2<2;j2++){
+        var x2=right-j2;
+        var upward=((right+1)&2)===0;
+        var y2=upward?size-1-vert:vert;
+        if(!fn[y2][x2]){
+          var bit2=bi<allBits.length?allBits[bi++]:0;
+          if((x2+y2)%2===0)bit2^=1; /* mascara 0 */
+          mod[y2][x2]=bit2;
+        }
+      }
+    }
+  }
+  var fmtData=0; /* M=0, mascara 0 */
+  var rem3=fmtData;
+  for(var i11=0;i11<10;i11++)rem3=(rem3<<1)^(((rem3>>>9)&1)?0x537:0);
+  var fmt=((fmtData<<10)|(rem3&0x3FF))^0x5412;
+  function fbit(i12){return ((fmt>>>i12)&1)===1}
+  for(var i13=0;i13<=5;i13++)set(8,i13,fbit(i13));
+  set(8,7,fbit(6));set(8,8,fbit(7));set(7,8,fbit(8));
+  for(var i14=9;i14<15;i14++)set(14-i14,8,fbit(i14));
+  for(var i15=0;i15<8;i15++)set(size-1-i15,8,fbit(i15));
+  for(var i16=8;i16<15;i16++)set(8,size-15+i16,fbit(i16));
+  set(8,size-8,true);
+  return mod;
+}
+function qrSvgHtml(text){
+  var mod=qrEncode(text);
+  if(!mod)return "";
+  var n=mod.length,q=4,total=n+q*2,d="";
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)
+    if(mod[y][x])d+="M"+(x+q)+" "+(y+q)+"h1v1h-1z";
+  return '<svg viewBox="0 0 '+total+" "+total+'" role="img" '+
+    'aria-label="QR Code Pix para o cliente pagar">'+
+    '<rect width="'+total+'" height="'+total+'" fill="#fff"/>'+
+    '<path d="'+d+'" fill="#111"/></svg>';
+}
+function openPilotReceive(id,method){
+  var g=pilotGainsLoad();
+  var x=g.list.find(function(y){return y.id===id});
+  if(!x||!x.pending){openPilotEarnings();return}
+  S._receiveId=id;
+  var cfg=pilotCfg();
+  method=method||(cfg.pixKey?"pix":"dinheiro");
+  S._receiveMethod=method;
+  var code=method==="pix"?pilotPixPayload(x.chargeCents):"";
+  S._receiveCode=code;
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    appIcon("dinheiro")+" Receber a corrida</h2>"+
+    '<button type="button" class="pilot-x" data-action="pilot-receive-later" '+
+    'aria-label="Receber depois">✕</button></div></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<div class="pr-amount">'+fmtBRL(x.chargeCents)+"</div>"+
+    '<div class="pr-who">de '+esc(x.name)+" • "+pilotKmTxt(x.km)+
+    (x.roundTrip?" ida e volta":"")+"</div>"+
+    '<div class="pilot-seg light" role="group" aria-label="Como vai receber">'+
+    '<button type="button" class="'+(method==="pix"?"on":"")+
+    '" data-action="pilot-receive-method" data-val="pix">Pix</button>'+
+    '<button type="button" class="'+(method==="dinheiro"?"on":"")+
+    '" data-action="pilot-receive-method" data-val="dinheiro">Dinheiro</button>'+
+    "</div>";
+  if(method==="pix"&&cfg.pixKey&&code){
+    h+='<div class="pr-qr">'+qrSvgHtml(code)+"</div>"+
+      '<p class="pr-hint">Mostre o QR para o cliente pagar '+
+      fmtBRL(x.chargeCents)+". Confira no seu banco e toque em "+
+      "<strong>Recebi</strong> — o app não confirma pelo banco.</p>"+
+      '<button type="button" class="pr-code" data-action="pilot-receive-copy" '+
+      'aria-label="Copiar o código Pix copia e cola">'+esc(code)+
+      "<br><strong>Toque para copiar o código</strong></button>";
+  }else if(method==="pix"){
+    h+='<p class="pr-hint">Cadastre sua chave Pix uma vez e o QR '+
+      "com o valor aparece aqui nas próximas corridas.</p>"+
+      '<input type="text" id="pr-pixkey" class="pr-pixkey" autocomplete="off" '+
+      'placeholder="CPF, celular, e-mail ou chave aleatória" '+
+      'aria-label="Sua chave Pix">'+
+      '<button type="button" class="btn green big" data-action="pilot-pix-save-now">'+
+      "Salvar chave e mostrar o QR</button>"+
+      '<p class="pr-hint">Ou toque em <strong>Dinheiro</strong> ali em cima.</p>';
+  }else{
+    h+='<p class="pr-hint">Receba '+fmtBRL(x.chargeCents)+
+      " em dinheiro do cliente e toque em <strong>Recebi</strong>.</p>";
+  }
+  h+='</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button class="btn ghost pilot-back" data-action="pilot-receive-later">'+
+    "Receber depois</button>"+
+    '<button class="btn green big" data-action="pilot-receive-confirm">'+
+    "✅ Recebi</button></div></div>";
+  openSheet(h,"pilot-receive",null);
+}
+function pilotPixSaveNow(){
+  var pv=pixKeyValidate(fieldVal("pr-pixkey"));
+  if(!pv.ok){toast("⚠️ "+pv.msg,5200);return}
+  var cfg=pilotCfg();cfg.pixKey=pv.key;pilotCfgSave(cfg);
+  toast("✅ Chave Pix ("+pv.type+") salva neste celular.");
+  openPilotReceive(S._receiveId,"pix");
+}
+function pilotReceiveConfirm(){
+  var g=pilotGainsLoad();
+  var x=g.list.find(function(y){return y.id===S._receiveId});
+  if(!x||!x.pending)return;
+  x.pending=false;
+  x.paidMethod=S._receiveMethod||"dinheiro";
+  x.paidAt=now();
+  pilotGainsSave(g);
+  closeAllSheets();
+  render();
+  toast("✅ "+fmtBRL(x.chargeCents)+" recebido"+
+    (x.paidMethod==="pix"?" no Pix":" em dinheiro")+
+    " — entrou nos seus ganhos.");
+}
+function pilotReceiveLater(){
+  closeAllSheets();
+  render();
+  toast("⏳ Ficou pendente em Meus ganhos do piloto — confirme lá quando receber.",5200);
 }
 function openPilotEarnings(){
   if(pilotGuestMode())S._pilotGuest=true;
@@ -16273,6 +16610,22 @@ function openPilotEarnings(){
     '<div class="pilot-sheet-body">'+
     '<div class="pg-cards">'+card("Hoje",st.hoje,"hoje")+
     card("Semana",st.semana)+card("Mês",st.mes)+"</div>";
+  var pend=g.list.filter(function(x){return x.pending});
+  if(pend.length){
+    h+='<div class="pg-pending"><strong>⏳ A receber: '+
+      gainBRL(pend.reduce(function(s2,x){return s2+(x.chargeCents||0)},0))+
+      '</strong><div class="pg-sub">Só entra nos ganhos quando você '+
+      'confirmar que recebeu.</div>'+pend.map(function(x){
+      return '<div class="pg-row"><div class="grow">'+
+        '<div class="pg-name">👤 '+esc(x.name)+"</div>"+
+        '<div class="pg-sub">'+pilotGainWhen(x.at)+" • "+
+        pilotKmTxt(x.km)+"</div></div>"+
+        '<div class="pg-val"><strong>'+gainBRL(x.chargeCents)+
+        "</strong></div>"+
+        '<button type="button" class="btn green" data-action="pilot-receive-open" '+
+        'data-id="'+esc(x.id)+'">Receber</button></div>';
+    }).join("")+"</div>";
+  }
   /* meta do dia, opcional e simples */
   if(g.goalCents>0){
     var pct=Math.min(100,Math.round(st.hoje.cents/g.goalCents*100));
@@ -16289,8 +16642,9 @@ function openPilotEarnings(){
     (g.goalCents&&!gainsHidden()?pilotMoneyInputVal(g.goalCents):"")+'">'+
     '<button type="button" class="btn red" data-action="pilot-goal-save">'+
     (g.goalCents?"Salvar meta":"Definir meta")+"</button></div>";
-  if(g.list.length){
-    h+="<h3>Corridas recentes</h3>"+g.list.slice(0,20).map(function(x){
+  var paidList=g.list.filter(function(x){return !x.pending});
+  if(paidList.length){
+    h+="<h3>Corridas recentes</h3>"+paidList.slice(0,20).map(function(x){
       return '<div class="pg-row"><div class="grow">'+
         '<div class="pg-name">👤 '+esc(x.name)+"</div>"+
         '<div class="pg-sub">'+pilotGainWhen(x.at)+" • "+
@@ -16301,9 +16655,9 @@ function openPilotEarnings(){
         '<button type="button" class="pg-del" data-action="pilot-gain-del" '+
         'data-id="'+esc(x.id)+'" aria-label="Apagar esta corrida dos ganhos">✕</button></div>';
     }).join("");
-    if(g.list.length>20)
+    if(paidList.length>20)
       h+='<p class="small">Mostrando as 20 mais recentes de '+
-        g.list.length+" corridas guardadas neste celular.</p>";
+        paidList.length+" corridas guardadas neste celular.</p>";
   }else{
     h+='<p class="small">Nenhuma corrida ainda.</p>';
   }
@@ -16497,7 +16851,13 @@ function openPilotSettings(){
       pilotMoneyInputVal(cfg.fuelCents)+'"></label>'+
     '<label>Minha moto faz (km por litro)<input type="text" id="pc-kml" inputmode="decimal" value="'+
       String(cfg.kmPerLiter).replace(".",",")+'"></label>'+
-    '</div></div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '</div>'+
+    '<label style="font-size:13px;font-weight:850;color:var(--muted);display:block">'+
+    'Minha chave Pix (para receber a corrida)<input type="text" id="pc-pixkey" '+
+    'class="pr-pixkey" autocomplete="off" placeholder="CPF, celular, e-mail ou chave aleatória" '+
+    'value="'+esc(cfg.pixKey)+'"></label>'+
+    '<p class="small">Fica só neste celular. Ao chegar, o app mostra o QR '+
+    'com o valor da corrida para o cliente pagar.</p></div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-settings-back">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-settings-save">Salvar meus valores</button>'+
     '</div></div>';
@@ -16505,6 +16865,12 @@ function openPilotSettings(){
 }
 function pilotSettingsSave(){
   var cfg=pilotCfg();
+  var pixRaw=(fieldVal("pc-pixkey")||"").trim();
+  if(pixRaw){
+    var pv=pixKeyValidate(pixRaw);
+    if(!pv.ok){toast("⚠️ "+pv.msg,5200);return}
+    cfg.pixKey=pv.key;
+  }else cfg.pixKey="";
   var perKm=parseMoney(fieldVal("pc-perkm"));
   var min=parseMoney(fieldVal("pc-min"));
   var fuel=parseMoney(fieldVal("pc-fuel"));
@@ -16952,6 +17318,7 @@ function openPilotSheet(){
     '<span data-pill-val="pilot">'+
     esc(pillDisplay("pilot",ganhosHoje.cents).txt)+'</span>'+
     (ganhosHoje.n?" • "+ganhosHoje.n+(ganhosHoje.n===1?" corrida":" corridas"):"")+
+    pilotPendingTxt()+
     gainEyeIc()+'</span></button><span class="chev">›</span></div>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
     '<span class="grow">⚙️ Meus valores</span>'+
@@ -17267,6 +17634,8 @@ async function pilotFinish(cancelled){
   /* 1.8.49/1.8.52: corrida cobrada concluida entra sozinha
      nos ganhos; o aviso so promete o que registrou */
   var gainRec=cancelled?null:pilotGainRecord(p);
+  /* 1.8.59: corrida cobrada abre a folha Receber; o valor so
+     entra nos ganhos depois do "Recebi" (ou fica pendente) */
   await pilotShareStop();
   pilotClear();
   closeAllSheets();
@@ -17278,14 +17647,11 @@ async function pilotFinish(cancelled){
   }
   if(pilotGuestMode())S.screen="piloto";else S.tab="inicio";
   render();checkIncomingCall();updateWakeLock();
+  if(gainRec){openPilotReceive(gainRec.id);return}
   toast(cancelled?"Trajeto particular cancelado."
     :(p&&p.casa?"🏁 Você chegou em casa!"+
      (p.changedAvail&&p.wasAvailable?" Você voltou a ficar disponível.":"")
-    :"🏁 Você chegou!"+(gainRec
-        ?" Cobrar "+fmtBRL(gainRec.chargeCents)+
-         (p.clientName?" de "+p.clientName:"")+
-         ". Registrado nos seus ganhos."
-        :p&&p.chargeCents
+    :"🏁 Você chegou!"+(p&&p.chargeCents
         ?" Cobrar "+fmtBRL(p.chargeCents)+
          (p.clientName?" de "+p.clientName:"")+"."
         :" Trajeto particular encerrado")+
@@ -23576,6 +23942,18 @@ async function doActionInner(action,el){
       case "pilot-favorites": openPilotFavorites();break;
       case "pilot-quick-calc": openPilotQuickCalc();break;
       case "pilot-earnings": openPilotEarnings();break;
+      case "pilot-receive-open": openPilotReceive(id);break;
+      case "pilot-receive-method":
+        openPilotReceive(S._receiveId,el.getAttribute("data-val"));break;
+      case "pilot-receive-confirm": pilotReceiveConfirm();break;
+      case "pilot-receive-later": pilotReceiveLater();break;
+      case "pilot-receive-copy": {
+        var rc=S._receiveCode||"";
+        try{await navigator.clipboard.writeText(rc);
+          toast("📋 Código Pix copiado — o cliente cola no banco em Pix → Copia e Cola.");}
+        catch(e){toast(rc,9000)}
+        break}
+      case "pilot-pix-save-now": pilotPixSaveNow();break;
       case "gains-eye": gainsEyeToggle();break;
       case "pilot-gain-del": await pilotGainDelete(id);break;
       case "pilot-goal-save": pilotGoalSave();break;
