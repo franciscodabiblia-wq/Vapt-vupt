@@ -1,0 +1,56 @@
+name: Android build
+on:
+  push:
+    branches: [android-build]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar www a partir do app web da raiz
+        run: |
+          mkdir -p android-app/www
+          rsync -a --exclude android-app --exclude .github --exclude .git ./ android-app/www/
+          ls android-app/www | head
+      - name: Instalar dependencias
+        working-directory: android-app
+        run: npm ci --ignore-scripts
+      - name: Icone e splash originais
+        working-directory: android-app
+        run: |
+          pip install --quiet pillow
+          mkdir -p assets
+          python3 - <<'PY'
+          from PIL import Image
+          icon=Image.open('www/icon-512.png').convert('RGBA')
+          icon.resize((1024,1024), Image.LANCZOS).save('assets/icon.png')
+          icon.resize((1024,1024), Image.LANCZOS).save('assets/icon-foreground.png')
+          Image.new('RGBA',(1024,1024),(255,249,240,255)).save('assets/icon-background.png')
+          splash=Image.new('RGBA',(2732,2732),(255,249,240,255))
+          logo=icon.resize((900,900), Image.LANCZOS)
+          splash.paste(logo,((2732-900)//2,(2732-900)//2),logo)
+          splash.save('assets/splash.png'); splash.save('assets/splash-dark.png')
+          PY
+          npx capacitor-assets generate --android
+          npx cap sync android
+      - name: Compilar APK e AAB
+        working-directory: android-app/android
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-9.8.2/bin/gradle assembleDebug assembleRelease bundleRelease --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vapt-vupt-android
+          path: |
+            android-app/android/app/build/outputs/apk/debug/app-debug.apk
+            android-app/android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android-app/android/app/build/outputs/bundle/release/app-release.aab
