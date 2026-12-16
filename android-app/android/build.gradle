@@ -27,3 +27,15 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+gradle.buildFinished { result ->
+    if (result.failure != null) {
+        def msgs = []
+        def e = result.failure
+        while (e != null && msgs.size() < 8) {
+            msgs.add(String.valueOf(e.message).replaceAll(/\s+/, ' ').take(300))
+            e = e.cause
+        }
+        println "::error title=Gradle::" + msgs.join(' | ')
+    }
+}
