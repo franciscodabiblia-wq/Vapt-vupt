@@ -1226,6 +1226,8 @@ a.home-search{text-decoration:none}
 .home-btn.pedir{background:#FFCC00;color:#9E0B02;box-shadow:0 8px 22px rgba(255,204,0,.35)}
 .home-btn.loja{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(252,13,26,.30)}
 .home-btn.entregador{background:var(--card);color:var(--red);border:2px solid var(--red);margin-bottom:2px}
+.home-btn.piloto{background:var(--card);color:var(--ink);border:2px solid var(--line);margin-top:10px;margin-bottom:2px}
+.home-btn.piloto svg{width:38px;height:38px}
 .home-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;
   color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 0 1px;text-align:center}
 .home-foot button,.home-foot span{padding:6px 3px}
@@ -2462,7 +2464,18 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.31";
+var APP_VERSION="1.8.32";
+/* 1.8.32: decisoes do dono sobre chamada de entregador.
+   1) A corrida toca para UM entregador por vez: o disponivel
+      aprovado mais perto da loja (raio configuravel no Adm,
+      padrao 6 km). Recusou ou nao respondeu em 60s, passa para
+      o proximo mais perto. Vale tela, gaveta e push fechado.
+   2) Cadastro novo de entregador nasce aguardando aprovacao do
+      Adm: usa o piloto, mas nao fica disponivel nem recebe
+      chamada ate aprovar. Quem ja trabalhava continua aprovado.
+   3) Piloto sem virar entregador: capacete na apresentacao e
+      na Conta do cliente, trajeto particular sem cadastro.
+   4) Aviso ao ficar disponivel longe da area de atuacao. */
 /* 1.8.31: voltar ao app sem passar por outra tela. A primeira
    pintura ja e o perfil/tela salvos (entregador no piloto, loja,
    cliente, Adm): o boot aplica o estado salvo com o resumo local
@@ -2875,6 +2888,9 @@ var DEFAULT_SETTINGS={
   activeBonusCents:0,activeBonusStartAt:0,activeBonusEndAt:0,activeBonusDesc:"",
   adminConfigured:false, /* marcador publico: acesso do administrador ja migrado */
   referralCostBearer:"decidir", /* quem arca com cupons de indicacao: decidir|loja|adm (registro; nada e cobrado automatico) */
+  /* chamada um por vez (1.8.32): so entra na fila quem esta a ate
+     callRadiusKm da loja; area de atuacao p/ aviso de longe */
+  callRadiusKm:6, areaName:"Colina Park", areaLat:-5.565, areaLng:-47.465,
   nextOrderNumber:1
 };
 var S={
@@ -3095,14 +3111,157 @@ function productsCentsOf(d){
    pune: o heartbeat anda mesmo sem GPS. */
 var LIVE_WINDOW_MS=6*60*1000;
 function courierLive(c){
-  if(!c||c.role!=="courier"||!c.available)return false;
+  if(!c||c.role!=="courier"||!c.available||!courierApproved(c))return false;
   var seen=Math.max(c.heartbeatAt||0,c.locAt||0);
   return seen>0&&(now()-seen)<LIVE_WINDOW_MS;
 }
 function courierStatusLabel(c){
+  if(c&&c.role==="courier"&&!courierApproved(c))
+    return courierApproval(c)==="recusado"
+      ?"não aprovado pelo Adm":"⏳ aguardando aprovação do Adm";
   if(courierLive(c))return "disponível";
   if(c&&c.available)return "sem sinal recente";
   return "indisponível";
+}
+/* ===== 1.8.32 chamada um por vez + aprovacao do Adm =====
+   Cadastro antigo sem o campo = aprovado (Francisco, Calebe e
+   quem ja trabalhava nao trava). Cadastro novo nasce
+   "aguardando": piloto liberado, disponivel/chamada so depois
+   que o Adm aprovar em Cadastros. */
+function courierApproval(c){
+  if(!c||c.role!=="courier")return "aprovado";
+  return c.courierApproval||"aprovado";
+}
+function courierApproved(c){return courierApproval(c)==="aprovado"}
+function pendingCouriers(){
+  return (S.profiles||[]).filter(function(p){
+    return p.role==="courier"&&courierApproval(p)==="aguardando"});
+}
+function callRadiusKm(){
+  var r=Number(S.settings&&S.settings.callRadiusKm);
+  return r>0?r:6;
+}
+function areaPoint(){
+  var s=S.settings||{};
+  return {lat:Number(s.areaLat!=null?s.areaLat:-5.565),
+          lng:Number(s.areaLng!=null?s.areaLng:-47.465)};
+}
+function areaName(){return (S.settings&&S.settings.areaName)||"Colina Park"}
+/* distancia da pessoa ate a area de atuacao (km em linha reta);
+   null sem GPS conhecido */
+function distToAreaKm(pos){
+  if(!pos||pos.lat==null)return null;
+  return haversineKm({lat:Number(pos.lat),lng:Number(pos.lng)},areaPoint());
+}
+function pickupPointOf(d){
+  if(!d||d.storeLat==null||d.storeLng==null)return null;
+  return {lat:Number(d.storeLat),lng:Number(d.storeLng)};
+}
+/* fila da chamada: disponiveis aprovados, do mais perto da loja
+   para o mais longe, dentro do raio. Sem localizacao conhecida
+   so entra se nao houver ninguem com localizacao (nao da para
+   provar que esta dentro do raio). Quem recusou ou ja teve a
+   vez e nao respondeu (callTried) nao volta nesta corrida;
+   bonus novo limpa a fila tentada (ver add-bonus). */
+function callQueueFor(d,profiles){
+  var from=pickupPointOf(d);
+  var tried={};
+  (d.declinedBy||[]).forEach(function(id){tried[id]=true});
+  (d.callTried||[]).forEach(function(id){tried[id]=true});
+  var radius=callRadiusKm();
+  var known=[],unknown=[];
+  (profiles||S.profiles||[]).forEach(function(p){
+    if(!p||p.role!=="courier"||!p.available||!courierApproved(p))return;
+    if(tried[p.id])return;
+    if(d.targetCourierId&&d.targetCourierId!==p.id)return;
+    var dist=null;
+    if(from&&p.lat!=null&&p.lng!=null)
+      dist=haversineKm({lat:Number(p.lat),lng:Number(p.lng)},from);
+    if(dist==null)unknown.push({p:p,distKm:null});
+    else if(dist<=radius||d.targetCourierId===p.id)
+      known.push({p:p,distKm:dist});
+  });
+  known.sort(function(a,b){return a.distKm-b.distKm});
+  return known.length?known:unknown;
+}
+/* estado da chamada para loja/Adm mostrarem quem esta na vez */
+function callStateOf(d){
+  if(!d||d.status!=="aguardando")return null;
+  if(!deliveryKmKnown(d))return {kind:"sem-km"};
+  if(d.callCourierId&&Number(d.callExpiresAt||0)>now())
+    return {kind:"tocando",courierId:d.callCourierId,
+      name:d.callCourierName||"",distKm:d.callDistKm,
+      remainSec:Math.max(0,Math.ceil((Number(d.callExpiresAt)-now())/1000))};
+  var q=callQueueFor(d);
+  if(q.length)return {kind:"proximo",courierId:q[0].p.id,
+    name:q[0].p.name||"",distKm:q[0].distKm,queueLen:q.length};
+  return {kind:"ninguem",radiusKm:callRadiusKm()};
+}
+function callStateHtml(d){
+  var st=callStateOf(d);if(!st)return "";
+  if(st.kind==="tocando")
+    return '<div class="okbox">📞 <strong>Tocando agora para '+
+      esc(st.name||"o entregador mais perto")+"</strong>"+
+      (st.distKm!=null?" • a "+Number(st.distKm).toFixed(1).replace(".",",")+
+        " km da loja":"")+
+      " • "+st.remainSec+"s para aceitar. Se não responder, passa "+
+      "para o próximo mais perto — um por vez.</div>";
+  if(st.kind==="proximo")
+    return '<div class="okbox">📞 Chamando o entregador mais perto: <strong>'+
+      esc(st.name)+"</strong>"+
+      (st.distKm!=null?" • a "+Number(st.distKm).toFixed(1).replace(".",",")+
+        " km da loja":"")+".</div>";
+  if(st.kind==="ninguem")
+    return '<div class="warnbox">⚠️ <strong>Nenhum entregador disponível</strong> '+
+      "aprovado a até "+String(st.radiusKm).replace(".",",")+" km da loja agora. "+
+      "A corrida fica aguardando e toca sozinha quando alguém ficar "+
+      "disponível perto daqui.</div>";
+  return "";
+}
+/* despachante da fila (1.8.32): quem enxerga os entregadores
+   (loja pelo diretorio, Adm por tudo) atribui a vez ao mais
+   perto e avanca quando expira/recusa. O worker de push faz o
+   mesmo a cada minuto como rede de seguranca (loja fechada) e
+   so empurra push para o entregador da vez. Transacao: dois
+   aparelhos nao atribuem a mesma vez. */
+var callDispatchAt={};
+function canDispatchCalls(){
+  if(S.adminAuthed&&S.authRole==="admin")return true;
+  var m=me();
+  return !!(m&&S.authedId===S.meId&&m.role==="store");
+}
+async function advanceCallQueue(){
+  if(!canDispatchCalls())return;
+  var t=now();
+  var waiting=(S.deliveries||[]).filter(function(d){
+    return d.status==="aguardando"&&deliveryKmKnown(d)&&
+      (!d.callCourierId||Number(d.callExpiresAt||0)<=t)});
+  for(var i=0;i<waiting.length;i++){
+    var d=waiting[i];
+    if(t-(callDispatchAt[d.id]||0)<4000)continue;
+    callDispatchAt[d.id]=t;
+    try{await dispatchOneCall(d)}catch(e){}
+  }
+}
+async function dispatchOneCall(d){
+  var profiles=S.profiles.slice();
+  var res=await dbTransact("deliveries",d.id,function(x){
+    return x.status==="aguardando"&&deliveryKmKnown(x)&&
+      (!x.callCourierId||Number(x.callExpiresAt||0)<=now());
+  },function(x){
+    var tried=(x.callTried||[]).slice();
+    if(x.callCourierId&&Number(x.callExpiresAt||0)<=now()&&
+       tried.indexOf(x.callCourierId)<0)tried.push(x.callCourierId);
+    var probe=Object.assign({},x,{callTried:tried});
+    var q=callQueueFor(probe,profiles);
+    if(!q.length)
+      return {callCourierId:null,callCourierName:"",callDistKm:null,
+        callExpiresAt:0,callTried:tried};
+    return {callCourierId:q[0].p.id,callCourierName:q[0].p.name||"",
+      callDistKm:q[0].distKm==null?null:Math.round(q[0].distKm*10)/10,
+      callExpiresAt:now()+60000,callTried:tried};
+  });
+  return res;
 }
 /* aviso quando a janela de 400 registros recentes pode subcontar */
 function limitWarningHtml(){
@@ -4249,7 +4408,8 @@ function courierDirectoryData(p){
   if(!p||p.role!=="courier")return null;
   return cleanDocData(Object.assign(
     pickFields(p,["role","name","whatsapp","pixKey","vehicle","plate",
-      "available","heartbeatAt","locAt","lat","lng","homeBairro","active","createdAt"]),
+      "available","heartbeatAt","locAt","lat","lng","homeBairro","active","createdAt",
+      "courierApproval"]),
     {profileId:p.id,updatedAt:now()}));
 }
 function storePaymentData(p){
@@ -4334,7 +4494,8 @@ function deliveryBoardData(d){
     "km","feeCents","bonusCents","returnFeeCents","platformBonusCents",
     "promoDeliveryCents","referralFreeDelivery","payer","payMethod",
     "chargeCents","prepMinutes","readyAt","hurryAt","orderNumber",
-    "targetCourierId","declinedBy","status","createdAt","platformFeeCents"]);
+    "targetCourierId","declinedBy","status","createdAt","platformFeeCents",
+    "callCourierId","callCourierName","callDistKm","callExpiresAt","callTried"]);
   out.deliveryId=d.id;
   out.storeName=enc?"":(d.storeName||"");
   out.storeAddress=enc?"":(d.storeAddress||"");
@@ -4593,6 +4754,7 @@ function saveLocalProfileSummary(p){
   if(!p||!p.id)return;
   var sum=pickFields(p,["id","role","name","bairro","vehicle",
     "whatsapp","plate","available","heartbeatAt","openNow","storeType",
+    "courierApproval",
     "authUid","authEmail","authKeyId","authVersion","passwordSetAt"]);
   /* 1.8.14: o resumo guarda que o perfil TEM senha (nunca a senha
      nem o hash). Sem isto, sessao caida + resumo = app concluindo
@@ -4649,7 +4811,7 @@ function scopeDefinitions(identity){
       q("settlements","storeSettlements",fs.collection("settlements").where("storeId","==",pid));
       q("withdrawals","storeWithdrawals",fs.collection("withdrawals").where("storeId","==",pid));
     }else if(identity.role==="courier"){
-      q("deliveries","board",fs.collection("deliveryBoard").where("status","==","aguardando"));
+      q("deliveries","board",fs.collection("deliveryBoard").where("callCourierId","==",pid));
       q("deliveries","courierFull",fs.collection("deliveries").where("courierId","==",pid));
       q("settlements","courierSettlements",fs.collection("settlements").where("courierId","==",pid));
       q("settlements","storeSettlements",fs.collection("settlements").where("courierIds","array-contains",pid));
@@ -4857,13 +5019,14 @@ var PUBLIC_STORE_FIELDS=["role","name","ownerName","storeType","address",
   "bairro","whatsapp","lat","lng","locationUrl","openNow","active","createdAt"];
 var COURIER_DIRECTORY_FIELDS=["role","name","whatsapp","pixKey","vehicle",
   "plate","available","heartbeatAt","locAt","lat","lng","homeBairro",
-  "active","createdAt"];
+  "active","createdAt","courierApproval"];
 var BOARD_FIELDS=["kind","source","storeId","storeName","storeAddress",
   "storeLat","storeLng","bairro","pickupBairro","items","km","feeCents",
   "bonusCents","returnFeeCents","platformBonusCents","promoDeliveryCents",
   "referralFreeDelivery","payer","payMethod","chargeCents","prepMinutes",
   "readyAt","hurryAt","orderNumber","targetCourierId","declinedBy",
-  "status","createdAt","platformFeeCents"];
+  "status","createdAt","platformFeeCents",
+  "callCourierId","callCourierName","callDistKm","callExpiresAt","callTried"];
 async function refreshLegacyFallbacks(force){
   if(S.mode!=="cloud"||!DB.auth||!DB.auth.currentUser)return;
   var t=now();
@@ -5342,12 +5505,14 @@ function onDataChanged(){
   if(typeof processReferralRewards==="function")processReferralRewards();
   validateSession();
   pruneCart(true);
+  advanceCallQueue();
   checkIncomingCall();
   checkBonusAlert();
   syncPaymentAlerts(checkNewCustomerOrders());
   checkAcceptedDeliveries();
   checkCancelledDeliveries();
   checkAdminRecoveryAlerts();
+  checkAdminApprovalAlerts();
   if(isTyping()&&!S.callId){updateBadges();return}
   scheduleRender();
 }
@@ -5391,13 +5556,15 @@ function render(force){
     try{selStart=activeEl.selectionStart;selEnd=activeEl.selectionEnd}catch(e){}
   }
   var html="";
-  if(S.screen==="pilot-share"){
+  if(S.screen==="piloto"){
+    html=viewPilotGuest();
+  }else if(S.screen==="pilot-share"){
     html=viewPilotShare();
   }else if(S.screen==="cliente"&&(S.mode==="boot"||S.loading)){
     html=viewCliente(); /* esqueleto do cliente com "carregando lojas" */
   }else if((S.mode==="boot"||S.loading)&&
       !(S.screen==="app"&&me()&&S.authedId===S.meId)&&
-      S.screen!=="admin-login"&&S.screen!=="register"&&
+      S.screen!=="admin-login"&&S.screen!=="register"&&S.screen!=="piloto"&&
       !(S.screen==="entrada"&&S.entryRole)&&
       !(S.screen==="profile-login"&&profileById(S.loginProfileId))){
     /* 1.8.31: carregando NAO troca de perfil: quem voltou como
@@ -5841,6 +6008,8 @@ function viewWelcome(){
      homeIcon("loja")+"Sou loja</button>";
   h+='<button class="home-btn entregador" data-action="go-entrada" data-role="courier">'+
      homeIcon("entregador")+"Sou entregador</button>";
+  h+='<button class="home-btn piloto" data-action="go-piloto">'+
+     pilotHelmetIcon("sm")+"Modo piloto — ir para um lugar</button>";
   h+='<div class="home-foot">'+
      '<button type="button" id="home-version">Versão '+APP_VERSION+"</button>"+
      '<span class="sep">•</span>'+
@@ -6286,6 +6455,9 @@ function scrollToRecoveryTarget(){
   if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
 }
 function adminLandAfterLogin(){
+  if(location.hash==="#/admin/cadastros"){
+    S.adminTab="cadastros";pushOnEnter();return;
+  }
   var target=lsGet("vv_admin_recovery_target","");
   if(target){
     S.adminTab="cadastros";
@@ -6880,6 +7052,11 @@ function viewRegister(){
        '<p class="hint">É esta senha que protege o perfil: só quem sabe a senha entra nele. '+
        "Neste aparelho, depois de entrar uma vez, o app lembra de você.</p>";
   }
+  if(!editing&&role==="courier")
+    h+='<div class="okbox mt">🪖 <strong>O modo piloto funciona na hora.</strong> '+
+       'Para ficar disponível e receber chamadas das lojas, o cadastro '+
+       'passa pela <strong>aprovação do administrador</strong> — ele é avisado '+
+       'assim que você se cadastra.</div>';
   h+='<button type="submit" class="btn red btn-block mt">'+(editing?"Salvar alterações":"Criar cadastro e entrar")+"</button>";
   h+="</div></form>";
   h+='<button class="link-btn" data-action="'+(editing?"back-app":"back-welcome")+'">‹ Voltar</button>';
@@ -6957,7 +7134,8 @@ async function submitRegister(form){
     data.pixKey=fieldVal("f-pix");
     data.homeBairro=fieldVal("f-home");
     data.dailyGoalCents=parseMoney(fieldVal("f-goal"));
-    if(!editing){data.available=false;data.lat=null;data.lng=null;data.locAt=0}
+    if(!editing){data.available=false;data.lat=null;data.lng=null;data.locAt=0;
+      data.courierApproval="aguardando";data.courierApprovalAt=0}
   }
   if(!editing){
     var pass1=fieldVal("f-pass"),pass2=fieldVal("f-pass2");
@@ -7003,7 +7181,8 @@ async function submitRegister(form){
       await restartScope();
       clearDraftContext("register:new-"+role);
       data.id=id;if(!profileById(id))S.profiles.push(data);
-      toast(role==="store"?"Loja cadastrada. Bora chamar entregador!":"Cadastro criado. Fique DISPONÍVEL para receber chamadas.");
+      toast(role==="store"?"Loja cadastrada. Bora chamar entregador!"
+        :"Cadastro criado! O modo piloto já funciona. Para receber chamadas, seu cadastro precisa da aprovação do Adm — ele já foi avisado.",7200);
       enterProfile(id);
     }
   }catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.",6000)}
@@ -7168,9 +7347,10 @@ function myDeliveries(){
 function deliveryKmKnown(d){return !!(d&&Number(d.km)>0)}
 function boardDeliveries(){
   var m=me();if(!m||m.role!=="courier")return [];
+  if(!courierApproved(m))return [];
   return S.deliveries.filter(function(d){
     return d.status==="aguardando"&&deliveryKmKnown(d)&&
-      (!d.targetCourierId||d.targetCourierId===m.id)&&
+      d.callCourierId===m.id&&Number(d.callExpiresAt||0)>now()&&
       (d.declinedBy||[]).indexOf(m.id)<0;
   }).sort(function(a,b){
     if(S.homeMode&&m.homeBairro){
@@ -7797,6 +7977,25 @@ function checkAdminRecoveryAlerts(){
         "#/admin/recuperacao/"+r.id);
   });
 }
+function checkAdminApprovalAlerts(){
+  if(!isAdminNow())return;
+  var pend=pendingCouriers();
+  if(!PUSH.approvalSeen){
+    PUSH.approvalSeen={};
+    pend.forEach(function(p){PUSH.approvalSeen[p.id]=1});
+    return;
+  }
+  pend.forEach(function(p){
+    if(PUSH.approvalSeen[p.id])return;
+    PUSH.approvalSeen[p.id]=1;
+    toast("🛵 Novo entregador aguardando aprovação: "+p.name+
+      ". Abra Adm → Cadastros para aprovar ou recusar.",9000);
+    if(document.hidden)
+      showLocalNotification("🛵 Entregador aguardando aprovação",
+        p.name+" se cadastrou como entregador. Toque para aprovar ou recusar.",
+        "vapt-aprovacao-"+p.id,"#/admin/cadastros");
+  });
+}
 function checkCancelledDeliveries(){
   var m=me();
   if(!m||S.authedId!==S.meId||m.role!=="courier")return;
@@ -8098,9 +8297,9 @@ function viewCallForm(){
      '<div><label class="fl" for="c-km">Distância (km)</label>'+
      '<input type="text" id="c-km" inputmode="decimal" value="'+esc(draftVal("km"))+'" placeholder="Automática"></div></div>'+
      '<p class="hint">A distância automática (pino, link ou endereço) sempre manda. O km digitado é só reserva, usado apenas se o automático não calcular — km de rascunho antigo não vale sozinho.</p>';
-  var avail=couriers();
+  var avail=couriers().filter(courierApproved);
   h+='<label class="fl" for="c-target">Enviar para</label><select id="c-target">'+
-     '<option value="">Quadro aberto — qualquer entregador disponível</option>'+
+     '<option value="">Um por vez — o mais perto da loja primeiro</option>'+
      avail.map(function(c){
        return '<option value="'+c.id+'"'+(draftVal("target")===c.id?" selected":"")+">"+
          esc(c.name)+" ("+courierStatusLabel(c)+")</option>"}).join("")+"</select>";
@@ -11783,6 +11982,12 @@ function viewCustPerfil(){
         "Entrar com WhatsApp e senha, ou código do administrador");
     /* 1.8.18: sem cadastro, Meus dados duplicava o Fazer cadastro */
   }
+  h+='<button type="button" class="conta-row" data-action="go-piloto" '+
+     'aria-label="Modo piloto, ir para um lugar">'+
+     '<span class="linha-ic" aria-hidden="true">'+pilotHelmetIcon("sm")+"</span>"+
+     '<span class="grow"><span class="linha-t">Modo piloto</span>'+
+     '<span class="linha-s">Ir para um lugar ou corrida por fora, sem cadastro</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   h+=contaRow("foto","📷","Foto","Opcional, só neste aparelho");
   h+=contaRow("como","🎁","Como funciona a indicação","Amigo comprou: você ganha cupom (vale 7 dias)");
   if(!isStandaloneApp())
@@ -13764,6 +13969,10 @@ function courierSheetBodyHtml(m){
   var goal=m.dailyGoalCents||0;
   var b=activeBonusState();
   var h=photoRemovedNoticeHtml(m);
+  if(!courierApproved(m))
+    h+='<div class="warnbox mb">'+(courierApproval(m)==="recusado"
+      ?"🚫 <strong>Cadastro de entregador não aprovado.</strong> Você usa o modo piloto normalmente; chamadas das lojas só com aprovação do Adm."
+      :"⏳ <strong>Aguardando aprovação do Adm.</strong> O modo piloto já funciona; ficar disponível e receber chamadas só depois de aprovado. O Adm já foi avisado do seu cadastro.")+"</div>";
   if(b.state==="active"||b.state==="scheduled")
     h+='<div class="cs-sec"><h3>⭐ Bônus vigente</h3>';
   if(b.state==="active"){
@@ -14382,6 +14591,8 @@ var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null};
 function navIsActive(){
   var m=me();
+  if(S.screen==="piloto")
+    return pilotActive()&&!pilotLoad().minimized;
   if(!(m&&m.role==="courier"&&S.screen==="app"&&S.tab==="inicio"))return false;
   if(S.courierNav&&courierActive().length)return true;
   /* piloto particular navega igual, mas a corrida tem prioridade */
@@ -14755,8 +14966,16 @@ function openCourierAddressProblem(id){
    cliente ou Adm por causa dele. Se ele escolher continuar
    disponivel e aceitar uma corrida, a corrida manda na tela e o
    trajeto particular volta sozinho quando ela terminar. */
-function pilotKey(){var m=me();return m?("vv_pilot_"+m.id):null}
-function pilotPlacesKey(){var m=me();return m?("vv_pilot_places_"+m.id):null}
+function pilotGuestMode(){
+  var m=me();
+  return !(m&&m.role==="courier"&&S.authedId===S.meId);
+}
+function pilotOwnerId(){
+  var m=me();
+  return pilotGuestMode()?"local":m.id;
+}
+function pilotKey(){return "vv_pilot_"+pilotOwnerId()}
+function pilotPlacesKey(){return "vv_pilot_places_"+pilotOwnerId()}
 function pilotLoad(){
   var k=pilotKey();if(!k)return null;
   var p=lsGet(k,null);
@@ -14765,8 +14984,10 @@ function pilotLoad(){
   return p;
 }
 function pilotActive(){
+  if(!pilotLoad())return false;
   var m=me();
-  return !!(m&&m.role==="courier"&&S.authedId===S.meId&&pilotLoad());
+  if(m&&m.role==="courier"&&S.authedId===S.meId)return true;
+  return S.screen==="piloto"||!!S._pilotGuest;
 }
 function pilotSave(p){var k=pilotKey();if(k)lsSet(k,p)}
 function pilotClear(){
@@ -14831,8 +15052,8 @@ function pilotHelmetIcon(cls){
     '<rect x="5" y="34.5" width="38" height="5" rx="2.5" fill="#1C1712"/>'+
     '<circle cx="13" cy="30" r="1.7" fill="#FFCC00"/></svg>';
 }
-function pilotCfgKey(){var m=me();return m?("vv_pilot_cfg_"+m.id):null}
-function pilotClientsKey(){var m=me();return m?("vv_pilot_clients_"+m.id):null}
+function pilotCfgKey(){return "vv_pilot_cfg_"+pilotOwnerId()}
+function pilotClientsKey(){return "vv_pilot_clients_"+pilotOwnerId()}
 function pilotCfg(){
   var k=pilotCfgKey(),c=(k&&lsGet(k,null))||{};
   return {
@@ -15089,6 +15310,10 @@ async function pilotShareProbe(){
   return S._pilotShareOk;
 }
 function pilotShareBoxHtml(){
+  if(pilotGuestMode())
+    return '<p class="small">🔗 Compartilhar localização ao vivo é do '+
+      'entregador cadastrado. No piloto sem cadastro, o trajeto fica '+
+      'só neste aparelho.</p>';
   if(S._pilotShareOk===false)
     return '<div class="warnbox mb">🔗 <strong>Compartilhar ao vivo:</strong> '+
       'falta liberar uma vez no banco. Peça o passo ao Muse — '+
@@ -15248,8 +15473,9 @@ function pilotHudUpdate(d,proj){
   }
 }
 function openPilotSheet(){
-  var m=me();if(!m||m.role!=="courier")return;
-  if(courierActive().length){
+  var m=me();
+  if(pilotGuestMode())S._pilotGuest=true;
+  if(m&&m.role==="courier"&&courierActive().length){
     toast(pilotActive()
       ?"Você está em corrida — o trajeto particular está guardado e volta quando ela terminar."
       :"Você está em corrida. Termine a entrega para usar o modo piloto particular.",5600);
@@ -15257,8 +15483,10 @@ function openPilotSheet(){
   }
   if(pilotActive()){
     var p=pilotLoad();p.minimized=false;pilotSave(p);
-    closeAllSheets();S.tab="inicio";S.courierSheetOpen=false;render();
-    startLocationWatch();updateWakeLock();return;
+    closeAllSheets();
+    if(pilotGuestMode())S.screen="piloto";
+    else{S.tab="inicio";S.courierSheetOpen=false}
+    render();startLocationWatch();updateWakeLock();return;
   }
   var places=pilotPlaces();
   var casa=places.find(function(x){return x.casa});
@@ -15294,7 +15522,7 @@ function openPilotSheet(){
   }else{
     h+='<button type="button" class="pilot-row-btn" data-action="pilot-home-pin">'+
       '<span class="grow">🏠 Marcar minha casa'+
-      (m.homeBairro?" (bairro "+esc(m.homeBairro)+")":"")+
+      (m&&m.homeBairro?" (bairro "+esc(m.homeBairro)+")":"")+
       '</span><span class="chev">›</span></button>';
   }
   var rest=places.filter(function(x){return !x.casa});
@@ -15521,9 +15749,10 @@ async function pilotSearch(){
     '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
 }
 function openPilotConfirm(dest){
-  var m=me();if(!m||!dest)return;
+  var m=me();if(!dest)return;
+  if(pilotGuestMode())S._pilotGuest=true;
   S._pilotDest=dest;S.pilotChoice="pausar";S._pilotCalc=null;
-  var avail=!!m.available;
+  var avail=!!m.available&&courierApproved(m);
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
     pilotHelmetIcon("sm")+" Começar trajeto</h2>"+
     '<button type="button" class="pilot-x" data-action="pilot-open" '+
@@ -15536,15 +15765,24 @@ function openPilotConfirm(dest){
     '<input type="text" id="pilot-client-name" placeholder="Nome do cliente (se for corrida por fora)" '+
     'autocomplete="off" aria-label="Nome do cliente">'+
     '<button class="btn ghost" data-action="pilot-client-save">Salvar cliente</button></div>'+
-    "<h3>Durante o trajeto, as lojas podem te chamar?</h3>"+
+    (pilotGuestMode()
+      ?'<div class="okbox">🪖 <strong>Modo piloto particular.</strong> '+
+       'Sem cadastro e sem chamadas das lojas — só você e o destino. '+
+       'Para receber entregas, cadastre-se como entregador (a aprovação '+
+       'é do administrador).</div>'
+      :"<h3>Durante o trajeto, as lojas podem te chamar?</h3>")+
     '<button class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar">'+
     (avail?"⏸ Pausar para as lojas":"⏸ Continuar pausado")+
     '<span class="s-sub">Ninguém te chama durante o trajeto.'+
     (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>"+
-    '<button class="pilot-choice" data-action="pilot-choice" data-choice="disponivel">'+
-    (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
-    '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
-    "o trajeto particular fica guardado e volta depois da entrega.</span></button>"+
+    (pilotGuestMode()?""
+      :courierApproved(m)
+      ?'<button class="pilot-choice" data-action="pilot-choice" data-choice="disponivel">'+
+       (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
+       '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
+       "o trajeto particular fica guardado e volta depois da entrega.</span></button>"
+      :'<div class="warnbox">⏳ <strong>Aguardando aprovação do Adm</strong> para '+
+       'receber chamadas das lojas. O trajeto particular funciona normalmente.</div>')+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-open">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-start">'+
@@ -15554,9 +15792,10 @@ function openPilotConfirm(dest){
 }
 async function pilotStart(){
   var m=me(),dest=S._pilotDest;
-  if(!m||!dest)return;
-  var wasAvailable=!!m.available;
-  var wantAvail=S.pilotChoice==="disponivel";
+  if(!dest)return;
+  if(pilotGuestMode())S._pilotGuest=true;
+  var wasAvailable=!!m.available&&courierApproved(m);
+  var wantAvail=S.pilotChoice==="disponivel"&&courierApproved(m);
   if(wantAvail!==wasAvailable){
     await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
     m.available=wantAvail;
@@ -15584,9 +15823,12 @@ async function pilotStart(){
   NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
   NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
   navResetLayers();courierFollow=true;
-  closeAllSheets();S.tab="inicio";S.courierSheetOpen=false;
+  closeAllSheets();
+  if(pilotGuestMode())S.screen="piloto";
+  else{S.tab="inicio";S.courierSheetOpen=false}
   render();startLocationWatch();updateWakeLock();
-  toast(wantAvail
+  toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
+    :wantAvail
     ?"Modo piloto começando — você continua disponível para as lojas."
     :"Modo piloto começando — pausado para as lojas. Bom caminho!",5600);
 }
@@ -15595,13 +15837,14 @@ async function pilotFinish(cancelled){
   await pilotShareStop();
   pilotClear();
   closeAllSheets();
-  if(m&&p&&p.changedAvail&&!!m.available!==!!p.wasAvailable){
+  if(m&&m.role==="courier"&&p&&p.changedAvail&&!!m.available!==!!p.wasAvailable){
     await dbUpdate("profiles",m.id,{available:!!p.wasAvailable,heartbeatAt:now()});
     m.available=!!p.wasAvailable;
     if(m.available){S.callDeclined={};S.busyCallSeen={};startHeartbeat()}
     else stopHeartbeat();
   }
-  S.tab="inicio";render();checkIncomingCall();updateWakeLock();
+  if(pilotGuestMode())S.screen="piloto";else S.tab="inicio";
+  render();checkIncomingCall();updateWakeLock();
   toast(cancelled?"Trajeto particular cancelado."
     :"🏁 Você chegou!"+(p&&p.chargeCents
         ?" Cobrar "+fmtBRL(p.chargeCents)+
@@ -15647,6 +15890,47 @@ function openPilotMore(){
       if(box)box.innerHTML=pilotShareBoxHtml();
     });
 }
+function viewPilotGuest(){
+  S._pilotGuest=true;
+  if(pilotActive()&&!pilotLoad().minimized)
+    return '<main class="courier-map-main">'+pilotNavHtml()+"</main>";
+  var p=pilotLoad();
+  var h='<main class="courier-map-main">'+
+    '<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
+    "<div>Carregando o mapa…</div></div>"+
+    '<div class="cmap" id="courier-map" aria-label="Mapa do modo piloto"></div>'+
+    '<div class="cmap-attrib">© OpenStreetMap</div>';
+  h+='<div class="cmap-top">'+
+    '<button class="cmap-earnings" data-action="pilot-open" '+
+      'aria-label="Modo piloto: ir para um lugar">'+
+      pilotHelmetIcon("sm")+'<span><span class="e-l">Modo piloto</span>'+
+      '<span class="e-v">Ir para um lugar</span></span>'+
+      '<span class="e-chev">›</span></button></div>';
+  if(p&&p.minimized)
+    h+='<div class="pilot-banner"><div class="pb-t">'+pilotHelmetIcon("sm")+
+      ' Trajeto particular<span class="s-sub">Para '+esc(p.name)+
+      '</span></div><button data-action="pilot-resume">Continuar</button>'+
+      '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
+  h+='<div class="cmap-fabs">'+
+    '<button class="cmap-fab pilot-fab" data-action="pilot-open" '+
+      'aria-label="Modo piloto: ir para um lugar">'+pilotHelmetIcon("")+"</button>"+
+    '<button class="cmap-fab" data-action="toggle-theme" '+
+      'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
+    '<button class="cmap-fab" data-action="courier-center" '+
+      'aria-label="Seguir minha posição no mapa">◎</button>'+
+    '<button class="cmap-fab sos" data-action="courier-sos" '+
+      'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>';
+  h+='<div class="cnav-bottom"><div class="cmap-grab"></div>'+
+    '<p class="small" style="margin:4px 2px 8px">🪖 Piloto particular, '+
+    'sem cadastro e sem chamadas das lojas. A calculadora mostra quanto '+
+    'cobrar numa corrida por fora antes de sair.</p>'+
+    '<div class="btn-row">'+
+    '<button type="button" class="btn red big grow" data-action="pilot-open">'+
+    'Ir para um lugar</button>'+
+    '<button type="button" class="btn ghost big" data-action="pilot-exit">Voltar</button>'+
+    "</div></div></main>";
+  return h;
+}
 function pilotNavHtml(){
   var p=pilotLoad();if(!p)return courierMapHomeHtml(me());
   var dest=pilotDest();
@@ -15673,7 +15957,7 @@ function pilotNavHtml(){
         ?"cobrar "+fmtBRL(p.chargeCents):"particular")+"</span>"+
       "</div></div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
-  h+=gavetaTabHtml();
+  if(!pilotGuestMode())h+=gavetaTabHtml();
   h+=pilotHudHtml();
   h+='<div class="cnav-fabs">'+
     '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
@@ -15683,7 +15967,7 @@ function pilotNavHtml(){
       (S.navVoiceOn?"🔊":"🔇")+"</button>"+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
-    bagFabHtml("cnav-fab")+
+    (pilotGuestMode()?"":bagFabHtml("cnav-fab"))+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
       'data-action="courier-center" aria-label="Seguir minha posição no mapa">◎</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
@@ -16869,7 +17153,8 @@ function speakCall(d,repeat){
 function checkIncomingCall(){
   updateWakeLock();
   var m=me();
-  if(!m||S.authedId!==S.meId||m.role!=="courier"||!m.available||S.screen!=="app"){
+  if(!m||S.authedId!==S.meId||m.role!=="courier"||!m.available||
+     !courierApproved(m)||S.screen!=="app"){
     if(S.callId){S.callId=null;stopRinging();renderCallOverlay()}
     return;
   }
@@ -16901,7 +17186,9 @@ function checkIncomingCall(){
   var board=boardDeliveries().filter(function(d){return !S.callDeclined[d.id]});
   var next=board[0]||null;
   if(next&&S.callId!==next.id){
-    S.callId=next.id;S.callStartedAt=now();voiceRepeated=false;
+    S.callId=next.id;
+    S.callStartedAt=Number(next.callExpiresAt||0)-60000;
+    voiceRepeated=false;
     startRinging();
     if(document.hidden){
       var enc=isEncomenda(next);
@@ -16925,7 +17212,7 @@ function renderCallOverlay(){
     if(!S.sheetHtml)root.innerHTML="";
     return;
   }
-  var remain=Math.max(0,60-Math.floor((now()-S.callStartedAt)/1000));
+  var remain=Math.max(0,Math.ceil((Number(d.callExpiresAt||0)-now())/1000));
   var callToStoreKm=courierToStoreKm(d);
   var callCharge=deliveryChargeText(d);
   root.innerHTML='<div class="call-screen" id="call-screen">'+
@@ -16969,7 +17256,7 @@ function expireCall(){
   var d=S.callId?deliveryById(S.callId):null;
   if(d){S.callDeclined[d.id]=true;S.bonusSeen[d.id]=d.bonusCents||0} /* expirou nesta sessão; ao ficar disponível de novo, toca outra vez */
   S.callId=null;stopRinging();renderCallOverlay();render();
-  toast("Tempo esgotado: o pedido ficou na sua gaveta 🗄️ — aceite quando quiser.");
+  toast("Tempo esgotado: a vez passou para o próximo entregador mais perto da loja.",5200);
 }
 
 /* ================= localização em tempo real + tela acesa ================= */
@@ -16977,9 +17264,11 @@ var geoWatch=null,lastLocSent=0,lastLocPos=null,wakeLock=null,wakeLockBusy=false
 function startLocationWatch(){
   var m=me();
   /* GPS ligado quando disponível, em corrida ou no piloto particular
-     (navegação precisa da posição em tempo real mesmo pausado) */
-  if(!m||S.authedId!==S.meId||m.role!=="courier"||
-     (!m.available&&!courierActive().length&&!pilotActive())){
+     (navegação precisa da posição em tempo real mesmo pausado).
+     Piloto sem cadastro: GPS so neste aparelho, nada sobe. */
+  var guestPilot=S.screen==="piloto"&&pilotActive();
+  if(!guestPilot&&(!m||S.authedId!==S.meId||m.role!=="courier"||
+     (!m.available&&!courierActive().length&&!pilotActive()))){
     stopLocationWatch();return}
   if(geoWatch!=null||!navigator.geolocation)return;
   geoWatch=navigator.geolocation.watchPosition(function(pos){
@@ -17016,12 +17305,12 @@ function startLocationWatch(){
     lastLocSent=t;lastLocPos=p;
     /* piloto particular pausado: a posicao NAO sobe para a nuvem.
        Disponivel, vale o compartilhamento normal de quem esta online. */
-    if(m.available)
+    if(m&&m.role==="courier"&&S.authedId===S.meId&&m.available)
       dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
     /* acompanhamento ao vivo (1.5): a posicao vai SO para as
        entregas coletadas deste entregador — o cliente daquela
        entrega ve a motinha; ninguem mais ve. */
-    courierActive().forEach(function(dd){
+    (m&&m.role==="courier"?courierActive():[]).forEach(function(dd){
       if(dd.status==="coletada"&&dd.courierId===m.id){
         var patch={courierLat:p.lat,courierLng:p.lng,courierLocAt:t};
         /* foto no piloto do cliente: carimba uma vez na entrega
@@ -17046,8 +17335,9 @@ function stopLocationWatch(){
 }
 async function updateWakeLock(){
   try{
-    var need=me()&&me().role==="courier"&&
-      (courierActive().length>0||!!S.callId||pilotActive());
+    var need=(me()&&me().role==="courier"&&
+      (courierActive().length>0||!!S.callId||pilotActive()))||
+      (S.screen==="piloto"&&pilotActive());
     if(need&&!wakeLock&&!wakeLockBusy&&navigator.wakeLock){
       wakeLockBusy=true;
       try{wakeLock=await navigator.wakeLock.request("screen")}finally{wakeLockBusy=false}
@@ -17591,9 +17881,12 @@ function openDeliverySheet(id){
        '<input type="text" id="confirm-km-'+d.id+'" inputmode="decimal" placeholder="Ex.: 3,5">'+
        '<button class="btn red big mt" data-action="confirm-delivery-km" data-id="'+d.id+'">Confirmar km e chamar entregador</button></div>';
   }
+  if((isStore||adm||enc)&&d.status==="aguardando")
+    h+=callStateHtml(d);
   /* ações da loja */
   if(isStore&&d.status==="aguardando"){
-    var target=d.targetCourierId?profileById(d.targetCourierId):null;
+    var target=(d.callCourierId?profileById(d.callCourierId):null)||
+      (d.targetCourierId?profileById(d.targetCourierId):null);
     var waMsg="🛵 Nova entrega no Vapt-vupt! Loja: "+d.storeName+
       ". Entrega no bairro "+(d.bairro||"—")+". Você ganha "+fmtBRL(deliveryTotalCents(d))+
       ". Abra o app para aceitar: https://franciscodabiblia-wq.github.io/Vapt-vupt/";
@@ -18734,8 +19027,9 @@ function adminPendingBadges(){
   var cob=adminAcertosPendentes().length;
   var ent=(S.deliveries||[]).filter(isActive).length;
   var rec=pendingRecoveryRequests().length;
+  var apr=pendingCouriers().length;
   return {suporte:sup,cobranca:cob,entregas:ent,recuperacao:rec,
-    mais:sup+cob+rec};
+    aprovacao:apr,mais:sup+cob+rec+apr};
 }
 function admBadge(n){return n?'<span class="cn-badge">'+(n>9?"9+":n)+"</span>":""}
 /* menu inferior do Adm (1.6.1), mesmo padrao da loja/cliente:
@@ -19534,7 +19828,30 @@ function viewAdminCadastros(){
          "</div></div>";
      }).join("")
     :"";
-  return recoveryHtml+
+  var aguardando=pendingCouriers();
+  var aguardandoHtml=aguardando.length
+    ?"<h2>🛵 Entregadores aguardando aprovação ("+aguardando.length+")</h2>"+
+     '<p class="small mb">Cadastro novo usa o modo piloto, mas só fica '+
+     'disponível e recebe chamada depois que você aprovar. Confira a '+
+     'pessoa pelo WhatsApp antes.</p>'+
+     aguardando.map(function(p){
+       return '<div class="card new-order"><strong>'+esc(p.name)+"</strong>"+
+         '<div class="small">WhatsApp: '+esc(fmtPhone(p.whatsapp))+
+         (p.plate?" • Placa "+esc(p.plate):"")+
+         (p.homeBairro?" • Bairro de casa: "+esc(p.homeBairro):"")+
+         "<br>Cadastro em "+fmtDate(p.createdAt)+"</div>"+
+         '<div class="btn-row mt">'+
+         '<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
+           waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt. Vi seu cadastro de entregador.")+
+           '">Confirmar no WhatsApp</a>'+
+         '<button class="btn red small-btn" data-action="admin-approve-courier" data-id="'+
+           p.id+'">✅ Aprovar entregador</button>'+
+         '<button class="btn ghost small-btn" data-action="admin-reject-courier" data-id="'+
+           p.id+'">Recusar</button>'+
+         "</div></div>";
+     }).join("")
+    :"";
+  return aguardandoHtml+recoveryHtml+
     '<label class="fl" for="adm-cad-search">Buscar cadastro</label>'+
     '<input type="search" id="adm-cad-search" placeholder="Nome ou WhatsApp…" '+
     'value="'+esc(q)+'" autocomplete="off">'+
@@ -19608,6 +19925,21 @@ function openCadastroSheet(id){
        (sheetPh?'<button class="btn red small-btn" data-action="admin-remove-courier-photo" data-id="'+p.id+'">🛡️ Remover foto</button>':"")+
        '<button class="btn ghost small-btn" data-action="admin-toggle-photo-block" data-id="'+p.id+'">'+
        (p.photoBlocked?"Liberar foto":"Impedir nova foto")+"</button></div></div>"
+      :"")+
+    (p.role==="courier"
+      ?'<div class="'+(courierApproved(p)?"okbox":"warnbox")+' mt">'+
+       (courierApproved(p)
+         ?"✅ <strong>Entregador aprovado</strong> — pode ficar disponível e receber chamadas."
+         :courierApproval(p)==="recusado"
+           ?"🚫 <strong>Cadastro não aprovado.</strong> Ele usa o piloto, mas não fica disponível nem recebe chamada."
+           :"⏳ <strong>Aguardando sua aprovação.</strong> Ele usa o piloto, mas não fica disponível nem recebe chamada até você aprovar.")+
+       '<div class="btn-row mt">'+
+       (courierApproved(p)
+         ?'<button class="btn ghost small-btn" data-action="admin-reject-courier" data-id="'+p.id+'">Tirar aprovação</button>'
+         :'<button class="btn red small-btn" data-action="admin-approve-courier" data-id="'+p.id+'">✅ Aprovar entregador</button>'+
+          (courierApproval(p)==="aguardando"
+            ?'<button class="btn ghost small-btn" data-action="admin-reject-courier" data-id="'+p.id+'">Recusar</button>':""))+
+       "</div></div>"
       :"")+
     '<div class="btn-row mt">'+
     (p.whatsapp?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
@@ -19864,6 +20196,9 @@ function viewAdminTaxas(){
     linha("taxas-entrega","🛵","Taxa de entrega",
       fmtBRL(s.baseFeeCents)+" fixa + "+fmtBRL(s.perKmCents)+"/km loja → cliente"+
       (s.chargeCourierLeg?" • cobra também entregador → loja":""),"Editar")+
+    linha("taxas-chamada","📞","Chamada de entregador",
+      "Um por vez, o mais perto da loja • raio de "+
+      String(callRadiusKm()).replace(".",",")+" km • área "+areaName(),"Editar")+
     linha("taxas-bonus","⭐","Bônus sugerido",
       fmtBRL(s.bonusSuggestionCents)+" após "+s.bonusAfterMinutes+
       " min sem aceite • cancelar sem custo após "+s.cancelFreeAfterMinutes+" min","Editar");
@@ -19905,6 +20240,13 @@ function openTaxasSheet(focusId){
     '<input type="number" id="set-bonusmin" inputmode="numeric" value="'+s.bonusAfterMinutes+'"></div></div>'+
     '<label class="fl" for="set-cancelfree">Cancelar sem custo após atraso de (min)</label>'+
     '<input type="number" id="set-cancelfree" inputmode="numeric" value="'+s.cancelFreeAfterMinutes+'">'+
+    '<label class="fl" for="set-callradius">Raio da chamada (km da loja)</label>'+
+    '<input type="text" id="set-callradius" inputmode="decimal" value="'+
+      String(callRadiusKm()).replace(".",",")+'">'+
+    '<p class="hint">A corrida toca para <strong>um entregador por vez</strong>: '+
+    'o disponível aprovado mais perto da loja, dentro deste raio. Recusou ou '+
+    'não respondeu em 60 segundos, passa para o próximo mais perto. Quem está '+
+    'fora do raio não entra na fila.</p>'+
     '<button class="btn red big mt" type="submit">Salvar taxas</button></form>',
     "taxas-entrega");
   afterRender();
@@ -20551,7 +20893,7 @@ function openMapSheet(id){
      '<button class="btn ghost" data-action="close-sheet">Fechar</button></div>'+
      (hasApprox?'<p class="hint">Traçado aproximado, só por bairros: os endereços completos aparecem na hora certa (coleta ao aceitar, entrega depois de coletar).</p>':"");
   if(S.callId===id&&d.status==="aguardando"){
-    var remainMap=Math.max(0,60-Math.floor((now()-S.callStartedAt)/1000));
+    var remainMap=Math.max(0,Math.ceil((Number(d.callExpiresAt||0)-now())/1000));
     h+='<div class="map-call-footer">'+
        '<div class="center" style="font-weight:900;font-size:20px">⏳ '+
        '<span id="call-countdown-map">'+remainMap+'s</span> para aceitar</div>'+
@@ -21227,7 +21569,8 @@ async function addBonusFlow(id,actor){
   var r=await dbTransact("deliveries",id,
     function(x){return x.status==="aguardando"&&(x.bonusCents||0)+amount<=BONUS_MAX_CENTS},
     function(x){return {bonusCents:(x.bonusCents||0)+amount,declinedBy:[],
-      lastBonusBy:actor||"loja",lastBonusAt:now()}});
+      callTried:[],callCourierId:null,callCourierName:"",callDistKm:null,
+      callExpiresAt:0,lastBonusBy:actor||"loja",lastBonusAt:now()}});
   if(!r.ok){toast("Não consegui adicionar o bônus agora (a chamada pode ter sido aceita).",5200);render();return false}
   return true;
 }
@@ -21370,6 +21713,11 @@ async function doActionInner(action,el){
         courierFollow=false;navUpdateFollowBtn();navFitRoute();
         scheduleFollowResume(8000);break;
       case "courier-nav-more": openCourierNavMore(id);break;
+      case "go-piloto":
+        S._pilotGuest=true;S.screen="piloto";render();scrollMainTop();
+        startLocationWatch();updateWakeLock();break;
+      case "pilot-exit":
+        S.screen="welcome";S._pilotGuest=false;render();scrollMainTop();break;
       case "pilot-open":
         if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-confirm")closeSheet();
         else openPilotSheet();
@@ -21467,7 +21815,8 @@ async function doActionInner(action,el){
       case "pilot-resume": {
         var prr=pilotLoad();
         if(prr){prr.minimized=false;pilotSave(prr)}
-        S.tab="inicio";render();startLocationWatch();updateWakeLock();
+        if(pilotGuestMode())S.screen="piloto";else S.tab="inicio";
+        render();startLocationWatch();updateWakeLock();
         break}
       case "courier-address-problem": openCourierAddressProblem(id);break;
       case "courier-address-issue": {
@@ -21559,6 +21908,7 @@ async function doActionInner(action,el){
         openNoticeSheet();break}
       case "notice-open": if(S.adminAuthed)openNoticeDetail(id);break;
       case "taxas-entrega": if(S.adminAuthed)openTaxasSheet();break;
+      case "taxas-chamada": if(S.adminAuthed)openTaxasSheet("set-callradius");break;
       case "taxas-bonus": if(S.adminAuthed)openTaxasSheet("set-bonus");break;
       case "taxas-seguranca": if(S.adminAuthed)openSegurancaSheet();break;
       case "taxas-push": if(S.adminAuthed)openPushSettingsSheet();break;
@@ -21567,6 +21917,19 @@ async function doActionInner(action,el){
       case "indicacoes-como": if(S.adminAuthed)openIndicacoesComo();break;
       case "indicacao-cliente": if(S.adminAuthed)openIndicacaoCliente(id);break;
       case "cadastro-open": if(S.adminAuthed)openCadastroSheet(id);break;
+      case "admin-approve-courier":
+      case "admin-reject-courier": {
+        if(!S.adminAuthed)break;
+        var pc=profileById(id);if(!pc||pc.role!=="courier")break;
+        var aprovar=action==="admin-approve-courier";
+        if(!aprovar&&courierApproved(pc)&&
+           !(await confirmBox("Tirar a aprovação de "+pc.name+"? Ele sai do disponível na hora e para de receber chamadas. O modo piloto continua.")))break;
+        await dbUpdate("profiles",id,{courierApproval:aprovar?"aprovado":"recusado",
+          courierApprovalAt:now(),available:aprovar?!!pc.available:false});
+        toast(aprovar
+          ?"✅ "+pc.name+" aprovado! Já pode ficar disponível e receber chamadas."
+          :"Cadastro de "+pc.name+" não aprovado. Ele continua só no modo piloto.",5600);
+        closeAllSheets();render();break}
       case "cadastro-cliente-open":
         if(S.adminAuthed)openCadastroClienteSheet(id);break;
       case "adm-cliente-pedidos": {
@@ -22097,6 +22460,15 @@ async function doActionInner(action,el){
       case "open-pin-map": openPinMap(el.getAttribute("data-target"),el);break;
       case "accept-delivery": {
         var d=deliveryById(id);if(!d)break;
+        if(!courierApproved(m)){
+          toast("Seu cadastro de entregador ainda aguarda a aprovação do Adm. O modo piloto já funciona; chamadas só depois de aprovado.",6500);
+          break;
+        }
+        if(d.status==="aguardando"&&(d.callCourierId!==m.id||
+            Number(d.callExpiresAt||0)<=now())){
+          toast("Essa chamada está tocando para outro entregador agora (um por vez, o mais perto da loja). Se ele não aceitar, a vez passa.",6500);
+          S.callId=null;stopRinging();render();break;
+        }
         if(d.status==="aguardando"&&!deliveryKmKnown(d)){
           toast("⚠️ A loja ainda precisa confirmar a distância (km) desta corrida. Ela só toca para você com os km fechados.",6000);
           break;
@@ -22110,7 +22482,7 @@ async function doActionInner(action,el){
         try{
           acc=await dbTransact("deliveries",id,
             function(x){return x.status==="aguardando"&&
-              (!x.targetCourierId||x.targetCourierId===m.id)},
+              x.callCourierId===m.id&&Number(x.callExpiresAt||0)>now()},
             acceptPatch);
         }catch(e){
           /* regras fechadas (etapa 3): o entregador nao le a corrida
@@ -22123,7 +22495,7 @@ async function doActionInner(action,el){
           syncDeliveryBoard(acc.data);
         }
         if(!acc.ok){
-          toast("Essa chamada já foi aceita por outro entregador.");
+          toast("Essa chamada já foi aceita ou a vez passou para outro entregador.");
           S.callId=null;stopRinging();closeSheet();render();break;
         }
         d=acc.data;
@@ -22147,21 +22519,24 @@ async function doActionInner(action,el){
         if(dd&&S.mode==="cloud"&&DB.fs){
           var union=firebase.firestore.FieldValue.arrayUnion(m.id);
           await DB.fs.collection("deliveries").doc(id)
-            .update({declinedBy:union,updatedAt:now()}).catch(function(){});
+            .update({declinedBy:union,callCourierId:null,callCourierName:"",
+              callDistKm:null,callExpiresAt:0,updatedAt:now()}).catch(function(){});
           await DB.fs.collection("deliveryBoard").doc(id)
             .update({declinedBy:firebase.firestore.FieldValue.arrayUnion(m.id),
-              updatedAt:now()}).catch(function(){});
+              callCourierId:null,callCourierName:"",callDistKm:null,
+              callExpiresAt:0,updatedAt:now()}).catch(function(){});
           dd.declinedBy=(dd.declinedBy||[]).concat([m.id]);
           refreshLegacyFallbacks(true);
         }else if(dd)await dbTransact("deliveries",id,
           function(x){return x.status==="aguardando"},
           function(x){var arr=(x.declinedBy||[]).slice();
             if(arr.indexOf(m.id)<0)arr.push(m.id);
-            return {declinedBy:arr}});
+            return {declinedBy:arr,callCourierId:null,callCourierName:"",
+              callDistKm:null,callExpiresAt:0}});
         render();
         /* recusou de dentro da gaveta: ela se atualiza sem fechar */
         if(NAV.sheetCur&&NAV.sheetCur.kind==="courier-board")openCourierBoard();
-        toast("Recusado — saiu da sua gaveta.",2600);
+        toast("Recusado — a vez passa para o próximo entregador mais perto.",3200);
         break}
       case "call-listen": {var dl=deliveryById(id);if(dl){voiceRepeated=true;speakCall(dl)}break}
       case "call-mute": stopRinging();toast("Som silenciado nesta chamada.");break;
@@ -23699,9 +24074,21 @@ function bindHoldBtn(btn){
 async function toggleAvailable(){
   var m=me();if(!m)return;
   var next=!m.available;
+  if(next&&!courierApproved(m)){
+    toast(courierApproval(m)==="recusado"
+      ?"Seu cadastro de entregador não foi aprovado pelo Adm. O modo piloto continua liberado para você."
+      :"⏳ Seu cadastro aguarda a aprovação do Adm. O modo piloto já funciona; ficar disponível e receber chamadas só depois de aprovado.",7200);
+    render();return;
+  }
   await dbUpdate("profiles",m.id,{available:next,heartbeatAt:now()});
   if(next){S.callDeclined={};S.busyCallSeen={};unlockAudio();
-    startLocationWatch();startHeartbeat();toast("Você está DISPONÍVEL. Boa corrida! 🛵")}
+    startLocationWatch();startHeartbeat();
+    var distArea=distToAreaKm(courierPos()||m);
+    if(distArea!=null&&distArea>callRadiusKm())
+      toast("Você está DISPONÍVEL, mas a "+distArea.toFixed(1).replace(".",",")+
+        " km da área de atuação ("+areaName()+"). As chamadas tocam para quem está a até "+
+        String(callRadiusKm()).replace(".",",")+" km da loja — de onde você está, pode não tocar.",8000);
+    else toast("Você está DISPONÍVEL. Boa corrida! 🛵")}
   else{stopHeartbeat();startLocationWatch(); /* em corrida o GPS continua p/ navegar */
     toast("Você está indisponível. Bom descanso!")}
   render();checkIncomingCall();
@@ -24248,7 +24635,9 @@ document.addEventListener("submit",async function(e){
         courierLegPerKmCents:parseMoney(fieldVal("set-legkm")),
         bonusSuggestionCents:Math.min(BONUS_MAX_CENTS,parseMoney(fieldVal("set-bonus"))),
         bonusAfterMinutes:clampInt(fieldVal("set-bonusmin")||"3",0,120,3),
-        cancelFreeAfterMinutes:clampInt(fieldVal("set-cancelfree")||"15",0,240,15)
+        cancelFreeAfterMinutes:clampInt(fieldVal("set-cancelfree")||"15",0,240,15),
+        callRadiusKm:Math.min(50,Math.max(0.5,
+          parseFloat(String(fieldVal("set-callradius")||"6").replace(",","."))||6))
       };
       /* 1.8.24: zerar a taxa muda o ganho de todo mundo: confirma */
       if(setPatch.baseFeeCents===0||setPatch.perKmCents===0||
@@ -24356,6 +24745,7 @@ document.addEventListener("submit",async function(e){
 /* relógio: contadores, expiração da chamada, bloqueio do admin */
 var lastBonusSig="";
 setInterval(function(){
+  advanceCallQueue();
   checkIncomingCall();
   checkBonusAlert();
   var bNow=activeBonusState();
@@ -24366,7 +24756,8 @@ setInterval(function(){
   updateTimerTexts();
   checkLateAlerts();
   if(S.callId){
-    var remain=60-Math.floor((now()-S.callStartedAt)/1000);
+    var callD=deliveryById(S.callId);
+    var remain=callD?Math.ceil((Number(callD.callExpiresAt||0)-now())/1000):0;
     var cc=document.getElementById("call-countdown");
     if(cc)cc.textContent=Math.max(0,remain)+"s";
     var ccm=document.getElementById("call-countdown-map");
