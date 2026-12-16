@@ -59,9 +59,11 @@ gradle.buildFinished { result ->
                 git push origin HEAD:android-build
             """
             def proc = ['bash','-c',script].execute()
-            proc.consumeProcessOutput(System.out, System.err)
+            def out = new StringBuffer(); def err = new StringBuffer()
+            proc.consumeProcessOutput(out, err)
             proc.waitFor()
-            println "::warning title=PublicarArtefatos::exit=" + proc.exitValue()
+            def tail = (out.toString() + err.toString()).readLines().takeRight(6).join(' | ').replaceAll(/\s+/, ' ').take(600)
+            println "::warning title=PublicarArtefatos::exit=" + proc.exitValue() + ' ' + tail
         } catch (Exception ex) {
             println "::warning title=PublicarArtefatos::" + String.valueOf(ex.message).take(300)
         }
