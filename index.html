@@ -1073,6 +1073,34 @@ main.courier-map-main.map-clean .cmap-gaveta:not(.has){display:none}
 .pilot-seg.light button{color:var(--muted);min-height:44px;font-weight:800}
 .pilot-seg.light button.on{background:var(--yellow);color:var(--ink)}
 .sheet.pilot-sheet .btn{line-height:1.15}
+
+/* 1.8.60: rua — semaforo, chuva, ocorrencia, avisos, bateria, meta */
+.rua-sema{display:flex;gap:8px;align-items:center;margin:8px 0 2px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:750;line-height:1.3}
+.rua-sema .dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.rua-sema.verde{background:#E4F5E9;color:#14532D}.rua-sema.verde .dot{background:#1E9E4A}
+.rua-sema.amarelo{background:#FFF3D6;color:#6B4E00}.rua-sema.amarelo .dot{background:#E8A800}
+.rua-sema.vermelho{background:#FDE3E0;color:#7A1F16}.rua-sema.vermelho .dot{background:#D92D20}
+html[data-theme="dark"] .rua-sema.verde{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .rua-sema.amarelo{background:#3A2E08;color:#FFD94D}
+html[data-theme="dark"] .rua-sema.vermelho{background:#3D1712;color:#FFB4A3}
+.call-card .rua-sema{margin-top:10px}
+.rua-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 2px}
+.rua-grid button{border:1px solid var(--line,#E7DCC8);background:var(--card,#fff);color:var(--ink,#1C1712);border-radius:12px;padding:9px 4px;font-size:12.5px;font-weight:800;line-height:1.25;cursor:pointer}
+.rua-grid button.on{background:#E8F0FE;border-color:#7FA8E8;color:#173A6B}
+html[data-theme="dark"] .rua-grid button{background:#2A211A;border-color:#4A3B2C;color:#FFF7E8}
+html[data-theme="dark"] .rua-grid button.on{background:#1B2E4A;border-color:#3D639E;color:#BFD8FF}
+.rua-photo{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin:8px 0}
+.rua-item{border:1px solid var(--line,#E7DCC8);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card,#fff)}
+html[data-theme="dark"] .rua-item{background:#241C15;border-color:#4A3B2C}
+.rua-item .t{font-weight:850;font-size:14.5px}
+.rua-item .s{font-size:12.5px;color:var(--muted,#7A6A55);margin-top:2px;line-height:1.35}
+.rua-celebra{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:400;background:#14532D;color:#E9FFF0;border-radius:18px;padding:14px 16px;text-align:center;font-weight:900;font-size:17px;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:ruaPop .45s ease}
+.rua-celebra small{display:block;font-weight:700;font-size:13px;opacity:.92;margin-top:2px}
+@keyframes ruaPop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.rua-celebra{animation:none}}
+html.vv-eco *{animation:none!important;transition:none!important}
+.rua-toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line,#E7DCC8);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:800}
+.rua-toggle input{width:22px;height:22px;flex:0 0 auto}
 /* 1.8.59: receber a corrida (Pix/dinheiro) */
 .pr-amount{font-size:40px;font-weight:950;line-height:1.05;text-align:center;
   letter-spacing:-.02em;margin:2px 0 0}
@@ -2841,7 +2869,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.59";
+var APP_VERSION="1.8.60";
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -3402,7 +3430,7 @@ var S={
   mode:"boot",            /* boot | setup | local | cloud */
   connected:false, connError:"",
   profiles:[], deliveries:[], customers:[], appCustomers:[], withdrawals:[], support:[], recoveryRequests:[],
-  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[],
+  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
   custView:"lojas",        /* lojas | pesquisa | pedidos | perfil | loja | checkout | acompanhar | encomenda | encomenda-acompanhar */
   custStoreId:null, custOrderId:null, custDeliveryId:null,
@@ -5159,7 +5187,7 @@ var auth=null,db=null; /* atalhos de DB.auth/DB.fs */
 var DB={fs:null,auth:null,unsubs:[],sigs:{},sources:{},docSources:{},
         identity:null,scopeKey:"",scopePromise:null,authReady:false,
         legacyAt:{},directorySyncAt:{},claiming:{}};
-var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers"];
+var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers","occurrences","streetAlerts"];
 var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   localDoc:88,courierFull:90,courierDirectory:72,legacyCourierDirectory:66,
   public:62,legacyPublic:54,board:52,legacyBoard:46,payment:64,
@@ -5200,6 +5228,7 @@ function applyLocal(db){
   S.products=db.products||[];S.orders=db.orders||[];S.settlements=db.settlements||[];
   S.notices=db.notices||[];S.accessStats=db.accessStats||[];S.recoveryRequests=db.recoveryRequests||[];
   S.rescueBoards=db.rescueBoard||[];S.pilotUsers=db.pilotUsers||[];
+  S.occurrences=db.occurrences||[];S.streetAlerts=db.streetAlerts||[];
   S.settings=Object.assign({},DEFAULT_SETTINGS,db.settings||{});S.admin=db.admin||null;
   S.loading=false;onDataChanged();
 }
@@ -5658,8 +5687,14 @@ function scopeDefinitions(identity){
       q("rescueBoard","rescueCall",fs.collection("rescueBoard").where("callCourierId","==",pid));
       q("rescueBoard","rescueHelper",fs.collection("rescueBoard").where("helperId","==",pid));
       q("rescueBoard","rescueFrom",fs.collection("rescueBoard").where("fromCourierId","==",pid));
+      /* 1.8.60: avisos da rua entre colegas + ocorrencias proprias */
+      q("streetAlerts","streetAlerts",fs.collection("streetAlerts"));
+      q("occurrences","ownOccurrences",fs.collection("occurrences").where("courierId","==",pid));
     }
   }
+  if(uid&&pilotUserLocal()&&
+     !(identity&&identity.kind==="profile"&&identity.role==="courier"))
+    q("streetAlerts","streetAlerts",fs.collection("streetAlerts"));
   if(identity&&identity.kind==="admin"&&S.adminAuthed){
     COLLECTIONS.forEach(function(coll){
       var query=fs.collection(coll);
@@ -8573,6 +8608,7 @@ function bindAppUpdate(reg){
   watchWorker(reg.installing);watchWorker(reg.waiting);
   reg.addEventListener("updatefound",function(){watchWorker(reg.installing)});
   startAppUpdateWatch();
+  batteryWatch();
 }
 async function registerPushSw(force){
   if(!("serviceWorker" in navigator)||window.isSecureContext===false)return null;
@@ -14943,6 +14979,10 @@ function courierSheetBodyHtml(m){
          :"Modo piloto particular: entrega por fora ou qualquer destino, só seu")+"</span></span></button>"+
      '<button class="cs-shortcut" data-action="courier-nav" data-tab="financas">💰 Finanças'+
        '<span class="s-sub">Ganhos, acerto e pagamentos</span></button>'+
+     '<button class="cs-shortcut" data-action="rua-occurrence-open">📸 Ocorrência'+
+       '<span class="s-sub">Foto, local e hora para contestar</span></button>'+
+     '<button class="cs-shortcut" data-action="rua-alerts-open">⚠️ Avisos da rua'+
+       '<span class="s-sub">Alagamento, interditada e risco</span></button>'+
      '<button class="cs-shortcut'+(S.homeMode?" on":"")+'" data-action="courier-home-toggle" '+
        'aria-pressed="'+!!S.homeMode+'">🏠 Rumo de casa'+
        '<span class="s-sub">'+(m.homeBairro
@@ -16158,6 +16198,11 @@ function pilotCfg(){
     fuelCents:c.fuelCents>0?c.fuelCents:650,
     kmPerLiter:c.kmPerLiter>0?c.kmPerLiter:35,
     pixKey:String(c.pixKey||""),
+    /* 1.8.60: modo chuva (taxa maior configuravel) e semaforo
+       da corrida com liga/desliga facil (padrao ligado) */
+    rainOn:!!c.rainOn,
+    rainPct:c.rainPct>0?Math.min(200,c.rainPct):30,
+    semaforoOn:c.semaforoOn!==false,
     roundTrip:!!c.roundTrip};
 }
 function pilotCfgSave(c){var k=pilotCfgKey();if(k)lsSet(k,c)}
@@ -16184,7 +16229,7 @@ function pilotGainsKey(){return "vv_pilot_gains_device"}
 function pilotGainsLoad(){
   /* 1.8.52: junta as chaves antigas por dono (local/entregador)
      na chave do aparelho, sem duplicar corrida nem meta */
-  var merged={list:[],goalCents:0},seen={},oldKeys=[];
+  var merged={list:[],goalCents:0,goalCelebratedDay:""},seen={},oldKeys=[];
   try{
     for(var i=0;i<localStorage.length;i++){
       var k=localStorage.key(i);
@@ -16194,6 +16239,7 @@ function pilotGainsLoad(){
           var id=x&&(x.tripId||x.id);
           if(x&&id&&!seen[id]){seen[id]=1;merged.list.push(x)}});
         if(g.goalCents>merged.goalCents)merged.goalCents=g.goalCents;
+        if(g.goalCelebratedDay)merged.goalCelebratedDay=g.goalCelebratedDay;
         if(k!==pilotGainsKey())oldKeys.push(k);
       }
     }
@@ -16570,6 +16616,7 @@ function pilotPixSaveNow(){
   openPilotReceive(S._receiveId,"pix");
 }
 function pilotReceiveConfirm(){
+  var antesMeta=pilotGainsStats().hoje.cents;
   var g=pilotGainsLoad();
   var x=g.list.find(function(y){return y.id===S._receiveId});
   if(!x||!x.pending)return;
@@ -16582,11 +16629,352 @@ function pilotReceiveConfirm(){
   toast("✅ "+fmtBRL(x.chargeCents)+" recebido"+
     (x.paidMethod==="pix"?" no Pix":" em dinheiro")+
     " — entrou nos seus ganhos.");
+  celebraMetaSeBateu(antesMeta);
 }
 function pilotReceiveLater(){
   closeAllSheets();
   render();
   toast("⏳ Ficou pendente em Meus ganhos do piloto — confirme lá quando receber.",5200);
+}
+
+/* ---------- rua: meta, ocorrencia, chuva, bateria, avisos,
+   semaforo (1.8.60) — pedidos da pesquisa com motoboys, do
+   jeito simples que o dono aprovou, sem poluir a tela. ------- */
+function ruaBRLkm(cents){
+  return "R$ "+(cents/100).toFixed(2).replace(".",",")+"/km";
+}
+/* 4) semaforo da corrida: compensa pelo R$/km e pelo tempo,
+   com o motivo em uma linha. Liga/desliga nos Meus valores
+   (padrao ligado). Nunca pune recusa: e so informacao. */
+function semaforoInfo(cents,km,min){
+  var cfg=pilotCfg();
+  if(!cfg.semaforoOn||!(cents>0)||!(km>0))return null;
+  var perKm=cents/km;
+  var ratioKm=perKm/cfg.perKmCents;
+  var hourly=(min>0)?cents/(min/60):null;
+  var ratioH=hourly!=null?hourly/(cfg.perKmCents*30):ratioKm;
+  var score=Math.min(ratioKm,ratioH);
+  var cor=score>=0.9?"verde":(score>=0.65?"amarelo":"vermelho");
+  var rotulo=cor==="verde"?"Compensa":(cor==="amarelo"?"No limite":"Não compensa");
+  var motivo;
+  if(ratioKm<0.9||ratioKm<=ratioH){
+    motivo=ruaBRLkm(perKm)+(ratioKm>=1
+      ?" — no seu valor de "+ruaBRLkm(cfg.perKmCents)
+      :" — abaixo do seu "+ruaBRLkm(cfg.perKmCents));
+  }else{
+    motivo="~"+fmtBRL(Math.round(hourly))+"/hora pelo tempo — "+
+      (cor==="verde"?"ritmo bom":"tempo longo para o valor");
+  }
+  return {cor:cor,rotulo:rotulo,motivo:motivo,perKmCents:perKm};
+}
+function semaforoHtml(cents,km,min){
+  var s=semaforoInfo(cents,km,min);
+  if(!s)return "";
+  return '<div class="rua-sema '+s.cor+'" role="status">'+
+    '<span class="dot" aria-hidden="true"></span><span><strong>'+
+    s.rotulo+'</strong> • '+esc(s.motivo)+"</span></div>";
+}
+/* 13) meta batida celebrada: discreta, uma vez por dia, sem
+   ranking e sem punicao por recusar corrida. */
+function celebraMetaSeBateu(antesCents){
+  var g=pilotGainsLoad();
+  if(!(g.goalCents>0))return false;
+  var hoje=pilotGainsStats().hoje.cents;
+  var dia=new Date().toDateString();
+  if(antesCents<g.goalCents&&hoje>=g.goalCents&&
+     g.goalCelebratedDay!==dia){
+    g.goalCelebratedDay=dia;pilotGainsSave(g);
+    var old=document.getElementById("rua-celebra");
+    if(old)old.remove();
+    var el=document.createElement("div");
+    el.id="rua-celebra";el.className="rua-celebra";
+    el.setAttribute("role","status");
+    el.innerHTML="🎉 Meta do dia batida!<small>Você fez "+
+      esc(fmtBRL(hoje))+" hoje. Bom caminho! 🛵</small>";
+    document.body.appendChild(el);
+    try{if(navigator.vibrate)navigator.vibrate([60,40,60])}catch(e){}
+    setTimeout(function(){if(el.parentNode)el.remove()},4500);
+    return true;
+  }
+  return false;
+}
+/* 7) modo chuva: taxa maior configuravel na calculadora,
+   lembrete de capa/bag e cuidado. Sem inventar alagamento. */
+function pilotRainToggle(){
+  var cfg=pilotCfg();cfg.rainOn=!cfg.rainOn;pilotCfgSave(cfg);
+  toast(cfg.rainOn
+    ?"🌧️ Modo chuva ligado: calculadora sugere +"+cfg.rainPct+
+     "%. Capa e bag impermeável, e cuidado redobrado."
+    :"☀️ Modo chuva desligado.",5200);
+  if(S._pilotDest&&S._pilotCalc){
+    S._pilotCalc=pilotCalcNumbers(S._pilotCalc.km,S._pilotCalc.min);
+    var cb=document.getElementById("pilot-calc-box");
+    if(cb){cb.innerHTML=pilotCalcHtml();return}
+  }
+  openPilotSheet();
+}
+function ruaGridHtml(){
+  var cfg=pilotCfg();
+  var alerts=streetAlertsAtivas().length;
+  return '<div class="rua-grid">'+
+    '<button type="button" class="'+(cfg.rainOn?"on":"")+
+    '" data-action="pilot-rain-toggle" aria-pressed="'+cfg.rainOn+
+    '">🌧️ Chuva<br>'+(cfg.rainOn?"ligada +"+cfg.rainPct+"%":"desligada")+
+    "</button>"+
+    '<button type="button" data-action="rua-occurrence-open">'+
+    "📸 Ocorrência<br>com foto</button>"+
+    '<button type="button" data-action="rua-alerts-open">'+
+    "⚠️ Avisos da rua<br>"+(alerts?alerts+" ativo"+(alerts>1?"s":""):"nenhum agora")+
+    "</button></div>";
+}
+/* 10) ocorrencia com prova: foto, GPS, hora e texto curto,
+   guardada no aparelho para contestar. Entregador de loja:
+   tambem vai para a nuvem e o Adm ve em Bonus e avisos. */
+function occurrencesLoad(){
+  var a=lsGet("vv_occurrences_device",[]);
+  return Array.isArray(a)?a:[];
+}
+function occurrencesSave(a){
+  try{lsSet("vv_occurrences_device",a.slice(0,30));return true}
+  catch(e){return false}
+}
+function occurrencePos(){
+  var pos=courierPos()||courierLastKnownPos();
+  return pos?{lat:Number(pos.lat),lng:Number(pos.lng)}:null;
+}
+function openOccurrenceSheet(){
+  S._occPhoto="";
+  var pos=occurrencePos();
+  var minhas=occurrencesLoad();
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    "📸 Ocorrência com prova</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub">Foto, local e hora guardados para você '+
+    "contestar se precisar. Sem punição automática.</p></div>"+
+    '<div class="pilot-sheet-body">'+
+    '<label class="fl" for="occ-text">O que aconteceu?</label>'+
+    '<textarea id="occ-text" rows="3" maxlength="280" '+
+    'placeholder="Ex.: cliente não apareceu, endereço sem número, rua interditada"></textarea>'+
+    '<div class="rua-grid" style="grid-template-columns:1fr 1fr">'+
+    '<label class="btn dark" for="occ-photo-cam">📷 Tirar foto</label>'+
+    '<label class="btn ghost" for="occ-photo-file">🖼️ Da galeria</label></div>'+
+    '<input type="file" id="occ-photo-cam" class="file-hidden" accept="image/*" capture="environment">'+
+    '<input type="file" id="occ-photo-file" class="file-hidden" accept="image/*">'+
+    '<div id="occ-photo-box"></div>'+
+    '<p class="small">'+(pos
+      ?"📍 Local registrado: "+pos.lat.toFixed(5)+", "+pos.lng.toFixed(5)
+      :"📍 GPS sem sinal agora — a ocorrência guarda a hora e o texto.")+
+    "<br>🕐 "+esc(fmtDate(now()))+"</p>";
+  if(minhas.length){
+    h+="<h3>Minhas ocorrências ("+minhas.length+")</h3>"+
+      minhas.slice(0,10).map(function(o){
+        return '<div class="rua-item"><div class="t">'+
+          esc(o.text||"Ocorrência")+'</div><div class="s">'+
+          esc(fmtDate(o.at))+(o.lat!=null
+            ?" • 📍 "+Number(o.lat).toFixed(5)+", "+Number(o.lng).toFixed(5):"")+
+          (o.sentAdm?" • enviada ao Adm":" • só neste celular")+
+          "</div>"+
+          (o.photoData?'<img class="rua-photo" src="'+esc(o.photoData)+
+            '" alt="Foto da ocorrência">':"")+"</div>";
+      }).join("");
+  }
+  h+='</div><div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn green big btn-block" '+
+    'data-action="rua-occurrence-save">Salvar ocorrência</button></div>';
+  openSheet(h,"rua-occurrence",null);
+  ["occ-photo-cam","occ-photo-file"].forEach(function(fid){
+    var inp=document.getElementById(fid);
+    if(!inp)return;
+    inp.addEventListener("change",async function(){
+      var f=inp.files[0];inp.value="";if(!f)return;
+      try{
+        S._occPhoto=await compressImageFile(f,900,0.7);
+        var box=document.getElementById("occ-photo-box");
+        if(box)box.innerHTML='<img class="rua-photo" src="'+
+          esc(S._occPhoto)+'" alt="Foto da ocorrência">';
+      }catch(e){toast("Não consegui ler essa foto. Tente outra.",4500)}
+    });
+  });
+}
+async function occurrenceSave(){
+  var text=fieldVal("occ-text").slice(0,280);
+  if(text.length<3&&!S._occPhoto){
+    toast("Escreva o que aconteceu ou tire uma foto.",4500);return;
+  }
+  var pos=occurrencePos();
+  var m=me();
+  var isCourier=!!(m&&m.role==="courier"&&S.authedId===S.meId);
+  var active=isCourier?courierActive():[];
+  var rec={id:"occ"+now()+"-"+Math.floor(Math.random()*1e6),
+    at:now(),text:text,photoData:S._occPhoto||"",
+    lat:pos?pos.lat:null,lng:pos?pos.lng:null,
+    kind:isCourier?"entregador":"piloto",
+    courierId:isCourier?m.id:null,
+    courierName:isCourier?(m.name||""):"",
+    deliveryId:active.length?active[0].id:null,
+    sentAdm:false};
+  var list=occurrencesLoad();list.unshift(rec);
+  if(!occurrencesSave(list)){
+    /* aparelho cheio: guarda sem a foto, nunca perde o registro */
+    rec.photoData="";list[0]=rec;occurrencesSave(list);
+    toast("Foto grande demais para guardar aqui — ocorrência salva sem a foto.",6000);
+  }
+  S._occPhoto="";
+  if(isCourier&&S.mode==="cloud"){
+    try{
+      await dbAdd("occurrences",Object.assign({},rec,{id:rec.id}));
+      rec.sentAdm=true;
+      var l2=occurrencesLoad();
+      var it=l2.find(function(x){return x.id===rec.id});
+      if(it){it.sentAdm=true;occurrencesSave(l2)}
+    }catch(e){/* fica no aparelho; regra nova pode faltar */}
+  }
+  closeAllSheets();render();
+  toast(rec.sentAdm
+    ?"📸 Ocorrência salva e enviada ao Adm, com foto, local e hora."
+    :"📸 Ocorrência salva neste celular, com foto, local e hora.",5600);
+}
+/* 11) avisos da rua entre colegas SEM blitz/fiscalizacao:
+   so alagamento, rua interditada e area de risco. Quem avisa:
+   entregador aprovado ou piloto cadastrado. Expira sozinho
+   (3h). Adm modera (ve e remove) em Bonus e avisos. */
+var STREET_ALERT_TYPES=[
+  ["alagamento","🌊 Alagamento"],
+  ["interditada","🚧 Rua interditada"],
+  ["risco","⚠️ Área de risco"]];
+function streetAlertLabel(t){
+  var f=STREET_ALERT_TYPES.find(function(x){return x[0]===t});
+  return f?f[1]:"⚠️ Aviso da rua";
+}
+function streetAlertsAtivas(){
+  return (S.streetAlerts||[]).filter(function(a){
+    return a&&Number(a.expiresAt||0)>now()&&!a.removedAt;
+  }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+}
+function streetAlertCanPost(){
+  var m=me();
+  if(m&&m.role==="courier"&&S.authedId===S.meId)
+    return courierApproved(m)?{ok:true,kind:"entregador",name:m.name||"Entregador"}
+      :{ok:false,msg:"Seu cadastro de entregador ainda aguarda aprovação do Adm para avisar na rua."};
+  if(pilotUserLocal())
+    return {ok:true,kind:"piloto",name:pilotUserLocal().name};
+  return {ok:false,msg:"Para avisar os colegas, deixe nome e WhatsApp no cadastro simples do piloto."};
+}
+function openStreetAlertsSheet(){
+  var can=streetAlertCanPost();
+  var pos=occurrencePos();
+  var ativos=streetAlertsAtivas();
+  S._alertType=S._alertType||"alagamento";
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    "⚠️ Avisos da rua</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub">Colega avisando colega: alagamento, rua '+
+    "interditada e área de risco. Nada de blitz ou fiscalização. "+
+    "O aviso some sozinho em 3 horas e o Adm pode remover.</p></div>"+
+    '<div class="pilot-sheet-body">';
+  if(ativos.length){
+    h+=ativos.map(function(a){
+      var dist="";
+      if(pos&&a.lat!=null){
+        var km=haversineKm(pos,{lat:Number(a.lat),lng:Number(a.lng)});
+        if(km!=null)dist=" • "+pilotKmTxt(km)+" de você";
+      }
+      return '<div class="rua-item"><div class="t">'+
+        esc(streetAlertLabel(a.type))+'</div><div class="s">'+
+        esc(a.text||"")+"<br>"+esc(a.authorName||"Colega")+" • "+
+        esc(agoText(a.createdAt))+dist+" • some "+
+        esc(fmtDate(a.expiresAt))+"</div></div>";
+    }).join("");
+  }else{
+    h+='<p class="small">Nenhum aviso ativo agora. Rua livre! 🛵</p>';
+  }
+  if(can.ok){
+    h+="<h3>Avisar os colegas</h3>"+
+      '<div class="pilot-seg light" role="group" aria-label="Tipo do aviso">'+
+      STREET_ALERT_TYPES.map(function(t){
+        return '<button type="button" class="'+
+          (S._alertType===t[0]?"on":"")+
+          '" data-action="rua-alert-type" data-val="'+t[0]+'">'+
+          t[1]+"</button>";
+      }).join("")+"</div>"+
+      '<label class="fl" for="alert-text">Onde e o quê? (curto)</label>'+
+      '<input type="text" id="alert-text" maxlength="140" '+
+      'placeholder="Ex.: Av. Industrial alagada perto da UPA">'+
+      '<p class="small">'+(pos
+        ?"📍 Vai com o seu local de agora."
+        :"📍 GPS sem sinal — ligue o GPS para o aviso ter local.")+
+      "</p>";
+  }else{
+    h+='<div class="warnbox">'+esc(can.msg)+"</div>";
+  }
+  h+='</div><div class="pilot-sheet-foot">'+
+    (can.ok
+      ?'<button type="button" class="btn green big btn-block" '+
+       'data-action="rua-alert-save">Avisar os colegas</button>'
+      :'<button type="button" class="btn ghost big btn-block" '+
+       'data-action="close-sheet">Fechar</button>')+"</div>";
+  openSheet(h,"rua-alerts",null);
+}
+async function streetAlertSave(){
+  var can=streetAlertCanPost();
+  if(!can.ok){toast(can.msg,5600);return}
+  var text=fieldVal("alert-text").slice(0,140);
+  if(text.length<4){toast("Escreva onde é o problema, bem curto.",4500);return}
+  if(/blitz|fiscaliza|pol[ií]cia|radar|comando/i.test(text)){
+    toast("Aqui não entra aviso de blitz ou fiscalização — só alagamento, rua interditada e área de risco.",7000);
+    return;
+  }
+  var pos=occurrencePos();
+  var m=me();
+  var data={type:S._alertType||"alagamento",text:text,
+    lat:pos?pos.lat:null,lng:pos?pos.lng:null,
+    authorKind:can.kind,authorName:can.name,
+    authorId:(m&&m.role==="courier")?m.id:null,
+    authorUid:S.authUid||null,
+    createdAt:now(),expiresAt:now()+3*3600*1000};
+  try{
+    await dbAdd("streetAlerts",data);
+    toast("⚠️ Aviso publicado para os colegas. Some sozinho em 3 horas.",5600);
+    openStreetAlertsSheet();
+  }catch(e){
+    toast("Não consegui publicar agora. Confira a internet — se o Adm ainda não liberou as regras novas, o aviso entra depois.",7000);
+  }
+}
+async function adminRemoveStreetAlert(id){
+  if(!(await confirmBox("Remover este aviso da rua para todo mundo?")))return;
+  try{await dbDelete("streetAlerts",id);toast("Aviso removido.");render()}
+  catch(e){toast("Não consegui remover agora. Confira a internet.",5200)}
+}
+/* 5) bateria: aviso em 30% e 15%; em 15% entra economia
+   (tela escura + sem animacao) sem travar a navegacao. */
+var _batteryWarned={};
+function batteryCheck(b){
+  if(!b)return;
+  var pct=Math.round((b.level||1)*100);
+  var eco=pct<=15&&!b.charging;
+  document.documentElement.classList.toggle("vv-eco",eco);
+  if(eco&&document.documentElement.getAttribute("data-theme")!=="dark")
+    document.documentElement.setAttribute("data-theme","dark");
+  if(b.charging){_batteryWarned={};return}
+  if(pct<=15&&!_batteryWarned[15]){
+    _batteryWarned[15]=1;_batteryWarned[30]=1;
+    toast("🔋 Bateria em "+pct+"% — modo economia ligado (tela escura, sem animação). Procure uma tomada ou o power bank.",8000);
+  }else if(pct<=30&&!_batteryWarned[30]){
+    _batteryWarned[30]=1;
+    toast("🔋 Bateria em "+pct+"%. Se puder, já deixe o power bank à mão.",6500);
+  }
+}
+function batteryWatch(){
+  try{
+    if(!navigator.getBattery)return;
+    navigator.getBattery().then(function(b){
+      batteryCheck(b);
+      b.addEventListener("levelchange",function(){batteryCheck(b)});
+      b.addEventListener("chargingchange",function(){batteryCheck(b)});
+    }).catch(function(){});
+  }catch(e){}
 }
 function openPilotEarnings(){
   if(pilotGuestMode())S._pilotGuest=true;
@@ -16703,11 +17091,12 @@ function pilotCalcNumbers(km,min){
   var cfg=pilotCfg();
   var chargeKm=km*(cfg.roundTrip?2:1);
   var raw=chargeKm*cfg.perKmCents;
+  if(cfg.rainOn)raw=raw*(1+cfg.rainPct/100); /* modo chuva */
   var charge=Math.max(cfg.minCents,Math.ceil(raw/50)*50);
   var fuel=Math.round(chargeKm/cfg.kmPerLiter*cfg.fuelCents);
   return {km:km,min:min,chargeKm:chargeKm,chargeCents:charge,
     fuelCents:fuel,leftCents:charge-fuel,roundTrip:cfg.roundTrip,
-    minApplied:raw<cfg.minCents};
+    minApplied:raw<cfg.minCents,rainOn:cfg.rainOn,rainPct:cfg.rainPct};
 }
 async function pilotRouteCalc(dest){
   var pos=courierPos()||courierLastKnownPos();
@@ -16799,7 +17188,9 @@ function pilotCalcHtml(){
     '<div class="pc-charge">'+fmtBRL(c.chargeCents)+'</div>'+
     '<div class="pc-sub"><strong>'+pilotKmTxt(c.km)+'</strong> • '+pilotMinTxt(c.min)+
       ' • '+fmtBRL(cfg.perKmCents)+'/km'+
+      (c.rainOn?' • 🌧️ chuva +'+c.rainPct+"%":"")+
       (c.minApplied?' • taxa mínima de '+fmtBRL(cfg.minCents):"")+
+      semaforoHtml(c.chargeCents,c.chargeKm,c.min*(c.roundTrip?2:1))+
       '<br>⛽ Gasolina: <strong>'+fmtBRL(c.fuelCents)+'</strong> • Sobra pra você: <strong>'+
       fmtBRL(c.leftCents)+'</strong></div>'+
     '<div class="pilot-seg" role="group" aria-label="Só ida ou ida e volta">'+
@@ -16857,7 +17248,15 @@ function openPilotSettings(){
     'class="pr-pixkey" autocomplete="off" placeholder="CPF, celular, e-mail ou chave aleatória" '+
     'value="'+esc(cfg.pixKey)+'"></label>'+
     '<p class="small">Fica só neste celular. Ao chegar, o app mostra o QR '+
-    'com o valor da corrida para o cliente pagar.</p></div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    'com o valor da corrida para o cliente pagar.</p>'+
+    '<div class="pilot-cfg-grid"><label>Modo chuva: cobrar a mais (%)'+
+    '<input type="number" id="pc-rainpct" inputmode="numeric" min="0" max="200" value="'+
+    cfg.rainPct+'"></label></div>'+
+    '<label class="rua-toggle"><span>🚦 Semáforo da corrida<br>'+
+    '<span class="small">Verde, amarelo ou vermelho se compensa. '+
+    'Desligue quando quiser.</span></span>'+
+    '<input type="checkbox" id="pc-semaforo"'+(cfg.semaforoOn?" checked":"")+
+    ' aria-label="Ligar o semáforo da corrida"></label></div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-settings-back">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-settings-save">Salvar meus valores</button>'+
     '</div></div>';
@@ -16879,6 +17278,10 @@ function pilotSettingsSave(){
   if(min>=0)cfg.minCents=min;
   if(fuel>0)cfg.fuelCents=fuel;
   if(kml>0)cfg.kmPerLiter=kml;
+  var rainPct=parseInt(fieldVal("pc-rainpct"),10);
+  if(rainPct>0)cfg.rainPct=Math.min(200,rainPct);
+  var semEl=document.getElementById("pc-semaforo");
+  if(semEl)cfg.semaforoOn=!!semEl.checked;
   pilotCfgSave(cfg);
   toast("✅ Valores salvos: "+fmtBRL(cfg.perKmCents)+"/km, mínima "+fmtBRL(cfg.minCents)+".");
   if(S._pilotDest)openPilotConfirm(S._pilotDest);
@@ -17196,6 +17599,7 @@ function pilotQuickCalcResultHtml(){
       fmtBRL(cfg.minCents)+').</div>';
   var c=pilotCalcNumbers(km,Math.max(1,Math.round(km*2)));
   return '<div class="pc-charge">'+fmtBRL(c.chargeCents)+'</div>'+
+    semaforoHtml(c.chargeCents,c.chargeKm,c.min*(c.roundTrip?2:1))+
     '<div class="pc-sub">'+pilotKmTxt(c.chargeKm)+
     (c.roundTrip?" (ida e volta)":"")+" • "+fmtBRL(cfg.perKmCents)+"/km"+
     (c.minApplied?" • taxa mínima":"")+
@@ -17310,7 +17714,7 @@ function openPilotSheet(){
       rest.map(function(x){return pilotPlaceRowHtml(x,places.indexOf(x))}).join("");
   }
   var ganhosHoje=pilotGainsStats().hoje;
-  h+='</div><div class="pilot-sheet-foot">'+
+  h+=ruaGridHtml()+'</div><div class="pilot-sheet-foot">'+
     '<div class="pilot-row-btn" style="margin-bottom:6px">'+
     '<button type="button" class="gain-tap grow" style="text-align:left" data-action="pilot-earnings">'+
     '💰 Meus ganhos do piloto</button>'+
@@ -19308,6 +19712,11 @@ function renderCallOverlay(){
         callToStoreKm.toFixed(1).replace(".",",")+" km até a coleta</span>"
         :(d.storeLat!=null?'<span class="chip amber">📡 GPS sem sinal — km até a coleta indisponível</span>':""))+
       (callCharge?'<span class="chip amber">'+esc(callCharge)+"</span>":"")+"</div>"+
+      (deliveryKmKnown(d)
+        ?semaforoHtml(deliveryTotalCents(d),
+           Number(d.km)+(callToStoreKm||0),
+           (d.prepMinutes||0)+(Number(d.km)+(callToStoreKm||0))*2)
+        :"")+
       '<div class="btn-row mt"><button class="btn ghost" data-action="map-delivery" data-id="'+d.id+'">🗺 Mapa</button>'+
       '<button class="btn ghost" data-action="call-listen" data-id="'+d.id+'">🔊 Ouvir</button>'+
       '<button class="btn ghost" data-action="call-mute">🔇 Silenciar</button></div>'+
@@ -22570,6 +22979,35 @@ function viewAdminAvisos(){
      '<span class="linha-s">Recado no mural dos entregadores</span></span>'+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
   var notices=sortedNotices();
+  /* 1.8.60: moderacao dos avisos da rua + ocorrencias com prova */
+  var ruaAtivos=streetAlertsAtivas();
+  h+="<h3>⚠️ Avisos da rua ("+ruaAtivos.length+" ativos)</h3>"+
+    '<p class="small mb">Alagamento, rua interditada e área de risco '+
+    "entre colegas — sem blitz. Some sozinho em 3 horas; você pode "+
+    "remover na hora.</p>";
+  if(!ruaAtivos.length)h+='<p class="muted">Nenhum aviso da rua ativo.</p>';
+  h+=ruaAtivos.map(function(a){
+    return '<div class="rua-item"><div class="t">'+
+      esc(streetAlertLabel(a.type))+'</div><div class="s">'+
+      esc(a.text||"")+"<br>"+esc(a.authorName||"Colega")+" • "+
+      esc(fmtDate(a.createdAt))+" • some "+esc(fmtDate(a.expiresAt))+
+      '</div><button type="button" class="btn ghost small-btn mt" '+
+      'data-action="admin-street-alert-remove" data-id="'+esc(a.id)+
+      '">Remover aviso</button></div>';
+  }).join("");
+  var occs=(S.occurrences||[]).slice()
+    .sort(function(a,b){return (b.createdAt||b.at||0)-(a.createdAt||a.at||0)});
+  h+="<h3>📸 Ocorrências com prova ("+occs.length+")</h3>";
+  if(!occs.length)h+='<p class="muted">Nenhuma ocorrência registrada.</p>';
+  h+=occs.slice(0,30).map(function(o){
+    return '<div class="rua-item"><div class="t">'+
+      esc(o.courierName||"Entregador")+'</div><div class="s">'+
+      esc(o.text||"")+"<br>"+esc(fmtDate(o.createdAt||o.at))+
+      (o.lat!=null?" • 📍 "+Number(o.lat).toFixed(5)+", "+
+        Number(o.lng).toFixed(5):"")+"</div>"+
+      (o.photoData?'<img class="rua-photo" src="'+esc(o.photoData)+
+        '" alt="Foto da ocorrência">':"")+"</div>";
+  }).join("");
   h+="<h3>Avisos publicados ("+notices.length+")</h3>";
   if(!notices.length)
     h+='<p class="muted">Nenhum aviso publicado ainda.</p>';
@@ -23942,6 +24380,19 @@ async function doActionInner(action,el){
       case "pilot-favorites": openPilotFavorites();break;
       case "pilot-quick-calc": openPilotQuickCalc();break;
       case "pilot-earnings": openPilotEarnings();break;
+      case "pilot-rain-toggle": pilotRainToggle();break;
+      case "rua-occurrence-open": openOccurrenceSheet();break;
+      case "rua-occurrence-save": await occurrenceSave();break;
+      case "rua-alerts-open": openStreetAlertsSheet();break;
+      case "rua-alert-type": {
+        S._alertType=el.getAttribute("data-val");
+        $$("[data-action='rua-alert-type']").forEach(function(b){
+          b.classList.toggle("on",
+            b.getAttribute("data-val")===S._alertType)});
+        break}
+      case "rua-alert-save": await streetAlertSave();break;
+      case "admin-street-alert-remove":
+        await adminRemoveStreetAlert(id);break;
       case "pilot-receive-open": openPilotReceive(id);break;
       case "pilot-receive-method":
         openPilotReceive(S._receiveId,el.getAttribute("data-val"));break;
