@@ -49,6 +49,20 @@
        estava. Animacao aprovada so no primeiro uso de verdade. */
     if(!saved){try{for(var i=0;i<localStorage.length;i++){
       if((localStorage.key(i)||"").indexOf("vv_")===0){saved=true;break}}}catch(e){}}
+    /* 1.8.114 (video do dono): abrir o app mostra PRIMEIRO a tela
+       inicial/apresentacao e so depois, no toque, a home com o
+       mapa. Quem parou na home do cliente (ou cliente conhecido
+       sem tela salva e sem perfil de loja/entregador) nao e
+       retomada: a apresentacao e a primeira pintura. Retomada de
+       verdade (loja/entregador/piloto/pedido/checkout) continua
+       direta e rapida, sem apresentacao no caminho. */
+    if(!route&&!localStorage.getItem("vv_me")&&
+       !localStorage.getItem("vv_me_profile")){
+      if(nav&&nav.screen==="cliente"&&(!nav.custView||nav.custView==="lojas"))
+        saved=false;
+      else if(!nav&&(localStorage.getItem("vv_known_customer")||cust))
+        saved=false;
+    }
     if(saved)document.documentElement.classList.add("vv-boot-saved");
     window.__vvBootSaved=saved;
   }catch(e){}
@@ -3076,6 +3090,56 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
 .adm-sheet-close{min-width:44px;min-height:44px}
 .sheet-close,.overlay .sheet .x-btn{min-width:44px;min-height:44px}
 .cust-avatar-btn.sem-toque{cursor:default}
+
+/* ===== 1.8.114 (video do dono 17/12 17:52) =====
+   Abertura mais rapida; mapa do cliente NUNCA encolhe (xodo do
+   dono): altura estavel em svh, um pouco maior, pinos intactos.
+   "Entregar em" vira letrinha no cabecalho. Categorias viram
+   bolinhas com desenho + nome embaixo. Microfone um pouquinho
+   menor. Status do bairro e Pedir de novo: sem mexer. */
+#splash.play{animation:splashOut .22s ease .52s forwards}
+#splash .splash-name .p1{animation-delay:.28s}
+#splash .splash-name .ph{animation-delay:.4s}
+#splash .splash-name .p2{animation-delay:.44s}
+#splash .splash-tag{animation-delay:.58s}
+#splash .splash-route path{animation-delay:.55s}
+#splash .splash-route circle{animation-delay:.8s}
+.ch-map{height:clamp(360px,56svh,500px);min-height:360px}
+.ch-addr-mini{display:flex;align-items:center;gap:3px;width:100%;
+  border:0;background:transparent;color:var(--muted);font:inherit;
+  font-size:11px;font-weight:650;line-height:1.25;text-align:left;
+  padding:2px 0 1px;min-height:24px;cursor:pointer;
+  white-space:nowrap;overflow:hidden}
+.ch-addr-mini .app-ic{width:11px;height:11px;color:var(--red);flex:none}
+.ch-addr-mini .ch-addr-txt{flex:1;min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.ch-addr-mini .ch-addr-txt strong{font-weight:850;color:var(--ink)}
+.ch-addr-mini .ch-addr-chev{flex:none;font-size:12px;font-weight:900}
+.ch-addr-mini:active{opacity:.65}
+.ch-voice{width:44px;min-height:44px;border-radius:12px}
+.ch-voice .app-ic{width:20px;height:20px}
+.ch-cats{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 7px;
+  margin:0 -12px;padding-left:12px;padding-right:12px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ch-cats::-webkit-scrollbar{display:none;width:0;height:0}
+.ch-cat-ball{flex:0 0 68px;display:flex;flex-direction:column;
+  align-items:center;gap:4px;border:0;background:transparent;
+  font:inherit;color:var(--ink);cursor:pointer;padding:2px 0 1px;
+  scroll-snap-align:start}
+.ch-cat-ball:active{transform:scale(.94)}
+.ch-cat-ball .ball{position:relative;width:60px;height:60px;flex:none;
+  border-radius:50%;background:var(--soft);border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-card)}
+.ch-cat-ball .ball svg{width:34px;height:34px}
+.ch-cat-ball .ball-n{position:absolute;right:-3px;top:-3px;min-width:19px;
+  height:19px;padding:0 5px;border-radius:999px;background:var(--green);
+  color:#fff;border:2px solid var(--bg);font-size:10.5px;font-weight:950;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.ch-cat-ball .ball-name{font-size:11.5px;font-weight:800;line-height:1.15;
+  text-align:center;max-width:68px;overflow-wrap:break-word}
+.ch-cat-ball .ball-sub{font-size:9.5px;font-weight:750;color:var(--muted);
+  line-height:1;margin-top:-2px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3131,7 +3195,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=saved?0:(reduced?250:720),MAX=saved?1200:950;
+  var MIN=saved?0:(reduced?200:520),MAX=saved?6000:800;
   function hideNow(){
     if(gone)return;gone=true;
     document.documentElement.classList.add("vv-boot-ready");
@@ -3188,7 +3252,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.113";
+var APP_VERSION="1.8.114";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -8288,8 +8352,10 @@ function custAvatarHtml(imgCls,iniCls){
 /* topo do cliente: logo, foto/iniciais ao lado da saudacao (toca e
    abre Conta), saudacao inteira, sol/lua e sinal da nuvem. */
 function custAddrPillHtml(){
+  /* 1.8.114: sem faixa grande — letrinha no cabecalho, logo
+     abaixo de "Lojas de Imperatriz-MA"; toque muda o endereco */
   var addrTxt=homeAddrText();
-  return '<button type="button" class="ch-addr-top" data-action="home-address" '+
+  return '<button type="button" class="ch-addr-mini" data-action="home-address" '+
     'aria-label="Endereço de entrega: '+esc(addrTxt)+'. Toque para mudar">'+appIcon("pin")+
     '<span class="ch-addr-txt">Entregar em: <strong>'+esc(addrTxt)+'</strong></span>'+
     '<span class="ch-addr-chev" aria-hidden="true">›</span></button>';
@@ -8299,14 +8365,14 @@ function custTopbar(){
     '<span class="cust-avatar-btn sem-toque" aria-hidden="true">'+
       custAvatarHtml("","cust-avatar-ini")+"</span>"+
     '<div class="grow"><div class="t">'+esc(custGreeting())+'</div>'+
-    '<div class="s">Lojas de Imperatriz-MA</div></div>'+
+    '<div class="s">Lojas de Imperatriz-MA</div>'+
+    (S.custView==="lojas"?custAddrPillHtml():"")+'</div>'+
     '<button class="theme-btn" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<span class="badge-dot'+(S.mode!=="local"&&!S.connected?" off":"")+'" role="img" '+
       'aria-label="'+(S.mode==="local"?"Exemplo":S.connected?"Ligado":"Sem internet")+'" '+
       'title="'+(S.mode==="local"?"Exemplo":S.connected?"Ligado":"Sem internet")+'"></span>'+
-    "</div>"+
-    (S.custView==="lojas"?'<div class="cust-addr-row">'+custAddrPillHtml()+"</div>":"");
+    "</div>";
 }
 /* 1.8.101: lanche mais 😋👍 para o banner do carrossel da
    apresentacao. Contagem real de quem comprou (um voto por
@@ -16952,10 +17018,7 @@ function openPedirSheet(){
   }
   /* atalhos por fome */
   h+='<p class="pedir-sub" style="margin:10px 0 6px">Fome de quê?</p>'+
-    '<div class="pedir-cats">'+CUST_CATS.map(function(c){
-      return '<button type="button" data-action="cust-category" data-q="'+
-        esc(c.q)+'">'+esc(c.name)+"</button>";
-    }).join("")+"</div>";
+    custCatsHtml();
   h+="</div>";
   openSheet(h,"pedir");
 }
@@ -16970,12 +17033,61 @@ function custGreeting(){
 /* categorias da "fome em 3 toques": foto grande, toque filtra de
    verdade nas lojas/itens reais; contagem honesta de opções abertas */
 var CUST_CATS=[
-  {q:"pastel",name:"Pastel",cls:"ch-cat-pastel",emoji:"🥟"},
-  {q:"pizza",name:"Pizza",cls:"foto-pizza"},
-  {q:"hamburguer",name:"Hambúrguer",cls:"foto-lanche"},
-  {q:"acai",name:"Açaí",cls:"foto-acai"},
-  {q:"espetinho",name:"Espetinho",cls:"foto-espetinho"}
+  {q:"pastel",name:"Pastel"},
+  {q:"pizza",name:"Pizza"},
+  {q:"hamburguer",name:"Lanche"},
+  {q:"acai",name:"Açaí"},
+  {q:"espetinho",name:"Espetinho"},
+  {q:"cachorro quente",name:"Cachorro-quente"},
+  {q:"marmita",name:"Marmita"},
+  {q:"padaria",name:"Padaria"},
+  {q:"suco",name:"Suco"},
+  {q:"sorvete",name:"Sorvete"},
+  {q:"mercado",name:"Mercado"},
+  {q:"frango",name:"Frango"},
+  {q:"churrasco",name:"Churrasco"},
+  {q:"peixe",name:"Peixe"},
+  {q:"salgado",name:"Salgados"},
+  {q:"tapioca",name:"Tapioca"},
+  {q:"bolo",name:"Bolos e doces"},
+  {q:"cafe",name:"Café"},
+  {q:"bebida",name:"Bebidas"},
+  {q:"salada",name:"Saudável"},
+  {q:"caldo",name:"Caldos"},
+  {q:"sushi",name:"Sushi"},
+  {q:"massa",name:"Massas"}
 ];
+/* desenho simples de cada segmento (traco no padrao do app) */
+function custCatIcon(q){
+  var p={
+   pastel:'<path d="M3.5 16.5a8.5 8.5 0 0 1 17 0z"/><path d="M6 16.5c.8-1.6 2.2-1.6 3 0M10.5 16.5c.8-1.6 2.2-1.6 3 0M15 16.5c.8-1.6 2.2-1.6 3 0"/>',
+   pizza:'<path d="M4 5.5c5.3-2.3 10.7-2.3 16 0L12 20z"/><circle cx="10" cy="9" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><circle cx="11.5" cy="14" r="1.2"/>',
+   hamburguer:'<path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3.5 13.5h17"/><path d="M4.5 17.5h15a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/>',
+   acai:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M7 11a5 4 0 0 1 10 0"/><circle cx="12" cy="6.5" r="1.6"/>',
+   espetinho:'<path d="M5 19L19 5"/><path d="M8.5 12.5l3 3M12 9l3 3M15.5 5.5l3 3"/>',
+   "cachorro quente":'<path d="M3 9.5c6-2.6 12-2.6 18 0-1 2-3 3-6 3H9c-3 0-5-1-6-3z"/><path d="M3 15.5c6 2.6 12 2.6 18 0-1 2.4-3.4 3.7-6.5 3.7h-5C6.4 19.2 4 17.9 3 15.5z"/>',
+   marmita:'<rect x="3.5" y="9" width="17" height="9" rx="2"/><path d="M3.5 9l2-4h13l2 4M9 13.5h6"/>',
+   padaria:'<path d="M4 11a8 5.5 0 0 1 16 0c0 2-1.5 3-3 3.4V18H7v-3.6C5.5 14 4 13 4 11z"/><path d="M8.5 9.5l2 2M12.5 8.5l2 2"/>',
+   suco:'<path d="M6 8h12l-1.6 12H7.6z"/><path d="M13.5 8L16 3.5M6.8 13h10.4"/>',
+   sorvete:'<path d="M7 10h10l-5 10z"/><path d="M7 10a5 4.5 0 0 1 10 0"/>',
+   mercado:'<path d="M3 5h3l2.4 11h10.2L21 8H7"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/>',
+   frango:'<path d="M14 4a6 6 0 0 1 6 6c0 4.5-4 8-9 8l-5 2 1.6-4.6A7.5 7.5 0 0 1 14 4z"/><circle cx="16" cy="8" r=".6"/>',
+   churrasco:'<path d="M4 10h16a8 6 0 0 1-16 0z"/><path d="M7 16l-2 4M17 16l2 4M12 16.5V20"/><path d="M9 6.5c0-1.5 2-1.5 2-3M13.5 6.5c0-1.5 2-1.5 2-3"/>',
+   peixe:'<path d="M3 12c3-4 7-6 11-6 3 0 5 2 7 6-2 4-4 6-7 6-4 0-8-2-11-6z"/><circle cx="16.5" cy="10.5" r=".7"/><path d="M3 12l-1-4M3 12l-1 4" transform="translate(1.5 0)"/>',
+   salgado:'<circle cx="9" cy="13" r="5.5"/><circle cx="16.5" cy="10" r="4"/><path d="M7 11.5h.01M10.5 14.5h.01M15.5 9h.01"/>',
+   tapioca:'<path d="M3.5 15.5a8.5 8.5 0 0 1 17 0z"/><path d="M3.5 15.5h17M8 12.5c1.2-1 2.8-1 4 0M13 11c1.2-1 2.8-1 4 0"/>',
+   bolo:'<path d="M4 20h16M5 20v-7h14v7"/><path d="M5 13c2 1.8 4 1.8 6 0s4-1.8 8 0"/><path d="M12 9V6M12 4.5h.01"/>',
+   cafe:'<path d="M4.5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.8a2.7 2.7 0 0 1 0 5.4h-2M8 5.5c0-1.2 1.6-1.2 1.6-2.5M12 5.5c0-1.2 1.6-1.2 1.6-2.5"/>',
+   bebida:'<path d="M9 3h6M10 3v5l-2 3v9a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20v-9l-2-3V3"/><path d="M8 15h8"/>',
+   salada:'<path d="M4 12h16a8 7 0 0 1-16 0z"/><path d="M12 12c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6zM12 12c0-3-2-5-5-5 0 3 2 5 5 5z"/>',
+   caldo:'<path d="M4 11h16a8 7 0 0 1-16 0z"/><path d="M8 7.5c0-1.5 2-1.5 2-3M13 7.5c0-1.5 2-1.5 2-3M4 20.5h16"/>',
+   sushi:'<circle cx="9" cy="14" r="5.5"/><circle cx="9" cy="14" r="2"/><path d="M13 4l7 7M17 3l4.5 4.5"/>',
+   massa:'<path d="M4 12h16a8 7 0 0 1-16 0z"/><path d="M8 12c0-3 1.8-3 1.8-5M12 12c0-3 1.8-3 1.8-5M16 12c0-3 1.8-3 1.8-5"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#AB0001" '+
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '+
+    'aria-hidden="true">'+(p[q]||p.pastel)+"</svg>";
+}
 function custCatOpenCount(q){
   function matches(text){return custSearchHit(q,text)}
   var storeIds={};
@@ -16996,20 +17108,25 @@ function custCatSoonCount(q){
   }).length;
 }
 function custCatsHtml(){
-  /* 1.7.9: chips numa linha so (a foto grande fica na comida);
-     contagem honesta continua, agora no selo do chip */
-  var catsOrdenadas=CUST_CATS.slice().sort(function(a,b){
-    return custCatOpenCount(b.q)-custCatOpenCount(a.q)});
-  return '<div class="ch-chips" aria-label="Fome de quê? Escolha uma categoria">'+
-    catsOrdenadas.map(function(c){
-      var n=custCatOpenCount(c.q);
-      var soon=custCatSoonCount(c.q);
+  /* 1.8.114 (video do dono): bolinhas com desenho do segmento e
+     nome embaixo, fileira longa de rolagem com praticamente
+     todos os segmentos. Toque filtra/busca como antes; selo
+     verde = lojas abertas de verdade; "em breve" honesto. */
+  var catsOrdenadas=CUST_CATS.map(function(c,i){return{c:c,i:i,
+      n:custCatOpenCount(c.q),soon:custCatSoonCount(c.q)}})
+    .sort(function(a,b){return b.n-a.n||b.soon-a.soon||a.i-b.i});
+  return '<div class="ch-cats" aria-label="Fome de quê? Escolha uma categoria">'+
+    catsOrdenadas.map(function(x){
+      var c=x.c,n=x.n,soon=x.soon;
       var sub=(n===1?"1 loja aberta agora":n>1?n+" lojas abertas agora":"")+
         (soon?(n?" • ":"")+soon+" em breve":"")||"em breve no bairro";
-      var selo=n>0?n+(n===1?" aberta":" abertas"):(soon?soon+" em breve":"em breve");
-      return '<button type="button" class="ch-chip" data-action="cust-category" '+
+      return '<button type="button" class="ch-cat-ball" data-action="cust-category" '+
         'data-q="'+esc(c.q)+'" aria-label="'+esc(c.name)+" — "+sub+'">'+
-        esc(c.name)+'<span class="ch-chip-n">'+selo+"</span></button>";
+        '<span class="ball">'+custCatIcon(c.q)+
+        (n>0?'<span class="ball-n" aria-hidden="true">'+n+"</span>":"")+
+        '</span><span class="ball-name">'+esc(c.name)+"</span>"+
+        (n>0?"":'<span class="ball-sub">'+(soon?soon+" em breve":"em breve")+"</span>")+
+        "</button>";
     }).join("")+"</div>";
 }
 /* busca + pedir por voz (Web Speech API pt-BR quando o navegador
@@ -17504,10 +17621,8 @@ function custCarouselHtml(){
     var ap=prodPhoto(a.p)?0:1,bp=prodPhoto(b.p)?0:1;if(ap!==bp)return ap-bp;
     return (b.p.createdAt||0)-(a.p.createdAt||0);
   });
-  items=items.slice(0,12);
-  var h="<h2>🍔 Para pedir agora</h2>"+
-    '<div class="carousel" aria-label="Produtos em destaque">';
-  h+=items.map(function(it){
+  items=items.slice(0,20);
+  function cardHtml(it){
     var p=it.p,store=it.store;
     var photo=prodPhoto(p)
       ?'<img class="car-img" src="'+esc(prodPhoto(p))+'" alt="'+esc(p.name)+'" loading="lazy">'
@@ -17526,8 +17641,28 @@ function custCarouselHtml(){
                        :'<span class="chip red">Fechada</span>')+
       custReactRowHtml("product",p.id,p.name)+
       "</div></div>";
-  }).join("");
-  return h+"</div>";
+  }
+  function rowHtml(title,list,label){
+    return "<h2>"+title+"</h2>"+
+      '<div class="carousel" aria-label="'+label+'">'+
+      list.map(cardHtml).join("")+"</div>";
+  }
+  /* 1.8.114: segunda secao "Para pedir agora" com OUTROS lanches
+     reais (sem repetir item, sem inventar preco/voto). Pouco
+     item de verdade = uma fileira so, nada de duplicar. */
+  if(items.length<7)
+    return rowHtml("🍔 Para pedir agora",items,"Produtos em destaque");
+  var firstN=Math.min(10,Math.ceil(items.length/2));
+  var first=items.slice(0,firstN),rest=items.slice(firstN);
+  rest.sort(function(a,b){
+    var ra=likeCountOf(a.p.id,"delight")*2+likeCountOf(a.p.id,"like");
+    var rb=likeCountOf(b.p.id,"delight")*2+likeCountOf(b.p.id,"like");
+    if(rb!==ra)return rb-ra;
+    var ao=storeOpen(a.store)?0:1,bo=storeOpen(b.store)?0:1;
+    return ao-bo;
+  });
+  return rowHtml("🍔 Para pedir agora",first,"Produtos em destaque")+
+    rowHtml("🍔 Mais para pedir agora",rest,"Mais produtos das lojas do bairro");
 }
 /* pesquisa do cliente: produto ou loja, ignorando acentos e maiúsculas */
 function normText(s){
@@ -27121,7 +27256,20 @@ var CUST_SEARCH_SYNONYMS={
   suco:["suco"],marmita:["marmita","almoco","comida"],
   doce:["doce","bolo","brigadeiro","sobremesa"],
   bolo:["bolo","doce"],sorvete:["sorvete","picole","acai"],
-  lanche:["lanche","hamburguer","x-bacon","x-tudo","cachorro quente","sanduiche"]
+  lanche:["lanche","hamburguer","x-bacon","x-tudo","cachorro quente","sanduiche"],
+  padaria:["padaria","pao","bolo","rosca","biscoito"],
+  mercado:["mercado","mercearia","supermercado","conveniencia"],
+  frango:["frango","galeto","frango assado"],
+  churrasco:["churrasco","espetinho","espeto","carne assada"],
+  peixe:["peixe","pescado","camarao"],
+  salgado:["salgado","coxinha","esfiha","empada","kibe","enroladinho"],
+  tapioca:["tapioca","beiju","cuscuz"],
+  cafe:["cafe","capuccino","cappuccino"],
+  bebida:["bebida","refrigerante","suco","agua","energetico"],
+  salada:["salada","saudavel","fitness","natural"],
+  caldo:["caldo","sopa","canja"],
+  sushi:["sushi","japones","temaki"],
+  massa:["massa","macarrao","lasanha","nhoque","espaguete"]
 };
 function custSearchHit(qRaw,text){
   var q=normSearch(String(qRaw||"").trim());
@@ -34663,6 +34811,13 @@ function navBootRestore(){
   var saved=lsGet("vv_nav",null);
   var msg="";
   NAV.ready=true;
+  if(!route&&S._coldWelcome){
+    S.screen="welcome";S.entryRole=null;
+    NAV.pendingSheet=null;NAV.pendingPin=null;NAV.restoreScroll=null;
+    navSeedHistory(navSnapshot());
+    render();scrollMainTop();
+    return;
+  }
   if(!route&&saved&&saved.screen&&saved.screen!=="welcome"){
     /* 1.8.17 (obs do dono): sair para outro app ou o sistema
        fechar e reabrir pelo icone (raiz, sem hash) volta
@@ -34707,9 +34862,8 @@ function navBootRestore(){
       return;
     }
     if(knownCustomer()){
-      /* quem ja usou como cliente cai direto na home do cliente;
-         a apresentacao fica embaixo no voltar (trocar de perfil) */
-      S.screen="cliente";S.custView="lojas";S.entryRole=null;
+      /* 1.8.114: apresentacao primeiro; home com mapa no toque */
+      S.screen="welcome";S.entryRole=null;
       NAV.pendingSheet=null;NAV.pendingPin=null;
       navSeedHistory(navSnapshot());
       render();scrollMainTop();
@@ -34814,6 +34968,15 @@ function bootEarlyScreen(){
   if(/[?&](loja|item)=/.test((location.search||"")+"&"+(location.hash||""))){
     S.screen="cliente";S.custView="lojas";return}
   var saved=lsGet("vv_nav",null);
+  if(!route&&saved&&saved.screen==="cliente"&&
+     (!saved.custView||saved.custView==="lojas")&&
+     !/[?&](loja|item|convite)=/.test((location.search||"")+"&"+(location.hash||""))){
+    /* 1.8.114: abertura fria na home do cliente comeca na
+       apresentacao; o mapa vem depois, no "Pedir agora".
+       Outras telas do cliente (pedido, checkout, loja) retomam
+       direto onde estavam. */
+    S._coldWelcome=true;S.screen="welcome";S.entryRole=null;return;
+  }
   if(!route&&saved&&saved.screen==="welcome"){
     /* apresentacao de proposito (primeiro uso/troca de perfil) */
     S.screen="welcome";S.entryRole=null;return;
@@ -34863,8 +35026,10 @@ function bootEarlyScreen(){
     if(m0){S.entryRole=m0.role;S.loginProfileId=m0.id;
       S.screen="profile-login";return}
   }
-  if(route==="cliente"||(!route&&knownCustomer())){
-    S.screen="cliente";S.custView="lojas";return;
+  if(route==="cliente"){S.screen="cliente";S.custView="lojas";return}
+  if(!route&&knownCustomer()){
+    /* 1.8.114: apresentacao primeiro, mapa depois do toque */
+    S._coldWelcome=true;S.screen="welcome";S.entryRole=null;return;
   }
   if(route==="loja"||route==="entregador"){
     var role=route==="loja"?"store":"courier";var mm=me();
