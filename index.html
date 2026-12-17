@@ -242,7 +242,7 @@ nav.tabs .nb{position:absolute;top:4px;right:calc(50% - 24px);background:var(--y
   background-position:center;background-repeat:no-repeat;border-radius:99px;
   touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .sheet .grab:active{cursor:grabbing}
-.call-screen{position:fixed;inset:0;z-index:300;background:var(--red);color:#fff;display:flex;flex-direction:column;
+.call-screen{position:fixed;inset:0;z-index:1450;background:var(--red);color:#fff;display:flex;flex-direction:column;
   padding:22px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
 .call-screen .ring{animation:ringPulse 1s ease-in-out infinite}
 @keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -280,7 +280,7 @@ td.r,th.r{text-align:right}
      a apresentacao estatica nunca aparece no caminho. */
 }
 #splash.play{animation:splashOut .28s ease 1.18s forwards}
-html.vv-boot-saved #splash{display:none!important}
+html.vv-boot-saved #splash{animation:none}
 html.vv-boot-saved body{background:#FFF9F0}
 html.vv-boot-saved[data-theme="dark"] body{background:#171310}
 html.vv-boot-saved:not(.vv-boot-ready) #app{visibility:hidden}
@@ -335,7 +335,7 @@ html[data-theme="dark"] #splash .splash-tag{color:#C9BBA6}
 }
 .toast{position:fixed;left:50%;transform:translateX(-50%);
   top:calc(10px + env(safe-area-inset-top,0px));
-  z-index:400;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1.35;
+  z-index:1600;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1.35;
   border-radius:13px;padding:10px 14px;pointer-events:none;
   width:max-content;max-width:min(92vw,420px);text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.3)}
 .switch-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1120,7 +1120,7 @@ html[data-theme="dark"] .rua-grid button.on{background:#1B2E4A;border-color:#3D6
 html[data-theme="dark"] .rua-item{background:#241C15;border-color:#4A3B2C}
 .rua-item .t{font-weight:850;font-size:14.5px}
 .rua-item .s{font-size:12.5px;color:var(--muted,#7A6A55);margin-top:2px;line-height:1.35}
-.rua-celebra{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:400;background:#14532D;color:#E9FFF0;border-radius:18px;padding:14px 16px;text-align:center;font-weight:900;font-size:17px;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:ruaPop .45s ease}
+.rua-celebra{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1150;background:#14532D;color:#E9FFF0;border-radius:18px;padding:14px 16px;text-align:center;font-weight:900;font-size:17px;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:ruaPop .45s ease}
 .rua-celebra small{display:block;font-weight:700;font-size:13px;opacity:.92;margin-top:2px}
 @keyframes ruaPop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.rua-celebra{animation:none}}
@@ -2174,7 +2174,7 @@ main.adm-main{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),va
 .adm-head{display:flex;align-items:baseline;gap:9px;margin:2px 0 12px}
 .adm-head h1{font-size:24px;margin:0}
 .adm-head .adm-sec{font-size:13px;font-weight:800;color:var(--muted)}
-.adm-sheet-back{position:fixed;inset:0;background:rgba(20,14,8,.45);z-index:56;animation:screenIn .15s ease}
+.adm-sheet-back{position:fixed;inset:0;background:rgba(20,14,8,.45);z-index:1100;animation:screenIn .15s ease}
 /* 1.8.6: mapa isolado na propria camada; folha/balao aberto fica
    acima dos botoes laterais e da legenda do mapa (defeito do print
    do dono: balao "todas as opcoes" tampado pelos botoes do mapa) */
@@ -2183,7 +2183,7 @@ main.adm-main{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),va
 main.courier-map-main{isolation:isolate}
 .adm-sheet{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  width:calc(100% - 20px);max-width:580px;z-index:57;background:var(--card);
+  width:calc(100% - 20px);max-width:580px;z-index:1110;background:var(--card);
   border:1px solid var(--line);border-radius:24px;padding:14px 14px 12px;
   box-shadow:0 18px 44px rgba(10,8,5,.35);animation:screenIn .18s ease}
 @media(min-width:900px){.adm-sheet{max-width:740px}}
@@ -2561,14 +2561,12 @@ button.chip:active{transform:scale(.97)}
   border-radius:14px;padding:6px 8px 5px;text-align:left;cursor:pointer;min-width:0;
   box-shadow:var(--shadow-card)}
 .adm-stat:active{transform:scale(.96)}
-.adm-stat .l{font-size:9.5px;font-weight:900;text-transform:uppercase;
-  letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis}
+.adm-stat .l{font-size:11px;font-weight:900;text-transform:uppercase;
+  letter-spacing:.02em;color:var(--muted);line-height:1.2;min-height:26px}
 .adm-stat .v{font-size:18px;font-weight:950;line-height:1.15;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .adm-stat .v.money-v{font-size:15.5px;padding-top:3px}
-.adm-stat .d{font-size:10px;line-height:1.25;font-weight:700;color:var(--muted);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
+.adm-stat .d{font-size:11.5px;line-height:1.3;font-weight:700;color:var(--muted)}
 .adm-stat.alert{border-color:var(--red);background:rgba(252,13,26,.08)}
 .adm-stat.alert .v{color:var(--red)}
 html[data-theme="dark"] .admin-side button{background:rgba(28,23,18,.94);color:#EDE6DA}
@@ -2810,6 +2808,22 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   font-size:13px;font-weight:800;padding:8px 2px;min-height:40px;cursor:pointer}
 .como-link:active{opacity:.6}
 .cart-clear-row .cart-remove{font-size:12.5px;color:var(--muted)}
+/* 1.8.83 toques: botoes pequenos ganham alvo de dedo de verdade.
+   Pinos e botoes do mapa do cliente (xodo do dono) ficam como estao. */
+.btn.small-btn{min-height:44px;padding:9px 14px;font-size:14px}
+.qty button,.qty.compact button{width:44px;height:44px}
+.pd-stepper button{min-width:44px;min-height:44px}
+.theme-btn{min-width:44px;min-height:44px}
+.pg-del{width:44px;height:44px}
+.pilot-x{min-width:44px;min-height:44px}
+.link-btn{min-height:44px;padding:10px 6px}
+.como-link{min-height:44px;padding:10px 4px}
+.home-foot button{min-height:44px}
+.ch-greet .ch-addr{min-height:40px}
+.add-btn{min-height:44px}
+.seg button{min-height:44px}
+.adm-sheet-close{min-width:44px;min-height:44px}
+.sheet-close,.overlay .sheet .x-btn{min-width:44px;min-height:44px}
 .cust-avatar-btn.sem-toque{cursor:default}
 </style>
 </head>
@@ -2844,11 +2858,12 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
     <a class="home-btn pedir" href="cliente/"><svg class="home-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.8"/><circle cx="18.5" cy="17.5" r="2.8"/><path d="M8.3 17.5h4.4l2-6h2.8"/><path d="M15 5.5h2.2l1.6 6.1a4.8 4.8 0 0 1-.3 5.9"/><path d="M3.8 11.5h4.7l1.6 3.2"/></svg>Pedir agora</a>
     <a class="home-btn loja" href="loja/"><svg class="home-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5V20h16v-9.5"/><path d="M3.6 6.5 5 3h14l1.4 3.5c0 1.8-1.4 3-3.1 3-1.5 0-2.7-.9-3.1-2.2-.4 1.3-1.6 2.2-3.1 2.2s-2.7-.9-3.1-2.2c-.4 1.3-1.6 2.2-3.1 2.2-1.7 0-3.1-1.2-3.1-3z"/><path d="M9.5 20v-5h5v5"/></svg>Sou loja</a>
     <a class="home-btn entregador" href="entregador/"><svg class="home-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="6" height="6" rx="1"/><circle cx="6" cy="17.5" r="2.8"/><circle cx="18" cy="17.5" r="2.8"/><path d="M8.8 17.5h4.2l2-5.5h3"/><path d="M13 6.5h2.2l1.5 5.5"/></svg>Sou entregador</a>
-    <div class="home-foot"><span>Versão 1.0</span><span class="sep">•</span><span>Suporte</span><span class="sep">•</span><span>Termos e privacidade</span></div>
+    <div class="home-foot"><span>Vapt-vupt</span><span class="sep">•</span><span>Suporte</span><span class="sep">•</span><span>Termos e privacidade</span></div>
   </div>
 </main>
 </div>
 <div id="overlay-root"></div>
+<div id="call-root"></div>
 <div id="pin-map-root"></div>
 <div id="toast-root"></div>
 <audio id="bibi-audio" preload="none" loop></audio>
@@ -2865,7 +2880,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=saved?0:(reduced?450:1150),MAX=saved?7000:1500;
+  var MIN=saved?0:(reduced?450:1150),MAX=saved?2500:1500;
   function hideNow(){
     if(gone)return;gone=true;
     document.documentElement.classList.add("vv-boot-ready");
@@ -2880,10 +2895,13 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
     if(saved&&!window.__vvBootReady)return;
     hideNow();
   });
-  if(saved){/* sem logo e sem revelar a apresentacao estatica:
-       #app so aparece quando o boot desenha onde ele estava;
-       teto de 7s so para nunca prender se algo falhar */
-    sp.style.display="none";setTimeout(hideNow,MAX);return}
+  if(saved){/* 1.8.83: retomada mostra "abrindo onde voce estava"
+       em vez de tela vazia; teto curto de 2,5s e a apresentacao
+       estatica nunca aparece para quem ja entrou */
+    sp.innerHTML='<div class="splash-name">Vapt-vupt</div>'+
+      '<div class="splash-tag">Abrindo onde você estava…</div>';
+    sp.classList.add("play");
+    setTimeout(hideNow,MAX);return}
   requestAnimationFrame(function(){
     t0=performance.now();
     sp.classList.add("play");
@@ -2919,7 +2937,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.81";
+var APP_VERSION="1.8.83";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -3320,8 +3338,21 @@ function pillScheduleCount(kind){
   a.raf=requestAnimationFrame(step);
 }
 function parseMoney(s){if(s==null)return 0;var t=String(s).replace(/[^\d,.-]/g,"").trim();if(!t)return 0;
-  if(t.indexOf(",")>=0){t=t.replace(/\./g,"").replace(",",".")}var n=parseFloat(t);
+  if(t.indexOf(",")>=0){t=t.replace(/\./g,"").replace(",",".")}
+  else if(/^\d{1,3}(\.\d{3})+$/.test(t)){t=t.replace(/\./g,"")} /* 1.000 = mil reais */
+  var n=parseFloat(t);
   return isNaN(n)?0:Math.max(0,Math.round(n*100))} /* dinheiro nunca negativo */
+/* valor digitado com letra ou separador torto nao vira numero em silencio */
+function moneyTypedProblem(s){
+  var t=String(s==null?"":s).trim();if(!t)return "";
+  var clean=t.replace(/^R\$\s*/i,"");
+  if(/[^\d.,]/.test(clean))
+    return "Confira o valor \""+t+"\": use só números, como 25,00 ou 1.000,00.";
+  if((clean.match(/,/g)||[]).length>1||/,\d{3,}$/.test(clean)||
+     /^\d+\.\d{1,2}\.\d+$/.test(clean))
+    return "Confira o valor \""+t+"\": escreva como 25,00 (vírgula para os centavos).";
+  return "";
+}
 function moneyInput(cents){if(cents==null||cents==="")return "";
   return (Math.max(0,Number(cents)||0)/100).toFixed(2).replace(".",",")} /* 0 continua 0,00 */
 function onlyDigits(s){return String(s||"").replace(/\D/g,"")}
@@ -3330,6 +3361,26 @@ function normalizeWhats(s){var d=onlyDigits(s);
   if((d.length===12||d.length===13)&&d.slice(0,2)==="55")d=d.slice(2);
   return (d.length===10||d.length===11)?d:""}
 function validWhats(s){return !!normalizeWhats(s)}
+/* DDDs que existem no Brasil (1.8.83): numero novo com DDD inventado
+   ou celular sem o 9 nao entra em silencio. normalizeWhats continua
+   igual para nao trancar cadastro antigo que ja estava gravado. */
+var VALID_DDDS={11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,21:1,22:1,
+  24:1,27:1,28:1,31:1,32:1,33:1,34:1,35:1,37:1,38:1,41:1,42:1,43:1,44:1,
+  45:1,46:1,47:1,48:1,49:1,51:1,53:1,54:1,55:1,61:1,62:1,63:1,64:1,65:1,
+  66:1,67:1,68:1,69:1,71:1,73:1,74:1,75:1,77:1,79:1,81:1,82:1,83:1,84:1,
+  85:1,86:1,87:1,88:1,89:1,91:1,92:1,93:1,94:1,95:1,96:1,97:1,98:1,99:1};
+function whatsTypedProblem(s){
+  var raw=String(s==null?"":s).trim();if(!raw)return "";
+  var d=normalizeWhats(raw);
+  if(!d)return "Confira o WhatsApp: DDD + número (ex.: 99 98164-3112).";
+  if(!VALID_DDDS[d.slice(0,2)])
+    return "O DDD "+d.slice(0,2)+" não existe. Confira o WhatsApp.";
+  if(d.length===11&&d.charAt(2)!=="9")
+    return "Celular tem 9 depois do DDD (ex.: 99 9....-....). Confira o WhatsApp.";
+  if(d.length===10&&"6789".indexOf(d.charAt(2))>=0)
+    return "Parece celular sem o 9: escreva DDD + 9 + número (ex.: 99 98164-3112).";
+  return "";
+}
 function fmtPhone(s){var d=normalizeWhats(s)||onlyDigits(s);
   if(d.length===11)return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
   if(d.length===10)return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);return s||""}
@@ -3399,6 +3450,34 @@ function withSendTimeout(promise,ms){
    Entrar como loja/entregador/cliente (ou sair) limpa os poderes:
    nada de codigo/nome do cliente vazando por heranca no aparelho. */
 function isAdminNow(){return !!(S.adminAuthed&&S.authRole==="admin")}
+/* 1.8.83: Adm trava sozinho — 30 min sem tocar ou 15 min com o
+   app escondido. A senha volta a ser pedida e os dados do Adm
+   saem da tela/memoria (a conta continua, sem poder na tela). */
+var adminLastTouch=Date.now(),adminHiddenAt=0;
+function adminTouch(){adminLastTouch=Date.now()}
+function adminLockNow(){
+  if(!S.adminAuthed)return;
+  S.adminAuthed=false;S.adminMoreOpen=false;
+  closeAllSheets();
+  S.screen="admin-login";
+  try{restartScope({kind:"customer",uid:S.authUid})}catch(e){}
+  render();
+  toast("🔒 Adm travado por segurança. Entre com CPF e senha para continuar.",7000);
+}
+setInterval(function(){
+  if(!S.adminAuthed)return;
+  if(Date.now()-adminLastTouch>30*60*1000)adminLockNow();
+},60000);
+document.addEventListener("pointerdown",function(){
+  if(S.adminAuthed)adminTouch()},true);
+document.addEventListener("keydown",function(){
+  if(S.adminAuthed)adminTouch()},true);
+document.addEventListener("visibilitychange",function(){
+  if(!S.adminAuthed)return;
+  if(document.hidden)adminHiddenAt=Date.now();
+  else if(adminHiddenAt&&Date.now()-adminHiddenAt>15*60*1000)adminLockNow();
+  else adminTouch();
+});
 function clearAdminPowers(){S.adminAuthed=false;S.admin=null}
 function fmtDate(ts){if(!ts)return "";var d=new Date(ts);
   return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+
@@ -3453,9 +3532,15 @@ function toast(msg,ms){var r=$("#toast-root");r.innerHTML='<div class="toast">'+
      para baixo da faixa da virada; no mapa do entregador, para
      baixo da pilula de ganhos */
   function place(){
-    var t=r.firstChild,anchor=document.querySelector(".cnav-top")||
+    var t=r.firstChild;if(!t)return;
+    /* folha aberta: aviso abaixo do titulo da folha, nunca sobre
+       titulo nem botoes do rodape */
+    var sheet=document.querySelector(".overlay .sheet");
+    if(sheet){var sr=sheet.getBoundingClientRect();
+      t.style.top=Math.round(Math.max(10,sr.top+58))+"px";return}
+    var anchor=document.querySelector(".cnav-top")||
       document.querySelector(".cmap-top");
-    if(t&&anchor){var rect=anchor.getBoundingClientRect();
+    if(anchor){var rect=anchor.getBoundingClientRect();
       if(rect.bottom>0)t.style.top=Math.round(rect.bottom+8)+"px"}
   }
   place();
@@ -3761,7 +3846,9 @@ var COMING_SOON_OLD_POS={
   "soon-gourmet":[-5.5635,-47.452]};
 function comingSoonAll(){
   var saved=S.settings&&S.settings.comingSoonStores;
-  var base=Array.isArray(saved)&&saved.length?saved:COMING_SOON_DEFAULT;
+  /* 1.8.83: lista salva vazia e escolha do Adm (apagou todas):
+     nao ressuscita as 11. So sem nada salvo valem as originais. */
+  var base=Array.isArray(saved)?saved:COMING_SOON_DEFAULT;
   return base.filter(function(x){return x&&x.id&&x.name}).map(function(x){
     var out={id:String(x.id),name:String(x.name),cat:String(x.cat||"Loja"),
       lat:Number(x.lat),lng:Number(x.lng),hidden:!!x.hidden};
@@ -3774,11 +3861,27 @@ function comingSoonAll(){
     return out;
   }).filter(function(x){return isFinite(x.lat)&&isFinite(x.lng)});
 }
+function storeNameKey(name){
+  return normText(name).replace(/[^a-z0-9 ]/g," ")
+    .split(/\s+/).filter(function(w){
+      return w&&["pizzaria","restaurante","lanchonete","mercado",
+        "supermercado","padaria","loja","delivery","do","da","de"]
+        .indexOf(w)<0}).join(" ");
+}
+function comingSoonMatchFor(name){
+  var key=storeNameKey(name);if(!key)return null;
+  return comingSoonAll().find(function(x){
+    return storeNameKey(x.name)===key})||null;
+}
 function comingSoonVisible(){
-  var realNames={};
-  stores().forEach(function(st){realNames[normText(st.name)]=1});
+  /* 1.8.83: a ficticia so some quando a loja real esta pronta
+     (cardapio + Pix/pagar na entrega). Loja nova com nome igual
+     nao vira loja aberta em silencio nem apaga o "em breve". */
+  var readyKeys={};
+  stores().forEach(function(st){
+    if(storeReady(st).ok)readyKeys[storeNameKey(st.name)]=1});
   return comingSoonAll().filter(function(x){
-    return !x.hidden&&!realNames[normText(x.name)]});
+    return !x.hidden&&!readyKeys[storeNameKey(x.name)]});
 }
 function comingSoonById(id){
   return comingSoonAll().find(function(x){return x.id===id})||null;
@@ -4490,7 +4593,7 @@ function storePeriods(store){
       starts[periodStartFor(cycle,x.periodStart)]=true;
   });
   return Object.keys(starts).map(Number).sort(function(a,b){return b-a})
-    .slice(0,12).map(function(st){return makePeriod(cycle,st)});
+    .slice(0,36).map(function(st){return makePeriod(cycle,st)});
 }
 function storeSettlements(storeId){
   return S.settlements.filter(function(x){return x.type==="loja"&&x.storeId===storeId})
@@ -5829,7 +5932,15 @@ function carteiraStats(){
     var ph=normalizeWhats(o.customerPhone);if(ph)orderedPhones[ph]=true;
   });
   var allStores=stores(),allCouriers=couriers();
+  var accessDays=(S.accessStats||[]).map(function(d){return d.day})
+    .filter(Boolean).sort();
+  var pilotPhones={};
+  (S.pilotUsers||[]).forEach(function(u){
+    var ph=normalizeWhats(u.phone);if(ph)pilotPhones[ph]=1});
   return {
+    acessosDesde:accessDays.length?accessDays[0]:"",
+    pedidosTeto:S.orders.length>=400,
+    entregasTeto:S.deliveries.length>=400,
     acessosHoje:accessSum(starts.hoje),acessos7:accessSum(starts.d7),
     acessos30:accessSum(starts.d30),acessosTotal:accessSum(0),
     clientes:S.appCustomers.length,
@@ -5844,26 +5955,40 @@ function carteiraStats(){
     pedidos30:countSince(validOrders,starts.d30),
     pedidosTotal:validOrders.length,
     pilotos:(S.pilotUsers||[]).length,
+    pilotosTelefones:Object.keys(pilotPhones).length,
     pilotosHoje:countSince(S.pilotUsers||[],starts.hoje),
     pilotos30:countSince(S.pilotUsers||[],starts.d30),
     lojas:allStores.length,
     lojasAbertas:allStores.filter(storeOpen).length,
+    lojasNovas:allStores.filter(function(st){
+      return st.storeReview==="nova"}).length,
+    lojasProntas:allStores.filter(function(st){
+      return storeReady(st).ok}).length,
     entregadores:allCouriers.length,
+    entregadoresAprovados:allCouriers.filter(courierApproved).length,
+    entregadoresAguardando:allCouriers.filter(function(c){
+      return courierApproval(c)==="aguardando"}).length,
     entregadoresDisponiveis:allCouriers.filter(courierLive).length
   };
 }
 function carteiraShareText(){
   var c=carteiraStats();
+  var desde=c.acessosDesde
+    ?" (contagem de aberturas desde "+c.acessosDesde.split("-").reverse().join("/")+")":"";
   var lines=["🛵 Vapt-vupt — delivery de Imperatriz",
     "👥 "+c.clientes+" cliente(s) cadastrado(s)"+
       (c.clientes30?" ("+c.clientes30+" novo(s) nos últimos 30 dias)":""),
-    "📱 "+c.acessos30.total+" acesso(s) ao app nos últimos 30 dias"+
-      (c.acessosHoje.total?" ("+c.acessosHoje.total+" hoje)":"")];
-  if(c.pedidos30)lines.push("🍔 "+c.pedidos30+" pedido(s) nos últimos 30 dias");
+    "📱 "+c.acessos30.total+" abertura(s) do app nos últimos 30 dias"+
+      (c.acessosHoje.total?" ("+c.acessosHoje.total+" hoje)":"")+desde];
+  if(c.pedidos30)lines.push("🍔 "+(c.pedidosTeto?"pelo menos ":"")+
+    c.pedidos30+" pedido(s) nos últimos 30 dias");
   if(c.pilotos)lines.push("🪖 "+c.pilotos+
-    " pessoa(s) usando o modo piloto do app");
-  if(c.lojas)lines.push("🏪 "+c.lojas+" loja(s) cadastrada(s)"+
-    (c.entregadores?" • 🛵 "+c.entregadores+" entregador(es)":""));
+    " cadastro(s) no modo piloto do app"+
+    (c.pilotosTelefones&&c.pilotosTelefones!==c.pilotos
+      ?" ("+c.pilotosTelefones+" telefone(s) diferente(s))":""));
+  if(c.lojas)lines.push("🏪 "+c.lojasProntas+" loja(s) pronta(s) para pedir"+
+    (c.entregadoresAprovados
+      ?" • 🛵 "+c.entregadoresAprovados+" entregador(es) aprovado(s)":""));
   lines.push("Quer sua loja recebendo pedidos aqui também? 👉 "+CLIENT_APP_URL);
   return lines.join("\n");
 }
@@ -6315,7 +6440,7 @@ async function dbAdd(coll,data){
     if(coll==="deliveries")syncDeliveryBoard(data);
     if(coll==="appCustomers")syncReferralArtifacts(data);
     if(coll==="orders")syncCustomerOrderIndex(data.customerPhone);
-    return ref.id;
+    return data.id;
   }
   var db=localDb()||seedLocalDb();data.id=data.id||uid();
   db[coll]=db[coll]||[];
@@ -6436,7 +6561,7 @@ async function nextOrderNumber(){
 }
 /* mensagem simples quando a nuvem não responde (sem detalhe técnico) */
 function cloudErrorMessage(e){
-  return "Não consegui ligar na nuvem agora. Confira a sua internet e tente de novo em instantes.";
+  return "Não consegui ligar agora. Confira a sua internet e tente de novo em instantes.";
 }
 function scopeErrorHtml(cls){
   if(!S.scopeError||S.mode!=="cloud")return "";
@@ -6743,6 +6868,7 @@ function onDataChanged(){
   checkAdminApprovalAlerts();
   if(isTyping()&&!S.callId){updateBadges();return}
   scheduleRender();
+  refreshOpenSheet();
 }
 /* varias colecoes mudando juntas viram um redesenho so (antes cada
    aviso da nuvem redesenhava a tela inteira, um atras do outro) */
@@ -6879,9 +7005,9 @@ function topbar(sub,title,cls){
     '<div class="grow"><div class="t">'+esc(title||"Vapt-vupt")+'</div><div class="s">'+esc(sub||"")+"</div></div>"+
     '<button class="theme-btn" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
-    (S.mode==="local"?'<span class="chip amber">Demonstração</span>':
+    (S.mode==="local"?'<span class="chip amber">Exemplo</span>':
       '<span class="chip '+(S.connected?"green":"red")+'"><span class="badge-dot'+(S.connected?"":" off")+'"></span>'+
-      (S.connected?"Na nuvem":"Sem ligação")+"</span>")+
+      (S.connected?"Ligado":"Sem internet")+"</span>")+
     "</div>";
 }
 
@@ -6931,12 +7057,13 @@ function appIcon(n){
    interruptor pequeno, sol/lua e o sinal da nuvem só como pontinho */
 function storeTopbar(m){
   var aberta=storeOpen(m);
+  var ligada=storeSwitchOn(m);
   var sub=greetingWord()+" • Loja"+(m.bairro?" • "+m.bairro:"");
   return '<div class="topbar store-top"><img src="'+LOGO+'" alt="">'+
     '<div class="grow"><div class="t">'+esc(m.name)+'</div>'+
     '<div class="s">'+esc(sub)+"</div></div>"+
-    '<button type="button" class="open-switch'+(aberta?" on":"")+'" role="switch" '+
-      'aria-checked="'+(aberta?"true":"false")+'" data-action="store-toggle-open" data-id="'+m.id+'" '+
+    '<button type="button" class="open-switch'+(ligada?" on":"")+'" role="switch" '+
+      'aria-checked="'+(ligada?"true":"false")+'" data-action="store-toggle-open" data-id="'+m.id+'" '+
       'aria-label="'+(aberta?"Loja aberta para pedidos. Toque para fechar a loja."
                              :"Loja fechada para pedidos. Toque para abrir a loja.")+'">'+
       '<span>'+(aberta?"Aberta":"Fechada")+'</span>'+
@@ -6944,7 +7071,7 @@ function storeTopbar(m){
     '<button class="theme-btn" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<span class="badge-dot'+(S.mode==="local"||S.connected?"":" off")+'" '+
-      'title="'+(S.mode==="local"?"Demonstração":S.connected?"Na nuvem":"Sem ligação")+'"></span>'+
+      'title="'+(S.mode==="local"?"Exemplo":S.connected?"Ligado":"Sem internet")+'"></span>'+
     "</div>";
 }
 function initials(name){var p=String(name||"?").trim().split(/\s+/);
@@ -7172,8 +7299,8 @@ function custTopbar(){
     '<button class="theme-btn" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
     '<span class="badge-dot'+(S.mode!=="local"&&!S.connected?" off":"")+'" role="img" '+
-      'aria-label="'+(S.mode==="local"?"Demonstração":S.connected?"Na nuvem":"Sem ligação")+'" '+
-      'title="'+(S.mode==="local"?"Demonstração":S.connected?"Na nuvem":"Sem ligação")+'"></span>'+
+      'aria-label="'+(S.mode==="local"?"Exemplo":S.connected?"Ligado":"Sem internet")+'" '+
+      'title="'+(S.mode==="local"?"Exemplo":S.connected?"Ligado":"Sem internet")+'"></span>'+
     "</div>"+
     (S.custView==="lojas"?'<div class="cust-addr-row">'+custAddrPillHtml()+"</div>":"");
 }
@@ -7497,7 +7624,7 @@ function authErrorMessage(e){
   if(code==="auth/too-many-requests")
     return "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
   if(code==="auth/network-request-failed")
-    return "Sem ligação com a nuvem agora. Confira a sua internet e tente de novo.";
+    return "Sem internet agora. Confira a conexão e tente de novo.";
   if(code==="permission-denied"||code==="auth/operation-not-allowed")
     return "Não consegui entrar agora por uma questão de permissão no servidor — "+
       "não foi a sua senha. Tente de novo em instantes; se continuar, fale com o administrador.";
@@ -7829,6 +7956,10 @@ function genResetCode(){
   return code;
 }
 function showResetCodeSheet(name,whatsapp,code,instructions){
+  /* guardado so na memoria desta sessao do Adm, para mostrar de
+     novo se fechar sem querer (nunca gravado no aparelho) */
+  S._lastResetCode={name:name,whatsapp:whatsapp,code:code,
+    instructions:instructions,at:now()};
   openSheet("<h2>Código de redefinição</h2>"+
     '<div class="card"><p class="small">Passe este código para <strong>'+
     esc(name)+"</strong> (vale por 24 horas, uso único). "+esc(instructions)+"</p>"+
@@ -8303,6 +8434,10 @@ async function submitRegister(form){
   var editing=S.editingProfileId?profileById(S.editingProfileId):null;
   var data={role:role,name:fieldVal("f-name"),whatsapp:normalizeWhats(fieldVal("f-whats")),active:true};
   if(!data.name||!data.whatsapp){toast("Preencha nome e WhatsApp válido com DDD (10 ou 11 dígitos).");return}
+  if(!editing){
+    var whatsProb=whatsTypedProblem(fieldVal("f-whats"));
+    if(whatsProb){toast(whatsProb,6500);return}
+  }
   var pixTyped=fieldVal(role==="store"?"f-store-pix":"f-pix");
   if(pixTyped&&!pixKeyLooksValid(pixTyped)){
     toast(PIX_KEY_INVALID_MSG,8000);
@@ -8340,6 +8475,16 @@ async function submitRegister(form){
     data.acceptDoorCash=!(doorCashEl&&!doorCashEl.checked);
     if(data.acceptPayOnDelivery&&!data.acceptDoorCard&&!data.acceptDoorCash){
       toast("Marque maquininha, dinheiro, ou os dois — ou desligue o pagar na entrega.",6000);return;
+    }
+    if(!editing){
+      /* 1.8.83: loja nova nasce FECHADA e sinalizada ao Adm.
+         Nome igual/parecido com loja "em breve" fica registrado
+         para ele conferir — nunca vira loja aberta em silencio. */
+      data.openNow=false;
+      data.storeReview="nova";
+      data.storeReviewAt=now();
+      var soonMatch=comingSoonMatchFor(data.name);
+      data.storeSoonMatch=soonMatch?soonMatch.name:"";
     }
     data.locationUrl=fieldVal("f-locurl");
     var lat=parseFloat(fieldVal("f-lat")),lng=parseFloat(fieldVal("f-lng"));
@@ -8416,7 +8561,10 @@ async function submitRegister(form){
       await restartScope();
       clearDraftContext("register:new-"+role);
       data.id=id;if(!profileById(id))S.profiles.push(data);
-      toast(role==="store"?"Loja cadastrada. Bora chamar entregador!"
+      toast(role==="store"
+        ?"🏪 Loja cadastrada e fechada por enquanto. Monte o cardápio e confira o Pix: o Adm foi avisado e, depois que ele conferir, você abre a loja aqui."
+        :"Cadastro criado! O modo piloto já funciona. Para receber chamadas, seu cadastro precisa da aprovação do Adm — ele já foi avisado.",9000);
+      if(false)toast(role==="store"?"Loja cadastrada. Bora chamar entregador!"
         :"Cadastro criado! O modo piloto já funciona. Para receber chamadas, seu cadastro precisa da aprovação do Adm — ele já foi avisado.",7200);
       enterProfile(id);
     }
@@ -8450,7 +8598,7 @@ function adminLockUntil(){
    ficou gravada em admin/main.stage1Uid, recuperar o poder). */
 async function enterAdmin(adm){
   S.admin=adm;S.adminExists=true;
-  S.adminAuthed=true;
+  S.adminAuthed=true;adminTouch();
   lsDel("vv_master_configured");lsDel("vv_master_fails");lsDel("vv_master_lock");
   await restartScope();
   S.screen="admin";adminLandAfterLogin();render();
@@ -8641,7 +8789,7 @@ async function submitAdminLoginOnce(){
           S._masterReclaimBlocked=true;
           await auth.signOut().catch(function(){});
           await ensureAnonymousAuth().catch(function(){});
-          toast("Senha certa, mas o poder do Adm ficou na conta da senha mestre. Cole as regras novas do Firebase e entre de novo pelo link do app, nao pelo app instalado antigo.",9000);
+          toast("Senha certa, mas o poder do Adm ficou na conta da senha mestre. Cole as regras novas do banco e entre de novo pelo link do app, nao pelo app instalado antigo.",9000);
           render();return;
         }
         S.settings.adminMasterConfigured=false;
@@ -9393,6 +9541,34 @@ function checkAdminRecoveryAlerts(){
 }
 function checkAdminApprovalAlerts(){
   if(!isAdminNow())return;
+  /* loja nova sinalizada (1.8.83) */
+  var novas=pendingStores();
+  if(!PUSH.storeSeen){
+    PUSH.storeSeen={};
+    novas.forEach(function(p){PUSH.storeSeen[p.id]=1});
+  }else novas.forEach(function(p){
+    if(PUSH.storeSeen[p.id])return;
+    PUSH.storeSeen[p.id]=1;
+    toast("🏪 Loja nova cadastrada (fechada): "+p.name+
+      (p.storeSoonMatch?". Nome igual ao de loja em breve ("+
+        p.storeSoonMatch+") — confira se é a mesma.":"")+
+      " Abra Adm → Cadastros para conferir e liberar.",10000);
+    if(document.hidden)
+      showLocalNotification("🏪 Loja nova aguardando conferência",
+        p.name+" se cadastrou e está fechada. Toque para conferir.",
+        "vapt-loja-nova-"+p.id,"#/admin/cadastros");
+  });
+  /* foto nova de entregador: Adm fica sabendo (moderacao) */
+  var comFoto=couriers().filter(function(c){return courierPhoto(c)});
+  if(!PUSH.photoSeen){
+    PUSH.photoSeen={};
+    comFoto.forEach(function(c){PUSH.photoSeen[c.id]=c.photoData});
+  }else comFoto.forEach(function(c){
+    if(PUSH.photoSeen[c.id]===c.photoData)return;
+    PUSH.photoSeen[c.id]=c.photoData;
+    toast("📸 "+c.name+" trocou a foto do piloto. Se não estiver boa, "+
+      "remova em Adm → Cadastros.",8000);
+  });
   var pend=pendingCouriers();
   if(!PUSH.approvalSeen){
     PUSH.approvalSeen={};
@@ -9509,7 +9685,7 @@ function viewAdminPush(){
   var h=adminPushCardHtml()+'<div class="card"><h3>🔔 Notificações push</h3>'+
     '<p class="small">Aviso no celular da loja (pedido novo, entregador aceitou) e do entregador '+
     '(corrida nova), mesmo com o app fechado — o servidor de envio já está ligado e testado, e o aviso chega em até ~1 minuto. A chave pública abaixo é a que registra cada aparelho: '+
-    '<strong>chave pública VAPID</strong> do Firebase:</p>'+
+    '<strong>chave pública dos avisos</strong>:</p>'+
     '<p class="small">1. Abra <strong>console.firebase.google.com</strong> e entre no projeto do Vapt-vupt.<br>'+
     '2. Toque na engrenagem ⚙ → <strong>Configurações do projeto</strong> → aba <strong>Cloud Messaging</strong>.<br>'+
     '3. Em <strong>Configuração da Web → Certificados push web</strong>, toque em <strong>Gerar par de chaves</strong>.<br>'+
@@ -9556,7 +9732,15 @@ function viewStoreHome(){
   /* 1.7.9: sem faixa verde duplicada - o interruptor Aberta/Fechada
      do topo ja diz tudo. Formulario Nova entrega mora em folha. */
   var h="";
-  if(storeOpen(m)&&!m.pixKey&&!m.acceptPayOnDelivery)
+  if(m.storeReview==="nova")
+    h+='<div class="warnbox mb">🏪 <strong>Loja nova, ainda fechada.</strong> '+
+       'O Adm foi avisado e vai conferir o cadastro. Enquanto isso monte o '+
+       'cardápio com preços e confira a chave Pix. Depois da conferência, '+
+       'abra a loja no interruptor aqui em cima.</div>';
+  else if(storeSwitchOn(m)&&!storeReady(m).ok)
+    h+='<div class="warnbox mb">🔴 <strong>Loja fechada para o cliente:</strong> '+
+       'falta '+esc(storeReady(m).missing.join(" e "))+'.</div>';
+  if(storeSwitchOn(m)&&!m.pixKey&&!m.acceptPayOnDelivery)
     h+='<button type="button" class="store-card new-order" data-action="edit-profile" data-focus="f-store-pix">'+
        '<span class="sc-ic">⚠️</span><span class="grow"><strong>Sua loja está aberta, mas sem chave Pix</strong><br>'+
        '<span class="small">Sem a chave Pix (e sem pagar na entrega ligado), o cliente não consegue fechar o pedido. Toque para cadastrar.</span></span>'+
@@ -10018,7 +10202,39 @@ function updateFeePreview(){
     }
   },450);
 }
+/* 1.8.83: tentativa guardada no aparelho (chamada manual e
+   encomenda, igual ao checkout): rede caida + tocar de novo retoma
+   o MESMO documento, mesmos codigos e mesmo numero — nao duplica
+   a corrida. Mudou qualquer dado = tentativa nova. */
+async function pendingDeliveryAttempt(key,fp){
+  var pend=lsGet("vv_pending_"+key,null);
+  if(pend&&pend.id&&pend.fp===fp&&now()-(pend.at||0)<24*60*60*1000)
+    return pend;
+  var deliveryCode=randomCode();
+  pend={id:key+"-"+uid(),fp:fp,at:now(),
+    deliveryCode:deliveryCode,pickupCode:randomCode(deliveryCode),
+    orderNumber:await nextOrderNumber()};
+  lsSet("vv_pending_"+key,pend);
+  return pend;
+}
+async function existingDeliveryAttempt(id){
+  var local=(S.deliveries||[]).find(function(d){return d.id===id});
+  if(local)return local;
+  if(S.mode==="cloud"&&DB.fs){
+    try{
+      var snap=await withSendTimeout(
+        DB.fs.collection("deliveries").doc(id).get(),5000);
+      if(snap.exists)return Object.assign({id:snap.id},snap.data());
+    }catch(e){}
+  }
+  return null;
+}
 async function submitCallForm(){
+  if(S._submittingCall)return; /* duplo toque */
+  S._submittingCall=true;
+  try{await submitCallFormInner()}finally{S._submittingCall=false}
+}
+async function submitCallFormInner(){
   var m=me();
   var name=fieldVal("c-name"),address=fieldVal("c-address");
   if(!name||!address){toast("Preencha nome e endereço do cliente.");return}
@@ -10040,6 +10256,12 @@ async function submitCallForm(){
   var phoneRaw=fieldVal("c-phone");
   var phone=normalizeWhats(phoneRaw);
   if(phoneRaw&&!phone){toast("WhatsApp do cliente inválido: use DDD + número (10 ou 11 dígitos).",5200);return}
+  if(phoneRaw&&whatsTypedProblem(phoneRaw)){
+    toast(whatsTypedProblem(phoneRaw),6500);return}
+  var moneyProb=["c-value","c-bonus","c-charge","c-change"]
+    .map(function(fid){return moneyTypedProblem(fieldVal(fid))})
+    .filter(Boolean)[0];
+  if(moneyProb){toast(moneyProb,6500);return}
   var orderValue=parseMoney(fieldVal("c-value"));
   var bonus=parseMoney(fieldVal("c-bonus"));
   if(bonus>BONUS_MAX_CENTS){toast("Bônus muito alto (máximo "+fmtBRL(BONUS_MAX_CENTS)+" por corrida). Confira o valor.",5200);return}
@@ -10048,11 +10270,16 @@ async function submitCallForm(){
   var fee=feeForKm(km);
   var charge=parseMoney(fieldVal("c-charge"));
   if(!charge&&payMethod==="dinheiro")charge=orderValue+(payer==="cliente"?fee+bonus:0);
-  var deliveryCode=randomCode(); /* aleatório: sem relação com o telefone, para o entregador não deduzir */
-  var pickupCode=randomCode(deliveryCode);
+  var callFp=[m.id,name,phone,address,fieldVal("c-bairro"),
+    fieldVal("c-items"),fieldVal("c-notes"),orderValue,bonus,payer,
+    payMethod,charge,fieldVal("c-target")||"",km].join("|");
+  var attempt=await pendingDeliveryAttempt("chamada",callFp);
+  var deliveryCode=attempt.deliveryCode;
+  var pickupCode=attempt.pickupCode;
   var to=r.to||customerPointFromForm();
   var from=r.from||storePoint();
   var data={
+    id:attempt.id,clientDeliveryKey:attempt.id,
     storeId:m.id,storeName:m.name,storeAddress:[m.address,m.bairro].filter(Boolean).join(" - "),
     storeWhatsapp:m.whatsapp,storeLat:from?from.lat:null,storeLng:from?from.lng:null,
     courierId:null,courierName:"",targetCourierId:fieldVal("c-target")||null,
@@ -10071,10 +10298,28 @@ async function submitCallForm(){
     status:"aguardando",declinedBy:[],paid:false,paidAt:0,proofData:"",proofName:"",
     platformFeeCents:platformFeeFor(m,fee,orderValue),
     readyAt:0,hurryAt:0,acceptedAt:0,arrivedStoreAt:0,returnedArrivedAt:0,collectedAt:0,deliveredAt:0,noShowAt:0,
-    orderNumber:await nextOrderNumber()
+    orderNumber:attempt.orderNumber
   };
   try{
-    var id=await withSendTimeout(dbAdd("deliveries",data),ORDER_SEND_TIMEOUT_MS);
+    var existingCall=await existingDeliveryAttempt(attempt.id);
+    var id;
+    if(existingCall&&existingCall.status!=="cancelada"){
+      id=existingCall.id; /* a tentativa anterior ja tinha entrado */
+      data.orderNumber=existingCall.orderNumber||data.orderNumber;
+      pickupCode=existingCall.pickupCode||pickupCode;
+    }else{
+      if(existingCall){ /* cancelada: comeca outra tentativa */
+        lsDel("vv_pending_chamada");
+        attempt=await pendingDeliveryAttempt("chamada",callFp+"|nova"+now());
+        data.id=attempt.id;data.clientDeliveryKey=attempt.id;
+        data.pickupCode=attempt.pickupCode;
+        data.deliveryCode=attempt.deliveryCode;
+        data.orderNumber=attempt.orderNumber;
+        pickupCode=attempt.pickupCode;
+      }
+      id=await withSendTimeout(dbAdd("deliveries",data),ORDER_SEND_TIMEOUT_MS);
+    }
+    lsDel("vv_pending_chamada");
     /* guarda/atualiza o cliente para o preenchimento automático */
     var existing=S.customers.find(function(c){return c.storeId===m.id&&
       ((phone&&onlyDigits(c.phone)===phone)||(c.name||"").toLowerCase()===name.toLowerCase())});
@@ -10086,8 +10331,13 @@ async function submitCallForm(){
     toast("Entregador chamado! Pedido #"+data.orderNumber+" • código de coleta "+pickupCode,5200);
     closeAllSheets();
     S.tab="pedidos";S.detailId=id;render();openDeliverySheet(id);
-  }catch(e){toast(friendlyError(e,"chamar o entregador")+
-    " Confira em Entregas se a corrida já entrou antes de chamar de novo.",7000)}
+  }catch(e){
+    if(e&&e.code==="vv-timeout")
+      toast("Sem confirmação do envio ainda — pode ser a internet. "+
+        "Toque em chamar de novo quando voltar: é a mesma tentativa "+
+        "e não duplica a corrida.",9000);
+    else toast(friendlyError(e,"chamar o entregador")+
+      " Tentar de novo retoma a mesma tentativa, sem duplicar.",7000)}
 }
 
 
@@ -10106,10 +10356,13 @@ function viewMinhaLoja(){
       '<td class="r">'+avg.toFixed(1).replace(".",",")+" km</td>"+
       '<td class="r money">'+fmtBRL(feeForKm(avg))+"</td></tr>";
   }).join("");
-  var aberta=m.openNow!==false;
+  var aberta=storeOpen(m);
   var h='<div class="card"><h2>'+esc(m.name)+"</h2>"+
     '<div class="switch-row"><div class="grow"><strong>'+(aberta?"Loja aberta para pedidos":"Loja fechada")+"</strong>"+
-    '<div class="small">'+(aberta?"Clientes podem pedir pelo app agora.":"Clientes veem a loja, mas não conseguem pedir.")+"</div></div>"+
+    '<div class="small">'+(aberta?"Clientes podem pedir pelo app agora."
+      :storeSwitchOn(m)&&!storeReady(m).ok
+        ?"Falta "+storeReady(m).missing.join(" e ")+" para abrir."
+        :"Clientes veem a loja, mas não conseguem pedir.")+"</div></div>"+
     '<label class="switch"><input type="checkbox" id="store-open-toggle" aria-label="Loja aberta para pedidos"'+(aberta?" checked":"")+'><span class="tr"></span></label></div>'+
     storeOpenChangedNote(m)+
     '<div class="kv"><span class="k">Tipo</span><span class="v">'+esc(m.storeType||"—")+"</span></div>"+
@@ -10345,7 +10598,23 @@ function storeProducts(storeId,onlyAvailable){
 }
 function productById(id){return S.products.find(function(p){return p.id===id})||null}
 function orderById(id){return S.orders.find(function(o){return o.id===id})||null}
-function storeOpen(store){return !!store&&store.openNow!==false}
+function storeReady(store){
+  if(!store)return {ok:false,missing:["a loja"]};
+  var missing=[];
+  if(!storeProducts(store.id,true).length)missing.push("cardápio com preço");
+  if(!store.pixKey&&!store.acceptPayOnDelivery)
+    missing.push("chave Pix (ou ligar pagar na entrega)");
+  return {ok:!missing.length,missing:missing};
+}
+function storeSwitchOn(store){return !!store&&store.openNow!==false}
+/* 1.8.83: aberta para o cliente so com interruptor ligado E pronta.
+   Loja sem cardapio/Pix nao aparece aberta. */
+function storeOpen(store){
+  return storeSwitchOn(store)&&storeReady(store).ok;
+}
+function pendingStores(){
+  return stores().filter(function(st){return st.storeReview==="nova"});
+}
 function storeOpenChip(store){
   return '<span class="chip '+(storeOpen(store)?"green":"red")+'">'+
     (storeOpen(store)?"Aberta agora":"Fechada no momento")+"</span>";
@@ -10362,6 +10631,13 @@ function storeOpenChangedNote(store){
    (Na loja o mesmo interruptor fica também no topo.) */
 function storeOpenHeroHtml(store,adminMode){
   var aberta=storeOpen(store);
+  var pronta=storeReady(store);
+  var faltaTxt=(!aberta&&storeSwitchOn(store)&&!pronta.ok)
+    ?" Falta: "+pronta.missing.join(" e ")+"." :"";
+  var novaTxt=store.storeReview==="nova"
+    ?(adminMode?" 🏪 Loja nova: confira e toque em Vi, liberar em Cadastros."
+               :" 🏪 Cadastro novo: o Adm foi avisado e vai conferir antes de abrir.")
+    :"";
   var note=store.openChangedAt
     ?' <span class="ss-note">('+(aberta?"aberta":"fechada")+" em "+
       fmtDate(store.openChangedAt)+
@@ -10373,7 +10649,7 @@ function storeOpenHeroHtml(store,adminMode){
     (aberta
       ?(adminMode?"clientes podem pedir desta loja agora.":"recebendo pedidos pelo app. Boa venda!")
       :(adminMode?"clientes veem a loja, mas não pedem.":"clientes veem o cardápio, mas não pedem."))+
-    note+"</span>"+
+    faltaTxt+novaTxt+note+"</span>"+
     (adminMode?'<button type="button" class="open-switch'+(aberta?" on":"")+'" role="switch" '+
       'aria-checked="'+(aberta?"true":"false")+'" data-action="store-toggle-open" data-id="'+store.id+'" '+
       'aria-label="'+(aberta?"Fechar a loja":"Abrir a loja")+'">'+
@@ -10401,7 +10677,20 @@ function storeActiveWorkCount(storeId){
 async function toggleStoreOpen(storeId,byAdmin){
   var store=profileById(storeId);
   if(!store||store.role!=="store")return false;
-  var aberta=storeOpen(store);
+  var aberta=storeSwitchOn(store);
+  if(!aberta){
+    if(store.storeReview==="nova"&&!byAdmin){
+      toast("🏪 Cadastro novo: o Adm foi avisado. Monte o cardápio e o Pix — "+
+        "depois que ele conferir, a loja abre aqui.",8000);
+      render();return false;
+    }
+    var pronta=storeReady(store);
+    if(!pronta.ok){
+      toast("Para abrir falta: "+pronta.missing.join(" e ")+
+        ". Sem isso o cliente não consegue pedir nem pagar.",8000);
+      render();return false;
+    }
+  }
   if(aberta){
     var work=storeActiveWorkCount(storeId);
     if(work.total>0){
@@ -10412,10 +10701,14 @@ async function toggleStoreOpen(storeId,byAdmin){
       if(!ok)return false;
     }
   }
-  var syncOk=await dbUpdate("profiles",storeId,{
-    openNow:!aberta,openChangedAt:now(),
+  var openPatch={openNow:!aberta,openChangedAt:now(),
     openChangedBy:byAdmin?"administrador":store.name,
-    openChangedById:byAdmin?"admin":store.id});
+    openChangedById:byAdmin?"admin":store.id};
+  /* Adm abrindo a loja nova = ele viu e liberou */
+  if(byAdmin&&!aberta&&store.storeReview==="nova"){
+    openPatch.storeReview="vista";openPatch.storeReviewedAt=now();
+  }
+  var syncOk=await dbUpdate("profiles",storeId,openPatch);
   if(syncOk===false){
     toast("Mudei no cadastro, mas o cliente ainda pode ver o estado "+
       "antigo. Confira a internet e toque de novo daqui a pouco.",7000);
@@ -10764,6 +11057,8 @@ async function submitProductForm(){
   if(!m){toast("Escolha a loja do cardápio primeiro.");return}
   var adminMode=S.screen==="admin"&&S.adminAuthed;
   var name=fieldVal("pf-name");
+  if(moneyTypedProblem(fieldVal("pf-price"))){
+    toast(moneyTypedProblem(fieldVal("pf-price")),6500);return}
   var price=parseMoney(fieldVal("pf-price"));
   if(!name){toast("Dê um nome ao produto.");return}
   if(price<=0){toast("Informe o preço do produto.");return}
@@ -11408,10 +11703,16 @@ function viewPedidosApp(){
     var i=orderStatusInfo(o);return i.step===1||i.step===2});
   var refunds=orders.filter(orderRefundPending);
   var issues=orders.filter(function(o){return o.issueStatus==="aberto"});
-  var fim=orders.filter(function(o){
+  var fimAll=orders.filter(function(o){
     var i=orderStatusInfo(o);
     return (i.step===3||i.step===-1)&&!orderRefundPending(o)&&o.issueStatus!=="aberto"
-  }).slice(0,15);
+  });
+  var orderQ=(S.storeOrderSearch||"").trim();
+  var fim=(orderQ?fimAll.filter(function(o){
+    return searchHit(orderQ,[o.orderNumber,o.customerName,
+      o.customerPhone,o.address,o.bairro,
+      (o.items||[]).map(function(it){return it.name}).join(" ")])})
+    :fimAll).slice(0,30);
   var h="";
   if(!orders.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
@@ -11431,7 +11732,17 @@ function viewPedidosApp(){
     'a taxa do entregador e a taxa da plataforma separadas, antes de aceitar e no acerto. '+
     REFUND_RULE+'</p></details>';
   if(andamento.length)h+="<h2>Em andamento</h2>"+andamento.map(appOrderCard).join("");
-  if(fim.length)h+="<h2>Recentes</h2>"+fim.map(appOrderCard).join("");
+  h+='<label class="fl" for="store-order-search">Buscar pedido encerrado</label>'+
+    '<input type="search" id="store-order-search" placeholder="Número, cliente, telefone ou item…" '+
+    'value="'+esc(orderQ)+'" autocomplete="off">';
+  if(fim.length)h+="<h2>Recentes</h2>"+
+    '<p class="small mb">Mostrando '+fim.length+" de "+
+    (orderQ?fimAll.filter(function(o){
+      return searchHit(orderQ,[o.orderNumber,o.customerName,
+        o.customerPhone,o.address,o.bairro])}).length:fimAll.length)+
+    " pedido(s) encerrado(s) carregado(s).</p>"+
+    fim.map(appOrderCard).join("");
+  else if(orderQ)h+='<p class="muted">Nada achado para essa busca.</p>';
   return h;
 }
 var createOrderKmBlocked=false;
@@ -11667,10 +11978,20 @@ function couponExpiryAt(earnedAt){
   var d=new Date(earnedAt||now());
   return new Date(d.getFullYear(),d.getMonth(),d.getDate()+7,23,59,59,999).getTime();
 }
+function couponReserveExpired(c,ts){
+  /* reserva sem pedido resolvido: 2h se o pedido nem entrou,
+     48h se entrou e ficou aguardando pagamento/loja */
+  if(!c||c.status!=="reservado")return false;
+  var at=c.reservedAt||0;
+  if(!at)return false; /* reserva antiga sem data: reconcile decide */
+  var o=c.usedOrderId?orderById(c.usedOrderId):null;
+  var limit=o?48*3600000:2*3600000;
+  return (ts||now())-at>limit;
+}
 function couponState(c,ts){
   if(!c)return "";
   if(c.status==="usado")return "usado";
-  if(c.status==="reservado")return "reservado";
+  if(c.status==="reservado"&&!couponReserveExpired(c,ts))return "reservado";
   if(c.expiresAt&&(ts||now())>c.expiresAt)return "expirado";
   return "disponivel";
 }
@@ -11815,22 +12136,34 @@ async function referralInboxRead(ac,force){
 }
 /* libera o cupom no cadastro de quem indicou (dono ou Adm escrevem) */
 async function grantReferralCoupon(referrer,entry){
-  var coupons=couponsOf(referrer).slice();
-  if(coupons.some(function(c){return c.fromIndicatedId===entry.indicatedId}))
-    return null; /* ja liberado antes */
-  var type=coupons.length===0?"gratis":"metade";
+  /* 1.8.83 transacional: dois aparelhos liberando ao mesmo tempo
+     nao duplicam nem apagam cupom um do outro. Id unico por
+     indicado: o mesmo amigo nunca gera dois cupons. */
+  var couponId="cupom-"+entry.indicatedId;
   var earnedAt=now();
-  var coupon={id:"cupom-"+uid(),type:type,status:"disponivel",
-    earnedAt:earnedAt,expiresAt:couponExpiryAt(earnedAt),
-    fromIndicatedId:entry.indicatedId,fromName:entry.name||"",
-    fromOrderId:entry.orderId||"",fromStoreName:entry.storeName||"",
-    sourceDeliveredAt:entry.deliveredAt||0,
-    usedOrderId:"",usedAt:0,discountCents:0,feeOriginalCents:0,
-    storeId:"",storeName:""};
-  coupons.push(coupon);
-  await dbUpdate("appCustomers",referrer.id,{referralCoupons:coupons});
-  referrer.referralCoupons=coupons;
-  return coupon;
+  var granted=null;
+  var r=await dbTransact("appCustomers",referrer.id,
+    function(x){
+      return !couponsOf(x).some(function(c){
+        return c.id===couponId||c.fromIndicatedId===entry.indicatedId});
+    },
+    function(x){
+      var coupons=couponsOf(x).slice();
+      granted={id:couponId,
+        type:coupons.length===0?"gratis":"metade",
+        status:"disponivel",
+        earnedAt:earnedAt,expiresAt:couponExpiryAt(earnedAt),
+        fromIndicatedId:entry.indicatedId,fromName:entry.name||"",
+        fromOrderId:entry.orderId||"",fromStoreName:entry.storeName||"",
+        sourceDeliveredAt:entry.deliveredAt||0,
+        usedOrderId:"",usedAt:0,discountCents:0,feeOriginalCents:0,
+        storeId:"",storeName:""};
+      coupons.push(granted);
+      return {referralCoupons:coupons};
+    });
+  if(!r.ok)return null; /* ja liberado antes (ou por outro aparelho) */
+  if(r.data)referrer.referralCoupons=r.data.referralCoupons;
+  return granted;
 }
 var referralProcessing=false,referralLastRun=0;
 async function processReferralRewards(force){
@@ -11921,7 +12254,16 @@ async function reconcileMyCoupons(ac){
   var next=coupons.map(function(c){
     if(c.status!=="reservado")return c;
     var o=c.usedOrderId?orderById(c.usedOrderId):null;
-    if(!o)return c;
+    if(!o){
+      if(couponReserveExpired(c)){
+        changed=true;
+        return Object.assign({},c,{status:"disponivel",
+          lastReservedOrderId:c.usedOrderId||"",usedOrderId:"",
+          reservedAt:0,discountCents:0,feeOriginalCents:0,
+          storeId:"",storeName:""});
+      }
+      return c;
+    }
     var d=o.deliveryId?deliveryById(o.deliveryId):null;
     if(o.status==="recusado"||o.status==="cancelado"||
        (d&&d.status==="cancelada")){
@@ -11933,11 +12275,37 @@ async function reconcileMyCoupons(ac){
        (d&&(d.status==="entregue"||d.status==="devolvida"||
             d.status==="coletada"||d.status==="aceita"))){
       changed=true;
-      return Object.assign({},c,{status:"usado",
+      return Object.assign({},c,{status:"usado",reservedAt:0,
         usedAt:o.paymentConfirmedAt||now(),
         discountCents:o.referralDiscountCents||c.discountCents||0,
         feeOriginalCents:o.deliveryFeeOriginalCents||c.feeOriginalCents||0,
         storeId:o.storeId||"",storeName:o.storeName||""});
+    }
+    if(couponReserveExpired(c)){
+      /* pedido ficou aguardando sem resolver por 48h: cupom volta.
+         Se a loja confirmar depois, o reconcile marca usado de novo
+         pelo lastReservedOrderId (sem desconto em dobro). */
+      changed=true;
+      return Object.assign({},c,{status:"disponivel",
+        lastReservedOrderId:c.usedOrderId||"",usedOrderId:"",
+        reservedAt:0,discountCents:0,feeOriginalCents:0,
+        storeId:"",storeName:""});
+    }
+    return c;
+  });
+  /* cupom liberado por reserva vencida, mas o pedido acabou
+     confirmado depois: volta a usado, nao paga desconto 2x */
+  next=next.map(function(c){
+    if(c.status!=="disponivel"||!c.lastReservedOrderId)return c;
+    var o2=orderById(c.lastReservedOrderId);
+    if(o2&&(o2.paymentConfirmedAt||o2.status==="aceito")){
+      changed=true;
+      return Object.assign({},c,{status:"usado",
+        usedOrderId:c.lastReservedOrderId,lastReservedOrderId:"",
+        usedAt:o2.paymentConfirmedAt||now(),
+        discountCents:o2.referralDiscountCents||0,
+        feeOriginalCents:o2.deliveryFeeOriginalCents||0,
+        storeId:o2.storeId||"",storeName:o2.storeName||""});
     }
     return c;
   });
@@ -11956,7 +12324,8 @@ async function claimCoupon(ac,couponId,orderToken){
     function(x){
       return {referralCoupons:couponsOf(x).map(function(c){
         return c.id===couponId
-          ?Object.assign({},c,{status:"reservado",usedOrderId:orderToken})
+          ?Object.assign({},c,{status:"reservado",usedOrderId:orderToken,
+              reservedAt:now()})
           :c})};
     });
   return r.ok;
@@ -12059,6 +12428,8 @@ async function ensureCustomerClaim(ac){
   }catch(e){return false}
 }
 async function registerAppCustomer(name,phoneRaw,codeRaw){
+  var _wp=whatsTypedProblem(phoneRaw);
+  if(_wp)return {ac:null,existing:false,benefit:false,msg:_wp};
   name=String(name||"").trim();
   var phone=normalizeWhats(phoneRaw);
   if(name.length<2)throw new Error("Escreva seu nome para fazer o cadastro.");
@@ -12216,7 +12587,7 @@ async function submitCustCreatePass(){
   var p1=fieldVal("ccp-new"),p2=fieldVal("ccp-new2");
   if(p1.length<4){toast("Senha muito curta (mínimo 4 caracteres).");return}
   if(p1!==p2){toast("As senhas não conferem.");return}
-  if(S.mode!=="cloud"||!auth){toast("Sem ligação com a nuvem agora. Tente de novo.");return}
+  if(S.mode!=="cloud"||!auth){toast("Sem internet agora. Tente de novo.");return}
   var digits=normalizeWhats(ac.phone);
   var version=ac.authVersion||0;
   var email=custAuthEmail(digits,version),keyId=custAuthKey(digits,version);
@@ -12288,7 +12659,7 @@ async function submitCustLogin(){
   if(!digits){toast("Digite o WhatsApp cadastrado, com DDD.");return}
   if(entradaLockUntil("customer",digits)>now()){
     toast("Muitas tentativas erradas. Espere alguns minutos e tente de novo.",5200);return}
-  if(S.mode!=="cloud"||!auth){toast("Sem ligação com a nuvem agora. Tente de novo.");return}
+  if(S.mode!=="cloud"||!auth){toast("Sem internet agora. Tente de novo.");return}
   try{
     var dir=await customerDirectoryEntry(digits);
     var version=(dir&&dir.authVersion)||0;
@@ -12319,7 +12690,7 @@ async function submitCustClaim(){
   if(entradaLockUntil("customer",digits)>now()){
     toast("Muitas tentativas erradas. Espere alguns minutos e tente de novo.",5200);return}
   if(S.mode!=="cloud"||!auth||!DB.fs){
-    toast("Sem ligação com a nuvem agora. Tente de novo.");return}
+    toast("Sem internet agora. Tente de novo.");return}
   var genericFail=function(){
     registerLockFail("customer",digits,null,
       "Código inválido ou vencido. Confira com o administrador.");
@@ -12371,7 +12742,8 @@ async function claimFreeDelivery(ac,orderId){
   var r=await dbTransact("appCustomers",ac.id,
     function(x){return x.freeDeliveryStatus==="disponivel"||
       (x.freeDeliveryStatus==="reservada"&&x.freeDeliveryOrderId===orderId)},
-    {freeDeliveryStatus:"reservada",freeDeliveryOrderId:orderId});
+    {freeDeliveryStatus:"reservada",freeDeliveryOrderId:orderId,
+     freeDeliveryReservedAt:now()});
   return r.ok;
 }
 async function settleFreeDelivery(order,used){
@@ -12398,7 +12770,9 @@ function saveCustomerData(patch){
   lsSet("vv_customer",d);return d;
 }
 function myOrderIds(){return lsGet("vv_my_orders",[])}
+var CART_MAX_QTY=20,CART_MAX_ITEMS=60,CART_MAX_AGE=7*86400000;
 function saveCart(){
+  if(S.cart&&cartCount()>0)S.cart.savedAt=now();
   lsSet("vv_cart",S.cart);
   /* selo da sacola no botao Pedir atualiza na hora, em qualquer tela */
   var b=document.getElementById("cn-cart-badge");
@@ -12433,6 +12807,13 @@ function saveCheckoutDraft(){
 /* carrinho nunca trava: item excluído/pausado sai com aviso; preço que a
    loja alterou avisa o cliente e atualiza o valor mostrado */
 function pruneCart(notify){
+  if(S.cart&&cartCount()>0&&S.cart.savedAt&&
+     now()-S.cart.savedAt>CART_MAX_AGE){
+    S.cart={storeId:null,items:{},prices:{},notes:{}};
+    saveCart();
+    if(notify)toast("Sua sacola antiga foi limpa (mais de 7 dias). Monte o pedido de novo com os preços de hoje.",7000);
+    return true;
+  }
   if(!S.cart||!S.cart.items)return false;
   if(!S.products.length&&S.loading)return false;
   var changed=false,removed=[],priceChanged=[];
@@ -13852,23 +14233,121 @@ function attemptPixCopy(store){
    O comprovante virou opcional: cliente nao baixa PDF, banco bloqueia
    print e quem baixa nao acha o arquivo (teste do dono, 15/12). A loja
    reconhece o pagamento pelo valor exato com centavos unicos. ===== */
-function pixUniqueCodeFor(storeId){
-  if(!S._pixUnique||S._pixUnique.storeId!==storeId){
-    var code=11+Math.floor(Math.random()*89); /* 11..99 */
-    S._pixUnique={storeId:storeId,code:code};
+/* 1.8.83 centavos do Pix:
+   - total NUNCA menor que produtos+entrega combinados (a regra
+     "so para cima" continua decisao do dono; ate ele decidir,
+     ninguem paga menos que o preco e a loja nao perde centavos);
+   - mesmo aparelho/loja/valor nao repete os centavos (historico
+     local de 30 dias + pedidos abertos conhecidos);
+   - colisao simultanea: reserva do valor exato no servidor
+     (pixReservations, regras 1.8.83) conferida ao fechar a tela
+     de pagamento; se outro pedido pegou o mesmo valor, os
+     centavos mudam ANTES de copiar/pagar, com aviso na tela.
+     Sem as regras novas coladas, a reserva falha em silencio e
+     vale a protecao local (nunca trava a compra). */
+function pixUsedCodes(storeId,baseCents){
+  var used={};
+  try{
+    var hist=lsGet("vv_pix_codes",{})||{};
+    var key=storeId+"|"+baseCents;
+    (hist[key]||[]).forEach(function(e){
+      if(e&&now()-(e.at||0)<30*86400000)used[e.code]=1});
+  }catch(e){}
+  (S.orders||[]).forEach(function(o){
+    if(o.storeId===storeId&&o.totalCents!=null&&
+       ["aguardando_pagamento","aguardando_loja","aceito"].indexOf(o.status)>=0)
+      used[Math.abs(o.totalCents)%100]=1;
+  });
+  if(S._pixBlocked&&S._pixBlocked.storeId===storeId)
+    Object.keys(S._pixBlocked.codes||{}).forEach(function(c){used[c]=1});
+  return used;
+}
+function pixRememberCode(storeId,baseCents,code){
+  try{
+    var hist=lsGet("vv_pix_codes",{})||{};
+    var key=storeId+"|"+baseCents;
+    var list=(hist[key]||[]).filter(function(e){
+      return e&&now()-(e.at||0)<30*86400000&&e.code!==code});
+    list.push({code:code,at:now()});
+    hist[key]=list.slice(-40);
+    var keys=Object.keys(hist);
+    if(keys.length>60)keys.slice(0,keys.length-60)
+      .forEach(function(k){delete hist[k]});
+    lsSet("vv_pix_codes",hist);
+  }catch(e){}
+}
+function pixUniqueCodeFor(storeId,baseCents){
+  var cur=S._pixUnique;
+  if(cur&&cur.storeId===storeId&&cur.baseCents===baseCents)return cur.code;
+  var used=pixUsedCodes(storeId,baseCents);
+  var centsPart=((baseCents%100)+100)%100;
+  /* codigo acima dos centavos do preco: ajuste pequeno e para cima.
+     Preco terminando em 99: proximo real com codigo baixo. */
+  var options=[];
+  for(var c=11;c<=99;c++){
+    if(used[c])continue;
+    if(centsPart<99&&c<=centsPart)continue;
+    options.push(c);
   }
-  return S._pixUnique.code;
+  if(!options.length){
+    for(var c2=11;c2<=99;c2++)if(!used[c2])options.push(c2);
+  }
+  var code=options.length
+    ?options[Math.floor(Math.random()*options.length)]
+    :11+Math.floor(Math.random()*89);
+  S._pixUnique={storeId:storeId,baseCents:baseCents,code:code};
+  pixRememberCode(storeId,baseCents,code);
+  return code;
 }
 function pixAmountFor(baseCents,storeId){
-  var code=pixUniqueCodeFor(storeId);
+  baseCents=Math.max(0,Math.round(baseCents||0));
+  var code=pixUniqueCodeFor(storeId,baseCents);
   var reais=Math.floor(baseCents/100);
   var amount=reais*100+code;
-  if(amount===baseCents)amount+=1; /* nunca igual ao total redondo */
-  if(amount<=0)amount=code;
-  /* 1.8.22: o codigo gravado/mostrado e o centavo REAL do valor
-     cobrado (amount%100), nunca o sorteado quando difere. O valor
-     cobrado nao muda. */
+  if(amount<=baseCents)amount=(reais+1)*100+code; /* nunca menor/igual */
   return {amountCents:amount,code:amount%100,adjustCents:amount-baseCents};
+}
+/* reserva o valor exato por 40 min; devolve true se e nosso,
+   false se outro pedido simultaneo pegou, null se nao deu para
+   conferir (sem regras novas/sem rede: nao trava a compra) */
+async function pixReserveAmount(storeId,amountCents){
+  if(S.mode!=="cloud"||!DB.fs)return null;
+  var owner=lsGet("vv_pix_owner",null);
+  if(!owner){owner="dev-"+uid();lsSet("vv_pix_owner",owner)}
+  var id=storeId+"_"+amountCents;
+  try{
+    var ref=DB.fs.collection("pixReservations").doc(id);
+    var mine=false;
+    await DB.fs.runTransaction(async function(tx){
+      var snap=await tx.get(ref);
+      var d=snap.exists?snap.data():null;
+      if(d&&d.owner!==owner&&(d.expiresAt||0)>now()){mine=false;return}
+      tx.set(ref,{storeId:storeId,amountCents:amountCents,owner:owner,
+        ownerUid:(DB.auth&&DB.auth.currentUser?DB.auth.currentUser.uid:""),
+        createdAt:now(),expiresAt:now()+40*60*1000});
+      mine=true;
+    });
+    return mine;
+  }catch(e){return null}
+}
+var pixReserveSeq=0;
+function pixCheckReservation(storeId,baseCents,amountCents){
+  var key=storeId+"|"+amountCents;
+  if(S._pixReservedKey===key)return;
+  S._pixReservedKey=key;
+  var seq=++pixReserveSeq;
+  pixReserveAmount(storeId,amountCents).then(function(mine){
+    if(seq!==pixReserveSeq||mine!==false)return;
+    /* outro pedido pegou este valor exato agora: troca os centavos
+       antes do pagamento e avisa para conferir o valor novo */
+    S._pixBlocked=S._pixBlocked&&S._pixBlocked.storeId===storeId
+      ?S._pixBlocked:{storeId:storeId,codes:{}};
+    S._pixBlocked.codes[amountCents%100]=1;
+    S._pixUnique=null;S._pixReservedKey=null;
+    toast("Os centavos mudaram para não confundir com outro pedido da loja. "+
+      "Confira o valor novo antes de pagar no banco.",9000);
+    if(S.screen==="cliente"&&S.custView==="checkout")updateCheckoutTotals();
+  });
 }
 function pixNormText(t,max){
   return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -14173,6 +14652,7 @@ function updateCheckoutTotals(){
       :pixAmountFor(baseTotalCk,S.custStoreId);
     var total=pixCk.amountCents;
     S._coPixAmount={baseCents:baseTotalCk,amountCents:total,code:pixCk.code};
+    if(!doorCk)pixCheckReservation(S.custStoreId,baseTotalCk,total);
     box.innerHTML=
       '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(sub)+"</span></div>"+
       '<div class="kv"><span class="k">Entrega ('+custFee.km.toFixed(1).replace(".",",")+" km"+
@@ -14192,8 +14672,8 @@ function updateCheckoutTotals(){
          fmtBRL(total)+"</span></div>"
         :'<div class="kv"><span class="k">Produtos + entrega'+(bonusCk?" + bônus":"")+'</span><span class="v">'+
          fmtBRL(baseTotalCk)+"</span></div>"+
-         '<div class="kv"><span class="k">Centavos do Pix (para a loja reconhecer)</span>'+
-         '<span class="v">'+fmtSignedBRL(total-baseTotalCk)+"</span></div>"+
+         '<div class="kv"><span class="k">Centavos do Pix (para a loja reconhecer seu pagamento)</span>'+
+         '<span class="v">+'+fmtBRL(total-baseTotalCk)+"</span></div>"+
          '<div class="co-total-row"><span class="k">Total a pagar no Pix</span><span class="v">'+
          fmtBRL(total)+"</span></div>")+
       (acPhoneCk&&(acPhoneCk.freeDeliveryStatus==="disponivel"||
@@ -14308,6 +14788,10 @@ async function submitCustomerOrder(){
   var store=profileById(S.custStoreId);if(!store)return;
   if(!storeOpen(store)){toast("A loja fechou agora. Tente de novo quando ela abrir.",5000);return}
   var name=fieldVal("co-name"),phone=normalizeWhats(fieldVal("co-phone"));
+  if(whatsTypedProblem(fieldVal("co-phone"))){
+    toast(whatsTypedProblem(fieldVal("co-phone")),6500);return}
+  if(moneyTypedProblem(fieldVal("co-change"))){
+    toast(moneyTypedProblem(fieldVal("co-change")),6500);return}
   var address=fieldVal("co-address"),bairro=fieldVal("co-bairro");
   if(!name||!phone||!address||!bairro){
     toast("Preencha nome, WhatsApp válido com DDD (10 ou 11 dígitos), endereço e bairro.",5000);return;
@@ -15141,6 +15625,11 @@ function scheduleEncFee(){
 }
 async function submitEncomenda(){
   if((S.encStep||1)<3){encNextStep();return}
+  if(S._submittingEnc)return; /* duplo toque */
+  S._submittingEnc=true;
+  try{await submitEncomendaInner()}finally{S._submittingEnc=false}
+}
+async function submitEncomendaInner(){
   var senderName=fieldVal("enc-sender-name"),senderPhone=normalizeWhats(fieldVal("enc-sender-phone"));
   var pickupAddress=fieldVal("enc-pickup-address"),pickupBairro=fieldVal("enc-pickup-bairro");
   var receiverName=fieldVal("enc-receiver-name"),receiverPhone=normalizeWhats(fieldVal("enc-receiver-phone"));
@@ -15164,12 +15653,20 @@ async function submitEncomenda(){
     toast("O endereço mudou: recalculando a taxa antes de confirmar.",5500);
     computeEncFee();return;
   }
+  var encPhoneProb=whatsTypedProblem(fieldVal("enc-sender-phone"))||
+    whatsTypedProblem(fieldVal("enc-receiver-phone"));
+  if(encPhoneProb){toast(encPhoneProb,6500);return}
   var fee=encFee.feeCents;
-  var deliveryCode=randomCode(); /* aleatório, como nas demais corridas */
-  var pickupCode=randomCode(deliveryCode); /* coleta sempre diferente da entrega */
+  var encFp=[senderName,senderPhone,pickupAddress,pickupBairro,
+    receiverName,receiverPhone,address,bairro,desc,
+    fieldVal("enc-notes"),fee,encFee.km].join("|");
+  var attempt=await pendingDeliveryAttempt("encomenda",encFp);
+  var deliveryCode=attempt.deliveryCode;
+  var pickupCode=attempt.pickupCode;
   var from=pointFromHidden("enc-pickup-lat","enc-pickup-lng")||encFee.from;
   var to=pointFromHidden("enc-lat","enc-lng")||encFee.to;
   var data={
+    id:attempt.id,clientDeliveryKey:attempt.id,
     kind:"encomenda",source:"encomenda",
     storeId:null,storeName:senderName,
     storeAddress:[pickupAddress,pickupBairro].filter(Boolean).join(" - "),
@@ -15196,10 +15693,27 @@ async function submitEncomenda(){
     platformFeeCents:platformFeeFor(null,fee,fee),
     readyAt:0,hurryAt:0,acceptedAt:0,arrivedStoreAt:0,returnedArrivedAt:0,
     collectedAt:0,deliveredAt:0,noShowAt:0,
-    orderNumber:await nextOrderNumber()
+    orderNumber:attempt.orderNumber
   };
   try{
-    var id=await withSendTimeout(dbAdd("deliveries",data),ORDER_SEND_TIMEOUT_MS);
+    var existingEnc=await existingDeliveryAttempt(attempt.id);
+    var id;
+    if(existingEnc&&existingEnc.status!=="cancelada"){
+      id=existingEnc.id; /* a tentativa anterior ja tinha entrado */
+      pickupCode=existingEnc.pickupCode||pickupCode;
+    }else{
+      if(existingEnc){
+        lsDel("vv_pending_encomenda");
+        attempt=await pendingDeliveryAttempt("encomenda",encFp+"|nova"+now());
+        data.id=attempt.id;data.clientDeliveryKey=attempt.id;
+        data.pickupCode=attempt.pickupCode;
+        data.deliveryCode=attempt.deliveryCode;
+        data.orderNumber=attempt.orderNumber;
+        pickupCode=attempt.pickupCode;
+      }
+      id=await withSendTimeout(dbAdd("deliveries",data),ORDER_SEND_TIMEOUT_MS);
+    }
+    lsDel("vv_pending_encomenda");
     saveCustomerData({name:senderName,phone:fmtPhone(senderPhone)});
     /* rascunho limpo: nova encomenda começa vazia, só nome/WhatsApp ficam */
     lsSet("vv_encomenda_draft",{senderName:senderName,senderPhone:fmtPhone(senderPhone)});
@@ -15208,8 +15722,13 @@ async function submitEncomenda(){
     S.encStep=1;
     S.custDeliveryId=id;S.custView="encomenda-acompanhar";render();scrollMainTop();
     toast("Entregador chamado! Guarde seu código de coleta: "+pickupCode,6500);
-  }catch(e){toast(friendlyError(e,"chamar o entregador")+
-    " Confira em Pedidos se a encomenda já entrou antes de chamar de novo.",7000)}
+  }catch(e){
+    if(e&&e.code==="vv-timeout")
+      toast("Sem confirmação do envio ainda — pode ser a internet. "+
+        "Toque em enviar de novo quando voltar: é a mesma tentativa "+
+        "e não duplica a encomenda.",9000);
+    else toast(friendlyError(e,"chamar o entregador")+
+      " Tentar de novo retoma a mesma tentativa, sem duplicar.",7000)}
 }
 function viewCustEncomendaTrack(){
   var d=deliveryById(S.custDeliveryId);
@@ -15349,9 +15868,11 @@ function earningsBetween(from,to,soLoja){
      entra so entrega da loja; piloto mora em pilotGainsBetween */
   return loja;
 }
+function pilotGainAt(x){return x.paidAt||x.at||0} /* dia do recebimento */
 function pilotGainsBetween(from,to){
   return pilotGainsLoad().list.reduce(function(s,x){
-    return s+((!x.pending&&x.at>=from&&(!to||x.at<to))?(x.chargeCents||0):0)},0);
+    var at=pilotGainAt(x);
+    return s+((!x.pending&&at>=from&&(!to||at<to))?(x.chargeCents||0):0)},0);
 }
 function viewCourierHome(){
   var m=me();
@@ -17205,7 +17726,7 @@ function pilotGainsStats(){
   function soma(desde){
     var r={cents:0,n:0,km:0,left:0};
     list.forEach(function(x){
-      if(!x.pending&&x.at>=desde){r.cents+=x.chargeCents||0;r.n++;
+      if(!x.pending&&pilotGainAt(x)>=desde){r.cents+=x.chargeCents||0;r.n++;
         r.km+=(x.km||0)*(x.roundTrip?2:1);r.left+=x.leftCents||0}});
     r.km=Math.round(r.km*10)/10;
     return r;
@@ -17938,7 +18459,9 @@ function openPilotEarnings(){
     h+="<h3>Corridas recentes</h3>"+paidList.slice(0,20).map(function(x){
       return '<div class="pg-row"><div class="grow">'+
         '<div class="pg-name">👤 '+esc(x.name)+"</div>"+
-        '<div class="pg-sub">'+pilotGainWhen(x.at)+" • "+
+        '<div class="pg-sub">'+pilotGainWhen(pilotGainAt(x))+
+        (x.paidAt&&x.at&&new Date(x.paidAt).toDateString()!==new Date(x.at).toDateString()
+          ?" (corrida "+pilotGainWhen(x.at)+")":"")+" • "+
         pilotKmTxt(x.km)+(x.roundTrip?" ida e volta":"")+
         " • gasolina "+gainBRL(x.fuelCents)+"</div></div>"+
         '<div class="pg-val"><strong>'+gainBRL(x.chargeCents)+"</strong>"+
@@ -20605,7 +21128,9 @@ function checkIncomingCall(){
   }
 }
 function renderCallOverlay(){
-  var root=document.getElementById("overlay-root");if(!root)return;
+  /* 1.8.82: chamada em raiz propria, por cima de mapa, botoes e
+     folhas — sem apagar a folha aberta (recusar volta para ela) */
+  var root=document.getElementById("call-root");if(!root)return;
   var rescueBoard=S.rescueCallId?rescueBoardById(S.rescueCallId):null;
   if(rescueBoard&&rescueBoard.status==="chamando"&&
      Number(rescueBoard.callExpiresAt||0)>now()){
@@ -20645,7 +21170,7 @@ function renderCallOverlay(){
   }
   var d=S.callId?deliveryById(S.callId):null;
   if(!d||d.status!=="aguardando"){
-    if(!S.sheetHtml)root.innerHTML="";
+    root.innerHTML="";
     return;
   }
   var remain=Math.max(0,Math.ceil((Number(d.callExpiresAt||0)-now())/1000));
@@ -21046,6 +21571,18 @@ function viewPedidos(){
   h+=list.map(function(d){return deliveryCard(d)}).join("");
   return h;
 }
+/* folha de cadastro/aviso aberta acompanha dado novo (sem apagar
+   o que a pessoa esta digitando) */
+function refreshOpenSheet(){
+  try{
+    var cur=NAV.sheetCur;
+    if(!cur||isTyping())return;
+    if(cur.kind==="cadastro"&&cur.id&&profileById(cur.id))
+      openCadastroSheet(cur.id);
+    else if(cur.kind==="notice-detail"&&cur.id)
+      openNoticeDetail(cur.id);
+  }catch(e){}
+}
 function openSheet(html,kind,id){
   kind=kind||"generic";id=id||null;
   if(NAV.sheetCur&&!NAV.restoringSheet&&
@@ -21124,9 +21661,22 @@ function feePayerText(d){
   if(d.source==="cliente")return "paga pelo cliente no Pix da loja";
   return d.payer==="loja"?"paga pela loja":"paga pelo cliente";
 }
+function comandaTotals(d){
+  var products=productsCentsOf(d);
+  var adjust=deliveryPixAdjustCents(d);
+  var order=d.orderId?orderById(d.orderId):null;
+  /* total do cliente: pedido do app manda o total gravado (com
+     centavos). Manual com taxa paga pela loja: cliente nao paga taxa. */
+  var customerTotal=order&&order.totalCents!=null?order.totalCents
+    :products+(d.payer==="loja"&&d.source!=="cliente"
+      ?0:Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d)))+adjust;
+  return {products:products,adjust:adjust,customerTotal:customerTotal,
+    feeLine:Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d))};
+}
 function comandaHtml(d){
   var change=d.changeForCents&&d.chargeCents?Math.max(0,d.changeForCents-d.chargeCents):0;
-  var products=productsCentsOf(d);
+  var ct=comandaTotals(d);
+  var products=ct.products;
   return '<div class="comanda"><h3>'+esc(d.storeName)+"</h3>"+
     '<p class="center" style="margin:0"><strong>Pedido #'+esc(d.orderNumber||"—")+"</strong> • "+fmtDate(d.createdAt)+"</p><hr>"+
     (d.items?"<p><strong>Itens:</strong><br>"+esc(d.items).replace(/\n/g,"<br>")+"</p>":"")+
@@ -21137,15 +21687,14 @@ function comandaHtml(d){
     (d.reference?"<br><strong>Ref.:</strong> "+esc(d.reference):"")+"</p>"+
     '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(products)+"</span></div>"+
     '<div class="kv"><span class="k">Taxa de entrega ('+feePayerText(d)+')</span><span class="v">'+
-      fmtBRL(Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d)))+"</span></div>"+
+      fmtBRL(ct.feeLine)+"</span></div>"+
     (d.bonusCents?'<div class="kv"><span class="k">Bônus da loja (entra no repasse ao Adm)</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
     (d.customerBonusCents?'<div class="kv"><span class="k">Bônus do cliente (repassar ao Adm)</span><span class="v">'+fmtBRL(d.customerBonusCents)+"</span></div>":"")+
-    (deliveryPixAdjustCents(d)
+    (ct.adjust
       ?'<div class="kv"><span class="k">Centavos do Pix (para a loja reconhecer)</span><span class="v">'+
-       fmtSignedBRL(deliveryPixAdjustCents(d))+"</span></div>":"")+
+       fmtSignedBRL(ct.adjust)+"</span></div>":"")+
     '<div class="kv"><span class="k"><strong>Total pago pelo cliente</strong></span><span class="v">'+
-      fmtBRL(products+Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d))+
-        deliveryPixAdjustCents(d))+"</span></div>"+
+      fmtBRL(ct.customerTotal)+"</span></div>"+
     (d.chargeCents>0
       ?'<div class="kv"><span class="k">Cobrar do cliente na entrega</span><span class="v">'+fmtBRL(d.chargeCents)+
        (d.payMethod==="maquininha"?"<br>💳 na maquininha da loja (levar a máquina)"
@@ -21158,15 +21707,18 @@ function comandaHtml(d){
     '<p class="center small">Vapt-vupt • Imperatriz-MA</p></div>';
 }
 function comandaText(d){
+  var ct=comandaTotals(d);
   return "*"+d.storeName+"* — Pedido #"+d.orderNumber+"\n"+
     (d.items?"Itens: "+d.items+"\n":"")+(d.notes?"Obs.: "+d.notes+"\n":"")+
     "Cliente: "+d.customerName+(d.customerPhone?" ("+fmtPhone(d.customerPhone)+")":"")+"\n"+
     "Endereço: "+d.address+(d.bairro?" - "+d.bairro:"")+(d.reference?" (Ref.: "+d.reference+")":"")+"\n"+
-    "Produtos: "+fmtBRL(productsCentsOf(d))+" • Taxa de entrega: "+
-    fmtBRL(Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d)))+
+    "Produtos: "+fmtBRL(ct.products)+" • Taxa de entrega: "+
+    fmtBRL(ct.feeLine)+
     " ("+feePayerText(d)+")\n"+
-    "Total pago pelo cliente: "+
-    fmtBRL(productsCentsOf(d)+Math.max(0,deliveryTotalCents(d)-platformPaidCentsOf(d)))+"\n"+
+    (d.bonusCents?"Bônus da loja: "+fmtBRL(d.bonusCents)+"\n":"")+
+    (d.customerBonusCents?"Bônus do cliente: "+fmtBRL(d.customerBonusCents)+"\n":"")+
+    (ct.adjust?"Centavos do Pix: "+fmtSignedBRL(ct.adjust)+"\n":"")+
+    "Total pago pelo cliente: "+fmtBRL(ct.customerTotal)+"\n"+
     (d.chargeCents>0
       ?"Cobrar do cliente na entrega: "+fmtBRL(d.chargeCents)+
        (d.payMethod==="maquininha"?" (na maquininha da loja — levar a máquina)"
@@ -22425,7 +22977,7 @@ function offlineBannerHtml(ctx,fixed){
     ?"Sem internet agora: o que você já fez fica guardado aqui. Confira sua internet."
     :"Sem internet agora. Confira sua internet; o que você fizer pode demorar para enviar.";
   return '<div class="offline-strip" role="alert"'+
-    (fixed?' style="position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:260;margin:0"':"")+
+    (fixed?' style="position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:900;margin:0"':"")+
     '><span aria-hidden="true">📴</span><span class="grow">'+txt+"</span>"+
     '<button type="button" data-action="retry-cloud">Tentar de novo</button></div>';
 }
@@ -22497,8 +23049,9 @@ function adminPendingBadges(){
   var ent=(S.deliveries||[]).filter(isActive).length;
   var rec=pendingRecoveryRequests().length;
   var apr=pendingCouriers().length;
+  var lojasNovas=pendingStores().length;
   return {suporte:sup,cobranca:cob,entregas:ent,recuperacao:rec,
-    aprovacao:apr,mais:sup+cob+rec+apr};
+    aprovacao:apr,lojasNovas:lojasNovas,mais:sup+cob+rec+apr+lojasNovas};
 }
 function admBadge(n){return n?'<span class="cn-badge">'+(n>9?"9+":n)+"</span>":""}
 /* menu inferior do Adm (1.6.1), mesmo padrao da loja/cliente:
@@ -22537,7 +23090,8 @@ function admSheetHtml(){
     'aria-label="Fechar opções">✕</button></div>'+
     '<div class="adm-grid">'+ADMIN_SECTIONS.map(function(t){
       var badge=t[0]==="suporte"?b.suporte:t[0]==="cobranca"?b.cobranca:
-        t[0]==="entregas"?b.entregas:t[0]==="cadastros"?b.recuperacao:0;
+        t[0]==="entregas"?b.entregas
+        :t[0]==="cadastros"?b.recuperacao+b.aprovacao+b.lojasNovas:0;
       return '<button type="button" class="'+(S.adminTab===t[0]?"on":"")+
         '" data-action="admin-tab" data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+
         appIcon(t[2])+"<span>"+t[1]+"</span>"+admBadge(badge)+"</button>";
@@ -22854,6 +23408,15 @@ function viewAdminEmBreve(){
       (x.hidden?'<span class="soon-badge">Oculta</span>':"")+
       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
+  h+='<div class="card"><h3>Adicionar loja em breve</h3>'+
+    '<label class="fl" for="soon-new-name">Nome da loja</label>'+
+    '<input type="text" id="soon-new-name" placeholder="Ex.: Pizzaria do bairro">'+
+    '<label class="fl" for="soon-new-cat">Categoria</label>'+
+    '<input type="text" id="soon-new-cat" placeholder="Ex.: Pizzaria">'+
+    '<p class="hint">Entra no mapa do bairro; depois toque nela para marcar o pino na porta.</p>'+
+    '<button type="button" class="btn red btn-block" data-action="admin-soon-add">Adicionar</button></div>';
+  if(!all.length)
+    h+='<p class="muted">Nenhuma loja em breve. Adicione acima ou volte às 11 originais nos ajustes avançados.</p>';
   h+='<details class="faq-item"><summary>Ajustes avançados</summary>'+
     '<p class="small">Voltar às 11 lojas originais apaga todos os ajustes de '+
     "nome, pino e visibilidade que você fez.</p>"+
@@ -22893,7 +23456,9 @@ function openSoonSheet(id){
        '<button type="button" class="btn red btn-block" data-action="admin-soon-pin-save" data-id="'+
        esc(x.id)+'">Salvar pino aqui</button>'
       :"")+
-    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>';
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>'+
+    '<button type="button" class="btn ghost btn-block mt" data-action="admin-soon-delete" data-id="'+
+      esc(x.id)+'">Excluir esta loja em breve</button>';
   openSheet(h,"admin-soon",x.id);
   afterRender(); /* liga o mapa do pino quando ele esta aberto */
 }
@@ -23158,25 +23723,36 @@ function viewAdminCarteira(){
       '<div class="v">'+value+'</div><div class="d">'+(detail||"&nbsp;")+"</div></div>";
   }
   /* 1.8.1: numeros em grade compacta; texto do lojista atras de botao */
+  var desdeTxt=c.acessosDesde
+    ?"desde "+c.acessosDesde.split("-").reverse().join("/"):"sem abertura contada ainda";
   var h="<h2>👥 Carteira de clientes</h2>"+
+    (c.pedidosTeto||c.entregasTeto
+      ?'<div class="warnbox mb">⚠️ O app carrega os 400 pedidos/entregas '+
+       'mais recentes e esse limite foi atingido: totais de pedidos aqui '+
+       'são <strong>pelo menos</strong> o número mostrado.</div>':"")+
     '<div class="adm-stats">'+
     stat("Clientes cadastrados",c.clientes,
       c.clientes30+" novo(s) em 30 dias")+
-    stat("Acessos 30 dias",c.acessos30.total,
-      c.acessosHoje.total+" hoje")+
-    stat("Acessos 7 dias",c.acessos7.total,"aberturas do app")+
-    stat("Acessos total",c.acessosTotal.total,"desde a contagem")+
+    stat("Aberturas (30d)",c.acessos30.total,
+      c.acessosHoje.total+" hoje • abertura não é pessoa")+
+    stat("Aberturas (7d)",c.acessos7.total,"aberturas do app")+
+    stat("Aberturas total",c.acessosTotal.total,desdeTxt)+
     stat("Novos hoje",c.clientesHoje,c.clientes7+" em 7 dias")+
     stat("Cadastrados que pediram",c.cadastradosQuePediu,
       c.clientesQuePediu+" clientes no total")+
     stat("Pedidos 30 dias",c.pedidos30,
       c.pedidosHoje+" hoje • "+c.pedidos7+" em 7 dias")+
-    stat("Pedidos total",c.pedidosTotal,"desde o início")+
-    stat("Lojas",c.lojas,c.lojasAbertas+" aberta(s) agora")+
-    stat("Entregadores",c.entregadores,
-      c.entregadoresDisponiveis+" disponível(is) agora")+
-    stat("Pilotos",c.pilotos,
-      "cadastrados • "+c.pilotos30+" novo(s) em 30 dias")+
+    stat("Pedidos total",(c.pedidosTeto?"≥ ":"")+c.pedidosTotal,
+      c.pedidosTeto?"400 mais recentes":"desde o início")+
+    stat("Lojas prontas",c.lojasProntas,
+      c.lojasAbertas+" aberta(s) agora • "+c.lojas+" cadastrada(s)"+
+      (c.lojasNovas?" • "+c.lojasNovas+" nova(s) p/ conferir":""))+
+    stat("Entreg. aprovados",c.entregadoresAprovados,
+      c.entregadoresDisponiveis+" disponível(is) agora"+
+      (c.entregadoresAguardando
+        ?" • "+c.entregadoresAguardando+" aguardando aprovação":""))+
+    stat("Pilotos cadastros",c.pilotos,
+      c.pilotosTelefones+" telefone(s) • "+c.pilotos30+" novo(s) em 30 dias")+
     "</div>"+adminPilotUsersHtml()+
     '<button type="button" class="linha-row" data-action="carteira-texto">'+
     '<span class="linha-ic" aria-hidden="true">📤</span>'+
@@ -23239,8 +23815,14 @@ function openCarteiraComo(){
     ' visitante(s) sem cadastro • '+c.acessos30.cliente+' cliente(s) cadastrado(s) • '+
     c.acessos30.loja+' loja(s) • '+c.acessos30.entregador+' entregador(es). '+
     'Cada abertura conta uma vez (reabrir em menos de 5 minutos não duplica) e o seu '+
-    'acesso de administrador não entra na conta. A contagem começou nesta versão do app: '+
-    'aberturas anteriores não foram registradas.</p>'+
+    'acesso de administrador não entra na conta. Abertura não é pessoa: o mesmo '+
+    'celular abrindo todo dia conta várias aberturas. '+
+    (c.acessosDesde
+      ?"A contagem de aberturas começou em <strong>"+
+       c.acessosDesde.split("-").reverse().join("/")+"</strong>; antes disso nada foi registrado. "
+      :"Ainda não há abertura registrada. ")+
+    'Piloto conta cadastro (a mesma pessoa pode ter mais de um aparelho); '+
+    'loja pronta é a que tem cardápio e Pix; entregador conta só aprovado.</p>'+
     '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
     "carteira-como");
 }
@@ -23324,6 +23906,9 @@ function viewAdminCadastros(){
            r.id+'">Gerar código</button>'+
          '<button class="btn ghost small-btn" data-action="admin-recovery-done" data-id="'+
            r.id+'">Concluir</button>'+
+         (S._lastResetCode&&now()-S._lastResetCode.at<24*3600000
+           ?'<button class="btn ghost small-btn" data-action="admin-reset-code-again">Ver código gerado</button>'
+           :"")+
          "</div></div>";
      }).join("")
     :"";
@@ -23350,7 +23935,34 @@ function viewAdminCadastros(){
          "</div></div>";
      }).join("")
     :"";
-  return aguardandoHtml+recoveryHtml+
+  var lojasNovas=pendingStores();
+  var lojasNovasHtml=lojasNovas.length
+    ?"<h2>🏪 Lojas novas aguardando conferência ("+lojasNovas.length+")</h2>"+
+     '<p class="small mb">Nasceram fechadas: o cliente não pede nelas. '+
+     'Confira nome, WhatsApp, Pix e cardápio. Liberar não abre a loja — '+
+     'quem abre é a loja, depois de pronta.</p>'+
+     lojasNovas.map(function(p){
+       var pronta=storeReady(p);
+       return '<div class="card new-order"><strong>'+esc(p.name)+"</strong>"+
+         '<div class="small">WhatsApp: '+esc(fmtPhone(p.whatsapp))+
+         (p.bairro?" • "+esc(p.bairro):"")+
+         "<br>Cadastro em "+fmtDate(p.storeReviewAt||p.createdAt)+
+         (p.storeSoonMatch?"<br>⚠️ Nome igual/parecido com loja em breve: <strong>"+
+           esc(p.storeSoonMatch)+"</strong> — confira se é a mesma loja.":"")+
+         "<br>"+(pronta.ok?"✅ Cardápio e Pix prontos."
+           :"⏳ Ainda falta: "+esc(pronta.missing.join(" e "))+".")+"</div>"+
+         '<div class="btn-row mt">'+
+         '<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
+           waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt. Vi o cadastro da sua loja.")+
+           '">Confirmar no WhatsApp</a>'+
+         '<button class="btn ghost small-btn" data-action="cadastro-open" data-id="'+
+           p.id+'">Abrir cadastro</button>'+
+         '<button class="btn red small-btn" data-action="admin-store-reviewed" data-id="'+
+           p.id+'">✅ Vi, liberar</button>'+
+         "</div></div>";
+     }).join("")
+    :"";
+  return lojasNovasHtml+aguardandoHtml+recoveryHtml+
     '<label class="fl" for="adm-cad-search">Buscar cadastro</label>'+
     '<input type="search" id="adm-cad-search" placeholder="Nome ou WhatsApp…" '+
     'value="'+esc(q)+'" autocomplete="off">'+
@@ -23870,6 +24482,16 @@ function noticeFormHtml(){
     '<label class="fl" for="nt-text">Texto</label>'+
     '<textarea id="nt-text" maxlength="600" placeholder="Escreva o recado para os entregadores…">'+
       esc(editing?editing.text||"":"")+"</textarea>"+
+    '<label class="fl" for="nt-days">Vale por quanto tempo?</label>'+
+    '<select id="nt-days">'+
+    [[0,"Sem validade (fica até remover)"],[1,"1 dia"],[3,"3 dias"],
+     [7,"7 dias"],[30,"30 dias"]].map(function(o){
+       var cur=editing&&editing.expiresAt
+         ?Math.max(0,Math.round((editing.expiresAt-now())/86400000)):0;
+       return '<option value="'+o[0]+'"'+
+         ((cur===o[0]||(o[0]===0&&!cur))?" selected":"")+">"+o[1]+"</option>";
+     }).join("")+"</select>"+
+    '<p class="hint">Com validade, o aviso some sozinho para o entregador quando vencer.</p>'+
     '<button class="btn red big mt" type="submit">'+
       (editing?"Salvar aviso":"Publicar aviso")+"</button>"+
     '<button class="btn ghost big mt" type="button" data-action="admin-notice-cancel">Cancelar</button>'+
@@ -23932,7 +24554,10 @@ function viewAdminAvisos(){
       (o.lat!=null?" • 📍 "+Number(o.lat).toFixed(5)+", "+
         Number(o.lng).toFixed(5):"")+"</div>"+
       (o.photoData?'<img class="rua-photo" src="'+esc(o.photoData)+
-        '" alt="Foto da ocorrência">':"")+"</div>";
+        '" alt="Foto da ocorrência">':"")+
+      '<button type="button" class="btn ghost small-btn mt" '+
+      'data-action="admin-occurrence-archive" data-id="'+esc(o.id)+
+      '">Arquivar (apagar)</button></div>';
   }).join("");
   h+="<h3>Avisos publicados ("+notices.length+")</h3>";
   if(!notices.length)
@@ -25552,8 +26177,17 @@ async function doActionInner(action,el){
       case "indicacoes-como": if(S.adminAuthed)openIndicacoesComo();break;
       case "indicacao-cliente": if(S.adminAuthed)openIndicacaoCliente(id);break;
       case "cadastro-open": if(S.adminAuthed)openCadastroSheet(id);break;
-      case "admin-approve-courier":
-      case "admin-reject-courier": {
+      case "admin-store-reviewed": {
+        if(!S.adminAuthed)break;
+        var stRev=profileById(id);
+        if(!stRev||stRev.role!=="store")break;
+        await dbUpdate("profiles",id,{storeReview:"vista",
+          storeReviewedAt:now()});
+        stRev.storeReview="vista";
+        closeAllSheets();render();
+        toast("✅ "+stRev.name+" liberada. Ela abre a loja quando estiver pronta (cardápio + Pix).",7000);
+        break}
+      case "admin-approve-courier": case "admin-reject-courier": {
         if(!S.adminAuthed)break;
         var pc=profileById(id);if(!pc||pc.role!=="courier")break;
         var aprovar=action==="admin-approve-courier";
@@ -25693,6 +26327,39 @@ async function doActionInner(action,el){
         if(soonEditMap){safeRemoveLeaflet(soonEditMap);soonEditMap=null}
         closeAllSheets();render();toast("📍 Pino de "+(soonP?soonP.name:"loja")+
           " salvo — o cliente já vê no lugar novo.");break}
+      case "admin-occurrence-archive": {
+        if(!S.adminAuthed)break;
+        if(!(await confirmBox("Arquivar esta ocorrência? Ela é apagada da lista e não tem desfazer.")))break;
+        await dbDelete("occurrences",id);
+        render();toast("Ocorrência arquivada.");
+        break}
+      case "admin-soon-add": {
+        if(!S.adminAuthed)break;
+        var soonNewName=fieldVal("soon-new-name");
+        if(!soonNewName){toast("Escreva o nome da loja.");break}
+        if(comingSoonMatchFor(soonNewName)){
+          toast("Já existe loja em breve com esse nome.",6000);break}
+        var soonList=comingSoonAll().slice();
+        var soonNew={id:"soon-"+uid(),name:soonNewName,
+          cat:fieldVal("soon-new-cat")||"Loja",
+          lat:(S.settings.areaLat||-5.565)+(Math.random()-0.5)*0.004,
+          lng:(S.settings.areaLng||-47.465)+(Math.random()-0.5)*0.004,
+          hidden:false};
+        soonList.push(soonNew);
+        await saveComingSoon(soonList);
+        render();openSoonSheet(soonNew.id);
+        toast("🌟 "+soonNewName+" entrou em breve. Marque o pino na porta dela.",7000);
+        break}
+      case "admin-soon-delete": {
+        if(!S.adminAuthed)break;
+        var soonDel=comingSoonById(id);if(!soonDel)break;
+        if(!(await confirmBox("Excluir "+soonDel.name+
+            " das lojas em breve? Ela sai do mapa do cliente.")))break;
+        await saveComingSoon(comingSoonAll()
+          .filter(function(x){return x.id!==id}));
+        S.soonEditId=null;closeAllSheets();render();
+        toast("Loja em breve excluída.");
+        break}
       case "admin-soon-restore": {
         if(!S.adminAuthed)break;
         if(!(await confirmBox("APAGAR os ajustes e voltar às 11 lojas originais? Nome, pino e visibilidade voltam ao começo e não tem desfazer.")))break;
@@ -27148,18 +27815,29 @@ async function doActionInner(action,el){
         var req=(S.recoveryRequests||[]).find(function(r){return r.id===id});
         if(!req)break;
         if(req.role==="customer"){
-          var acReq=S.appCustomers.find(function(x){
+          var acList=S.appCustomers.filter(function(x){
             return normalizeWhats(x.phone)===normalizeWhats(req.whatsapp)});
-          if(!acReq){toast("Não achei cliente cadastrado com esse WhatsApp. Confira com a pessoa antes de concluir o pedido.",6000);break}
-          await adminResetCustomer(acReq,req.id);
+          if(!acList.length){toast("Não achei cliente cadastrado com esse WhatsApp. Confira com a pessoa antes de concluir o pedido.",6000);break}
+          if(acList.length>1){toast("⚠️ Há "+acList.length+" cadastros de cliente com esse WhatsApp ("+
+            acList.map(function(x){return x.name}).join(", ")+
+            "). Não gerei código para não mandar para a pessoa errada: abra o cadastro certo em Cadastros e gere por lá.",10000);break}
+          await adminResetCustomer(acList[0],req.id);
         }else{
-          var prReq=S.profiles.find(function(x){
+          var prList=S.profiles.filter(function(x){
             return x.role===req.role&&
               normalizeWhats(x.whatsapp)===normalizeWhats(req.whatsapp)});
-          if(!prReq){toast("Não achei "+(req.role==="store"?"loja":"entregador")+
+          if(!prList.length){toast("Não achei "+(req.role==="store"?"loja":"entregador")+
             " com esse WhatsApp. Confira com a pessoa antes de concluir o pedido.",6000);break}
-          await adminResetProfile(prReq,req.id);
+          if(prList.length>1){toast("⚠️ Há "+prList.length+" cadastros com esse WhatsApp ("+
+            prList.map(function(x){return x.name}).join(", ")+
+            "). Não gerei código para não mandar para a pessoa errada: abra o cadastro certo e gere por lá.",10000);break}
+          await adminResetProfile(prList[0],req.id);
         }
+        break}
+      case "admin-reset-code-again": {
+        if(!S.adminAuthed||!S._lastResetCode)break;
+        var lr=S._lastResetCode;
+        showResetCodeSheet(lr.name,lr.whatsapp,lr.code,lr.instructions);
         break}
       case "admin-recovery-done":
         if(await confirmBox("Concluir este pedido de recuperação? Ele sai da lista.")){
@@ -27442,7 +28120,10 @@ async function doActionInner(action,el){
       case "cust-product-detail":
         openProductDetail(id);break;
       case "pd-inc":
-        prodDetail.qty=Math.min(99,prodDetail.qty+1);updateProdDetailDom();break;
+        prodDetail.qty=Math.min(CART_MAX_QTY,prodDetail.qty+1);
+        if(prodDetail.qty>=CART_MAX_QTY)
+          toast("Máximo de "+CART_MAX_QTY+" deste item por pedido. Para mais, fale com a loja.",5000);
+        updateProdDetailDom();break;
       case "pd-dec":
         prodDetail.qty=Math.max(prodDetail.wasInCart?0:1,prodDetail.qty-1);
         updateProdDetailDom();break;
@@ -27488,6 +28169,11 @@ async function doActionInner(action,el){
           if(!(await confirmBox("Sua sacola tem itens de outra loja. Esvaziar e começar nesta loja?")))break;
           S.cart={storeId:pAdd.storeId,items:{},prices:{},notes:{}};
         }
+        if(cartQty(id)>=CART_MAX_QTY||cartCount()>=CART_MAX_ITEMS){
+          toast(cartQty(id)>=CART_MAX_QTY
+            ?"Máximo de "+CART_MAX_QTY+" deste item por pedido."
+            :"Sacola cheia ("+CART_MAX_ITEMS+" itens). Feche este pedido primeiro.",6000);
+          break}
         S.cart.storeId=pAdd.storeId;
         S.cart.items=S.cart.items||{};S.cart.prices=S.cart.prices||{};
         S.cart.items[id]=cartQty(id)+1;
@@ -28291,7 +28977,8 @@ function afterRender(){
   /* pesquisa do cliente: resultados ao digitar, sem recarregar a tela */
   /* 1.8.24: busca simples do Adm (Entregas/Cadastros) */
   [["adm-ent-search","adminDeliverySearch"],
-   ["adm-cad-search","adminCadSearch"]].forEach(function(pair){
+   ["adm-cad-search","adminCadSearch"],
+   ["store-order-search","storeOrderSearch"]].forEach(function(pair){
     var admSearch=document.getElementById(pair[0]);
     if(!admSearch||admSearch._bound)return;
     admSearch._bound=true;
@@ -28554,12 +29241,15 @@ document.addEventListener("submit",async function(e){
       var ntTitle=fieldVal("nt-title").trim().slice(0,80);
       var ntText=fieldVal("nt-text").trim().slice(0,600);
       if(!ntTitle){toast("Escreva um título para o aviso.",4200);return}
+      var ntDays=parseInt(fieldVal("nt-days"),10)||0;
+      var ntExpires=ntDays?now()+ntDays*86400000:0;
       if(S.adminNoticeEditId){
-        await dbUpdate("notices",S.adminNoticeEditId,{title:ntTitle,text:ntText});
+        await dbUpdate("notices",S.adminNoticeEditId,
+          {title:ntTitle,text:ntText,expiresAt:ntExpires});
         S.adminNoticeEditId=null;
         toast("Aviso atualizado. 📣");
       }else{
-        await dbAdd("notices",{title:ntTitle,text:ntText});
+        await dbAdd("notices",{title:ntTitle,text:ntText,expiresAt:ntExpires});
         toast("Aviso publicado no mural dos entregadores. 📣",5200);
       }
       clearDraftContext("notice-form");

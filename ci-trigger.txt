@@ -1,1 +1,1 @@
-build 1.8.69 trigger 2026-12-16T23:38Z - workflow permissions read/write liberadas por Francisco
+build 1.8.83 trigger 2026-12-17 - leva 3 final
