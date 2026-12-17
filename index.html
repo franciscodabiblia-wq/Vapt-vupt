@@ -3096,7 +3096,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
    dono): altura estavel em svh, um pouco maior, pinos intactos.
    "Entregar em" vira letrinha no cabecalho. Categorias viram
    bolinhas com desenho + nome embaixo. Microfone um pouquinho
-   menor. Status do bairro e Pedir de novo: sem mexer. */
+   menor. STATUS e Pede Biz: sem mexer. */
 #splash.play{animation:splashOut .22s ease .52s forwards}
 #splash .splash-name .p1{animation-delay:.28s}
 #splash .splash-name .ph{animation-delay:.4s}
@@ -3154,6 +3154,17 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
 .topbar.cust-top .theme-ic{width:16px;height:16px}
 main.cust-main .ch-search{margin-bottom:2px}
 #cust-home-search{font-size:13.5px;letter-spacing:-.01em}
+/* 1.8.117 (pacote do dono): FOME DE QUE? em destaque na busca */
+.ch-fome{flex:none;font-size:13px;font-weight:950;letter-spacing:.01em;
+  color:var(--red,#FC0D1A);white-space:nowrap}
+main.cust-main .ch-search .search-row{gap:6px}
+/* 1.8.117: botao WhatsApp cortado nos cartoes do carrossel —
+   a fileira de reacoes encolhe para caber no cartao (152px) */
+.car-actions .react-row{width:100%;max-width:100%;box-sizing:border-box;gap:2px}
+.car-actions .react-row .fav-btn,.car-actions .react-row .share-mini-btn{
+  width:23px;height:23px;flex:none}
+.car-actions .react-row .like-chip{flex:0 1 auto;min-width:0;
+  padding:2px 5px;font-size:11px;gap:2px;overflow:hidden}
 main.cust-main .ch-voice-status{min-height:0;margin:0}
 main.cust-main .ch-voice-status:not(:empty){min-height:15px;margin:1px 2px 5px}
 
@@ -3314,7 +3325,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.116";
+var APP_VERSION="1.8.117";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -3790,7 +3801,7 @@ function openOverlayPromptSheet(){
    Cliente: textos do comprovante obrigatorio fora, pagar na entrega
    sem trilha Pix, banner/selo com ativos reais, sinonimos na busca,
    so "sacola", WhatsApp inteiro no resumo, encomenda "Conferir e
-   chamar", Pedir de novo, endereco sem numero confirma, taxa
+   chamar", Pede Biz, endereco sem numero confirma, taxa
    estimada marcada aprox., um WhatsApp discreto no acompanhar,
    sem mandar p/ Suporte que o cliente nao tem.
    Entregador: chamada cabe na tela com cobranca/troco/km da coleta
@@ -4590,47 +4601,47 @@ function isTestStoreId(id){return String(id||"").indexOf("teste-")===0}
 function isTestDoc(x){return !!(x&&(x.testStore||isTestStoreId(x.id)||isTestStoreId(x.storeId)))}
 var TEST_STORE_DEFS=[
  {id:"teste-loja-pizzaria",name:"🧪 TESTE • Pizzaria da Praça",storeType:"Pizzaria",
-  address:"Rua de Teste, 100",bairro:"Residencial Colina Park",lat:-5.5565,lng:-47.4685,openNow:true,td:86,tl:41,
+  address:"Rua de Teste, 100",bairro:"Residencial Colina Park",lat:-5.5638,lng:-47.4668,openNow:true,td:86,tl:41,
   items:[["Pizza de calabresa (teste)","Molho, muçarela, calabresa e orégano",4200,"lanche-x-bacon"],
          ["Pizza de frango com catupiry (teste)","Frango desfiado e catupiry",4500,""],
          ["Esfiha de carne (teste)","Massa macia, carne temperada",800,"lanche-pastel-carne"],
          ["Refrigerante 1L (teste)","Gelado",1000,""]]},
  {id:"teste-loja-burger",name:"🧪 TESTE • Burger do Bairro",storeType:"Hamburgueria",
-  address:"Rua de Teste, 200",bairro:"Residencial Colina Park",lat:-5.5605,lng:-47.4605,openNow:true,td:128,tl:57,
+  address:"Rua de Teste, 200",bairro:"Residencial Colina Park",lat:-5.5652,lng:-47.4634,openNow:true,td:128,tl:57,
   items:[["X-Tudo (teste)","Pão, hambúrguer, ovo, queijo, presunto e salada",2400,"lanche-x-bacon"],
          ["X-Bacon (teste)","Hambúrguer, bacon crocante e queijo",2200,"lanche-x-bacon"],
          ["Batata frita média (teste)","Crocante, com cheddar",1500,""],
          ["Suco de maracujá 500ml (teste)","Feito na hora",900,"lanche-suco-maracuja"]]},
  {id:"teste-loja-acai",name:"🧪 TESTE • Açaí da Esquina",storeType:"Açaí",
-  address:"Rua de Teste, 300",bairro:"Residencial Colina Park",lat:-5.5645,lng:-47.4725,openNow:true,td:64,tl:29,
+  address:"Rua de Teste, 300",bairro:"Residencial Colina Park",lat:-5.5666,lng:-47.4662,openNow:true,td:64,tl:29,
   items:[["Açaí 500ml (teste)","Com leite ninho e morango",1800,"lanche-suco-maracuja"],
          ["Açaí 300ml (teste)","Com granola e banana",1300,""],
          ["Vitamina de banana (teste)","Leite, banana e aveia",1000,"lanche-suco-maracuja"]]},
  {id:"teste-loja-espetinho",name:"🧪 TESTE • Espetinho do Teste",storeType:"Espetinho",
-  address:"Rua de Teste, 400",bairro:"Residencial Colina Park",lat:-5.5545,lng:-47.4585,openNow:true,td:73,tl:35,
+  address:"Rua de Teste, 400",bairro:"Residencial Colina Park",lat:-5.5644,lng:-47.4626,openNow:true,td:73,tl:35,
   items:[["Espetinho de carne (teste)","Com farofa e vinagrete",1200,"lanche-cachorro-quente"],
          ["Espetinho de frango (teste)","Com farofa e vinagrete",1100,""],
          ["Jantinha completa (teste)","Arroz, feijão tropeiro, mandioca e espeto",2500,"lanche-pastel-queijo"]]},
  {id:"teste-loja-marmita",name:"🧪 TESTE • Marmita da Dona Teste",storeType:"Restaurante",
-  address:"Rua de Teste, 500",bairro:"Residencial Colina Park",lat:-5.5685,lng:-47.4645,openNow:true,td:52,tl:24,
+  address:"Rua de Teste, 500",bairro:"Residencial Colina Park",lat:-5.5672,lng:-47.4648,openNow:true,td:52,tl:24,
   items:[["Marmita de frango (teste)","Arroz, feijão, frango grelhado e salada",2000,"lanche-pastel-queijo"],
          ["Marmita de carne (teste)","Arroz, feijão, carne de panela e salada",2200,"lanche-pastel-carne"],
          ["Suco natural 500ml (teste)","Laranja ou maracujá",800,"lanche-suco-maracuja"]]},
  {id:"teste-loja-padaria",name:"🧪 TESTE • Padaria Pão Quente",storeType:"Padaria",
-  address:"Rua de Teste, 600",bairro:"Residencial Colina Park",lat:-5.5585,lng:-47.4765,openNow:false,td:38,tl:17,
+  address:"Rua de Teste, 600",bairro:"Residencial Colina Park",lat:-5.5629,lng:-47.4641,openNow:false,td:38,tl:17,
   items:[["Pão francês 6 un (teste)","Saindo do forno",600,"lanche-pastel-queijo"],
          ["Bolo de cenoura (teste)","Com cobertura de chocolate",1500,""],
          ["Café com leite 300ml (teste)","Quentinho",700,""]]}
 ];
 var TEST_COURIER_DEFS=[
  {id:"teste-entregador-1",name:"🧪 TESTE • Carlos Motoboy",vehicle:"moto",plate:"TST1A23",
-  lat:-5.5595,lng:-47.4635,available:true},
+  lat:-5.5658,lng:-47.4652,available:true},
  {id:"teste-entregador-2",name:"🧪 TESTE • Ana Motogirl",vehicle:"moto",plate:"TST2B34",
-  lat:-5.5665,lng:-47.4695,available:true},
+  lat:-5.5649,lng:-47.4671,available:true},
  {id:"teste-entregador-3",name:"🧪 TESTE • João Bike",vehicle:"bike",plate:"",
-  lat:-5.5615,lng:-47.4575,available:true},
+  lat:-5.5661,lng:-47.4630,available:true},
  {id:"teste-entregador-4",name:"🧪 TESTE • Pedro Pausado",vehicle:"moto",plate:"TST4D56",
-  lat:-5.5705,lng:-47.4615,available:false}
+  lat:-5.5678,lng:-47.4660,available:false}
 ];
 function testCourierDocs(flag){
   var at=flag.at||Date.now(),t=Date.now();
@@ -9237,7 +9248,7 @@ async function submitRecoveryRequest(form){
       '<p class="small">Quando a internet voltar, toque em <strong>Pedir '+
       "de novo</strong> — ou chame o administrador no WhatsApp.</p>"+
       '<button class="btn red btn-block mt" data-action="forgot-password" '+
-      'data-role="'+role+'">Pedir de novo</button>'+
+      'data-role="'+role+'">Pede Biz</button>'+
       '<a class="btn green btn-block mt" target="_blank" rel="noopener" '+
       'href="https://wa.me/?text='+encodeURIComponent(msgWa)+
       '">Chamar no WhatsApp</a>'+
@@ -14969,9 +14980,9 @@ function orderLikeRowHtml(o){
           var stMeu=myCustomerStatusFor(o.id,it.productId);
           return '<button type="button" class="btn ghost small-btn" data-action="cust-status-post-open" '+
             'data-id="'+esc(o.id)+'" data-product="'+esc(it.productId)+'">📸 '+
-            (stMeu?(stMeu.moderationStatus==="aprovada"?"No Status do bairro ✅":
+            (stMeu?(stMeu.moderationStatus==="aprovada"?"No STATUS ✅":
               stMeu.moderationStatus==="recusada"?"Postar outro status":"Status em conferência ⏳")
-              :"Postar no Status do bairro")+"</button>";
+              :"Postar no STATUS")+"</button>";
         })()+"</div>";
     }).join("")+
     (o.storeId?'<div class="like-row"><span class="grow"><strong>🏪 '+
@@ -15279,7 +15290,7 @@ function activeStoreStatuses(){
     return sa-sb||statusLatestAt(b)-statusLatestAt(a);
   });
 }
-/* 1.8.111 Status do bairro: lojas e clientes na MESMA fileira.
+/* 1.8.111 STATUS: lojas e clientes na MESMA fileira.
    Cliente so entra aprovado pelo Adm; selo "cliente" identifica.
    Cada postagem de cliente e um documento; agrupamos por cliente
    para o visualizador passar os itens dele em sequencia. */
@@ -15353,9 +15364,9 @@ function statusThumbOf(st){
 function custStatusRowHtml(){
   var list=activeNeighborhoodStatuses();
   if(!list.length)return "";
-  var h='<div class="vv96-status-head"><h2>📸 Status do bairro</h2>'+
+  var h='<div class="vv96-status-head"><h2>📸 STATUS</h2>'+
     '<span class="small muted">lojas e clientes, some em 24h</span></div>'+
-    '<div class="vv96-status-row" aria-label="Status do bairro, lojas e clientes">';
+    '<div class="vv96-status-row" aria-label="STATUS de lojas e clientes">';
   h+=list.map(function(st){
     var foto=statusThumbOf(st);
     var items=statusItemsOf(st);
@@ -16178,7 +16189,7 @@ function cancelStatusVideoRecord(){
   var box=boxId?document.getElementById(boxId):null;
   if(box)box.innerHTML="";
 }
-/* ---------- 1.8.111 status do cliente no Status do bairro ----------
+/* ---------- 1.8.111 status do cliente no STATUS ----------
    Cliente que comprou e recebeu posta foto ou video curto (15s)
    recebendo/comendo. Nasce pendente: so aparece na mesma fileira
    das lojas, com selo "cliente", depois que o Adm aprova. Expira
@@ -16202,7 +16213,7 @@ function openCustStatusPostSheet(orderId,productId){
   custStatusDraft={orderId:orderId,productId:productId,kind:"",
     photoData:"",videoBlob:null,videoMime:"",durationSec:0,thumbData:""};
   var atual=myCustomerStatusFor(orderId,productId);
-  var h="<h2>📸 Status do bairro</h2>"+
+  var h="<h2>📸 STATUS</h2>"+
     '<p class="small">Mostre você <strong>recebendo ou comendo o '+
     esc(prod.name)+"</strong> da "+esc(o.storeName||"loja")+
     ". Foto ou vídeo curto de até 15 segundos. Vai para a conferência "+
@@ -16228,7 +16239,7 @@ function openCustStatusPostSheet(orderId,productId){
     '<div id="vv111-status-rec" class="mt"></div>'+
     '<label class="fl" style="display:flex;gap:8px;align-items:flex-start;font-weight:750">'+
     '<input type="checkbox" id="vv111-status-ok" style="margin-top:3px"> '+
-    "<span>Autorizo o Vapt-vupt a mostrar este status no Status do bairro, "+
+    "<span>Autorizo o Vapt-vupt a mostrar este status no STATUS, "+
     "com meu primeiro nome e o selo cliente, depois da aprovação do administrador.</span></label>"+
     '<div id="vv111-status-err"></div>'+
     '<button type="button" class="btn red big btn-block mt" data-action="cust-status-post-send">Enviar para aprovação</button>'+
@@ -16369,7 +16380,7 @@ async function custStatusPostSend(){
     S.customerStatus.push(doc);
     custStatusDraft=null;
     closeSheet();render();
-    toast("📸 Status enviado! Ele aparece no Status do bairro depois da aprovação do administrador.",7000);
+    toast("📸 Status enviado! Ele aparece no STATUS depois da aprovação do administrador.",7000);
   }catch(e){
     if(custStatusDraft)custStatusDraft.sending=false;
     custStatusPostFail("Não consegui enviar agora. Confira a internet e tente de novo — nada foi publicado sem aprovação.");
@@ -16386,7 +16397,7 @@ function adminCustomerStatusHtml(){
   var h="<h3>📸 Status de clientes ("+pend.length+" pendente"+
     (pend.length===1?"":"s")+")</h3>"+
     '<p class="small mb">Cliente recebendo/comendo o lanche. Só vai para o '+
-    "<strong>Status do bairro</strong>, com selo cliente, depois que você aprova. "+
+    "<strong>STATUS</strong>, com selo cliente, depois que você aprova. "+
     "Some em 24 horas.</p>";
   if(!pend.length)h+='<p class="muted">Nenhum status de cliente esperando aprovação.</p>';
   h+=pend.map(function(x){
@@ -16462,7 +16473,7 @@ async function adminCustomerStatusModerate(id,status){
       x.moderationStatus=status;
     }
     closeSheet();render();
-    toast(status==="aprovada"?"✅ Status aprovado e publicado no Status do bairro.":
+    toast(status==="aprovada"?"✅ Status aprovado e publicado no STATUS.":
       status==="recusada"?"Status recusado — não aparece para ninguém.":
       "Status removido do app.");
   }catch(e){toast("Não consegui concluir agora. Tente de novo.",4500)}
@@ -16590,7 +16601,7 @@ function storeStatusCardHtml(){
   var st=storeStatusOf(m.id);
   var items=st?statusItemsOf(st):[];
   var seguidores=storeFollowersCount(m.id);
-  return '<div class="card"><h2>📸 Status do bairro</h2>'+
+  return '<div class="card"><h2>📸 STATUS</h2>'+
     '<p class="small">Fotos e vídeo curto (até 15s) do prato de hoje no '+
     "topo do app do cliente. Cada um some sozinho em 24 horas. 🔔 <strong>"+
     seguidores+(seguidores===1?" seguidor":" seguidores")+"</strong> "+
@@ -16668,7 +16679,7 @@ function openStoreStatusSheet(){
   var m=me();if(!m)return;
   var st=storeStatusOf(m.id);
   var items=st?statusItemsOf(st):[];
-  var h="<h2>📸 Status do bairro</h2>"+
+  var h="<h2>📸 STATUS</h2>"+
     '<p class="small">Poste <strong>várias fotos</strong> e <strong>vídeo '+
     "curto de até 15 segundos</strong> do prato de hoje. Aparece nos "+
     "círculos do topo do app do cliente e cada item some em 24 horas. "+
@@ -17224,7 +17235,8 @@ function custCatsHtml(){
 function custSearchVoiceHtml(){
   return '<div class="ch-search">'+
     '<div class="search-row"><span class="s-ic" aria-hidden="true">'+appIcon("busca")+'</span>'+
-    '<input type="search" id="cust-home-search" placeholder="Fome de quê? Buscar lanche, loja ou bairro" '+
+    '<span class="ch-fome" aria-hidden="true">FOME DE QUÊ?</span>'+
+    '<input type="search" id="cust-home-search" placeholder="Buscar lanche, loja ou bairro" '+
     'autocomplete="off" enterkeyhint="search" aria-label="Pesquisar produto ou loja"></div>'+
     '<button type="button" class="ch-voice" id="cust-voice-btn" data-action="cust-voice" '+
     'aria-label="Pedir por voz">'+appIcon("mic")+'</button></div>'+
@@ -17676,12 +17688,14 @@ function initCustHomeMap(){
   }else if(framePts.length>1){
     map.fitBounds(L.latLngBounds(framePts.map(function(pt){
       return [pt.lat,pt.lng]})).pad(0.06),{maxZoom:16});
-    if(map.getZoom()<14){
-      var openSt=list.find(storeOpen);
-      var c=openSt?storeFixedPoint(openSt)
-        :{lat:framePts.reduce(function(a,pt){return a+pt.lat},0)/framePts.length,
-          lng:framePts.reduce(function(a,pt){return a+pt.lng},0)/framePts.length};
-      map.setView([c.lat,c.lng],14);
+    /* 1.8.117 (print do dono: "lojas estao fora do mapa"): nao
+       forcar zoom 14 centrado numa loja — isso jogava as outras
+       para fora da tela. O fitBounds ja mostra todas; so se o
+       zoom cair abaixo de bairro (13) recentra no meio delas. */
+    if(map.getZoom()<13){
+      var c={lat:framePts.reduce(function(a,pt){return a+pt.lat},0)/framePts.length,
+        lng:framePts.reduce(function(a,pt){return a+pt.lng},0)/framePts.length};
+      map.setView([c.lat,c.lng],13);
     }
   }else map.setView(center,15);
   setTimeout(function(){map._vvFraming=false},350);
@@ -18270,9 +18284,9 @@ function viewCustLojas(){
   if(lastOrder&&!activeOrder&&profileById(lastOrder.storeId)){
     var lastStore=profileById(lastOrder.storeId);
     h+='<button type="button" class="ch-again" data-action="cust-reorder" data-id="'+lastOrder.id+'" '+
-       'aria-label="Pedir de novo na '+esc(lastOrder.storeName)+'">'+
+       'aria-label="Pede Biz na '+esc(lastOrder.storeName)+'">'+
        '<span class="ag-ic" aria-hidden="true">'+appIcon("sacola")+'</span>'+
-       '<span class="grow"><span class="ag-t">Pedir de novo</span>'+
+       '<span class="grow"><span class="ag-t">Pede Biz</span>'+
        '<span class="ag-s">'+esc(lastOrder.storeName)+" • "+
        esc(orderItemsText(lastOrder).replace(/\n/g," • "))+"</span></span>"+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
@@ -19610,7 +19624,7 @@ function viewCustPedidos(){
       '<div class="pedidos-actions">'+
       (profileById(o.storeId)
         ?'<button type="button" class="btn ghost small-btn reorder-btn" '+
-         'data-action="cust-reorder" data-id="'+o.id+'">🔁 Pedir de novo</button>'
+         'data-action="cust-reorder" data-id="'+o.id+'">🔁 Pede Biz</button>'
         :"")+
       (info.step===3?(o.items||[]).filter(function(it,i,arr){
           return it.productId&&arr.findIndex(function(x){return x.productId===it.productId})===i;
@@ -19620,9 +19634,9 @@ function viewCustPedidos(){
             "</span>"+custReactRowHtml("product",it.productId,it.name)+
             '<button type="button" class="btn ghost small-btn" data-action="cust-status-post-open" '+
             'data-id="'+esc(o.id)+'" data-product="'+esc(it.productId)+'">📸 '+
-            (stMeu?(stMeu.moderationStatus==="aprovada"?"No Status do bairro ✅":
+            (stMeu?(stMeu.moderationStatus==="aprovada"?"No STATUS ✅":
               stMeu.moderationStatus==="recusada"?"Postar outro status":"Status em conferência ⏳")
-              :"Postar no Status do bairro")+"</button></span>";
+              :"Postar no STATUS")+"</button></span>";
         }).join(""):"")+
       "</div></div>";
   }).join("");
