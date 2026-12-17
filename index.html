@@ -3049,9 +3049,16 @@ function vvOverlayCallInfo(){
       return {kind:"socorro",id:rb.deliveryId,
         title:"🆘 Colega precisa de ajuda!",
         value:fmtBRL(rb.helperCents||0),
-        body:(rb.fromName||"Um colega")+" parou depois da coleta. "+
-          "Você vai até ele, pega a bag e entrega no bairro "+
-          (rb.bairro||"—")+".",
+        expiresAt:Number(rb.callExpiresAt||0),
+        fromLat:rb.fromLat!=null?Number(rb.fromLat):null,
+        fromLng:rb.fromLng!=null?Number(rb.fromLng):null,
+        fromLabel:rb.fromName||"Colega",
+        destBairro:rb.bairro||"",
+        body:"Colega: "+(rb.fromName||"entregador")+
+          (rb.callDistKm!=null?" • "+String(rb.callDistKm).replace(".",",")+
+            " km de você":"")+
+          "\nEntregar no bairro: "+(rb.bairro||"—")+" (aproximado)"+
+          "\nVocê vai até ele, pega a bag e conclui a entrega.",
         acceptLabel:"AJUDAR"};
     return null;
   }
@@ -3061,13 +3068,25 @@ function vvOverlayCallInfo(){
       return {kind:"corrida",id:d.id,
         title:isEncomenda(d)?"📦 Nova encomenda!":"🛵 Nova entrega!",
         value:fmtBRL(deliveryTotalCents(d)),
+        expiresAt:Number(d.callExpiresAt||0),
+        fromLat:d.storeLat!=null?Number(d.storeLat):null,
+        fromLng:d.storeLng!=null?Number(d.storeLng):null,
+        fromLabel:isEncomenda(d)?"Coleta":(d.storeName||"Loja"),
+        destBairro:d.bairro||"",
+        destLat:d.lat!=null?Math.round(Number(d.lat)*100)/100:null,
+        destLng:d.lng!=null?Math.round(Number(d.lng)*100)/100:null,
         body:isEncomenda(d)
-          ?"Coletar no bairro "+(d.pickupBairro||"—")+
-           " • entregar no bairro "+(d.bairro||"—")+
-           (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":"")
+          ?"Coletar no bairro: "+(d.pickupBairro||"—")+
+           "\nEntregar no bairro: "+(d.bairro||"—")+" (aproximado)"+
+           (d.km?"\nDistância da entrega: "+
+             Number(d.km).toFixed(1).replace(".",",")+" km":"")
           :"Coletar: "+(d.storeName||"loja")+
-           " • entregar no bairro "+(d.bairro||"—")+
-           (d.km?" • "+Number(d.km).toFixed(1).replace(".",",")+" km":""),
+           (d.storeAddress?"\n"+d.storeAddress:"")+
+           (d.callDistKm!=null?"\n"+String(d.callDistKm).replace(".",",")+
+             " km de você até a loja":"")+
+           "\nEntregar no bairro: "+(d.bairro||"—")+" (aproximado)"+
+           (d.km?"\nDistância da entrega: "+
+             Number(d.km).toFixed(1).replace(".",",")+" km":""),
         acceptLabel:"ACEITAR"};
   }
   return null;
@@ -3088,7 +3107,14 @@ function vvOverlaySync(){
       if(pl.startRing){var ps=pl.startRing();
         if(ps&&ps.catch)ps.catch(function(){})}
       if(pl.show){var pr=pl.show(info);
-        if(pr&&pr.catch)pr.catch(function(){})}
+        if(pr&&pr.catch)pr.catch(function(){});
+        /* mini mapa chega logo atras, sem atrasar a chamada */
+        if(pl.updateMap)vvOverlayMapImage(info).then(function(img){
+          if(img&&vvOverlayShownKey===key){
+            var pu=pl.updateMap({id:info.id,imageBase64:img});
+            if(pu&&pu.catch)pu.catch(function(){});
+          }
+        }).catch(function(){});}
     }else{
       if(pl.stopRing){var pt=pl.stopRing();
         if(pt&&pt.catch)pt.catch(function(){})}
@@ -3096,6 +3122,112 @@ function vvOverlaySync(){
         if(ph&&ph.catch)ph.catch(function(){})}
     }
   }catch(e){}
+}
+/* mini mapa da rota para o botao Ver no mapa da sobreposicao:
+   loja (pino exato) -> bairro da entrega (ponto aproximado do
+   bairro, nunca o endereco do cliente). Rota pelas ruas quando
+   o servico responde rapido; senao linha aproximada. */
+var vvOverlayMapCache={};
+async function vvBairroPoint(bairro){
+  if(!bairro)return null;
+  var cache=lsGet("vv_bairro_geo",{})||{};
+  var key=String(bairro).toLowerCase();
+  if(cache[key])return cache[key];
+  try{
+    var p=await geocode("bairro "+bairro);
+    if(p){cache[key]=p;lsSet("vv_bairro_geo",cache);return p}
+  }catch(e){}
+  return null;
+}
+function vvMerc(lat,lng,z){
+  var scale=256*Math.pow(2,z);
+  var x=(lng+180)/360*scale;
+  var sin=Math.sin(lat*Math.PI/180);
+  var y=(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*scale;
+  return {x:x,y:y};
+}
+async function vvOverlayMapImage(info){
+  if(vvOverlayMapCache[info.id])return vvOverlayMapCache[info.id];
+  if(info.fromLat==null||info.fromLng==null)return null;
+  var from={lat:info.fromLat,lng:info.fromLng};
+  var dest=(info.destLat!=null&&info.destLng!=null)
+    ?{lat:info.destLat,lng:info.destLng}
+    :await vvBairroPoint(info.destBairro);
+  var distKm=dest?haversineKm(from,dest):null;
+  var z=distKm==null?14:distKm<1.5?15:distKm<3.5?14:distKm<7?13:12;
+  var W=720,H=680;
+  var center=dest?{lat:(from.lat+dest.lat)/2,lng:(from.lng+dest.lng)/2}:from;
+  var c=vvMerc(center.lat,center.lng,z);
+  var origin={x:c.x-W/2,y:c.y-H/2};
+  var canvas=document.createElement("canvas");
+  canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  ctx.fillStyle="#E8E2D5";ctx.fillRect(0,0,W,H);
+  var tx0=Math.floor(origin.x/256),tx1=Math.floor((origin.x+W)/256);
+  var ty0=Math.floor(origin.y/256),ty1=Math.floor((origin.y+H)/256);
+  var jobs=[];
+  for(var tx=tx0;tx<=tx1;tx++)for(var ty=ty0;ty<=ty1;ty++){
+    (function(tx,ty){
+      jobs.push(new Promise(function(res){
+        var img=new Image();img.crossOrigin="anonymous";
+        img.onload=function(){
+          ctx.drawImage(img,tx*256-origin.x,ty*256-origin.y);
+          res(true)};
+        img.onerror=function(){res(false)};
+        img.src="https://tile.openstreetmap.de/"+z+"/"+tx+"/"+ty+".png";
+      }));
+    })(tx,ty);
+  }
+  await Promise.race([Promise.all(jobs),
+    new Promise(function(r){setTimeout(r,3500)})]);
+  function px(p){var m=vvMerc(p.lat,p.lng,z);
+    return {x:m.x-origin.x,y:m.y-origin.y}}
+  var a=px(from),b=dest?px(dest):null;
+  if(b){
+    var route=null;
+    try{
+      var u="https://router.project-osrm.org/route/v1/driving/"+
+        from.lng+","+from.lat+";"+dest.lng+","+dest.lat+
+        "?overview=full&geometries=geojson";
+      var r=await fetchWithTimeout(u,{},2500);
+      if(r.ok){var j=await r.json();
+        if(j.routes&&j.routes[0]&&j.routes[0].geometry)
+          route=j.routes[0].geometry.coordinates}
+    }catch(e){}
+    ctx.strokeStyle="#FC0D1A";ctx.lineWidth=9;
+    ctx.lineJoin="round";ctx.lineCap="round";
+    ctx.beginPath();
+    if(route&&route.length>1){
+      route.forEach(function(co,i){
+        var p=px({lat:co[1],lng:co[0]});
+        if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
+    }else{ctx.setLineDash([16,12]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+    ctx.stroke();ctx.setLineDash([]);
+    /* area aproximada do bairro, sem ponto exato do cliente */
+    ctx.beginPath();ctx.arc(b.x,b.y,54,0,Math.PI*2);
+    ctx.fillStyle="rgba(30,158,98,.22)";ctx.fill();
+    ctx.strokeStyle="#1E9E62";ctx.lineWidth=4;ctx.stroke();
+    ctx.beginPath();ctx.arc(b.x,b.y,13,0,Math.PI*2);
+    ctx.fillStyle="#1E9E62";ctx.fill();
+    ctx.lineWidth=5;ctx.strokeStyle="#fff";ctx.stroke();
+  }
+  ctx.beginPath();ctx.arc(a.x,a.y,17,0,Math.PI*2);
+  ctx.fillStyle="#FC0D1A";ctx.fill();
+  ctx.lineWidth=6;ctx.strokeStyle="#fff";ctx.stroke();
+  ctx.font="bold 30px sans-serif";ctx.textAlign="center";
+  function label(txt,x,y){
+    var w=ctx.measureText(txt).width+28;
+    ctx.fillStyle="rgba(28,23,18,.88)";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x-w/2,y-52,w,44,12);
+    else ctx.rect(x-w/2,y-52,w,44);
+    ctx.fill();ctx.fillStyle="#fff";ctx.fillText(txt,x,y-20);
+  }
+  label("🏪 "+(info.fromLabel||"Loja"),a.x,a.y);
+  if(b)label("🏠 "+(info.destBairro||"Entrega")+" (aprox.)",b.x,b.y+86);
+  var out=canvas.toDataURL("image/jpeg",0.82).split(",")[1];
+  vvOverlayMapCache[info.id]=out;
+  return out;
 }
 function vvOverlayHandleAction(data){
   if(!data||!data.action||!data.id)return;
@@ -21873,11 +22005,87 @@ function renderCallOverlay(){
       '<button class="btn ghost" data-action="call-listen" data-id="'+d.id+'">🔊 Ouvir</button>'+
       '<button class="btn ghost" data-action="call-mute">🔇 Silenciar</button></div>'+
     "</div>"+
+    '<button class="btn big mt" style="background:#fff;color:#1C1712" data-call-map="1">🗺 Ver no mapa</button>'+
+    '<div class="call-map" style="display:none;margin-top:10px">'+
+      '<div class="call-map-view" style="overflow:hidden;border-radius:16px;background:#E8E2D5;height:340px;touch-action:none">'+
+      '<img class="call-map-img" alt="Mapa da rota aproximada" style="width:100%;height:100%;object-fit:cover;transform-origin:center;user-select:none;-webkit-user-drag:none"></div>'+
+      '<div class="small" style="color:#FFDFD6;font-weight:700;margin-top:6px">Rota aproximada: loja → bairro da entrega. Endereço completo do cliente só depois de aceitar. Use +/− ou arraste para olhar os endereços.</div>'+
+      '<div class="btn-row mt"><button class="btn ghost" data-call-zoom="out">− Zoom</button>'+
+      '<button class="btn ghost" data-call-zoom="in">+ Zoom</button>'+
+      '<button class="btn ghost" data-call-map="0">← Voltar</button></div></div>'+
+    '<div class="small center" style="color:#FFDFD6;font-weight:700;margin-top:8px">Deslize para baixo para ver o mapa</div>'+
     '<div class="call-actions">'+
       slideBtn("accept-delivery",d.id,"Deslize para ACEITAR","",true)+
       '<button class="btn big mt" style="background:rgba(255,255,255,.18);color:#fff" data-action="decline-delivery" data-id="'+d.id+'">Recusar esta chamada</button>'+
     "</div></div>";
   bindSlides(root);
+  bindCallMap(root,d);
+}
+/* deslizar a folha da chamada para baixo revela o mapa com zoom;
+   para cima ou Voltar retorna. Aceitar/recusar e o temporizador
+   continuam na tela o tempo todo. */
+function bindCallMap(root,d){
+  var screen=root.querySelector(".call-screen");
+  var box=root.querySelector(".call-map");
+  if(!screen||!box)return;
+  var img=box.querySelector(".call-map-img");
+  var view=box.querySelector(".call-map-view");
+  var scale=1,tx=0,ty=0;
+  function apply(){
+    img.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";
+  }
+  function showMap(on){
+    box.style.display=on?"block":"none";
+    if(on&&!img.getAttribute("src")){
+      var info=vvOverlayCallInfo();
+      if(info)vvOverlayMapImage(info).then(function(b64){
+        if(b64)img.src="data:image/jpeg;base64,"+b64;
+      }).catch(function(){});
+    }
+  }
+  root.querySelectorAll("[data-call-map]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      showMap(btn.getAttribute("data-call-map")==="1");
+    });
+  });
+  root.querySelectorAll("[data-call-zoom]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var dir=btn.getAttribute("data-call-zoom")==="in"?1.4:1/1.4;
+      scale=Math.max(1,Math.min(5,scale*dir));
+      if(scale===1){tx=0;ty=0}
+      apply();
+    });
+  });
+  var startY=null;
+  screen.addEventListener("touchstart",function(ev){
+    startY=ev.touches&&ev.touches[0]?ev.touches[0].clientY:null;
+  },{passive:true});
+  screen.addEventListener("touchend",function(ev){
+    if(startY==null)return;
+    var endY=ev.changedTouches&&ev.changedTouches[0]
+      ?ev.changedTouches[0].clientY:startY;
+    var dy=endY-startY;startY=null;
+    if(Math.abs(dy)<70)return;
+    if(ev.target.closest("button,.slide-btn,.call-map-view"))return;
+    showMap(dy>0);
+  },{passive:true});
+  var drag=null;
+  view.addEventListener("pointerdown",function(ev){
+    drag={x:ev.clientX,y:ev.clientY,tx:tx,ty:ty};
+    try{view.setPointerCapture(ev.pointerId)}catch(e){}
+  });
+  view.addEventListener("pointermove",function(ev){
+    if(!drag)return;
+    tx=drag.tx+(ev.clientX-drag.x);
+    ty=drag.ty+(ev.clientY-drag.y);
+    apply();
+  });
+  ["pointerup","pointercancel"].forEach(function(name){
+    view.addEventListener(name,function(){drag=null});
+  });
+  view.addEventListener("dblclick",function(){
+    scale=scale>1?1:2.2;if(scale===1){tx=0;ty=0}apply();
+  });
 }
 function expireCall(){
   var d=S.callId?deliveryById(S.callId):null;

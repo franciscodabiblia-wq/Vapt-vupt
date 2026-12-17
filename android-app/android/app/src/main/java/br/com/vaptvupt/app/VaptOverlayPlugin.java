@@ -2,6 +2,8 @@ package br.com.vaptvupt.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
@@ -17,10 +19,17 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Base64;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.view.GestureDetector;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.getcapacitor.JSObject;
@@ -52,6 +61,26 @@ public class VaptOverlayPlugin extends Plugin {
     private static long pendingAt = 0;
     private static Ringtone ringtone = null;
     private static PowerManager.WakeLock wakeLock = null;
+    private static String currentId = null;
+    private static Bitmap mapBitmap = null;
+    private static ImageView mapImageView = null;
+    private static TextView countdownView = null;
+    private static TextView countdownMapView = null;
+    private static long expiresAt = 0;
+    private static final Handler tickHandler =
+            new Handler(Looper.getMainLooper());
+    private static final Runnable tickRunnable = new Runnable() {
+        @Override public void run() {
+            long remain = Math.max(0,
+                    (expiresAt - System.currentTimeMillis() + 999) / 1000);
+            String txt = remain + "s para aceitar";
+            if (countdownView != null) countdownView.setText(txt);
+            if (countdownMapView != null) countdownMapView.setText(txt);
+            if (overlayView != null && remain > 0) {
+                tickHandler.postDelayed(this, 500);
+            }
+        }
+    };
 
     private boolean canDraw() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
@@ -96,9 +125,11 @@ public class VaptOverlayPlugin extends Plugin {
         final String kind = call.getString("kind", "corrida");
         final String id = call.getString("id", "");
         final String acceptLabel = call.getString("acceptLabel", "ACEITAR");
+        final long exp = call.getLong("expiresAt", 0L) == null
+                ? 0L : call.getLong("expiresAt", 0L);
         new Handler(Looper.getMainLooper()).post(() -> {
             try {
-                showWindow(title, body, value, kind, id, acceptLabel);
+                showWindow(title, body, value, kind, id, acceptLabel, exp);
                 startRinging();
                 JSObject ret = new JSObject();
                 ret.put("shown", true);
@@ -135,6 +166,32 @@ public class VaptOverlayPlugin extends Plugin {
         pendingKind = null;
         pendingId = null;
         call.resolve(ret);
+    }
+
+    /** Mini mapa da rota gerado pela tela (loja -> bairro aprox.). */
+    @PluginMethod
+    public void updateMap(final PluginCall call) {
+        final String id = call.getString("id", "");
+        final String b64 = call.getString("imageBase64", "");
+        new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                if (id != null && id.equals(currentId)
+                        && b64 != null && !b64.isEmpty()) {
+                    byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                    Bitmap bmp = BitmapFactory.decodeByteArray(
+                            bytes, 0, bytes.length);
+                    if (bmp != null) {
+                        mapBitmap = bmp;
+                        if (mapImageView != null) {
+                            mapImageView.setImageBitmap(bmp);
+                            mapImageView.post(
+                                    () -> fitMapImage(mapImageView));
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+        });
+        call.resolve();
     }
 
     /**
@@ -245,8 +302,12 @@ public class VaptOverlayPlugin extends Plugin {
 
     private void showWindow(String title, String body, String value,
                             final String kind, final String id,
-                            String acceptLabel) {
+                            String acceptLabel, long exp) {
         hideWindow();
+        if (!id.equals(currentId)) mapBitmap = null;
+        currentId = id;
+        expiresAt = exp > 0 ? exp
+                : System.currentTimeMillis() + 60000;
         Context ctx = getContext();
         WindowManager wm = (WindowManager) ctx.getSystemService(
                 Context.WINDOW_SERVICE);
@@ -274,6 +335,14 @@ public class VaptOverlayPlugin extends Plugin {
         sub.setPadding(0, dp(4), 0, dp(14));
         root.addView(sub);
 
+        countdownView = new TextView(ctx);
+        countdownView.setTextColor(Color.WHITE);
+        countdownView.setTextSize(24);
+        countdownView.setTypeface(Typeface.DEFAULT_BOLD);
+        countdownView.setGravity(Gravity.CENTER);
+        countdownView.setPadding(0, 0, 0, dp(10));
+        root.addView(countdownView);
+
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(rounded(Color.WHITE, 20));
@@ -296,6 +365,85 @@ public class VaptOverlayPlugin extends Plugin {
         b.setPadding(0, dp(6), 0, 0);
         card.addView(b);
         root.addView(card);
+
+        // painel do mapa: Ver no mapa mostra, Voltar retorna;
+        // temporizador e Aceitar/Recusar continuam visiveis
+        final LinearLayout mapPanel = new LinearLayout(ctx);
+        mapPanel.setOrientation(LinearLayout.VERTICAL);
+        mapPanel.setVisibility(View.GONE);
+        countdownMapView = new TextView(ctx);
+        countdownMapView.setTextColor(Color.WHITE);
+        countdownMapView.setTextSize(22);
+        countdownMapView.setTypeface(Typeface.DEFAULT_BOLD);
+        countdownMapView.setGravity(Gravity.CENTER);
+        countdownMapView.setPadding(0, dp(8), 0, dp(8));
+        mapPanel.addView(countdownMapView);
+        mapImageView = new ImageView(ctx);
+        mapImageView.setScaleType(ImageView.ScaleType.MATRIX);
+        setupMapZoom(mapImageView);
+        mapImageView.setBackground(rounded(Color.WHITE, 16));
+        if (mapBitmap != null) {
+            mapImageView.setImageBitmap(mapBitmap);
+            mapImageView.post(() -> fitMapImage(mapImageView));
+        }
+        mapPanel.addView(mapImageView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(340)));
+        TextView mapNote = new TextView(ctx);
+        mapNote.setText("Rota aproximada: loja \u2192 bairro da entrega. "
+                + "Endereco completo do cliente so depois de aceitar.");
+        mapNote.setTextColor(Color.parseColor("#FFDFD6"));
+        mapNote.setTextSize(13);
+        mapNote.setGravity(Gravity.CENTER);
+        mapNote.setPadding(0, dp(6), 0, 0);
+        mapPanel.addView(mapNote);
+        root.addView(mapPanel);
+
+        final Button mapBtn = new Button(ctx);
+        mapBtn.setText("\uD83D\uDDFA Ver no mapa");
+        mapBtn.setTextColor(Color.parseColor("#1C1712"));
+        mapBtn.setTextSize(19);
+        mapBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        mapBtn.setAllCaps(false);
+        mapBtn.setBackground(rounded(Color.WHITE, 16));
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(58));
+        mlp.topMargin = dp(12);
+        root.addView(mapBtn, mlp);
+        final Runnable toggleMap = () -> {
+            boolean showing = mapPanel.getVisibility() == View.VISIBLE;
+            mapPanel.setVisibility(showing ? View.GONE : View.VISIBLE);
+            card.setVisibility(showing ? View.VISIBLE : View.GONE);
+            mapBtn.setText(showing
+                    ? "\uD83D\uDDFA Ver no mapa"
+                    : "\u2190 Voltar");
+            if (!showing && mapImageView != null) {
+                mapImageView.post(() -> fitMapImage(mapImageView));
+            }
+        };
+        mapBtn.setOnClickListener(v -> toggleMap.run());
+        // deslizar a folha da chamada para baixo revela o mapa;
+        // deslizar para cima volta. Botoes continuam tocaveis.
+        final float[] touchStartY = {0f};
+        root.setOnTouchListener((v, ev) -> {
+            if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+                touchStartY[0] = ev.getY();
+            } else if (ev.getAction() == MotionEvent.ACTION_UP) {
+                float dy = ev.getY() - touchStartY[0];
+                boolean showing =
+                        mapPanel.getVisibility() == View.VISIBLE;
+                if (dy > dp(70) && !showing) toggleMap.run();
+                else if (dy < -dp(70) && showing) toggleMap.run();
+            }
+            return false;
+        });
+        TextView hint = new TextView(ctx);
+        hint.setText("Deslize para baixo para ver o mapa \u00b7 "
+                + "no mapa: pince para zoom e arraste");
+        hint.setTextColor(Color.parseColor("#FFDFD6"));
+        hint.setTextSize(13);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(0, dp(8), 0, 0);
+        root.addView(hint);
 
         View spacer = new View(ctx);
         root.addView(spacer, new LinearLayout.LayoutParams(
@@ -340,6 +488,109 @@ public class VaptOverlayPlugin extends Plugin {
         params.gravity = Gravity.TOP | Gravity.START;
         wm.addView(root, params);
         overlayView = root;
+        tickHandler.removeCallbacks(tickRunnable);
+        tickHandler.post(tickRunnable);
+    }
+
+    /** Enquadra o mini mapa inteiro (coleta e entrega visiveis). */
+    private void fitMapImage(ImageView iv) {
+        if (iv == null || mapBitmap == null
+                || iv.getWidth() == 0 || iv.getHeight() == 0) return;
+        float scale = Math.min(
+                (float) iv.getWidth() / mapBitmap.getWidth(),
+                (float) iv.getHeight() / mapBitmap.getHeight());
+        Matrix m = new Matrix();
+        m.setScale(scale, scale);
+        m.postTranslate(
+                (iv.getWidth() - mapBitmap.getWidth() * scale) / 2f,
+                (iv.getHeight() - mapBitmap.getHeight() * scale) / 2f);
+        iv.setImageMatrix(m);
+        iv.setTag(scale);
+    }
+
+    /** Zoom com pinca + arrastar + toque duplo no mini mapa. */
+    private void setupMapZoom(final ImageView iv) {
+        final Matrix matrix = new Matrix();
+        final PointF last = new PointF();
+        final boolean[] dragging = {false};
+        final ScaleGestureDetector scaleDetector =
+                new ScaleGestureDetector(getContext(),
+                        new ScaleGestureDetector
+                                .SimpleOnScaleGestureListener() {
+                            @Override
+                            public boolean onScale(
+                                    ScaleGestureDetector detector) {
+                                float[] values = new float[9];
+                                matrix.getValues(values);
+                                float cur = values[Matrix.MSCALE_X];
+                                float factor = detector.getScaleFactor();
+                                float next = cur * factor;
+                                Object tag = iv.getTag();
+                                float fit = tag instanceof Float
+                                        ? (Float) tag : 0.5f;
+                                if (next < fit) factor = fit / cur;
+                                if (next > fit * 6f) {
+                                    factor = (fit * 6f) / cur;
+                                }
+                                matrix.postScale(factor, factor,
+                                        detector.getFocusX(),
+                                        detector.getFocusY());
+                                iv.setImageMatrix(matrix);
+                                return true;
+                            }
+                        });
+        final GestureDetector tapDetector = new GestureDetector(
+                getContext(),
+                new GestureDetector.SimpleOnGestureListener() {
+                    @Override
+                    public boolean onDoubleTap(MotionEvent e) {
+                        float[] values = new float[9];
+                        matrix.getValues(values);
+                        Object tag = iv.getTag();
+                        float fit = tag instanceof Float
+                                ? (Float) tag : 0.5f;
+                        if (values[Matrix.MSCALE_X] > fit * 1.2f) {
+                            fitMapImage(iv);
+                            matrix.set(iv.getImageMatrix());
+                        } else {
+                            matrix.postScale(2.2f, 2.2f,
+                                    e.getX(), e.getY());
+                            iv.setImageMatrix(matrix);
+                        }
+                        return true;
+                    }
+                });
+        iv.setOnTouchListener((v, ev) -> {
+            if (iv.getImageMatrix() != null
+                    && !dragging[0]
+                    && ev.getAction() == MotionEvent.ACTION_DOWN) {
+                matrix.set(iv.getImageMatrix());
+            }
+            scaleDetector.onTouchEvent(ev);
+            tapDetector.onTouchEvent(ev);
+            switch (ev.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    last.set(ev.getX(), ev.getY());
+                    dragging[0] = true;
+                    break;
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    dragging[0] = false;
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (dragging[0] && !scaleDetector.isInProgress()) {
+                        matrix.postTranslate(
+                                ev.getX() - last.x, ev.getY() - last.y);
+                        iv.setImageMatrix(matrix);
+                        last.set(ev.getX(), ev.getY());
+                    }
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    dragging[0] = false;
+                    break;
+            }
+            return true;
+        });
     }
 
     private void hideWindow() {
@@ -350,6 +601,10 @@ public class VaptOverlayPlugin extends Plugin {
             if (wm != null) wm.removeView(overlayView);
         } catch (Exception ignored) {}
         overlayView = null;
+        tickHandler.removeCallbacks(tickRunnable);
+        mapImageView = null;
+        countdownView = null;
+        countdownMapView = null;
     }
 
     private void onAction(String action, String kind, String id) {
