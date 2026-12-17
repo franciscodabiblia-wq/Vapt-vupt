@@ -279,7 +279,7 @@ td.r,th.r{text-align:right}
      destino salvo fica na logo ate a tela dele estar desenhada:
      a apresentacao estatica nunca aparece no caminho. */
 }
-#splash.play{animation:splashOut .28s ease 1.18s forwards}
+#splash.play{animation:splashOut .24s ease .72s forwards}
 html.vv-boot-saved #splash{animation:none}
 html.vv-boot-saved body{background:#FFF9F0}
 html.vv-boot-saved[data-theme="dark"] body{background:#171310}
@@ -818,8 +818,8 @@ button.prod-row{width:100%;text-align:left;font:inherit}
 .vvst-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
 /* 1.8.106: segurar o dedo no status pausa (foto e video) para
    olhar/ler; soltar continua de onde parou, igual WhatsApp */
-.vvst-stage{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.vvst-stage img,.vvst-stage video{-webkit-user-drag:none}
+.vvst-stage,.vvst-stage *{touch-action:none;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+.vvst-stage img,.vvst-stage video{-webkit-user-drag:none;pointer-events:none}
 .vvst-paused{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.72);color:#fff;font-weight:850;font-size:13px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .vvst-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .vvst-head .grow{min-width:0}
@@ -3103,7 +3103,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=saved?0:(reduced?450:1150),MAX=saved?2500:1500;
+  var MIN=saved?0:(reduced?250:720),MAX=saved?1200:950;
   function hideNow(){
     if(gone)return;gone=true;
     document.documentElement.classList.add("vv-boot-ready");
@@ -3160,7 +3160,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.106";
+var APP_VERSION="1.8.107";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4088,12 +4088,18 @@ function haversineKm(a,b){if(!a||!b||a.lat==null||b.lat==null)return null;
 function scrollMainTop(){var mn=document.querySelector("main");if(mn)mn.scrollTop=0}
 var deferredInstall=null,splashHidden=false;
 function isStandaloneApp(){
+  if(typeof vvNative==="function"&&vvNative())return true;
   try{
     if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return true;
   }catch(e){}
   return !!(window.navigator&&window.navigator.standalone);
 }
 function installButtonHtml(){
+  /* 1.8.107: dentro do APK nao oferecer instalar a versao web —
+     era o que criava o segundo icone. Se ja houver dois, orientar
+     remover so o atalho do navegador, mantendo o app instalado. */
+  if(typeof vvNative==="function"&&vvNative())
+    return '<p class="hint center">Você já está no app instalado. Se houver dois ícones do Vapt-vupt, segure o atalho do navegador e toque em <strong>Remover</strong>; mantenha este app.</p>';
   if(isStandaloneApp())return "";
   return '<button class="btn amber btn-block mt" data-action="install-app">'+appIcon("instalar")+'Instalar o app neste aparelho</button>'+
     '<p class="hint center">Instale para abrir o Vapt-vupt direto da tela inicial, em tela cheia.</p>';
@@ -4105,7 +4111,9 @@ function hideSplash(){
   if(sp){sp.classList.add("hide");setTimeout(function(){sp.style.display="none"},320)}
 }
 window.addEventListener("beforeinstallprompt",function(e){
-  e.preventDefault();deferredInstall=e;
+  e.preventDefault();
+  if(typeof vvNative==="function"&&vvNative())return;
+  deferredInstall=e;
   if(!isTyping()&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="entrada"||
      (S.screen==="app"&&S.tab==="perfil")))render();
 });
@@ -4347,7 +4355,7 @@ var DEFAULT_SETTINGS={
 };
 var S={
   mode:"boot",            /* boot | setup | local | cloud */
-  connected:false, connError:"",
+  connected:false, connError:"", cloudEverConnected:false, cloudBootAt:Date.now(), cloudDisconnectedAt:0,
   profiles:[], deliveries:[], customers:[], appCustomers:[], withdrawals:[], support:[], recoveryRequests:[],
   products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[], productLikes:[], storeLikes:[], productDelights:[], storeDelights:[],
   storeStatus:[], storeFollows:[], customerPhotos:[], statusReactions:[],
@@ -6909,7 +6917,7 @@ function restartScope(identity){
     "storeWithdrawals","adminFull"];
   function errHandler(def){
     return function(e){
-      if(def.essential){S.connected=false;S.connError=cloudErrorMessage(e)}
+      if(def.essential){markCloudDisconnected(e)}
       else if(IMPORTANT_SOURCES.indexOf(def.source)>=0)
         S.scopeError=(e&&e.code)||"erro";
       render();
@@ -6918,7 +6926,7 @@ function restartScope(identity){
   defs.forEach(function(def){
     var first=true;
     function onSnap(snap){
-      S.connected=true;
+      markCloudConnected();
       if(def.coll==="deliveries"&&
          ["courierFull","storeFull","adminFull"].indexOf(def.source)>=0)
         S.deliveriesLoaded=true;
@@ -7290,6 +7298,36 @@ async function nextOrderNumber(){
 function cloudErrorMessage(e){
   return "Não consegui ligar agora. Confira a sua internet e tente de novo em instantes.";
 }
+/* 1.8.107: abertura/oscilacao curta nao e "sem internet" nem
+   "nenhuma loja". So afirmar depois de desconexao sustentada ou
+   quando o proprio aparelho diz que esta offline. */
+function cloudStillLoading(){
+  return S.mode!=="local"&&(S.loading||!S.connected||!!S.connError);
+}
+function connErrorVisible(){
+  if(!S.connError)return false;
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;
+  var ref=S.cloudDisconnectedAt||S.cloudBootAt||0;
+  return !!ref&&(Date.now()-ref>6000);
+}
+var _offlineRenderTimer=null;
+function scheduleOfflineRender(){
+  if(_offlineRenderTimer)return;
+  _offlineRenderTimer=setTimeout(function(){
+    _offlineRenderTimer=null;
+    if(!S.connected&&!isTyping()&&!S.callId)render();
+  },6200);
+}
+function markCloudConnected(){
+  S.connected=true;S.cloudEverConnected=true;S.cloudDisconnectedAt=0;
+  S.connError="";
+}
+function markCloudDisconnected(e){
+  if(S.connected||!S.cloudDisconnectedAt)S.cloudDisconnectedAt=Date.now();
+  S.connected=false;
+  if(e!==undefined)S.connError=cloudErrorMessage(e);
+  scheduleOfflineRender();
+}
 function scopeErrorHtml(cls){
   if(!S.scopeError||S.mode!=="cloud")return "";
   return '<div class="err'+(cls?" "+cls:"")+'">Não consegui carregar '+
@@ -7492,7 +7530,7 @@ function applyMidia(){
   if(audio&&!audio.getAttribute("src"))audio.src=window.VV_MIDIA.bibi;
 }
 function loadingChipHtml(){
-  if(S.connected||S.connError)return "";
+  if(S.connected||connErrorVisible())return "";
   return '<div class="err" style="background:var(--soft);color:var(--muted)">'+
     'Carregando lojas… você já pode olhar o app.</div>';
 }
@@ -7517,7 +7555,7 @@ function startCloudMode(config){
             try{
               if(!user)user=await ensureAnonymousAuth();
               var identity=await applyAuthIdentity(user,{quiet:true});
-              S.connected=true;S.connError="";S.loading=false;
+              markCloudConnected();S.loading=false;
               if(firstUser){
                 firstUser=false;bootDone=true;DB.authReady=true;
                 countAppAccess(identity); /* carteira: 1 abertura = 1 acesso */
@@ -7526,8 +7564,8 @@ function startCloudMode(config){
                 render();checkIncomingCall();pushOnEnter();
               }
             }catch(e){
-              S.connected=false;S.loading=false;
-              S.connError=cloudErrorMessage(e);
+              S.loading=false;
+              markCloudDisconnected(e);
               if(!bootDone){bootDone=true;reject(new Error(S.connError))}
               render();
             }
@@ -7535,8 +7573,8 @@ function startCloudMode(config){
         });
         setTimeout(function(){
           if(!bootDone){
-            bootDone=true;S.loading=false;S.connected=false;
-            S.connError=cloudErrorMessage(null);
+            bootDone=true;S.loading=false;
+            markCloudDisconnected(null);
             reject(new Error(S.connError));render();
           }
         },20000);
@@ -8160,7 +8198,7 @@ function viewWelcome(){
 
   /* folha branca arredondada: busca e as três portas */
   h+='<div class="home-sheet">';
-  if(S.connError){
+  if(connErrorVisible()){
     h+='<div class="err">'+esc(S.connError)+"</div>"+
        '<button class="btn amber big mb" data-action="retry-cloud">Tentar de novo</button>';
   }
@@ -8306,7 +8344,7 @@ function viewEntrada(){
      '<p class="small mb">'+(isStore
        ?"Entre com o WhatsApp cadastrado e a sua senha para receber pedidos e chamar entregadores."
        :"Entre com o WhatsApp cadastrado e a sua senha para ficar disponível e receber chamadas.")+"</p>";
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+='<div class="card"><h3>'+(isStore?"Já tenho loja — entrar":"Já tenho cadastro — entrar")+"</h3>"+
      '<form id="entrada-login-form" data-role="'+role+'">'+
      '<label class="fl" for="el-whats">WhatsApp cadastrado</label>'+
@@ -9740,7 +9778,7 @@ function viewAdminLogin(){
   var h=topbar("Acesso restrito")+'<main class="no-nav">';
   var lock=adminLockUntil();
   h+="<h1>Acesso restrito</h1>";
-  if(S.connError){
+  if(connErrorVisible()){
     h+='<div class="err">Sem conexão agora: '+esc(S.connError)+"</div>"+
        '<button class="btn amber big mb" data-action="retry-cloud">Tentar de novo</button>';
   }
@@ -10016,7 +10054,7 @@ function viewApp(){
         '<main'+(m.role==="store"?' class="store-main"':"")+">";
   var offB=offlineBannerHtml(m.role==="store"?"loja":"entregador");
   if(offB)h+=offB;
-  else if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  else if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml();
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
@@ -15051,7 +15089,11 @@ function wireStatusHold(stage){
     }
   },true);
   /* segurar nao pode abrir menu de salvar imagem/texto */
-  stage.addEventListener("contextmenu",function(ev){ev.preventDefault()});
+  ["contextmenu","selectstart","dragstart"].forEach(function(evName){
+    stage.addEventListener(evName,function(ev){
+      ev.preventDefault();ev.stopPropagation();
+    },true);
+  });
 }
 function openCustStatusSheet(storeId){
   var list=activeStoreStatuses();
@@ -15088,12 +15130,12 @@ function renderStatusViewer(keepProgress){
       '<i'+(i===vvStatusView.ii?' id="vvst-bar-fill"':"")+"></i></span>";
   }).join("");
   var media=cur.item.kind==="video"
-    ?'<video class="vvst-media" id="vvst-video" playsinline '+
+    ?'<video class="vvst-media" id="vvst-video" playsinline draggable="false" '+
       (vvStatusVideoUrls[cur.item.videoId]
         ?'src="'+esc(vvStatusVideoUrls[cur.item.videoId])+'"'+
           (vvStatusView.paused?"":" autoplay"):"")+
       ' poster="'+esc(vv96Photo(cur.item.thumbData)||"")+'"></video>'
-    :'<img class="vvst-media" src="'+esc(vv96Photo(cur.item.photoData))+
+     :'<img class="vvst-media" draggable="false" src="'+esc(vv96Photo(cur.item.photoData))+
       '" alt="Status de '+esc(cur.loja.name)+'">';
   var counts={};statusReactionsOf(cur.item.id).forEach(function(r){
     counts[r.kind]=(counts[r.kind]||0)+1});
@@ -16469,7 +16511,9 @@ function custSearchResultsHtml(qRaw){
   prodList=prodList.slice(0,40); /* rápido no celular, sem travar */
   if(!storeList.length&&!prodList.length&&!comingSoonVisible().some(function(x){return matches(x.name)||matches(x.cat)})){
     var abertas=stores().filter(storeOpen);
-    var sug=abertas.length
+    var sug=cloudStillLoading()&&!stores().length
+      ?'<p class="muted">Carregando as lojas do bairro…</p>'
+      :abertas.length
       ?'<p class="muted">Isso ainda não tem por aqui. <strong>Está aberto agora:</strong></p>'+
        abertas.map(custStoreCardHtml).join("")
       :'<p class="muted">Nenhuma loja aberta neste momento. Volte daqui a pouco!</p>';
@@ -16873,7 +16917,7 @@ function viewCustLojas(){
        'aria-label="Mapa com as lojas do bairro"></div>'+
        '<span class="ch-map-chip">'+appIcon("mapa")+(abertasN===1?"1 loja aberta agora":
          abertasN>1?abertasN+" lojas abertas agora":
-         (S.mode==="cloud"&&!S.connected&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
+         (cloudStillLoading()&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
        (comingSoonVisible().length?" • +"+comingSoonVisible().length+" em breve":"")+
        "</span>"+
        '<button type="button" class="ch-map-toggle" data-action="cust-map-toggle" '+
@@ -16890,7 +16934,7 @@ function viewCustLojas(){
        '<span><span class="mc-t">Mapa do bairro</span>'+
        '<span class="mc-s">'+(abertasN===1?"1 loja aberta agora":
          abertasN>1?abertasN+" lojas abertas agora":
-         (S.mode==="cloud"&&!S.connected&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
+         (cloudStillLoading()&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
        (comingSoonVisible().length?" • +"+comingSoonVisible().length+" em breve":"")+
        '</span></span><span class="mc-open">Abrir mapa ⌄</span></button>';
   }
@@ -16900,7 +16944,7 @@ function viewCustLojas(){
   if(sharedWaiting&&sharedWaiting.shared&&cartCount()===0)
     h+='<div class="okbox">🧾 <strong>Comprovante guardado</strong> — recebido do compartilhamento do banco. '+
        'Monte seu pedido: ele já entra anexado na tela de pagamento, com a leitura conferida.</div>';
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   if(activeTotal){
     var maisN=activeTotal>1?" • e mais "+(activeTotal-1)+" em andamento":"";
     var bannerAction=activeTotal>1?"cust-my-orders"
@@ -16948,7 +16992,7 @@ function viewCustLojas(){
   if(!list.length){
     /* 1.8.103: sem internet/carregando nao e "nenhuma loja" —
        era o flicker do video. So afirma vazio com a nuvem ligada. */
-    if(S.mode==="cloud"&&(!S.connected||S.loading||S.connError))
+    if(cloudStillLoading())
       h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
          '<p class="muted">Carregando as lojas do bairro…<br>'+
          'Se estiver sem internet, elas aparecem quando a conexão voltar.</p>'+
@@ -18337,7 +18381,7 @@ function viewCustEncomenda(){
     h+='<p class="small mb">Um entregador busca onde você estiver e entrega para quem você indicar. '+
        "Taxa: "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
        "/km, mostrada antes de confirmar — quem paga é você, que envia.</p>";
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+='<form id="encomenda-form" novalidate>'+
     '<div'+sec(1)+'><div class="card"><h2>Quem envia (você)</h2>'+
     '<label class="fl" for="enc-sender-name">Seu nome *</label>'+
@@ -19106,7 +19150,7 @@ function courierMapHomeHtml(m){
       '<span class="s-sub">Para '+esc(pilotLoad().name)+'</span></div>'+
       '<button data-action="pilot-resume">Continuar</button>'+
       '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
-  if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml("cmap-conn");
   h+=bonusAlertBannerHtml(m,true);
   h+=gavetaTabHtml();
@@ -25962,7 +26006,10 @@ var PIX_KEY_INVALID_MSG="Essa chave Pix não parece válida, então não salvei.
 /* 1.8.25: sem internet em texto claro em toda tela (nao so a bolinha) */
 function isOfflineNow(){
   if(S.mode==="local"||S.mode==="boot"||S.mode==="setup")return false;
-  return !S.connected||(typeof navigator!=="undefined"&&navigator.onLine===false);
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;
+  if(S.connected)return false;
+  var ref=S.cloudDisconnectedAt||S.cloudBootAt||0;
+  return !!ref&&(Date.now()-ref>6000);
 }
 function offlineBannerHtml(ctx,fixed){
   if(!isOfflineNow())return "";
@@ -29467,7 +29514,7 @@ async function doActionInner(action,el){
         if(S.authedId===id&&S.authProfileId===id){enterProfile(id)}
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
-      case "retry-cloud": S.connError="";S.loading=true;render();connectCloud();break;
+      case "retry-cloud": S.connError="";S.loading=true;S.cloudBootAt=Date.now();S.cloudDisconnectedAt=0;render();connectCloud();break;
       case "scope-retry":
         DB.scopeKey="";DB.scopePromise=null;S.scopeError="";
         restartScope().then(function(){render()});render();break;
@@ -33612,8 +33659,8 @@ function captureReferralInvite(){
 async function connectCloud(){
   var cfg=savedConfig();
   if(!cfg){
-    S.mode="cloud";S.connected=false;S.loading=false;
-    S.connError=cloudErrorMessage(null);
+    S.mode="cloud";S.loading=false;
+    markCloudDisconnected(null);
     /* 1.8.25: sem nuvem, volta onde estava (tela salva + perfil
        conhecido deste aparelho), com o aviso de sem internet */
     injectLocalProfileSummary();
@@ -33634,8 +33681,8 @@ async function connectCloud(){
     startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
     checkSharedProof(); /* comprovante compartilhado do banco cai no pedido */
   }catch(e){
-    if(!S.connError)S.connError=cloudErrorMessage(e);
-    S.mode="cloud";S.connected=false;S.loading=false;
+    if(!S.connError)markCloudDisconnected(e);else markCloudDisconnected();
+    S.mode="cloud";S.loading=false;
     /* 1.8.25: sem nuvem, volta onde estava — nao so a rota:
        aba/tela salvas restauram com o perfil conhecido do aparelho */
     injectLocalProfileSummary();
