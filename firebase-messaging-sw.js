@@ -167,9 +167,13 @@ var VV_CACHE = "vapt-vupt-v1825";
    SEM revalidar em segundo plano (revalidar todo bloco martelava
    o servidor de mapas e ajudou no bloqueio 418). So guarda
    resposta boa de verdade (tiles vem com CORS, resp.ok real). */
-var VV_TILES = "vapt-vupt-tiles-v1";
+/* 1.8.71: cache de blocos v2 — a v1 guardou blocos CARTO com a
+   marca "API KEY REQUIRED" (HTTP 200, parecia bloco bom); trocar
+   o nome + apagar caches antigos de blocos no activate limpa o
+   aparelho do dono sem ele fazer nada. */
+var VV_TILES = "vapt-vupt-tiles-v2";
 var vvTilePuts = 0;
-var VV_TILE_HOSTS = /basemaps\.cartocdn\.com|tile\.openstreetmap\.(org|de)|server\.arcgisonline\.com/;
+var VV_TILE_HOSTS = /tile\.openstreetmap\.(org|de)|server\.arcgisonline\.com/;
 self.addEventListener("message", function (event) {
   if (event.data && event.data.type === "VV_SKIP_WAITING") self.skipWaiting();
 });
@@ -177,7 +181,9 @@ self.addEventListener("activate", function (event) {
   event.waitUntil((async function () {
     var keys = await caches.keys();
     await Promise.all(keys.map(function (k) {
-      return (k.indexOf("vapt-vupt-v") === 0 && k !== VV_CACHE && k !== VV_TILES)
+      return (((k.indexOf("vapt-vupt-v") === 0 ||
+                k.indexOf("vapt-vupt-tiles") === 0) &&
+               k !== VV_CACHE && k !== VV_TILES))
         ? caches.delete(k) : null;
     }));
     await self.clients.claim();
