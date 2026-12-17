@@ -17205,7 +17205,11 @@ function openCourierBag(){
     }).join("");
     var totalFee=active.reduce(function(sum,d){return sum+deliveryTotalCents(d)},0);
     h+='<div class="kv"><span class="k">Total da bag</span><span class="v">'+
-       fmtBRL(totalFee)+"</span></div>";
+       fmtBRL(totalFee)+"</span></div>"+
+       '<p class="small">Cada pedido paga o <strong>valor integral</strong> '+
+       'da sua taxa — agrupar pedidos na bag não desconta nada. '+
+       'A rota acima já está recalculada na melhor ordem de coletas '+
+       'e entregas, respeitando preparo e prazos.</p>';
   }
   h+='<button class="btn ghost big mt" data-action="close-sheet">Voltar ao mapa</button>';
   openSheet(h,"courier-bag",null);
@@ -27731,7 +27735,11 @@ async function doActionInner(action,el){
         var bagNow=courierActive();
         if(bagNow.length>1){
           var planNow=planRoute(bagNow);
-          toast("🎒 Bag com "+bagNow.length+" pedidos. 🧭 "+planNow.reason,7000);
+          toast("🎒 Bag com "+bagNow.length+" pedidos, cada um pagando integral ("+
+            fmtBRL(bagNow.reduce(function(sum,x){
+              return sum+deliveryTotalCents(x)},0))+
+            " no total, sem desconto por agrupar). 🧭 Rota recalculada: "+
+            planNow.reason,8000);
         }else toast((isEncomenda(d)
           ?"Encomenda aceita! Vá buscar com "+(d.senderName||d.storeName)+". Ao chegar, deslize Cheguei na coleta embaixo do mapa para ver o código."
           :"Corrida aceita! Vá até "+d.storeName+". Ao chegar, deslize Cheguei na loja embaixo do mapa para ver o código de coleta.")+
