@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const dest = 'android/app/src/main/assets';
 fs.rmSync(path.join(dest, 'public'), { recursive: true, force: true });
-fs.cpSync('www', path.join(dest, 'public'), { recursive: true });
+fs.cpSync('www', path.join(dest, 'public'), { recursive: true, filter: (src) => !/(^|\/)ci-artifacts(\/|$)/.test(src) && !/(^|\/)android-app(\/|$)/.test(src) });
 fs.writeFileSync(path.join(dest, 'public/cordova.js'), '');
 fs.writeFileSync(path.join(dest, 'public/cordova_plugins.js'), '');
 fs.copyFileSync('capacitor.config.json', path.join(dest, 'capacitor.config.json'));
