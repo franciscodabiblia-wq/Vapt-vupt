@@ -75,7 +75,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="preconnect" href="https://tile.openstreetmap.de" crossorigin />
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="assets/vendor/leaflet.css" media="print" onload="this.media='all'" />
 <style>
 :root{
   --red:#FC0D1A; --red-dark:#AB0001; --bg:#FFF9F0; --ink:#1C1712; --dark:#1C1712; --green:#1E9E62;
@@ -882,6 +882,19 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
   font-weight:900;font-size:16px;margin-bottom:8px;min-height:56px}
 .pilot-choice .s-sub{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:2px}
 .pilot-choice.sel{border-color:var(--green);background:#E6F5ED;color:#0E5C36}
+.pilot-choice .pc-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-right:8px;vertical-align:-5px;font-size:14px;font-weight:900;color:transparent;background:var(--card)}
+.pilot-choice.sel .pc-mark{border-color:var(--green);background:var(--green);color:#fff}
+.pilot-choice:active{transform:scale(.99)}
+.pilot-choice:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.vv-map-warn{position:absolute;left:10px;right:10px;bottom:10px;z-index:900;background:#17130F;color:#FFC400;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.ch-map-wrap{position:relative}
+button[aria-busy="true"]{opacity:.75}
+.pw-wrap{position:relative;display:block}
+.pw-wrap>input{width:100%;padding-right:56px!important}
+.pw-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:48px;height:48px;min-width:48px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;padding:0}
+.pw-eye svg{width:24px;height:24px}
+.pw-eye:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.pw-eye[aria-pressed="true"]{color:var(--red-dark)}
 .pilot-banner{position:absolute;left:12px;right:12px;z-index:20;background:var(--ink);
   color:#fff;border-radius:16px;padding:8px 12px;display:flex;gap:8px;align-items:center;
   box-shadow:0 8px 22px rgba(28,23,18,.35);
@@ -2906,7 +2919,88 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.80";
+var APP_VERSION="1.8.81";
+/* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
+   nada muda: voz do navegador e foto pelo seletor, com os mesmos
+   cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
+   camera nativa ja reduzida (@capacitor/camera). */
+function vvNative(){
+  try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&
+    window.Capacitor.isNativePlatform())}catch(e){return false}
+}
+function vvPlugin(name){
+  try{return (window.Capacitor&&window.Capacitor.Plugins&&
+    window.Capacitor.Plugins[name])||null}catch(e){return null}
+}
+function vvVoiceAvailable(){
+  if(vvPlugin("VaptVoice"))return true;
+  return !!window.speechSynthesis;
+}
+var _vvVoiceWarned=false;
+function vvSpeak(text,opts){
+  opts=opts||{};
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.speak){
+    try{
+      var pr=tts.speak({text:String(text||""),rate:opts.rate||1.0,
+        flush:opts.flush!==false});
+      if(pr&&pr.catch)pr.catch(function(){vvVoiceUnavailable()});
+      return true;
+    }catch(e){vvVoiceUnavailable();return false}
+  }
+  if(!window.speechSynthesis){vvVoiceUnavailable();return false}
+  try{
+    var u=new SpeechSynthesisUtterance(String(text||""));
+    u.lang="pt-BR";u.rate=opts.rate||1.0;
+    var voices=speechSynthesis.getVoices()
+      .filter(function(v){return /^pt/i.test(v.lang)});
+    if(voices.length)u.voice=voices[0];
+    else if(speechSynthesis.getVoices().length&&!_vvVoiceWarned){
+      _vvVoiceWarned=true;
+      toast("Este aparelho não tem voz em português instalada. "+
+        "A navegação continua na tela, sem falar.",6200);
+    }
+    if(opts.onend)u.onend=opts.onend;
+    if(opts.flush!==false)speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){vvVoiceUnavailable();return false}
+}
+function vvVoiceUnavailable(){
+  if(_vvVoiceWarned)return;_vvVoiceWarned=true;
+  toast("Este aparelho está sem voz para o app falar. "+
+    "A navegação continua na tela, sem falar.",6200);
+}
+function vvStopSpeak(){
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.stop){try{tts.stop()}catch(e){}}
+  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+}
+async function pilotVoiceTest(){
+  var st=document.getElementById("pilot-voice-status");
+  function say(msg){if(st)st.textContent=msg;toast(msg,5200)}
+  if(!vvVoiceAvailable()){
+    say("🔇 Este aparelho está sem voz para o app falar. "+
+      "Confira nas configurações do celular se há voz em português.");
+    return;
+  }
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.speak){
+    try{
+      await tts.speak({text:"Voz do Vapt-vupt funcionando. Bom caminho!",
+        rate:1.0,flush:true});
+      say("🔊 Voz nativa do app instalado funcionando.");
+    }catch(e){
+      say("🔇 A voz do aparelho não respondeu agora. "+
+        "Confira o volume e a voz em português nas configurações.");
+    }
+    return;
+  }
+  var ok=vvSpeak("Voz do Vapt-vupt funcionando. Bom caminho!",{flush:true});
+  say(ok?"🔊 Se você ouviu a frase, a voz está funcionando. "+
+    "Se não ouviu, confira o volume do celular."
+    :"🔇 Este aparelho está sem voz para o app falar.");
+}
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -3412,6 +3506,18 @@ var TILE_SOURCES=[
  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"];
 var TILE_URL=TILE_SOURCES[0];
 var TILE_URL_FALLBACK=TILE_SOURCES[1];
+function vvMapWarn(el,msg){
+  try{
+    var host=el&&(el.parentElement||el);
+    if(!host)return;
+    var old=host.querySelector(".vv-map-warn");
+    if(!msg){if(old)old.remove();return}
+    if(!old){old=document.createElement("div");
+      old.className="vv-map-warn";old.setAttribute("role","status");
+      host.appendChild(old)}
+    old.textContent=msg;
+  }catch(e){}
+}
 function themedTileLayer(map,deferAdd,opts){
   var layer=L.tileLayer(TILE_URL,Object.assign(
     {attribution:"© OpenStreetMap contributors",maxZoom:19,maxNativeZoom:19,
@@ -3420,6 +3526,8 @@ function themedTileLayer(map,deferAdd,opts){
   var srcIdx=0,errTimes=[];
   layer.on("tileload",function(e){
     if(e&&e.tile)e.tile.dataset.vvRetry="0";
+    errTimes=[];
+    if(map&&map._container)vvMapWarn(map._container,"");
     if(window.__vvMapWarn){window.__vvMapWarn=false;
       if(typeof navShowStatus==="function")navShowStatus("","");}});
   layer.on("tileerror",function(e){
@@ -3430,7 +3538,13 @@ function themedTileLayer(map,deferAdd,opts){
     if(errTimes.length>=4&&srcIdx<TILE_SOURCES.length-1){
       srcIdx++;errTimes=[];
       try{layer.setUrl(TILE_SOURCES[srcIdx])}catch(e2){}
+      if(map&&map._container)vvMapWarn(map._container,
+        "Os blocos do mapa falharam — trocando a fonte do mapa…");
       return;}
+    if(errTimes.length>=8&&map&&map._container)
+      vvMapWarn(map._container,
+        "O mapa está sem blocos agora (rede fraca). "+
+        "Os pinos e botões continuam funcionando.");
     /* retry curto e SEM furar o cache (?vvr= martelava o servidor
        e ajudou no bloqueio): no maximo 3, espera crescente */
     if(t&&t.src){
@@ -6458,19 +6572,49 @@ function loadScriptOnce(src){
   return _scriptPromises[src];
 }
 var FIREBASE_CDN="https://www.gstatic.com/firebasejs/10.12.2/";
+/* 1.8.81: bibliotecas embutidas (assets/vendor) primeiro — no APK
+   mapa e banco abrem sem depender de CDN; na web e mais rapido e
+   o CDN continua como reserva se o arquivo local falhar. */
+function vendorUrl(name){return appRootUrl()+"assets/vendor/"+name}
+async function loadVendorScript(name,cdn){
+  try{await loadScriptOnce(vendorUrl(name))}
+  catch(e){await loadScriptOnce(cdn)}
+}
 async function loadFirebaseSdk(){
   if(typeof firebase!=="undefined"&&firebase.auth&&firebase.firestore)return;
-  await loadScriptOnce(FIREBASE_CDN+"firebase-app-compat.js");
+  await loadVendorScript("firebase-app-compat.js",FIREBASE_CDN+"firebase-app-compat.js");
   await Promise.all([
-    loadScriptOnce(FIREBASE_CDN+"firebase-auth-compat.js"),
-    loadScriptOnce(FIREBASE_CDN+"firebase-firestore-compat.js")]);
+    loadVendorScript("firebase-auth-compat.js",FIREBASE_CDN+"firebase-auth-compat.js"),
+    loadVendorScript("firebase-firestore-compat.js",FIREBASE_CDN+"firebase-firestore-compat.js")]);
+}
+function loadLeafletLib(){
+  if(window.L)return Promise.resolve(true);
+  return loadVendorScript("leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
+    .then(function(){vvMapsLibReady();return true});
+}
+/* biblioteca chegou tarde: desenha os mapas que estao na tela AGORA,
+   sem depender de redesenho (o HTML igual fazia o render pular o
+   afterRender e o mapa nascia vazio para sempre). */
+function vvMapsLibReady(){
+  window.__vvMapWarn=false;
+  if(typeof navShowStatus==="function")navShowStatus("","");
+  try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+  try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
+  try{if(S.screen==="cliente"&&
+    (S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
+    initCustLiveMap()}catch(e){}
+  try{if(S.screen==="admin"&&S.adminTab==="mapa")initAdminMap()}catch(e){}
+  try{if(S.screen==="admin")initSoonEditMap()}catch(e){}
 }
 function loadExtrasIdle(){
   var run=function(){
-    loadScriptOnce(FIREBASE_CDN+"firebase-messaging-compat.js").catch(function(){});
-    loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js").then(function(){
-      if(!isTyping())render(); /* mapa que esperava o Leaflet desenha agora */
+    /* messaging exige o nucleo do Firebase ja carregado */
+    loadFirebaseSdk().then(function(){
+      return loadVendorScript("firebase-messaging-compat.js",
+        FIREBASE_CDN+"firebase-messaging-compat.js");
     }).catch(function(){});
+    loadLeafletLib().catch(function(){ensureLeafletRetry()});
     loadMidia();
     loadScriptOnce(appRootUrl()+"assets/lanches-kpastel-v1.js").then(function(){
       if(!isTyping())render(); /* fotos dos lanches iniciais chegam */
@@ -6687,6 +6831,10 @@ function render(force){
      com a piscada, com a volta ao topo e com a janela aberta piscando
      quando a nuvem avisa algo que nao afeta esta tela. */
   if(!force&&html===S._lastHtml&&prevKey===key&&!S._focusSearch&&!S.custHighlightId){
+    /* 1.8.81: tela igual nao pode deixar mapa vazio (biblioteca
+       tardia / dado novo): garante os mapas sem redesenhar */
+    try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+    try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
     renderCallOverlay();
     updateTimerTexts();
     /* 1.8.17: mesmo sem redesenhar, a rolagem salva do voltar
@@ -8839,7 +8987,9 @@ function showAppUpdateBanner(version){
     "display:flex;gap:6px;align-items:stretch;max-width:calc(100vw - 24px)";
   var bar=document.createElement("button");
   bar.type="button";
-  bar.textContent="Nova versão — tocar para atualizar";
+  bar.textContent=vvNative()
+    ?("Nova versão "+ver+" — tocar para abrir")
+    :"Nova versão — tocar para atualizar";
   bar.setAttribute("aria-label","Nova versão disponível. Tocar para atualizar sem perder login, rascunho ou sacola.");
   bar.style.cssText="flex:none;min-height:38px;border:0;border-radius:999px;padding:8px 14px;background:#17130F;color:#FFC400;"+
     "font:700 13.5px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;white-space:nowrap;"+
@@ -8864,6 +9014,16 @@ function showAppUpdateBanner(version){
     try{persistPhotoDrafts()}catch(e){}
     /* sacola/login ja vivem no aparelho (vv_cart/vv_session) */
     try{if(typeof navPersist==="function")navPersist()}catch(e){}
+    if(vvNative()){
+      /* APK nao se atualiza sozinho: abre a versao web nova e o
+         aviso fica honesto — o APK novo vem do link do Adm */
+      toast("Versão "+ver+" já está na web. O app instalado se "+
+        "atualiza instalando o APK novo por cima, sem perder nada.",7000);
+      try{window.open("https://franciscodabiblia-wq.github.io/Vapt-vupt/",
+        "_system")}catch(e){}
+      wrap.remove();APP_UPDATE.shown=false;
+      return;
+    }
     location.reload();
   });
   wrap.appendChild(bar);wrap.appendChild(later);
@@ -8884,12 +9044,15 @@ function checkAppUpdate(){
   if(APP_UPDATE.checking)return;
   if(S.callId||isTyping())return; /* espera o proximo retorno/check */
   APP_UPDATE.checking=true;
-  var swDone=(PUSH.reg&&PUSH.reg.update)
+  var swDone=(!vvNative()&&PUSH.reg&&PUSH.reg.update)
     ?Promise.resolve(PUSH.reg.update()).catch(function(){})
     :Promise.resolve();
-  /* 1.8.25: baixa o HTML e compara a versao — app aberto percebe
-     versao nova mesmo sem o service worker avisar */
-  var htmlDone=fetch(appRootUrl()+"index.html?vv-check="+Date.now(),
+  /* 1.8.25 + 1.8.81: baixa o HTML e compara a versao. No APK a
+     comparacao e com a versao WEB publicada (antes ele comparava
+     consigo mesmo e nunca avisava — ficou 5 versoes atras calado). */
+  var checkBase=vvNative()
+    ?"https://franciscodabiblia-wq.github.io/Vapt-vupt/":appRootUrl();
+  var htmlDone=fetch(checkBase+"index.html?vv-check="+Date.now(),
       {cache:"no-store"})
     .then(function(r){return r&&r.ok?r.text():""})
     .then(function(txt){
@@ -8935,6 +9098,7 @@ function bindAppUpdate(reg){
   watchWorker(reg.installing);watchWorker(reg.waiting);
   reg.addEventListener("updatefound",function(){watchWorker(reg.installing)});
   startAppUpdateWatch();
+  checkAppUpdate();
   batteryWatch();
 }
 async function registerPushSw(force){
@@ -10283,12 +10447,77 @@ async function decodeScaledImage(file,maxDim){
   }
   return new Promise(function(resolve,reject){
     var img=new Image();var url=URL.createObjectURL(file);
-    img.onload=function(){URL.revokeObjectURL(url);resolve(img)};
+    img.decoding="async";
+    img.onload=function(){URL.revokeObjectURL(url);
+      /* foto gigante sem createImageBitmap: reduz no canvas em
+         etapas, sem guardar o tamanho cheio mais que o necessario */
+      try{
+        var w=img.naturalWidth||0,h=img.naturalHeight||0;
+        if(Math.max(w,h)>dim*2){
+          var c=document.createElement("canvas");
+          var sc=(dim*2)/Math.max(w,h);
+          c.width=Math.max(1,Math.round(w*sc));
+          c.height=Math.max(1,Math.round(h*sc));
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          img.src="";resolve(c);return;
+        }
+      }catch(e2){}
+      resolve(img)};
     img.onerror=function(){URL.revokeObjectURL(url);
       reject(new Error("Não consegui ler essa imagem."))};
     img.src=url;
   });
 }
+/* 1.8.81: no APK, "Tirar foto" usa a camera nativa e a foto ja
+   volta reduzida (largura/altura/qualidade pedidas ao plugin);
+   nunca decodifica 50MP em tamanho cheio. Na web, o seletor com
+   capture continua, com decode reduzido (decodeScaledImage).
+   O resultado entra no MESMO input, entao todos os fluxos
+   (perfil, cardapio, ocorrencia, comprovante) seguem iguais. */
+var VV_CAM_MAX={"pf-photo-cam":560,"menu-photo-cam":1080,
+  "cust-photo-cam":320,"pp-photo-cam":512,"courier-photo-cam":512,
+  "occ-photo-cam":900};
+async function vvNativePhoto(input){
+  var cam=vvPlugin("Camera");
+  if(!cam||!cam.getPhoto)return false;
+  var proofId=input.getAttribute("data-proof-input");
+  var maxDim=proofId?1200:(VV_CAM_MAX[input.id]||900);
+  var front=/photo-cam$/.test(input.id||"")&&
+    input.getAttribute("capture")==="user";
+  try{
+    toast("Abrindo a câmera…",2200);
+    var photo=await cam.getPhoto({
+      quality:72,width:maxDim,height:maxDim,correctOrientation:true,
+      allowEditing:false,resultType:"base64",source:"CAMERA",
+      direction:front?"FRONT":"REAR",
+      promptLabelHeader:"Foto",promptLabelCancel:"Cancelar"});
+    if(!photo||!photo.base64String)return true; /* cancelou: nada muda */
+    var bin=atob(photo.base64String);
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var file=new File([bytes],"foto-vapt.jpg",{type:"image/jpeg"});
+    var dt=new DataTransfer();dt.items.add(file);
+    input.files=dt.files;
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+    return true;
+  }catch(e){
+    var msg=String((e&&e.message)||e||"");
+    if(/cancel/i.test(msg))return true;
+    toast("A câmera não abriu agora. Toque de novo ou escolha "+
+      "a foto da galeria.",5600);
+    return true; /* nao cai para o seletor que fecha o app */
+  }
+}
+document.addEventListener("click",function(e){
+  if(!vvNative())return;
+  var lab=e.target.closest?e.target.closest("label[for]"):null;
+  if(!lab)return;
+  var input=document.getElementById(lab.getAttribute("for")||"");
+  if(!input||input.type!=="file")return;
+  if(!input.getAttribute("capture"))return; /* galeria segue normal */
+  e.preventDefault();e.stopPropagation();
+  vvNativePhoto(input);
+},true);
 async function compressImageFile(file,maxDim,quality){
   var src=await decodeScaledImage(file,(maxDim||560)*2);
   try{
@@ -12809,7 +13038,7 @@ function soonDeclutterLayer(map,items,onPick,avoidPts){
   draw();
   return layer;
 }
-var custHomeMap=null,custHomeMapKey="";
+var custHomeMap=null,custHomeMapKey="",custHomeView=null;
 function safeRemoveLeaflet(map){
   if(!map)return;
   try{if(map.stop)map.stop()}catch(e){}
@@ -12840,7 +13069,14 @@ function initCustHomeMap(){
       custHomeMapKey="";render();
     }
   }).catch(function(){});
-  if(typeof L==="undefined")return;
+  if(typeof L==="undefined"){
+    vvMapWarn(el,"Carregando o mapa… se demorar, confira a internet.");
+    loadLeafletLib().catch(function(){
+      vvMapWarn(el,"O mapa não carregou agora. As lojas continuam "+
+        "na lista abaixo; tente de novo daqui a pouco.")});
+    ensureLeafletRetry();
+    return;
+  }
   var soonList=comingSoonVisible();
   var key=list.map(function(st){var fp=storeFixedPoint(st);
     return st.id+":"+(storeOpen(st)?1:0)+":"+
@@ -12854,7 +13090,13 @@ function initCustHomeMap(){
   var map=L.map(el,{zoomControl:false,attributionControl:true,
     scrollWheelZoom:false});
   custHomeMap=map;
+  vvMapWarn(el,"");
   themedTileLayer(map);
+  map.on("moveend zoomend",function(){
+    if(custHomeMap!==map||map._vvFraming)return;
+    var c=map.getCenter();
+    custHomeView={lat:c.lat,lng:c.lng,zoom:map.getZoom(),user:true};
+  });
   var points=[];
   if(pos){
     points.push([pos.lat,pos.lng]);
@@ -12891,7 +13133,11 @@ function initCustHomeMap(){
   var framePts=storePts.concat(soonPts);
   if(posPerto)framePts.push({lat:pos.lat,lng:pos.lng});
   map.invalidateSize();
-  if(framePts.length>1){
+  map._vvFraming=true;
+  if(custHomeView&&custHomeView.user){
+    /* dado novo nao destroi o enquadramento que a pessoa escolheu */
+    map.setView([custHomeView.lat,custHomeView.lng],custHomeView.zoom);
+  }else if(framePts.length>1){
     map.fitBounds(L.latLngBounds(framePts.map(function(pt){
       return [pt.lat,pt.lng]})).pad(0.06),{maxZoom:16});
     if(map.getZoom()<14){
@@ -12902,6 +13148,7 @@ function initCustHomeMap(){
       map.setView([c.lat,c.lng],14);
     }
   }else map.setView(center,15);
+  setTimeout(function(){map._vvFraming=false},350);
   soonDeclutterLayer(map,soonList.map(function(x){
     return {id:x.id,name:x.name,pt:{lat:x.lat,lng:x.lng}};
   }),function(x){openMapSoonCard(x.id)},
@@ -15659,7 +15906,7 @@ function openCourierSos(){
 /* mapa do entregador: criado uma vez por tela; posição e centro são
    guardados fora do HTML para a atualização do GPS não redesenhar
    nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
-var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,
+var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,courierMapUserZoom=0,
     courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true,
     courierFollowTimer=null,courierSpeed=null;
 /* movimento contínuo + heading-up: a posição DESENHADA desliza suave
@@ -15934,10 +16181,8 @@ function ensureLeafletRetry(){
   var wait=Math.min(30000,3000*Math.pow(1.8,_leafletRetry));
   _leafletRetryTimer=setTimeout(function(){
     _leafletRetryTimer=null;_leafletRetry++;
-    loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
-      .then(function(){_leafletRetry=0;window.__vvMapWarn=false;
-        if(typeof navShowStatus==="function")navShowStatus("","");
-        if(!isTyping())render();})
+    loadLeafletLib()
+      .then(function(){_leafletRetry=0})
       .catch(function(){ensureLeafletRetry()});
   },wait);
 }
@@ -15959,7 +16204,8 @@ function initCourierMap(){
   courierFollow=true;
   courierMap=L.map(el,{zoomControl:false,attributionControl:false,
     zoomSnap:1,zoomDelta:1})
-    .setView([center.lat,center.lng],navIsActive()?17:courierMapZoom);
+    .setView([center.lat,center.lng],
+      navIsActive()?(courierMapUserZoom||17):courierMapZoom);
   /* keepBuffer 2 (1.8.41): anel de blocos ao redor guardado — em
      rotacao/zoom com rede lenta os blocos ja carregados nao sao
      apagados antes dos novos chegarem (mapa nunca em branco) */
@@ -15973,6 +16219,9 @@ function initCourierMap(){
   courierMap.on("dragstart",function(){
     courierFollow=false;navUpdateFollowBtn();
     scheduleFollowResume(6000);
+  });
+  courierMap.on("zoomend",function(){
+    if(courierMap)courierMapUserZoom=courierMap.getZoom();
   });
   courierMap.on("moveend",function(){
     if(!courierMap)return;
@@ -18639,7 +18888,7 @@ function openPilotConfirm(dest,keepNoCharge){
   S._pilotDest=dest;S.pilotChoice="pausar";S._pilotCalc=null;
   var avail=!!(m&&m.available)&&courierApproved(m);
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    pilotHelmetIcon("sm")+" Começar trajeto</h2>"+
+    pilotHelmetIcon("sm")+" Seu trajeto</h2>"+
     '<button type="button" class="pilot-x" data-action="pilot-open" '+
     'aria-label="Voltar para escolher o destino">✕</button></div>'+
     '<p class="pilot-sub"><strong>📍 '+esc(dest.name||"Destino")+"</strong>"+
@@ -18658,72 +18907,102 @@ function openPilotConfirm(dest,keepNoCharge){
        'Para receber entregas, cadastre-se como entregador (a aprovação '+
        'é do administrador).</div>'
       :"<h3>Durante o trajeto, as lojas podem te chamar?</h3>")+
-    '<button class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar">'+
+    '<button type="button" class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar" aria-pressed="true" role="radio" aria-checked="true">'+
+    '<span class="pc-mark" aria-hidden="true">✓</span>'+
     (avail?"⏸ Pausar para as lojas":"⏸ Continuar pausado")+
     '<span class="s-sub">Ninguém te chama durante o trajeto.'+
     (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>"+
     (pilotGuestMode()?""
       :courierApproved(m)
-      ?'<button class="pilot-choice" data-action="pilot-choice" data-choice="disponivel">'+
+      ?'<button type="button" class="pilot-choice" data-action="pilot-choice" data-choice="disponivel" aria-pressed="false" role="radio" aria-checked="false">'+
+       '<span class="pc-mark" aria-hidden="true">✓</span>'+
        (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
        '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
        "o trajeto particular fica guardado e volta depois da entrega.</span></button>"
       :'<div class="warnbox">⏳ <strong>Aguardando aprovação do Adm</strong> para '+
        'receber chamadas das lojas. O trajeto particular funciona normalmente.</div>')+
+    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-voice-test">🔊 Testar a voz</button>'+
+    '<p class="small center" id="pilot-voice-status" role="status"></p>'+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-open">Voltar</button>'+
-    '<button class="btn green big" data-action="pilot-start">'+
+    '<button type="button" class="btn green big" id="pilot-start-btn" data-action="pilot-start">'+
     pilotHelmetIcon("sm")+" Começar trajeto</button></div></div>";
   openSheet(h,"pilot-confirm",null);
   pilotCalcLoad(dest);
 }
 async function pilotStart(){
-  var m=me(),dest=S._pilotDest;
-  if(!dest)return;
-  if(pilotGuestMode())S._pilotGuest=true;
-  var wasAvailable=!!m.available&&courierApproved(m);
-  var wantAvail=S.pilotChoice==="disponivel"&&courierApproved(m);
-  if(wantAvail!==wasAvailable){
-    await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
-    m.available=wantAvail;
-    if(wantAvail){S.callDeclined={};S.busyCallSeen={};unlockAudio();startHeartbeat()}
-    else{stopHeartbeat();checkIncomingCall()}
-  }
-  var c=S._pilotCalc;
-  /* km, tempo, preco e destino do MESMO calculo: se a calculadora
-     ainda nao terminou ou e de outro destino, calcula agora */
-  if(!c||c.destKey!==pilotDestKey(dest))c=await pilotRouteCalc(dest);
-  var isHome=pilotDestIsHome(dest);
-  var noCharge=isHome||!!S._pilotNoCharge;
-  var clientName=noCharge?"":(fieldVal("pilot-client-name")||"").trim();
-  if(clientName)pilotClientSave(dest,clientName);
-  var posIni=courierPos()||courierLastKnownPos();
-  pilotSave({tripId:uid(),name:dest.name||"Destino",addr:dest.addr||"",
-    lat:Number(dest.lat),lng:Number(dest.lng),startedAt:now(),
-    fromLat:posIni?Number(posIni.lat):null,
-    fromLng:posIni?Number(posIni.lng):null,
-    wasAvailable:wasAvailable,changedAvail:wantAvail!==wasAvailable,
-    minimized:false,casa:isHome,semCobrar:noCharge&&!isHome,
-    chargeCents:!noCharge&&c?c.chargeCents:null,
-    fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
-    min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
-    clientName:noCharge?"":clientName||dest.clientName||""});
-  pilotRemember(dest,false);
-  S._pilotDest=null;
-  /* trajeto novo: nenhuma rota, distancia ou tempo do destino
-     anterior pode sobreviver para a tela de navegacao */
-  NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
-  NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
-  NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
-  navResetLayers();courierFollow=true;
-  closeAllSheets();
-  if(pilotGuestMode())S.screen="piloto";
-  else{S.tab="inicio";S.courierSheetOpen=false}
-  render();startLocationWatch();updateWakeLock();
-  toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
-    :wantAvail
-    ?"Modo piloto começando — você continua disponível para as lojas."
-    :"Modo piloto começando — pausado para as lojas. Bom caminho!",2600);
+  if(S._pilotStarting)return; /* duplo toque nao comeca duas vezes */
+  var dest=S._pilotDest;
+  if(!dest){toast("Escolha o destino de novo para começar o trajeto.",4200);return}
+  S._pilotStarting=true;
+  var btn=document.getElementById("pilot-start-btn");
+  var btnHtml=btn?btn.innerHTML:"";
+  if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");
+    btn.innerHTML="⏳ Começando o trajeto…"}
+  try{
+    var m=me();
+    if(pilotGuestMode())S._pilotGuest=true;
+    /* 1.8.81: piloto sem perfil de entregador (ou aguardando
+       aprovacao) comeca normalmente: nao ha disponibilidade para
+       mudar no servidor, entao nada e escrito e nenhum erro de
+       perfil vira "confira sua internet". */
+    var isCourier=!!(m&&m.role==="courier"&&S.authedId===S.meId);
+    var wasAvailable=!!(isCourier&&m.available&&courierApproved(m));
+    var wantAvail=!!(isCourier&&S.pilotChoice==="disponivel"&&courierApproved(m));
+    if(isCourier&&wantAvail!==wasAvailable){
+      try{
+        await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
+        m.available=wantAvail;
+        if(wantAvail){S.callDeclined={};S.busyCallSeen={};unlockAudio();startHeartbeat()}
+        else{stopHeartbeat();checkIncomingCall()}
+      }catch(e){
+        /* disponibilidade nao confirmou: o trajeto particular NAO
+           fica refem disso; segue com o estado que ja estava */
+        wantAvail=wasAvailable;
+        toast("Não consegui mudar sua disponibilidade nas lojas agora, "+
+          "mas o trajeto particular vai começar do mesmo jeito.",5200);
+      }
+    }
+    var c=S._pilotCalc;
+    if(!c||c.destKey!==pilotDestKey(dest)){
+      if(btn)btn.innerHTML="⏳ Calculando a rota…";
+      try{c=await pilotRouteCalc(dest)}catch(e){c=null}
+    }
+    var isHome=pilotDestIsHome(dest);
+    var noCharge=isHome||!!S._pilotNoCharge;
+    var clientName=noCharge?"":(fieldVal("pilot-client-name")||"").trim();
+    if(clientName)pilotClientSave(dest,clientName);
+    var posIni=courierPos()||courierLastKnownPos();
+    pilotSave({tripId:uid(),name:dest.name||"Destino",addr:dest.addr||"",
+      lat:Number(dest.lat),lng:Number(dest.lng),startedAt:now(),
+      fromLat:posIni?Number(posIni.lat):null,
+      fromLng:posIni?Number(posIni.lng):null,
+      wasAvailable:wasAvailable,changedAvail:isCourier&&wantAvail!==wasAvailable,
+      minimized:false,casa:isHome,semCobrar:noCharge&&!isHome,
+      chargeCents:!noCharge&&c?c.chargeCents:null,
+      fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
+      min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
+      clientName:noCharge?"":clientName||dest.clientName||""});
+    pilotRemember(dest,false);
+    S._pilotDest=null;
+    NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
+    NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
+    NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
+    navResetLayers();courierFollow=true;
+    closeAllSheets();
+    if(pilotGuestMode())S.screen="piloto";
+    else{S.tab="inicio";S.courierSheetOpen=false}
+    render();startLocationWatch();updateWakeLock();
+    toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
+      :wantAvail
+      ?"Modo piloto começando — você continua disponível para as lojas."
+      :"Modo piloto começando — pausado para as lojas. Bom caminho!",2600);
+  }catch(e){
+    toast("Não consegui começar o trajeto agora. Toque em Começar "+
+      "trajeto de novo; se continuar, feche e abra o app.",5600);
+    if(btn&&document.contains(btn)){btn.disabled=false;
+      btn.removeAttribute("aria-busy");btn.innerHTML=btnHtml}
+  }finally{S._pilotStarting=false}
 }
 async function pilotFinish(cancelled){
   var m=me(),p=pilotLoad();
@@ -19314,17 +19593,11 @@ function navTurnText(proj,disp){
    aparelho. Alerta de corrida nova (bibi/chamada) tem prioridade
    absoluta: com chamada tocando, a voz do trajeto espera calada. */
 function speakNav(text,force){
-  if(!S.navVoiceOn||!window.speechSynthesis)return false;
+  if(!S.navVoiceOn)return false;
   if(S.callId)return false; /* chamada nova manda no áudio */
-  if(!force&&speechSynthesis.speaking)return false;
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang="pt-BR";u.rate=1.0;
-  var voices=speechSynthesis.getVoices()
-    .filter(function(v){return /^pt/i.test(v.lang)});
-  if(voices.length)u.voice=voices[0];
-  if(force)speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-  return true;
+  if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
+     !vvPlugin("VaptVoice"))return false;
+  return vvSpeak(text,{flush:!!force});
 }
 function navVoiceReset(){
   NAVRT.voice={key:"",announced:{},arrived:false,started:false};
@@ -20211,10 +20484,10 @@ function stopRinging(){
   if(audio){audio.pause();audio.currentTime=0}
   if(navigator.vibrate)navigator.vibrate(0);
   clearTimeout(voiceTimer);
-  if(window.speechSynthesis)speechSynthesis.cancel();
+  vvStopSpeak();
 }
 function speakCall(d,repeat){
-  if(!S.voiceOn||!window.speechSynthesis)return;
+  if(!S.voiceOn||!vvVoiceAvailable())return;
   var chargeTxt=deliveryChargeText(d);
   var toStoreKmSpeak=courierToStoreKm(d);
   var extraSpeak=(toStoreKmSpeak!=null
@@ -20234,15 +20507,16 @@ function speakCall(d,repeat){
      ". Você ganha "+fmtBRL(deliveryTotalCents(d)).replace("R$","reais")+
      ". "+(d.payer==="loja"?"Quem paga a entrega é a loja.":"Quem paga a entrega é o cliente.")+
      extraSpeak;
-  var u=new SpeechSynthesisUtterance(txt);
-  u.lang="pt-BR";u.rate=1.02;
-  var voices=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
-  if(voices.length)u.voice=voices[0];
-  u.onend=function(){
+  vvSpeak(txt,{rate:1.02,flush:true,onend:function(){
     if(S.callId===d.id&&!voiceRepeated){voiceRepeated=true;
       voiceTimer=setTimeout(function(){if(S.callId===d.id)speakCall(d,true)},1200)}
-  };
-  speechSynthesis.cancel();speechSynthesis.speak(u);
+  }});
+  /* voz nativa nao avisa o fim igual ao navegador: repete por tempo */
+  if(vvPlugin("VaptVoice")&&!voiceRepeated){
+    voiceTimer=setTimeout(function(){
+      if(S.callId===d.id&&!voiceRepeated){voiceRepeated=true;
+        speakCall(d,true)}},9000);
+  }
 }
 function checkIncomingCall(){
   updateWakeLock();
@@ -20269,13 +20543,12 @@ function checkIncomingCall(){
           ". Sua parte: "+fmtBRL(rescueBoard.helperCents||0),
           "vapt-socorro-"+rescueBoard.deliveryId,"#/entregador");
       voiceTimer=setTimeout(function(){
-        if(S.rescueCallId===rescueBoard.deliveryId&&S.voiceOn&&
-           window.speechSynthesis){
-          var u=new SpeechSynthesisUtterance(
-            "Colega precisa de ajuda! "+(rescueBoard.fromName||"Um entregador")+
+        if(S.rescueCallId===rescueBoard.deliveryId&&S.voiceOn){
+          vvSpeak("Colega precisa de ajuda! "+
+            (rescueBoard.fromName||"Um entregador")+
             " parou no caminho com o pedido coletado. Sua parte é "+
-            fmtBRL(rescueBoard.helperCents||0).replace("R$","reais")+".");
-          u.lang="pt-BR";speechSynthesis.cancel();speechSynthesis.speak(u);
+            fmtBRL(rescueBoard.helperCents||0).replace("R$","reais")+".",
+            {flush:true});
         }},4000);
       renderCallOverlay();
     }
@@ -20794,6 +21067,7 @@ function openSheet(html,kind,id){
     '<div class="grab"></div>'+html+"</div></div>";
   var sheetEl=root.querySelector(".sheet");if(sheetEl)void sheetEl.offsetHeight;
   bindSlides(root);
+  vvBindPasswordEyes(root);
   bindSheetDrag(root);
   restoreDraftsToDom();
   navSync();
@@ -21316,7 +21590,22 @@ async function decodeProofImage(file){
   }
   return new Promise(function(resolve,reject){
     var img=new Image();var url=URL.createObjectURL(file);
-    img.onload=function(){URL.revokeObjectURL(url);resolve(img)};
+    img.decoding="async";
+    img.onload=function(){URL.revokeObjectURL(url);
+      /* foto gigante sem createImageBitmap: reduz no canvas em
+         etapas, sem guardar o tamanho cheio mais que o necessario */
+      try{
+        var w=img.naturalWidth||0,h=img.naturalHeight||0;
+        if(Math.max(w,h)>dim*2){
+          var c=document.createElement("canvas");
+          var sc=(dim*2)/Math.max(w,h);
+          c.width=Math.max(1,Math.round(w*sc));
+          c.height=Math.max(1,Math.round(h*sc));
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          img.src="";resolve(c);return;
+        }
+      }catch(e2){}
+      resolve(img)};
     img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode"))};
     img.src=url;
   });
@@ -24957,10 +25246,14 @@ async function doActionInner(action,el){
             ?"Voz do trajeto ligada. Toque para desligar."
             :"Voz do trajeto desligada. Toque para ligar.");
         }
-        if(!S.navVoiceOn&&window.speechSynthesis&&!S.callId)
-          speechSynthesis.cancel();
-        toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
-        if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
+        if(!S.navVoiceOn&&!S.callId)vvStopSpeak();
+        if(S.navVoiceOn&&!vvVoiceAvailable()){
+          toast("🔇 Este aparelho está sem voz para o app falar. "+
+            "Use Testar a voz na folha do piloto para conferir.",6200);
+        }else{
+          toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
+          if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
+        }
         break}
       case "courier-home-toggle": {
         if(!m||!m.homeBairro){
@@ -25025,9 +25318,16 @@ async function doActionInner(action,el){
       case "pilot-choice": {
         S.pilotChoice=el.getAttribute("data-choice");
         $$(".pilot-choice").forEach(function(b){
-          b.classList.toggle("sel",
-            b.getAttribute("data-choice")===S.pilotChoice)});
+          var on=b.getAttribute("data-choice")===S.pilotChoice;
+          b.classList.toggle("sel",on);
+          b.setAttribute("aria-pressed",on?"true":"false");
+          b.setAttribute("aria-checked",on?"true":"false")});
+        if(navigator.vibrate)navigator.vibrate(18);
+        toast(S.pilotChoice==="disponivel"
+          ?"🛵 Marcado: você fica disponível durante o trajeto."
+          :"⏸ Marcado: ninguém te chama durante o trajeto.",2200);
         break}
+      case "pilot-voice-test": await pilotVoiceTest();break;
       case "pilot-start": await pilotStart();break;
       case "pilot-arrived": await pilotFinish(false);break;
       case "pilot-cancel": await pilotFinish(true);break;
@@ -27747,7 +28047,41 @@ function startHomeCarousel(){
       d.classList.toggle("on",i===S._homeSlide)});
   },3600);
 }
+/* 1.8.81 pedido do dono: olho ao lado de TODA senha (Adm, loja,
+   entregador, cliente, cadastro e troca) para mostrar/ocultar.
+   Toque grande (48px), type=button (nunca envia o formulario) e
+   sem mexer em autocomplete/valor: autofill continua igual. */
+function vvBindPasswordEyes(root){
+  try{
+    (root||document).querySelectorAll(
+      'input[type="password"]:not([data-vv-eye])').forEach(function(inp){
+      inp.setAttribute("data-vv-eye","1");
+      var wrap=document.createElement("span");wrap.className="pw-wrap";
+      inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+      var btn=document.createElement("button");
+      btn.type="button";btn.className="pw-eye";
+      btn.setAttribute("aria-pressed","false");
+      btn.setAttribute("aria-label","Mostrar a senha");
+      btn.setAttribute("tabindex","-1");
+      btn.innerHTML=appIcon("olho");
+      btn.addEventListener("click",function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        var show=inp.type==="password";
+        var pos=null;
+        try{pos=inp.selectionStart}catch(e){}
+        inp.type=show?"text":"password";
+        btn.setAttribute("aria-pressed",show?"true":"false");
+        btn.setAttribute("aria-label",show?"Ocultar a senha":"Mostrar a senha");
+        btn.innerHTML=appIcon(show?"olho-fechado":"olho");
+        try{inp.focus({preventScroll:true});
+          if(pos!=null)inp.setSelectionRange(pos,pos)}catch(e){}
+      });
+      wrap.appendChild(btn);
+    });
+  }catch(e){}
+}
 function afterRender(){
+  vvBindPasswordEyes(document);
   maybeShowPendingAppUpdate();
   bindSlides(document);
   bindHomeGestures();
