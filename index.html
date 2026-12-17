@@ -3163,23 +3163,37 @@ async function vvOverlayMapImage(info){
   canvas.width=W;canvas.height=H;
   var ctx=canvas.getContext("2d");
   ctx.fillStyle="#E8E2D5";ctx.fillRect(0,0,W,H);
-  var tx0=Math.floor(origin.x/256),tx1=Math.floor((origin.x+W)/256);
-  var ty0=Math.floor(origin.y/256),ty1=Math.floor((origin.y+H)/256);
-  var jobs=[];
-  for(var tx=tx0;tx<=tx1;tx++)for(var ty=ty0;ty<=ty1;ty++){
-    (function(tx,ty){
-      jobs.push(new Promise(function(res){
-        var img=new Image();img.crossOrigin="anonymous";
-        img.onload=function(){
-          ctx.drawImage(img,tx*256-origin.x,ty*256-origin.y);
-          res(true)};
-        img.onerror=function(){res(false)};
-        img.src="https://tile.openstreetmap.de/"+z+"/"+tx+"/"+ty+".png";
-      }));
-    })(tx,ty);
+  var dark=document.documentElement.getAttribute("data-theme")==="dark";
+  function tileUrl(tx,ty){
+    return dark
+      ?"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/"+z+"/"+ty+"/"+tx
+      :"https://tile.openstreetmap.de/"+z+"/"+tx+"/"+ty+".png";
   }
-  await Promise.race([Promise.all(jobs),
-    new Promise(function(r){setTimeout(r,3500)})]);
+  function labelUrl(tx,ty){
+    return dark
+      ?"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/"+z+"/"+ty+"/"+tx
+      :"https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/"+z+"/"+ty+"/"+tx;
+  }
+  function drawTiles(urlFn){
+    var jobs=[];
+    var tx0=Math.floor(origin.x/256),tx1=Math.floor((origin.x+W)/256);
+    var ty0=Math.floor(origin.y/256),ty1=Math.floor((origin.y+H)/256);
+    for(var tx=tx0;tx<=tx1;tx++)for(var ty=ty0;ty<=ty1;ty++){
+      (function(tx,ty){
+        jobs.push(new Promise(function(res){
+          var img=new Image();img.crossOrigin="anonymous";
+          img.onload=function(){
+            ctx.drawImage(img,tx*256-origin.x,ty*256-origin.y);
+            res(true)};
+          img.onerror=function(){res(false)};
+          img.src=urlFn(tx,ty);
+        }));
+      })(tx,ty);
+    }
+    return Promise.race([Promise.all(jobs),
+      new Promise(function(r){setTimeout(r,3500)})]);
+  }
+  await drawTiles(tileUrl);
   function px(p){var m=vvMerc(p.lat,p.lng,z);
     return {x:m.x-origin.x,y:m.y-origin.y}}
   var a=px(from),b=dest?px(dest):null;
@@ -3194,15 +3208,24 @@ async function vvOverlayMapImage(info){
         if(j.routes&&j.routes[0]&&j.routes[0].geometry)
           route=j.routes[0].geometry.coordinates}
     }catch(e){}
-    ctx.strokeStyle="#FC0D1A";ctx.lineWidth=9;
+    /* linha com contorno branco e leve transparencia: guia sem
+       apagar o nome da rua; os rotulos voltam por cima depois */
+    function traceRoute(){
+      ctx.beginPath();
+      if(route&&route.length>1){
+        route.forEach(function(co,i){
+          var p=px({lat:co[1],lng:co[0]});
+          if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
+      }else{ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+    }
     ctx.lineJoin="round";ctx.lineCap="round";
-    ctx.beginPath();
-    if(route&&route.length>1){
-      route.forEach(function(co,i){
-        var p=px({lat:co[1],lng:co[0]});
-        if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
-    }else{ctx.setLineDash([16,12]);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
-    ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=dark?"rgba(20,16,13,.9)":"rgba(255,255,255,.92)";
+    ctx.lineWidth=15;traceRoute();ctx.stroke();
+    ctx.strokeStyle="rgba(252,13,26,.82)";ctx.lineWidth=8;
+    if(!route||route.length<2)ctx.setLineDash([16,12]);
+    traceRoute();ctx.stroke();ctx.setLineDash([]);
+    /* nomes das ruas de volta POR CIMA da linha */
+    await drawTiles(labelUrl);
     /* area aproximada do bairro, sem ponto exato do cliente */
     ctx.beginPath();ctx.arc(b.x,b.y,54,0,Math.PI*2);
     ctx.fillStyle="rgba(30,158,98,.22)";ctx.fill();
@@ -22040,6 +22063,7 @@ function bindCallMap(root,d){
   }
   function showMap(on){
     box.style.display=on?"block":"none";
+    if(on)try{box.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
     if(on&&!img.getAttribute("src")){
       var info=vvOverlayCallInfo();
       if(info)vvOverlayMapImage(info).then(function(b64){
