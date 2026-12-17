@@ -1243,6 +1243,21 @@ html[data-theme="dark"] .cmap-fab.pilot-fab{background:#3A1512;border-color:#7A2
 .pilot-rail.nav{top:auto;bottom:calc(50% + 72px)}
 .pilot-rail .cmap-fab{font-size:20px}
 .pilot-rail .map-clean-toggle{color:var(--muted)}
+/* 1.8.119 (arte aprovada pelo dono): Trajeto / Mudar destino /
+   Adicionar destino separados, um toque cada, no mesmo desenho
+   dos laterais (fundo translucido, icone de traco, sombra igual),
+   com o nome embaixo e selo 1/3 no Trajeto. */
+main.courier-map-main .pilot-rail .pilot-nav-btn:not(.sos){
+  width:58px;height:auto;min-height:50px;border-radius:16px;
+  flex-direction:column;gap:1px;padding:6px 2px 5px}
+main.courier-map-main .pilot-rail .pilot-nav-btn:not(.sos)::after{
+  border-radius:16px}
+.pilot-rail .pilot-nav-btn .pn-l{font-size:9.5px;font-weight:900;
+  line-height:1.08;text-align:center}
+.pilot-rail .pilot-nav-btn .pn-badge{position:absolute;top:-6px;right:-6px;
+  background:var(--yellow);color:var(--ink);font-size:10px;font-weight:950;
+  border-radius:999px;padding:2px 6px;border:1.5px solid #fff;
+  box-shadow:0 2px 8px rgba(28,23,18,.3)}
 /* mapa limpo (pedido do dono: menos poluido): um toque no olho
    esconde todos os botoes laterais; SOS, deslize, instrucao e HUD
    nunca somem, e a gaveta com pedido aguardando continua visivel.
@@ -3331,7 +3346,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.118";
+var APP_VERSION="1.8.119";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -8210,6 +8225,9 @@ function appIcon(n){
     calculadora:'<rect x="6" y="3" width="12" height="18" rx="2.2"/><rect x="8.6" y="5.8" width="6.8" height="3.6" rx="1"/><path d="M9.2 13h.01M12 13h.01M14.8 13h.01M9.2 16.4h.01M12 16.4h.01M14.8 16.4h.01"/>',
     coracao:'<path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9z"/>',
     olho:'<path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.1"/>',
+    trajeto:'<path d="M12 21v-5.5"/><path d="M12 15.5c0-3.8-4.8-4-4.8-8.5"/><path d="M12 15.5c0-3.8 4.8-4 4.8-8.5"/><path d="M4.7 9.5 7.2 5.8l2.5 3.7"/><path d="M14.3 9.5l2.5-3.7 2.5 3.7"/>',
+    'pin-troca':'<path d="M10 20.5s-5.2-4.5-5.2-8.6a5.2 5.2 0 0 1 10.4 0c0 4.1-5.2 8.6-5.2 8.6z"/><circle cx="10" cy="11.7" r="2"/><path d="M15.8 15.2h4.4M18.5 13.5l1.7 1.7-1.7 1.7M20.2 19.4h-4.4M17.5 17.7l-1.7 1.7 1.7 1.7"/>',
+    'pin-mais':'<path d="M10.5 21s-6-5.2-6-9.7a6 6 0 0 1 12 0c0 4.5-6 9.7-6 9.7z"/><circle cx="10.5" cy="11" r="2.2"/><path d="M18.5 14.5v6M15.5 17.5h6"/>',
     'olho-fechado':'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.2 6 9.2 6a16.6 16.6 0 0 1-2.7 3.3M6.1 8A16.4 16.4 0 0 0 2.8 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/>'
   };
   return '<svg class="app-ic" viewBox="0 0 24 24" aria-hidden="true">'+(p[n]||"")+"</svg>";
@@ -11689,9 +11707,9 @@ async function ensureStoreFixedPoints(list){
 /* 1.8.44: melhor trajeto — pede alternativas ao OSRM e escolhe
    pela combinacao tempo + distancia (mais rapida e curta),
    mostrando so a melhor. Sem servico pago, sem transito ao vivo. */
-function bestOsrmRoute(routes){
+function osrmRoutesSorted(routes){
   var list=(routes||[]).filter(function(r){return r&&r.distance!=null});
-  if(!list.length)return null;
+  if(!list.length)return [];
   function score(r){
     var dur=Number(r.duration)||0;
     var distM=Number(r.distance)||0;
@@ -11700,7 +11718,10 @@ function bestOsrmRoute(routes){
        poucos segundos nem atalho lento so por ser curto */
     return dur*0.7+(distM/8.33)*0.3;
   }
-  return list.slice().sort(function(a,b){return score(a)-score(b)})[0];
+  return list.slice().sort(function(a,b){return score(a)-score(b)});
+}
+function bestOsrmRoute(routes){
+  return osrmRoutesSorted(routes)[0]||null;
 }
 async function roadKm(a,b){
   try{
@@ -21090,7 +21111,7 @@ function centerCourierMap(){
 var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   fetching:false,fetchSeq:0,lastFetchAt:0,routeOrigin:null,fitPending:false,
   geoCache:{},geoTried:{},futureCache:{},futureFetching:{},lastTrimAt:0,lastEtaText:"",gpsError:"",
-  retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null};
+  retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null,altCount:0,altIdx:0};
 function navIsActive(){
   var m=me();
   if(S.screen==="piloto")
@@ -21106,7 +21127,11 @@ function navRouteKey(d,dest){
   if(d&&d.kind==="socorro")return "socorro:"+d.id;
   if(d&&d.kind==="piloto"){
     var p=pilotLoad();
-    return "piloto:"+(p?Number(p.lat).toFixed(5)+","+Number(p.lng).toFixed(5):"");
+    if(!p)return "piloto:";
+    var pts=pilotStops(p).map(function(x){
+      return Number(x.lat).toFixed(5)+","+Number(x.lng).toFixed(5)});
+    pts.push(Number(p.lat).toFixed(5)+","+Number(p.lng).toFixed(5));
+    return "piloto:"+pts.join(">");
   }
   return d.id+":"+d.status;
 }
@@ -21828,6 +21853,7 @@ function pilotClear(){
   var k=pilotKey();if(k)lsDel(k);
   NAVRT.deliveryId=null;NAVRT.route=null;NAVRT.routeKey="";
   NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;
+  NAVRT.altCount=0;NAVRT.altIdx=0;
   navResetLayers();
 }
 function pilotPlaces(){
@@ -21874,12 +21900,23 @@ function pilotDelivery(){
     storeName:p.name,customerName:p.name,address:p.addr||"",
     lat:Number(p.lat),lng:Number(p.lng),createdAt:p.startedAt||now()};
 }
+function pilotStops(p){
+  p=p||pilotLoad();
+  if(!p||!Array.isArray(p.stops))return [];
+  return p.stops.filter(function(x){
+    return x&&x.lat!=null&&x.lng!=null&&
+      !isNaN(Number(x.lat))&&!isNaN(Number(x.lng))});
+}
 function pilotDest(){
   var p=pilotLoad();if(!p)return null;
-  return {kind:"piloto",icon:"📍",stage:"Trajeto particular",
-    name:p.name,addr:p.addr||"",
-    point:{lat:Number(p.lat),lng:Number(p.lng)},
-    query:p.addr||p.name,pinLabel:"Destino"};
+  /* 1.8.119: com parada extra, o destino da vez e a parada;
+     o destino final continua guardado e entra depois dela */
+  var stops=pilotStops(p),t=stops.length?stops[0]:p;
+  return {kind:"piloto",icon:"📍",
+    stage:stops.length?"Parada do trajeto":"Trajeto particular",
+    name:t.name,addr:t.addr||"",
+    point:{lat:Number(t.lat),lng:Number(t.lng)},
+    query:t.addr||t.name,pinLabel:stops.length?"Parada":"Destino"};
 }
 function pilotPlaceRowHtml(x,i){
   return '<div class="pilot-place">'+
@@ -23296,10 +23333,31 @@ function pilotHudUpdate(d,proj){
 }
 /* atalhos do piloto na lateral esquerda (1.8.37) */
 function pilotRailHtml(withShare,nav){
-  return '<div class="pilot-rail'+(nav?" nav":"")+'" role="group" '+
+  var h='<div class="pilot-rail'+(nav?" nav":"")+'" role="group" '+
     'aria-label="Atalhos do modo piloto">'+
-    mapCleanToggleHtml("cmap-fab")+
-    '<button class="cmap-fab" data-action="pilot-go-home" '+
+    mapCleanToggleHtml("cmap-fab");
+  if(nav){
+    /* 1.8.119: navegando, a coluna vira Trajeto / Mudar destino /
+       Adicionar destino (separados, um toque cada — de moto nao
+       pode virar menu). Casa/favoritos/calculadora voltam fora do
+       trajeto; compartilhar continua em Mais. */
+    var p=pilotLoad();
+    var total=(typeof NAVRT!=="undefined"&&NAVRT.altCount)||3;
+    var idx=total?(((p&&p.routeAltIdx)||0)%total):0;
+    h+='<button class="cmap-fab pilot-nav-btn" id="pilot-route-btn" '+
+      'data-action="pilot-route-cycle" aria-label="Trajeto '+(idx+1)+
+      ' de '+total+'. Toque para ver outro trajeto.">'+
+      appIcon("trajeto")+'<span class="pn-l">Trajeto</span>'+
+      '<span class="pn-badge">'+(idx+1)+"/"+total+"</span></button>"+
+      '<button class="cmap-fab pilot-nav-btn" data-action="pilot-change-dest" '+
+      'aria-label="Mudar destino">'+appIcon("pin-troca")+
+      '<span class="pn-l">Mudar destino</span></button>'+
+      '<button class="cmap-fab pilot-nav-btn" data-action="pilot-add-dest" '+
+      'aria-label="Adicionar destino: parada extra antes do destino final">'+
+      appIcon("pin-mais")+'<span class="pn-l">Adicionar destino</span></button>';
+    return h+"</div>";
+  }
+  h+='<button class="cmap-fab" data-action="pilot-go-home" '+
       'aria-label="Casa: calcular e navegar para casa">'+appIcon("inicio")+"</button>"+
     '<button class="cmap-fab" data-action="pilot-favorites" '+
       'aria-label="Favoritos e lugares salvos">'+appIcon("estrela")+"</button>"+
@@ -23308,8 +23366,161 @@ function pilotRailHtml(withShare,nav){
     (withShare
       ?'<button class="cmap-fab" data-action="pilot-share-direct" '+
        'aria-label="Compartilhar minha localização ao vivo">'+appIcon("compartilhar")+"</button>"
-      :"")+
-    "</div>";
+      :"");
+  return h+"</div>";
+}
+function pilotRouteBtnUpdate(){
+  var b=document.getElementById("pilot-route-btn");if(!b)return;
+  var p=pilotLoad(),total=NAVRT.altCount||3;
+  var idx=total?(((p&&p.routeAltIdx)||0)%total):0;
+  var bd=b.querySelector(".pn-badge");
+  if(bd)bd.textContent=(idx+1)+"/"+total;
+  b.setAttribute("aria-label","Trajeto "+(idx+1)+" de "+total+
+    ". Toque para ver outro trajeto.");
+}
+/* 1.8.119: tocar em Trajeto alterna entre os trajetos que o
+   mapa oferece (ate 3): 1o toque o segundo, 2o o terceiro,
+   3o volta ao primeiro (o melhor tempo+distancia). */
+function pilotCycleRoute(){
+  var p=pilotLoad();if(!p)return;
+  if(pilotStops(p).length){
+    toast("Com parada extra o trajeto passa pelas paradas — "+
+      "um caminho só por enquanto. Tire a parada para alternar.",5600);
+    return;
+  }
+  var total=NAVRT.altCount||0;
+  if(total&&total<2){
+    toast("Só achei um trajeto pelas ruas até esse destino.",4600);
+    return;
+  }
+  p.routeAltIdx=(((p.routeAltIdx)||0)+1)%(total||3);
+  pilotSave(p);pilotRouteBtnUpdate();
+  if(navigator.vibrate)navigator.vibrate(18);
+  toast("🧭 Trajeto "+(p.routeAltIdx+1)+" de "+(total||3)+
+    " — recalculando…",2600);
+  NAVRT.lastFetchAt=0;fetchNavRoute(2);
+}
+/* recalcula km/tempo/valor do trajeto inteiro (paradas + final)
+   depois de mudar/adicionar destino ou fazer uma parada */
+async function pilotTripRecalc(announce){
+  var p=pilotLoad();if(!p)return;
+  var pos=courierPos()||courierLastKnownPos();if(!pos)return;
+  var pts=[pos].concat(pilotStops(p),
+    [{lat:Number(p.lat),lng:Number(p.lng)}]);
+  try{
+    var coords=pts.map(function(x){return x.lng+","+x.lat}).join(";");
+    var u="https://router.project-osrm.org/route/v1/driving/"+coords+
+      "?overview=false"+(pts.length===2?"&alternatives=3":"");
+    var r=await fetchWithTimeout(u,{},5000);
+    if(!r.ok)throw new Error("osrm");
+    var j=await r.json();
+    var sorted=osrmRoutesSorted(j.routes);
+    if(!sorted.length)throw new Error("sem rota");
+    var route=sorted[((p.routeAltIdx)||0)%sorted.length];
+    var km=route.distance/1000;
+    var min=Math.max(route.duration*1.3/60,km/30*60);
+    var c=pilotCalcNumbers(km,min);
+    p=pilotLoad();if(!p)return;
+    p.km=km;p.min=min;
+    if(!p.casa&&!p.semCobrar){
+      p.chargeCents=c.chargeCents;p.fuelCents=c.fuelCents;
+      p.roundTrip=c.roundTrip;
+    }
+    pilotSave(p);render();
+    if(announce&&p.chargeCents)
+      toast("💰 Novo valor do trajeto: "+fmtBRL(p.chargeCents)+
+        " ("+pilotKmTxt(km)+").",5600);
+  }catch(e){/* sem rota agora: a navegacao recalcula sozinha */}
+}
+/* folha de mudar/adicionar destino: mesma busca de sempre, com
+   microfone e digitar, clientes, casa e favoritos */
+function pilotEditPlaceRow(x,i){
+  return '<button type="button" class="pilot-row-btn" '+
+    'data-action="pilot-place" data-idx="'+i+'"><span class="grow">'+
+    (x.casa?"🏠 ":x.fav?"⭐ ":"🕘 ")+esc(x.name)+
+    (x.addr?'<span class="s-sub">'+esc(x.addr)+"</span>":"")+
+    '</span><span class="chev">›</span></button>';
+}
+function openPilotEditDest(mode){
+  var p=pilotLoad();if(!p)return;
+  if(pilotGuestMode())S._pilotGuest=true;
+  S._pilotEditMode=mode;
+  var add=mode==="adicionar",stops=pilotStops(p);
+  var places=pilotPlaces(),clients=pilotClients();
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+(add?" Adicionar destino":" Mudar destino")+"</h2>"+
+    '<button type="button" class="pilot-x" data-action="pilot-edit-close" '+
+    'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
+    '<p class="pilot-sub">'+(add
+      ?"Parada extra antes de <strong>"+esc(p.name)+
+       "</strong>: a rota recalcula passando por ela."
+      :"Destino atual: <strong>"+esc(p.name)+"</strong>"+
+       (stops.length?" (as paradas continuam)":"")+
+       ". Escolha o novo destino: a rota recalcula na hora.")+"</p>"+
+    '<div class="pilot-search-row">'+
+    '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
+    'autocomplete="off" enterkeyhint="search" aria-label="Buscar destino">'+
+    '<button type="button" class="pilot-mic" id="pilot-voice-btn" data-action="pilot-voice" '+
+    'aria-label="Falar o destino">'+appIcon("mic")+"</button>"+
+    '<button class="btn red" data-action="pilot-search">Buscar</button></div>'+
+    '<div id="pilot-voice-status" class="small" aria-live="polite"></div></div>'+
+    '<div class="pilot-sheet-body"><div id="pilot-results"></div>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-pin">'+
+    '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
+  if(stops.length){
+    h+="<h3>📍 Paradas do trajeto</h3>"+stops.map(function(x,i){
+      return '<div class="pilot-place">'+
+        '<span class="pilot-place-main" style="display:block">'+
+        (i+1)+". "+esc(x.name)+
+        (x.addr?'<span class="s-sub">'+esc(x.addr)+"</span>":"")+"</span>"+
+        '<button class="pilot-fav" data-action="pilot-stop-del" data-idx="'+i+'" '+
+        'aria-label="Tirar a parada '+esc(x.name)+'">✕</button></div>';
+    }).join("");
+  }
+  if(clients.length){
+    h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
+      return '<button type="button" class="pilot-row-btn" '+
+        'data-action="pilot-client" data-idx="'+i+'"><span class="grow">👤 '+
+        esc(x.name)+(x.addr?'<span class="s-sub">'+esc(x.addr)+"</span>":"")+
+        '</span><span class="chev">›</span></button>';
+    }).join("");
+  }
+  if(places.length){
+    h+="<h3>🏠 Casa, favoritos e recentes</h3>"+
+      places.map(function(x){return pilotEditPlaceRow(x,places.indexOf(x))}).join("");
+  }
+  h+="</div>";
+  openSheet(h,"pilot-edit",null);
+  var q=document.getElementById("pilot-q");
+  if(q)q.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();pilotSearch()}});
+}
+function pilotApplyEditDest(dest){
+  var mode=S._pilotEditMode;S._pilotEditMode=null;
+  var p=pilotLoad();if(!p||!dest)return;
+  pilotRemember(dest,false);
+  if(mode==="adicionar"){
+    p.stops=pilotStops(p).concat([{name:dest.name||"Parada",
+      addr:dest.addr||"",lat:Number(dest.lat),lng:Number(dest.lng)}]);
+    pilotSave(p);closeAllSheets();navVoiceReset();render();
+    startLocationWatch();
+    toast("📍 Parada adicionada: "+(dest.name||"parada")+
+      " — depois segue para "+p.name+".",5600);
+    pilotTripRecalc(true);return;
+  }
+  var wasHome=!!p.casa;
+  p.name=dest.name||"Destino";p.addr=dest.addr||"";
+  p.lat=Number(dest.lat);p.lng=Number(dest.lng);
+  p.casa=pilotDestIsHome(dest);
+  if(p.casa){p.semCobrar=false;p.chargeCents=null;p.fuelCents=null;
+    p.clientName=""}
+  else if(wasHome)p.semCobrar=false;
+  if(dest.clientName)p.clientName=dest.clientName;
+  p.routeAltIdx=0;NAVRT.altCount=0;NAVRT.altIdx=0;
+  pilotSave(p);closeAllSheets();navVoiceReset();render();
+  startLocationWatch();
+  toast("📍 Destino mudado para "+p.name+" — recalculando o trajeto…",4600);
+  pilotTripRecalc(true);
 }
 function openPilotFavorites(){
   if(pilotGuestMode())S._pilotGuest=true;
@@ -23402,6 +23613,7 @@ async function pilotShareDirect(){
   await pilotShareStart();
 }
 function openPilotSheet(){
+  S._pilotEditMode=null;
   var m=me();
   if(pilotGuestMode())S._pilotGuest=true;
   /* 1.8.48: cadastro simples, uma vez, sem travar o uso */
@@ -23696,6 +23908,7 @@ async function pilotSearch(){
     '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
 }
 function openPilotConfirm(dest,keepNoCharge){
+  S._pilotEditMode=null;
   var m=me();if(!dest)return;
   if(pilotGuestMode())S._pilotGuest=true;
   if(!keepNoCharge)S._pilotNoCharge=false;
@@ -23796,7 +24009,8 @@ async function pilotStart(){
       chargeCents:!noCharge&&c?c.chargeCents:null,
       fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
       min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
-      clientName:noCharge?"":clientName||dest.clientName||""});
+      clientName:noCharge?"":clientName||dest.clientName||"",
+      stops:[],routeAltIdx:0});
     pilotRemember(dest,false);
     S._pilotDest=null;
     NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
@@ -23820,6 +24034,16 @@ async function pilotStart(){
 }
 async function pilotFinish(cancelled){
   var m=me(),p=pilotLoad();
+  /* 1.8.119: Cheguei com parada extra = parada feita, segue
+     para a proxima parada ou para o destino final */
+  if(!cancelled&&p&&pilotStops(p).length){
+    var done=p.stops.shift();pilotSave(p);
+    closeAllSheets();navVoiceReset();render();startLocationWatch();
+    var prox=pilotStops(p)[0];
+    toast("✅ Parada feita: "+done.name+" — seguindo para "+
+      (prox?prox.name:p.name)+".",5600);
+    pilotTripRecalc(false);return;
+  }
   /* 1.8.49/1.8.52: corrida cobrada concluida entra sozinha
      nos ganhos; o aviso so promete o que registrou */
   var gainRec=cancelled?null:pilotGainRecord(p);
@@ -23860,6 +24084,9 @@ function openPilotMore(){
       fmtBRL(p.chargeCents)+"</strong>"+
       (p.km?" • "+pilotKmTxt(p.km):"")+
       (p.roundTrip?" • ida e volta":"")+"</span>":"")+
+    (pilotStops(p).length?'<br><span class="small">📍 Paradas antes: '+
+      pilotStops(p).map(function(x,i){return (i+1)+". "+esc(x.name)}).join(" • ")+
+      "</span>":"")+
     '<br><span class="small">Sem pedido e sem taxa da plataforma — só neste celular.</span></p></div>';
   if(p.shareToken){
     var url=pilotShareUrl(p.shareToken);
@@ -23972,7 +24199,9 @@ function pilotNavHtml(){
         (p.km?pilotKmTxt(p.km):"—")+"</span>"+
       '<span class="time" id="nav-time">'+
         (p.min?pilotMinTxt(p.min):"calculando…")+"</span>"+
-      '<span class="prazo">'+(p.casa?"rumo de casa":p.chargeCents
+      '<span class="prazo">'+(pilotStops(p).length
+        ?"parada • depois "+esc(p.name)
+        :p.casa?"rumo de casa":p.chargeCents
         ?"cobrar "+fmtBRL(p.chargeCents):"particular")+"</span>"+
       "</div></div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
@@ -23999,7 +24228,9 @@ function pilotNavHtml(){
   var gpsWarn=courierGpsWarningText();
   if(gpsWarn)h+='<div class="cnav-alert warn" id="cnav-gps-alert">'+esc(gpsWarn)+"</div>";
   h+='<div class="cnav-action-row">'+
-     slideBtn("pilot-arrived","piloto","📍 Cheguei","cnav-slide",true)+
+     slideBtn("pilot-arrived","piloto",
+       pilotStops(p).length?"📍 Cheguei na parada":"📍 Cheguei",
+       "cnav-slide",true)+
      '<button type="button" class="cnav-more" data-action="pilot-more" '+
      'aria-label="Mais opções: compartilhar localização, emergência e cancelar trajeto">•••<br>Mais</button>'+
      "</div></div>";
@@ -24205,7 +24436,10 @@ function navAddPin(point,icon,label,cls){
 function navDrawPins(active,d,dest){
   if(!courierMap||!window.L)return;
   if(d.kind==="piloto"||d.kind==="socorro"){
-    var pkey=d.kind+":"+dest.point.lat+","+dest.point.lng;
+    var pp=d.kind==="piloto"?pilotLoad():null;
+    var stops=pp?pilotStops(pp):[];
+    var pkey=d.kind+":"+dest.point.lat+","+dest.point.lng+":"+
+      stops.map(function(x){return x.lat+","+x.lng}).join(">");
     if(pkey===NAVRT.pinKey)return;
     NAVRT.pinKey=pkey;
     navLayers=navLayers.filter(function(l){
@@ -24214,6 +24448,11 @@ function navDrawPins(active,d,dest){
       return false;
     });
     navAddPin(dest.point,dest.icon,dest.pinLabel,"dest");
+    stops.slice(1).forEach(function(x,i){
+      navAddPin({lat:Number(x.lat),lng:Number(x.lng)},"📍",
+        "Parada "+(i+2),"queue")});
+    if(pp&&stops.length)
+      navAddPin({lat:Number(pp.lat),lng:Number(pp.lng)},"🏁","Destino","queue");
     navBringRouteFront();
     return;
   }
@@ -24740,24 +24979,41 @@ async function fetchNavRoute(force){
   if(NAVRT.fetching)return;
   if(!force&&t-NAVRT.lastFetchAt<15000)return;
   if(force===1&&NAVRT.route&&t-NAVRT.lastFetchAt<4000)return;
+  /* 1.8.119: piloto com parada extra traca posicao -> paradas ->
+     destino final numa rota so */
+  var pilotTrip=d.kind==="piloto"?pilotLoad():null;
+  var wayPts=[pos];
+  if(pilotTrip){
+    pilotStops(pilotTrip).forEach(function(x){
+      wayPts.push({lat:Number(x.lat),lng:Number(x.lng)})});
+    wayPts.push({lat:Number(pilotTrip.lat),lng:Number(pilotTrip.lng)});
+  }else wayPts.push(point);
+  var fallbackLine=wayPts.map(function(x){return [x.lat,x.lng]});
   /* nunca sem linha: enquanto o OSRM nao responde, tracejada de
      reserva ja mostra a direcao; a linha pelas ruas troca por cima */
   if(!NAVRT.route&&!NAVRT.lineLayers)
-    navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
+    navDrawRouteLine(fallbackLine,true);
   NAVRT.fetching=true;NAVRT.lastFetchAt=t;
   var seq=++NAVRT.fetchSeq;
   var routeKey=navRouteKey(d,dest);
   var ctrl=(window.AbortController)?new AbortController():null;
   var timer=setTimeout(function(){if(ctrl)ctrl.abort()},4000);
   try{
-    var coords=pos.lng+","+pos.lat+";"+point.lng+","+point.lat;
+    var coords=wayPts.map(function(x){return x.lng+","+x.lat}).join(";");
     var r=await fetch("https://router.project-osrm.org/route/v1/driving/"+coords+
-      "?overview=full&geometries=geojson&steps=true&alternatives="+
-      (NAVRT.route?2:3), /* 1.8.58: recalculo pede 2 alternativas, responde mais rapido */
+      "?overview=full&geometries=geojson&steps=true"+
+      /* alternativas so existem entre 2 pontos; com parada extra
+         o OSRM devolve o caminho pelas paradas */
+      (wayPts.length===2?"&alternatives=3":""),
       ctrl?{signal:ctrl.signal}:undefined);
     if(!r.ok)throw new Error("osrm");
     var j=await r.json();
-    var route=bestOsrmRoute(j.routes);
+    var sorted=osrmRoutesSorted(j.routes);
+    NAVRT.altCount=sorted.length;
+    NAVRT.altIdx=sorted.length
+      ?(((pilotTrip&&pilotTrip.routeAltIdx)||0)%sorted.length):0;
+    var route=sorted[NAVRT.altIdx]||null;
+    if(d.kind==="piloto")pilotRouteBtnUpdate();
     var geo=route&&route.geometry&&route.geometry.coordinates;
     if(!geo||geo.length<2)throw new Error("sem geometria");
     if(seq!==NAVRT.fetchSeq||!navIsActive())return;
@@ -24771,12 +25027,15 @@ async function fetchNavRoute(force){
         {lat:line[i][0],lng:line[i][1]})||0)*1000);
     }
     var steps=[];
-    (route.legs||[]).forEach(function(leg){
+    var legs=route.legs||[];
+    legs.forEach(function(leg,li){
       (leg.steps||[]).forEach(function(s){
         var loc=s.maneuver&&s.maneuver.location;
         steps.push({type:s.maneuver?s.maneuver.type:"",
           modifier:s.maneuver?s.maneuver.modifier:"",
           name:s.name||"",along:null,
+          finalArrive:!!(s.maneuver&&s.maneuver.type==="arrive"&&
+            li===legs.length-1),
           point:loc?{lat:loc[1],lng:loc[0]}:null});
       });
     });
@@ -24785,7 +25044,7 @@ async function fetchNavRoute(force){
     NAVRT.routeKey=routeKey;NAVRT.fallback=false;NAVRT.offCount=0;
     NAVRT.routeOrigin={lat:pos.lat,lng:pos.lng};
     steps.forEach(function(s){
-      if(s.type==="arrive"){s.along=cum[cum.length-1];return}
+      if(s.finalArrive){s.along=cum[cum.length-1];return}
       if(!s.point)return;
       var p=navProject(s.point);
       if(p)s.along=p.along;
@@ -24813,7 +25072,7 @@ async function fetchNavRoute(force){
     }
     NAVRT.route=null;NAVRT.routeKey=routeKey;NAVRT.fallback=true;
     NAVRT.routeOrigin={lat:pos.lat,lng:pos.lng};
-    navDrawRouteLine([[pos.lat,pos.lng],[point.lat,point.lng]],true);
+    navDrawRouteLine(fallbackLine,true);
     navDrawFutureLeg(d,dest);
     navShowStatus("Não consegui traçar a rota pelas ruas agora — a linha "+
       "tracejada é só uma aproximação. Tentando de novo…","warn");
@@ -29891,6 +30150,9 @@ async function confirmPinMap(){
       if(volta==="confirm")openPilotConfirm(novaCasa);
       else if(volta==="profile")openPilotProfile();
       else openPilotSheet();
+    }else if(S._pilotEditMode){
+      pilotApplyEditDest({name:foundAddress||"Local marcado no mapa",
+        addr:addrTxt,lat:point.lat,lng:point.lng});
     }else{
       openPilotConfirm({name:foundAddress||"Local marcado no mapa",
         addr:addrTxt,lat:point.lat,lng:point.lng});
@@ -30400,13 +30662,29 @@ async function doActionInner(action,el){
         if(pq)pq.value=el.getAttribute("data-q")||"";
         await pilotSearch();
         break}
+      case "pilot-route-cycle": pilotCycleRoute();break;
+      case "pilot-change-dest": openPilotEditDest("mudar");break;
+      case "pilot-add-dest": openPilotEditDest("adicionar");break;
+      case "pilot-edit-close":
+        S._pilotEditMode=null;closeSheet();break;
+      case "pilot-stop-del": {
+        var psd=pilotLoad();
+        if(psd&&Array.isArray(psd.stops)){
+          psd.stops.splice(Number(el.getAttribute("data-idx")),1);
+          pilotSave(psd);navVoiceReset();render();
+          openPilotEditDest(S._pilotEditMode||"adicionar");
+          pilotTripRecalc(false);
+        }
+        break}
       case "pilot-pick": {
         var pr=(S._pilotResults||[])[Number(el.getAttribute("data-idx"))];
-        if(pr)openPilotConfirm(pr);
+        if(pr&&S._pilotEditMode)pilotApplyEditDest(pr);
+        else if(pr)openPilotConfirm(pr);
         break}
       case "pilot-place": {
         var pp=pilotPlaces()[Number(el.getAttribute("data-idx"))];
-        if(pp)openPilotConfirm(pp);
+        if(pp&&S._pilotEditMode)pilotApplyEditDest(pp);
+        else if(pp)openPilotConfirm(pp);
         break}
       case "pilot-fav": {
         var pf=pilotPlaces()[Number(el.getAttribute("data-idx"))];
@@ -30518,7 +30796,9 @@ async function doActionInner(action,el){
         break}
       case "pilot-client": {
         var pc=pilotClients()[Number(el.getAttribute("data-idx"))];
-        if(pc)openPilotConfirm(Object.assign({},pc,{clientName:pc.name}));
+        if(pc&&S._pilotEditMode)
+          pilotApplyEditDest(Object.assign({},pc,{clientName:pc.name}));
+        else if(pc)openPilotConfirm(Object.assign({},pc,{clientName:pc.name}));
         break}
       case "pilot-client-del": {
         var list=pilotClients();
