@@ -3,9 +3,25 @@
   "appName": "Vapt-vupt",
   "webDir": "www",
   "backgroundColor": "#FFF9F0",
-  "android": { "allowMixedContent": false },
+  "android": {
+    "allowMixedContent": false
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 300, "backgroundColor": "#FFF9F0", "showSpinner": false, "androidSplashResourceName": "splash", "splashFullScreen": true, "splashImmersive": true },
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#FFF9F0",
+      "showSpinner": false,
+      "androidSplashResourceName": "splash",
+      "splashFullScreen": true,
+      "splashImmersive": true,
+      "launchAutoHide": true
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
   }
 }

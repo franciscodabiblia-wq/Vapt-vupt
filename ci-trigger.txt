@@ -1,1 +1,1 @@
-build 1.8.83 trigger 2026-12-17 - leva 3 final
+build 1.8.107 trigger 2026-12-17 - pacote video

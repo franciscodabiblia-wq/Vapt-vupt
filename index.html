@@ -279,7 +279,7 @@ td.r,th.r{text-align:right}
      destino salvo fica na logo ate a tela dele estar desenhada:
      a apresentacao estatica nunca aparece no caminho. */
 }
-#splash.play{animation:splashOut .28s ease 1.18s forwards}
+#splash.play{animation:splashOut .24s ease .72s forwards}
 html.vv-boot-saved #splash{animation:none}
 html.vv-boot-saved body{background:#FFF9F0}
 html.vv-boot-saved[data-theme="dark"] body{background:#171310}
@@ -674,7 +674,7 @@ label.btn{cursor:pointer}
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   margin:0 -16px;padding:2px 16px 14px}
 .carousel::-webkit-scrollbar{display:none;width:0;height:0}
-.car-card{flex:0 0 158px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
+.car-card{flex:0 0 166px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
   border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;
   box-shadow:0 2px 10px rgba(28,23,18,.05);transition:border-color .12s ease}
 .car-main{border:0;background:none;padding:0;text-align:left;font:inherit;width:100%}
@@ -692,9 +692,167 @@ label.btn{cursor:pointer}
 .car-store{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .car-price{display:block;color:var(--green);font-weight:900;font-size:17px;margin-top:5px}
+.fav-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card,#fff);color:var(--muted);display:flex;align-items:center;justify-content:center;
+  padding:0;align-self:flex-start}
+.fav-btn .app-ic{width:21px;height:21px}
+.fav-btn.on{color:var(--red);border-color:var(--red);background:#FFE7E4}
+.fav-btn.on .app-ic path{fill:currentColor}
+.fav-btn:active{transform:scale(.92)}
+.car-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.car-actions .add-btn{flex:1 1 100%;min-width:0;width:auto;padding:6px 2px;font-size:12px}
+.car-actions .qty{flex:1 1 100%;min-width:0;width:auto;justify-content:space-between}
+.car-actions .qty button{width:28px;height:28px;font-size:17px}
+.car-actions .qty .q-n{min-width:18px;font-size:14px}
+.car-actions .chip{flex:1 1 100%;min-width:0;justify-content:center;white-space:nowrap;font-size:11px;padding:5px 2px;
+  overflow:hidden;text-overflow:ellipsis}
+.car-actions .fav-btn,.car-actions .share-mini-btn{width:28px;height:28px;align-self:center}
+.car-actions .share-mini-btn{margin-left:auto}
+.car-actions .fav-btn .app-ic{width:15px;height:15px}
+.car-actions .share-mini-btn .app-ic{width:14px;height:14px}
+/* Loja: coracao/compartilhar em coluna propria ao lado do card,
+   pequenos, sem cobrir nome, meta nem a setinha. */
+.store-card-wrap{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
+.store-card-wrap .store-card{flex:1;min-width:0;width:auto;margin-bottom:0}
+.store-card-actions{flex:none;display:flex;flex-direction:column;gap:5px;
+  justify-content:center}
+.store-card-actions .fav-btn,.store-card-actions .share-mini-btn{
+  width:30px;height:30px;align-self:center}
+.store-card-actions .fav-btn .app-ic{width:16px;height:16px}
+.store-card-actions .share-mini-btn .app-ic{width:15px;height:15px}
+/* Linhas de produto (pesquisa/favoritos/cardapio): botoes menores
+   para nao espremer nome e preco. */
+.prod-row .fav-btn,.prod-row .share-mini-btn{width:30px;height:30px;align-self:center}
+.prod-row .fav-btn .app-ic{width:16px;height:16px}
+.prod-row .share-mini-btn .app-ic{width:15px;height:15px}
+.fav-head-heart{margin-left:auto}
+.like-chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);
+  background:var(--card,#fff);color:var(--muted);border-radius:999px;padding:3px 9px;
+  font-size:12.5px;font-weight:900;min-height:30px}
+.like-chip.on{color:var(--green,#1B7A43);border-color:var(--green,#1B7A43);background:#E7F6EC}
+button.like-chip:active{transform:scale(.94)}
+.like-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.share-mini-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card,#fff);color:var(--muted);display:flex;align-items:center;justify-content:center;
+  padding:0;align-self:flex-start}
+.share-mini-btn .app-ic{width:17px;height:17px}
+.share-mini-btn:active{transform:scale(.92)}
+/* 1.8.94: sem botao absoluto sobre foto/texto (ver car-actions e
+   store-card-actions acima). */
+.cust-nav button{font-size:10.5px}
+.cust-nav .cn-center{flex:0 0 62px}
+.cust-nav .cn-side{flex:1 1 0;min-width:0;display:flex;align-items:flex-end}
+.cust-nav .cn-side button{flex:1 1 0;min-width:0;font-size:9.5px;
+  letter-spacing:-.02em;white-space:nowrap;padding-left:0;padding-right:0}
+.cust-nav .cn-side:last-child button:nth-child(2){flex:1.22 1 0}
+.cust-nav .cn-side:last-child button:nth-child(3){flex:.78 1 0}
+/* 1.8.95 (audios do dono): 4 botoezinhos numa linha so, abaixo da
+   descricao/preco/Eu quero, discretos e sem cobrir o lanche:
+   coracao, que delicia, joinha, WhatsApp. */
+.react-row{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.react-row .fav-btn,.react-row .share-mini-btn{width:28px;height:28px;align-self:center}
+.react-row .fav-btn .app-ic{width:15px;height:15px}
+.react-row .share-mini-btn{color:#1B7A43;border-color:#BFE3CC;background:#E7F6EC}
+.react-row .share-mini-btn .app-ic{width:15px;height:15px}
+.react-row>*{flex:none}
+.react-row .like-chip{min-height:28px;padding:2px 8px;font-size:12px;gap:3px;white-space:nowrap}
+.car-actions .react-row{gap:3px}
+.car-actions .react-row .fav-btn,.car-actions .react-row .share-mini-btn{width:25px;height:25px}
+.car-actions .react-row .like-chip{padding:2px 6px;font-size:11.5px;min-height:26px}
+body main.cust-main .car-card{flex-basis:152px}
+body main.cust-main .car-img,body main.cust-main .car-img-ph{height:86px}
+.react-row .like-chip.delight.on{color:#9A5B00;border-color:#E8A33D;background:#FFF3D6}
+.car-actions .react-row{flex:1 1 100%;justify-content:space-between;margin-top:2px}
+.prod-row{flex-wrap:wrap}
+.prod-row .react-row{flex:1 1 100%}
+.store-card-wrap{flex-direction:column;gap:5px}
+.store-card-wrap .react-row{padding:0 4px}
+.pedidos-actions .react-row{margin-top:6px}
+.celebra{position:relative;text-align:center;overflow:hidden;padding:6px 2px 2px}
+.celebra .cel-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font-weight:900}
+.celebra .cel-brand img{height:34px;width:auto;object-fit:contain;display:block}
+.celebra .cel-img{width:100%;height:210px;object-fit:cover;border-radius:18px;display:block;background:var(--soft)}
+.celebra .cel-ph{width:100%;height:170px;border-radius:18px;background:linear-gradient(140deg,#FFCC00,#FC0D1A);
+  display:flex;align-items:center;justify-content:center;font-size:84px}
+.celebra .cel-nums{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.celebra .cel-num{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:8px 18px;min-width:104px}
+.celebra .cel-num b{display:block;font-size:26px;line-height:1.1}
+.celebra .cel-num span{font-size:12px;font-weight:800;color:var(--muted)}
+.celebra .cel-float{position:absolute;bottom:64px;font-size:26px;pointer-events:none;opacity:0;
+  animation:celUp 2.8s ease-in infinite}
+@keyframes celUp{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}
+  100%{transform:translateY(-300px) scale(1.15) rotate(12deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.celebra .cel-float{display:none}}
 .prod-row.destaque{border-color:var(--amber);
   box-shadow:0 0 0 3px #FFF3CC,0 6px 18px rgba(255,204,0,.35)}
 button.prod-row{width:100%;text-align:left;font:inherit}
+/* 1.8.96 (escolha do dono): status do dia da loja (24h), seguir
+   loja com avisos, foto do cliente com o lanche (moderacao Adm)
+   e ranking honesto dos mais que delicia da semana. */
+/* 1.8.105: circulos menores e iguais, tipo WhatsApp, em rolamento
+   (6, 8 lojas...). Anel colorido = nao visto; anel cinza = ja visto.
+   O defeito do oval gigante: .ring era span inline e largura/altura
+   eram ignoradas, a foto esticava a altura do botao. */
+.vv96-status-head{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+.vv96-status-head h2{margin:0;font-size:16px}
+.vv96-status-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vv96-status-row::-webkit-scrollbar{display:none}
+.vv96-status{flex:none;width:62px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.vv96-status .ring{display:block;width:56px;height:56px;margin:0 auto;border-radius:50%;padding:2.5px;background:linear-gradient(140deg,#FFCC00,#FC0D1A);box-sizing:border-box;position:relative}
+.vv96-status.seen .ring{background:var(--line)}
+.vv96-status .ring img,.vv96-status .ring .ph{display:flex;width:100%;height:100%;border-radius:50%;object-fit:cover;align-items:center;justify-content:center;background:var(--soft);font-weight:900;border:2px solid var(--card,#fff);box-sizing:border-box}
+.vv96-status .ring .vbadge{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--red,#FC0D1A);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--card,#fff)}
+.vv96-status .nm{display:block;font-size:11px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vv96-status .tm{display:block;font-size:10px;color:var(--muted);font-weight:700}
+/* visualizador de status estilo WhatsApp: barrinhas, foto/video
+   grande, reacoes embaixo */
+.vvst-view{margin:-6px -4px 0}
+.vvst-bars{display:flex;gap:4px;margin:2px 0 10px}
+.vvst-bar{flex:1;height:3.5px;border-radius:99px;background:var(--line);overflow:hidden}
+.vvst-bar i{display:block;height:100%;width:0;background:var(--red,#FC0D1A);border-radius:99px}
+.vvst-bar.done i{width:100%}
+.vvst-stage{position:relative;border-radius:18px;overflow:hidden;background:#14100C;min-height:300px;display:flex;align-items:center;justify-content:center}
+.vvst-stage img.vvst-media,.vvst-stage video.vvst-media{width:100%;max-height:52vh;object-fit:cover;display:block;background:#14100C}
+.vvst-nav{position:absolute;top:0;bottom:0;width:34%;background:none;border:0;cursor:pointer;padding:0}
+.vvst-nav.prev{left:0}.vvst-nav.next{right:0}
+.vvst-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+/* 1.8.106: segurar o dedo no status pausa (foto e video) para
+   olhar/ler; soltar continua de onde parou, igual WhatsApp */
+.vvst-stage,.vvst-stage *{touch-action:none;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+.vvst-stage img,.vvst-stage video{-webkit-user-drag:none;pointer-events:none}
+.vvst-paused{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.72);color:#fff;font-weight:850;font-size:13px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.vvst-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.vvst-head .grow{min-width:0}
+.vvst-react{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.vvst-react button{border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;min-height:40px}
+.vvst-react button.on{border-color:var(--red,#FC0D1A);background:#FFE7E4}
+.vvst-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.vvst-item{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.vvst-item img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--soft)}
+.vvst-item .grow{min-width:0}
+.store-open-big{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:16px;padding:13px 14px;margin-bottom:10px;border:2px solid}
+.store-open-big.aberta{background:#E6F5ED;border-color:#1B7A43;color:#0E5C36}
+.store-open-big.fechada{background:#FFE7E4;border-color:var(--red,#FC0D1A);color:#AB0001}
+html[data-theme="dark"] .store-open-big.aberta{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .store-open-big.fechada{background:#3D1712;color:#FFB4A3}
+.store-open-big .dot{flex:none;width:14px;height:14px;border-radius:50%}
+.store-open-big.aberta .dot{background:#1B7A43}
+.store-open-big.fechada .dot{background:var(--red,#FC0D1A)}
+.vv96-status-img{width:100%;max-height:340px;object-fit:cover;border-radius:18px;display:block;background:var(--soft)}
+.vv96-follow{flex:none;border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;min-height:32px}
+.vv96-follow.on{background:#E7F6EC;border-color:#BFE3CC;color:#1B7A43}
+.vv96-rank-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.vv96-rank-n{flex:none;width:30px;height:30px;border-radius:50%;background:#FFF3D6;border:1.5px solid #E8A33D;color:#9A5B00;font-weight:950;display:flex;align-items:center;justify-content:center}
+.vv96-rank-row img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.vv96-photos{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.vv96-photos::-webkit-scrollbar{display:none}
+.vv96-photo{flex:none;width:104px;margin:0}
+.vv96-photo img{width:104px;height:104px;object-fit:cover;border-radius:14px;display:block;background:var(--soft)}
+.vv96-photo figcaption{font-size:11px;font-weight:750;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vv96-mod-img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;background:var(--soft)}
+.vv96-banner{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.vv96-banner .main{flex:1;text-align:left}
+
 /* ===== acerto loja -> plataforma -> entregador ===== */
 .acerto-hero{background:var(--red);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;
   box-shadow:0 8px 22px rgba(252,13,26,.28)}
@@ -1470,6 +1628,43 @@ main.home-main{padding:0;overflow-y:auto;display:flex;flex-direction:column;back
 .home-dots{position:absolute;z-index:1;right:16px;top:14px;display:flex;gap:6px}
 .home-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
 .home-dots i.on{background:#FFCC00;width:18px;border-radius:99px}
+/* 1.8.101: banner do lanche mais 😋👍 dentro do carrossel da
+   apresentacao (pedido do dono): gira junto e aparece de vez em
+   quando; tocar abre o lanche na loja. So com voto real. */
+.home-photos>.home-promo{position:absolute;inset:0;width:100%;border:0;
+  padding:0;margin:0;background:#2A1408;color:#fff;text-align:left;
+  font:inherit;cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .9s ease,transform 6s ease}
+.home-photos>.home-promo.on{opacity:1;transform:scale(1.04);
+  pointer-events:auto;z-index:1}
+.home-promo img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block}
+.home-promo .hp-ph{position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:84px;
+  background:linear-gradient(140deg,#7A1E05,#2A1408)}
+.home-promo:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(28,23,18,.05),
+  rgba(28,23,18,0) 38%,rgba(28,23,18,.55) 72%,rgba(28,23,18,.95) 100%)}
+.home-promo-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:0 20px 30px;display:block}
+.home-promo .hp-badge{display:inline-block;background:#FFCC00;color:#9E0B02;
+  font-size:12px;font-weight:900;letter-spacing:.02em;border-radius:99px;
+  padding:4px 10px;margin-bottom:7px}
+.home-promo .hp-name{display:block;font-size:26px;font-weight:900;
+  line-height:1.08;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.home-promo .hp-meta{display:block;font-size:13.5px;font-weight:750;
+  color:#F2EDE6;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.home-promo .hp-counts{display:flex;gap:7px;align-items:center;margin-top:9px}
+.home-promo .hp-chip{background:rgba(20,16,12,.72);border:1px solid
+  rgba(255,255,255,.35);border-radius:99px;padding:4px 11px;
+  font-size:14px;font-weight:900;color:#fff}
+.home-promo .hp-cta{margin-left:auto;background:#FFCC00;color:#9E0B02;
+  border-radius:99px;padding:7px 14px;font-size:14.5px;font-weight:900;
+  box-shadow:0 6px 18px rgba(255,204,0,.4)}
+.home-hero-txt{transition:opacity .5s ease}
+.home-hero.promo-on .home-hero-txt{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.home-photos>.home-promo{transition:none}}
 @media(min-width:640px){.home-hero h1{font-size:38px}.home-hero p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.home-photos>div{transition:none}}
 .home-sheet{position:relative;z-index:2;flex:none;background:var(--card);
@@ -1614,7 +1809,8 @@ a.home-search{text-decoration:none}
 .cust-fee-banner .btn{flex:none}
 html[data-theme="dark"] .cust-fee-banner{background:#12301F;color:#8FE3B4;border-color:#1E5C3A}
 /* 1.7.5 pagina da loja estilo 99: entrega numa linha so, comida em evidencia */
-.cust-fee-line{margin:2px 0 10px;font-size:13.5px;color:var(--muted)}
+.cust-fee-line{margin:2px 0 10px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cust-fee-line>span{min-width:0}
 .cust-fee-line .fee-line-btn{display:flex;align-items:center;gap:6px;width:100%;background:none;
   border:0;padding:4px 0;font:inherit;color:inherit;text-align:left;min-height:32px}
 .cust-fee-line .fee-line-btn strong{color:var(--green);font-size:14.5px;font-weight:900}
@@ -2184,6 +2380,7 @@ main.courier-map-main{isolation:isolate}
 .adm-sheet{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   width:calc(100% - 20px);max-width:580px;z-index:1110;background:var(--card);
+  max-height:calc(100dvh - 110px);overflow-y:auto;-webkit-overflow-scrolling:touch;
   border:1px solid var(--line);border-radius:24px;padding:14px 14px 12px;
   box-shadow:0 18px 44px rgba(10,8,5,.35);animation:screenIn .18s ease}
 @media(min-width:900px){.adm-sheet{max-width:740px}}
@@ -2201,6 +2398,10 @@ main.courier-map-main{isolation:isolate}
 .adm-grid button .app-ic{width:25px;height:25px}
 .adm-grid button.on{background:#1C1712;color:#FFCC00;border-color:#1C1712}
 .adm-grid button:active{transform:scale(.96)}
+.adm-sheet-foot{margin-top:12px}
+.adm-sheet-foot strong{display:block;margin-bottom:8px}
+.adm-foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-foot-grid .pass-btn{width:100%;min-height:44px;white-space:normal;line-height:1.15}
 .adm-grid .cn-badge{position:absolute;top:7px;right:7px;background:var(--red);color:#fff;
   font-size:11px;font-weight:900;border-radius:999px;min-width:19px;height:19px;line-height:19px;padding:0 5px}
 .cust-nav{padding:6px 4px 7px;border-radius:24px}
@@ -2209,6 +2410,23 @@ main.courier-map-main{isolation:isolate}
 .cust-nav .cn-center{flex:0 0 68px}
 .cust-nav .cn-box{width:54px;height:54px;margin-top:-26px;border-width:3.5px}
 .cust-nav .cn-box .app-ic{width:26px;height:26px}
+/* 1.8.99 (print do dono): Favoritos/Encomenda/Conta estavam grudados
+   e a fileira da loja ficava atras da bolinha Pedir. Menu um pouco
+   mais largo, centro menor, rotulos com respiro e fim da rolagem
+   com folga de verdade acima da bolinha. */
+.cust-nav{width:calc(100% - 12px);padding:6px 3px 7px;gap:2px}
+.cust-nav .cn-side{gap:2px}
+.cust-nav .cn-side button{font-size:9px;letter-spacing:-.03em;
+  padding-left:1px;padding-right:1px}
+.cust-nav .cn-side button>span{max-width:100%;white-space:nowrap}
+.cust-nav .cn-side:last-child button:nth-child(1){flex:1.08 1 0}
+.cust-nav .cn-side:last-child button:nth-child(2){flex:1.28 1 0}
+.cust-nav .cn-side:last-child button:nth-child(3){flex:.72 1 0}
+.cust-nav .cn-center{flex:0 0 60px}
+.cust-nav .cn-box{width:52px;height:52px;margin-top:-24px}
+main.cust-main{padding-bottom:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  scroll-padding-bottom:136px}
+main.cust-main.with-cart-bar{padding-bottom:calc(212px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body .cart-bar{bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cart-bar .btn.big{min-height:50px;font-size:15px}
 /* ===== cliente 1.4.1: foto do perfil na pagina da casa =====
@@ -2398,6 +2616,7 @@ html[data-theme="dark"] .linha-row.pendente{background:#2E2708}
 .offline-strip button{flex:none;background:#fff;color:#AB0001;border:0;border-radius:999px;
   font-weight:900;padding:7px 12px;min-height:36px}
 details.order-detail{margin:8px 0;border:1px dashed var(--line);border-radius:12px;padding:8px 11px}
+details.order-detail:not([open])>form{display:none}
 details.order-detail>summary{cursor:pointer;font-weight:850;color:var(--muted);min-height:32px;
   display:flex;align-items:center}
 .prep-quick{display:flex;gap:5px;flex-wrap:nowrap;margin:6px 0 2px}
@@ -2418,9 +2637,13 @@ details.order-detail>summary{cursor:pointer;font-weight:850;color:var(--muted);m
 .draft-note .grow{min-width:0}
 .map-call-footer{position:sticky;bottom:0;background:var(--bg);padding:10px 0 2px;
   border-top:1.5px solid var(--line);margin-top:10px}
-.pedidos-row{display:flex;gap:8px;align-items:stretch;margin-bottom:11px}
-.pedidos-row .list-item{margin-bottom:0;flex:1;min-width:0}
-.pedidos-row .reorder-btn{flex:none;align-self:center}
+.pedidos-row{margin-bottom:11px}
+.pedidos-row .list-item{margin-bottom:6px;width:100%}
+.pedidos-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pedidos-actions .reorder-btn{flex:none}
+.pedidos-actions .like-row{flex:1 1 190px;margin-top:0;min-width:0}
+.pedidos-actions .like-row .small{min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
 /* linha discreta (senha/sair do Adm, sair da conta) */
 .linha-discreta{display:flex;gap:8px;align-items:center;margin:14px 2px 4px}
 .linha-discreta .grow{min-width:0;font-size:13px;color:var(--muted);font-weight:700;
@@ -2880,7 +3103,7 @@ body.tela-seguinte .pix-steps-t{font-size:16.5px}
   var t0=performance.now(),gone=false;
   var reduced=false;
   try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  var MIN=saved?0:(reduced?450:1150),MAX=saved?2500:1500;
+  var MIN=saved?0:(reduced?250:720),MAX=saved?1200:950;
   function hideNow(){
     if(gone)return;gone=true;
     document.documentElement.classList.add("vv-boot-ready");
@@ -2937,7 +3160,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.90";
+var APP_VERSION="1.8.107";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -3865,12 +4088,18 @@ function haversineKm(a,b){if(!a||!b||a.lat==null||b.lat==null)return null;
 function scrollMainTop(){var mn=document.querySelector("main");if(mn)mn.scrollTop=0}
 var deferredInstall=null,splashHidden=false;
 function isStandaloneApp(){
+  if(typeof vvNative==="function"&&vvNative())return true;
   try{
     if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return true;
   }catch(e){}
   return !!(window.navigator&&window.navigator.standalone);
 }
 function installButtonHtml(){
+  /* 1.8.107: dentro do APK nao oferecer instalar a versao web —
+     era o que criava o segundo icone. Se ja houver dois, orientar
+     remover so o atalho do navegador, mantendo o app instalado. */
+  if(typeof vvNative==="function"&&vvNative())
+    return '<p class="hint center">Você já está no app instalado. Se houver dois ícones do Vapt-vupt, segure o atalho do navegador e toque em <strong>Remover</strong>; mantenha este app.</p>';
   if(isStandaloneApp())return "";
   return '<button class="btn amber btn-block mt" data-action="install-app">'+appIcon("instalar")+'Instalar o app neste aparelho</button>'+
     '<p class="hint center">Instale para abrir o Vapt-vupt direto da tela inicial, em tela cheia.</p>';
@@ -3882,7 +4111,9 @@ function hideSplash(){
   if(sp){sp.classList.add("hide");setTimeout(function(){sp.style.display="none"},320)}
 }
 window.addEventListener("beforeinstallprompt",function(e){
-  e.preventDefault();deferredInstall=e;
+  e.preventDefault();
+  if(typeof vvNative==="function"&&vvNative())return;
+  deferredInstall=e;
   if(!isTyping()&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="entrada"||
      (S.screen==="app"&&S.tab==="perfil")))render();
 });
@@ -3914,6 +4145,10 @@ function toast(msg,ms){var r=$("#toast-root");r.innerHTML='<div class="toast">'+
 function lsGet(k,fb){try{var v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return fb}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+/* 1.8.97: teste da celebracao armado numa abertura anterior.
+   So vale se ja estava armado quando o app abriu — armar agora
+   nao dispara na mesma sessao, so na proxima abertura. */
+var VV_CELEBRA_TEST_AT_BOOT=!!lsGet("vv_celebra_test",null);
 /* tema claro/escuro: preferência salva no aparelho (vv_theme); na
    primeira vez segue o tema do celular (script no <head>). Trocar
    não redesenha a tela: só muda data-theme e a camada de tiles. */
@@ -4120,9 +4355,10 @@ var DEFAULT_SETTINGS={
 };
 var S={
   mode:"boot",            /* boot | setup | local | cloud */
-  connected:false, connError:"",
+  connected:false, connError:"", cloudEverConnected:false, cloudBootAt:Date.now(), cloudDisconnectedAt:0,
   profiles:[], deliveries:[], customers:[], appCustomers:[], withdrawals:[], support:[], recoveryRequests:[],
-  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[],
+  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[], productLikes:[], storeLikes:[], productDelights:[], storeDelights:[],
+  storeStatus:[], storeFollows:[], customerPhotos:[], statusReactions:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
   custView:"lojas",        /* lojas | pesquisa | pedidos | perfil | loja | checkout | acompanhar | encomenda | encomenda-acompanhar */
   custStoreId:null, custOrderId:null, custDeliveryId:null,
@@ -5940,7 +6176,7 @@ var auth=null,db=null; /* atalhos de DB.auth/DB.fs */
 var DB={fs:null,auth:null,unsubs:[],sigs:{},sources:{},docSources:{},
         identity:null,scopeKey:"",scopePromise:null,authReady:false,
         legacyAt:{},directorySyncAt:{},claiming:{}};
-var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers","occurrences","streetAlerts"];
+var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers","occurrences","streetAlerts","productLikes","storeLikes","productDelights","storeDelights","storeStatus","storeFollows","customerPhotos","statusReactions"];
 var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   localDoc:88,courierFull:90,courierDirectory:72,legacyCourierDirectory:66,
   public:62,legacyPublic:54,board:52,legacyBoard:46,payment:64,
@@ -5948,7 +6184,8 @@ var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   ownSupport:90,ownSettlements:90,storeSettlements:90,courierSettlements:90,
   storeWithdrawals:90,courierWithdrawals:90,storeCustomers:90,
   rescueCall:88,rescueHelper:89,rescueFrom:89,rescueStore:88,
-  courierPresence:70,rescueFromDelivery:90};
+  courierPresence:70,rescueFromDelivery:90,publicLikes:60,
+  publicStatus:60,ownFollows:90,storeFollowers:90,publicPhotos:60,ownPhotos:90};
 function localDb(){return lsGet("vv_local_db",null)}
 function saveLocalDb(db){lsSet("vv_local_db",db)}
 function seedLocalDb(){
@@ -5981,8 +6218,9 @@ function applyLocal(db){
   S.withdrawals=db.withdrawals||[];S.support=db.support||[];
   S.products=db.products||[];S.orders=db.orders||[];S.settlements=db.settlements||[];
   S.notices=db.notices||[];S.accessStats=db.accessStats||[];S.recoveryRequests=db.recoveryRequests||[];
-  S.rescueBoards=db.rescueBoard||[];S.pilotUsers=db.pilotUsers||[];
+  S.rescueBoards=db.rescueBoard||[];S.pilotUsers=db.pilotUsers||[];S.productLikes=db.productLikes||[];S.storeLikes=db.storeLikes||[];S.productDelights=db.productDelights||[];S.storeDelights=db.storeDelights||[];
   S.occurrences=db.occurrences||[];S.streetAlerts=db.streetAlerts||[];
+  S.storeStatus=db.storeStatus||[];S.storeFollows=db.storeFollows||[];S.customerPhotos=db.customerPhotos||[];S.statusReactions=db.statusReactions||[];
   S.settings=Object.assign({},DEFAULT_SETTINGS,db.settings||{});S.admin=db.admin||null;
   S.loading=false;onDataChanged();
 }
@@ -6554,7 +6792,7 @@ function clearScopeSources(){
   DB.sources={};DB.docSources={};DB.sigs={};
   if(!(S.adminAuthed&&S.authRole==="admin"))S.admin=null;
   COLLECTIONS.forEach(function(coll){S[coll]=[]});
-  S.rescueBoards=[];
+  S.rescueBoards=[];S.productLikes=[];S.storeLikes=[];S.productDelights=[];S.storeDelights=[];
   injectLocalProfileSummary();
 }
 function scopeDefinitions(identity){
@@ -6569,12 +6807,23 @@ function scopeDefinitions(identity){
   /* publico: lojas + cardapios (sem hash, sem Pix no resumo) */
   q("profiles","public",fs.collection("publicProfiles").where("role","==","store"),true);
   q("products","publicProducts",fs.collection("products"),true);
+  q("productLikes","publicLikes",fs.collection("productLikes"));
+  q("storeLikes","publicLikes",fs.collection("storeLikes"));
+  q("productDelights","publicLikes",fs.collection("productDelights"));
+  q("storeDelights","publicLikes",fs.collection("storeDelights"));
+  /* 1.8.96: status do dia (24h) e fotos aprovadas de clientes */
+  q("storeStatus","publicStatus",fs.collection("storeStatus"));
+  q("statusReactions","publicStatus",fs.collection("statusReactions"));
+  q("customerPhotos","publicPhotos",
+    fs.collection("customerPhotos").where("status","==","aprovada"));
   /* cliente convidado (anonimo ou qualquer conta usando a area do
      cliente): so os proprios pedidos/encomendas/cadastro */
   if(uid){
     q("orders","customerFull",fs.collection("orders").where("customerUid","==",uid));
     q("deliveries","customerFull",fs.collection("deliveries").where("customerUid","==",uid));
     q("appCustomers","ownFull",fs.collection("appCustomers").where("authUid","==",uid));
+    q("storeFollows","ownFollows",fs.collection("storeFollows").where("customerUid","==",uid));
+    q("customerPhotos","ownPhotos",fs.collection("customerPhotos").where("customerUid","==",uid));
   }
   myOrderIds().slice(0,30).forEach(function(id){doc("orders","localDoc",id)});
   myEncomendaIds().slice(0,30).forEach(function(id){doc("deliveries","localDoc",id)});
@@ -6592,6 +6841,7 @@ function scopeDefinitions(identity){
       q("customers","storeCustomers",fs.collection("customers").where("storeId","==",pid));
       q("settlements","storeSettlements",fs.collection("settlements").where("storeId","==",pid));
       q("rescueBoard","rescueStore",fs.collection("rescueBoard").where("storeId","==",pid));
+      q("storeFollows","storeFollowers",fs.collection("storeFollows").where("storeId","==",pid));
     }else if(identity.role==="courier"){
       q("deliveries","board",fs.collection("deliveryBoard").where("callCourierId","==",pid));
       q("deliveries","courierFull",fs.collection("deliveries").where("courierId","==",pid));
@@ -6618,6 +6868,9 @@ function scopeDefinitions(identity){
      !(identity&&identity.kind==="profile"&&identity.role==="courier"))
     q("streetAlerts","streetAlerts",fs.collection("streetAlerts"));
   if(identity&&identity.kind==="admin"&&S.adminAuthed){
+    /* 1.8.104: presenca do entregador (sinal/posicao mais frescos
+       que o perfil) para a motinha nao sumir do mapa do Adm */
+    q("profiles","courierPresence",fs.collection("courierPresence"));
     COLLECTIONS.forEach(function(coll){
       var query=fs.collection(coll);
       if(coll==="deliveries"||coll==="orders")
@@ -6664,7 +6917,7 @@ function restartScope(identity){
     "storeWithdrawals","adminFull"];
   function errHandler(def){
     return function(e){
-      if(def.essential){S.connected=false;S.connError=cloudErrorMessage(e)}
+      if(def.essential){markCloudDisconnected(e)}
       else if(IMPORTANT_SOURCES.indexOf(def.source)>=0)
         S.scopeError=(e&&e.code)||"erro";
       render();
@@ -6673,7 +6926,7 @@ function restartScope(identity){
   defs.forEach(function(def){
     var first=true;
     function onSnap(snap){
-      S.connected=true;
+      markCloudConnected();
       if(def.coll==="deliveries"&&
          ["courierFull","storeFull","adminFull"].indexOf(def.source)>=0)
         S.deliveriesLoaded=true;
@@ -7045,6 +7298,36 @@ async function nextOrderNumber(){
 function cloudErrorMessage(e){
   return "Não consegui ligar agora. Confira a sua internet e tente de novo em instantes.";
 }
+/* 1.8.107: abertura/oscilacao curta nao e "sem internet" nem
+   "nenhuma loja". So afirmar depois de desconexao sustentada ou
+   quando o proprio aparelho diz que esta offline. */
+function cloudStillLoading(){
+  return S.mode!=="local"&&(S.loading||!S.connected||!!S.connError);
+}
+function connErrorVisible(){
+  if(!S.connError)return false;
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;
+  var ref=S.cloudDisconnectedAt||S.cloudBootAt||0;
+  return !!ref&&(Date.now()-ref>6000);
+}
+var _offlineRenderTimer=null;
+function scheduleOfflineRender(){
+  if(_offlineRenderTimer)return;
+  _offlineRenderTimer=setTimeout(function(){
+    _offlineRenderTimer=null;
+    if(!S.connected&&!isTyping()&&!S.callId)render();
+  },6200);
+}
+function markCloudConnected(){
+  S.connected=true;S.cloudEverConnected=true;S.cloudDisconnectedAt=0;
+  S.connError="";
+}
+function markCloudDisconnected(e){
+  if(S.connected||!S.cloudDisconnectedAt)S.cloudDisconnectedAt=Date.now();
+  S.connected=false;
+  if(e!==undefined)S.connError=cloudErrorMessage(e);
+  scheduleOfflineRender();
+}
 function scopeErrorHtml(cls){
   if(!S.scopeError||S.mode!=="cloud")return "";
   return '<div class="err'+(cls?" "+cls:"")+'">Não consegui carregar '+
@@ -7247,7 +7530,7 @@ function applyMidia(){
   if(audio&&!audio.getAttribute("src"))audio.src=window.VV_MIDIA.bibi;
 }
 function loadingChipHtml(){
-  if(S.connected||S.connError)return "";
+  if(S.connected||connErrorVisible())return "";
   return '<div class="err" style="background:var(--soft);color:var(--muted)">'+
     'Carregando lojas… você já pode olhar o app.</div>';
 }
@@ -7272,7 +7555,7 @@ function startCloudMode(config){
             try{
               if(!user)user=await ensureAnonymousAuth();
               var identity=await applyAuthIdentity(user,{quiet:true});
-              S.connected=true;S.connError="";S.loading=false;
+              markCloudConnected();S.loading=false;
               if(firstUser){
                 firstUser=false;bootDone=true;DB.authReady=true;
                 countAppAccess(identity); /* carteira: 1 abertura = 1 acesso */
@@ -7281,8 +7564,8 @@ function startCloudMode(config){
                 render();checkIncomingCall();pushOnEnter();
               }
             }catch(e){
-              S.connected=false;S.loading=false;
-              S.connError=cloudErrorMessage(e);
+              S.loading=false;
+              markCloudDisconnected(e);
               if(!bootDone){bootDone=true;reject(new Error(S.connError))}
               render();
             }
@@ -7290,8 +7573,8 @@ function startCloudMode(config){
         });
         setTimeout(function(){
           if(!bootDone){
-            bootDone=true;S.loading=false;S.connected=false;
-            S.connError=cloudErrorMessage(null);
+            bootDone=true;S.loading=false;
+            markCloudDisconnected(null);
             reject(new Error(S.connError));render();
           }
         },20000);
@@ -7344,6 +7627,7 @@ function onDataChanged(){
   checkIncomingCall();
   checkBonusAlert();
   syncPaymentAlerts(checkNewCustomerOrders());
+  if(typeof maybeOpenStoreOrderTarget==="function")maybeOpenStoreOrderTarget();
   checkAcceptedDeliveries();
   checkCancelledDeliveries();
   checkAdminRecoveryAlerts();
@@ -7453,6 +7737,7 @@ function render(force){
     try{if(S.screen==="admin")initSoonEditMap()}catch(e){}
     renderCallOverlay();
     updateTimerTexts();
+    try{maybeCelebrateMilestone()}catch(e){}
     /* 1.8.17: mesmo sem redesenhar, a rolagem salva do voltar
        precisa ser aplicada */
     if(typeof navAfterRender==="function")navAfterRender();
@@ -7484,6 +7769,7 @@ function render(force){
   renderCallOverlay();
   afterRender();
   updateTimerTexts();
+  try{maybeCelebrateMilestone()}catch(e){}
   navAfterRender();
 }
 function greetingWord(){
@@ -7538,6 +7824,7 @@ function appIcon(n){
     pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c1.1-3 3.2-4.5 5.5-4.5s4.4 1.5 5.5 4.5"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.5.7 2.6 2.1 3.2 4.2"/>',
     whatsapp:'<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.2c.2 2.8 3.9 6.4 6.7 6.7l1-1.7-2.4-1.2-1 .8c-.9-.5-1.7-1.3-2.2-2.2l.8-1L10.7 7.2z"/>',
     calculadora:'<rect x="6" y="3" width="12" height="18" rx="2.2"/><rect x="8.6" y="5.8" width="6.8" height="3.6" rx="1"/><path d="M9.2 13h.01M12 13h.01M14.8 13h.01M9.2 16.4h.01M12 16.4h.01M14.8 16.4h.01"/>',
+    coracao:'<path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 6a4.4 4.4 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9z"/>',
     olho:'<path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.1"/>',
     'olho-fechado':'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.2 6 9.2 6a16.6 16.6 0 0 1-2.7 3.3M6.1 8A16.4 16.4 0 0 0 2.8 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/>'
   };
@@ -7604,6 +7891,13 @@ function applyRoute(){
   }
   if(r==="cliente"){S.screen="cliente";if(!S.custView)S.custView="lojas"}
   else if(r==="loja"||r==="entregador"){
+    /* 1.8.105: toque no aviso de reembolso/pagamento cai DIRETO
+       na tela daquele pedido (antes caia na home da loja e a
+       pessoa andava nos menus procurando) */
+    if(r==="loja"&&(parts[1]==="reembolso"||parts[1]==="pedido")&&parts[2]){
+      S._storeOrderTarget=parts[2];
+      lsSet("vv_store_order_target",parts[2]);
+    }
     var role=r==="loja"?"store":"courier";
     var m=me();
     S.entryRole=role;
@@ -7640,6 +7934,7 @@ function applyRoute(){
     else S.screen="welcome";
   }
   render();scrollMainTop();
+  if(r==="loja")setTimeout(maybeOpenStoreOrderTarget,350);
 }
 window.addEventListener("hashchange",function(){
   if(S.loading)return;
@@ -7794,6 +8089,43 @@ function custTopbar(){
     "</div>"+
     (S.custView==="lojas"?'<div class="cust-addr-row">'+custAddrPillHtml()+"</div>":"");
 }
+/* 1.8.101: lanche mais 😋👍 para o banner do carrossel da
+   apresentacao. Contagem real de quem comprou (um voto por
+   cliente, a mesma de likeCountOf); 😋 vale mais que 👍, como o
+   dono definiu (gostou muito x foi bom). Sem voto de verdade,
+   sem banner: nada inventado. */
+function homePromoTop(){
+  /* 1.8.102: teste do banner armado no Adm, so neste aparelho
+     (localStorage): mostra um lanche real com a contagem real
+     dele agora (pode ser 0), marcado TESTE. Nenhum voto nem
+     numero e criado; ninguem mais ve. */
+  if(lsGet("vv_promo_test",null)){
+    var tb=null;
+    (S.products||[]).forEach(function(p){
+      if(!p||p.available===false||!(p.priceCents>0))return;
+      var st=profileById(p.storeId);
+      if(!st||st.role!=="store")return;
+      var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+      var score=(d*2+l)*2+(prodPhoto(p)?1:0);
+      if(!tb||score>tb.score)tb={p:p,store:st,d:d,l:l,score:score,test:true};
+    });
+    if(tb)return tb;
+  }
+  var best=null;
+  (S.products||[]).forEach(function(p){
+    if(!p||p.available===false||!(p.priceCents>0))return;
+    var st=profileById(p.storeId);
+    if(!st||st.role!=="store")return;
+    var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+    if(d+l<1)return;
+    var score=d*2+l;
+    if(!best||score>best.score||(score===best.score&&d>best.d)||
+       (score===best.score&&d===best.d&&
+        String(p.name).localeCompare(String(best.p.name))<0))
+      best={p:p,store:st,d:d,l:l,score:score};
+  });
+  return best;
+}
 function viewWelcome(){
   var m=me();
   var addrTxt=homeAddrText();
@@ -7814,26 +8146,59 @@ function viewWelcome(){
      "</div>";
 
   /* foto grande de comida, uma de cada vez: pizza, hambúrguer,
-     açaí e espetinho em carrossel limpo, frase curta no rodapé */
-  var slide=S._homeSlide||0;
+     açaí e espetinho em carrossel limpo, frase curta no rodapé.
+     1.8.101: no meio do giro entra o banner promocional do lanche
+     mais 😋👍 (dados reais), aparecendo de vez em quando; tocar
+     nele abre o lanche na loja. Sem voto real, carrossel de sempre. */
+  var promo=homePromoTop();
   var fotos=["foto-pizza","foto-lanche","foto-acai","foto-espetinho"];
-  h+='<section class="home-hero">'+
-     '<div class="home-photos" aria-hidden="true">'+
-     fotos.map(function(f,i){
-       return '<div class="'+f+(i===slide?" on":"")+'"></div>'}).join("")+
-     "</div>"+
+  var totalSlides=fotos.length+(promo?1:0);
+  var slide=((S._homeSlide||0)%totalSlides+totalSlides)%totalSlides;
+  var promoIdx=promo?2:-1; /* terceiro do giro: aparece de vez em quando */
+  var slidesHtml="",dotsHtml="";
+  for(var si=0;si<totalSlides;si++){
+    var on=si===slide?" on":"";
+    if(si===promoIdx){
+      var pfoto=prodPhoto(promo.p);
+      slidesHtml+='<button type="button" class="home-promo'+on+'" '+
+        'data-action="cust-open-product" data-id="'+esc(promo.p.id)+'" '+
+        'data-store="'+esc(promo.store.id)+'" aria-label="'+
+        (promo.test?"Teste do banner, só neste aparelho: ":"O queridinho do bairro: ")+
+        esc(promo.p.name)+", "+promo.d+" que delícia e "+promo.l+
+        ' joinhas de quem comprou, na '+esc(promo.store.name)+
+        '. Toque para pedir">'+
+        (pfoto?'<img src="'+esc(pfoto)+'" alt="">'
+              :'<span class="hp-ph" aria-hidden="true">😋</span>')+
+        '<span class="home-promo-txt">'+
+        '<span class="hp-badge">'+(promo.test
+          ?"🧪 TESTE — só neste aparelho":"🏆 O queridinho do bairro")+"</span>"+
+        '<span class="hp-name">'+esc(promo.p.name)+"</span>"+
+        '<span class="hp-meta">🏪 '+esc(promo.store.name)+
+        (storeOpen(promo.store)?"":" • fechada agora")+
+        " • "+fmtBRL(promo.p.priceCents)+"</span>"+
+        '<span class="hp-counts">'+
+        '<span class="hp-chip">😋 '+promo.d+"</span>"+
+        '<span class="hp-chip">👍 '+promo.l+"</span>"+
+        '<span class="hp-cta">Eu quero ›</span></span>'+
+        "</span></button>";
+    }else{
+      var fi=si<promoIdx||promoIdx<0?si:si-1;
+      slidesHtml+='<div class="'+fotos[fi]+on+'" aria-hidden="true"></div>';
+    }
+    dotsHtml+='<i class="'+(si===slide?"on":"")+'"></i>';
+  }
+  h+='<section class="home-hero'+(slide===promoIdx?" promo-on":"")+'">'+
+     '<div class="home-photos">'+slidesHtml+"</div>"+
      '<div class="home-hero-txt">'+
      "<h1>O delivery do seu bairro</h1>"+
      "<p>Rápido • Seguro • Do seu bairro para você</p>"+
      "</div>"+
-     '<div class="home-dots" aria-hidden="true">'+
-     fotos.map(function(f,i){
-       return '<i class="'+(i===slide?"on":"")+'"></i>'}).join("")+
+     '<div class="home-dots" aria-hidden="true">'+dotsHtml+
      "</div></section>";
 
   /* folha branca arredondada: busca e as três portas */
   h+='<div class="home-sheet">';
-  if(S.connError){
+  if(connErrorVisible()){
     h+='<div class="err">'+esc(S.connError)+"</div>"+
        '<button class="btn amber big mb" data-action="retry-cloud">Tentar de novo</button>';
   }
@@ -7979,7 +8344,7 @@ function viewEntrada(){
      '<p class="small mb">'+(isStore
        ?"Entre com o WhatsApp cadastrado e a sua senha para receber pedidos e chamar entregadores."
        :"Entre com o WhatsApp cadastrado e a sua senha para ficar disponível e receber chamadas.")+"</p>";
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+='<div class="card"><h3>'+(isStore?"Já tenho loja — entrar":"Já tenho cadastro — entrar")+"</h3>"+
      '<form id="entrada-login-form" data-role="'+role+'">'+
      '<label class="fl" for="el-whats">WhatsApp cadastrado</label>'+
@@ -7990,12 +8355,12 @@ function viewEntrada(){
      '<button type="button" class="link-btn" data-action="forgot-password" '+
      'data-role="'+role+'">Esqueci minha senha</button>'+
      "</form>"+
-     /* 1.8.86: codigo do administrador tem campo proprio na entrada
-        (antes so aparecia depois de tentar entrar com senha velha,
-        e quem recebeu o codigo nao achava onde digitar) */
+     /* 1.8.105: entrada limpa — o formulario do codigo fica
+        recolhido atras de um toque (antes eram dois formularios
+        grandes empilhados e a pessoa se perdia) */
+     '<details class="order-detail mt"><summary>Recebi o código do administrador</summary>'+
      '<form id="entrada-reset-form" data-role="'+role+'" class="mt">'+
-     '<p class="small"><strong>Recebeu o código do administrador?</strong> '+
-     "Digite aqui e crie a senha nova:</p>"+
+     '<p class="small">Digite o código e crie a senha nova:</p>'+
      '<label class="fl">WhatsApp cadastrado</label>'+
      '<input type="tel" name="er-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
      '<label class="fl">Código do administrador</label>'+
@@ -8004,8 +8369,8 @@ function viewEntrada(){
      '<input type="password" name="er-new" required autocomplete="new-password" placeholder="Nova senha">'+
      '<label class="fl">Repetir a senha</label>'+
      '<input type="password" name="er-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
-     '<button class="btn ghost btn-block mt" type="submit">Criar senha nova com o código</button>'+
-     "</form></div>";
+     '<button class="btn red btn-block mt" type="submit">Criar senha nova e entrar</button>'+
+     "</form></details></div>";
   h+='<div class="entry-or">ainda não tem cadastro?</div>';
   h+='<button class="btn ghost btn-block" data-action="new-register" data-role="'+role+'">'+
      (isStore?"Cadastrar minha loja":"Cadastrar como entregador")+"</button>";
@@ -8288,9 +8653,9 @@ function entradaFail(role,digits){
   registerLockFail(role,digits,null,"WhatsApp ou senha incorretos.");
 }
 function openResetCodeSheet(role,whats){
-  openSheet("<h2>Código do administrador</h2>"+
-    '<div class="card"><p class="small">Digite o código que o administrador '+
-    "passou e crie a senha nova. Seu cadastro continua o mesmo.</p>"+
+  openSheet("<h2>Criar senha nova</h2>"+
+    '<div class="card"><p class="small">Digite o <strong>código</strong> que '+
+    "chegou no seu WhatsApp e crie a senha nova. Seu cadastro continua o mesmo.</p>"+
     '<form id="entrada-reset-form" data-role="'+role+'">'+
     '<label class="fl">WhatsApp cadastrado</label>'+
     '<input type="tel" name="er-whats" required inputmode="tel" autocomplete="username" '+
@@ -8301,7 +8666,7 @@ function openResetCodeSheet(role,whats){
     '<input type="password" name="er-new" required autocomplete="new-password" placeholder="Nova senha">'+
     '<label class="fl">Repetir a senha</label>'+
     '<input type="password" name="er-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
-    '<button class="btn red btn-block mt" type="submit">Criar senha nova com o código</button>'+
+    '<button class="btn red btn-block mt" type="submit">Criar senha nova e entrar</button>'+
     "</form>"+
     '<button class="btn ghost big mt" data-action="close-sheet">Voltar</button></div>',
     "reset-code-entry",role);
@@ -8411,19 +8776,28 @@ function recoveryRoleLabel(role){
   return role==="store"?"Loja":role==="courier"?"Entregador":"Cliente";
 }
 function openRecoverySheet(role){
+  /* 1.8.105: recuperacao em 3 passos curtos, WhatsApp ja
+     preenchido com o que a pessoa digitou na entrada */
+  var jaDigitado=fieldVal("el-whats")||"";
   openSheet("<h2>Esqueci minha senha</h2>"+
-    '<div class="card"><p class="small">Informe o WhatsApp do cadastro. '+
-    "O administrador do Vapt-vupt recebe o pedido, confirma que é você "+
-    "pelo WhatsApp e te passa um <strong>código de uso único</strong> "+
-    "(vale por 24 horas) para criar a senha nova aqui no app.</p>"+
+    '<div class="card">'+
+    '<p class="small"><strong>1.</strong> Confira seu WhatsApp e toque em pedir.<br>'+
+    "<strong>2.</strong> O administrador te manda um <strong>código</strong> no WhatsApp.<br>"+
+    "<strong>3.</strong> Volte aqui, toque em <strong>“Já recebi o código”</strong> e crie a senha nova.</p>"+
     '<form id="recovery-request-form" data-role="'+role+'">'+
-    '<label class="fl" for="rr-whats">WhatsApp cadastrado</label>'+
+    '<label class="fl" for="rr-whats">Seu WhatsApp cadastrado</label>'+
     '<input type="tel" id="rr-whats" required inputmode="tel" '+
-    'autocomplete="username" placeholder="(99) 9 9999-9999">'+
-    '<button class="btn red btn-block mt" type="submit">Pedir recuperação</button>'+
-    '<p class="hint">Por segurança, a resposta é a mesma exista ou não '+
-    "cadastro com esse número — ninguém descobre cadastro dos outros por aqui.</p>"+
-    "</form></div>"+
+    'autocomplete="username" placeholder="(99) 9 9999-9999" value="'+
+    esc(jaDigitado)+'">'+
+    '<button class="btn red btn-block mt" type="submit">1) Pedir o código</button>'+
+    "</form>"+
+    (role!=="customer"
+      ?'<button class="btn ghost btn-block mt" data-action="recovery-have-code" '+
+       'data-role="'+role+'">Já recebi o código — criar senha nova</button>'
+      :"")+
+    '<p class="hint">O código vale por 24 horas e só pode ser usado uma vez. '+
+    "Por segurança, a resposta é a mesma exista ou não cadastro com esse número.</p>"+
+    "</div>"+
     '<button class="btn ghost big" data-action="close-sheet">Voltar</button>',
     "recovery-request",role);
 }
@@ -8494,7 +8868,11 @@ async function submitRecoveryRequest(form){
       "O código vale por <strong>24 horas</strong> e só pode ser usado uma vez.</p>"+
       '<p class="small">Não compartilhe o código com ninguém: ele é a chave '+
       "da sua conta.</p></div>"+
-      '<button class="btn red big" data-action="close-sheet">Entendi</button>',
+      (role!=="customer"
+        ?'<button class="btn red big btn-block" data-action="recovery-have-code" '+
+         'data-role="'+role+'" data-whats="'+esc(digits)+'">2) Já recebi o código — criar senha nova</button>'
+        :"")+
+      '<button class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
       "recovery-done",role);
   };
   if(now()-(lsGet(throttleKey,0)||0)<10*60*1000){generic();return}
@@ -8541,7 +8919,7 @@ function showResetCodeSheet(name,whatsapp,code,instructions){
   openSheet("<h2>Código de redefinição</h2>"+
     '<div class="card"><p class="small">Passe este código para <strong>'+
     esc(name)+"</strong> (vale por 24 horas, uso único). "+esc(instructions)+"</p>"+
-    '<p style="font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;margin:14px 0">'+
+    '<p style="font-size:38px;font-weight:800;letter-spacing:4px;text-align:center;margin:14px 0">'+
     esc(code)+"</p>"+
     (whatsapp?'<a class="btn green btn-block" target="_blank" rel="noopener" href="'+
       waLink(whatsapp,"Olá! Aqui é do Vapt-vupt. Seu código para criar a senha nova é: "+
@@ -9256,8 +9634,25 @@ async function submitRegister(form){
     }else{
       var typedPass=data._typedPass;delete data._typedPass;
       var kind2=role==="store"?"loja":"entregador";
-      var user=await createOrLink(data.authEmail,
-        await authPasswordFor(kind2,data.authKeyId,typedPass));
+      var user=null;
+      try{
+        user=await createOrLink(data.authEmail,
+          await authPasswordFor(kind2,data.authKeyId,typedPass));
+      }catch(eAuth){
+        /* 1.8.105: cadastro excluido pelo Adm deixa a conta de
+           login antiga viva no servidor (nao da para apagar conta
+           de outra pessoa pelo app). Recadastrar com senha
+           DIFERENTE batia nessa conta e falhava sem explicacao.
+           Como ja conferimos que nao existe cadastro nem entrada
+           de login com este WhatsApp/CPF, a conta antiga e orfa:
+           cria uma conta nova versionada e o cadastro segue. */
+        if(!isWrongCredential(eAuth)&&
+           !(eAuth&&eAuth.code==="auth/email-already-in-use"))throw eAuth;
+        var versao=Math.floor(now()/1000);
+        data.authEmail=authEmailFor(kind2,data.whatsapp,versao);
+        user=await createOrLink(data.authEmail,
+          await authPasswordFor(kind2,data.authKeyId,typedPass));
+      }
       data.authUid=user.uid;
       /* 1.8.87: se a conta ja existia (mesma senha), createOrLink
          entra nela — e ai NAO nasce segundo perfil: quem ja tem
@@ -9266,9 +9661,19 @@ async function submitRegister(form){
       try{roleSnap=await db.collection("authRoles").doc(user.uid).get()}
       catch(e){roleSnap=null}
       if(roleSnap&&roleSnap.exists&&(roleSnap.data()||{}).profileId){
-        toast(duplicateProfileMsg(role),9000);
-        S.entryRole=role;S.screen="entrada";render();scrollMainTop();
-        return;
+        /* papel apontando para cadastro que nao existe mais
+           (excluido) e resto orfao: nao barra o recadastro */
+        var perfilVivo=false;
+        try{
+          var pSnap=await db.collection("profiles")
+            .doc((roleSnap.data()||{}).profileId).get();
+          perfilVivo=pSnap.exists;
+        }catch(eP){perfilVivo=true}
+        if(perfilVivo){
+          toast(duplicateProfileMsg(role),9000);
+          S.entryRole=role;S.screen="entrada";render();scrollMainTop();
+          return;
+        }
       }
       var dirAfter=null;
       try{dirAfter=await loginDirectoryEntryStrict(role,data.whatsapp)}
@@ -9302,6 +9707,10 @@ async function submitRegister(form){
     if(!editing&&role==="courier"&&e&&e.code==="permission-denied"){
       toast(duplicateCpfMsg(),9000);
       S.entryRole=role;S.screen="entrada";render();scrollMainTop();
+    }else if(!editing&&isWrongCredential(e)){
+      toast("Este WhatsApp já teve um cadastro aqui. Se ele foi excluído, "+
+        "toque em Cadastrar de novo que o app libera. Se o cadastro é seu "+
+        "e você esqueceu a senha, volte e toque em \"Esqueci minha senha\".",9000);
     }else toast("Não consegui salvar agora. Confira a internet e tente de novo.",6000);
   }
 }
@@ -9369,7 +9778,7 @@ function viewAdminLogin(){
   var h=topbar("Acesso restrito")+'<main class="no-nav">';
   var lock=adminLockUntil();
   h+="<h1>Acesso restrito</h1>";
-  if(S.connError){
+  if(connErrorVisible()){
     h+='<div class="err">Sem conexão agora: '+esc(S.connError)+"</div>"+
        '<button class="btn amber big mb" data-action="retry-cloud">Tentar de novo</button>';
   }
@@ -9645,7 +10054,7 @@ function viewApp(){
         '<main'+(m.role==="store"?' class="store-main"':"")+">";
   var offB=offlineBannerHtml(m.role==="store"?"loja":"entregador");
   if(offB)h+=offB;
-  else if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  else if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml();
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
@@ -10487,6 +10896,33 @@ function viewStoreHome(){
        ' item(ns) sem preço — pausado(s) para o cliente</strong><br>'+
        '<span class="small">Item sem preço não aparece para pedir. Toque para informar o preço no cardápio.</span></span>'+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
+  /* 1.8.105: abrir/fechar a loja em botao grande e claro no topo
+     (o interruptorzinho do topo passava despercebido) */
+  var lojaAberta=storeOpen(m),chaveLigada=storeSwitchOn(m);
+  h+='<button type="button" class="store-open-big '+(lojaAberta?"aberta":"fechada")+
+     '" data-action="store-toggle-open" data-id="'+m.id+'" role="switch" '+
+     'aria-checked="'+(chaveLigada?"true":"false")+'" aria-label="'+
+     (lojaAberta?"Loja aberta. Toque para fechar a loja."
+                :"Loja fechada. Toque para abrir a loja.")+'">'+
+     '<span class="dot" aria-hidden="true"></span><span class="grow">'+
+     '<strong style="font-size:17px">'+
+     (lojaAberta?"🟢 Loja aberta":"🔴 Loja fechada")+"</strong><br>"+
+     '<span class="small">'+
+     (lojaAberta?"Recebendo pedidos agora. Toque aqui para fechar."
+       :chaveLigada?"Chave ligada, mas ainda não recebe pedido (veja o aviso acima). Toque para desligar."
+       :"Não está recebendo pedidos. Toque aqui para abrir.")+
+     '</span></span><span style="font-size:22px" aria-hidden="true">›</span></button>';
+  /* reembolso pendente: um toque cai direto na tela do reembolso */
+  var refundsHome=awaitingRefundOrders();
+  if(refundsHome.length)
+    h+='<button type="button" class="store-card new-order" data-action="store-refund-open" data-id="'+
+       refundsHome[0].id+'"><span class="sc-ic">↩️</span><span class="grow">'+
+       "<strong>Reembolso pendente: "+fmtBRL(refundDueCents(refundsHome[0]))+
+       " para "+esc(refundsHome[0].customerName)+"</strong><br>"+
+       '<span class="small">Toque aqui e caia direto na tela de devolver o Pix'+
+       (refundsHome.length>1?" (+"+(refundsHome.length-1)+" outro(s))":"")+
+       ".</span></span>"+
+       '<span class="sc-chev" aria-hidden="true">›</span></button>';
   /* 1.8.18: chamar mora no botao central Chamar do menu */
   h+='<div class="quick-row dois">'+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
@@ -10514,6 +10950,7 @@ function viewStoreHome(){
        '<span class="small">Ele escolheu deixar o dinheiro na loja. Toque para confirmar o recebimento quando ele entregar.</span></span>'+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   }
+  h+=storeStatusCardHtml();
   h+=pushLineHtml();
   var active=myDeliveries().filter(isActive);
   var avail=couriers().filter(courierLive);
@@ -11935,7 +12372,7 @@ function checkNewCustomerOrders(){
         fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
         (fresh.length>1?" • e mais "+(fresh.length-1)+" pedido(s)":"")+
         (payFirst?" — toque para conferir o comprovante e confirmar.":" — toque para ver e aceitar."),
-        "vapt-pedido-"+fresh[0].id,"#/loja"); /* tag igual a do worker: substitui, nao duplica */
+        "vapt-pedido-"+fresh[0].id,"#/loja/pedido/"+fresh[0].id); /* tag igual a do worker: substitui, nao duplica */
     }
     return payFirst;
   }
@@ -11975,7 +12412,7 @@ function firePaymentAlert(list){
     showLocalNotification("💰 Pagamento para confirmar!",
       o.customerName+" • "+fmtBRL(o.totalCents)+" — aguardando "+
       paymentWaitingText(o)+". Toque para conferir o comprovante e confirmar.",
-      "vapt-pedido-"+o.id,"#/loja");
+      "vapt-pedido-"+o.id,"#/loja/pedido/"+o.id);
   updatePaymentWaitingDom();
 }
 function updatePaymentWaitingDom(){
@@ -12002,7 +12439,8 @@ function fireRefundAlert(list){
   if(document.hidden)
     showLocalNotification("↩️ Reembolso pendente!",
       "Devolva "+fmtBRL(refundDueCents(o))+" para "+o.customerName+
-      " e registre o comprovante no app.","vapt-reembolso-"+o.id,"#/loja");
+      ". Toque para abrir direto a tela do reembolso.",
+      "vapt-reembolso-"+o.id,"#/loja/reembolso/"+o.id);
 }
 function storeAlertIds(pay,ref){
   return pay.map(function(o){return "p:"+o.id+"@"+(o.pixPaidAt||0)}).join(",")+
@@ -12037,6 +12475,31 @@ function syncPaymentAlerts(alreadyAlerted){
       else fireRefundAlert(curRef);
     },PAY_ALERT_MS);
   }
+}
+/* folha direta do pedido da loja (reembolso/pagamento): o mesmo
+   cartao completo de Pedidos, sem andar nos menus */
+function openStoreOrderSheet(orderId){
+  var o=orderById(orderId);
+  if(!o){toast("Pedido não encontrado neste aparelho.");return}
+  openSheet("<h2>"+(orderRefundPending(o)?"↩️ Reembolso do pedido":"Pedido")+
+    (o.orderNumber?" #"+esc(o.orderNumber):"")+"</h2>"+
+    appOrderCard(o)+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
+    "store-order",orderId);
+}
+function maybeOpenStoreOrderTarget(){
+  var target=S._storeOrderTarget||lsGet("vv_store_order_target","");
+  if(!target)return;
+  var m=me();
+  if(!m||m.role!=="store"||S.authedId!==S.meId)return; /* espera login */
+  var o=orderById(target);
+  if(!o||o.storeId!==m.id)return; /* espera os dados chegarem */
+  if(S._storeOrderOpenedFor===target)return;
+  S._storeOrderOpenedFor=target;
+  S._storeOrderTarget=null;lsDel("vv_store_order_target");
+  S.screen="app";S.tab="inicio";S.storeSub="pedidosapp";
+  render();
+  openStoreOrderSheet(target);
 }
 function orderItemsText(o){
   return (o.items||[]).map(function(i){
@@ -13668,7 +14131,7 @@ function cartNote(pid){return (S.cart.notes&&S.cart.notes[pid])||""}
    confirmação, onde o carrinho já está na tela) */
 function custCartBarHtml(){
   if(cartCount()===0||!S.cart.storeId)return "";
-  if(["lojas","loja"].indexOf(S.custView)<0)return ""; /* 1.8.18: barra so na home e na loja */
+  if(["lojas","loja","favoritos"].indexOf(S.custView)<0)return ""; /* barra na home, loja e favoritos */
   var store=profileById(S.cart.storeId);
   if(!store)return "";
   if(!storeOpen(store))
@@ -13689,7 +14152,7 @@ function custCartBarHtml(){
 }
 function custMainClass(){
   var comBarra=cartCount()>0&&S.cart.storeId&&
-    ["lojas","loja"].indexOf(S.custView)>=0;
+    ["lojas","loja","favoritos"].indexOf(S.custView)>=0;
   return comBarra?"no-nav cust-main with-cart-bar":"no-nav cust-main";
 }
 function cartSubtotalCents(){
@@ -13721,7 +14184,10 @@ function openProductDetail(id){
     '<h2 style="font-size:24px;margin-top:14px">'+esc(p.name)+"</h2>"+
     '<p class="small">'+esc(store.name)+(store.bairro?" • "+esc(store.bairro):"")+"</p>"+
     (p.desc?"<p>"+esc(p.desc)+"</p>":"")+
-    '<div class="money" style="color:var(--green);font-size:22px">'+fmtBRL(p.priceCents)+"</div>";
+    '<div class="money" style="color:var(--green);font-size:22px">'+fmtBRL(p.priceCents)+"</div>"+
+    '<div style="margin-top:8px">'+custReactRowHtml("product",p.id,p.name)+"</div>"+
+    custPhotosHtml("📸 Fotos de quem comprou",
+      approvedPhotosOf(function(x){return x.productId===p.id}));
   if(!aberta){
     h+='<div class="warnbox mt">A loja está fechada agora. Quando ela abrir, você adiciona este item aqui.</div>'+
        '<button class="btn ghost big" data-action="close-sheet">Voltar ao cardápio</button>';
@@ -13754,6 +14220,1621 @@ function updateProdDetailDom(){
         fmtBRL(p.priceCents*prodDetail.qty);
   }
 }
+
+/* ===== 1.8.91 favoritos do cliente (pedido do dono) =====
+   Coracao discreto no lanche e na loja: viu passando, guarda e
+   pede rapido depois na aba Favoritos. Fica no aparelho (convidado
+   tambem) e, com cadastro, sincroniza na conta (appCustomers.
+   favorites) para aparecer em outro celular. So ids, sem preco
+   velho: a lista mostra preco e situacao de hoje. */
+function custFavorites(){
+  var list=lsGet("vv_cust_favorites",[]);
+  if(!Array.isArray(list))list=[];
+  list=list.filter(function(x){return x&&(x.kind==="product"||x.kind==="store")&&x.id});
+  var ac=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(ac&&Array.isArray(ac.favorites)){
+    var have={};list.forEach(function(x){have[x.kind+":"+x.id]=1});
+    ac.favorites.forEach(function(k){
+      var m=/^(product|store):(.+)$/.exec(String(k||""));
+      if(m&&!have[m[1]+":"+m[2]])list.push({kind:m[1],id:m[2],at:0});
+    });
+  }
+  return list;
+}
+function custFavHas(kind,id){
+  return custFavorites().some(function(x){return x.kind===kind&&x.id===id});
+}
+function custFavSave(list){
+  lsSet("vv_cust_favorites",list.slice(0,120));
+  var ac=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(ac&&ac.id&&typeof dbUpdate==="function"){
+    try{
+      var keys=list.slice(0,120).map(function(x){return x.kind+":"+x.id});
+      var pr=dbUpdate("appCustomers",ac.id,{favorites:keys,updatedAt:now()});
+      if(pr&&pr.catch)pr.catch(function(){});
+      ac.favorites=keys;
+    }catch(e){}
+  }
+}
+function custFavToggle(kind,id){
+  var list=custFavorites();
+  var i=list.findIndex(function(x){return x.kind===kind&&x.id===id});
+  var name="";
+  if(kind==="product"){var pr=productById(id);name=pr?pr.name:"Lanche"}
+  else{var st=profileById(id);name=st?st.name:"Loja"}
+  if(i>=0){list.splice(i,1);custFavSave(list);
+    toast("Tirei "+name+" dos favoritos.");return false}
+  list.unshift({kind:kind,id:id,at:now()});custFavSave(list);
+  toast("❤️ "+name+" guardado nos Favoritos. Toque na aba Favoritos para pedir depois.");
+  return true;
+}
+function favBtnHtml(kind,id,label,extraClass){
+  var on=custFavHas(kind,id);
+  return '<button type="button" class="fav-btn'+(on?" on":"")+(extraClass?" "+extraClass:"")+
+    '" data-action="cust-fav-toggle" data-kind="'+kind+'" data-id="'+esc(id)+
+    '" aria-pressed="'+(on?"true":"false")+'" aria-label="'+
+    (on?"Tirar ":"Guardar ")+esc(label||"")+(on?" dos favoritos":" nos favoritos")+'">'+
+    appIcon("coracao")+"</button>";
+}
+/* ===== 1.8.93 compartilhar lanche/loja (pedido do dono) =====
+   Botaozinho discreto junto do coracao e dos chips: abre uma
+   folhinha com WhatsApp direto (wa.me com texto+link), outros
+   apps (compartilhar nativo) e copiar o link. O link abre o
+   cliente ja na loja, com o lanche destacado (?loja=&item=). */
+function shareMiniBtnHtml(kind,id,label){
+  return '<button type="button" class="share-mini-btn" data-action="cust-share-mini" '+
+    'data-kind="'+kind+'" data-id="'+esc(id)+'" aria-label="Compartilhar '+
+    esc(label||"")+' no WhatsApp" title="Compartilhar no WhatsApp">'+appIcon("whatsapp")+"</button>";
+}
+/* 1.8.100: o link compartilhado passa pelo Worker /compartilhar,
+   que mostra ao WhatsApp a FOTO DO LANCHE grande na previa (og:image),
+   titulo curto e "Pede no Vapt!" — lanche em evidencia, pouca
+   descricao. Quem toca cai direto no app, na loja/lanche. */
+var SHARE_LINK_BASE="https://vapt-vupt-avisos.franciscodabiblia.workers.dev/compartilhar";
+function custShareLink(kind,id){
+  var storeId=kind==="store"?id:null;
+  if(kind==="product"){var pr=productById(id);storeId=pr?pr.storeId:null}
+  if(!storeId)return CLIENT_APP_URL;
+  var url=SHARE_LINK_BASE+"?loja="+encodeURIComponent(storeId);
+  if(kind==="product")url+="&item="+encodeURIComponent(id);
+  var ac=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(ac&&ac.referralCode)url+="&convite="+encodeURIComponent(ac.referralCode);
+  return url;
+}
+function custShareText(kind,id){
+  var link=custShareLink(kind,id);
+  var ac=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  var convite=(ac&&ac.referralCode)
+    ?"\n🎁 Use meu código "+ac.referralCode+" na primeira compra":"";
+  if(kind==="product"){
+    var pr=productById(id);
+    var st=pr?profileById(pr.storeId):null;
+    if(pr)return "😋 Olha esse lanche: *"+pr.name+"* — "+
+      fmtBRL(pr.priceCents)+(st?" na "+st.name:"")+
+      "\n*Pede no Vapt!* 👇\n"+link+convite;
+  }else{
+    var loja=profileById(id);
+    if(loja)return "🏪 Olha essa loja: *"+loja.name+"*"+
+      (loja.bairro?" ("+loja.bairro+")":"")+
+      "\n*Pede no Vapt!* 👇\n"+link+convite;
+  }
+  return "😋 *Pede no Vapt!* Lanche do bairro na sua casa 👇\n"+link;
+}
+function openCustShareSheet(kind,id){
+  var text=custShareText(kind,id);
+  var nome="";
+  if(kind==="product"){var pr=productById(id);nome=pr?pr.name:"Lanche"}
+  else{var st=profileById(id);nome=st?st.name:"Loja"}
+  var h="<h2>Compartilhar</h2>"+
+    '<p class="small">Mande <strong>'+esc(nome)+'</strong> para quem você quiser. '+
+    "Quem tocar no link cai direto "+
+    (kind==="product"?"na loja, com o lanche destacado.":"na loja.")+"</p>"+
+    '<div class="cart-share">'+esc(text)+"</div>"+
+    '<a class="btn green big btn-block" target="_blank" rel="noopener" '+
+    'href="https://wa.me/?text='+encodeURIComponent(text)+'">'+
+    appIcon("whatsapp")+" Enviar pelo WhatsApp</a>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="cust-share-native" '+
+    'data-kind="'+kind+'" data-id="'+esc(id)+'">Compartilhar em outros apps</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="cust-share-copy" '+
+    'data-kind="'+kind+'" data-id="'+esc(id)+'">Copiar o link</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"cust-share",kind+":"+id);
+}
+async function custShareNative(kind,id){
+  var text=custShareText(kind,id);
+  if(navigator.share){
+    try{await navigator.share({title:"Vapt-vupt",text:text});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  await copyText(text,"Texto com o link copiado! Cole onde quiser compartilhar.");
+}
+/* link compartilhado (?loja=&item=): quem recebe cai direto na
+   loja, com o lanche destacado; codigo de convite junto fica
+   guardado sem desviar a pessoa do lanche/loja. */
+function captureShareLink(){
+  try{
+    var src=(location.search||"")+"&"+(location.hash||"");
+    var mLoja=src.match(/[?&]loja=([^&#]+)/);
+    var mItem=src.match(/[?&]item=([^&#]+)/);
+    if(!mLoja&&!mItem)return;
+    var storeId=mLoja?decodeURIComponent(mLoja[1]):null;
+    var itemId=mItem?decodeURIComponent(mItem[1]):null;
+    var pr=itemId?productById(itemId):null;
+    if(pr&&!storeId)storeId=pr.storeId;
+    var store=storeId?profileById(storeId):null;
+    try{history.replaceState(history.state,"",location.pathname+"#/cliente")}catch(e){}
+    S._shareOpen=true;S.screen="cliente";
+    if(store&&store.role==="store"){
+      S.custStoreId=store.id;S.custView="loja";
+      S.custHighlightId=(pr&&pr.storeId===store.id)?pr.id:null;
+      S._shareMsg=pr&&pr.storeId===store.id
+        ?"😋 Você chegou pelo link: "+pr.name+" na "+store.name+"."
+        :"🏪 Você chegou pelo link: "+store.name+".";
+    }else{
+      S.custView="lojas";S.custStoreId=null;S.custHighlightId=null;
+      S._shareMsg="Esse link era de uma loja que não está mais no Vapt-vupt. Veja as lojas do bairro 👇";
+    }
+  }catch(e){}
+}
+function viewCustFavoritos(){
+  var favs=custFavorites();
+  var prods=[],lojas=[],sumiu=0;
+  favs.forEach(function(f){
+    if(f.kind==="product"){
+      var p=productById(f.id);
+      var st=p?profileById(p.storeId):null;
+      if(p&&st&&st.role==="store")prods.push({p:p,store:st});
+      else if(S.products.length)sumiu++;
+    }else{
+      var s2=profileById(f.id);
+      if(s2&&s2.role==="store")lojas.push(s2);
+      else if(S.profiles&&S.profiles.length)sumiu++;
+    }
+  });
+  var h='<main class="'+custMainClass()+'">';
+  h+="<h1>❤️ Favoritos</h1>"+
+     '<p class="small mb">O que você guardou com o coração, para pedir rapidinho depois.</p>';
+  if(!prods.length&&!lojas.length){
+    h+='<div class="card center"><p style="font-size:40px;margin:6px 0">🤍</p>'+
+       '<p class="muted">Nada guardado ainda.<br>Quando ver um lanche ou uma loja que '+
+       'gostou, toque no <strong>coração</strong> e ele fica aqui.</p>'+
+       '<button type="button" class="btn red big mt" data-action="cust-back-lojas">'+
+       "Ver as lojas do bairro</button></div>";
+  }
+  if(prods.length){
+    h+="<h2>Lanches guardados</h2>"+prods.map(function(it){
+      var p=it.p,store=it.store;
+      var qty=S.cart.storeId===store.id?cartQty(p.id):0;
+      var fora=p.available===false||!(p.priceCents>0);
+      return '<div class="prod-row">'+
+        '<button type="button" class="prod-main" data-action="cust-open-product" data-id="'+p.id+
+        '" data-store="'+store.id+'">'+prodThumb(p)+
+        '<span class="grow"><strong style="font-size:15px">'+esc(p.name)+"</strong>"+
+        '<span class="small" style="display:block">🏪 '+esc(store.name)+
+        (storeOpen(store)?"":" • fechada agora")+"</span>"+
+        '<span class="money" style="color:var(--green);font-size:15.5px;display:block;margin-top:2px">'+
+        (fora?"Fora do cardápio agora":fmtBRL(p.priceCents))+"</span></span></button>"+
+        (!fora&&storeOpen(store)?qtyHtml(p.id,qty)
+          :'<span class="chip red">'+(fora?"Indisponível":"🔴 Fechada")+"</span>")+
+        custReactRowHtml("product",p.id,p.name)+
+        "</div>";
+    }).join("");
+  }
+  if(lojas.length){
+    h+="<h2>Lojas guardadas</h2>"+lojas.map(custStoreCardHtml).join("");
+  }
+  if(sumiu)h+='<p class="small muted mt">'+sumiu+
+    (sumiu===1?" favorito não está mais disponível e saiu da lista."
+               :" favoritos não estão mais disponíveis e saíram da lista.")+"</p>";
+  h+="</main>";
+  return h;
+}
+
+/* ===== 1.8.91 que delícia de quem comprou (pedido do dono) =====
+   So avalia quem comprou e recebeu: um joinha por compra (pedido
+   entregue), pode desfazer. Contagem honesta e visivel a todos no
+   item: cada joinha e um documento productLikes com id fixo
+   pedido_produto; as regras do banco conferem pedido entregue do
+   proprio cliente com o item dentro. Sem as regras novas coladas,
+   o joinha fica guardado no aparelho e sobe quando der. */
+function ratingMeta(kind){
+  return kind==="delight"
+    ?{emoji:"😋",nome:"que delícia",nomes:"que delícias",collP:"productDelights",collS:"storeDelights",lsP:"vv_cust_delights",lsS:"vv_cust_store_delights"}
+    :{emoji:"👍",nome:"joinha",nomes:"joinhas",collP:"productLikes",collS:"storeLikes",lsP:"vv_cust_likes",lsS:"vv_cust_store_likes"};
+}
+function custMyLikes(kind){var l=lsGet(ratingMeta(kind).lsP,[]);return Array.isArray(l)?l:[]}
+function voteCounts(collDelight,collLike,idField,id,mineDelight,mineLike){
+  var byUid={};
+  (S[collDelight]||[]).forEach(function(x){if(x[idField]===id)byUid[x.customerUid||x.id]="delight"});
+  (S[collLike]||[]).forEach(function(x){
+    if(x[idField]===id&&!byUid[x.customerUid||x.id])byUid[x.customerUid||x.id]="like"});
+  /* meu voto local manda sobre copia velha do servidor (troca de voto) */
+  if(S.authUid)delete byUid[S.authUid];
+  delete byUid["local"];
+  var meu=mineDelight.length?"delight":(mineLike.length?"like":null);
+  if(meu)byUid["__eu__"]=meu;
+  var out={delight:0,like:0};
+  Object.keys(byUid).forEach(function(k){out[byUid[k]]++});
+  return out;
+}
+function likeCountOf(productId,kind){
+  return voteCounts("productDelights","productLikes","productId",productId,
+    likeMineOf(productId,"delight"),likeMineOf(productId,"like"))[kind];
+}
+/* 1.8.103 trava do voto (video do dono): so vota quem comprou e
+   RECEBEU, no pedido do proprio cliente logado. Pedido antigo de
+   outro login/aparelho, pedido nao entregue ou voto local sem
+   pedido que comprove nao conta, nao vira ranking e nao infla.
+   Historico legitimo continua valendo (sem prazo de validade). */
+function voteOrderMine(o){
+  if(!o)return false;
+  if(o.status==="cancelado"||o.status==="recusado")return false;
+  if(o.customerUid&&(!S.authUid||o.customerUid!==S.authUid))return false;
+  var d=o.deliveryId?deliveryById(o.deliveryId):null;
+  if(!d||d.status!=="entregue")return false;
+  if(d.orderId&&d.orderId!==o.id)return false;
+  if(d.customerUid&&o.customerUid&&d.customerUid!==o.customerUid)return false;
+  return true;
+}
+function likeEligibleOrders(productId){
+  return myOrderIds().map(orderById).filter(Boolean).filter(function(o){
+    return voteOrderMine(o)&&
+      ((o.items||[]).some(function(it){return it.productId===productId})||
+       (o.itemIds||[]).indexOf(productId)>=0);
+  }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+}
+function likeMineOf(productId,kind){
+  var elig={};likeEligibleOrders(productId).forEach(function(o){elig[o.id]=1});
+  return custMyLikes(kind).filter(function(x){
+    return x.productId===productId&&elig[x.orderId]});
+}
+function myVoteProduct(productId){
+  if(likeMineOf(productId,"delight").length)return "delight";
+  if(likeMineOf(productId,"like").length)return "like";
+  return null;
+}
+function likeChipHtml(productId,kind){
+  kind=kind||"like";var meta=ratingMeta(kind);
+  var n=likeCountOf(productId,kind);
+  var mine=myVoteProduct(productId)===kind;
+  var canVote=likeEligibleOrders(productId).length>0;
+  var label=meta.emoji+" "+n;
+  if(canVote||mine)
+    return '<button type="button" class="like-chip '+kind+(mine?" on":"")+
+      '" data-action="cust-like-toggle" data-kind="'+kind+'" data-id="'+esc(productId)+
+      '" aria-pressed="'+(mine?"true":"false")+'" aria-label="'+
+      (mine?"Desfazer seu "+meta.nome+". ":"Marcar "+meta.nome+" neste lanche. ")+
+      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou. Um voto por cliente: '+
+      'que delícia é gostou muito, joinha é foi bom">'+label+"</button>";
+  return '<span class="like-chip '+kind+'" aria-label="'+n+" "+
+    (n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</span>";
+}
+function ratingChipsHtml(productId){
+  return likeChipHtml(productId,"delight")+likeChipHtml(productId,"like");
+}
+async function custLikeSync(like,add,kind){
+  var coll=ratingMeta(kind).collP;
+  var likeId=like.orderId+"_"+like.productId;
+  if(S.mode==="cloud"&&DB.fs){
+    if(add)await DB.fs.collection(coll).doc(likeId).set({
+      productId:like.productId,orderId:like.orderId,
+      customerUid:S.authUid||"",createdAt:like.at||now()});
+    else await DB.fs.collection(coll).doc(likeId).delete();
+  }else{
+    var db=localDb()||seedLocalDb();
+    db[coll]=(db[coll]||[]).concat((S[coll]||[]).filter(function(x){
+      return !(db[coll]||[]).some(function(y){return y.id===x.id})}));
+    db[coll]=db[coll].filter(function(x){return x.id!==likeId});
+    if(add)db[coll].push({id:likeId,productId:like.productId,
+      orderId:like.orderId,customerUid:"local",createdAt:like.at||now()});
+    saveLocalDb(db);S[coll]=db[coll];
+  }
+}
+async function custLikeToggle(productId,kind){
+  kind=kind||"like";var meta=ratingMeta(kind);
+  var outro=kind==="delight"?"like":"delight";
+  var p=productById(productId);
+  var nome=p?p.name:"lanche";
+  var antes={delight:custMyLikes("delight"),like:custMyLikes("like")};
+  function voltaLocal(){
+    lsSet(ratingMeta("delight").lsP,antes.delight);
+    lsSet(ratingMeta("like").lsP,antes.like);
+  }
+  if(myVoteProduct(productId)===kind){
+    /* tocar de novo no mesmo: desfaz o voto (so o comprovado) */
+    var meus=likeMineOf(productId,kind);
+    lsSet(meta.lsP,custMyLikes(kind).filter(function(x){
+      return x.productId!==productId}));
+    render();
+    try{
+      for(var i=0;i<meus.length;i++)
+        await withTimeout(custLikeSync(meus[i],false,kind),12000);
+      toast("Voto desfeito em "+nome+".");
+    }catch(e){
+      voltaLocal();render();
+      toast("Não consegui desfazer agora — confira a internet e tente de novo.");
+    }
+    render();return;
+  }
+  var elig=likeEligibleOrders(productId);
+  if(!elig.length){
+    toast("😋/👍 é de quem comprou e recebeu este lanche.");return;
+  }
+  /* um cliente, um voto: troca apaga o outro nivel. O voto so
+     vale depois que o servidor aceita; se recusar (sem compra
+     comprovada, sem internet), volta tudo e nada infla. */
+  var outroMeus=likeMineOf(productId,outro);
+  lsSet(ratingMeta(outro).lsP,
+    custMyLikes(outro).filter(function(x){return x.productId!==productId}));
+  var like={orderId:elig[0].id,productId:productId,at:now()};
+  var mine=custMyLikes(kind).filter(function(x){return x.productId!==productId});
+  mine.push(like);lsSet(meta.lsP,mine);
+  render();
+  try{
+    for(var j=0;j<outroMeus.length;j++)
+      await withTimeout(custLikeSync(outroMeus[j],false,outro),12000);
+    await withTimeout(custLikeSync(like,true,kind),12000);
+    toast(meta.emoji+" "+meta.nome+" marcado em "+nome+
+      (kind==="delight"?" — gostou muito!":" — foi bom!")+" Um voto por cliente.");
+  }catch(e){
+    voltaLocal();
+    custLikeSync(like,false,kind).catch(function(){});
+    outroMeus.forEach(function(x){custLikeSync(x,true,outro).catch(function(){})});
+    toast("Não consegui registrar o voto — ele é de quem comprou e recebeu. Confira a internet e tente de novo.",7000);
+  }
+  render();
+}
+function orderLikeRowHtml(o){
+  if(orderStatusInfo(o).step!==3)return "";
+  var seen={},items=[];
+  (o.items||[]).forEach(function(it){
+    if(it.productId&&!seen[it.productId]){seen[it.productId]=1;items.push(it)}});
+  if(!items.length)return "";
+  return '<div class="card"><h2>😋 Gostou?</h2>'+
+    '<p class="small">😋 que delícia é gostou muito, 👍 joinha é foi bom. Só quem comprou avalia — '+
+    'um voto por cliente, e dá para trocar ou desfazer.</p>'+
+    items.map(function(it){
+      var fotoMinha=myPhotoFor(o.id,it.productId);
+      return '<div class="like-row"><span class="grow"><strong>'+esc(it.name)+
+        "</strong></span>"+custReactRowHtml("product",it.productId,it.name)+
+        '<button type="button" class="btn ghost small-btn" data-action="cust-photo-open" '+
+        'data-id="'+esc(o.id)+'" data-product="'+esc(it.productId)+'">📸 '+
+        (fotoMinha?(fotoMinha.status==="aprovada"?"Foto publicada ✅":
+          fotoMinha.status==="recusada"?"Mandar outra foto":"Foto em conferência ⏳")
+          :"Mandar foto com o lanche")+"</button></div>";
+    }).join("")+
+    (o.storeId?'<div class="like-row"><span class="grow"><strong>🏪 '+
+      esc(o.storeName||"Loja")+"</strong></span>"+
+      custReactRowHtml("store",o.storeId,o.storeName||"Loja")+"</div>":"")+
+    "</div>";
+}
+
+/* joinha da loja: mesmo cuidado do lanche — so quem comprou e
+   recebeu daquela loja, um por compra, pode desfazer. */
+function custMyStoreLikes(kind){var l=lsGet(ratingMeta(kind).lsS,[]);return Array.isArray(l)?l:[]}
+function storeLikeCountOf(storeId,kind){
+  return voteCounts("storeDelights","storeLikes","storeId",storeId,
+    storeLikeMineOf(storeId,"delight"),
+    storeLikeMineOf(storeId,"like"))[kind];
+}
+function storeLikeEligibleOrders(storeId){
+  return myOrderIds().map(orderById).filter(Boolean).filter(function(o){
+    return o.storeId===storeId&&voteOrderMine(o);
+  }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+}
+function storeLikeMineOf(storeId,kind){
+  var elig={};storeLikeEligibleOrders(storeId).forEach(function(o){elig[o.id]=1});
+  return custMyStoreLikes(kind).filter(function(x){
+    return x.storeId===storeId&&elig[x.orderId]});
+}
+function myVoteStore(storeId){
+  if(storeLikeMineOf(storeId,"delight").length)return "delight";
+  if(storeLikeMineOf(storeId,"like").length)return "like";
+  return null;
+}
+function storeLikeChipHtml(storeId,kind){
+  kind=kind||"like";var meta=ratingMeta(kind);
+  var n=storeLikeCountOf(storeId,kind);
+  var mine=myVoteStore(storeId)===kind;
+  var canVote=storeLikeEligibleOrders(storeId).length>0;
+  var label=meta.emoji+" "+n;
+  if(canVote||mine)
+    return '<button type="button" class="like-chip '+kind+(mine?" on":"")+
+      '" data-action="cust-store-like-toggle" data-kind="'+kind+'" data-id="'+esc(storeId)+
+      '" aria-pressed="'+(mine?"true":"false")+'" aria-label="'+
+      (mine?"Desfazer seu "+meta.nome+" da loja. ":"Marcar "+meta.nome+" nesta loja. ")+
+      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou. Um voto por cliente">'+label+"</button>";
+  return '<span class="like-chip '+kind+'" aria-label="'+n+" "+
+    (n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</span>";
+}
+function storeRatingChipsHtml(storeId){
+  return storeLikeChipHtml(storeId,"delight")+storeLikeChipHtml(storeId,"like");
+}
+async function custStoreLikeSync(like,add,kind){
+  var coll=ratingMeta(kind).collS;
+  var likeId=like.orderId+"_"+like.storeId;
+  if(S.mode==="cloud"&&DB.fs){
+    if(add)await DB.fs.collection(coll).doc(likeId).set({
+      storeId:like.storeId,orderId:like.orderId,
+      customerUid:S.authUid||"",createdAt:like.at||now()});
+    else await DB.fs.collection(coll).doc(likeId).delete();
+  }else{
+    var db=localDb()||seedLocalDb();
+    db[coll]=(db[coll]||[]).concat((S[coll]||[]).filter(function(x){
+      return !(db[coll]||[]).some(function(y){return y.id===x.id})}));
+    db[coll]=db[coll].filter(function(x){return x.id!==likeId});
+    if(add)db[coll].push({id:likeId,storeId:like.storeId,
+      orderId:like.orderId,customerUid:"local",createdAt:like.at||now()});
+    saveLocalDb(db);S[coll]=db[coll];
+  }
+}
+async function custStoreLikeToggle(storeId,kind){
+  kind=kind||"like";var meta=ratingMeta(kind);
+  var outro=kind==="delight"?"like":"delight";
+  var st=profileById(storeId);
+  var nome=st?st.name:"a loja";
+  var antes={delight:custMyStoreLikes("delight"),like:custMyStoreLikes("like")};
+  function voltaLocal(){
+    lsSet(ratingMeta("delight").lsS,antes.delight);
+    lsSet(ratingMeta("like").lsS,antes.like);
+  }
+  if(myVoteStore(storeId)===kind){
+    var meus=storeLikeMineOf(storeId,kind);
+    lsSet(meta.lsS,custMyStoreLikes(kind).filter(function(x){
+      return x.storeId!==storeId}));
+    render();
+    try{
+      for(var i=0;i<meus.length;i++)
+        await withTimeout(custStoreLikeSync(meus[i],false,kind),12000);
+      toast("Voto desfeito em "+nome+".");
+    }catch(e){
+      voltaLocal();render();
+      toast("Não consegui desfazer agora — confira a internet e tente de novo.");
+    }
+    render();return;
+  }
+  var elig=storeLikeEligibleOrders(storeId);
+  if(!elig.length){
+    toast("😋/👍 da loja é de quem comprou e recebeu dela.");return;
+  }
+  var outroMeus=storeLikeMineOf(storeId,outro);
+  lsSet(ratingMeta(outro).lsS,
+    custMyStoreLikes(outro).filter(function(x){return x.storeId!==storeId}));
+  var like={orderId:elig[0].id,storeId:storeId,at:now()};
+  var mine=custMyStoreLikes(kind).filter(function(x){return x.storeId!==storeId});
+  mine.push(like);lsSet(meta.lsS,mine);
+  render();
+  try{
+    for(var j=0;j<outroMeus.length;j++)
+      await withTimeout(custStoreLikeSync(outroMeus[j],false,outro),12000);
+    await withTimeout(custStoreLikeSync(like,true,kind),12000);
+    toast(meta.emoji+" "+meta.nome+" marcado para "+nome+
+      (kind==="delight"?" — gostou muito!":" — foi bom!")+" Um voto por cliente.");
+  }catch(e){
+    voltaLocal();
+    custStoreLikeSync(like,false,kind).catch(function(){});
+    outroMeus.forEach(function(x){custStoreLikeSync(x,true,outro).catch(function(){})});
+    toast("Não consegui registrar o voto — ele é de quem comprou e recebeu da loja. Confira a internet e tente de novo.",7000);
+  }
+  render();
+}
+/* 1.8.95: linha unica dos 4 botoezinhos (audios do dono) */
+function custReactRowHtml(kind,id,label){
+  var chips=kind==="store"?storeRatingChipsHtml(id):ratingChipsHtml(id);
+  return '<span class="react-row" aria-label="Favoritar, avaliar e compartilhar '+
+    esc(label||"")+'">'+favBtnHtml(kind,id,label)+chips+
+    shareMiniBtnHtml(kind,id,label)+"</span>";
+}
+/* ===== 1.8.95 celebracao de marca (audio do dono) =====
+   Lanche bateu marca redonda de 😋/👍: ao abrir o app aparece a
+   arte dele com os numeros e emojis subindo, tipo live. So uma
+   vez por marca e por cliente (guardado no aparelho). */
+var CELEBRA_MARCAS=[10,25,50,100,250,500,1000,2500,5000,10000];
+function celebraMarcaDe(n){
+  var m=0;CELEBRA_MARCAS.forEach(function(x){if(n>=x)m=x});return m;
+}
+function showCelebrationSheet(p,store,d,l,marca,kind,test){
+    var photo=prodPhoto(p)
+      ?'<img class="cel-img" src="'+esc(prodPhoto(p))+'" alt="'+esc(p.name)+'">'
+      :'<div class="cel-ph" aria-hidden="true">😋</div>';
+    var floats="";
+    for(var i=0;i<14;i++){
+      var em=i%3===2?"👍":"😋";
+      floats+='<span class="cel-float" style="left:'+(4+i*6.8)+'%;animation-delay:'+
+        (i*0.22).toFixed(2)+'s" aria-hidden="true">'+em+"</span>";
+    }
+    var h='<div class="celebra">'+floats+
+      '<p class="cel-brand"><img src="'+LOGO+'" alt="Vapt-vupt">Pede no Vapt!</p>'+
+      '<p class="small" style="font-weight:900;color:var(--red);margin:2px 0 8px">'+
+      (test?"🧪 TESTE DO BANNER — dados reais deste lanche":"🎉 MARCA BATIDA NO BAIRRO")+"</p>"+
+      photo+
+      '<h2 style="margin:12px 0 2px">'+esc(p.name)+"</h2>"+
+      '<p class="small" style="margin:0">🏪 '+esc(store.name)+" • "+fmtBRL(p.priceCents)+"</p>"+
+      '<div class="cel-nums">'+
+      '<div class="cel-num"><b>😋 '+d+'</b><span>que delícia</span></div>'+
+      '<div class="cel-num"><b>👍 '+l+'</b><span>joinha</span></div></div>'+
+      '<p class="small">'+(test
+        ?"Banner gerado agora pelo app com a foto, a loja, o preço e os "+
+         "<strong>números reais deste lanche</strong> — nada inventado e nenhuma contagem criada. "+
+         "Quando bater uma marca de verdade, ele aparece assim na abertura."
+        :"Quem comprou aprovou: <strong>"+marca+" "+
+         (kind==="delight"?"😋 que delícia":"👍 joinha")+"</strong> de clientes de verdade.")+"</p>"+
+      '<button type="button" class="btn red big btn-block mt" data-action="cust-open-product" '+
+      'data-id="'+p.id+'" data-store="'+store.id+'">+ Eu quero esse lanche</button>'+
+      '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Agora não</button>'+
+      "</div>";
+    openSheet(h,"celebracao",p.id);
+}
+function maybeCelebrateMilestone(){
+  try{
+    if(S._celebraShown)return;
+    if(S.screen!=="cliente"||S.custView!=="lojas"||S.loading)return;
+    if(!S.products||!S.products.length)return;
+    if(document.querySelector(".overlay"))return;
+    /* 1.8.97 modo teste (pedido do dono): armado no Adm ou na
+       Conta, dispara UMA vez na proxima abertura, so neste
+       aparelho, com numeros de exemplo marcados como teste.
+       Nao grava voto nem contagem nenhuma. */
+    if(VV_CELEBRA_TEST_AT_BOOT&&lsGet("vv_celebra_test",null)){
+      /* 1.8.98: teste tambem e gerado pelo app com dados reais:
+         lanche com mais votos reais (foto desempata), contagem
+         real de agora, logo original. Nada de numero inventado. */
+      var tp=null,tst=null,td=0,tl=0,tscore=-1;
+      S.products.forEach(function(p){
+        if(p.available===false)return;
+        var st=profileById(p.storeId);
+        if(!st||st.role!=="store")return;
+        var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+        var score=(d+l)*2+(prodPhoto(p)?1:0);
+        if(score>tscore){tscore=score;tp=p;tst=st;td=d;tl=l}
+      });
+      if(!tp)return; /* sem lanche ainda: mantem armado */
+      lsDel("vv_celebra_test");VV_CELEBRA_TEST_AT_BOOT=false;
+      S._celebraShown=true;
+      showCelebrationSheet(tp,tst,td,tl,celebraMarcaDe(Math.max(td,tl)),
+        td>=tl?"delight":"like",true);
+      return;
+    }
+    var vistas=lsGet("vv_celebrated_marks",[]);
+    if(!Array.isArray(vistas))vistas=[];
+    var best=null;
+    S.products.forEach(function(p){
+      if(p.available===false)return;
+      var st=profileById(p.storeId);
+      if(!st||st.role!=="store")return;
+      var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+      [["delight",d],["like",l]].forEach(function(par){
+        var marca=celebraMarcaDe(par[1]);
+        if(!marca)return;
+        var key="product:"+p.id+":"+par[0]+":"+marca;
+        if(vistas.indexOf(key)>=0)return;
+        if(!best||marca>best.marca)
+          best={p:p,store:st,d:d,l:l,marca:marca,kind:par[0],key:key};
+      });
+    });
+    if(!best)return;
+    S._celebraShown=true;
+    vistas.push(best.key);lsSet("vv_celebrated_marks",vistas.slice(-200));
+    showCelebrationSheet(best.p,best.store,best.d,best.l,best.marca,best.kind,false);
+  }catch(e){}
+}
+/* ===== 1.8.96 status do dia, seguir loja, foto do cliente e
+   ranking da semana (escolha do dono: itens 1, 5, 7 e 8 das
+   ideias das redes; enquete, video do preparo, contagem de
+   promocao e caixinha de pergunta ficam para depois) =====
+   - Status: loja posta foto do prato de hoje, some em 24h
+     (colecao storeStatus, um documento por loja).
+   - Seguir: cliente segue a loja (colecao storeFollows + copia
+     no aparelho); aviso dentro do app quando a loja abre, posta
+     status ou lanche novo. Sem spam: so loja seguida.
+   - Foto do cliente com o lanche: so quem comprou e recebeu,
+     com autorizacao marcada; nasce "pendente" e so aparece
+     depois que o Adm aprova (moderacao em Bônus e avisos).
+   - Ranking: mais 😋 dos ultimos 7 dias, contagem real de quem
+     comprou (um voto por cliente); sem voto, sem ranking.
+   Sem as regras novas coladas, escrita/leitura dessas colecoes
+   falha em silencio e o resto do app nao quebra. */
+function vv96Photo(x){
+  return x&&/^data:image\/(jpeg|png|webp);base64,/.test(x)&&x.length<400000?x:"";
+}
+/* 1.8.105 pacote do dono (status estilo WhatsApp):
+   - loja posta VARIAS fotos e video curto de ate 30s; cada item
+     some sozinho 24h depois de postado (items[] no mesmo documento
+     da loja; foto antiga de documento velho continua valendo).
+   - video nao cabe num documento do Firestore (teto 1 MB): vai em
+     pedacos na colecao storeStatusChunks e monta no aparelho de
+     quem assiste. Sem as regras novas, o video nao sobe e a tela
+     avisa em portugues (foto continua funcionando).
+   - cliente ve circulos menores em rolamento, anel colorido =
+     nao visto, cinza = ja visto; tocar abre o visualizador com
+     barrinhas que passam sozinhas e viram para a proxima loja.
+   - cliente reage (coracao, que delicia, joinha): uma reacao por
+     cliente em cada item, contagem publica (statusReactions). */
+var STATUS_MAX_ITEMS=8,STATUS_VIDEO_MAX_SEC=30,STATUS_VIDEO_MAX_BYTES=3500000;
+function statusItemsOf(st){
+  if(!st)return [];
+  var items=Array.isArray(st.items)?st.items.slice():[];
+  if(!items.length&&vv96Photo(st.photoData))
+    items=[{id:"legado-"+st.id,kind:"foto",photoData:st.photoData,
+      text:st.text||"",createdAt:st.createdAt||0,expiresAt:st.expiresAt||0}];
+  return items.filter(function(it){
+    return it&&(it.expiresAt||0)>now()&&
+      (it.kind==="video"?!!it.videoId:!!vv96Photo(it.photoData));
+  }).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});
+}
+function storeStatusOf(storeId){
+  var st=(S.storeStatus||[]).find(function(x){return x.id===storeId||x.storeId===storeId});
+  if(!st||!statusItemsOf(st).length)return null;
+  return st;
+}
+function statusLatestAt(st){
+  var items=statusItemsOf(st);
+  return items.length?Math.max.apply(null,items.map(function(i){return i.createdAt||0})):0;
+}
+function statusSeenMap(){
+  var m=lsGet("vv_status_seen",{});return m&&typeof m==="object"?m:{};
+}
+function statusSeen(st){
+  return (statusSeenMap()[st.storeId]||0)>=statusLatestAt(st);
+}
+function markStatusSeen(storeId,at){
+  var m=statusSeenMap();
+  if((m[storeId]||0)<(at||now())){m[storeId]=at||now();lsSet("vv_status_seen",m)}
+}
+function activeStoreStatuses(){
+  return (S.storeStatus||[]).filter(function(st){
+    if(!statusItemsOf(st).length)return false;
+    var loja=profileById(st.storeId);
+    return loja&&loja.role==="store";
+  }).sort(function(a,b){
+    var sa=statusSeen(a)?1:0,sb=statusSeen(b)?1:0;
+    return sa-sb||statusLatestAt(b)-statusLatestAt(a);
+  });
+}
+function statusTimeLeft(st){
+  var items=statusItemsOf(st);
+  var exp=items.length?Math.min.apply(null,items.map(function(i){return i.expiresAt||0})):(st.expiresAt||0);
+  var ms=Math.max(0,exp-now());
+  var h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);
+  if(h>=1)return "some em "+h+"h";
+  if(m>=1)return "some em "+m+" min";
+  return "sumindo agora";
+}
+function statusThumbOf(st){
+  var items=statusItemsOf(st);
+  for(var i=items.length-1;i>=0;i--){
+    var f=vv96Photo(items[i].photoData||items[i].thumbData);
+    if(f)return f;
+  }
+  return vv96Photo(st.photoData);
+}
+function custStatusRowHtml(){
+  var list=activeStoreStatuses();
+  if(!list.length)return "";
+  var h='<div class="vv96-status-head"><h2>📸 Status das lojas</h2>'+
+    '<span class="small muted">prato de hoje, some em 24h</span></div>'+
+    '<div class="vv96-status-row" aria-label="Status do dia das lojas">';
+  h+=list.map(function(st){
+    var loja=profileById(st.storeId);
+    var foto=statusThumbOf(st);
+    var items=statusItemsOf(st);
+    var temVideo=items.some(function(i){return i.kind==="video"});
+    var visto=statusSeen(st);
+    return '<button type="button" class="vv96-status'+(visto?" seen":"")+
+      '" data-action="cust-status-open" data-id="'+esc(st.storeId)+
+      '" aria-label="Ver status de '+esc(loja.name)+
+      (visto?" (já visto)":" (novo)")+'">'+
+      '<span class="ring">'+(foto
+        ?'<img src="'+esc(foto)+'" alt="">'
+        :'<span class="ph">'+esc(initials(loja.name))+"</span>")+
+      (temVideo?'<span class="vbadge" aria-hidden="true">▶</span>':"")+"</span>"+
+      '<span class="nm">'+esc(loja.name)+"</span>"+
+      '<span class="tm">'+items.length+(items.length===1?" foto":" itens")+
+      " • "+esc(statusTimeLeft(st))+"</span></button>";
+  }).join("");
+  return h+"</div>";
+}
+/* ---------- reacoes do status ---------- */
+var STATUS_REACTS=[["coracao","❤️"],["delicia","😋"],["joinha","👍"]];
+function statusReactionsOf(itemId){
+  return (S.statusReactions||[]).filter(function(r){return r.itemId===itemId});
+}
+function myStatusReaction(itemId){
+  var meId=S.authUid||"local";
+  var r=statusReactionsOf(itemId).find(function(x){return x.customerUid===meId});
+  return r?r.kind:null;
+}
+async function toggleStatusReaction(storeId,itemId,kind){
+  var meId=S.authUid||"local";
+  var atual=myStatusReaction(itemId);
+  var docId=meId+"_"+itemId;
+  S.statusReactions=(S.statusReactions||[]).filter(function(r){
+    return !(r.itemId===itemId&&r.customerUid===meId)});
+  if(atual!==kind)
+    S.statusReactions.push({id:docId,customerUid:meId,storeId:storeId,
+      itemId:itemId,kind:kind,createdAt:now()});
+  renderStatusViewer(true);
+  try{
+    if(atual===kind)await dbDelete("statusReactions",docId);
+    else await dbAdd("statusReactions",{id:docId,customerUid:meId,
+      storeId:storeId,itemId:itemId,kind:kind,createdAt:now()});
+  }catch(e){
+    toast("Sua reação ficou só neste aparelho por enquanto.",4200);
+  }
+}
+/* ---------- video em pedacos ---------- */
+var vvStatusVideoUrls={};
+async function loadStatusVideoUrl(item){
+  if(vvStatusVideoUrls[item.videoId])return vvStatusVideoUrls[item.videoId];
+  var parts=[];
+  if(S.mode==="cloud"&&DB.fs){
+    var snap=await DB.fs.collection("storeStatusChunks")
+      .where("videoId","==",item.videoId).get();
+    snap.forEach(function(d){parts.push(d.data())});
+  }else{
+    parts=((S._statusChunks||{})[item.videoId]||[]).slice();
+  }
+  parts.sort(function(a,b){return (a.idx||0)-(b.idx||0)});
+  if(!parts.length)throw new Error("sem pedacos");
+  var b64=parts.map(function(x){return x.data||""}).join("");
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],
+    {type:item.videoMime||"video/webm"}));
+  vvStatusVideoUrls[item.videoId]=url;
+  return url;
+}
+async function saveStatusVideoChunks(storeId,videoId,blob){
+  var buf=await blob.arrayBuffer();
+  var bytes=new Uint8Array(buf),b64="";
+  for(var i=0;i<bytes.length;i+=32768)
+    b64+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+  b64=btoa(b64);
+  var CH=700000,total=Math.ceil(b64.length/CH),parts=[];
+  for(var n=0;n<total;n++)
+    parts.push({id:videoId+"_"+n,storeId:storeId,videoId:videoId,idx:n,
+      total:total,data:b64.slice(n*CH,(n+1)*CH),createdAt:now()});
+  if(S.mode==="cloud"&&DB.fs){
+    for(var k=0;k<parts.length;k++){
+      var d=Object.assign({},parts[k]);var id=d.id;delete d.id;
+      await DB.fs.collection("storeStatusChunks").doc(id).set(d);
+    }
+  }else{
+    S._statusChunks=S._statusChunks||{};
+    S._statusChunks[videoId]=parts;
+  }
+  return total;
+}
+async function deleteStatusVideoChunks(videoId){
+  if(!videoId)return;
+  if(vvStatusVideoUrls[videoId]){
+    try{URL.revokeObjectURL(vvStatusVideoUrls[videoId])}catch(e){}
+    delete vvStatusVideoUrls[videoId];
+  }
+  if(S._statusChunks)delete S._statusChunks[videoId];
+  if(S.mode==="cloud"&&DB.fs){
+    try{
+      var snap=await DB.fs.collection("storeStatusChunks")
+        .where("videoId","==",videoId).get();
+      var dels=[];snap.forEach(function(d){dels.push(d.ref.delete())});
+      await Promise.all(dels);
+    }catch(e){}
+  }
+}
+/* ---------- visualizador estilo WhatsApp ---------- */
+var vvStatusView=null,vvStatusTimer=null;
+function stopStatusTimer(){
+  if(vvStatusTimer){clearInterval(vvStatusTimer);vvStatusTimer=null}
+}
+/* 1.8.106: segurar o dedo pausa o status (barrinha e video);
+   soltar continua de onde parou. Toque curto continua navegando
+   (esquerda volta, direita avanca); segurar nao navega ao soltar. */
+function statusViewerPause(){
+  if(!vvStatusView||vvStatusView.paused)return;
+  vvStatusView.paused=true;
+  vvStatusView.pausedAt=now();
+  var vid=document.getElementById("vvst-video");
+  if(vid&&!vid.paused)vid.pause();
+  var chip=document.getElementById("vvst-paused");
+  if(chip)chip.hidden=false;
+}
+function statusViewerResume(){
+  if(!vvStatusView||!vvStatusView.paused)return;
+  vvStatusView.paused=false;
+  /* empurra o inicio pelo tempo segurado: a barrinha continua
+     exatamente de onde parou, sem pular nem recomecar */
+  vvStatusView.startedAt+=now()-(vvStatusView.pausedAt||now());
+  vvStatusView.pausedAt=0;
+  var vid=document.getElementById("vvst-video");
+  if(vid&&vid.src&&vid.paused&&!vid.ended){
+    var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});
+  }
+  var chip=document.getElementById("vvst-paused");
+  if(chip)chip.hidden=true;
+}
+function wireStatusHold(stage){
+  if(!stage)return;
+  var HOLD_MS=260; /* acima disso e segurar, nao toque */
+  stage.addEventListener("pointerdown",function(ev){
+    if(!vvStatusView)return;
+    if(vvStatusView.holdPointerId!=null)return; /* um dedo so */
+    vvStatusView.holdPointerId=ev.pointerId;
+    vvStatusView.holdStartedAt=now();
+    vvStatusView.suppressNav=false;
+    statusViewerPause();
+  });
+  function soltar(ev){
+    if(!vvStatusView)return;
+    if(vvStatusView.holdPointerId==null)return;
+    if(ev&&ev.pointerId!=null&&ev.pointerId!==vvStatusView.holdPointerId)return;
+    var segurou=now()-(vvStatusView.holdStartedAt||now())>=HOLD_MS;
+    vvStatusView.holdPointerId=null;
+    vvStatusView.holdStartedAt=0;
+    if(segurou){
+      /* segurou para olhar: ao soltar, NAO avanca/volta */
+      vvStatusView.suppressNav=true;
+      vvStatusView.suppressNavAt=now();
+    }
+    statusViewerResume();
+  }
+  stage.addEventListener("pointerup",soltar);
+  stage.addEventListener("pointercancel",soltar);
+  stage.addEventListener("pointerleave",soltar);
+  /* o clique que nasce ao soltar o dedo nao pode navegar */
+  stage.addEventListener("click",function(ev){
+    if(vvStatusView&&vvStatusView.suppressNav&&
+       now()-(vvStatusView.suppressNavAt||0)<700){
+      vvStatusView.suppressNav=false;
+      ev.preventDefault();ev.stopPropagation();
+    }
+  },true);
+  /* segurar nao pode abrir menu de salvar imagem/texto */
+  ["contextmenu","selectstart","dragstart"].forEach(function(evName){
+    stage.addEventListener(evName,function(ev){
+      ev.preventDefault();ev.stopPropagation();
+    },true);
+  });
+}
+function openCustStatusSheet(storeId){
+  var list=activeStoreStatuses();
+  var idx=list.findIndex(function(st){return st.storeId===storeId});
+  if(idx<0){toast("Esse status já sumiu (dura 24 horas).");render();return}
+  vvStatusView={stores:list.map(function(st){return st.storeId}),
+    si:idx,ii:0,startedAt:now(),durMs:5000,paused:false,pausedAt:0,
+    holdPointerId:null,holdStartedAt:0,suppressNav:false,suppressNavAt:0};
+  renderStatusViewer(false);
+}
+function statusViewCurrent(){
+  if(!vvStatusView)return null;
+  var storeId=vvStatusView.stores[vvStatusView.si];
+  var st=storeStatusOf(storeId),loja=profileById(storeId);
+  if(!st||!loja)return null;
+  var items=statusItemsOf(st);
+  if(vvStatusView.ii>=items.length)vvStatusView.ii=items.length-1;
+  return {storeId:storeId,st:st,loja:loja,items:items,
+    item:items[vvStatusView.ii]};
+}
+function renderStatusViewer(keepProgress){
+  var cur=statusViewCurrent();
+  if(!cur){stopStatusTimer();closeSheet();render();return}
+  if(!keepProgress){
+    vvStatusView.startedAt=now();
+    vvStatusView.paused=false;vvStatusView.pausedAt=0;
+    vvStatusView.holdPointerId=null;vvStatusView.holdStartedAt=0;
+    vvStatusView.durMs=cur.item.kind==="video"
+      ?Math.min(STATUS_VIDEO_MAX_SEC,cur.item.durationSec||15)*1000:5000;
+  }
+  markStatusSeen(cur.storeId,statusLatestAt(cur.st));
+  var bars=cur.items.map(function(it,i){
+    return '<span class="vvst-bar'+(i<vvStatusView.ii?" done":"")+'">'+
+      '<i'+(i===vvStatusView.ii?' id="vvst-bar-fill"':"")+"></i></span>";
+  }).join("");
+  var media=cur.item.kind==="video"
+    ?'<video class="vvst-media" id="vvst-video" playsinline draggable="false" '+
+      (vvStatusVideoUrls[cur.item.videoId]
+        ?'src="'+esc(vvStatusVideoUrls[cur.item.videoId])+'"'+
+          (vvStatusView.paused?"":" autoplay"):"")+
+      ' poster="'+esc(vv96Photo(cur.item.thumbData)||"")+'"></video>'
+     :'<img class="vvst-media" draggable="false" src="'+esc(vv96Photo(cur.item.photoData))+
+      '" alt="Status de '+esc(cur.loja.name)+'">';
+  var counts={};statusReactionsOf(cur.item.id).forEach(function(r){
+    counts[r.kind]=(counts[r.kind]||0)+1});
+  var minha=myStatusReaction(cur.item.id);
+  var reacts=STATUS_REACTS.map(function(r){
+    return '<button type="button" class="'+(minha===r[0]?"on":"")+
+      '" data-action="cust-status-react" data-kind="'+r[0]+
+      '" aria-label="Reagir '+r[1]+'" aria-pressed="'+
+      (minha===r[0]?"true":"false")+'">'+r[1]+
+      (counts[r[0]]?" "+counts[r[0]]:"")+"</button>";
+  }).join("");
+  var h='<div class="vvst-view">'+
+    '<div class="vvst-bars" aria-hidden="true">'+bars+"</div>"+
+    '<div class="vvst-head"><span class="avatar store" style="width:38px;height:38px">'+
+    esc(initials(cur.loja.name))+'</span><span class="grow"><strong>'+
+    esc(cur.loja.name)+'</strong><br><span class="small muted">'+
+    esc(statusTimeLeft(cur.st))+" • "+
+    (storeOpen(cur.loja)?"🟢 aberta agora":"🔴 fechada agora")+
+    "</span></span>"+followBtnHtml(cur.loja)+"</div>"+
+    '<div class="vvst-stage" aria-label="Status. Toque nas laterais para navegar; segure o dedo para pausar.">'+media+
+    '<span class="vvst-paused" id="vvst-paused"'+(vvStatusView.paused?"":" hidden")+'>⏸ Pausado — solte para continuar</span>'+
+    '<button type="button" class="vvst-nav prev" data-action="cust-status-prev" aria-label="Status anterior"></button>'+
+    '<button type="button" class="vvst-nav next" data-action="cust-status-next" aria-label="Próximo status"></button>'+
+    (cur.item.text?'<div class="vvst-cap">'+esc(cur.item.text)+"</div>":"")+
+    "</div>"+
+    '<div class="vvst-react" aria-label="Reagir a este status">'+reacts+"</div>"+
+    '<div class="btn-row mt" style="align-items:center">'+
+    '<button type="button" class="btn red big" style="flex:1" data-action="cust-open-store" data-id="'+
+    esc(cur.loja.id)+'">Ver a loja e pedir</button>'+
+    '<button type="button" class="btn ghost big" data-action="close-sheet">Fechar</button>'+
+    "</div></div>";
+  openSheet(h,"cust-status","viewer");
+  if(cur.item.kind==="video"&&!vvStatusVideoUrls[cur.item.videoId]){
+    loadStatusVideoUrl(cur.item).then(function(url){
+      var v=document.getElementById("vvst-video");
+      if(v&&statusViewCurrent()&&statusViewCurrent().item.id===cur.item.id){
+        v.src=url;
+        if(!vvStatusView.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+      }
+    }).catch(function(){
+      toast("Não consegui carregar o vídeo agora. Toque para o próximo.",4200);
+    });
+  }
+  wireStatusHold(document.querySelector(".vvst-stage"));
+  var vid=document.getElementById("vvst-video");
+  if(vid){
+    vid.onended=function(){if(!vvStatusView.paused)statusViewerStep(1)};
+    vid.onloadedmetadata=function(){
+      if(isFinite(vid.duration)&&vid.duration>0)
+        vvStatusView.durMs=Math.min(STATUS_VIDEO_MAX_SEC,vid.duration)*1000;
+    };
+  }
+  stopStatusTimer();
+  vvStatusTimer=setInterval(function(){
+    if(!document.getElementById("vvst-bar-fill")){stopStatusTimer();return}
+    if(vvStatusView.paused)return; /* segurando: barrinha parada */
+    var pct=Math.min(100,(now()-vvStatusView.startedAt)/vvStatusView.durMs*100);
+    var fill=document.getElementById("vvst-bar-fill");
+    if(fill)fill.style.width=pct+"%";
+    if(pct>=100)statusViewerStep(1);
+  },100);
+}
+function statusViewerStep(dir){
+  if(!vvStatusView)return;
+  var cur=statusViewCurrent();
+  if(!cur){stopStatusTimer();closeSheet();render();return}
+  var ii=vvStatusView.ii+dir;
+  if(ii<0){
+    if(vvStatusView.si>0){
+      vvStatusView.si--;
+      var prev=storeStatusOf(vvStatusView.stores[vvStatusView.si]);
+      vvStatusView.ii=prev?statusItemsOf(prev).length-1:0;
+    }else vvStatusView.ii=0;
+  }else if(ii>=cur.items.length){
+    if(vvStatusView.si<vvStatusView.stores.length-1){
+      vvStatusView.si++;vvStatusView.ii=0; /* vira para a outra loja */
+    }else{
+      stopStatusTimer();vvStatusView=null;closeSheet();render();return;
+    }
+  }else vvStatusView.ii=ii;
+  renderStatusViewer(false);
+}
+/* ---------- seguir a loja ---------- */
+function custFollowsLocal(){
+  var l=lsGet("vv_cust_follows",[]);return Array.isArray(l)?l:[];
+}
+function custFollowing(storeId){
+  if(custFollowsLocal().indexOf(storeId)>=0)return true;
+  return (S.storeFollows||[]).some(function(f){
+    return f.storeId===storeId&&(!S.authUid||f.customerUid===S.authUid)});
+}
+function followBtnHtml(store){
+  if(!store)return "";
+  var on=custFollowing(store.id);
+  return '<button type="button" class="vv96-follow'+(on?" on":"")+
+    '" data-action="cust-follow-toggle" data-id="'+esc(store.id)+
+    '" aria-pressed="'+(on?"true":"false")+'" aria-label="'+
+    (on?"Deixar de seguir ":"Seguir ")+esc(store.name)+
+    ' para receber avisos dela">'+(on?"✓ Seguindo":"🔔 Seguir")+"</button>";
+}
+async function custFollowToggle(storeId){
+  var loja=profileById(storeId);
+  var nome=loja?loja.name:"a loja";
+  var local=custFollowsLocal();
+  var on=custFollowing(storeId);
+  if(on){
+    lsSet("vv_cust_follows",local.filter(function(x){return x!==storeId}));
+    S.storeFollows=(S.storeFollows||[]).filter(function(f){
+      return !(f.storeId===storeId&&(!S.authUid||f.customerUid===S.authUid))});
+    toast("Você deixou de seguir "+nome+".");
+  }else{
+    if(local.indexOf(storeId)<0){local.push(storeId);lsSet("vv_cust_follows",local)}
+    toast("🔔 Seguindo "+nome+"! Avisamos aqui quando ela abrir, postar o prato do dia ou lanche novo.");
+  }
+  render();
+  /* servidor: um documento por cliente+loja; sem regras novas,
+     fica so no aparelho e sobe numa proxima vez */
+  try{
+    if(S.mode==="cloud"&&DB.fs&&S.authUid){
+      var ref=DB.fs.collection("storeFollows").doc(S.authUid+"_"+storeId);
+      if(on)await ref.delete();
+      else await ref.set({customerUid:S.authUid,storeId:storeId,createdAt:now()});
+    }else if(S.mode!=="cloud"){
+      var db=localDb()||seedLocalDb();
+      db.storeFollows=(db.storeFollows||[]).filter(function(f){
+        return !(f.storeId===storeId&&f.customerUid==="local")});
+      if(!on)db.storeFollows.push({id:"local_"+storeId,customerUid:"local",
+        storeId:storeId,createdAt:now()});
+      saveLocalDb(db);S.storeFollows=db.storeFollows;
+    }
+  }catch(e){}
+}
+function storeFollowersCount(storeId){
+  var seen={};
+  (S.storeFollows||[]).forEach(function(f){
+    if(f.storeId===storeId)seen[f.customerUid||f.id]=1});
+  return Object.keys(seen).length;
+}
+/* avisos de quem segue: loja abriu hoje, status novo ou lanche
+   novo — uma linha discreta na home, com dispensar. */
+function followSeenMap(){
+  var m=lsGet("vv_follow_seen",{});return m&&typeof m==="object"?m:{};
+}
+function followAlerts(){
+  var out=[],seen=followSeenMap(),hoje=new Date().toDateString();
+  custFollowsLocal().forEach(function(storeId){
+    var loja=profileById(storeId);
+    if(!loja||loja.role!=="store")return;
+    var sv=seen[storeId]||{};
+    var st=storeStatusOf(storeId);
+    if(st&&(st.createdAt||0)>(sv.statusAt||0))
+      out.push({storeId:storeId,kind:"status",at:st.createdAt,
+        txt:"📸 "+loja.name+" postou o prato de hoje"});
+    var novo=storeProducts(storeId,true).filter(function(p){
+      return (p.createdAt||0)>(sv.prodAt||0)&&
+        (p.createdAt||0)>now()-7*86400000;
+    }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)})[0];
+    if(novo)
+      out.push({storeId:storeId,kind:"produto",at:novo.createdAt,
+        txt:"🆕 Lanche novo na "+loja.name+": "+novo.name});
+    if(storeOpen(loja)&&sv.openDay!==hoje)
+      out.push({storeId:storeId,kind:"abriu",at:now(),
+        txt:"🟢 "+loja.name+" está aberta agora"});
+  });
+  return out.sort(function(a,b){return b.at-a.at}).slice(0,3);
+}
+function markFollowSeen(storeId){
+  var seen=followSeenMap(),sv=seen[storeId]||{};
+  var st=storeStatusOf(storeId);
+  if(st)sv.statusAt=st.createdAt||now();
+  var prods=storeProducts(storeId,true);
+  if(prods.length)sv.prodAt=Math.max.apply(null,
+    prods.map(function(p){return p.createdAt||0}));
+  sv.openDay=new Date().toDateString();
+  seen[storeId]=sv;lsSet("vv_follow_seen",seen);
+}
+function followAlertsHtml(){
+  var alerts=followAlerts();
+  if(!alerts.length)return "";
+  return alerts.map(function(a){
+    return '<div class="vv96-banner"><button type="button" '+
+      'class="store-card new-order main" data-action="cust-follow-alert-open" '+
+      'data-id="'+esc(a.storeId)+'"><span class="grow"><strong>'+
+      esc(a.txt)+'</strong><br><span class="small">Loja que você segue — toque para ver</span></span>'+
+      '<span class="sc-chev" aria-hidden="true">›</span></button>'+
+      '<button type="button" class="btn ghost small-btn" data-action="cust-follow-alert-dismiss" '+
+      'data-id="'+esc(a.storeId)+'" aria-label="Dispensar aviso">✕</button></div>';
+  }).join("");
+}
+/* ---------- ranking honesto da semana ---------- */
+function weeklyDelightRanking(){
+  var desde=now()-7*86400000,porProduto={};
+  function soma(productId,uid,at){
+    if(!productId||(at||0)<desde)return;
+    porProduto[productId]=porProduto[productId]||{};
+    porProduto[productId][uid||"local"]=1; /* um voto por cliente */
+  }
+  (S.productDelights||[]).forEach(function(x){
+    soma(x.productId,x.customerUid||x.id,x.createdAt)});
+  custMyLikes("delight").forEach(function(x){
+    if(likeMineOf(x.productId,"delight").some(function(y){
+      return y.orderId===x.orderId}))
+      soma(x.productId,S.authUid||"local",x.at)});
+  var out=[];
+  Object.keys(porProduto).forEach(function(pid){
+    var p=productById(pid);
+    if(!p||p.available===false||!(p.priceCents>0))return;
+    var loja=profileById(p.storeId);
+    if(!loja||loja.role!=="store")return;
+    out.push({p:p,store:loja,n:Object.keys(porProduto[pid]).length});
+  });
+  return out.sort(function(a,b){
+    return b.n-a.n||String(a.p.name).localeCompare(String(b.p.name));
+  }).slice(0,5);
+}
+function custRankingHtml(){
+  var rank=weeklyDelightRanking();
+  if(!rank.length)return ""; /* sem voto de verdade, sem ranking */
+  var medalhas=["🥇","🥈","🥉","4º","5º"];
+  var h="<h2>🏆 Mais 😋 da semana</h2>"+
+    '<p class="small mb">Os lanches com mais “que delícia” de quem comprou nos últimos 7 dias.</p>';
+  h+=rank.map(function(it,i){
+    var foto=prodPhoto(it.p);
+    return '<button type="button" class="vv96-rank-row" data-action="cust-open-product" '+
+      'data-id="'+esc(it.p.id)+'" data-store="'+esc(it.store.id)+
+      '" aria-label="'+(i+1)+'º lugar: '+esc(it.p.name)+", "+it.n+' que delícia esta semana">'+
+      '<span class="vv96-rank-n">'+medalhas[i]+"</span>"+
+      (foto?'<img src="'+esc(foto)+'" alt="">':"")+
+      '<span class="grow"><strong>'+esc(it.p.name)+"</strong>"+
+      '<span class="small" style="display:block">🏪 '+esc(it.store.name)+
+      (storeOpen(it.store)?"":" • fechada agora")+" • "+fmtBRL(it.p.priceCents)+"</span></span>"+
+      '<span class="like-chip delight on">😋 '+it.n+"</span></button>";
+  }).join("");
+  return h;
+}
+/* ---------- foto do cliente com o lanche ---------- */
+function approvedPhotosOf(filter){
+  return (S.customerPhotos||[]).filter(function(x){
+    return x.status==="aprovada"&&vv96Photo(x.photoData)&&filter(x);
+  }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+}
+function custPhotosHtml(titulo,list){
+  if(!list.length)return "";
+  return "<h2>"+titulo+"</h2>"+
+    '<div class="vv96-photos">'+list.slice(0,10).map(function(x){
+      return '<figure class="vv96-photo"><img src="'+esc(vv96Photo(x.photoData))+
+        '" alt="Foto de cliente com '+esc(x.productName||"o lanche")+'" loading="lazy">'+
+        "<figcaption>"+esc(x.customerName||"Cliente")+
+        (x.productName?" • "+esc(x.productName):"")+"</figcaption></figure>";
+    }).join("")+"</div>";
+}
+function myPhotoFor(orderId,productId){
+  return (S.customerPhotos||[]).find(function(x){
+    return x.orderId===orderId&&x.productId===productId&&
+      (!S.authUid||x.customerUid===S.authUid)})||null;
+}
+var custPhotoDraft=null;
+function openCustPhotoSheet(orderId,productId){
+  var o=orderById(orderId),p=productById(productId);
+  if(!o||!p){toast("Pedido não encontrado.");return}
+  custPhotoDraft={orderId:orderId,productId:productId,photoData:""};
+  var atual=myPhotoFor(orderId,productId);
+  var h="<h2>📸 Sua foto com o lanche</h2>"+
+    '<p class="small">Mostre o <strong>'+esc(p.name)+"</strong> da "+
+    esc(o.storeName||"loja")+" para o bairro. A foto passa pela conferência do "+
+    "administrador antes de aparecer — nada é publicado sem a sua autorização.</p>"+
+    (atual?'<div class="okbox">Sua foto atual está <strong>'+
+      (atual.status==="aprovada"?"publicada ✅":
+       atual.status==="recusada"?"recusada":"aguardando conferência ⏳")+
+      "</strong>. Mandar outra substitui.</div>":"")+
+    '<div id="vv96-photo-preview" class="mt"></div>'+
+    '<div class="btn-row mt">'+
+    '<label class="btn dark small-btn" for="vv96-photo-cam">📷 Tirar foto</label>'+
+    '<label class="btn ghost small-btn" for="vv96-photo-file">Galeria</label></div>'+
+    '<input type="file" id="vv96-photo-cam" class="file-hidden" accept="image/*" capture="environment">'+
+    '<input type="file" id="vv96-photo-file" class="file-hidden" accept="image/*">'+
+    '<label class="fl" style="display:flex;gap:8px;align-items:flex-start;font-weight:750">'+
+    '<input type="checkbox" id="vv96-photo-ok" style="margin-top:3px"> '+
+    "<span>Autorizo o Vapt-vupt a mostrar esta foto no lanche e na loja, "+
+    "com meu primeiro nome.</span></label>"+
+    '<div id="vv96-photo-err"></div>'+
+    '<button type="button" class="btn red big btn-block mt" data-action="cust-photo-send">Enviar para conferência</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Agora não</button>';
+  openSheet(h,"cust-photo",orderId+":"+productId);
+  ["vv96-photo-cam","vv96-photo-file"].forEach(function(fid){
+    var inp=document.getElementById(fid);
+    if(!inp)return;
+    inp.addEventListener("change",async function(){
+      var f=inp.files[0];inp.value="";if(!f)return;
+      try{
+        custPhotoDraft.photoData=await compressImageFile(f,560,0.72);
+        var prev=document.getElementById("vv96-photo-preview");
+        if(prev)prev.innerHTML='<img class="vv96-mod-img" src="'+
+          esc(custPhotoDraft.photoData)+'" alt="Sua foto escolhida">';
+      }catch(e){toast("Não consegui abrir essa foto. Tente outra ou da galeria.",5200)}
+    });
+  });
+}
+async function custPhotoSend(){
+  var err=document.getElementById("vv96-photo-err");
+  function fail(msg){
+    if(err)err.innerHTML='<div class="err">'+esc(msg)+"</div>";
+    toast("⚠️ "+msg,5200);
+  }
+  if(!custPhotoDraft)return;
+  if(!custPhotoDraft.photoData){fail("Escolha a foto primeiro (câmera ou galeria).");return}
+  var ok=document.getElementById("vv96-photo-ok");
+  if(!ok||!ok.checked){fail("Marque a autorização para a foto poder aparecer.");return}
+  var o=orderById(custPhotoDraft.orderId),p=productById(custPhotoDraft.productId);
+  if(!o||!p){fail("Pedido não encontrado.");return}
+  var cust=customerData();
+  var primeiro=String(cust.name||"Cliente").trim().split(/\s+/)[0]||"Cliente";
+  var doc={
+    id:(S.authUid||"local")+"_"+o.id+"_"+p.id,
+    customerUid:S.authUid||"local",orderId:o.id,productId:p.id,
+    storeId:o.storeId||p.storeId,productName:p.name,
+    storeName:o.storeName||"",customerName:primeiro,
+    photoData:custPhotoDraft.photoData,status:"pendente",
+    permission:true,createdAt:now()
+  };
+  try{
+    await dbAdd("customerPhotos",doc);
+    S.customerPhotos=(S.customerPhotos||[]).filter(function(x){return x.id!==doc.id});
+    S.customerPhotos.push(doc);
+    closeSheet();render();
+    toast("📸 Foto enviada! Ela aparece depois da conferência do administrador.",6200);
+  }catch(e){
+    fail("Não consegui enviar agora. Confira a internet e tente de novo — sua foto não foi publicada.");
+  }
+}
+/* ---------- loja: status do dia + seguidores ---------- */
+function storeStatusCardHtml(){
+  var m=me();if(!m||m.role!=="store")return "";
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  var seguidores=storeFollowersCount(m.id);
+  return '<div class="card"><h2>📸 Status do dia</h2>'+
+    '<p class="small">Fotos e vídeo curto (até 30s) do prato de hoje no '+
+    "topo do app do cliente. Cada um some sozinho em 24 horas. 🔔 <strong>"+
+    seguidores+(seguidores===1?" seguidor":" seguidores")+"</strong> "+
+    (seguidores===1?"recebe":"recebem")+" aviso quando você abre, "+
+    "posta status ou lanche novo.</p>"+
+    (items.length
+      ?'<p class="small"><strong>'+items.length+
+        (items.length===1?" item no ar":" itens no ar")+"</strong> • "+
+        esc(statusTimeLeft(st))+"</p>"
+      :'<p class="small muted">Nenhum status no ar agora.</p>')+
+    '<div class="btn-row mt">'+
+    '<button type="button" class="btn red small-btn" data-action="store-status-open">'+
+    (items.length?"Postar mais foto/vídeo":"Postar foto ou vídeo")+"</button>"+
+    '<button type="button" class="btn green small-btn" data-action="store-share-open" '+
+    'aria-label="Compartilhar minha loja no WhatsApp">'+appIcon("whatsapp")+
+    " Compartilhar loja</button>"+
+    (items.length?'<button type="button" class="btn ghost small-btn" data-action="store-status-remove">Remover tudo</button>':"")+
+    "</div></div>";
+}
+/* compartilhar da loja: mesmo botaozinho/folhinha do cliente,
+   texto na voz da loja, link cai direto na loja (foto em
+   evidencia na previa pelo Worker /compartilhar) */
+function storeShareText(){
+  var m=me();if(!m)return "";
+  return "🏪 *"+m.name+"* está no Vapt-vupt!"+
+    (m.bairro?" ("+m.bairro+")":"")+
+    "\nVeja o cardápio e peça pelo celular:\n*Pede no Vapt!* 👇\n"+
+    custShareLink("store",m.id);
+}
+function openStoreShareSheet(){
+  var m=me();if(!m)return;
+  var text=storeShareText();
+  var h="<h2>Compartilhar minha loja</h2>"+
+    '<p class="small">Mande para seus clientes no WhatsApp ou poste no '+
+    "seu status: quem tocar no link cai direto na sua loja.</p>"+
+    '<div class="cart-share">'+esc(text)+"</div>"+
+    '<a class="btn green big btn-block" target="_blank" rel="noopener" '+
+    'href="https://wa.me/?text='+encodeURIComponent(text)+'">'+
+    appIcon("whatsapp")+" Enviar pelo WhatsApp</a>"+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="store-share-native">Compartilhar em outros apps</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="store-share-copy">Copiar o link</button>'+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"store-share",m.id);
+}
+async function storeShareNative(){
+  var text=storeShareText();
+  if(navigator.share){
+    try{await navigator.share({title:"Vapt-vupt",text:text});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  await copyText(text,"Texto com o link copiado! Cole onde quiser compartilhar.");
+}
+var storeStatusRec=null;
+function statusItemRowHtml(it){
+  var foto=vv96Photo(it.photoData||it.thumbData);
+  var reacts=statusReactionsOf(it.id);
+  var counts={};reacts.forEach(function(r){counts[r.kind]=(counts[r.kind]||0)+1});
+  var reactTxt=STATUS_REACTS.filter(function(r){return counts[r[0]]})
+    .map(function(r){return r[1]+" "+counts[r[0]]}).join("  ");
+  return '<div class="vvst-item">'+
+    (foto?'<img src="'+esc(foto)+'" alt="">'
+      :'<span class="linha-ic" aria-hidden="true">'+
+        (it.kind==="video"?"🎬":"📸")+"</span>")+
+    '<span class="grow"><strong>'+
+    (it.kind==="video"?"🎬 Vídeo "+Math.round(it.durationSec||0)+"s":"📸 Foto")+
+    "</strong>"+
+    (it.text?'<br><span class="small">'+esc(it.text)+"</span>":"")+
+    '<br><span class="small muted">'+esc(fmtDate(it.createdAt))+
+    (reactTxt?" • "+reactTxt:"")+"</span></span>"+
+    '<button type="button" class="btn ghost small-btn" data-action="store-status-item-remove" data-id="'+
+    esc(it.id)+'">Remover</button></div>';
+}
+function openStoreStatusSheet(){
+  var m=me();if(!m)return;
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  var h="<h2>📸 Status do dia</h2>"+
+    '<p class="small">Poste <strong>várias fotos</strong> e <strong>vídeo '+
+    "curto de até 30 segundos</strong> do prato de hoje. Aparece nos "+
+    "círculos do topo do app do cliente e cada item some em 24 horas. "+
+    "No máximo "+STATUS_MAX_ITEMS+" itens no ar.</p>"+
+    '<label class="fl" for="vv96-status-text">Frase do próximo item (opcional)</label>'+
+    '<input type="text" id="vv96-status-text" maxlength="120" value="" '+
+    'placeholder="Ex.: Pastel de carne saindo do forno!">'+
+    '<div class="btn-row mt">'+
+    '<label class="btn dark small-btn" for="vv96-status-cam">📷 Tirar foto</label>'+
+    '<label class="btn ghost small-btn" for="vv96-status-file">Fotos da galeria</label></div>'+
+    '<input type="file" id="vv96-status-cam" class="file-hidden" accept="image/*" capture="environment">'+
+    '<input type="file" id="vv96-status-file" class="file-hidden" accept="image/*" multiple>'+
+    '<div class="btn-row mt">'+
+    '<button type="button" class="btn dark small-btn" data-action="store-status-video-record">🎬 Gravar vídeo (30s)</button>'+
+    '<label class="btn ghost small-btn" for="vv96-status-video-file">Vídeo da galeria</label></div>'+
+    '<input type="file" id="vv96-status-video-file" class="file-hidden" accept="video/*">'+
+    '<div id="vv96-status-rec" class="mt"></div>'+
+    '<div id="vv96-status-err"></div>'+
+    (items.length
+      ?'<h3 class="mt">No ar agora ('+items.length+")</h3>"+
+        '<div class="vvst-items">'+items.map(statusItemRowHtml).join("")+"</div>"
+      :'<p class="small muted mt">Nenhum item no ar. Poste a primeira foto!</p>')+
+    '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"store-status",m.id);
+  var cam=document.getElementById("vv96-status-cam");
+  var gal=document.getElementById("vv96-status-file");
+  var vid=document.getElementById("vv96-status-video-file");
+  if(cam)cam.addEventListener("change",function(){
+    var f=cam.files[0];cam.value="";if(f)addStatusPhotos([f]);
+  });
+  if(gal)gal.addEventListener("change",function(){
+    var fs=Array.prototype.slice.call(gal.files||[]);gal.value="";
+    if(fs.length)addStatusPhotos(fs);
+  });
+  if(vid)vid.addEventListener("change",function(){
+    var f=vid.files[0];vid.value="";if(f)addStatusVideoFile(f);
+  });
+}
+function statusSheetFail(msg){
+  var err=document.getElementById("vv96-status-err");
+  if(err)err.innerHTML='<div class="err">'+esc(msg)+"</div>";
+  toast("⚠️ "+msg,5600);
+}
+async function saveStatusItems(m,items){
+  items=items.filter(function(it){return (it.expiresAt||0)>now()})
+    .slice(-STATUS_MAX_ITEMS);
+  if(!items.length){
+    await dbDelete("storeStatus",m.id);
+    S.storeStatus=(S.storeStatus||[]).filter(function(x){return x.id!==m.id});
+    return;
+  }
+  var firstFoto=items.find(function(i){return vv96Photo(i.photoData||i.thumbData)});
+  var doc={id:m.id,storeId:m.id,storeName:m.name||"",
+    photoData:firstFoto?vv96Photo(firstFoto.photoData||firstFoto.thumbData):"",
+    text:items[items.length-1].text||"",
+    items:items,
+    createdAt:Math.min.apply(null,items.map(function(i){return i.createdAt||now()})),
+    expiresAt:Math.max.apply(null,items.map(function(i){return i.expiresAt||0})),
+    updatedAt:now()};
+  await dbAdd("storeStatus",doc);
+  S.storeStatus=(S.storeStatus||[]).filter(function(x){return x.id!==doc.id});
+  S.storeStatus.push(doc);
+}
+async function addStatusPhotos(files){
+  var m=me();if(!m)return;
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  var frase=String(fieldVal("vv96-status-text")||"").trim().slice(0,120);
+  var added=0;
+  try{
+    for(var i=0;i<files.length;i++){
+      if(items.length>=STATUS_MAX_ITEMS){
+        statusSheetFail("Máximo de "+STATUS_MAX_ITEMS+" itens no ar. Remova um para postar outro.");
+        break;
+      }
+      var data=await compressImageFile(files[i],560,0.7);
+      items.push({id:uid(),kind:"foto",photoData:data,
+        text:i===0?frase:"",createdAt:now(),expiresAt:now()+24*3600000});
+      added++;
+    }
+    if(added){
+      await saveStatusItems(m,items);
+      toast("📸 "+(added===1?"Foto publicada":added+" fotos publicadas")+
+        " por 24 horas! Quem segue a loja é avisado.",6200);
+      openStoreStatusSheet();
+    }
+  }catch(e){
+    statusSheetFail("Não consegui publicar agora. Confira a internet e tente de novo.");
+  }
+}
+function videoFileMeta(file){
+  return new Promise(function(resolve){
+    var url=URL.createObjectURL(file);
+    var v=document.createElement("video");
+    v.preload="metadata";v.muted=true;v.playsInline=true;
+    v.onloadedmetadata=function(){
+      var dur=isFinite(v.duration)?v.duration:0;
+      try{v.currentTime=Math.min(0.6,Math.max(0,dur-0.1))}catch(e){}
+      v.onseeked=function(){
+        var thumb="";
+        try{
+          var c=document.createElement("canvas");
+          var w=320,h=Math.max(1,Math.round(320*(v.videoHeight||9)/(v.videoWidth||16)));
+          c.width=w;c.height=h;
+          c.getContext("2d").drawImage(v,0,0,w,h);
+          thumb=c.toDataURL("image/jpeg",0.7);
+        }catch(e){}
+        URL.revokeObjectURL(url);
+        resolve({durationSec:dur,thumbData:thumb});
+      };
+      setTimeout(function(){URL.revokeObjectURL(url);
+        resolve({durationSec:dur,thumbData:""})},2500);
+    };
+    v.onerror=function(){URL.revokeObjectURL(url);
+      resolve({durationSec:0,thumbData:""})};
+    v.src=url;
+  });
+}
+async function publishStatusVideo(blob,mime,durationSec,thumbData){
+  var m=me();if(!m)return;
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  if(items.length>=STATUS_MAX_ITEMS){
+    statusSheetFail("Máximo de "+STATUS_MAX_ITEMS+" itens no ar. Remova um para postar outro.");
+    return;
+  }
+  var frase=String(fieldVal("vv96-status-text")||"").trim().slice(0,120);
+  var videoId=uid();
+  try{
+    await saveStatusVideoChunks(m.id,videoId,blob);
+    items.push({id:uid(),kind:"video",videoId:videoId,
+      videoMime:mime||blob.type||"video/webm",
+      durationSec:Math.round(durationSec||0),thumbData:thumbData||"",
+      text:frase,createdAt:now(),expiresAt:now()+24*3600000});
+    await saveStatusItems(m,items);
+    toast("🎬 Vídeo publicado por 24 horas! Quem segue a loja é avisado.",6200);
+    openStoreStatusSheet();
+  }catch(e){
+    await deleteStatusVideoChunks(videoId);
+    statusSheetFail("Não consegui publicar o vídeo agora. Confira a internet e tente de novo — se continuar, pode faltar liberar o vídeo no banco (regras novas).");
+  }
+}
+async function addStatusVideoFile(file){
+  if(file.size>STATUS_VIDEO_MAX_BYTES){
+    statusSheetFail("Esse vídeo é pesado demais ("+
+      (file.size/1048576).toFixed(1).replace(".",",")+
+      " MB). Grave um vídeo curto de até 30 segundos aqui no app, que ele já nasce leve.");
+    return;
+  }
+  var meta=await videoFileMeta(file);
+  if(meta.durationSec>STATUS_VIDEO_MAX_SEC+1){
+    statusSheetFail("Esse vídeo tem "+Math.round(meta.durationSec)+
+      " segundos. No status cabe até "+STATUS_VIDEO_MAX_SEC+" segundos.");
+    return;
+  }
+  await publishStatusVideo(file,file.type,meta.durationSec,meta.thumbData);
+}
+async function startStatusVideoRecord(){
+  var box=document.getElementById("vv96-status-rec");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||
+     typeof MediaRecorder==="undefined"){
+    statusSheetFail("Este aparelho não grava vídeo pelo app. Escolha um vídeo curto da galeria.");
+    return;
+  }
+  try{
+    var stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"environment",width:{ideal:720},height:{ideal:1280}},
+      audio:true});
+    var mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus",
+      "video/webm","video/mp4"].find(function(t){
+        return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)});
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,
+      videoBitsPerSecond:650000,audioBitsPerSecond:64000}:{});
+    var chunks=[],startedAt=now();
+    storeStatusRec={rec:rec,stream:stream,chunks:chunks,startedAt:startedAt};
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=async function(){
+      stream.getTracks().forEach(function(t){t.stop()});
+      var dur=(now()-startedAt)/1000;
+      var blob=new Blob(chunks,{type:rec.mimeType||mime||"video/webm"});
+      storeStatusRec=null;
+      if(box)box.innerHTML='<p class="small">Publicando o vídeo…</p>';
+      var meta=await videoFileMeta(blob);
+      await publishStatusVideo(blob,blob.type,
+        meta.durationSec||dur,meta.thumbData);
+    };
+    if(box)box.innerHTML=
+      '<video id="vv96-rec-preview" autoplay muted playsinline '+
+      'style="width:100%;max-height:300px;object-fit:cover;border-radius:14px;background:#14100C"></video>'+
+      '<p class="small mt">🔴 Gravando… <strong id="vv96-rec-time">0s</strong> de '+
+      STATUS_VIDEO_MAX_SEC+'s</p>'+
+      '<button type="button" class="btn red big btn-block" data-action="store-status-video-stop">⏹ Parar e publicar</button>';
+    var prev=document.getElementById("vv96-rec-preview");
+    if(prev)prev.srcObject=stream;
+    rec.start(500);
+    storeStatusRec.timer=setInterval(function(){
+      var el=document.getElementById("vv96-rec-time");
+      var sec=Math.floor((now()-startedAt)/1000);
+      if(el)el.textContent=sec+"s";
+      if(sec>=STATUS_VIDEO_MAX_SEC)stopStatusVideoRecord();
+    },250);
+  }catch(e){
+    statusSheetFail("Não consegui abrir a câmera para gravar. Permita a câmera ou escolha um vídeo da galeria.");
+  }
+}
+function stopStatusVideoRecord(){
+  if(!storeStatusRec)return;
+  if(storeStatusRec.timer)clearInterval(storeStatusRec.timer);
+  try{storeStatusRec.rec.stop()}catch(e){}
+}
+async function removeStatusItem(itemId){
+  var m=me();if(!m)return;
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  var alvo=items.find(function(i){return i.id===itemId});
+  try{
+    await saveStatusItems(m,items.filter(function(i){return i.id!==itemId}));
+    if(alvo&&alvo.kind==="video")await deleteStatusVideoChunks(alvo.videoId);
+    toast("Item removido do status.");
+    openStoreStatusSheet();
+  }catch(e){toast("Não consegui remover agora. Tente de novo.",4500)}
+}
+async function storeStatusRemove(){
+  var m=me();if(!m)return;
+  var st=storeStatusOf(m.id);
+  var items=st?statusItemsOf(st):[];
+  try{
+    await dbDelete("storeStatus",m.id);
+    S.storeStatus=(S.storeStatus||[]).filter(function(x){return x.id!==m.id});
+    for(var i=0;i<items.length;i++)
+      if(items[i].kind==="video")await deleteStatusVideoChunks(items[i].videoId);
+    render();toast("Status removido.");
+  }catch(e){toast("Não consegui remover agora. Tente de novo.",4500)}
+}
+/* ---------- Adm: moderacao das fotos de clientes ---------- */
+function adminCustomerPhotosHtml(){
+  var list=(S.customerPhotos||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var pend=list.filter(function(x){return x.status==="pendente"});
+  var aprov=list.filter(function(x){return x.status==="aprovada"});
+  var h="<h3>📸 Fotos de clientes com o lanche ("+pend.length+" pendente"+
+    (pend.length===1?"":"s")+")</h3>"+
+    '<p class="small mb">Só aparece para o bairro depois que você aprova. '+
+    "Foto inadequada: recuse ou remova na hora.</p>";
+  if(!pend.length)h+='<p class="muted">Nenhuma foto esperando conferência.</p>';
+  h+=pend.map(function(x){
+    return '<div class="rua-item">'+
+      (vv96Photo(x.photoData)
+        ?'<img class="vv96-mod-img" src="'+esc(vv96Photo(x.photoData))+'" alt="Foto enviada por cliente">':"")+
+      '<div class="t" style="margin-top:8px">'+esc(x.customerName||"Cliente")+
+      " • "+esc(x.productName||"Lanche")+"</div>"+
+      '<div class="s">'+esc(x.storeName||"")+" • "+esc(fmtDate(x.createdAt))+
+      " • autorização marcada ✅</div>"+
+      '<div class="btn-row mt">'+
+      '<button type="button" class="btn green small-btn" data-action="admin-photo-approve" data-id="'+esc(x.id)+'">Aprovar e publicar</button>'+
+      '<button type="button" class="btn ghost small-btn" data-action="admin-photo-reject" data-id="'+esc(x.id)+'">Recusar</button>'+
+      "</div></div>";
+  }).join("");
+  if(aprov.length){
+    h+='<p class="small mt"><strong>Publicadas ('+aprov.length+"):</strong></p>"+
+      aprov.slice(0,20).map(function(x){
+        return '<div class="rua-item"><div class="t">'+
+          esc(x.customerName||"Cliente")+" • "+esc(x.productName||"Lanche")+
+          '</div><div class="s">'+esc(x.storeName||"")+" • "+esc(fmtDate(x.createdAt))+"</div>"+
+          '<button type="button" class="btn ghost small-btn mt" data-action="admin-photo-remove" data-id="'+
+          esc(x.id)+'">Remover do app</button></div>';
+      }).join("");
+  }
+  return h;
+}
+async function adminPhotoModerate(id,status){
+  var x=(S.customerPhotos||[]).find(function(y){return y.id===id});
+  if(!x)return;
+  try{
+    if(status==="remover")await dbDelete("customerPhotos",id);
+    else await dbUpdate("customerPhotos",id,{status:status,moderatedAt:now()});
+    if(status==="remover")
+      S.customerPhotos=S.customerPhotos.filter(function(y){return y.id!==id});
+    else x.status=status;
+    render();
+    toast(status==="aprovada"?"✅ Foto aprovada e publicada.":
+      status==="recusada"?"Foto recusada — não aparece para ninguém.":
+      "Foto removida do app.");
+  }catch(e){toast("Não consegui concluir agora. Tente de novo.",4500)}
+}
 function viewCliente(){
   var h=custTopbar();
   var offC=offlineBannerHtml("cliente");
@@ -13766,6 +15847,7 @@ function viewCliente(){
   else if(S.custView==="pedidos")h+=viewCustPedidos();
   else if(S.custView==="perfil")h+=viewCustPerfil();
   else if(S.custView==="pesquisa")h+=viewCustPesquisa();
+  else if(S.custView==="favoritos")h+=viewCustFavoritos();
   else{S.custView="lojas";h+=viewCustLojas()}
   h+=custCartBarHtml();
   if(S.custView!=="checkout")h+=custBottomNavHtml();
@@ -13795,8 +15877,10 @@ function custBottomNavHtml(){
       (withBadge?badge:"")+"</button>";
   }
   return '<nav class="cust-nav" aria-label="Navegação do cliente">'+
+    '<span class="cn-side">'+
     item(["lojas","pesquisa"],"cust-back-lojas","inicio","Início")+
     item(["pedidos","acompanhar"],"cust-my-orders","pedidos","Pedidos",true)+
+    "</span>"+
     '<button type="button" class="cn-center'+(active==="loja"?" on":"")+
       '" data-action="cust-order-now" aria-label="Pedir comida das lojas do bairro'+
       (cartCount()>0?". Sacola com "+cartCount()+(cartCount()===1?" item":" itens"):"")+'">'+
@@ -13804,9 +15888,11 @@ function custBottomNavHtml(){
       '<span class="cn-cart-badge" id="cn-cart-badge"'+
       (cartCount()>0?'':" style=\"display:none\"")+'>'+cartCount()+'</span></span>'+
       '<span>Pedir</span></button>'+
+    '<span class="cn-side">'+
+    item(["favoritos"],"cust-favorites","coracao","Favoritos")+
     item(["encomenda","encomenda-acompanhar"],"cust-open-encomenda","caixa","Encomenda")+
     item(["perfil"],"cust-open-profile","perfil","Conta")+
-    "</nav>";
+    "</span></nav>";
 }
 /* folha do botao central Pedir (1.7.5, pedido de Francisco):
    repetir o ultimo pedido, promocao do dia de verdade (ou destaque
@@ -14381,10 +16467,12 @@ function custCarouselHtml(){
       '" data-store="'+store.id+'">'+photo+
       '<span class="car-body"><strong>'+esc(p.name)+"</strong>"+
       '<span class="car-store">'+esc(store.name)+(storeOpen(store)?"":" • fechada no momento")+"</span>"+
-      '<span class="car-price">'+fmtBRL(p.priceCents)+"</span></span></button>"+
+      '<span class="car-price">'+fmtBRL(p.priceCents)+"</span>"+
+      "</span></button>"+
       '<div class="car-actions">'+
       (storeOpen(store)?qtyHtml(p.id,qty)
-                       :'<span class="chip red">🔴 Fechada no momento</span>')+
+                       :'<span class="chip red">Fechada</span>')+
+      custReactRowHtml("product",p.id,p.name)+
       "</div></div>";
   }).join("");
   return h+"</div>";
@@ -14423,7 +16511,9 @@ function custSearchResultsHtml(qRaw){
   prodList=prodList.slice(0,40); /* rápido no celular, sem travar */
   if(!storeList.length&&!prodList.length&&!comingSoonVisible().some(function(x){return matches(x.name)||matches(x.cat)})){
     var abertas=stores().filter(storeOpen);
-    var sug=abertas.length
+    var sug=cloudStillLoading()&&!stores().length
+      ?'<p class="muted">Carregando as lojas do bairro…</p>'
+      :abertas.length
       ?'<p class="muted">Isso ainda não tem por aqui. <strong>Está aberto agora:</strong></p>'+
        abertas.map(custStoreCardHtml).join("")
       :'<p class="muted">Nenhuma loja aberta neste momento. Volte daqui a pouco!</p>';
@@ -14448,6 +16538,7 @@ function custSearchResultsHtml(qRaw){
         fmtBRL(p.priceCents)+"</span></span></button>"+
         (storeOpen(store)?qtyHtml(p.id,qty)
                          :'<span class="chip red">🔴 Fechada no momento</span>')+
+        custReactRowHtml("product",p.id,p.name)+
         "</div>";
     }).join("");
   }
@@ -14750,6 +16841,11 @@ function viewCustPerfil(){
   if(!isStandaloneApp())
     h+=contaRow("instalar",appIcon("instalar"),"Instalar o app",
         "Abrir direto da tela inicial");
+  h+='<p class="center" style="margin:14px 0 0"><button type="button" class="link-btn" '+
+     'data-action="'+(lsGet("vv_celebra_test",null)?"celebra-test-cancel":"celebra-test-arm")+'">'+
+     (lsGet("vv_celebra_test",null)
+       ?"🎉 Celebração de teste armada — feche e abra o app (tocar para cancelar)"
+       :"🎉 Testar banner de marca na próxima abertura")+"</button></p>";
   h+='<div class="btn-row mt">'+
      '<button type="button" class="btn ghost" data-action="go-entrada" data-role="store">Sou loja</button>'+
      '<button type="button" class="btn ghost" data-action="go-entrada" data-role="courier">Sou entregador</button>'+
@@ -14775,14 +16871,16 @@ function custStoreCardHtml(store){
   var itens=prods.length?prods.length+(prods.length===1?" item":" itens")+" no cardápio"
                          :"Cardápio em breve";
   meta=meta?meta+" • "+itens:itens;
-  return '<button class="store-card'+(aberta?"":" fechada")+'" data-action="cust-open-store" data-id="'+store.id+'">'+
+  return '<div class="store-card-wrap"><button class="store-card'+(aberta?"":" fechada")+'" data-action="cust-open-store" data-id="'+store.id+'">'+
     '<span class="avatar store">'+esc(initials(store.name))+"</span>"+
     '<span class="grow"><span class="sc-line1"><strong>'+esc(store.name)+"</strong>"+
     '<span class="sc-status '+(aberta?"aberta":"fechada")+'">'+(aberta?"● Aberta":"● Fechada")+"</span></span>"+
     '<span class="sc-sub">'+esc(store.storeType||"Loja")+
     (store.bairro?" • "+esc(store.bairro):"")+"</span>"+
-    '<span class="sc-meta">'+esc(meta)+"</span></span>"+
-    '<span class="sc-chev" aria-hidden="true">›</span></button>';
+    '<span class="sc-meta">'+esc(meta)+"</span>"+
+    "</span>"+
+    '<span class="sc-chev" aria-hidden="true">›</span></button>'+
+    custReactRowHtml("store",store.id,store.name)+"</div>";
 }
 function viewCustLojas(){
   var cust=customerData();
@@ -14818,7 +16916,8 @@ function viewCustLojas(){
     h+='<div class="ch-map-wrap"><div id="cust-home-map" class="ch-map" '+
        'aria-label="Mapa com as lojas do bairro"></div>'+
        '<span class="ch-map-chip">'+appIcon("mapa")+(abertasN===1?"1 loja aberta agora":
-         abertasN>1?abertasN+" lojas abertas agora":"Nenhuma loja aberta agora")+
+         abertasN>1?abertasN+" lojas abertas agora":
+         (cloudStillLoading()&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
        (comingSoonVisible().length?" • +"+comingSoonVisible().length+" em breve":"")+
        "</span>"+
        '<button type="button" class="ch-map-toggle" data-action="cust-map-toggle" '+
@@ -14834,7 +16933,8 @@ function viewCustLojas(){
        'aria-label="Abrir o mapa do bairro">'+appIcon("mapa")+
        '<span><span class="mc-t">Mapa do bairro</span>'+
        '<span class="mc-s">'+(abertasN===1?"1 loja aberta agora":
-         abertasN>1?abertasN+" lojas abertas agora":"Nenhuma loja aberta agora")+
+         abertasN>1?abertasN+" lojas abertas agora":
+         (cloudStillLoading()&&!list.length?"Carregando lojas…":"Nenhuma loja aberta agora"))+
        (comingSoonVisible().length?" • +"+comingSoonVisible().length+" em breve":"")+
        '</span></span><span class="mc-open">Abrir mapa ⌄</span></button>';
   }
@@ -14844,7 +16944,7 @@ function viewCustLojas(){
   if(sharedWaiting&&sharedWaiting.shared&&cartCount()===0)
     h+='<div class="okbox">🧾 <strong>Comprovante guardado</strong> — recebido do compartilhamento do banco. '+
        'Monte seu pedido: ele já entra anexado na tela de pagamento, com a leitura conferida.</div>';
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   if(activeTotal){
     var maisN=activeTotal>1?" • e mais "+(activeTotal-1)+" em andamento":"";
     var bannerAction=activeTotal>1?"cust-my-orders"
@@ -14884,11 +16984,23 @@ function viewCustLojas(){
        esc(orderItemsText(lastOrder).replace(/\n/g," • "))+"</span></span>"+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   }
+  h+=followAlertsHtml();
+  h+=custStatusRowHtml();
   h+=custCarouselHtml();
+  h+=custRankingHtml();
   h+='<h2 id="cust-lojas">Lojas do bairro</h2>';
-  if(!list.length)
-    h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
-       '<p class="muted">Nenhuma loja cadastrada ainda. Volte em breve!</p></div>';
+  if(!list.length){
+    /* 1.8.103: sem internet/carregando nao e "nenhuma loja" —
+       era o flicker do video. So afirma vazio com a nuvem ligada. */
+    if(cloudStillLoading())
+      h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
+         '<p class="muted">Carregando as lojas do bairro…<br>'+
+         'Se estiver sem internet, elas aparecem quando a conexão voltar.</p>'+
+         '<button type="button" class="btn ghost small-btn" data-action="retry-cloud">Tentar de novo</button></div>';
+    else
+      h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
+         '<p class="muted">Nenhuma loja cadastrada ainda. Volte em breve!</p></div>';
+  }
   h+=list.map(custStoreCardHtml).join("");
   var soonVisible=comingSoonVisible();
   /* 1.8.18: banners da home aparecem no primeiro dia e recolhem;
@@ -14961,7 +17073,19 @@ function viewCustLoja(){
      '<div class="grow"><h1 style="font-size:20px;margin:0">'+esc(store.name)+"</h1>"+
      '<div class="small">'+esc(store.storeType||"Loja")+
      (store.bairro?" • "+esc(store.bairro):"")+
-     (store.address?"<br>"+esc(store.address):"")+"</div></div></div>";
+     (store.address?"<br>"+esc(store.address):"")+"</div></div>"+
+     "</div>"+
+     '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+custReactRowHtml("store",store.id,store.name)+
+     followBtnHtml(store)+"</div>"+
+     '<p class="small muted" style="margin:4px 0 0">😋 gostou muito • 👍 foi bom</p>';
+  var stDia=storeStatusOf(store.id);
+  if(stDia)
+    h+='<button type="button" class="linha-row" style="margin-top:8px" data-action="cust-status-open" data-id="'+esc(store.id)+'">'+
+       '<span class="linha-ic" aria-hidden="true">📸</span>'+
+       '<span class="grow"><span class="linha-t">Status do dia ('+
+       statusItemsOf(stDia).length+(statusItemsOf(stDia).length===1?" item":" itens")+')</span>'+
+       '<span class="linha-s">'+esc((statusItemsOf(stDia)[statusItemsOf(stDia).length-1]||{}).text||"Prato de hoje")+" • "+esc(statusTimeLeft(stDia))+"</span></span>"+
+       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   h+='<div class="row wrap" style="margin:8px 0 2px">'+storeOpenChip(store)+"</div>";
   /* entrega numa linha compacta logo abaixo da loja (estilo 99) */
   h+='<div class="cust-fee-line" id="cust-store-fee">'+custStoreFeeHtml(store)+"</div>";
@@ -14971,6 +17095,8 @@ function viewCustLoja(){
   if(!prods.length)
     h+='<div class="card center"><img src="'+LOGO+'" alt="" style="width:120px">'+
        '<p class="muted">Esta loja ainda não montou o cardápio. Volte em breve!</p></div>';
+  h+=custPhotosHtml("📸 Fotos de quem comprou",
+    approvedPhotosOf(function(x){return x.storeId===store.id}));
   h+=prods.map(function(p){
     var qty=S.cart.storeId===store.id?cartQty(p.id):0;
     var note=qty?cartNote(p.id):"";
@@ -14982,7 +17108,8 @@ function viewCustLoja(){
       (p.desc?'<span class="small menu-desc">'+esc(p.desc)+"</span>":"")+
       (note?'<span class="small" style="display:block;color:var(--red-dark);font-weight:700">📝 '+esc(note)+"</span>":"")+
       '<span class="menu-price">'+fmtBRL(p.priceCents)+"</span></span></button>"+
-      (aberta?qtyHtml(p.id,qty):"")+"</div>";
+      (aberta?qtyHtml(p.id,qty):"")+
+      custReactRowHtml("product",p.id,p.name)+"</div>";
   }).join("");
   h+="</main>";
   return h;
@@ -15706,6 +17833,7 @@ async function submitCustomerOrder(){
     lng:!isNaN(lng)?lng:(custFee.lng!=null?custFee.lng:null),
     items:lines.map(function(l){return {productId:l.product.id,name:l.product.name,
       priceCents:l.product.priceCents,qty:l.qty,note:l.note||""}}),
+    itemIds:lines.map(function(l){return l.product.id}),
     notes:fieldVal("co-notes"),
     subtotalCents:subtotal,deliveryFeeCents:feeChargedOrd,
     customerBonusCents:bonusOrd,
@@ -16031,6 +18159,7 @@ function viewCustAcompanhar(){
   h+=custLiveMapHtml(d);
   h+=etaCustomerHtml(o);
   h+=refundCustomerHtml(o);
+  h+=orderLikeRowHtml(o);
   if(info.step>=1&&info.step<3){
     h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Seu código de entrega</div>'+
        '<div class="code-big">'+esc(o.deliveryCode)+"</div>"+
@@ -16185,10 +18314,18 @@ function viewCustPedidos(){
       " • "+fmtDate(o.createdAt)+"</span>"+
       '<span class="chip '+(info.step===3?"green":info.step===-1?"red":info.step===0?"amber":"dark")+'">'+
       esc(info.label)+"</span></div></button>"+
+      '<div class="pedidos-actions">'+
       (profileById(o.storeId)
         ?'<button type="button" class="btn ghost small-btn reorder-btn" '+
          'data-action="cust-reorder" data-id="'+o.id+'">🔁 Pedir de novo</button>'
-        :"")+"</div>";
+        :"")+
+      (info.step===3?(o.items||[]).filter(function(it,i,arr){
+          return it.productId&&arr.findIndex(function(x){return x.productId===it.productId})===i;
+        }).map(function(it){
+          return '<span class="like-row"><span class="small grow">'+esc(it.name)+
+            "</span>"+custReactRowHtml("product",it.productId,it.name)+"</span>";
+        }).join(""):"")+
+      "</div></div>";
   }).join("");
   h+="</main>";
   return h;
@@ -16244,7 +18381,7 @@ function viewCustEncomenda(){
     h+='<p class="small mb">Um entregador busca onde você estiver e entrega para quem você indicar. '+
        "Taxa: "+fmtBRL(S.settings.baseFeeCents)+" + "+fmtBRL(S.settings.perKmCents)+
        "/km, mostrada antes de confirmar — quem paga é você, que envia.</p>";
-  if(S.connError)h+='<div class="err">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+='<form id="encomenda-form" novalidate>'+
     '<div'+sec(1)+'><div class="card"><h2>Quem envia (você)</h2>'+
     '<label class="fl" for="enc-sender-name">Seu nome *</label>'+
@@ -17013,7 +19150,7 @@ function courierMapHomeHtml(m){
       '<span class="s-sub">Para '+esc(pilotLoad().name)+'</span></div>'+
       '<button data-action="pilot-resume">Continuar</button>'+
       '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
-  if(S.connError)h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
+  if(connErrorVisible())h+='<div class="err cmap-conn">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml("cmap-conn");
   h+=bonusAlertBannerHtml(m,true);
   h+=gavetaTabHtml();
@@ -23511,7 +25648,11 @@ function viewStoreAcerto(m,periods){
 }
 function storePeriodCardHtml(m,data,isCurrent){
   var period=data.period;
-  var open=isCurrent||S.acertoOpen===period.key;
+  /* 1.8.105: periodo atual nasce aberto, mas Esconder fecha de
+     verdade (antes open era sempre true no atual e o botao
+     parecia morto) */
+  var open=S.acertoOpen===period.key?true:
+    S.acertoOpen==="fechado:"+period.key?false:isCurrent;
   var h='<div class="card"><div class="row"><strong class="grow" style="font-size:17px">'+
     (isCurrent?"Período atual • ":"")+esc(period.label)+"</strong>"+
     '<span class="big-money" style="font-size:24px">'+fmtBRL(data.pending.total)+"</span></div>"+
@@ -23544,7 +25685,7 @@ function storePeriodCardHtml(m,data,isCurrent){
     h+='<p class="hint">Já enviado neste período: '+
        fmtBRL(data.docs.reduce(function(s,x){return s+(x.totalCents||0)},0))+
        (data.pending.total>0?" — o valor acima é o complemento que falta.":"")+"</p>";
-  h+='<button class="btn ghost mt" data-action="acerto-open" data-key="'+period.key+'">'+
+  h+='<button class="btn ghost mt" data-action="acerto-open" data-key="'+period.key+'" data-open="'+(open?"1":"0")+'">'+
      (open?"Esconder pedidos":"Ver pedidos do período")+"</button>";
   if(open){
     if(!data.rows.length)
@@ -23865,7 +26006,10 @@ var PIX_KEY_INVALID_MSG="Essa chave Pix não parece válida, então não salvei.
 /* 1.8.25: sem internet em texto claro em toda tela (nao so a bolinha) */
 function isOfflineNow(){
   if(S.mode==="local"||S.mode==="boot"||S.mode==="setup")return false;
-  return !S.connected||(typeof navigator!=="undefined"&&navigator.onLine===false);
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;
+  if(S.connected)return false;
+  var ref=S.cloudDisconnectedAt||S.cloudBootAt||0;
+  return !!ref&&(Date.now()-ref>6000);
 }
 function offlineBannerHtml(ctx,fixed){
   if(!isOfflineNow())return "";
@@ -23994,12 +26138,18 @@ function admSheetHtml(){
         '" data-action="admin-tab" data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+
         appIcon(t[2])+"<span>"+t[1]+"</span>"+admBadge(badge)+"</button>";
     }).join("")+"</div>"+
-    '<div class="pass-row" style="margin-top:12px"><div class="grow">'+
-    '<strong>🔒 Senha do Adm</strong></div>'+
+    '<div class="adm-sheet-foot">'+
+    '<strong>🔒 Senha do Adm</strong><div class="adm-foot-grid">'+
     '<button type="button" class="pass-btn" data-action="open-change-pass" '+
     'data-kind="admin">Trocar senha</button>'+
+    '<button type="button" class="pass-btn" data-action="'+
+    (lsGet("vv_celebra_test",null)?"celebra-test-cancel":"celebra-test-arm")+'">'+
+    (lsGet("vv_celebra_test",null)?"🎉 Teste armado ✓":"🎉 Testar celebração")+"</button>"+
+    '<button type="button" class="pass-btn" data-action="'+
+    (lsGet("vv_promo_test",null)?"promo-test-off":"promo-test-on")+'">'+
+    (lsGet("vv_promo_test",null)?"🏆 Banner teste ligado ✓":"🏆 Testar banner")+"</button>"+
     '<button type="button" class="pass-btn" data-action="admin-logout">Sair</button>'+
-    "</div></div>";
+    "</div></div></div>";
 }
 function viewAdmin(){
   if(!S.adminAuthed){S.screen="admin-login";return viewAdminLogin()}
@@ -24033,6 +26183,19 @@ function viewAdmin(){
    clientes SOMENTE com pedido/encomenda em processo de entrega,
    em tempo real. So o admin ve (ele ja le todos os dados pelas
    regras da etapa 3); nada disso aparece para outros perfis. */
+/* perfil + presenca: vale o sinal mais fresco (1.8.104) */
+function courierWithPresence(c0){
+  var pr=(((DB.sources||{}).profiles||{}).courierPresence||[])
+    .find(function(p){return p&&p.id===c0.id});
+  if(!pr)return c0;
+  if(!((pr.locAt||0)>(c0.locAt||0)||(pr.heartbeatAt||0)>(c0.heartbeatAt||0)))
+    return c0;
+  return Object.assign({},c0,{lat:pr.lat!=null?pr.lat:c0.lat,
+    lng:pr.lng!=null?pr.lng:c0.lng,
+    locAt:Math.max(pr.locAt||0,c0.locAt||0),
+    heartbeatAt:Math.max(pr.heartbeatAt||0,c0.heartbeatAt||0),
+    available:pr.available!=null?pr.available:c0.available});
+}
 function adminMapData(){
   var filter=S.adminMapFilter||"tudo";
   var showStores=filter==="tudo"||filter==="lojas"||filter==="entregas";
@@ -24046,22 +26209,29 @@ function adminMapData(){
   }):[];
   var courierPins=[];
   if(showCouriers){
-    couriers().forEach(function(c){
+    /* 1.8.104 (print do dono: Motos 1 e nenhuma motinha): quem
+       conta como disponivel TEM pino. Posicao vem do perfil ou
+       da presenca (a mais fresca); GPS velho nao esconde mais o
+       pino (so avisa a idade do sinal); sem GPS nenhum, pino no
+       bairro marcado como aproximado, nunca inventado como exato. */
+    couriers().forEach(function(c0){
+      var c=courierWithPresence(c0);
+      var inRun=active.some(function(d){return d.courierId===c.id});
+      if(!courierLive(c)&&!inRun)return;
       var pt=livePoint(c.lat,c.lng);
-      var locAt=c.locAt||0;
+      var locAt=c.locAt||0,approx=false;
       if(!pt){
         var dd=active.find(function(d){return d.courierId===c.id&&deliveryCourierPoint(d)});
         if(dd){pt=deliveryCourierPoint(dd);locAt=dd.courierLocAt||0}
       }
-      var inRun=active.some(function(d){return d.courierId===c.id});
-      if(!pt)return;
-      if(!courierLive(c)&&!inRun)return;
-      if(locAt&&now()-locAt>15*60*1000&&!inRun)return;
+      if(!pt){pt=areaPoint();approx=true}
       courierPins.push({kind:"entregador",id:c.id,name:c.name,pt:pt,
         photoData:courierPhoto(c),
-        locAt:locAt,inRun:inRun,
+        locAt:locAt,inRun:inRun,approx:approx,
         sub:(courierLive(c)?"disponível":"em corrida")+
-          (locAt?" • atualizado "+liveUpdatedText({courierLocAt:locAt}).replace("atualizado ",""):"")});
+          (approx?" • sem GPS agora, posição aproximada do bairro"
+            :(locAt?" • "+liveUpdatedText({courierLocAt:locAt})
+              .replace("atualizado ","sinal há ").replace("sinal há agora","sinal agora"):""))});
     });
   }
   var customerPins=[],lines=[];
@@ -24104,7 +26274,7 @@ function adminMomentCounts(){
   var b=adminPendingBadges();
   return {
     abertas:stores().filter(storeOpen).length,
-    online:couriers().filter(courierLive).length,
+    online:couriers().map(courierWithPresence).filter(courierLive).length,
     andamento:(S.deliveries||[]).filter(isActive).length,
     /* 1.8.24: mesma definicao do Painel, inclui o "nao caiu" */
     aguardando:(S.orders||[]).filter(orderAwaitingPayment).length,
@@ -24226,19 +26396,18 @@ function initAdminMap(){
           :""));
   });
   if(first){
-    adminLiveMap.invalidateSize();
-    if(points.length>1){
-      adminLiveMap.fitBounds(L.latLngBounds(points).pad(0.12),{maxZoom:16});
-      if(adminLiveMap.getZoom()<14){
-        var foco=(data.stores[0]&&data.stores[0].pt)||
-          (data.couriers[0]&&data.couriers[0].pt)||
-          L.latLngBounds(points).getCenter();
-        adminLiveMap.setView([foco.lat,foco.lng],14);
-      }
-    }
-    else if(points.length)adminLiveMap.setView(points[0],15);
-    else adminLiveMap.setView([IMPERATRIZ_CENTER.lat,IMPERATRIZ_CENTER.lng],13);
-    setTimeout(function(){if(adminLiveMap)adminLiveMap.invalidateSize()},60);
+    /* 1.8.104 (print do dono): abre no bairro (Colina Park),
+       zoom de bairro — nao Imperatriz inteira. Ajuste de tamanho
+       depois da pintura repete a vista para nao voltar afastado. */
+    var foco=areaPoint();
+    var openView=function(){
+      if(!adminLiveMap)return;
+      adminLiveMap.invalidateSize();
+      adminLiveMap.setView([foco.lat,foco.lng],15,{animate:false});
+    };
+    openView();
+    setTimeout(openView,80);
+    setTimeout(openView,350);
   }
   /* em breve agrupado/discreto igual ao cliente (1.6.2); entregador
      e cliente em entrega continuam sempre identificados acima */
@@ -25464,6 +27633,7 @@ function viewAdminAvisos(){
      '<span class="grow"><span class="linha-t">Novo aviso</span>'+
      '<span class="linha-s">Recado no mural dos entregadores</span></span>'+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  h+=adminCustomerPhotosHtml();
   var notices=sortedNotices();
   /* 1.8.60: moderacao dos avisos da rua + ocorrencias com prova */
   var ruaAtivos=streetAlertsAtivas();
@@ -27055,7 +29225,8 @@ async function doActionInner(action,el){
         closeSheet();S.tab="financas";S.finSub="acerto";render();scrollMainTop();break;
       case "acerto-open": {
         var ak=el.getAttribute("data-key");
-        S.acertoOpen=(S.acertoOpen===ak)?null:ak;render();break}
+        S.acertoOpen=el.getAttribute("data-open")==="1"?"fechado:"+ak:ak;
+        render();break}
       case "open-manual-call": {
         /* 1.7.9: o formulario Nova entrega abre em folha propria,
            com o rascunho guardado do mesmo jeito de sempre */
@@ -27343,7 +29514,7 @@ async function doActionInner(action,el){
         if(S.authedId===id&&S.authProfileId===id){enterProfile(id)}
         else{S.loginProfileId=id;S.screen="profile-login";render();scrollMainTop()}
         break;
-      case "retry-cloud": S.connError="";S.loading=true;render();connectCloud();break;
+      case "retry-cloud": S.connError="";S.loading=true;S.cloudBootAt=Date.now();S.cloudDisconnectedAt=0;render();connectCloud();break;
       case "scope-retry":
         DB.scopeKey="";DB.scopePromise=null;S.scopeError="";
         restartScope().then(function(){render()});render();break;
@@ -27609,6 +29780,26 @@ async function doActionInner(action,el){
         S.screen="welcome";setRoute("");render();
         if(S.mode==="cloud")signOutToAnonymous().catch(function(){});
         break;
+      case "celebra-test-arm":
+        lsSet("vv_celebra_test",{at:Date.now()});
+        toast("🎉 Teste armado! Feche o app e abra de novo na tela do cliente: "+
+          "o banner aparece uma vez, com números de exemplo. Nada é contado.",7000);
+        render();break;
+      case "promo-test-on":
+        lsSet("vv_promo_test",{at:Date.now()});
+        toast("🏆 Teste do banner ligado só neste aparelho! Volte à tela "+
+          "inicial: ele entra no carrossel com um lanche real e os "+
+          "números reais dele. Nenhum voto é criado. Para desligar, "+
+          "Adm → Mais → Banner teste ligado.",8000);
+        render();break;
+      case "promo-test-off":
+        lsDel("vv_promo_test");
+        toast("Teste do banner desligado.");
+        render();break;
+      case "celebra-test-cancel":
+        lsDel("vv_celebra_test");
+        toast("Teste da celebração cancelado.");
+        render();break;
       case "admin-logout":
         await deletePushTokenDoc("admin");
         clearAdminPowers();clearPersonalDraftsOnLogout();
@@ -29056,6 +31247,9 @@ async function doActionInner(action,el){
         var pOpen=productById(id);
         var storeIdOpen=el.getAttribute("data-store")||(pOpen?pOpen.storeId:null);
         if(!storeIdOpen||!profileById(storeIdOpen)){toast("Esta loja não está mais disponível.");break}
+        /* 1.8.101: banner da apresentacao tambem abre o lanche */
+        if(S.screen!=="cliente"){lsSet("vv_known_customer",1);
+          S.screen="cliente";setRoute("cliente");}
         S.custStoreId=storeIdOpen;S.custHighlightId=id;S.custView="loja";
         render();break}
       case "close-map-card": closeMapStoreCard();break;
@@ -29068,6 +31262,76 @@ async function doActionInner(action,el){
         S.custView="loja";render();scrollMainTop();break;
       case "cust-my-orders":
         S.custView="pedidos";render();scrollMainTop();break;
+      case "cust-favorites":
+        closeAllSheets();
+        S.custView="favoritos";render();scrollMainTop();break;
+      case "cust-store-like-toggle":
+        custStoreLikeToggle(id,el.getAttribute("data-kind")||"like");break;
+      case "cust-like-toggle":
+        custLikeToggle(id,el.getAttribute("data-kind")||"like");break;
+      case "cust-share-mini":
+        openCustShareSheet(el.getAttribute("data-kind")||"product",id);break;
+      case "cust-share-native":
+        await custShareNative(el.getAttribute("data-kind")||"product",id);break;
+      case "cust-share-copy":
+        await copyText(custShareLink(el.getAttribute("data-kind")||"product",id),
+          "Link copiado! Cole onde quiser compartilhar.");break;
+      case "recovery-have-code":
+        openResetCodeSheet(el.getAttribute("data-role")||"courier",
+          el.getAttribute("data-whats")||fieldVal("rr-whats")||fieldVal("el-whats"));
+        break;
+      case "cust-status-open":
+        openCustStatusSheet(id);break;
+      case "cust-status-next":
+        statusViewerStep(1);break;
+      case "cust-status-prev":
+        statusViewerStep(-1);break;
+      case "cust-status-react": {
+        var curSt=statusViewCurrent();
+        if(curSt)await toggleStatusReaction(curSt.storeId,curSt.item.id,
+          el.getAttribute("data-kind")||"coracao");
+        break}
+      case "store-status-video-record":
+        await startStatusVideoRecord();break;
+      case "store-status-video-stop":
+        stopStatusVideoRecord();break;
+      case "store-status-item-remove":
+        await removeStatusItem(id);break;
+      case "store-share-open":
+        openStoreShareSheet();break;
+      case "store-share-native":
+        await storeShareNative();break;
+      case "store-share-copy":
+        await copyText(storeShareText(),
+          "Link copiado! Cole onde quiser compartilhar.");break;
+      case "store-refund-open":
+        openStoreOrderSheet(id);break;
+      case "cust-follow-toggle":
+        await custFollowToggle(id);break;
+      case "cust-follow-alert-open":
+        markFollowSeen(id);closeSheet();
+        S.custStoreId=id;S.custHighlightId=null;S.custView="loja";
+        S.screen="cliente";render();scrollMainTop();break;
+      case "cust-follow-alert-dismiss":
+        markFollowSeen(id);render();break;
+      case "cust-photo-open":
+        openCustPhotoSheet(id,el.getAttribute("data-product"));break;
+      case "cust-photo-send":
+        await custPhotoSend();break;
+      case "store-status-open":
+        openStoreStatusSheet();break;
+      case "store-status-remove":
+        await storeStatusRemove();break;
+      case "admin-photo-approve":
+        await adminPhotoModerate(id,"aprovada");break;
+      case "admin-photo-reject":
+        await adminPhotoModerate(id,"recusada");break;
+      case "admin-photo-remove":
+        await adminPhotoModerate(id,"remover");break;
+      case "cust-fav-toggle": {
+        custFavToggle(el.getAttribute("data-kind")||"product",id);
+        render();
+        break}
       case "cust-open-profile":
         closeAllSheets();
         S.custView="perfil";render();scrollMainTop();break;
@@ -29651,7 +31915,11 @@ async function toggleAvailable(){
       :"⏳ Seu cadastro aguarda a aprovação do Adm. O modo piloto já funciona; ficar disponível e receber chamadas só depois de aprovado.",7200);
     render();return;
   }
-  await dbUpdate("profiles",m.id,{available:next,heartbeatAt:now()});
+  var availPatch={available:next,heartbeatAt:now()};
+  var knownPos=next?courierLastKnownPos():null;
+  if(knownPos){availPatch.lat=knownPos.lat;availPatch.lng=knownPos.lng;
+    availPatch.locAt=courierPosInfo().lastAt||now()}
+  await dbUpdate("profiles",m.id,availPatch);
   if(next){S.callDeclined={};S.busyCallSeen={};unlockAudio();
     startLocationWatch();startHeartbeat();
     var distArea=distToAreaKm(courierPos()||m);
@@ -29681,7 +31949,12 @@ function sendHeartbeat(force){
   var t=now();
   if(t-lastHeartbeatSent<(force?30000:90000))return;
   lastHeartbeatSent=t;
-  dbUpdate("profiles",m.id,{heartbeatAt:t}).catch(function(){});
+  var patch={heartbeatAt:t};
+  if(courierLocalPos&&t-courierLocalAt<5*60*1000){
+    patch.lat=courierLocalPos.lat;patch.lng=courierLocalPos.lng;
+    patch.locAt=courierLocalAt;
+  }
+  dbUpdate("profiles",m.id,patch).catch(function(){});
 }
 function startHeartbeat(){
   var m=me();
@@ -29704,12 +31977,16 @@ function startHomeCarousel(){
   if(homeCarouselTimer)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   homeCarouselTimer=setInterval(function(){
-    var slides=document.querySelectorAll(".home-photos>div");
+    var slides=document.querySelectorAll(".home-photos>*");
     if(!slides.length){clearInterval(homeCarouselTimer);homeCarouselTimer=null;return}
     S._homeSlide=((S._homeSlide||0)+1)%slides.length;
     slides.forEach(function(s,i){s.classList.toggle("on",i===S._homeSlide)});
     document.querySelectorAll(".home-dots i").forEach(function(d,i){
       d.classList.toggle("on",i===S._homeSlide)});
+    var heroEl=document.querySelector(".home-hero");
+    if(heroEl)heroEl.classList.toggle("promo-on",
+      !!(slides[S._homeSlide]&&
+         slides[S._homeSlide].classList.contains("home-promo")));
   },3600);
 }
 /* 1.8.81 pedido do dono: olho ao lado de TODA senha (Adm, loja,
@@ -29747,6 +32024,8 @@ function vvBindPasswordEyes(root){
 }
 function afterRender(){
   vvBindPasswordEyes(document);
+  if(typeof maybeCelebrateMilestone==="function")
+    setTimeout(maybeCelebrateMilestone,650);
   maybeShowPendingAppUpdate();
   bindSlides(document);
   bindHomeGestures();
@@ -30614,7 +32893,7 @@ function navDepth(snap){
     d=snap.registerFrom==="welcome"?1:2;
   else if(snap.screen==="admin")d=snap.adminTab==="mapa"?1:2;
   else if(snap.screen==="cliente"){
-    d={lojas:1,pesquisa:2,pedidos:2,perfil:2,loja:2,encomenda:2,
+    d={lojas:1,pesquisa:2,pedidos:2,perfil:2,loja:2,encomenda:2,favoritos:2,
        checkout:3,acompanhar:3,"encomenda-acompanhar":3}[snap.custView];
     if(d==null)d=1;
   }else if(snap.screen==="app"){
@@ -30714,7 +32993,7 @@ function navApplySnapshot(snap){
       msg="Aquela encomenda já foi concluída — voltei para os seus pedidos.";
     }
     if(["lojas","pesquisa","pedidos","perfil","loja","checkout","acompanhar",
-        "encomenda","encomenda-acompanhar"].indexOf(S.custView)<0)S.custView="lojas";
+        "encomenda","encomenda-acompanhar","favoritos"].indexOf(S.custView)<0)S.custView="lojas";
   }else if(screen==="piloto"){
     /* 1.8.45: piloto sem cadastro reabre no trajeto, nao na
        apresentacao */
@@ -31371,6 +33650,7 @@ function captureReferralInvite(){
     var custDev=customerData();
     if(custDev.appCustomerId||custDev.referralCode)return; /* ja cadastrado */
     lsSet("vv_ref_pending",code);
+    if(/[?&](loja|item)=/.test((location.search||"")+"&"+(location.hash||"")))return;
     S._inviteOpen=true;
     S.screen="cliente";S.custView="perfil";
     try{history.replaceState(history.state,"",location.pathname+"#/cliente")}catch(e){}
@@ -31379,8 +33659,8 @@ function captureReferralInvite(){
 async function connectCloud(){
   var cfg=savedConfig();
   if(!cfg){
-    S.mode="cloud";S.connected=false;S.loading=false;
-    S.connError=cloudErrorMessage(null);
+    S.mode="cloud";S.loading=false;
+    markCloudDisconnected(null);
     /* 1.8.25: sem nuvem, volta onde estava (tela salva + perfil
        conhecido deste aparelho), com o aviso de sem internet */
     injectLocalProfileSummary();
@@ -31390,15 +33670,19 @@ async function connectCloud(){
   try{
     await startCloudMode(cfg);
     captureReferralInvite();
+    captureShareLink();
     navBootRestore();
+    if(S._shareOpen){S._shareOpen=false;S.screen="cliente";setRoute("cliente");
+      render();if(!S.custHighlightId)scrollMainTop();
+      if(S._shareMsg){toast(S._shareMsg,7000);S._shareMsg=null}}
     if(S._inviteOpen){S._inviteOpen=false;S.screen="cliente";
       S.custView="perfil";setRoute("cliente");render();scrollMainTop();
       toast("🎁 Convite recebido! Faça seu cadastro aqui: na sua primeira compra, quem te indicou ganha um cupom — e você ganha seu código para indicar também.",8000);}
     startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
     checkSharedProof(); /* comprovante compartilhado do banco cai no pedido */
   }catch(e){
-    if(!S.connError)S.connError=cloudErrorMessage(e);
-    S.mode="cloud";S.connected=false;S.loading=false;
+    if(!S.connError)markCloudDisconnected(e);else markCloudDisconnected();
+    S.mode="cloud";S.loading=false;
     /* 1.8.25: sem nuvem, volta onde estava — nao so a rota:
        aba/tela salvas restauram com o perfil conhecido do aparelho */
     injectLocalProfileSummary();
@@ -31419,6 +33703,8 @@ function bootEarlyScreen(){
   var route=parts[0];
   if(route==="acompanhar"){S.screen="pilot-share";
     S._shareToken=parts[1]||"";return}
+  if(/[?&](loja|item)=/.test((location.search||"")+"&"+(location.hash||""))){
+    S.screen="cliente";S.custView="lojas";return}
   var saved=lsGet("vv_nav",null);
   if(!route&&saved&&saved.screen==="welcome"){
     /* apresentacao de proposito (primeiro uso/troca de perfil) */
