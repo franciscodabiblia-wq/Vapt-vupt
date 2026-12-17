@@ -1586,6 +1586,43 @@ main.home-main{padding:0;overflow-y:auto;display:flex;flex-direction:column;back
 .home-dots{position:absolute;z-index:1;right:16px;top:14px;display:flex;gap:6px}
 .home-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
 .home-dots i.on{background:#FFCC00;width:18px;border-radius:99px}
+/* 1.8.101: banner do lanche mais 😋👍 dentro do carrossel da
+   apresentacao (pedido do dono): gira junto e aparece de vez em
+   quando; tocar abre o lanche na loja. So com voto real. */
+.home-photos>.home-promo{position:absolute;inset:0;width:100%;border:0;
+  padding:0;margin:0;background:#2A1408;color:#fff;text-align:left;
+  font:inherit;cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .9s ease,transform 6s ease}
+.home-photos>.home-promo.on{opacity:1;transform:scale(1.04);
+  pointer-events:auto;z-index:1}
+.home-promo img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block}
+.home-promo .hp-ph{position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:84px;
+  background:linear-gradient(140deg,#7A1E05,#2A1408)}
+.home-promo:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(28,23,18,.05),
+  rgba(28,23,18,0) 38%,rgba(28,23,18,.55) 72%,rgba(28,23,18,.95) 100%)}
+.home-promo-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:0 20px 30px;display:block}
+.home-promo .hp-badge{display:inline-block;background:#FFCC00;color:#9E0B02;
+  font-size:12px;font-weight:900;letter-spacing:.02em;border-radius:99px;
+  padding:4px 10px;margin-bottom:7px}
+.home-promo .hp-name{display:block;font-size:26px;font-weight:900;
+  line-height:1.08;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.home-promo .hp-meta{display:block;font-size:13.5px;font-weight:750;
+  color:#F2EDE6;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.home-promo .hp-counts{display:flex;gap:7px;align-items:center;margin-top:9px}
+.home-promo .hp-chip{background:rgba(20,16,12,.72);border:1px solid
+  rgba(255,255,255,.35);border-radius:99px;padding:4px 11px;
+  font-size:14px;font-weight:900;color:#fff}
+.home-promo .hp-cta{margin-left:auto;background:#FFCC00;color:#9E0B02;
+  border-radius:99px;padding:7px 14px;font-size:14.5px;font-weight:900;
+  box-shadow:0 6px 18px rgba(255,204,0,.4)}
+.home-hero-txt{transition:opacity .5s ease}
+.home-hero.promo-on .home-hero-txt{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.home-photos>.home-promo{transition:none}}
 @media(min-width:640px){.home-hero h1{font-size:38px}.home-hero p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.home-photos>div{transition:none}}
 .home-sheet{position:relative;z-index:2;flex:none;background:var(--card);
@@ -3074,7 +3111,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.100";
+var APP_VERSION="1.8.101";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -7952,6 +7989,27 @@ function custTopbar(){
     "</div>"+
     (S.custView==="lojas"?'<div class="cust-addr-row">'+custAddrPillHtml()+"</div>":"");
 }
+/* 1.8.101: lanche mais 😋👍 para o banner do carrossel da
+   apresentacao. Contagem real de quem comprou (um voto por
+   cliente, a mesma de likeCountOf); 😋 vale mais que 👍, como o
+   dono definiu (gostou muito x foi bom). Sem voto de verdade,
+   sem banner: nada inventado. */
+function homePromoTop(){
+  var best=null;
+  (S.products||[]).forEach(function(p){
+    if(!p||p.available===false||!(p.priceCents>0))return;
+    var st=profileById(p.storeId);
+    if(!st||st.role!=="store")return;
+    var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+    if(d+l<1)return;
+    var score=d*2+l;
+    if(!best||score>best.score||(score===best.score&&d>best.d)||
+       (score===best.score&&d===best.d&&
+        String(p.name).localeCompare(String(best.p.name))<0))
+      best={p:p,store:st,d:d,l:l,score:score};
+  });
+  return best;
+}
 function viewWelcome(){
   var m=me();
   var addrTxt=homeAddrText();
@@ -7972,21 +8030,52 @@ function viewWelcome(){
      "</div>";
 
   /* foto grande de comida, uma de cada vez: pizza, hambúrguer,
-     açaí e espetinho em carrossel limpo, frase curta no rodapé */
-  var slide=S._homeSlide||0;
+     açaí e espetinho em carrossel limpo, frase curta no rodapé.
+     1.8.101: no meio do giro entra o banner promocional do lanche
+     mais 😋👍 (dados reais), aparecendo de vez em quando; tocar
+     nele abre o lanche na loja. Sem voto real, carrossel de sempre. */
+  var promo=homePromoTop();
   var fotos=["foto-pizza","foto-lanche","foto-acai","foto-espetinho"];
-  h+='<section class="home-hero">'+
-     '<div class="home-photos" aria-hidden="true">'+
-     fotos.map(function(f,i){
-       return '<div class="'+f+(i===slide?" on":"")+'"></div>'}).join("")+
-     "</div>"+
+  var totalSlides=fotos.length+(promo?1:0);
+  var slide=((S._homeSlide||0)%totalSlides+totalSlides)%totalSlides;
+  var promoIdx=promo?2:-1; /* terceiro do giro: aparece de vez em quando */
+  var slidesHtml="",dotsHtml="";
+  for(var si=0;si<totalSlides;si++){
+    var on=si===slide?" on":"";
+    if(si===promoIdx){
+      var pfoto=prodPhoto(promo.p);
+      slidesHtml+='<button type="button" class="home-promo'+on+'" '+
+        'data-action="cust-open-product" data-id="'+esc(promo.p.id)+'" '+
+        'data-store="'+esc(promo.store.id)+'" aria-label="O queridinho do bairro: '+
+        esc(promo.p.name)+", "+promo.d+" que delícia e "+promo.l+
+        ' joinhas de quem comprou, na '+esc(promo.store.name)+
+        '. Toque para pedir">'+
+        (pfoto?'<img src="'+esc(pfoto)+'" alt="">'
+              :'<span class="hp-ph" aria-hidden="true">😋</span>')+
+        '<span class="home-promo-txt">'+
+        '<span class="hp-badge">🏆 O queridinho do bairro</span>'+
+        '<span class="hp-name">'+esc(promo.p.name)+"</span>"+
+        '<span class="hp-meta">🏪 '+esc(promo.store.name)+
+        (storeOpen(promo.store)?"":" • fechada agora")+
+        " • "+fmtBRL(promo.p.priceCents)+"</span>"+
+        '<span class="hp-counts">'+
+        '<span class="hp-chip">😋 '+promo.d+"</span>"+
+        '<span class="hp-chip">👍 '+promo.l+"</span>"+
+        '<span class="hp-cta">Eu quero ›</span></span>'+
+        "</span></button>";
+    }else{
+      var fi=si<promoIdx||promoIdx<0?si:si-1;
+      slidesHtml+='<div class="'+fotos[fi]+on+'" aria-hidden="true"></div>';
+    }
+    dotsHtml+='<i class="'+(si===slide?"on":"")+'"></i>';
+  }
+  h+='<section class="home-hero'+(slide===promoIdx?" promo-on":"")+'">'+
+     '<div class="home-photos">'+slidesHtml+"</div>"+
      '<div class="home-hero-txt">'+
      "<h1>O delivery do seu bairro</h1>"+
      "<p>Rápido • Seguro • Do seu bairro para você</p>"+
      "</div>"+
-     '<div class="home-dots" aria-hidden="true">'+
-     fotos.map(function(f,i){
-       return '<i class="'+(i===slide?"on":"")+'"></i>'}).join("")+
+     '<div class="home-dots" aria-hidden="true">'+dotsHtml+
      "</div></section>";
 
   /* folha branca arredondada: busca e as três portas */
@@ -30272,6 +30361,9 @@ async function doActionInner(action,el){
         var pOpen=productById(id);
         var storeIdOpen=el.getAttribute("data-store")||(pOpen?pOpen.storeId:null);
         if(!storeIdOpen||!profileById(storeIdOpen)){toast("Esta loja não está mais disponível.");break}
+        /* 1.8.101: banner da apresentacao tambem abre o lanche */
+        if(S.screen!=="cliente"){lsSet("vv_known_customer",1);
+          S.screen="cliente";setRoute("cliente");}
         S.custStoreId=storeIdOpen;S.custHighlightId=id;S.custView="loja";
         render();break}
       case "close-map-card": closeMapStoreCard();break;
@@ -30964,12 +31056,16 @@ function startHomeCarousel(){
   if(homeCarouselTimer)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   homeCarouselTimer=setInterval(function(){
-    var slides=document.querySelectorAll(".home-photos>div");
+    var slides=document.querySelectorAll(".home-photos>*");
     if(!slides.length){clearInterval(homeCarouselTimer);homeCarouselTimer=null;return}
     S._homeSlide=((S._homeSlide||0)+1)%slides.length;
     slides.forEach(function(s,i){s.classList.toggle("on",i===S._homeSlide)});
     document.querySelectorAll(".home-dots i").forEach(function(d,i){
       d.classList.toggle("on",i===S._homeSlide)});
+    var heroEl=document.querySelector(".home-hero");
+    if(heroEl)heroEl.classList.toggle("promo-on",
+      !!(slides[S._homeSlide]&&
+         slides[S._homeSlide].classList.contains("home-promo")));
   },3600);
 }
 /* 1.8.81 pedido do dono: olho ao lado de TODA senha (Adm, loja,
