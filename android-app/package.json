@@ -1,6 +1,6 @@
 {
   "name": "vapt-vupt-android",
-  "version": "1.8.85",
+  "version": "1.8.90",
   "private": true,
   "dependencies": {
     "@capacitor/android": "^9.2.0",

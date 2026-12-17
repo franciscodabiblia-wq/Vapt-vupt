@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(VaptVoicePlugin.class);
         registerPlugin(VaptCameraPlugin.class);
+        registerPlugin(VaptOverlayPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
