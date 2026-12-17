@@ -674,7 +674,7 @@ label.btn{cursor:pointer}
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
   margin:0 -16px;padding:2px 16px 14px}
 .carousel::-webkit-scrollbar{display:none;width:0;height:0}
-.car-card{flex:0 0 158px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
+.car-card{flex:0 0 166px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);
   border-radius:18px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;
   box-shadow:0 2px 10px rgba(28,23,18,.05);transition:border-color .12s ease}
 .car-main{border:0;background:none;padding:0;text-align:left;font:inherit;width:100%}
@@ -746,6 +746,41 @@ button.like-chip:active{transform:scale(.94)}
   letter-spacing:-.02em;white-space:nowrap;padding-left:0;padding-right:0}
 .cust-nav .cn-side:last-child button:nth-child(2){flex:1.22 1 0}
 .cust-nav .cn-side:last-child button:nth-child(3){flex:.78 1 0}
+/* 1.8.95 (audios do dono): 4 botoezinhos numa linha so, abaixo da
+   descricao/preco/Eu quero, discretos e sem cobrir o lanche:
+   coracao, que delicia, joinha, WhatsApp. */
+.react-row{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.react-row .fav-btn,.react-row .share-mini-btn{width:28px;height:28px;align-self:center}
+.react-row .fav-btn .app-ic{width:15px;height:15px}
+.react-row .share-mini-btn{color:#1B7A43;border-color:#BFE3CC;background:#E7F6EC}
+.react-row .share-mini-btn .app-ic{width:15px;height:15px}
+.react-row>*{flex:none}
+.react-row .like-chip{min-height:28px;padding:2px 8px;font-size:12px;gap:3px;white-space:nowrap}
+.car-actions .react-row{gap:3px}
+.car-actions .react-row .fav-btn,.car-actions .react-row .share-mini-btn{width:25px;height:25px}
+.car-actions .react-row .like-chip{padding:2px 6px;font-size:11.5px;min-height:26px}
+body main.cust-main .car-card{flex-basis:152px}
+body main.cust-main .car-img,body main.cust-main .car-img-ph{height:86px}
+.react-row .like-chip.delight.on{color:#9A5B00;border-color:#E8A33D;background:#FFF3D6}
+.car-actions .react-row{flex:1 1 100%;justify-content:space-between;margin-top:2px}
+.prod-row{flex-wrap:wrap}
+.prod-row .react-row{flex:1 1 100%}
+.store-card-wrap{flex-direction:column;gap:5px}
+.store-card-wrap .react-row{padding:0 4px}
+.pedidos-actions .react-row{margin-top:6px}
+.celebra{position:relative;text-align:center;overflow:hidden;padding:6px 2px 2px}
+.celebra .cel-img{width:100%;height:210px;object-fit:cover;border-radius:18px;display:block;background:var(--soft)}
+.celebra .cel-ph{width:100%;height:170px;border-radius:18px;background:linear-gradient(140deg,#FFCC00,#FC0D1A);
+  display:flex;align-items:center;justify-content:center;font-size:84px}
+.celebra .cel-nums{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.celebra .cel-num{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:8px 18px;min-width:104px}
+.celebra .cel-num b{display:block;font-size:26px;line-height:1.1}
+.celebra .cel-num span{font-size:12px;font-weight:800;color:var(--muted)}
+.celebra .cel-float{position:absolute;bottom:64px;font-size:26px;pointer-events:none;opacity:0;
+  animation:celUp 2.8s ease-in infinite}
+@keyframes celUp{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}
+  100%{transform:translateY(-300px) scale(1.15) rotate(12deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.celebra .cel-float{display:none}}
 .prod-row.destaque{border-color:var(--amber);
   box-shadow:0 0 0 3px #FFF3CC,0 6px 18px rgba(255,204,0,.35)}
 button.prod-row{width:100%;text-align:left;font:inherit}
@@ -2995,7 +3030,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.94";
+var APP_VERSION="1.8.95";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -13784,11 +13819,8 @@ function openProductDetail(id){
     '<h2 style="font-size:24px;margin-top:14px">'+esc(p.name)+"</h2>"+
     '<p class="small">'+esc(store.name)+(store.bairro?" • "+esc(store.bairro):"")+"</p>"+
     (p.desc?"<p>"+esc(p.desc)+"</p>":"")+
-    '<div class="row" style="align-items:center;gap:10px">'+
     '<div class="money" style="color:var(--green);font-size:22px">'+fmtBRL(p.priceCents)+"</div>"+
-    favBtnHtml("product",p.id,p.name)+
-    '<span class="small muted">Guardar para pedir depois</span>'+
-    ratingChipsHtml(p.id)+shareMiniBtnHtml("product",p.id,p.name)+"</div>";
+    '<div style="margin-top:8px">'+custReactRowHtml("product",p.id,p.name)+"</div>";
   if(!aberta){
     h+='<div class="warnbox mt">A loja está fechada agora. Quando ela abrir, você adiciona este item aqui.</div>'+
        '<button class="btn ghost big" data-action="close-sheet">Voltar ao cardápio</button>';
@@ -13885,7 +13917,7 @@ function favBtnHtml(kind,id,label,extraClass){
 function shareMiniBtnHtml(kind,id,label){
   return '<button type="button" class="share-mini-btn" data-action="cust-share-mini" '+
     'data-kind="'+kind+'" data-id="'+esc(id)+'" aria-label="Compartilhar '+
-    esc(label||"")+'" title="Compartilhar">'+appIcon("compartilhar")+"</button>";
+    esc(label||"")+' no WhatsApp" title="Compartilhar no WhatsApp">'+appIcon("whatsapp")+"</button>";
 }
 function custShareLink(kind,id){
   var storeId=kind==="store"?id:null;
@@ -14010,11 +14042,9 @@ function viewCustFavoritos(){
         (storeOpen(store)?"":" • fechada agora")+"</span>"+
         '<span class="money" style="color:var(--green);font-size:15.5px;display:block;margin-top:2px">'+
         (fora?"Fora do cardápio agora":fmtBRL(p.priceCents))+"</span></span></button>"+
-        ratingChipsHtml(p.id)+
-        favBtnHtml("product",p.id,p.name)+
-        shareMiniBtnHtml("product",p.id,p.name)+
         (!fora&&storeOpen(store)?qtyHtml(p.id,qty)
           :'<span class="chip red">'+(fora?"Indisponível":"🔴 Fechada")+"</span>")+
+        custReactRowHtml("product",p.id,p.name)+
         "</div>";
     }).join("");
   }
@@ -14041,14 +14071,23 @@ function ratingMeta(kind){
     :{emoji:"👍",nome:"joinha",nomes:"joinhas",collP:"productLikes",collS:"storeLikes",lsP:"vv_cust_likes",lsS:"vv_cust_store_likes"};
 }
 function custMyLikes(kind){var l=lsGet(ratingMeta(kind).lsP,[]);return Array.isArray(l)?l:[]}
+function voteCounts(collDelight,collLike,idField,id,mineDelight,mineLike){
+  var byUid={};
+  (S[collDelight]||[]).forEach(function(x){if(x[idField]===id)byUid[x.customerUid||x.id]="delight"});
+  (S[collLike]||[]).forEach(function(x){
+    if(x[idField]===id&&!byUid[x.customerUid||x.id])byUid[x.customerUid||x.id]="like"});
+  /* meu voto local manda sobre copia velha do servidor (troca de voto) */
+  if(S.authUid)delete byUid[S.authUid];
+  delete byUid["local"];
+  var meu=mineDelight.length?"delight":(mineLike.length?"like":null);
+  if(meu)byUid["__eu__"]=meu;
+  var out={delight:0,like:0};
+  Object.keys(byUid).forEach(function(k){out[byUid[k]]++});
+  return out;
+}
 function likeCountOf(productId,kind){
-  var coll=ratingMeta(kind).collP;
-  var server=(S[coll]||[]).filter(function(x){return x.productId===productId}).length;
-  var pendentes=custMyLikes(kind).filter(function(x){
-    return x.productId===productId&&
-      !(S[coll]||[]).some(function(y){return y.id===x.orderId+"_"+x.productId});
-  }).length;
-  return server+pendentes;
+  return voteCounts("productDelights","productLikes","productId",productId,
+    likeMineOf(productId,"delight"),likeMineOf(productId,"like"))[kind];
 }
 function likeEligibleOrders(productId){
   return myOrderIds().map(orderById).filter(Boolean).filter(function(o){
@@ -14059,27 +14098,29 @@ function likeEligibleOrders(productId){
 function likeMineOf(productId,kind){
   return custMyLikes(kind).filter(function(x){return x.productId===productId});
 }
+function myVoteProduct(productId){
+  if(likeMineOf(productId,"delight").length)return "delight";
+  if(likeMineOf(productId,"like").length)return "like";
+  return null;
+}
 function likeChipHtml(productId,kind){
   kind=kind||"like";var meta=ratingMeta(kind);
   var n=likeCountOf(productId,kind);
-  var mine=likeMineOf(productId,kind).length;
-  var elig=likeEligibleOrders(productId);
-  var canAdd=elig.some(function(o){
-    return !custMyLikes(kind).some(function(x){return x.orderId===o.id&&x.productId===productId})});
-  var label=meta.emoji+" "+n+(mine?" • você":"");
-  if(canAdd||mine)
-    return '<button type="button" class="like-chip'+(mine?" on":"")+
+  var mine=myVoteProduct(productId)===kind;
+  var canVote=likeEligibleOrders(productId).length>0;
+  var label=meta.emoji+" "+n;
+  if(canVote||mine)
+    return '<button type="button" class="like-chip '+kind+(mine?" on":"")+
       '" data-action="cust-like-toggle" data-kind="'+kind+'" data-id="'+esc(productId)+
       '" aria-pressed="'+(mine?"true":"false")+'" aria-label="'+
-      (canAdd?"Marcar "+meta.nome+" neste lanche. ":"Desfazer seu "+meta.nome+". ")+
-      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</button>";
-  if(!n)return "";
-  return '<span class="like-chip" aria-label="'+n+" "+
+      (mine?"Desfazer seu "+meta.nome+". ":"Marcar "+meta.nome+" neste lanche. ")+
+      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou. Um voto por cliente: '+
+      'que delícia é gostou muito, joinha é foi bom">'+label+"</button>";
+  return '<span class="like-chip '+kind+'" aria-label="'+n+" "+
     (n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</span>";
 }
 function ratingChipsHtml(productId){
-  var a=likeChipHtml(productId,"delight"),b=likeChipHtml(productId,"like");
-  return (a||b)?'<span style="display:inline-flex;gap:5px;flex-wrap:wrap">'+a+b+"</span>":"";
+  return likeChipHtml(productId,"delight")+likeChipHtml(productId,"like");
 }
 async function custLikeSync(like,add,kind){
   var coll=ratingMeta(kind).collP;
@@ -14101,24 +14142,36 @@ async function custLikeSync(like,add,kind){
 }
 function custLikeToggle(productId,kind){
   kind=kind||"like";var meta=ratingMeta(kind);
-  var mine=custMyLikes(kind);
-  var elig=likeEligibleOrders(productId);
-  var alvo=elig.find(function(o){
-    return !mine.some(function(x){return x.orderId===o.id&&x.productId===productId})});
+  var outro=kind==="delight"?"like":"delight";
   var p=productById(productId);
-  if(alvo){
-    var like={orderId:alvo.id,productId:productId,at:now()};
-    mine.push(like);lsSet(meta.lsP,mine);
-    custLikeSync(like,true,kind).catch(function(){});
-    toast(meta.emoji+" "+meta.nome+" marcado em "+(p?p.name:"lanche")+". Obrigado por avaliar!");
-  }else{
-    var ult=mine.filter(function(x){return x.productId===productId}).pop();
-    if(!ult){toast("O "+meta.nome+" é de quem comprou e recebeu este lanche.");return}
-    mine=mine.filter(function(x){return !(x.orderId===ult.orderId&&x.productId===productId)});
-    lsSet(meta.lsP,mine);
-    custLikeSync(ult,false,kind).catch(function(){});
-    toast(meta.nome+" desfeito.");
+  var nome=p?p.name:"lanche";
+  if(myVoteProduct(productId)===kind){
+    /* tocar de novo no mesmo: desfaz o voto */
+    ["delight","like"].forEach(function(k){
+      var mine=custMyLikes(k);
+      mine.filter(function(x){return x.productId===productId})
+        .forEach(function(x){custLikeSync(x,false,k).catch(function(){})});
+      lsSet(ratingMeta(k).lsP,mine.filter(function(x){return x.productId!==productId}));
+    });
+    toast("Voto desfeito em "+nome+".");
+    render();return;
   }
+  var elig=likeEligibleOrders(productId);
+  if(!elig.length){
+    toast("😋/👍 é de quem comprou e recebeu este lanche.");return;
+  }
+  /* um cliente, um voto: troca apaga o outro nivel */
+  var mineOutro=custMyLikes(outro);
+  mineOutro.filter(function(x){return x.productId===productId})
+    .forEach(function(x){custLikeSync(x,false,outro).catch(function(){})});
+  lsSet(ratingMeta(outro).lsP,
+    mineOutro.filter(function(x){return x.productId!==productId}));
+  var like={orderId:elig[0].id,productId:productId,at:now()};
+  var mine=custMyLikes(kind).filter(function(x){return x.productId!==productId});
+  mine.push(like);lsSet(meta.lsP,mine);
+  custLikeSync(like,true,kind).catch(function(){});
+  toast(meta.emoji+" "+meta.nome+" marcado em "+nome+
+    (kind==="delight"?" — gostou muito!":" — foi bom!")+" Um voto por cliente.");
   render();
 }
 function orderLikeRowHtml(o){
@@ -14128,16 +14181,15 @@ function orderLikeRowHtml(o){
     if(it.productId&&!seen[it.productId]){seen[it.productId]=1;items.push(it)}});
   if(!items.length)return "";
   return '<div class="card"><h2>😋 Gostou?</h2>'+
-    '<p class="small">Marque 😋 que delícia e 👍 joinha no que você comeu. Só quem comprou avalia — '+
-    'um por compra, e dá para desfazer.</p>'+
+    '<p class="small">😋 que delícia é gostou muito, 👍 joinha é foi bom. Só quem comprou avalia — '+
+    'um voto por cliente, e dá para trocar ou desfazer.</p>'+
     items.map(function(it){
       return '<div class="like-row"><span class="grow"><strong>'+esc(it.name)+
-        "</strong></span>"+ratingChipsHtml(it.productId)+
-        shareMiniBtnHtml("product",it.productId,it.name)+"</div>";
+        "</strong></span>"+custReactRowHtml("product",it.productId,it.name)+"</div>";
     }).join("")+
     (o.storeId?'<div class="like-row"><span class="grow"><strong>🏪 '+
-      esc(o.storeName||"Loja")+"</strong></span>"+storeRatingChipsHtml(o.storeId)+
-      shareMiniBtnHtml("store",o.storeId,o.storeName||"Loja")+"</div>":"")+
+      esc(o.storeName||"Loja")+"</strong></span>"+
+      custReactRowHtml("store",o.storeId,o.storeName||"Loja")+"</div>":"")+
     "</div>";
 }
 
@@ -14145,39 +14197,37 @@ function orderLikeRowHtml(o){
    recebeu daquela loja, um por compra, pode desfazer. */
 function custMyStoreLikes(kind){var l=lsGet(ratingMeta(kind).lsS,[]);return Array.isArray(l)?l:[]}
 function storeLikeCountOf(storeId,kind){
-  var coll=ratingMeta(kind).collS;
-  var server=(S[coll]||[]).filter(function(x){return x.storeId===storeId}).length;
-  var pendentes=custMyStoreLikes(kind).filter(function(x){
-    return x.storeId===storeId&&
-      !(S[coll]||[]).some(function(y){return y.id===x.orderId+"_"+x.storeId});
-  }).length;
-  return server+pendentes;
+  return voteCounts("storeDelights","storeLikes","storeId",storeId,
+    custMyStoreLikes("delight").filter(function(x){return x.storeId===storeId}),
+    custMyStoreLikes("like").filter(function(x){return x.storeId===storeId}))[kind];
 }
 function storeLikeEligibleOrders(storeId){
   return myOrderIds().map(orderById).filter(Boolean).filter(function(o){
     return o.storeId===storeId&&orderStatusInfo(o).step===3;
   }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
 }
+function myVoteStore(storeId){
+  if(custMyStoreLikes("delight").some(function(x){return x.storeId===storeId}))return "delight";
+  if(custMyStoreLikes("like").some(function(x){return x.storeId===storeId}))return "like";
+  return null;
+}
 function storeLikeChipHtml(storeId,kind){
   kind=kind||"like";var meta=ratingMeta(kind);
   var n=storeLikeCountOf(storeId,kind);
-  var mine=custMyStoreLikes(kind).filter(function(x){return x.storeId===storeId}).length;
-  var canAdd=storeLikeEligibleOrders(storeId).some(function(o){
-    return !custMyStoreLikes(kind).some(function(x){return x.orderId===o.id&&x.storeId===storeId})});
-  var label=meta.emoji+" "+n+(mine?" • você":"");
-  if(canAdd||mine)
-    return '<button type="button" class="like-chip'+(mine?" on":"")+
+  var mine=myVoteStore(storeId)===kind;
+  var canVote=storeLikeEligibleOrders(storeId).length>0;
+  var label=meta.emoji+" "+n;
+  if(canVote||mine)
+    return '<button type="button" class="like-chip '+kind+(mine?" on":"")+
       '" data-action="cust-store-like-toggle" data-kind="'+kind+'" data-id="'+esc(storeId)+
       '" aria-pressed="'+(mine?"true":"false")+'" aria-label="'+
-      (canAdd?"Marcar "+meta.nome+" nesta loja. ":"Desfazer seu "+meta.nome+" da loja. ")+
-      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</button>";
-  if(!n)return "";
-  return '<span class="like-chip" aria-label="'+n+" "+
+      (mine?"Desfazer seu "+meta.nome+" da loja. ":"Marcar "+meta.nome+" nesta loja. ")+
+      n+" "+(n===1?meta.nome:meta.nomes)+' de quem comprou. Um voto por cliente">'+label+"</button>";
+  return '<span class="like-chip '+kind+'" aria-label="'+n+" "+
     (n===1?meta.nome:meta.nomes)+' de quem comprou">'+label+"</span>";
 }
 function storeRatingChipsHtml(storeId){
-  var a=storeLikeChipHtml(storeId,"delight"),b=storeLikeChipHtml(storeId,"like");
-  return (a||b)?'<span style="display:inline-flex;gap:5px;flex-wrap:wrap">'+a+b+"</span>":"";
+  return storeLikeChipHtml(storeId,"delight")+storeLikeChipHtml(storeId,"like");
 }
 async function custStoreLikeSync(like,add,kind){
   var coll=ratingMeta(kind).collS;
@@ -14199,24 +14249,103 @@ async function custStoreLikeSync(like,add,kind){
 }
 function custStoreLikeToggle(storeId,kind){
   kind=kind||"like";var meta=ratingMeta(kind);
-  var mine=custMyStoreLikes(kind);
-  var alvo=storeLikeEligibleOrders(storeId).find(function(o){
-    return !mine.some(function(x){return x.orderId===o.id&&x.storeId===storeId})});
+  var outro=kind==="delight"?"like":"delight";
   var st=profileById(storeId);
-  if(alvo){
-    var like={orderId:alvo.id,storeId:storeId,at:now()};
-    mine.push(like);lsSet(meta.lsS,mine);
-    custStoreLikeSync(like,true,kind).catch(function(){});
-    toast(meta.emoji+" "+meta.nome+" marcado para "+(st?st.name:"a loja")+". Obrigado por avaliar!");
-  }else{
-    var ult=mine.filter(function(x){return x.storeId===storeId}).pop();
-    if(!ult){toast("O "+meta.nome+" da loja é de quem comprou e recebeu dela.");return}
-    mine=mine.filter(function(x){return !(x.orderId===ult.orderId&&x.storeId===storeId)});
-    lsSet(meta.lsS,mine);
-    custStoreLikeSync(ult,false,kind).catch(function(){});
-    toast(meta.nome+" da loja desfeito.");
+  var nome=st?st.name:"a loja";
+  if(myVoteStore(storeId)===kind){
+    ["delight","like"].forEach(function(k){
+      var mine=custMyStoreLikes(k);
+      mine.filter(function(x){return x.storeId===storeId})
+        .forEach(function(x){custStoreLikeSync(x,false,k).catch(function(){})});
+      lsSet(ratingMeta(k).lsS,mine.filter(function(x){return x.storeId!==storeId}));
+    });
+    toast("Voto desfeito em "+nome+".");
+    render();return;
   }
+  var elig=storeLikeEligibleOrders(storeId);
+  if(!elig.length){
+    toast("😋/👍 da loja é de quem comprou e recebeu dela.");return;
+  }
+  var mineOutro=custMyStoreLikes(outro);
+  mineOutro.filter(function(x){return x.storeId===storeId})
+    .forEach(function(x){custStoreLikeSync(x,false,outro).catch(function(){})});
+  lsSet(ratingMeta(outro).lsS,
+    mineOutro.filter(function(x){return x.storeId!==storeId}));
+  var like={orderId:elig[0].id,storeId:storeId,at:now()};
+  var mine=custMyStoreLikes(kind).filter(function(x){return x.storeId!==storeId});
+  mine.push(like);lsSet(meta.lsS,mine);
+  custStoreLikeSync(like,true,kind).catch(function(){});
+  toast(meta.emoji+" "+meta.nome+" marcado para "+nome+
+    (kind==="delight"?" — gostou muito!":" — foi bom!")+" Um voto por cliente.");
   render();
+}
+/* 1.8.95: linha unica dos 4 botoezinhos (audios do dono) */
+function custReactRowHtml(kind,id,label){
+  var chips=kind==="store"?storeRatingChipsHtml(id):ratingChipsHtml(id);
+  return '<span class="react-row" aria-label="Favoritar, avaliar e compartilhar '+
+    esc(label||"")+'">'+favBtnHtml(kind,id,label)+chips+
+    shareMiniBtnHtml(kind,id,label)+"</span>";
+}
+/* ===== 1.8.95 celebracao de marca (audio do dono) =====
+   Lanche bateu marca redonda de 😋/👍: ao abrir o app aparece a
+   arte dele com os numeros e emojis subindo, tipo live. So uma
+   vez por marca e por cliente (guardado no aparelho). */
+var CELEBRA_MARCAS=[10,25,50,100,250,500,1000,2500,5000,10000];
+function celebraMarcaDe(n){
+  var m=0;CELEBRA_MARCAS.forEach(function(x){if(n>=x)m=x});return m;
+}
+function maybeCelebrateMilestone(){
+  try{
+    if(S._celebraShown)return;
+    if(S.screen!=="cliente"||S.custView!=="lojas"||S.loading)return;
+    if(!S.products||!S.products.length)return;
+    if(document.querySelector(".overlay"))return;
+    var vistas=lsGet("vv_celebrated_marks",[]);
+    if(!Array.isArray(vistas))vistas=[];
+    var best=null;
+    S.products.forEach(function(p){
+      if(p.available===false)return;
+      var st=profileById(p.storeId);
+      if(!st||st.role!=="store")return;
+      var d=likeCountOf(p.id,"delight"),l=likeCountOf(p.id,"like");
+      [["delight",d],["like",l]].forEach(function(par){
+        var marca=celebraMarcaDe(par[1]);
+        if(!marca)return;
+        var key="product:"+p.id+":"+par[0]+":"+marca;
+        if(vistas.indexOf(key)>=0)return;
+        if(!best||marca>best.marca)
+          best={p:p,store:st,d:d,l:l,marca:marca,kind:par[0],key:key};
+      });
+    });
+    if(!best)return;
+    S._celebraShown=true;
+    vistas.push(best.key);lsSet("vv_celebrated_marks",vistas.slice(-200));
+    var p=best.p,store=best.store;
+    var photo=prodPhoto(p)
+      ?'<img class="cel-img" src="'+esc(prodPhoto(p))+'" alt="'+esc(p.name)+'">'
+      :'<div class="cel-ph" aria-hidden="true">😋</div>';
+    var floats="";
+    for(var i=0;i<14;i++){
+      var em=i%3===2?"👍":"😋";
+      floats+='<span class="cel-float" style="left:'+(4+i*6.8)+'%;animation-delay:'+
+        (i*0.22).toFixed(2)+'s" aria-hidden="true">'+em+"</span>";
+    }
+    var h='<div class="celebra">'+floats+
+      '<p class="small" style="font-weight:900;color:var(--red);margin:2px 0 8px">🎉 MARCA BATIDA NO BAIRRO</p>'+
+      photo+
+      '<h2 style="margin:12px 0 2px">'+esc(p.name)+"</h2>"+
+      '<p class="small" style="margin:0">🏪 '+esc(store.name)+" • "+fmtBRL(p.priceCents)+"</p>"+
+      '<div class="cel-nums">'+
+      '<div class="cel-num"><b>😋 '+best.d+'</b><span>que delícia</span></div>'+
+      '<div class="cel-num"><b>👍 '+best.l+'</b><span>joinha</span></div></div>'+
+      '<p class="small">Quem comprou aprovou: <strong>'+best.marca+" "+
+      (best.kind==="delight"?"😋 que delícia":"👍 joinha")+"</strong> de clientes de verdade.</p>"+
+      '<button type="button" class="btn red big btn-block mt" data-action="cust-open-product" '+
+      'data-id="'+p.id+'" data-store="'+store.id+'">+ Eu quero esse lanche</button>'+
+      '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Agora não</button>'+
+      "</div>";
+    openSheet(h,"celebracao",p.id);
+  }catch(e){}
 }
 function viewCliente(){
   var h=custTopbar();
@@ -14851,16 +14980,11 @@ function custCarouselHtml(){
       '<span class="car-body"><strong>'+esc(p.name)+"</strong>"+
       '<span class="car-store">'+esc(store.name)+(storeOpen(store)?"":" • fechada no momento")+"</span>"+
       '<span class="car-price">'+fmtBRL(p.priceCents)+"</span>"+
-      ((likeCountOf(p.id,"delight")||likeCountOf(p.id,"like"))?'<span style="display:flex;gap:4px;margin-top:4px">'+
-        (likeCountOf(p.id,"delight")?'<span class="like-chip">😋 '+likeCountOf(p.id,"delight")+"</span>":"")+
-        (likeCountOf(p.id,"like")?'<span class="like-chip">👍 '+likeCountOf(p.id,"like")+"</span>":"")+
-        "</span>":"")+
       "</span></button>"+
       '<div class="car-actions">'+
       (storeOpen(store)?qtyHtml(p.id,qty)
                        :'<span class="chip red">Fechada</span>')+
-      shareMiniBtnHtml("product",p.id,p.name)+
-      favBtnHtml("product",p.id,p.name)+
+      custReactRowHtml("product",p.id,p.name)+
       "</div></div>";
   }).join("");
   return h+"</div>";
@@ -14922,11 +15046,9 @@ function custSearchResultsHtml(qRaw){
         (storeOpen(store)?"":" • fechada agora")+"</span>"+
         '<span class="money" style="color:var(--green);font-size:15.5px;display:block;margin-top:2px">'+
         fmtBRL(p.priceCents)+"</span></span></button>"+
-        ratingChipsHtml(p.id)+
-        favBtnHtml("product",p.id,p.name)+
-        shareMiniBtnHtml("product",p.id,p.name)+
         (storeOpen(store)?qtyHtml(p.id,qty)
                          :'<span class="chip red">🔴 Fechada no momento</span>')+
+        custReactRowHtml("product",p.id,p.name)+
         "</div>";
     }).join("");
   }
@@ -15261,16 +15383,9 @@ function custStoreCardHtml(store){
     '<span class="sc-sub">'+esc(store.storeType||"Loja")+
     (store.bairro?" • "+esc(store.bairro):"")+"</span>"+
     '<span class="sc-meta">'+esc(meta)+"</span>"+
-    ((storeLikeCountOf(store.id,"delight")||storeLikeCountOf(store.id,"like"))
-      ?'<span style="display:flex;gap:4px;margin-top:4px">'+
-       (storeLikeCountOf(store.id,"delight")?'<span class="like-chip">😋 '+storeLikeCountOf(store.id,"delight")+"</span>":"")+
-       (storeLikeCountOf(store.id,"like")?'<span class="like-chip">👍 '+storeLikeCountOf(store.id,"like")+"</span>":"")+
-       "</span>":"")+
     "</span>"+
     '<span class="sc-chev" aria-hidden="true">›</span></button>'+
-    '<span class="store-card-actions">'+
-    favBtnHtml("store",store.id,store.name)+
-    shareMiniBtnHtml("store",store.id,store.name)+"</span></div>";
+    custReactRowHtml("store",store.id,store.name)+"</div>";
 }
 function viewCustLojas(){
   var cust=customerData();
@@ -15450,10 +15565,9 @@ function viewCustLoja(){
      '<div class="small">'+esc(store.storeType||"Loja")+
      (store.bairro?" • "+esc(store.bairro):"")+
      (store.address?"<br>"+esc(store.address):"")+"</div></div>"+
-     favBtnHtml("store",store.id,store.name,"fav-head-heart")+
-     shareMiniBtnHtml("store",store.id,store.name)+"</div>"+
-     (storeRatingChipsHtml(store.id)?'<div class="like-row">'+storeRatingChipsHtml(store.id)+
-       '<span class="small muted">😋 que delícia e 👍 joinha de quem comprou aqui</span></div>':"");
+     "</div>"+
+     '<div style="margin-top:8px">'+custReactRowHtml("store",store.id,store.name)+
+     '<span class="small muted" style="margin-left:6px">😋 gostou muito • 👍 foi bom</span></div>';
   h+='<div class="row wrap" style="margin:8px 0 2px">'+storeOpenChip(store)+"</div>";
   /* entrega numa linha compacta logo abaixo da loja (estilo 99) */
   h+='<div class="cust-fee-line" id="cust-store-fee">'+custStoreFeeHtml(store)+"</div>";
@@ -15474,10 +15588,8 @@ function viewCustLoja(){
       (p.desc?'<span class="small menu-desc">'+esc(p.desc)+"</span>":"")+
       (note?'<span class="small" style="display:block;color:var(--red-dark);font-weight:700">📝 '+esc(note)+"</span>":"")+
       '<span class="menu-price">'+fmtBRL(p.priceCents)+"</span></span></button>"+
-      ratingChipsHtml(p.id)+
-      favBtnHtml("product",p.id,p.name)+
-      shareMiniBtnHtml("product",p.id,p.name)+
-      (aberta?qtyHtml(p.id,qty):"")+"</div>";
+      (aberta?qtyHtml(p.id,qty):"")+
+      custReactRowHtml("product",p.id,p.name)+"</div>";
   }).join("");
   h+="</main>";
   return h;
@@ -16690,8 +16802,8 @@ function viewCustPedidos(){
       (info.step===3?(o.items||[]).filter(function(it,i,arr){
           return it.productId&&arr.findIndex(function(x){return x.productId===it.productId})===i;
         }).map(function(it){
-          return '<span class="like-row"><span class="small grow">😋 '+esc(it.name)+
-            "</span>"+ratingChipsHtml(it.productId)+"</span>";
+          return '<span class="like-row"><span class="small grow">'+esc(it.name)+
+            "</span>"+custReactRowHtml("product",it.productId,it.name)+"</span>";
         }).join(""):"")+
       "</div></div>";
   }).join("");
@@ -30270,6 +30382,8 @@ function vvBindPasswordEyes(root){
 }
 function afterRender(){
   vvBindPasswordEyes(document);
+  if(typeof maybeCelebrateMilestone==="function")
+    setTimeout(maybeCelebrateMilestone,650);
   maybeShowPendingAppUpdate();
   bindSlides(document);
   bindHomeGestures();
