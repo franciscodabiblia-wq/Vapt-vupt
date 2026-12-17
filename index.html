@@ -75,7 +75,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="preconnect" href="https://tile.openstreetmap.de" crossorigin />
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="assets/vendor/leaflet.css" media="print" onload="this.media='all'" />
 <style>
 :root{
   --red:#FC0D1A; --red-dark:#AB0001; --bg:#FFF9F0; --ink:#1C1712; --dark:#1C1712; --green:#1E9E62;
@@ -882,6 +882,19 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
   font-weight:900;font-size:16px;margin-bottom:8px;min-height:56px}
 .pilot-choice .s-sub{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:2px}
 .pilot-choice.sel{border-color:var(--green);background:#E6F5ED;color:#0E5C36}
+.pilot-choice .pc-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-right:8px;vertical-align:-5px;font-size:14px;font-weight:900;color:transparent;background:var(--card)}
+.pilot-choice.sel .pc-mark{border-color:var(--green);background:var(--green);color:#fff}
+.pilot-choice:active{transform:scale(.99)}
+.pilot-choice:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.vv-map-warn{position:absolute;left:10px;right:10px;bottom:10px;z-index:900;background:#17130F;color:#FFC400;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.ch-map-wrap{position:relative}
+button[aria-busy="true"]{opacity:.75}
+.pw-wrap{position:relative;display:block}
+.pw-wrap>input{width:100%;padding-right:56px!important}
+.pw-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:48px;height:48px;min-width:48px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;padding:0}
+.pw-eye svg{width:24px;height:24px}
+.pw-eye:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.pw-eye[aria-pressed="true"]{color:var(--red-dark)}
 .pilot-banner{position:absolute;left:12px;right:12px;z-index:20;background:var(--ink);
   color:#fff;border-radius:16px;padding:8px 12px;display:flex;gap:8px;align-items:center;
   box-shadow:0 8px 22px rgba(28,23,18,.35);
@@ -2906,7 +2919,88 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.71";
+var APP_VERSION="1.8.81";
+/* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
+   nada muda: voz do navegador e foto pelo seletor, com os mesmos
+   cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
+   camera nativa ja reduzida (@capacitor/camera). */
+function vvNative(){
+  try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&
+    window.Capacitor.isNativePlatform())}catch(e){return false}
+}
+function vvPlugin(name){
+  try{return (window.Capacitor&&window.Capacitor.Plugins&&
+    window.Capacitor.Plugins[name])||null}catch(e){return null}
+}
+function vvVoiceAvailable(){
+  if(vvPlugin("VaptVoice"))return true;
+  return !!window.speechSynthesis;
+}
+var _vvVoiceWarned=false;
+function vvSpeak(text,opts){
+  opts=opts||{};
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.speak){
+    try{
+      var pr=tts.speak({text:String(text||""),rate:opts.rate||1.0,
+        flush:opts.flush!==false});
+      if(pr&&pr.catch)pr.catch(function(){vvVoiceUnavailable()});
+      return true;
+    }catch(e){vvVoiceUnavailable();return false}
+  }
+  if(!window.speechSynthesis){vvVoiceUnavailable();return false}
+  try{
+    var u=new SpeechSynthesisUtterance(String(text||""));
+    u.lang="pt-BR";u.rate=opts.rate||1.0;
+    var voices=speechSynthesis.getVoices()
+      .filter(function(v){return /^pt/i.test(v.lang)});
+    if(voices.length)u.voice=voices[0];
+    else if(speechSynthesis.getVoices().length&&!_vvVoiceWarned){
+      _vvVoiceWarned=true;
+      toast("Este aparelho não tem voz em português instalada. "+
+        "A navegação continua na tela, sem falar.",6200);
+    }
+    if(opts.onend)u.onend=opts.onend;
+    if(opts.flush!==false)speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){vvVoiceUnavailable();return false}
+}
+function vvVoiceUnavailable(){
+  if(_vvVoiceWarned)return;_vvVoiceWarned=true;
+  toast("Este aparelho está sem voz para o app falar. "+
+    "A navegação continua na tela, sem falar.",6200);
+}
+function vvStopSpeak(){
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.stop){try{tts.stop()}catch(e){}}
+  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+}
+async function pilotVoiceTest(){
+  var st=document.getElementById("pilot-voice-status");
+  function say(msg){if(st)st.textContent=msg;toast(msg,5200)}
+  if(!vvVoiceAvailable()){
+    say("🔇 Este aparelho está sem voz para o app falar. "+
+      "Confira nas configurações do celular se há voz em português.");
+    return;
+  }
+  var tts=vvPlugin("VaptVoice");
+  if(tts&&tts.speak){
+    try{
+      await tts.speak({text:"Voz do Vapt-vupt funcionando. Bom caminho!",
+        rate:1.0,flush:true});
+      say("🔊 Voz nativa do app instalado funcionando.");
+    }catch(e){
+      say("🔇 A voz do aparelho não respondeu agora. "+
+        "Confira o volume e a voz em português nas configurações.");
+    }
+    return;
+  }
+  var ok=vvSpeak("Voz do Vapt-vupt funcionando. Bom caminho!",{flush:true});
+  say(ok?"🔊 Se você ouviu a frase, a voz está funcionando. "+
+    "Se não ouviu, confira o volume do celular."
+    :"🔇 Este aparelho está sem voz para o app falar.");
+}
 /* 1.8.57: pilula de ganhos oculta na corrida; ao concluir e
    o valor subir, aparece contando do antigo ate o novo (piloto
    e entregador, contas separadas). Olho fechado nao conta.
@@ -3412,6 +3506,18 @@ var TILE_SOURCES=[
  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"];
 var TILE_URL=TILE_SOURCES[0];
 var TILE_URL_FALLBACK=TILE_SOURCES[1];
+function vvMapWarn(el,msg){
+  try{
+    var host=el&&(el.parentElement||el);
+    if(!host)return;
+    var old=host.querySelector(".vv-map-warn");
+    if(!msg){if(old)old.remove();return}
+    if(!old){old=document.createElement("div");
+      old.className="vv-map-warn";old.setAttribute("role","status");
+      host.appendChild(old)}
+    old.textContent=msg;
+  }catch(e){}
+}
 function themedTileLayer(map,deferAdd,opts){
   var layer=L.tileLayer(TILE_URL,Object.assign(
     {attribution:"© OpenStreetMap contributors",maxZoom:19,maxNativeZoom:19,
@@ -3420,6 +3526,8 @@ function themedTileLayer(map,deferAdd,opts){
   var srcIdx=0,errTimes=[];
   layer.on("tileload",function(e){
     if(e&&e.tile)e.tile.dataset.vvRetry="0";
+    errTimes=[];
+    if(map&&map._container)vvMapWarn(map._container,"");
     if(window.__vvMapWarn){window.__vvMapWarn=false;
       if(typeof navShowStatus==="function")navShowStatus("","");}});
   layer.on("tileerror",function(e){
@@ -3430,7 +3538,13 @@ function themedTileLayer(map,deferAdd,opts){
     if(errTimes.length>=4&&srcIdx<TILE_SOURCES.length-1){
       srcIdx++;errTimes=[];
       try{layer.setUrl(TILE_SOURCES[srcIdx])}catch(e2){}
+      if(map&&map._container)vvMapWarn(map._container,
+        "Os blocos do mapa falharam — trocando a fonte do mapa…");
       return;}
+    if(errTimes.length>=8&&map&&map._container)
+      vvMapWarn(map._container,
+        "O mapa está sem blocos agora (rede fraca). "+
+        "Os pinos e botões continuam funcionando.");
     /* retry curto e SEM furar o cache (?vvr= martelava o servidor
        e ajudou no bloqueio): no maximo 3, espera crescente */
     if(t&&t.src){
@@ -3549,6 +3663,7 @@ var DEFAULT_SETTINGS={
      dentro da janela; o administrador configura na aba Bônus e avisos */
   activeBonusCents:0,activeBonusStartAt:0,activeBonusEndAt:0,activeBonusDesc:"",
   adminConfigured:false, /* marcador publico: acesso do administrador ja migrado */
+  adminMasterConfigured:false, /* 1.8.73: senha mestre ABORTADA pelo dono; marcador so serve p/ detectar e desfazer a migracao da 1.8.72 */
   referralCostBearer:"decidir", /* quem arca com cupons de indicacao: decidir|loja|adm (registro; nada e cobrado automatico) */
   /* chamada um por vez (1.8.32): so entra na fila quem esta a ate
      callRadiusKm da loja; area de atuacao p/ aviso de longe */
@@ -3686,7 +3801,26 @@ function openComingSoonCard(id){
 function activeStatuses(){return ["aguardando","aceita","coletada","devolucao"]}
 function isActive(d){return activeStatuses().indexOf(d.status)>=0}
 function deliveryTotalCents(d){return (Number(d.feeCents)||0)+(Number(d.bonusCents)||0)+
+  (Number(d.customerBonusCents)||0)+
   (Number(d.returnFeeCents)||0)+(Number(d.platformBonusCents)||0)}
+/* bonus separados por dono: loja, cliente e Adm. O do Adm a
+   loja nao ve nem controla (hideAdmBonus nas telas da loja). */
+function bonusChipsHtml(d,hideAdmBonus){
+  var h="";
+  if(d.bonusCents)h+='<span class="chip amber">Bônus da loja '+fmtBRL(d.bonusCents)+"</span>";
+  if(d.customerBonusCents)h+='<span class="chip amber">Bônus do cliente '+fmtBRL(d.customerBonusCents)+"</span>";
+  if(platformBonusCentsOf(d)&&!hideAdmBonus)
+    h+='<span class="chip amber">⭐ Bônus do Adm +'+fmtBRL(platformBonusCentsOf(d))+"</span>";
+  return h;
+}
+function bonusKvHtml(d,hideAdmBonus){
+  var h="";
+  if(d.bonusCents)h+='<div class="kv"><span class="k">Bônus da loja (loja oferece, Adm paga no acerto)</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>";
+  if(d.customerBonusCents)h+='<div class="kv"><span class="k">Bônus do cliente (cliente ofereceu, Adm paga no acerto)</span><span class="v">'+fmtBRL(d.customerBonusCents)+"</span></div>";
+  if(platformBonusCentsOf(d)&&!hideAdmBonus)
+    h+='<div class="kv"><span class="k">⭐ Bônus do Adm (Adm oferece e paga)</span><span class="v">'+fmtBRL(platformBonusCentsOf(d))+"</span></div>";
+  return h;
+}
 /* bônus vigente da plataforma gravado na corrida (platformBonusCents):
    quem paga é a plataforma, não o cliente nem a loja — por isso ele
    entra no ganho do entregador, sai do repasse da loja no acerto e é
@@ -3833,7 +3967,10 @@ function callQueueFor(d,profiles){
   var radius=callRadiusKm();
   var known=[],unknown=[];
   (profiles||S.profiles||[]).forEach(function(p){
-    if(!p||p.role!=="courier"||!p.available||!courierApproved(p))return;
+    /* 1.8.78: fantasma nao lidera — aprovado, disponivel E com
+       sinal de vida recente (heartbeat/locacao). Quem fechou o
+       app ha muito nao trava a corrida por 60s. */
+    if(!courierLive(p))return;
     if(tried[p.id])return;
     if(d.targetCourierId&&d.targetCourierId!==p.id)return;
     var dist=null;
@@ -4075,7 +4212,8 @@ function rescueQueueFor(board,profiles){
   (board.callTried||[]).forEach(function(id){tried[id]=true});
   var known=[],unknown=[];
   (profiles||S.profiles||[]).forEach(function(p){
-    if(!p||p.role!=="courier"||!p.available||!courierApproved(p))return;
+    /* 1.8.78: socorro tambem so chama quem esta de verdade no app */
+    if(!courierLive(p))return;
     if(p.id===board.fromCourierId||tried[p.id])return;
     var dist=null;
     if(from&&p.lat!=null&&p.lng!=null)
@@ -4088,7 +4226,13 @@ function rescueQueueFor(board,profiles){
 }
 function canDispatchRescue(){
   if(S.mode==="local")return true;
-  return canDispatchCalls();
+  if(canDispatchCalls())return true;
+  /* 1.8.78: quem pediu socorro despacha a propria chamada
+     (a presenca dos colegas vem no escopo dele). Antes so
+     loja/Adm com app aberto ou o worker a cada minuto —
+     socorro avancava devagar. */
+  var m=me();
+  return !!(m&&S.authedId===S.meId&&m.role==="courier"&&courierApproved(m));
 }
 var rescueDispatchAt={};
 /* despachante da vez do socorro (loja/Adm com app aberto, worker
@@ -4132,8 +4276,12 @@ async function advanceRescueQueue(){
   });
   if(!canDispatchRescue())return;
   var t=now();
+  var mDisp=me();
+  var soMeus=!(S.adminAuthed&&S.authRole==="admin")&&
+    !(mDisp&&mDisp.role==="store")&&S.mode!=="local";
   var waiting=(S.rescueBoards||[]).filter(function(b){
     return b.status==="chamando"&&
+      (!soMeus||b.fromCourierId===(mDisp&&mDisp.id))&&
       (!b.callCourierId||Number(b.callExpiresAt||0)<=t)});
   for(var i=0;i<waiting.length;i++){
     var b=waiting[i];
@@ -4184,7 +4332,8 @@ async function dispatchOneRescue(board){
   }
   /* espelha na corrida (loja/cliente/Adm acompanham a etapa) */
   var d=deliveryById(board.deliveryId);
-  if(d&&rescueOf(d)&&rescueOf(d).status==="chamando"){
+  if(d&&rescueOf(d)&&rescueOf(d).status==="chamando"&&
+     (rescueOf(d).callCourierId||null)===(board.callCourierId||null)){
     var r=Object.assign({},rescueOf(d),patchBoard);
     if(patchBoard.status==="sem-ajuda")r.status="sem-ajuda";
     await rescueWrite(d,r).catch(function(){});
@@ -4256,11 +4405,13 @@ function feeForKm(km,courierLegKm){
   return fee;
 }
 
-/* ================= acerto: loja -> plataforma -> entregador =================
-   Modelo decidido pelo dono: o cliente paga a loja direto (Pix manual);
-   a loja repassa à plataforma, no ciclo configurado (diário/semanal/
-   mensal), a taxa de uso da plataforma + as taxas dos entregadores;
-   a plataforma repassa a taxa a cada entregador. Nada é pago
+/* ================= acerto: loja -> Adm -> entregador =================
+   Modelo decidido pelo dono (reafirmado em 17/12/2026): a loja
+   NAO acerta pagamento com entregador, nunca. O cliente paga a
+   loja direto (Pix manual); a loja repassa ao Adm, no ciclo
+   configurado (diario/semanal/mensal), a taxa de uso da
+   plataforma + as taxas dos entregadores; o Adm paga cada
+   entregador. Nada e pago
    automaticamente: é registro e conferência com comprovante.
    - Só entram entregas concluídas (entregue/devolvida) da loja.
      Cancelada não gera acerto; devolvida entra com ida e volta, como
@@ -4271,8 +4422,10 @@ function feeForKm(km,courierLegKm){
      loja) ou entrega paga pela loja. Quando o cliente paga a entrega
      direto ao entregador (chamada manual "cliente paga"), a taxa não
      passa pela loja nem pela plataforma.
-   - Se a loja já pagou o entregador direto (exceção), a taxa sai do
-     acerto para não cobrar duas vezes; a taxa da plataforma continua.
+   - Nao existe pagamento direto loja->entregador (a excecao
+     rotulada foi removida em 1.8.78). directPaidAt so aparece
+     em registro antigo, como historico, e continua fora do
+     acerto para nao cobrar duas vezes.
    - O repasse enviado congela a lista de entregas e os totais
      (coleção "settlements", type:"loja"). Entrega que já está num
      repasse enviado/confirmado nunca entra em outro. Entrega nova do
@@ -4459,9 +4612,9 @@ function platformPixHtml(totalCents){
   var key=String(S.settings.platformPixKey||"").trim();
   var name=String(S.settings.platformPixName||"").trim();
   if(!key)
-    return '<div class="warnbox">⚠️ A chave Pix da plataforma ainda não foi cadastrada. '+
+    return '<div class="warnbox">⚠️ A chave Pix do Adm ainda não foi cadastrada. '+
       'Peça a chave Pix ao administrador para fazer o repasse.</div>';
-  return '<div class="kv"><span class="k">Chave Pix da plataforma'+(name?" ("+esc(name)+")":"")+
+  return '<div class="kv"><span class="k">Chave Pix do Adm'+(name?" ("+esc(name)+")":"")+
     '</span><span class="v pix-key">'+esc(key)+'</span></div>'+
     '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(key)+
     '">Copiar chave Pix</button>'+
@@ -5323,7 +5476,8 @@ var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   localSummary:42,deliveryCourier:34,publicProducts:60,profileNotices:60,
   ownSupport:90,ownSettlements:90,storeSettlements:90,courierSettlements:90,
   storeWithdrawals:90,courierWithdrawals:90,storeCustomers:90,
-  rescueCall:88,rescueHelper:89,rescueFrom:89,rescueStore:88};
+  rescueCall:88,rescueHelper:89,rescueFrom:89,rescueStore:88,
+  courierPresence:70,rescueFromDelivery:90};
 function localDb(){return lsGet("vv_local_db",null)}
 function saveLocalDb(db){lsSet("vv_local_db",db)}
 function seedLocalDb(){
@@ -5333,7 +5487,7 @@ function seedLocalDb(){
     lat:-5.5265,lng:-47.4917,locationUrl:"",pixKey:"lanchonete@exemplo.com",createdAt:t,active:true};
   var ent1={id:"demo-ent1",role:"courier",name:"Carlos Motoboy (exemplo)",whatsapp:"99999990002",
     vehicle:"moto",plate:"ABC1D23",pixKey:"99999990002",available:true,homeBairro:"Bacuri",
-    dailyGoalCents:15000,lat:-5.5310,lng:-47.4880,locAt:t,createdAt:t,active:true};
+    dailyGoalCents:15000,lat:-5.5310,lng:-47.4880,locAt:t,heartbeatAt:t,createdAt:t,active:true};
   var ent2={id:"demo-ent2",role:"courier",name:"João Bike (exemplo)",whatsapp:"99999990003",
     vehicle:"bike",plate:"",pixKey:"joao@exemplo.com",available:false,homeBairro:"Centro",
     dailyGoalCents:8000,lat:null,lng:null,locAt:0,createdAt:t,active:true};
@@ -5398,6 +5552,18 @@ function courierDirectoryData(p){
       "courierApproval"]),
     {profileId:p.id,updatedAt:now()}));
 }
+/* 1.8.78: presenca minima do entregador (nome, disponivel,
+   aprovacao, sinal de vida e posicao) para o colega que pediu
+   socorro poder despachar a propria chamada sem esperar loja/
+   Adm/worker. Sem WhatsApp, sem Pix, sem placa. So entregador
+   aprovado (ou loja/Adm) le, pelas regras 1.8.78. */
+function courierPresenceData(p){
+  if(!p||p.role!=="courier")return null;
+  return cleanDocData(Object.assign(
+    pickFields(p,["role","name","available","heartbeatAt","locAt",
+      "lat","lng","active","createdAt","courierApproval"]),
+    {profileId:p.id,updatedAt:now()}));
+}
 function storePaymentData(p){
   if(!p||p.role!=="store")return null;
   return {profileId:p.id,storeName:p.name||"",pixKey:p.pixKey||"",
@@ -5448,6 +5614,15 @@ async function syncProfileArtifacts(p,opts){
         {role:p.role,profileId:p.id,updatedAt:now()},{merge:true});
     }
     await batch.commit();
+    /* presenca fora do lote: nas regras antigas a colecao nao
+       existe e o delete negado derrubaria a sincronizacao toda */
+    if(p.role==="store"){
+      try{await DB.fs.collection("courierPresence").doc(p.id).delete()}catch(e2){}
+    }
+    if(p.role==="courier"){
+      try{await DB.fs.collection("courierPresence").doc(p.id)
+        .set(courierPresenceData(p),{merge:true})}catch(e2){}
+    }
     return true;
   }catch(e){
     /* quem chamou decide o aviso: silencio aqui fazia o Adm achar
@@ -5468,6 +5643,7 @@ async function deleteProfileArtifacts(p){
     }
     if(p.authUid)batch.delete(DB.fs.collection("authRoles").doc(p.authUid));
     await batch.commit();
+    try{await DB.fs.collection("courierPresence").doc(p.id).delete()}catch(e2){}
   }catch(e){}
 }
 /* quadro resumido da corrida disponivel: so o que o entregador pode
@@ -5510,6 +5686,9 @@ function settlementCourierIds(x){
     var r=d?rescueOf(d):null;
     if(r&&r.fromCourierId&&!seen[r.fromCourierId]){
       seen[r.fromCourierId]=true;out.push(r.fromCourierId)}
+    /* 1.8.78: o ajudante tambem entra no acerto da loja */
+    if(r&&r.helperId&&!seen[r.helperId]){
+      seen[r.helperId]=true;out.push(r.helperId)}
   });
   return out;
 }
@@ -5708,6 +5887,11 @@ function recomputeCollection(coll){
   if(coll==="deliveries"||coll==="orders")
     arr.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
   S[coll]=arr;
+  /* 1.8.78: a colecao chama rescueBoard, mas toda a tela le
+     S.rescueBoards. Sem este espelho, na nuvem o quadro nunca
+     chegava a tela: o aviso do socorro vinha e ao abrir o app a
+     chamada nao estava la. (No modo local applyLocal ja fazia.) */
+  if(coll==="rescueBoard")S.rescueBoards=arr;
   if(coll==="deliveries"){
     /* entregador da corrida/encomenda vira perfil resumido local
        (nome/placa/WhatsApp/Pix gravados na corrida ao aceitar) */
@@ -5767,6 +5951,7 @@ function clearScopeSources(){
   DB.sources={};DB.docSources={};DB.sigs={};
   if(!(S.adminAuthed&&S.authRole==="admin"))S.admin=null;
   COLLECTIONS.forEach(function(coll){S[coll]=[]});
+  S.rescueBoards=[];
   injectLocalProfileSummary();
 }
 function scopeDefinitions(identity){
@@ -5803,7 +5988,6 @@ function scopeDefinitions(identity){
       q("deliveries","storeFull",fs.collection("deliveries").where("storeId","==",pid));
       q("customers","storeCustomers",fs.collection("customers").where("storeId","==",pid));
       q("settlements","storeSettlements",fs.collection("settlements").where("storeId","==",pid));
-      q("withdrawals","storeWithdrawals",fs.collection("withdrawals").where("storeId","==",pid));
       q("rescueBoard","rescueStore",fs.collection("rescueBoard").where("storeId","==",pid));
     }else if(identity.role==="courier"){
       q("deliveries","board",fs.collection("deliveryBoard").where("callCourierId","==",pid));
@@ -5816,6 +6000,12 @@ function scopeDefinitions(identity){
       q("rescueBoard","rescueCall",fs.collection("rescueBoard").where("callCourierId","==",pid));
       q("rescueBoard","rescueHelper",fs.collection("rescueBoard").where("helperId","==",pid));
       q("rescueBoard","rescueFrom",fs.collection("rescueBoard").where("fromCourierId","==",pid));
+      /* 1.8.78: presenca dos colegas p/ despachar o proprio socorro */
+      q("profiles","courierPresence",fs.collection("courierPresence"));
+      /* 1.8.78: corrida transferida no socorro continua visivel
+         para quem pediu (a parte dele no acerto) */
+      q("deliveries","rescueFromDelivery",
+        fs.collection("deliveries").where("rescue.fromCourierId","==",pid));
       /* 1.8.60: avisos da rua entre colegas + ocorrencias proprias */
       q("streetAlerts","streetAlerts",fs.collection("streetAlerts"));
       q("occurrences","ownOccurrences",fs.collection("occurrences").where("courierId","==",pid));
@@ -5920,6 +6110,7 @@ function restartScope(identity){
     S.settings=Object.assign({},DEFAULT_SETTINGS,docSnap.exists?docSnap.data():{});
     if(S.settings.adminConfigured)S.adminExists=true;
     else if(S.adminExists==null)S.adminExists=false;
+    lsDel("vv_master_configured");lsDel("vv_master_fails");lsDel("vv_master_lock");
     if(pushVapidKey()&&pushVapidKey()!==prevKey)ensurePushToken();
     var sigS=dataSignature([S.settings]);
     if(DB.sigs.settings!==sigS){DB.sigs.settings=sigS;onDataChanged()}
@@ -6381,19 +6572,49 @@ function loadScriptOnce(src){
   return _scriptPromises[src];
 }
 var FIREBASE_CDN="https://www.gstatic.com/firebasejs/10.12.2/";
+/* 1.8.81: bibliotecas embutidas (assets/vendor) primeiro — no APK
+   mapa e banco abrem sem depender de CDN; na web e mais rapido e
+   o CDN continua como reserva se o arquivo local falhar. */
+function vendorUrl(name){return appRootUrl()+"assets/vendor/"+name}
+async function loadVendorScript(name,cdn){
+  try{await loadScriptOnce(vendorUrl(name))}
+  catch(e){await loadScriptOnce(cdn)}
+}
 async function loadFirebaseSdk(){
   if(typeof firebase!=="undefined"&&firebase.auth&&firebase.firestore)return;
-  await loadScriptOnce(FIREBASE_CDN+"firebase-app-compat.js");
+  await loadVendorScript("firebase-app-compat.js",FIREBASE_CDN+"firebase-app-compat.js");
   await Promise.all([
-    loadScriptOnce(FIREBASE_CDN+"firebase-auth-compat.js"),
-    loadScriptOnce(FIREBASE_CDN+"firebase-firestore-compat.js")]);
+    loadVendorScript("firebase-auth-compat.js",FIREBASE_CDN+"firebase-auth-compat.js"),
+    loadVendorScript("firebase-firestore-compat.js",FIREBASE_CDN+"firebase-firestore-compat.js")]);
+}
+function loadLeafletLib(){
+  if(window.L)return Promise.resolve(true);
+  return loadVendorScript("leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
+    .then(function(){vvMapsLibReady();return true});
+}
+/* biblioteca chegou tarde: desenha os mapas que estao na tela AGORA,
+   sem depender de redesenho (o HTML igual fazia o render pular o
+   afterRender e o mapa nascia vazio para sempre). */
+function vvMapsLibReady(){
+  window.__vvMapWarn=false;
+  if(typeof navShowStatus==="function")navShowStatus("","");
+  try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+  try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
+  try{if(S.screen==="cliente"&&
+    (S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
+    initCustLiveMap()}catch(e){}
+  try{if(S.screen==="admin"&&S.adminTab==="mapa")initAdminMap()}catch(e){}
+  try{if(S.screen==="admin")initSoonEditMap()}catch(e){}
 }
 function loadExtrasIdle(){
   var run=function(){
-    loadScriptOnce(FIREBASE_CDN+"firebase-messaging-compat.js").catch(function(){});
-    loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js").then(function(){
-      if(!isTyping())render(); /* mapa que esperava o Leaflet desenha agora */
+    /* messaging exige o nucleo do Firebase ja carregado */
+    loadFirebaseSdk().then(function(){
+      return loadVendorScript("firebase-messaging-compat.js",
+        FIREBASE_CDN+"firebase-messaging-compat.js");
     }).catch(function(){});
+    loadLeafletLib().catch(function(){ensureLeafletRetry()});
     loadMidia();
     loadScriptOnce(appRootUrl()+"assets/lanches-kpastel-v1.js").then(function(){
       if(!isTyping())render(); /* fotos dos lanches iniciais chegam */
@@ -6610,6 +6831,10 @@ function render(force){
      com a piscada, com a volta ao topo e com a janela aberta piscando
      quando a nuvem avisa algo que nao afeta esta tela. */
   if(!force&&html===S._lastHtml&&prevKey===key&&!S._focusSearch&&!S.custHighlightId){
+    /* 1.8.81: tela igual nao pode deixar mapa vazio (biblioteca
+       tardia / dado novo): garante os mapas sem redesenhar */
+    try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+    try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
     renderCallOverlay();
     updateTimerTexts();
     /* 1.8.17: mesmo sem redesenhar, a rolagem salva do voltar
@@ -8199,7 +8424,64 @@ async function submitRegister(form){
 }
 
 /* ================= administrador: login ================= */
-function adminLockUntil(){return lsGet("vv_admin_lock",0)}
+function adminLockUntil(){
+  /* 1.8.76: destrava uma vez a trava local contada pelo defeito
+     das variantes da senha mestre (cada toque tentava ate 5
+     contas e chamava a pausa do servidor). A pausa do servidor
+     (Firebase) continua valendo e nao e senha errada. */
+  if(!lsGet("vv_admin_lock_reset_1877",0)){
+    /* 1.8.77: a trava voltou no aparelho do dono mesmo apos a
+       1.8.76 (marcador ja consumido e falhas reacumuladas, ou
+       versao antiga em cache). Destrava local uma vez de novo:
+       a senha continua conferida no servidor, que mantem a
+       propria pausa contra tentativas — a trava local nao e a
+       barreira de seguranca. */
+    lsSet("vv_admin_lock_reset_1877",1);
+    lsSet("vv_admin_fails",0);lsDel("vv_admin_lock");
+    return 0;
+  }
+  return lsGet("vv_admin_lock",0);
+}
+/* 1.8.73 — senha mestre ABORTADA pelo dono ("deu errado").
+   O Adm volta a ser como na 1.8.71: CPF + senha, poder na conta
+   original. Se a criacao da mestre (1.8.72) ja tinha transferido
+   o poder para a conta da mestre, o login com CPF+senha desfaz a
+   migracao sozinho (regras 1.8.73 permitem a conta original, que
+   ficou gravada em admin/main.stage1Uid, recuperar o poder). */
+async function enterAdmin(adm){
+  S.admin=adm;S.adminExists=true;
+  S.adminAuthed=true;
+  lsDel("vv_master_configured");lsDel("vv_master_fails");lsDel("vv_master_lock");
+  await restartScope();
+  S.screen="admin";adminLandAfterLogin();render();
+  adminSyncSecurityArtifacts().then(function(){fetchSecurityCounts();render()});
+}
+/* desfaz restos da senha mestre quando o poder ja esta na conta
+   original: marcador, campos da migracao e papel da conta mestre */
+async function cleanupMasterArtifacts(adm){
+  try{
+    var batch=db.batch(),dirty=false;
+    if(S.settings.adminMasterConfigured){
+      batch.set(db.collection("settings").doc("main"),
+        {adminConfigured:true,adminMasterConfigured:false},{merge:true});
+      dirty=true;
+    }
+    if(adm&&(adm.masterUid||adm.masterConfiguredAt||adm.stage1Uid)){
+      batch.set(db.collection("admin").doc("main"),
+        {masterUid:firebase.firestore.FieldValue.delete(),
+         masterConfiguredAt:firebase.firestore.FieldValue.delete(),
+         stage1Uid:firebase.firestore.FieldValue.delete()},{merge:true});
+      dirty=true;
+    }
+    if(dirty)await batch.commit();
+    S.settings.adminMasterConfigured=false;
+    /* papel de Adm so na conta original: apaga papel orfao da mestre */
+    var roles=await db.collection("authRoles").where("role","==","admin").get();
+    var dels=[];
+    roles.forEach(function(d){if(d.id!==S.authUid)dels.push(d.ref.delete())});
+    await Promise.all(dels);
+  }catch(e){}
+}
 function viewAdminLogin(){
   var h=topbar("Acesso restrito")+'<main class="no-nav">';
   var lock=adminLockUntil();
@@ -8229,6 +8511,18 @@ function viewAdminLogin(){
        '<div class="btn-row mt"><button class="btn red big" type="submit">Criar acesso</button></div>'+
        "</form></div>";
   }else{
+    if(S._adminServerPause){
+      h+='<div class="err">O servidor pediu uma pausa de tanto tentar — '+
+         "<strong>nao foi a sua senha</strong> e nao contou como erro. "+
+         "Espere alguns minutos sem tocar em Entrar e depois entre "+
+         "<strong>uma vez so</strong> com CPF + senha de sempre.</div>";
+    }
+    if(S._masterReclaimBlocked){
+      h+='<div class="err">A senha mestre foi cancelada, mas o poder do Adm '+
+         "ficou na conta dela. Cole as <strong>regras novas do Firebase</strong> "+
+         "que eu te mandei (console → Firestore → Regras → Publicar) e entre "+
+         "de novo aqui com CPF + senha: o app devolve o poder sozinho.</div>";
+    }
     h+='<div class="card"><form id="admin-login-form">'+
        '<label class="fl" for="a-cpf">CPF</label>'+
        '<input type="tel" id="a-cpf" inputmode="numeric" placeholder="000.000.000-00" required autocomplete="username">'+
@@ -8241,7 +8535,8 @@ function viewAdminLogin(){
     h+='<div class="btn-row mt"><button class="btn red big" type="submit"'+(lock>now()?" disabled":"")+">Entrar</button></div>"+
        "</form></div>";
   }
-  h+='<button class="btn ghost big" data-action="back-welcome">Voltar</button></main>';
+  h+='<button class="btn ghost big" data-action="back-welcome">Voltar</button>'+
+     '<p class="small center">Vapt-vupt \u2022 vers\u00e3o '+APP_VERSION+'</p></main>';
   return h;
 }
 async function submitAdminCreate(){
@@ -8259,90 +8554,142 @@ async function submitAdminCreate(){
     var doc={cpf:cpf,authUid:user.uid,authEmail:email,createdAt:now()};
     await dbSet("admin","main",doc);
     await db.collection("settings").doc("main").set(
-      {adminConfigured:true},{merge:true}).catch(function(){});
-    S.settings.adminConfigured=true;
+      {adminConfigured:true,adminMasterConfigured:false},{merge:true}).catch(function(){});
+    S.settings.adminConfigured=true;S.settings.adminMasterConfigured=false;
     await db.collection("authRoles").doc(user.uid).set(
       {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
-    S.admin=doc;S.adminExists=true;
     S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
-    S.adminAuthed=true;
-    await restartScope();
-    S.screen="admin";adminLandAfterLogin();render();
-    toast("Acesso criado.");
-    adminSyncSecurityArtifacts().then(function(){fetchSecurityCounts();render()});
+    lsSet("vv_admin_fails",0);
+    await enterAdmin(doc);
+    toast("Acesso do Adm criado. 🔐",5600);
   }catch(e){toast(friendlyError(e,"criar o acesso"),5600)}
 }
 async function submitAdminLogin(){
+  if(S._adminLoginBusy)return;
   if(adminLockUntil()>now()){toast("Aguarde o bloqueio terminar.");return}
+  S._adminLoginBusy=true;
+  try{await submitAdminLoginOnce()}finally{S._adminLoginBusy=false}
+}
+async function submitAdminLoginOnce(){
   var cpf=onlyDigits(fieldVal("a-cpf")),pass=fieldVal("a-pass");
+  function fail1(){
+    var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
+    if(fails>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
+      toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
+    else toast("CPF ou senha incorretos. Tentativa "+fails+" de 5.");
+    render();
+  }
   try{
     var email=authEmailFor("admin",cpf);
+    var derived=await authPasswordFor("admin",cpf,pass);
+    try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
+    /* 1.8.76: recuperacao pelo console concluida (poder de volta
+       na conta original). Login tenta SOMENTE a conta original
+       admin-<cpf>, UMA vez por toque — sem variantes mestre/
+       master, que chamavam a pausa do servidor. Pausa do
+       servidor nao e senha errada e nao conta tentativa. */
     var user=null;
     try{
-      user=await signInOrLink(email,await authPasswordFor("admin",cpf,pass));
+      user=await signInOrLink(email,derived);
     }catch(e){
+      if(e.code==="auth/too-many-requests"){
+        S._adminServerPause=true;
+        toast("O servidor pediu uma pausa de tanto tentar — nao foi a sua senha. Espere alguns minutos sem tocar em Entrar e depois entre uma vez so com CPF + senha de sempre.",10000);
+        render();return;
+      }
       if(e.code!=="auth/user-not-found"&&e.code!=="auth/invalid-credential"&&
          e.code!=="auth/invalid-login-credentials"&&e.code!=="auth/wrong-password")throw e;
     }
+    S._adminServerPause=false;
     if(user){
-      var admSnap=await db.collection("admin").doc("main").get();
-      var adm=admSnap.exists?admSnap.data():null;
-      if(!adm||adm.cpf!==cpf||adm.authUid!==user.uid){
-        await auth.signOut().catch(function(){});
-        await ensureAnonymousAuth().catch(function(){});
-        throw {code:"auth/wrong-password"};
-      }
-      S.admin=adm;S.adminExists=true;
-      await db.collection("authRoles").doc(user.uid).set(
-        {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
-      S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
-    }else{
-      /* migração do administrador antigo: confere o hash guardado uma
-         última vez e cria a conta real com a mesma senha. Com o
-         banco fechado essa leitura é negada para quem não entrou —
-         aí é só CPF/senha incorretos, sem erro de permissão na tela */
-      var old=null;
+      var adm=null,admDenied=false;
       try{
-        var oldSnap=await db.collection("admin").doc("main").get();
-        old=oldSnap.exists?oldSnap.data():null;
-      }catch(e2){if(e2.code!=="permission-denied")throw e2}
-      var hash=await sha256(cpf+":"+pass);
-      if(!old||old.cpf!==cpf||old.passwordHash!==hash){
-        var fails=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails);
-        if(fails>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
-          toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
-        else toast("CPF ou senha incorretos. Tentativa "+fails+" de 5.");
-        render();return;
+        var admSnap=await db.collection("admin").doc("main").get();
+        adm=admSnap.exists?admSnap.data():null;
+      }catch(e){if(e.code==="permission-denied")admDenied=true;else throw e}
+      if(adm&&onlyDigits(adm.cpf)===cpf&&adm.authUid===user.uid){
+        /* caminho normal (1.8.71): poder na conta original */
+        S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+        lsSet("vv_admin_fails",0);S._masterReclaimBlocked=false;
+        await cleanupMasterArtifacts(adm);
+        await enterAdmin(adm);
+        return;
       }
-      var user2=await createOrLink(email,await authPasswordFor("admin",cpf,pass));
-      var doc={cpf:cpf,authUid:user2.uid,authEmail:email,
-        createdAt:old.createdAt||now(),migratedAt:now(),
-        passwordHash:firebase.firestore.FieldValue.delete()};
-      await dbSet("admin","main",doc);
-      await db.collection("settings").doc("main").set(
-        {adminConfigured:true},{merge:true}).catch(function(){});
-      S.settings.adminConfigured=true;
-      await db.collection("authRoles").doc(user2.uid).set(
-        {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
-      S.admin=doc;S.adminExists=true;
-      S.authUid=user2.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
-    }
-    lsSet("vv_admin_fails",0);S.adminAuthed=true;
-    await restartScope();
-    S.screen="admin";adminLandAfterLogin();render();
-    adminSyncSecurityArtifacts().then(function(){fetchSecurityCounts();render()});
-  }catch(e){
-    if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"){
-      var fails2=(lsGet("vv_admin_fails",0)||0)+1;lsSet("vv_admin_fails",fails2);
-      if(fails2>=5){lsSet("vv_admin_lock",now()+5*60*1000);lsSet("vv_admin_fails",0);
-        toast("5 erros seguidos: acesso bloqueado por 5 minutos.",5000)}
-      else toast("CPF ou senha incorretos. Tentativa "+fails2+" de 5.");
+      if(admDenied||(adm&&onlyDigits(adm.cpf)===cpf)){
+        /* 1.8.72 tinha transferido o poder para a conta da mestre:
+           a conta original (CPF+senha conferidos no servidor)
+           recupera o poder e apaga a migracao. Senha conferida no
+           servidor nunca conta como tentativa errada. */
+        lsSet("vv_admin_fails",0);
+        try{
+          var batch=db.batch();
+          batch.set(db.collection("authRoles").doc(user.uid),
+            {role:"admin",profileId:null,updatedAt:now()},{merge:true});
+          batch.set(db.collection("admin").doc("main"),
+            {authUid:user.uid,
+             passwordHash:firebase.firestore.FieldValue.delete(),
+             masterUid:firebase.firestore.FieldValue.delete(),
+             masterConfiguredAt:firebase.firestore.FieldValue.delete(),
+             stage1Uid:firebase.firestore.FieldValue.delete()},{merge:true});
+          await batch.commit();
+          await db.collection("settings").doc("main").set(
+            {adminConfigured:true,adminMasterConfigured:false},
+            {merge:true}).catch(function(){});
+        }catch(e){
+          if(e.code!=="permission-denied")throw e;
+          /* regras antigas ainda no Firebase: nao e senha errada */
+          S._masterReclaimBlocked=true;
+          await auth.signOut().catch(function(){});
+          await ensureAnonymousAuth().catch(function(){});
+          toast("Senha certa, mas o poder do Adm ficou na conta da senha mestre. Cole as regras novas do Firebase e entre de novo pelo link do app, nao pelo app instalado antigo.",9000);
+          render();return;
+        }
+        S.settings.adminMasterConfigured=false;
+        var admSnap2=await db.collection("admin").doc("main").get();
+        var adm2=admSnap2.exists?admSnap2.data():{cpf:cpf,authUid:user.uid};
+        S.authUid=user.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+        lsSet("vv_admin_fails",0);S._masterReclaimBlocked=false;
+        await cleanupMasterArtifacts(adm2);
+        await enterAdmin(adm2);
+        toast("Senha mestre cancelada. Adm de volta com CPF + senha. 🔐",6400);
+        return;
+      }
+      await auth.signOut().catch(function(){});
+      await ensureAnonymousAuth().catch(function(){});
+      toast("A senha conferiu no servidor, mas o CPF deste acesso nao e esse. Confira o CPF digitado.",8000);
       render();return;
     }
+    /* conta ainda nao migrada: confere o hash antigo e migra */
+    var old=null;
+    try{
+      var oldSnap=await db.collection("admin").doc("main").get();
+      old=oldSnap.exists?oldSnap.data():null;
+    }catch(e2){if(e2.code!=="permission-denied")throw e2}
+    var hash=await sha256(cpf+":"+pass);
+    if(!old||old.cpf!==cpf||old.passwordHash!==hash){fail1();return}
+    var user2=await createOrLink(email,derived);
+    var doc={cpf:cpf,authUid:user2.uid,authEmail:email,
+      createdAt:old.createdAt||now(),migratedAt:now(),
+      passwordHash:firebase.firestore.FieldValue.delete()};
+    await dbSet("admin","main",doc);
+    await db.collection("settings").doc("main").set(
+      {adminConfigured:true,adminMasterConfigured:false},{merge:true}).catch(function(){});
+    S.settings.adminConfigured=true;S.settings.adminMasterConfigured=false;
+    await db.collection("authRoles").doc(user2.uid).set(
+      {role:"admin",profileId:null,updatedAt:now()},{merge:true}).catch(function(){});
+    S.authUid=user2.uid;S.authAnonymous=false;S.authRole="admin";S.authProfileId=null;
+    lsSet("vv_admin_fails",0);
+    await enterAdmin(doc);
+  }catch(e){
+    if(e.code==="auth/too-many-requests"){
+      S._adminServerPause=true;
+      toast("O servidor pediu uma pausa de tanto tentar — nao foi a sua senha. Espere alguns minutos sem tocar em Entrar e depois entre uma vez so com CPF + senha de sempre.",10000);
+      render();return;
+    }
+    if(e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"){fail1();return}
     toast(authErrorMessage(e),6200);
   }
 }
-
 
 /* ================= app (5 abas) ================= */
 function myDeliveries(){
@@ -8551,8 +8898,7 @@ function deliveryCard(d,opts){
        ?'<span class="chip amber">💵 '+(compact?"Dinheiro na loja ":"Dinheiro a deixar na loja ")+fmtBRL(cashStoreCentsOf(d))+"</span>":"")+
      (d.cashChoice==="desconto_saldo"
        ?'<span class="chip">💵 '+(compact?"Descontado ":"Descontado do saldo ")+fmtBRL(cashDeductionOf(d))+"</span>":"")+
-     (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
-     (platformBonusCentsOf(d)&&!compact?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
+     bonusChipsHtml(d,!!(me()&&me().role==="store"&&S.screen!=="admin"))+
      "</div></button>";
   return h;
 }
@@ -8641,7 +8987,9 @@ function showAppUpdateBanner(version){
     "display:flex;gap:6px;align-items:stretch;max-width:calc(100vw - 24px)";
   var bar=document.createElement("button");
   bar.type="button";
-  bar.textContent="Nova versão — tocar para atualizar";
+  bar.textContent=vvNative()
+    ?("Nova versão "+ver+" — tocar para abrir")
+    :"Nova versão — tocar para atualizar";
   bar.setAttribute("aria-label","Nova versão disponível. Tocar para atualizar sem perder login, rascunho ou sacola.");
   bar.style.cssText="flex:none;min-height:38px;border:0;border-radius:999px;padding:8px 14px;background:#17130F;color:#FFC400;"+
     "font:700 13.5px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;white-space:nowrap;"+
@@ -8666,6 +9014,16 @@ function showAppUpdateBanner(version){
     try{persistPhotoDrafts()}catch(e){}
     /* sacola/login ja vivem no aparelho (vv_cart/vv_session) */
     try{if(typeof navPersist==="function")navPersist()}catch(e){}
+    if(vvNative()){
+      /* APK nao se atualiza sozinho: abre a versao web nova e o
+         aviso fica honesto — o APK novo vem do link do Adm */
+      toast("Versão "+ver+" já está na web. O app instalado se "+
+        "atualiza instalando o APK novo por cima, sem perder nada.",7000);
+      try{window.open("https://franciscodabiblia-wq.github.io/Vapt-vupt/",
+        "_system")}catch(e){}
+      wrap.remove();APP_UPDATE.shown=false;
+      return;
+    }
     location.reload();
   });
   wrap.appendChild(bar);wrap.appendChild(later);
@@ -8686,12 +9044,15 @@ function checkAppUpdate(){
   if(APP_UPDATE.checking)return;
   if(S.callId||isTyping())return; /* espera o proximo retorno/check */
   APP_UPDATE.checking=true;
-  var swDone=(PUSH.reg&&PUSH.reg.update)
+  var swDone=(!vvNative()&&PUSH.reg&&PUSH.reg.update)
     ?Promise.resolve(PUSH.reg.update()).catch(function(){})
     :Promise.resolve();
-  /* 1.8.25: baixa o HTML e compara a versao — app aberto percebe
-     versao nova mesmo sem o service worker avisar */
-  var htmlDone=fetch(appRootUrl()+"index.html?vv-check="+Date.now(),
+  /* 1.8.25 + 1.8.81: baixa o HTML e compara a versao. No APK a
+     comparacao e com a versao WEB publicada (antes ele comparava
+     consigo mesmo e nunca avisava — ficou 5 versoes atras calado). */
+  var checkBase=vvNative()
+    ?"https://franciscodabiblia-wq.github.io/Vapt-vupt/":appRootUrl();
+  var htmlDone=fetch(checkBase+"index.html?vv-check="+Date.now(),
       {cache:"no-store"})
     .then(function(r){return r&&r.ok?r.text():""})
     .then(function(txt){
@@ -8737,6 +9098,7 @@ function bindAppUpdate(reg){
   watchWorker(reg.installing);watchWorker(reg.waiting);
   reg.addEventListener("updatefound",function(){watchWorker(reg.installing)});
   startAppUpdateWatch();
+  checkAppUpdate();
   batteryWatch();
 }
 async function registerPushSw(force){
@@ -9345,7 +9707,7 @@ function viewCallForm(){
      '<div><label class="fl" for="c-change">Troco para (R$)</label>'+
      '<input type="text" id="c-change" inputmode="decimal" value="'+esc(draftVal("change"))+'" placeholder="Sem troco"></div></div>'+
      '<p class="hint">Deixe “quanto cobrar” vazio para somar pedido + entrega automaticamente (quando o cliente paga a entrega).</p>';
-  h+='<div class="grid2"><div><label class="fl" for="c-bonus">Bônus para o entregador (R$)</label>'+
+  h+='<div class="grid2"><div><label class="fl" for="c-bonus">Bônus da loja p/ entregador (R$)</label>'+
      '<input type="text" id="c-bonus" inputmode="decimal" value="'+esc(draftVal("bonus"))+'" placeholder="0,00"></div>'+
      '<div><label class="fl" for="c-km">Distância (km)</label>'+
      '<input type="text" id="c-km" inputmode="decimal" value="'+esc(draftVal("km"))+'" placeholder="Automática"></div></div>'+
@@ -10085,12 +10447,77 @@ async function decodeScaledImage(file,maxDim){
   }
   return new Promise(function(resolve,reject){
     var img=new Image();var url=URL.createObjectURL(file);
-    img.onload=function(){URL.revokeObjectURL(url);resolve(img)};
+    img.decoding="async";
+    img.onload=function(){URL.revokeObjectURL(url);
+      /* foto gigante sem createImageBitmap: reduz no canvas em
+         etapas, sem guardar o tamanho cheio mais que o necessario */
+      try{
+        var w=img.naturalWidth||0,h=img.naturalHeight||0;
+        if(Math.max(w,h)>dim*2){
+          var c=document.createElement("canvas");
+          var sc=(dim*2)/Math.max(w,h);
+          c.width=Math.max(1,Math.round(w*sc));
+          c.height=Math.max(1,Math.round(h*sc));
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          img.src="";resolve(c);return;
+        }
+      }catch(e2){}
+      resolve(img)};
     img.onerror=function(){URL.revokeObjectURL(url);
       reject(new Error("Não consegui ler essa imagem."))};
     img.src=url;
   });
 }
+/* 1.8.81: no APK, "Tirar foto" usa a camera nativa e a foto ja
+   volta reduzida (largura/altura/qualidade pedidas ao plugin);
+   nunca decodifica 50MP em tamanho cheio. Na web, o seletor com
+   capture continua, com decode reduzido (decodeScaledImage).
+   O resultado entra no MESMO input, entao todos os fluxos
+   (perfil, cardapio, ocorrencia, comprovante) seguem iguais. */
+var VV_CAM_MAX={"pf-photo-cam":560,"menu-photo-cam":1080,
+  "cust-photo-cam":320,"pp-photo-cam":512,"courier-photo-cam":512,
+  "occ-photo-cam":900};
+async function vvNativePhoto(input){
+  var cam=vvPlugin("Camera");
+  if(!cam||!cam.getPhoto)return false;
+  var proofId=input.getAttribute("data-proof-input");
+  var maxDim=proofId?1200:(VV_CAM_MAX[input.id]||900);
+  var front=/photo-cam$/.test(input.id||"")&&
+    input.getAttribute("capture")==="user";
+  try{
+    toast("Abrindo a câmera…",2200);
+    var photo=await cam.getPhoto({
+      quality:72,width:maxDim,height:maxDim,correctOrientation:true,
+      allowEditing:false,resultType:"base64",source:"CAMERA",
+      direction:front?"FRONT":"REAR",
+      promptLabelHeader:"Foto",promptLabelCancel:"Cancelar"});
+    if(!photo||!photo.base64String)return true; /* cancelou: nada muda */
+    var bin=atob(photo.base64String);
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var file=new File([bytes],"foto-vapt.jpg",{type:"image/jpeg"});
+    var dt=new DataTransfer();dt.items.add(file);
+    input.files=dt.files;
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+    return true;
+  }catch(e){
+    var msg=String((e&&e.message)||e||"");
+    if(/cancel/i.test(msg))return true;
+    toast("A câmera não abriu agora. Toque de novo ou escolha "+
+      "a foto da galeria.",5600);
+    return true; /* nao cai para o seletor que fecha o app */
+  }
+}
+document.addEventListener("click",function(e){
+  if(!vvNative())return;
+  var lab=e.target.closest?e.target.closest("label[for]"):null;
+  if(!lab)return;
+  var input=document.getElementById(lab.getAttribute("for")||"");
+  if(!input||input.type!=="file")return;
+  if(!input.getAttribute("capture"))return; /* galeria segue normal */
+  e.preventDefault();e.stopPropagation();
+  vvNativePhoto(input);
+},true);
 async function compressImageFile(file,maxDim,quality){
   var src=await decodeScaledImage(file,(maxDim||560)*2);
   try{
@@ -10861,7 +11288,8 @@ function appOrderCard(o){
            ", cupom −"+fmtBRL(o.referralDiscountCents)+")"
          :fmtBRL(o.deliveryFeeCents))+"</span></div>"+
      pixAdjustLineHtml(o)+
-     '<div class="kv"><span class="k">Total do pedido</span><span class="v">'+fmtBRL(o.totalCents)+"</span></div>"+
+     (o.customerBonusCents?'<div class="kv"><span class="k">⭐ Bônus do cliente ao entregador (repassar ao Adm no Acerto)</span><span class="v">'+fmtBRL(o.customerBonusCents)+"</span></div>":"")+
+    '<div class="kv"><span class="k">Total do pedido</span><span class="v">'+fmtBRL(o.totalCents)+"</span></div>"+
      storeFeesHtml(o)+
      (o.paymentMethod==="entrega"
        ?'<div class="kv"><span class="k">Pagamento</span><span class="v">'+
@@ -11071,7 +11499,8 @@ async function createDeliveryFromOrder(o,prepMinutes){
     items:orderItemsText(o),
     notes:((o.notes?o.notes+" • ":"")+pixNote),
     orderValueCents:o.subtotalCents,productsCents:o.subtotalCents,
-    feeCents:feeFull,bonusCents:0,returnFeeCents:0,
+    feeCents:feeFull,bonusCents:0,customerBonusCents:o.customerBonusCents||0,
+    returnFeeCents:0,
     platformBonusCents:currentPlatformBonusCents(),
     referralFreeDelivery:discountDel>=feeFull&&feeFull>0,
     promoDeliveryCents:discountDel,
@@ -12609,7 +13038,7 @@ function soonDeclutterLayer(map,items,onPick,avoidPts){
   draw();
   return layer;
 }
-var custHomeMap=null,custHomeMapKey="";
+var custHomeMap=null,custHomeMapKey="",custHomeView=null;
 function safeRemoveLeaflet(map){
   if(!map)return;
   try{if(map.stop)map.stop()}catch(e){}
@@ -12640,7 +13069,14 @@ function initCustHomeMap(){
       custHomeMapKey="";render();
     }
   }).catch(function(){});
-  if(typeof L==="undefined")return;
+  if(typeof L==="undefined"){
+    vvMapWarn(el,"Carregando o mapa… se demorar, confira a internet.");
+    loadLeafletLib().catch(function(){
+      vvMapWarn(el,"O mapa não carregou agora. As lojas continuam "+
+        "na lista abaixo; tente de novo daqui a pouco.")});
+    ensureLeafletRetry();
+    return;
+  }
   var soonList=comingSoonVisible();
   var key=list.map(function(st){var fp=storeFixedPoint(st);
     return st.id+":"+(storeOpen(st)?1:0)+":"+
@@ -12654,7 +13090,13 @@ function initCustHomeMap(){
   var map=L.map(el,{zoomControl:false,attributionControl:true,
     scrollWheelZoom:false});
   custHomeMap=map;
+  vvMapWarn(el,"");
   themedTileLayer(map);
+  map.on("moveend zoomend",function(){
+    if(custHomeMap!==map||map._vvFraming)return;
+    var c=map.getCenter();
+    custHomeView={lat:c.lat,lng:c.lng,zoom:map.getZoom(),user:true};
+  });
   var points=[];
   if(pos){
     points.push([pos.lat,pos.lng]);
@@ -12691,7 +13133,11 @@ function initCustHomeMap(){
   var framePts=storePts.concat(soonPts);
   if(posPerto)framePts.push({lat:pos.lat,lng:pos.lng});
   map.invalidateSize();
-  if(framePts.length>1){
+  map._vvFraming=true;
+  if(custHomeView&&custHomeView.user){
+    /* dado novo nao destroi o enquadramento que a pessoa escolheu */
+    map.setView([custHomeView.lat,custHomeView.lng],custHomeView.zoom);
+  }else if(framePts.length>1){
     map.fitBounds(L.latLngBounds(framePts.map(function(pt){
       return [pt.lat,pt.lng]})).pad(0.06),{maxZoom:16});
     if(map.getZoom()<14){
@@ -12702,6 +13148,7 @@ function initCustHomeMap(){
       map.setView([c.lat,c.lng],14);
     }
   }else map.setView(center,15);
+  setTimeout(function(){map._vvFraming=false},350);
   soonDeclutterLayer(map,soonList.map(function(x){
     return {id:x.id,name:x.name,pt:{lat:x.lat,lng:x.lng}};
   }),function(x){openMapSoonCard(x.id)},
@@ -13612,6 +14059,14 @@ function viewCustCheckout(){
     '<input type="text" id="co-notes" value="'+esc(cust.notes||"")+'" placeholder="Ex.: sem cebola, troco…">'+
     "</div></div>"+
     '<div class="card"><h2>Valores</h2><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div>'+
+    '<h2 style="margin-top:12px">⭐ Bônus seu ao entregador (opcional)</h2>'+
+    '<p class="hint">Se quiser, você oferece um bônus ao entregador. Ele entra no total '+
+    'que você paga, a loja repassa ao Adm no acerto e o Adm paga o entregador. '+
+    'É separado da taxa de entrega.</p>'+
+    '<div class="seg">'+[0,200,500,1000].map(function(v){
+      return '<button type="button" class="'+((S._coBonusCents||0)===v?"on":"")+
+        '" data-action="co-bonus" data-value="'+v+'">'+
+        (v?fmtBRL(v):"Sem bônus")+"</button>"}).join("")+"</div>"+
     '<h2 style="margin-top:12px">💰 Como você paga?</h2>'+
     (doorOk
       ?'<div class="seg"><button type="button" class="'+(coPayMethod==="pix"?"on":"")+
@@ -13711,7 +14166,8 @@ function updateCheckoutTotals(){
     var benefitCk=referralBenefitForFee(fieldVal("co-phone"),custFee.feeCents);
     var acPhoneCk=myAppCustomer();
     var feeChargedCk=custFee.feeCents-(benefitCk?benefitCk.discountCents:0);
-    var baseTotalCk=sub+feeChargedCk;
+    var bonusCk=Math.min(BONUS_MAX_CENTS,Math.max(0,S._coBonusCents||0));
+    var baseTotalCk=sub+feeChargedCk+bonusCk;
     var doorCk=S._coPayMethod==="entrega"&&store&&store.acceptPayOnDelivery;
     var pixCk=doorCk?{amountCents:baseTotalCk,code:null}
       :pixAmountFor(baseTotalCk,S.custStoreId);
@@ -13729,10 +14185,12 @@ function updateCheckoutTotals(){
          '<div class="kv"><span class="k">Entrega com o cupom</span>'+
          '<span class="v">'+fmtBRL(feeChargedCk)+"</span></div>"
         :"")+
+      (bonusCk?'<div class="kv"><span class="k">⭐ Bônus seu ao entregador</span>'+
+        '<span class="v">'+fmtBRL(bonusCk)+"</span></div>":"")+
       (doorCk
         ?'<div class="co-total-row"><span class="k">Total na entrega</span><span class="v">'+
          fmtBRL(total)+"</span></div>"
-        :'<div class="kv"><span class="k">Produtos + entrega</span><span class="v">'+
+        :'<div class="kv"><span class="k">Produtos + entrega'+(bonusCk?" + bônus":"")+'</span><span class="v">'+
          fmtBRL(baseTotalCk)+"</span></div>"+
          '<div class="kv"><span class="k">Centavos do Pix (para a loja reconhecer)</span>'+
          '<span class="v">'+fmtSignedBRL(total-baseTotalCk)+"</span></div>"+
@@ -13896,7 +14354,8 @@ async function submitCustomerOrder(){
   /* 1.8.23: tentativa de envio guardada neste aparelho. Se a rede
      cair no meio, tentar de novo retoma a MESMA tentativa (mesmo id
      de documento, mesmo total, mesmo cupom) — nao duplica o pedido. */
-  var orderFp=[store.id,phone,address,bairro,
+  var bonusOrd=Math.min(BONUS_MAX_CENTS,Math.max(0,S._coBonusCents||0));
+  var orderFp=[store.id,phone,address,bairro,"bonus"+bonusOrd,
     doorOrd?("entrega:"+doorMethodOrd):"pix",
     lines.map(function(l){return l.product.id+":"+l.qty+":"+(l.note||"")}).join(",")
   ].join("|");
@@ -13916,7 +14375,7 @@ async function submitCustomerOrder(){
   var feeChargedOrd=custFee.feeCents-discountOrd;
   var registeredOrd=(myAcOrd&&normalizeWhats(myAcOrd.phone)===phone)
     ?myAcOrd:null;
-  var baseTotalOrd=subtotal+feeChargedOrd;
+  var baseTotalOrd=subtotal+feeChargedOrd+bonusOrd;
   var pixOrd=doorOrd?{amountCents:baseTotalOrd,code:null,adjustCents:0}
     :pixAmountFor(baseTotalOrd,store.id);
   var totalCents=pixOrd.amountCents;
@@ -13955,6 +14414,7 @@ async function submitCustomerOrder(){
       priceCents:l.product.priceCents,qty:l.qty,note:l.note||""}}),
     notes:fieldVal("co-notes"),
     subtotalCents:subtotal,deliveryFeeCents:feeChargedOrd,
+    customerBonusCents:bonusOrd,
     deliveryFeeOriginalCents:custFee.feeCents,
     referralFreeDelivery:!!benefitOrd&&discountOrd>=custFee.feeCents&&custFee.feeCents>0,
     referralDiscountCents:discountOrd,
@@ -14802,8 +15262,7 @@ function viewCustEncomendaTrack(){
        (d.reference?"<br>Ref.: "+esc(d.reference):"")+"</span></div>"+
      '<div class="kv"><span class="k">Distância'+(d.km?" ("+Number(d.km).toFixed(1).replace(".",",")+" km)":"")+
        '</span><span class="v">'+fmtBRL(d.feeCents)+"</span></div>"+
-     (d.bonusCents?'<div class="kv"><span class="k">Bônus</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
-     (platformBonusCentsOf(d)?'<div class="kv"><span class="k">⭐ Bônus da plataforma</span><span class="v">'+fmtBRL(platformBonusCentsOf(d))+"</span></div>":"")+
+     (d.bonusCents?'<div class="kv"><span class="k">Bônus de quem enviou</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
      (d.returnFeeCents?'<div class="kv"><span class="k">Retorno (não atenderam)</span><span class="v">'+fmtBRL(d.returnFeeCents)+"</span></div>":"")+
      '<div class="kv"><span class="k"><strong>Total da corrida</strong></span><span class="v" style="font-size:20px">'+
        fmtBRL(total)+"</span></div></div>";
@@ -15112,7 +15571,7 @@ function courierSheetBodyHtml(m){
     h+='<div class="cs-bonus"><div class="b-v">+'+fmtBRL(b.cents)+' por entrega</div>'+
        '<div class="b-d">'+(b.desc?esc(b.desc)+"<br>":"")+
        "Entra sozinho no seu ganho em cada corrida de loja ou pedido do app "+
-       "aceita neste período — quem paga é a plataforma, no acerto. "+
+       "aceita neste período — é o bônus do Adm: quem paga é o Adm, no acerto. "+
        esc(bonusWindowText(b))+"</div></div>";
   }else if(b.state==="scheduled"){
     h+='<div class="cs-bonus"><div class="b-v">+'+fmtBRL(b.cents)+' por entrega</div>'+
@@ -15447,7 +15906,7 @@ function openCourierSos(){
 /* mapa do entregador: criado uma vez por tela; posição e centro são
    guardados fora do HTML para a atualização do GPS não redesenhar
    nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
-var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,
+var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,courierMapUserZoom=0,
     courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true,
     courierFollowTimer=null,courierSpeed=null;
 /* movimento contínuo + heading-up: a posição DESENHADA desliza suave
@@ -15722,10 +16181,8 @@ function ensureLeafletRetry(){
   var wait=Math.min(30000,3000*Math.pow(1.8,_leafletRetry));
   _leafletRetryTimer=setTimeout(function(){
     _leafletRetryTimer=null;_leafletRetry++;
-    loadScriptOnce("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
-      .then(function(){_leafletRetry=0;window.__vvMapWarn=false;
-        if(typeof navShowStatus==="function")navShowStatus("","");
-        if(!isTyping())render();})
+    loadLeafletLib()
+      .then(function(){_leafletRetry=0})
       .catch(function(){ensureLeafletRetry()});
   },wait);
 }
@@ -15747,7 +16204,8 @@ function initCourierMap(){
   courierFollow=true;
   courierMap=L.map(el,{zoomControl:false,attributionControl:false,
     zoomSnap:1,zoomDelta:1})
-    .setView([center.lat,center.lng],navIsActive()?17:courierMapZoom);
+    .setView([center.lat,center.lng],
+      navIsActive()?(courierMapUserZoom||17):courierMapZoom);
   /* keepBuffer 2 (1.8.41): anel de blocos ao redor guardado — em
      rotacao/zoom com rede lenta os blocos ja carregados nao sao
      apagados antes dos novos chegarem (mapa nunca em branco) */
@@ -15761,6 +16219,9 @@ function initCourierMap(){
   courierMap.on("dragstart",function(){
     courierFollow=false;navUpdateFollowBtn();
     scheduleFollowResume(6000);
+  });
+  courierMap.on("zoomend",function(){
+    if(courierMap)courierMapUserZoom=courierMap.getZoom();
   });
   courierMap.on("moveend",function(){
     if(!courierMap)return;
@@ -18427,7 +18888,7 @@ function openPilotConfirm(dest,keepNoCharge){
   S._pilotDest=dest;S.pilotChoice="pausar";S._pilotCalc=null;
   var avail=!!(m&&m.available)&&courierApproved(m);
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    pilotHelmetIcon("sm")+" Começar trajeto</h2>"+
+    pilotHelmetIcon("sm")+" Seu trajeto</h2>"+
     '<button type="button" class="pilot-x" data-action="pilot-open" '+
     'aria-label="Voltar para escolher o destino">✕</button></div>'+
     '<p class="pilot-sub"><strong>📍 '+esc(dest.name||"Destino")+"</strong>"+
@@ -18446,72 +18907,102 @@ function openPilotConfirm(dest,keepNoCharge){
        'Para receber entregas, cadastre-se como entregador (a aprovação '+
        'é do administrador).</div>'
       :"<h3>Durante o trajeto, as lojas podem te chamar?</h3>")+
-    '<button class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar">'+
+    '<button type="button" class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar" aria-pressed="true" role="radio" aria-checked="true">'+
+    '<span class="pc-mark" aria-hidden="true">✓</span>'+
     (avail?"⏸ Pausar para as lojas":"⏸ Continuar pausado")+
     '<span class="s-sub">Ninguém te chama durante o trajeto.'+
     (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>"+
     (pilotGuestMode()?""
       :courierApproved(m)
-      ?'<button class="pilot-choice" data-action="pilot-choice" data-choice="disponivel">'+
+      ?'<button type="button" class="pilot-choice" data-action="pilot-choice" data-choice="disponivel" aria-pressed="false" role="radio" aria-checked="false">'+
+       '<span class="pc-mark" aria-hidden="true">✓</span>'+
        (avail?"🛵 Continuar disponível":"🛵 Ficar disponível durante")+
        '<span class="s-sub">Se tocar corrida, ela aparece por cima. Aceitando, '+
        "o trajeto particular fica guardado e volta depois da entrega.</span></button>"
       :'<div class="warnbox">⏳ <strong>Aguardando aprovação do Adm</strong> para '+
        'receber chamadas das lojas. O trajeto particular funciona normalmente.</div>')+
+    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-voice-test">🔊 Testar a voz</button>'+
+    '<p class="small center" id="pilot-voice-status" role="status"></p>'+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-open">Voltar</button>'+
-    '<button class="btn green big" data-action="pilot-start">'+
+    '<button type="button" class="btn green big" id="pilot-start-btn" data-action="pilot-start">'+
     pilotHelmetIcon("sm")+" Começar trajeto</button></div></div>";
   openSheet(h,"pilot-confirm",null);
   pilotCalcLoad(dest);
 }
 async function pilotStart(){
-  var m=me(),dest=S._pilotDest;
-  if(!dest)return;
-  if(pilotGuestMode())S._pilotGuest=true;
-  var wasAvailable=!!m.available&&courierApproved(m);
-  var wantAvail=S.pilotChoice==="disponivel"&&courierApproved(m);
-  if(wantAvail!==wasAvailable){
-    await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
-    m.available=wantAvail;
-    if(wantAvail){S.callDeclined={};S.busyCallSeen={};unlockAudio();startHeartbeat()}
-    else{stopHeartbeat();checkIncomingCall()}
-  }
-  var c=S._pilotCalc;
-  /* km, tempo, preco e destino do MESMO calculo: se a calculadora
-     ainda nao terminou ou e de outro destino, calcula agora */
-  if(!c||c.destKey!==pilotDestKey(dest))c=await pilotRouteCalc(dest);
-  var isHome=pilotDestIsHome(dest);
-  var noCharge=isHome||!!S._pilotNoCharge;
-  var clientName=noCharge?"":(fieldVal("pilot-client-name")||"").trim();
-  if(clientName)pilotClientSave(dest,clientName);
-  var posIni=courierPos()||courierLastKnownPos();
-  pilotSave({tripId:uid(),name:dest.name||"Destino",addr:dest.addr||"",
-    lat:Number(dest.lat),lng:Number(dest.lng),startedAt:now(),
-    fromLat:posIni?Number(posIni.lat):null,
-    fromLng:posIni?Number(posIni.lng):null,
-    wasAvailable:wasAvailable,changedAvail:wantAvail!==wasAvailable,
-    minimized:false,casa:isHome,semCobrar:noCharge&&!isHome,
-    chargeCents:!noCharge&&c?c.chargeCents:null,
-    fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
-    min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
-    clientName:noCharge?"":clientName||dest.clientName||""});
-  pilotRemember(dest,false);
-  S._pilotDest=null;
-  /* trajeto novo: nenhuma rota, distancia ou tempo do destino
-     anterior pode sobreviver para a tela de navegacao */
-  NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
-  NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
-  NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
-  navResetLayers();courierFollow=true;
-  closeAllSheets();
-  if(pilotGuestMode())S.screen="piloto";
-  else{S.tab="inicio";S.courierSheetOpen=false}
-  render();startLocationWatch();updateWakeLock();
-  toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
-    :wantAvail
-    ?"Modo piloto começando — você continua disponível para as lojas."
-    :"Modo piloto começando — pausado para as lojas. Bom caminho!",2600);
+  if(S._pilotStarting)return; /* duplo toque nao comeca duas vezes */
+  var dest=S._pilotDest;
+  if(!dest){toast("Escolha o destino de novo para começar o trajeto.",4200);return}
+  S._pilotStarting=true;
+  var btn=document.getElementById("pilot-start-btn");
+  var btnHtml=btn?btn.innerHTML:"";
+  if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");
+    btn.innerHTML="⏳ Começando o trajeto…"}
+  try{
+    var m=me();
+    if(pilotGuestMode())S._pilotGuest=true;
+    /* 1.8.81: piloto sem perfil de entregador (ou aguardando
+       aprovacao) comeca normalmente: nao ha disponibilidade para
+       mudar no servidor, entao nada e escrito e nenhum erro de
+       perfil vira "confira sua internet". */
+    var isCourier=!!(m&&m.role==="courier"&&S.authedId===S.meId);
+    var wasAvailable=!!(isCourier&&m.available&&courierApproved(m));
+    var wantAvail=!!(isCourier&&S.pilotChoice==="disponivel"&&courierApproved(m));
+    if(isCourier&&wantAvail!==wasAvailable){
+      try{
+        await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
+        m.available=wantAvail;
+        if(wantAvail){S.callDeclined={};S.busyCallSeen={};unlockAudio();startHeartbeat()}
+        else{stopHeartbeat();checkIncomingCall()}
+      }catch(e){
+        /* disponibilidade nao confirmou: o trajeto particular NAO
+           fica refem disso; segue com o estado que ja estava */
+        wantAvail=wasAvailable;
+        toast("Não consegui mudar sua disponibilidade nas lojas agora, "+
+          "mas o trajeto particular vai começar do mesmo jeito.",5200);
+      }
+    }
+    var c=S._pilotCalc;
+    if(!c||c.destKey!==pilotDestKey(dest)){
+      if(btn)btn.innerHTML="⏳ Calculando a rota…";
+      try{c=await pilotRouteCalc(dest)}catch(e){c=null}
+    }
+    var isHome=pilotDestIsHome(dest);
+    var noCharge=isHome||!!S._pilotNoCharge;
+    var clientName=noCharge?"":(fieldVal("pilot-client-name")||"").trim();
+    if(clientName)pilotClientSave(dest,clientName);
+    var posIni=courierPos()||courierLastKnownPos();
+    pilotSave({tripId:uid(),name:dest.name||"Destino",addr:dest.addr||"",
+      lat:Number(dest.lat),lng:Number(dest.lng),startedAt:now(),
+      fromLat:posIni?Number(posIni.lat):null,
+      fromLng:posIni?Number(posIni.lng):null,
+      wasAvailable:wasAvailable,changedAvail:isCourier&&wantAvail!==wasAvailable,
+      minimized:false,casa:isHome,semCobrar:noCharge&&!isHome,
+      chargeCents:!noCharge&&c?c.chargeCents:null,
+      fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
+      min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
+      clientName:noCharge?"":clientName||dest.clientName||""});
+    pilotRemember(dest,false);
+    S._pilotDest=null;
+    NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
+    NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
+    NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
+    navResetLayers();courierFollow=true;
+    closeAllSheets();
+    if(pilotGuestMode())S.screen="piloto";
+    else{S.tab="inicio";S.courierSheetOpen=false}
+    render();startLocationWatch();updateWakeLock();
+    toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
+      :wantAvail
+      ?"Modo piloto começando — você continua disponível para as lojas."
+      :"Modo piloto começando — pausado para as lojas. Bom caminho!",2600);
+  }catch(e){
+    toast("Não consegui começar o trajeto agora. Toque em Começar "+
+      "trajeto de novo; se continuar, feche e abra o app.",5600);
+    if(btn&&document.contains(btn)){btn.disabled=false;
+      btn.removeAttribute("aria-busy");btn.innerHTML=btnHtml}
+  }finally{S._pilotStarting=false}
 }
 async function pilotFinish(cancelled){
   var m=me(),p=pilotLoad();
@@ -19102,17 +19593,11 @@ function navTurnText(proj,disp){
    aparelho. Alerta de corrida nova (bibi/chamada) tem prioridade
    absoluta: com chamada tocando, a voz do trajeto espera calada. */
 function speakNav(text,force){
-  if(!S.navVoiceOn||!window.speechSynthesis)return false;
+  if(!S.navVoiceOn)return false;
   if(S.callId)return false; /* chamada nova manda no áudio */
-  if(!force&&speechSynthesis.speaking)return false;
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang="pt-BR";u.rate=1.0;
-  var voices=speechSynthesis.getVoices()
-    .filter(function(v){return /^pt/i.test(v.lang)});
-  if(voices.length)u.voice=voices[0];
-  if(force)speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-  return true;
+  if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
+     !vvPlugin("VaptVoice"))return false;
+  return vvSpeak(text,{flush:!!force});
 }
 function navVoiceReset(){
   NAVRT.voice={key:"",announced:{},arrived:false,started:false};
@@ -19655,8 +20140,7 @@ function boardCard(d){
     '<span class="chip">'+esc(payerLabel(d))+"</span>"+
     (deliveryChargeText(d)
       ?'<span class="chip amber">'+esc(deliveryChargeText(d))+"</span>":"")+
-    (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
-     (platformBonusCentsOf(d)?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
+    bonusChipsHtml(d,false)+
     (home?'<span class="chip green">🏠 Rumo de casa</span>':"")+
     (d.targetCourierId===m.id?'<span class="chip red">Chamada direta para você</span>':"")+"</div>"+
     '<div class="btn-row"><button class="btn ghost" data-action="map-delivery" data-id="'+d.id+'">Ver no mapa</button>'+
@@ -20000,10 +20484,10 @@ function stopRinging(){
   if(audio){audio.pause();audio.currentTime=0}
   if(navigator.vibrate)navigator.vibrate(0);
   clearTimeout(voiceTimer);
-  if(window.speechSynthesis)speechSynthesis.cancel();
+  vvStopSpeak();
 }
 function speakCall(d,repeat){
-  if(!S.voiceOn||!window.speechSynthesis)return;
+  if(!S.voiceOn||!vvVoiceAvailable())return;
   var chargeTxt=deliveryChargeText(d);
   var toStoreKmSpeak=courierToStoreKm(d);
   var extraSpeak=(toStoreKmSpeak!=null
@@ -20023,15 +20507,16 @@ function speakCall(d,repeat){
      ". Você ganha "+fmtBRL(deliveryTotalCents(d)).replace("R$","reais")+
      ". "+(d.payer==="loja"?"Quem paga a entrega é a loja.":"Quem paga a entrega é o cliente.")+
      extraSpeak;
-  var u=new SpeechSynthesisUtterance(txt);
-  u.lang="pt-BR";u.rate=1.02;
-  var voices=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
-  if(voices.length)u.voice=voices[0];
-  u.onend=function(){
+  vvSpeak(txt,{rate:1.02,flush:true,onend:function(){
     if(S.callId===d.id&&!voiceRepeated){voiceRepeated=true;
       voiceTimer=setTimeout(function(){if(S.callId===d.id)speakCall(d,true)},1200)}
-  };
-  speechSynthesis.cancel();speechSynthesis.speak(u);
+  }});
+  /* voz nativa nao avisa o fim igual ao navegador: repete por tempo */
+  if(vvPlugin("VaptVoice")&&!voiceRepeated){
+    voiceTimer=setTimeout(function(){
+      if(S.callId===d.id&&!voiceRepeated){voiceRepeated=true;
+        speakCall(d,true)}},9000);
+  }
 }
 function checkIncomingCall(){
   updateWakeLock();
@@ -20058,13 +20543,12 @@ function checkIncomingCall(){
           ". Sua parte: "+fmtBRL(rescueBoard.helperCents||0),
           "vapt-socorro-"+rescueBoard.deliveryId,"#/entregador");
       voiceTimer=setTimeout(function(){
-        if(S.rescueCallId===rescueBoard.deliveryId&&S.voiceOn&&
-           window.speechSynthesis){
-          var u=new SpeechSynthesisUtterance(
-            "Colega precisa de ajuda! "+(rescueBoard.fromName||"Um entregador")+
+        if(S.rescueCallId===rescueBoard.deliveryId&&S.voiceOn){
+          vvSpeak("Colega precisa de ajuda! "+
+            (rescueBoard.fromName||"Um entregador")+
             " parou no caminho com o pedido coletado. Sua parte é "+
-            fmtBRL(rescueBoard.helperCents||0).replace("R$","reais")+".");
-          u.lang="pt-BR";speechSynthesis.cancel();speechSynthesis.speak(u);
+            fmtBRL(rescueBoard.helperCents||0).replace("R$","reais")+".",
+            {flush:true});
         }},4000);
       renderCallOverlay();
     }
@@ -20187,8 +20671,7 @@ function renderCallOverlay(){
       '<div class="row wrap"><span class="chip">'+(deliveryKmKnown(d)?Number(d.km).toFixed(1).replace(".",",")+" km de entrega":"⚠️ aguardando a loja confirmar os km")+"</span>"+
       (isEncomenda(d)?'<span class="chip amber">📦 Encomenda avulsa</span>':"")+
       '<span class="chip">'+esc(payerLabel(d))+"</span>"+
-      (d.bonusCents?'<span class="chip amber">Bônus '+fmtBRL(d.bonusCents)+"</span>":"")+
-     (platformBonusCentsOf(d)?'<span class="chip amber">⭐ Bônus da plataforma +'+fmtBRL(platformBonusCentsOf(d))+"</span>":"")+
+      bonusChipsHtml(d,false)+
       (isEncomenda(d)?"":'<span class="chip">Preparo: '+(d.prepMinutes||0)+" min</span>")+
       (callToStoreKm!=null?'<span class="chip">🛵 '+
         callToStoreKm.toFixed(1).replace(".",",")+" km até a coleta</span>"
@@ -20584,6 +21067,7 @@ function openSheet(html,kind,id){
     '<div class="grab"></div>'+html+"</div></div>";
   var sheetEl=root.querySelector(".sheet");if(sheetEl)void sheetEl.offsetHeight;
   bindSlides(root);
+  vvBindPasswordEyes(root);
   bindSheetDrag(root);
   restoreDraftsToDom();
   navSync();
@@ -20654,8 +21138,8 @@ function comandaHtml(d){
     '<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(products)+"</span></div>"+
     '<div class="kv"><span class="k">Taxa de entrega ('+feePayerText(d)+')</span><span class="v">'+
       fmtBRL(Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d)))+"</span></div>"+
-    (platformBonusCentsOf(d)>0?'<div class="kv"><span class="k">⭐ Bônus da plataforma ao entregador</span><span class="v">'+
-      fmtBRL(platformBonusCentsOf(d))+"</span></div>":"")+
+    (d.bonusCents?'<div class="kv"><span class="k">Bônus da loja (entra no repasse ao Adm)</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
+    (d.customerBonusCents?'<div class="kv"><span class="k">Bônus do cliente (repassar ao Adm)</span><span class="v">'+fmtBRL(d.customerBonusCents)+"</span></div>":"")+
     (deliveryPixAdjustCents(d)
       ?'<div class="kv"><span class="k">Centavos do Pix (para a loja reconhecer)</span><span class="v">'+
        fmtSignedBRL(deliveryPixAdjustCents(d))+"</span></div>":"")+
@@ -20741,8 +21225,7 @@ function openDeliverySheet(id){
   h+='<div class="kv"><span class="k">Distância</span><span class="v">'+(d.km?Number(d.km).toFixed(1).replace(".",",")+" km":"—")+"</span></div>"+
      (enc?"":'<div class="kv"><span class="k">Produtos</span><span class="v">'+fmtBRL(productsCentsOf(d))+"</span></div>")+
      '<div class="kv"><span class="k">Taxa de entrega</span><span class="v">'+fmtBRL(d.feeCents)+"</span></div>"+
-     (d.bonusCents?'<div class="kv"><span class="k">Bônus</span><span class="v">'+fmtBRL(d.bonusCents)+"</span></div>":"")+
-     (platformBonusCentsOf(d)?'<div class="kv"><span class="k">⭐ Bônus da plataforma</span><span class="v">'+fmtBRL(platformBonusCentsOf(d))+"</span></div>":"")+
+     bonusKvHtml(d,isStore&&!adm)+
      (d.returnFeeCents?'<div class="kv"><span class="k">Retorno (devolução)</span><span class="v">'+fmtBRL(d.returnFeeCents)+"</span></div>":"")+
      (deliveryTotalCents(d)!==d.feeCents
        ?'<div class="kv"><span class="k">Entregador recebe</span><span class="v">'+fmtBRL(deliveryTotalCents(d))+"</span></div>"
@@ -20906,9 +21389,10 @@ function openDeliverySheet(id){
   if(isStore&&isActive(d)){
     if(d.status==="aguardando"&&waitingMin>=S.settings.bonusAfterMinutes){
       h+='<div class="warnbox">Nenhum entregador aceitou em '+waitingMin+' min. Que tal oferecer '+
-         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus para chamar atenção?</div>"+
+         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus da sua loja para chamar atenção? "+
+         "Ele entra no seu repasse ao Adm no Acerto.</div>"+
          '<button class="btn amber big mb" data-action="add-bonus" data-id="'+d.id+'">Adicionar '+
-         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus</button>";
+         fmtBRL(S.settings.bonusSuggestionCents)+" de bônus da loja</button>";
     }
     h+='<div class="btn-row mb">';
     if(!d.readyAt)h+='<button class="btn green" data-action="mark-ready" data-id="'+d.id+'">✅ Pedido pronto</button>';
@@ -21002,7 +21486,7 @@ function openDeliverySheet(id){
       h+='<div class="btn-row mb">'+
         (d.status==="aguardando"
           ?'<button class="btn amber small-btn" data-action="add-bonus" data-id="'+d.id+'">Adicionar '+
-            fmtBRL(S.settings.bonusSuggestionCents)+" de bônus (Adm)</button>":"")+
+            fmtBRL(S.settings.bonusSuggestionCents)+" de bônus do Adm</button>":"")+
         (!d.readyAt
           ?'<button class="btn green small-btn" data-action="mark-ready" data-id="'+d.id+'">✅ Marcar pronto (Adm)</button>':"")+
         (d.courierId&&!d.hurryAt
@@ -21033,22 +21517,13 @@ function openDeliverySheet(id){
           :inSettlement.status==="parcial"?"repasse parcial — falta o complemento da loja"
           :inSettlement.status==="nao_caiu"?"repasse não caiu — aguardando a loja reenviar"
           :"repasse enviado, aguardando confirmação")+
-         '). A plataforma paga o entregador — não pague direto para não pagar duas vezes.</div>';
+         '). O Adm paga o entregador — a loja não paga o entregador direto.</div>';
     }else if(courierFeeViaStore(d)){
       h+='<div class="card mt"><h3>Taxa do entregador — '+fmtBRL(deliveryTotalCents(d))+"</h3>"+
-         '<p class="small">Esta taxa entra no <strong>Acerto</strong>: você repassa à plataforma '+
-         '(taxa da plataforma + taxas dos entregadores) e a plataforma paga o entregador.</p>'+
-         '<button class="btn red big" data-action="go-acerto">Ir para o Acerto</button>'+
-         '<h3 class="mt">Pagou direto ao entregador? (exceção)</h3>'+
-         (courier&&courier.pixKey
-           ?'<div class="kv"><span class="k">Chave Pix de '+esc(courier.name)+'</span><span class="v pix-key">'+esc(courier.pixKey)+"</span></div>"+
-            '<div class="btn-row mt"><button class="btn dark" data-action="copy-text" data-text="'+esc(courier.pixKey)+'">Copiar chave Pix</button>'+
-            '<button class="btn ghost" data-action="copy-text" data-text="'+(deliveryTotalCents(d)/100).toFixed(2).replace(".",",")+'">Copiar valor</button></div>'
-           :'<p class="small">O entregador ainda não cadastrou a chave Pix. Combine pelo WhatsApp.</p>')+
-         '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante aqui e registre. '+
-         'O pagamento só fecha com o comprovante anexado — e esta taxa sai do acerto.</p>'+
-         proofPickerHtml("proof-file","Enviar comprovante do Pix direto")+
-         '<button class="btn green big mt" data-action="mark-paid" data-id="'+d.id+'">Registrar pagamento direto</button></div>';
+         '<p class="small">Esta taxa entra no <strong>Acerto</strong>: você repassa ao '+
+         '<strong>Adm</strong> (taxa da plataforma + taxas dos entregadores) e o '+
+         '<strong>Adm paga o entregador</strong>. A loja não paga o entregador direto.</p>'+
+         '<button class="btn red big" data-action="go-acerto">Ir para o Acerto</button></div>';
     }else{
       h+='<div class="card mt"><h3>Entrega paga pelo cliente direto</h3>'+
          '<p class="small">Nesta entrega o cliente paga a taxa ('+fmtBRL(deliveryTotalCents(d))+
@@ -21115,7 +21590,22 @@ async function decodeProofImage(file){
   }
   return new Promise(function(resolve,reject){
     var img=new Image();var url=URL.createObjectURL(file);
-    img.onload=function(){URL.revokeObjectURL(url);resolve(img)};
+    img.decoding="async";
+    img.onload=function(){URL.revokeObjectURL(url);
+      /* foto gigante sem createImageBitmap: reduz no canvas em
+         etapas, sem guardar o tamanho cheio mais que o necessario */
+      try{
+        var w=img.naturalWidth||0,h=img.naturalHeight||0;
+        if(Math.max(w,h)>dim*2){
+          var c=document.createElement("canvas");
+          var sc=(dim*2)/Math.max(w,h);
+          c.width=Math.max(1,Math.round(w*sc));
+          c.height=Math.max(1,Math.round(h*sc));
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          img.src="";resolve(c);return;
+        }
+      }catch(e2){}
+      resolve(img)};
     img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode"))};
     img.src=url;
   });
@@ -21243,17 +21733,17 @@ function viewCourierFinance(){
        ?"Taxas "+gainBRL(toReceive)+" − desconto em espécie "+gainBRL(cashDeduction)
        :"Já recebido: "+gainBRL(received))+"</span></span></div>";
   if(viaPlatform>0)
-    h+='<button class="btn green big btn-block mb" data-action="withdraw">Solicitar pagamento</button>';
+    h+='<button class="btn green big btn-block mb" data-action="withdraw">Pedir repasse ao Adm</button>';
   if(!m.pixKey)
     h+='<button type="button" class="linha-row warn" data-action="edit-profile" data-focus="f-pix">'+
        '<span class="linha-ic" aria-hidden="true">⚠️</span>'+
        '<span class="grow"><span class="linha-t">Cadastre sua chave Pix</span>'+
-       '<span class="linha-s">Sem Pix a plataforma não consegue pagar você</span></span>'+
+       '<span class="linha-s">Sem Pix o Adm não consegue pagar você</span></span>'+
        '<span class="linha-chev" aria-hidden="true">›</span></button>';
   h+='<button type="button" class="linha-row" data-action="ganhos-como">'+
      '<span class="linha-ic" aria-hidden="true">💰</span>'+
      '<span class="grow"><span class="linha-t">Como recebo</span>'+
-     '<span class="linha-s">Via plataforma '+gainBRL(viaPlatform)+
+     '<span class="linha-s">Via Adm '+gainBRL(viaPlatform)+
      (stages.enc>0?" • encomendas "+gainBRL(stages.enc):"")+
      (stages.direto>0?" • direto do cliente "+gainBRL(stages.direto):"")+
      "</span></span>"+
@@ -21282,10 +21772,10 @@ function viewCourierFinance(){
   var myPayouts=S.settlements.filter(function(x){return x.type==="entregador"&&x.courierId===m.id})
     .sort(function(a,b){return (b.paidAt||b.createdAt||0)-(a.paidAt||a.createdAt||0)});
   if(myPayouts.length){
-    h+="<h2>Pagamentos da plataforma</h2>"+myPayouts.slice(0,10).map(function(x){
+    h+="<h2>Pagamentos do Adm</h2>"+myPayouts.slice(0,10).map(function(x){
       return '<button type="button" class="linha-row" data-action="courier-payout-open" data-id="'+x.id+'">'+
         '<span class="linha-ic" aria-hidden="true">✅</span>'+
-        '<span class="grow"><span class="linha-t">Pago pela plataforma</span>'+
+        '<span class="grow"><span class="linha-t">Pago pelo Adm</span>'+
         '<span class="linha-s">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
         fmtDate(x.paidAt||x.createdAt)+"</span></span>"+
         '<span class="linha-val">'+gainBRL(x.totalCents)+"</span>"+
@@ -21295,13 +21785,13 @@ function viewCourierFinance(){
   var myW=S.withdrawals.filter(function(w){return w.courierId===m.id})
     .sort(function(a,b){return b.createdAt-a.createdAt});
   if(myW.length){
-    h+="<h2>Pagamentos solicitados</h2>"+myW.map(function(w){
+    h+="<h2>Repasses pedidos ao Adm</h2>"+myW.map(function(w){
       var overdue=w.status==="pendente"&&now()>w.dueAt;
       return '<button type="button" class="linha-row'+(overdue?" pendente":"")+
         '" data-action="withdraw-open" data-id="'+w.id+'">'+
         '<span class="linha-ic" aria-hidden="true">⏳</span>'+
         '<span class="grow"><span class="linha-t">'+
-        (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span>"+
+        (w.status==="pago"?"Pago pelo Adm":overdue?"Aguardando repasse da loja ao Adm":"Aguardando o Adm")+"</span>"+
         '<span class="linha-s">Solicitado em '+fmtDate(w.createdAt)+"</span></span>"+
         '<span class="linha-val">'+gainBRL(w.amountCents)+"</span>"+
         '<span class="linha-chev" aria-hidden="true">›</span></button>';
@@ -21363,46 +21853,9 @@ function viewStoreFinance(){
            '<button class="btn green small-btn linha-edit" data-action="confirm-cash-received" data-id="'+d.id+'">Confirmar recebimento</button></div>';
        }).join("");
   }
-  /* pagamento direto: exceção mantida, fora do acerto */
-  var byCourier={};
-  unpaid.forEach(function(d){
-    if(!d.courierId||settledByDelivery(m.id)[d.id])return;
-    if(promoCentsOf(d)>0)return; /* 1a entrega gratis: plataforma paga */
-    if(d.directPaidAt)return; /* já pagou direto; falta só o bônus da plataforma */
-    var parts=[{cid:d.courierId,cents:rescueShareCentsFor(d,d.courierId)}];
-    var rSplit=rescueOf(d)&&rescueOf(d).split;
-    if(rSplit&&rSplit.fromCourierId&&rSplit.fromCourierId!==d.courierId)
-      parts.push({cid:rSplit.fromCourierId,
-        cents:rescueShareCentsFor(d,rSplit.fromCourierId)});
-    parts.forEach(function(part){
-      var platPart=deliveryTotalCents(d)>0
-        ?Math.round(platformBonusCentsOf(d)*part.cents/deliveryTotalCents(d)):0;
-      byCourier[part.cid]=byCourier[part.cid]||{total:0,n:0,ids:[]};
-      byCourier[part.cid].total+=Math.max(0,part.cents-platPart);
-      byCourier[part.cid].n++;byCourier[part.cid].ids.push(d.id);
-    });
-  });
-  /* 1.8.22: as mesmas entregas ja estao no Acerto acima. O direto e
-     excecao recolhida, sem valor em destaque na tela principal, para
-     ninguem pagar duas vezes. */
-  var keys=Object.keys(byCourier);
-  h+='<details class="proof-fold"><summary>Pagou um entregador direto, '+
-     'fora do acerto? Registrar aqui (exceção)</summary>'+
-     '<div class="warnbox" style="margin:0 12px 10px">⚠️ <strong>Estas taxas já estão '+
-     'no Acerto acima.</strong> Só registre aqui se você já pagou o entregador por fora — '+
-     'aí elas saem do acerto. Não pague duas vezes.</div>';
-  if(!keys.length)h+='<div class="okbox" style="margin:0 12px 12px">Nenhuma entrega aguardando pagamento direto.</div>';
-  h+=keys.map(function(cid){
-    var c=profileById(cid);var g=byCourier[cid];
-    return '<button type="button" class="linha-row" data-action="pay-direct-open" data-courier="'+cid+'">'+
-      '<span class="linha-ic" aria-hidden="true">🛵</span>'+
-      '<span class="grow"><span class="linha-t">'+esc(c?c.name:"Entregador")+"</span>"+
-      '<span class="linha-s">'+g.n+" entrega(s) pendente(s)"+
-      (c&&c.pixKey?" • Pix: "+esc(c.pixKey):" • sem chave Pix cadastrada")+"</span></span>"+
-      '<span class="linha-val">'+fmtBRL(g.total)+"</span>"+
-      '<span class="linha-chev" aria-hidden="true">›</span></button>';
-  }).join("");
-  h+="</details>";
+  /* 1.8.78: sem pagamento direto loja->entregador, nem excecao.
+     A loja repassa ao Adm no Acerto e o Adm paga os entregadores.
+     Registro antigo de pagamento direto continua no historico. */
   /* extrato em grade compacta; tabela completa ao tocar */
   var t=now();
   var periodsExt=[["Hoje",new Date().setHours(0,0,0,0)],["Semana",startOfWeek(t)],["Mês",startOfMonth(t)]];
@@ -21427,16 +21880,8 @@ function viewStoreFinance(){
      '<span class="grow"><span class="linha-t">Extrato completo</span>'+
      '<span class="linha-s">Produtos, taxa recebida na loja, centavos do Pix, dinheiro na porta, entregadores e plataforma</span></span>'+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
-  var pendingW=S.withdrawals.filter(function(w){return w.storeId===m.id&&w.status==="pendente"});
-  if(pendingW.length){
-    h+="<h2>Pagamento solicitado pelos entregadores</h2>"+pendingW.map(function(w){
-      var c=profileById(w.courierId);
-      return '<div class="linha-row pendente"><span class="linha-ic" aria-hidden="true">⏳</span>'+
-        '<span class="grow"><span class="linha-t">'+esc(c?c.name:"Entregador")+"</span>"+
-        '<span class="linha-s">Faça o repasse na aba Acerto: a plataforma confirma e paga</span></span>'+
-        '<span class="linha-val">'+fmtBRL(w.amountCents)+"</span></div>";
-    }).join("");
-  }
+  /* 1.8.78: entregador pede repasse ao Adm, nao a loja.
+     A loja so repassa ao Adm no Acerto. */
   /* 1.8.18: entregas concluidas moram em Entregas > Historico */
   h+='<button type="button" class="como-link" data-action="financas-como">? Como funciona o dinheiro</button>';
   return h;
@@ -21453,19 +21898,20 @@ function openGanhosComo(){
   var viaPlatform=stages.pendente+stages.aguardando+stages.liberado;
   var cashDeduction=cashDeductionPendingForCourier(m.id);
   openSheet("<h2>💰 Como recebo</h2>"+
-    '<p class="small">A loja repassa as taxas para a plataforma e a plataforma paga você no seu Pix. '+
-    'Solicitar pagamento registra o pedido para a plataforma.</p>'+
+    '<p class="small">A loja repassa as taxas para o Adm e o Adm paga você no seu Pix. '+
+    'A loja não paga você direto. '+
+    'Pedir repasse registra o pedido para o Adm — nunca para a loja.</p>'+
     '<div class="stage-row"><span>⏳ Pendente de acerto da loja</span><strong>'+fmtBRL(stages.pendente)+"</strong></div>"+
     '<div class="stage-row"><span>📤 Loja já repassou, aguardando confirmação</span><strong>'+fmtBRL(stages.aguardando)+"</strong></div>"+
-    '<div class="stage-row"><span>✅ Liberado, aguardando pagamento da plataforma</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
-    '<div class="stage-row"><span><strong>Total via plataforma</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
+    '<div class="stage-row"><span>✅ Liberado, aguardando pagamento do Adm</span><strong>'+fmtBRL(stages.liberado)+"</strong></div>"+
+    '<div class="stage-row"><span><strong>Total via Adm</strong></span><strong>'+fmtBRL(viaPlatform)+"</strong></div>"+
     (cashDeduction>0?'<div class="stage-row"><span>💵 Desconto em espécie (dinheiro que você ficou)</span><strong>−'+fmtBRL(cashDeduction)+"</strong></div>":"")+
     (stages.direto>0?'<div class="stage-row"><span>💵 A receber direto do cliente</span><strong>'+fmtBRL(stages.direto)+"</strong></div>":"")+
     (stages.enc>0?'<div class="stage-row"><span>📦 Encomendas avulsas (quem enviou paga direto no seu Pix)</span><strong>'+fmtBRL(stages.enc)+"</strong></div>":"")+
     '<p class="hint">⏳ Pendente = a loja ainda vai repassar. 📤 Aguardando confirmação = a loja repassou com comprovante e a plataforma está conferindo. '+
-    '✅ Liberado = confirmado, a plataforma paga você no seu Pix e anexa o comprovante aqui. '+
+    '✅ Liberado = repasse da loja confirmado pelo Adm; toque em Pedir repasse ao Adm e ele paga você no seu Pix, com comprovante aqui. '+
     '💵 Desconto em espécie = dinheiro do cliente que você ficou e escolheu descontar do saldo.</p>'+
-    (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> na Conta para a plataforma pagar você.</div>':"")+
+    (!m.pixKey?'<div class="warnbox mt">⚠️ Cadastre sua <strong>chave Pix</strong> na Conta para o Adm pagar você.</div>':"")+
     '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
     "ganhos-como");
 }
@@ -21474,12 +21920,12 @@ function openWithdrawSheet(id){
   var w=S.withdrawals.find(function(y){return y.id===id});
   if(!w)return;
   var overdue=w.status==="pendente"&&now()>w.dueAt;
-  openSheet("<h2>⏳ Pagamento solicitado</h2>"+
+  openSheet("<h2>⏳ Repasse pedido ao Adm</h2>"+
     '<div class="row"><strong class="grow">'+fmtBRL(w.amountCents)+"</strong>"+
     '<span class="chip '+(w.status==="pago"?"green":overdue?"red":"amber")+'">'+
-    (w.status==="pago"?"Pago":overdue?"Aguardando repasse da loja":"Aguardando acerto")+"</span></div>"+
+    (w.status==="pago"?"Pago pelo Adm":overdue?"Aguardando repasse da loja ao Adm":"Aguardando o Adm")+"</span></div>"+
     '<div class="small">Solicitado em '+fmtDate(w.createdAt)+
-    (w.status!=="pago"?" • a plataforma paga depois do repasse da loja":"")+"</div>"+
+    (w.status!=="pago"?" • o Adm paga depois que a loja repassar a ele no Acerto":"")+"</div>"+
     '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
     "withdraw",id);
 }
@@ -21487,7 +21933,7 @@ function openWithdrawSheet(id){
 function openCourierPayoutSheet(id){
   var x=S.settlements.find(function(y){return y.id===id});
   if(!x)return;
-  openSheet("<h2>✅ Pagamento da plataforma</h2>"+
+  openSheet("<h2>✅ Pagamento do Adm</h2>"+
     '<div class="row"><strong class="grow">'+fmtBRL(x.totalCents)+
     '</strong><span class="chip green">Pago ✓</span></div>'+
     '<div class="small">'+(x.deliveryIds||[]).length+" entrega(s) • pago em "+
@@ -21504,13 +21950,10 @@ function openCourierPayoutSheet(id){
 function openFinancasComo(){
   openSheet("<h2>💰 Como funciona o dinheiro</h2>"+
     '<p class="small">O cliente paga a loja direto no Pix (produtos + entrega). '+
-    'No <strong>Acerto</strong>, você repassa à plataforma as taxas dos entregadores + '+
-    'a taxa da plataforma, anexando o comprovante; a plataforma confirma e paga cada '+
-    'entregador. O dinheiro dos produtos fica na sua conta.</p>'+
-    '<p class="small"><strong>Pagamento direto (exceção):</strong> as taxas já estão '+
-    'no Acerto. Só se um dia pagar um entregador direto no Pix dele, fora do acerto, '+
-    'registre na exceção recolhida das Finanças: essa taxa sai do acerto para '+
-    'não cobrar duas vezes. O pagamento só fecha com o comprovante anexado.</p>'+
+    'No <strong>Acerto</strong>, você repassa ao <strong>Adm</strong> as taxas dos '+
+    'entregadores + a taxa da plataforma, anexando o comprovante; o Adm confirma '+
+    'e paga cada entregador. <strong>A loja não paga o entregador direto.</strong> '+
+    'O dinheiro dos produtos fica na sua conta.</p>'+
     '<p class="small"><strong>Extrato:</strong> “Produtos” é só o valor dos produtos '+
     '(devolução não conta como venda). “Taxa recebida na loja” é a entrega que caiu '+
     'na loja (Pix ou maquininha). “Centavos do Pix” é o ajuste dos centavos únicos, '+
@@ -21525,30 +21968,14 @@ function openFinancasComo(){
     "financas-como");
 }
 function openPayDirectSheet(cid){
-  var m=me();if(!m)return;
-  var done=myDeliveries().filter(function(d){return d.status==="entregue"||d.status==="devolvida"});
-  var g={total:0,n:0};
-  done.filter(function(d){return !d.paid}).forEach(function(d){
-    if(d.courierId!==cid||settledByDelivery(m.id)[d.id])return;
-    if(promoCentsOf(d)>0||d.directPaidAt)return;
-    g.total+=Math.max(0,deliveryTotalCents(d)-platformBonusCentsOf(d));g.n++;
-  });
-  var c=profileById(cid);
-  openSheet("<h2>🛵 Pagar direto — "+esc(c?c.name:"Entregador")+"</h2>"+
-    '<div class="row"><strong class="grow" style="font-size:17px">'+
-    g.n+' entrega(s) pendente(s)</strong>'+
-    '<span class="big-money" style="font-size:24px">'+fmtBRL(g.total)+"</span></div>"+
-    '<div class="small pix-key">'+(c&&c.pixKey?"Pix: "+esc(c.pixKey)
-      :"Sem chave Pix cadastrada")+"</div>"+
-    '<div class="btn-row mt">'+
-    (c&&c.pixKey?'<button class="btn dark" data-action="copy-text" data-text="'+esc(c.pixKey)+'">Copiar Pix</button>':"")+
-    '<button class="btn ghost" data-action="copy-text" data-text="'+(g.total/100).toFixed(2).replace(".",",")+'">Copiar valor</button>'+
-    '<button class="btn green" data-action="pay-courier-all" data-courier="'+cid+'">Pagar direto de uma vez</button></div>'+
-    '<div class="warnbox">⚠️ <strong>Estas taxas já estão no Acerto.</strong> '+
-    'Só registre aqui se você já pagou o entregador por fora — aí elas saem do acerto. '+
-    'Não pague duas vezes.</div>'+
-    '<p class="small"><strong>Para o lojista:</strong> pague no Pix do entregador, anexe o comprovante e registre. O pagamento só fecha com o comprovante anexado.</p>'+
-    proofPickerHtml("proof-"+cid,"Enviar comprovante do Pix")+
+  /* 1.8.78: nao existe pagar entregador direto pela loja.
+     Folha mantida so para aparelho com tela antiga cair aqui:
+     orienta o Acerto, sem chave Pix do entregador. */
+  openSheet("<h2>🤝 Acerto com o Adm</h2>"+
+    '<p class="small">A loja não paga o entregador direto. '+
+    'Você repassa as taxas ao <strong>Adm</strong> no Acerto, com o comprovante, '+
+    'e o <strong>Adm paga os entregadores</strong>.</p>'+
+    '<button class="btn red big mt" data-action="go-acerto">Ir para o Acerto</button>'+
     '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Fechar</button>',
     "pay-direct",cid);
   afterRender();
@@ -21587,9 +22014,10 @@ function openExtratoSheet(){
 /* tela de acerto da loja: período atual e anteriores, pedido a pedido */
 function viewStoreAcerto(m,periods){
   var cycle=billingCycleFor(m);
-  var h='<p class="small mb">Você repassa a taxa da plataforma + as taxas dos entregadores; '+
-    'a plataforma paga os entregadores. O dinheiro dos produtos fica na sua conta — '+
-    'o cliente já pagou você direto.</p>'+
+  var h='<p class="small mb">Você repassa ao <strong>Adm</strong> a taxa da plataforma + '+
+    'as taxas dos entregadores; o <strong>Adm paga os entregadores</strong>. '+
+    'A loja não paga o entregador direto. O dinheiro dos produtos fica na sua '+
+    'conta — o cliente já pagou você direto.</p>'+
     '<p class="small mb">Ciclo do acerto: <strong>'+cycleLabel(cycle)+'</strong>'+
     (cycle==="semanal"?" (segunda a domingo)":"")+'.</p>';
   h+=periods.map(function(period,idx){
@@ -21690,7 +22118,8 @@ function storePeriodCardHtml(m,data,isCurrent){
         (r.courierPaidCents>0?"Já pago direto "+fmtBRL(r.courierPaidCents)+"<br>":"")+
         (r.courierDirectCents>0?"Cliente pagou direto "+fmtBRL(r.courierDirectCents)+"<br>":"")+
         (r.promoCents>0?"🎁 Entrega grátis (plataforma) "+fmtBRL(r.promoCents)+"<br>":"")+
-        (r.platformBonusCents>0?"⭐ Bônus da plataforma "+fmtBRL(r.platformBonusCents)+"<br>":"")+
+        (d.bonusCents>0?"Bônus da loja "+fmtBRL(d.bonusCents)+" (no repasse)<br>":"")+
+        (d.customerBonusCents>0?"Bônus do cliente "+fmtBRL(d.customerBonusCents)+" (repassar ao Adm)<br>":"")+
         (cashDeductionOf(d)>0?"💵 Desconto em espécie −"+fmtBRL(cashDeductionOf(d))+"<br>":"")+
         (d.cashChoice==="loja"?"💵 Dinheiro na loja "+fmtBRL(cashStoreCentsOf(d))+
           (d.cashStatus==="entregue_loja"?" ✓":" (pendente)")+"<br>":"")+
@@ -21698,9 +22127,9 @@ function storePeriodCardHtml(m,data,isCurrent){
     }).join("");
   }
   if(data.pending.total>0){
-    h+='<h3 class="mt">Repassar '+fmtBRL(data.pending.total)+' para a plataforma</h3>'+
-       '<div class="pay-instructions"><strong>Para o lojista:</strong> faça o Pix para a chave da plataforma, '+
-       'anexe o comprovante aqui e marque como enviado. A plataforma confirma o recebimento e paga os entregadores.</div>'+
+    h+='<h3 class="mt">Repassar '+fmtBRL(data.pending.total)+' para o Adm</h3>'+
+       '<div class="pay-instructions"><strong>Para o lojista:</strong> faça o Pix para a chave do Adm, '+
+       'anexe o comprovante aqui e marque como enviado. O Adm confirma o recebimento e paga os entregadores.</div>'+
        platformPixHtml(data.pending.total)+
        proofPickerHtml("acerto-proof-"+period.start,"Enviar comprovante do repasse")+
        '<button class="btn green big mt" data-action="acerto-send" data-id="'+period.start+'">'+
@@ -21764,7 +22193,7 @@ function viewSuporte(){
     }).join("");
   }
   var faqHtml=
-     "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa à plataforma, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. A plataforma confirma e paga cada entregador no Pix dele. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
+     "<p><strong>Como o entregador recebe?</strong><br><span class='small'>O cliente paga a loja direto. A loja repassa ao Adm, no ciclo do acerto (diário, semanal ou mensal), a taxa da plataforma + as taxas dos entregadores, anexando o comprovante em Finanças → Acerto. O Adm confirma e paga cada entregador no Pix dele. A loja não paga o entregador direto. Nas finanças do entregador dá para acompanhar: pendente de acerto da loja, aguardando confirmação, liberado e pago. Encomenda avulsa é diferente: quem envia paga o entregador direto.</span></p>"+
      "<p><strong>Como funcionam os códigos?</strong><br><span class='small'>O código de coleta só aparece para o entregador quando ele desliza o botão “Cheguei na loja” embaixo do mapa, para a loja conferir; pegou o pedido, ele desliza o botão grande “COLETAR PEDIDO” e o app já mostra o trajeto até o cliente. Ao chegar, ele desliza “Cheguei no cliente”, entrega, confere com o cliente, só então pede o código de entrega e desliza “Concluir entrega” — esse código só o cliente sabe. A loja vê os dois códigos no pedido e na comanda.</span></p>"+
      "<p><strong>Quando a chamada de nova entrega toca?</strong><br><span class='small'>Com o app aberto e o entregador DISPONÍVEL, a tela de chamada acende com som, voz e vibração — inclusive para corrida que já estava esperando quando ele ficou disponível ou abriu o app. Ative os avisos no sino 🔔 da tela do mapa para o celular apitar também com o app em segundo plano. Com o app totalmente fechado, o aviso push já está ligado e testado e chega em até ~1 minuto (é só ativar os avisos neste aparelho); a loja também pode reforçar pelo botão “Avisar no WhatsApp” do pedido.</span></p>"+
      "<p><strong>Meu perfil está protegido?</strong><br><span class='small'>Sim: cada loja e cada entregador entra com o seu WhatsApp cadastrado e a sua senha — não existe lista de lojas ou entregadores na entrada, então ninguém vê o cadastro dos outros. Neste aparelho o app lembra de você depois de entrar; ao tocar em Sair, a sessão é apagada e a senha volta a ser pedida. Pedidos, clientes e finanças só aparecem dentro do perfil. Mesmo assim, passe o link do app só para lojas e entregadores conhecidos. Esqueceu a senha? O administrador libera a criação de uma senha nova.</span></p>"+
@@ -21790,6 +22219,8 @@ function openChangePassSheet(kind){
   var m=admin?null:me();
   var form=admin
     ?'<form id="admin-pass-form">'+
+     '<label class="fl" for="ap-current">Senha atual</label>'+
+     '<input type="password" id="ap-current" autocomplete="current-password" placeholder="Primeira senha atual">'+
      '<label class="fl" for="ap-new">Nova senha (mínimo 6 caracteres)</label>'+
      '<input type="password" id="ap-new" autocomplete="new-password" placeholder="Nova senha">'+
      '<label class="fl" for="ap-new2">Repetir a nova senha</label>'+
@@ -21802,8 +22233,9 @@ function openChangePassSheet(kind){
      '<label class="fl" for="cp-new2">Repetir a nova senha</label>'+
      '<input type="password" id="cp-new2" autocomplete="new-password" placeholder="Repita a nova senha">';
   openSheet('<h2>🔒 Trocar senha</h2>'+
-    '<p class="small">Neste aparelho o app lembra de você. Ao sair, a entrada '+
-    "volta a pedir "+(admin?"CPF":"WhatsApp")+" e senha.</p>"+form+
+    '<p class="small">'+(admin
+      ?"Esta é a senha do Adm (CPF + senha). A troca pede a atual e vale na hora."
+      :"Neste aparelho o app lembra de você. Ao sair, a entrada volta a pedir WhatsApp e senha.")+"</p>"+form+
     '<button class="btn dark big mt" type="submit">Trocar senha</button>'+
     '<button class="btn ghost big mt" type="button" data-action="close-sheet">Cancelar</button>'+
     "</form>","trocar-senha",kind);
@@ -24670,35 +25102,33 @@ async function setCourierOffline(profile){
     catch(e){/* sem rede: o sinal de vida vence sozinho em poucos minutos */}
   }
 }
-/* pagar individualmente também baixa o saque pendente correspondente */
-async function settleWithdrawals(storeId,courierId,excludeIds){
-  var remaining=myDeliveries().filter(function(d){
-    return d.courierId===courierId&&(d.status==="entregue"||d.status==="devolvida")&&
-      !d.paid&&(excludeIds||[]).indexOf(d.id)<0});
-  if(remaining.length)return;
-  var ws=S.withdrawals.filter(function(w){
-    return w.storeId===storeId&&w.courierId===courierId&&w.status==="pendente"});
-  for(var i=0;i<ws.length;i++)
-    await dbUpdate("withdrawals",ws[i].id,{status:"pago",paidAt:now()});
-}
+/* 1.8.78: pedido de repasse e ao Adm; quem baixa como pago
+   e o Adm ao pagar o entregador. Loja nunca baixa saque. */
 /* bônus: confirmação, teto e limpa recusas (a chamada volta a tocar) */
 async function addBonusFlow(id,actor){
   var d=deliveryById(id);
   if(!d||d.status!=="aguardando"){toast("Essa chamada já foi aceita ou encerrada.");render();return false}
   var amount=Math.max(0,S.settings.bonusSuggestionCents||0);
   if(!amount){toast("Bônus sugerido está zerado nas taxas do administrador.");return false}
-  if((d.bonusCents||0)+amount>BONUS_MAX_CENTS){
+  /* bonus do Adm e bonus da loja sao campos separados: Adm
+     adiciona no dele (loja nao ve nem paga), loja no dela
+     (entra no repasse loja->Adm). */
+  var campo=actor==="admin"?"platformBonusCents":"bonusCents";
+  if((d[campo]||0)+amount>BONUS_MAX_CENTS){
     toast("Bônus já está no teto de "+fmtBRL(BONUS_MAX_CENTS)+" por corrida.",5200);return false}
-  if(!(await confirmBox("Adicionar "+fmtBRL(amount)+" de bônus? O entregador passa a ganhar "+
-      fmtBRL(deliveryTotalCents(d)+amount)+" nesta corrida e a chamada volta a tocar "+
-      "também para quem já recusou.")))return null;
+  if(!(await confirmBox("Adicionar "+fmtBRL(amount)+
+      (actor==="admin"?" de bônus do Adm? Quem paga é o Adm; a loja não vê nem paga este bônus. "
+        :" de bônus da sua loja? Ele entra no seu repasse ao Adm no Acerto, e o Adm paga o entregador. ")+
+      "O entregador passa a ganhar "+fmtBRL(deliveryTotalCents(d)+amount)+
+      " nesta corrida e a chamada volta a tocar também para quem já recusou.")))return null;
   var fresh=deliveryById(id);
   if(!fresh||fresh.status!=="aguardando"){toast("Essa chamada já foi aceita ou encerrada.");render();return false}
   var r=await dbTransact("deliveries",id,
-    function(x){return x.status==="aguardando"&&(x.bonusCents||0)+amount<=BONUS_MAX_CENTS},
-    function(x){return {bonusCents:(x.bonusCents||0)+amount,declinedBy:[],
-      callTried:[],callCourierId:null,callCourierName:"",callDistKm:null,
-      callExpiresAt:0,lastBonusBy:actor||"loja",lastBonusAt:now()}});
+    function(x){return x.status==="aguardando"&&(x[campo]||0)+amount<=BONUS_MAX_CENTS},
+    function(x){var patch={declinedBy:[],callTried:[],callCourierId:null,
+        callCourierName:"",callDistKm:null,callExpiresAt:0,
+        lastBonusBy:actor||"loja",lastBonusAt:now()};
+      patch[campo]=(x[campo]||0)+amount;return patch});
   if(!r.ok){toast("Não consegui adicionar o bônus agora (a chamada pode ter sido aceita).",5200);render();return false}
   return true;
 }
@@ -24816,10 +25246,14 @@ async function doActionInner(action,el){
             ?"Voz do trajeto ligada. Toque para desligar."
             :"Voz do trajeto desligada. Toque para ligar.");
         }
-        if(!S.navVoiceOn&&window.speechSynthesis&&!S.callId)
-          speechSynthesis.cancel();
-        toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
-        if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
+        if(!S.navVoiceOn&&!S.callId)vvStopSpeak();
+        if(S.navVoiceOn&&!vvVoiceAvailable()){
+          toast("🔇 Este aparelho está sem voz para o app falar. "+
+            "Use Testar a voz na folha do piloto para conferir.",6200);
+        }else{
+          toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
+          if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
+        }
         break}
       case "courier-home-toggle": {
         if(!m||!m.homeBairro){
@@ -24884,9 +25318,16 @@ async function doActionInner(action,el){
       case "pilot-choice": {
         S.pilotChoice=el.getAttribute("data-choice");
         $$(".pilot-choice").forEach(function(b){
-          b.classList.toggle("sel",
-            b.getAttribute("data-choice")===S.pilotChoice)});
+          var on=b.getAttribute("data-choice")===S.pilotChoice;
+          b.classList.toggle("sel",on);
+          b.setAttribute("aria-pressed",on?"true":"false");
+          b.setAttribute("aria-checked",on?"true":"false")});
+        if(navigator.vibrate)navigator.vibrate(18);
+        toast(S.pilotChoice==="disponivel"
+          ?"🛵 Marcado: você fica disponível durante o trajeto."
+          :"⏸ Marcado: ninguém te chama durante o trajeto.",2200);
         break}
+      case "pilot-voice-test": await pilotVoiceTest();break;
       case "pilot-start": await pilotStart();break;
       case "pilot-arrived": await pilotFinish(false);break;
       case "pilot-cancel": await pilotFinish(true);break;
@@ -25710,7 +26151,11 @@ async function doActionInner(action,el){
         var dd=deliveryById(id);
         S.callDeclined[id]=true;S.bonusSeen[id]=dd?(dd.bonusCents||0):0;
         S.callId=null;stopRinging();renderCallOverlay();
-        if(dd&&S.mode==="cloud"&&DB.fs){
+        if(dd&&S.mode==="cloud"&&DB.fs&&
+           (!dd.callCourierId||dd.callCourierId===m.id)){
+          /* 1.8.78: se a vez ja passou para o proximo, a recusa
+             tardia nao apaga a vez dele. Na nuvem a regra tambem
+             so aceita a recusa de quem esta na vez. */
           var union=firebase.firestore.FieldValue.arrayUnion(m.id);
           await DB.fs.collection("deliveries").doc(id)
             .update({declinedBy:union,callCourierId:null,callCourierName:"",
@@ -25721,8 +26166,9 @@ async function doActionInner(action,el){
               callExpiresAt:0,updatedAt:now()}).catch(function(){});
           dd.declinedBy=(dd.declinedBy||[]).concat([m.id]);
           refreshLegacyFallbacks(true);
-        }else if(dd)await dbTransact("deliveries",id,
-          function(x){return x.status==="aguardando"},
+        }else if(dd&&S.mode!=="cloud")await dbTransact("deliveries",id,
+          function(x){return x.status==="aguardando"&&
+            (!x.callCourierId||x.callCourierId===m.id)},
           function(x){var arr=(x.declinedBy||[]).slice();
             if(arr.indexOf(m.id)<0)arr.push(m.id);
             return {declinedBy:arr,callCourierId:null,callCourierName:"",
@@ -25815,10 +26261,14 @@ async function doActionInner(action,el){
           callDistKm:null,callExpiresAt:0,
           helperLat:courierLocalPos?courierLocalPos.lat:null,
           helperLng:courierLocalPos?courierLocalPos.lng:null,updatedAt:now()};
-        if(S.mode==="cloud"&&DB.fs){
-          await DB.fs.collection("rescueBoard").doc(id).update(patchAcc);
-        }else{
-          await dbUpdate("rescueBoard",id,patchAcc);
+        var accRes=await dbTransact("rescueBoard",id,
+          function(x){return x.status==="chamando"&&
+            x.callCourierId===m.id&&Number(x.callExpiresAt||0)>now()},
+          patchAcc);
+        if(!accRes.ok){
+          toast("Essa vez do socorro já passou para outro colega.",5200);
+          S.rescueCallId=null;stopRinging();render();break}
+        if(S.mode!=="cloud"){
           var dAcc=deliveryById(id);
           if(dAcc&&rescueOf(dAcc))
             await rescueWrite(dAcc,Object.assign({},rescueOf(dAcc),
@@ -25839,14 +26289,19 @@ async function doActionInner(action,el){
         var boardDec=rescueBoardById(id);
         S.rescueCallId=null;stopRinging();renderCallOverlay();
         if(boardDec){
-          var declined=(boardDec.declinedBy||[]).slice();
-          if(declined.indexOf(m.id)<0)declined.push(m.id);
-          var patchDec={declinedBy:declined,callCourierId:null,
-            callCourierName:"",callDistKm:null,callExpiresAt:0,updatedAt:now()};
-          if(S.mode==="cloud"&&DB.fs)
-            await DB.fs.collection("rescueBoard").doc(id)
-              .update(patchDec).catch(function(){});
-          else await dbUpdate("rescueBoard",id,patchDec);
+          /* 1.8.78: transacao — a recusa so limpa a vez se ela
+             ainda e minha no documento fresco. Recusa tardia
+             (vez ja do proximo) nao apaga nada, e a lista de
+             recusas vem do documento fresco, nao da tela velha. */
+          await dbTransact("rescueBoard",id,
+            function(x){return x.status==="chamando"&&
+              x.callCourierId===m.id},
+            function(x){
+              var declined=(x.declinedBy||[]).slice();
+              if(declined.indexOf(m.id)<0)declined.push(m.id);
+              return {declinedBy:declined,callCourierId:null,
+                callCourierName:"",callDistKm:null,callExpiresAt:0};
+            }).catch(function(){});
         }
         render();
         toast("Tudo bem — a vez passa para o próximo colega mais perto dele.",3600);
@@ -26291,6 +26746,11 @@ async function doActionInner(action,el){
         if(!(m&&m.role==="store"&&dcm&&dcm.storeId===m.id)&&!(isAdminNow()&&S.screen==="admin")){toast("A comanda é só da loja.");break}
         await copyText(comandaText(dcm),"Comanda copiada!");break}
       case "copy-text": await copyText(el.getAttribute("data-text"));break;
+      case "co-bonus":
+        saveCheckoutDraft();
+        S._coBonusCents=Math.min(BONUS_MAX_CENTS,
+          Math.max(0,parseInt(el.getAttribute("data-value"),10)||0));
+        render();break;
       case "co-pay-method":
         saveCheckoutDraft();
         S._coPayMethod=el.getAttribute("data-method")==="entrega"?"entrega":"pix";
@@ -26332,8 +26792,15 @@ async function doActionInner(action,el){
         downloadPrintable("fatura-vapt-vupt.html",inv?inv.outerHTML:"");break}
       case "mark-paid": {
         var dmp0=deliveryById(id);
+        /* 1.8.78: taxa que esta com a loja so fecha pelo Acerto
+           (loja -> Adm -> entregador). Registrar direto, nem
+           pela excecao antiga. Cliente-paga manual continua
+           sendo o cliente pagando o entregador, nao a loja. */
+        if(dmp0&&courierFeeViaStore(dmp0)){
+          toast("A loja não paga o entregador direto: repasse ao Adm no Acerto e o Adm paga o entregador.",6500);
+          openDeliverySheet(id);break}
         if(dmp0&&settledByDelivery(dmp0.storeId)[id]){
-          toast("Esta entrega já está no acerto: a plataforma paga o entregador. Não pague direto.",6000);
+          toast("Esta entrega já está no acerto: o Adm paga o entregador.",6000);
           openDeliverySheet(id);break}
         var proof=getStagedProof("proof-file");
         if(!proof){toast("Anexe o comprovante do Pix para fechar o pagamento.",5600);break}
@@ -26343,56 +26810,38 @@ async function doActionInner(action,el){
         else{patchMp.paid=true;patchMp.paidAt=now()}
         await dbUpdate("deliveries",id,patchMp);
         clearStagedProof("proof-file");
-        if(dmp&&dmp.courierId)await settleWithdrawals(m.id,dmp.courierId,[id]);
         openDeliverySheet(id);toast("Pagamento registrado com comprovante. ✅");break}
       case "pay-courier-all": {
-        var cid=el.getAttribute("data-courier");
-        var settledMap=settledByDelivery(m.id);
-        var pend=myDeliveries().filter(function(d){
-          return d.courierId===cid&&(d.status==="entregue"||d.status==="devolvida")&&!d.paid&&!d.directPaidAt&&promoCentsOf(d)===0&&!settledMap[d.id]});
-        if(!pend.length){toast("Nada para pagar direto: o que falta já está no acerto com a plataforma.",5600);render();break}
-        var proof2=getStagedProof("proof-"+cid);
-        if(!proof2){toast("Anexe o comprovante do Pix para fechar o pagamento.",5600);break}
-        for(var i=0;i<pend.length;i++){
-          var patchPa={paidVia:"direto",proofData:proof2.data,proofName:proof2.name};
-          if(platformBonusCentsOf(pend[i])>0)patchPa.directPaidAt=now();
-          else{patchPa.paid=true;patchPa.paidAt=now()}
-          await dbUpdate("deliveries",pend[i].id,patchPa);
-        }
-        var ws=S.withdrawals.filter(function(w){
-          return w.storeId===m.id&&w.courierId===cid&&w.status==="pendente"});
-        for(var j=0;j<ws.length;j++)
-          await dbUpdate("withdrawals",ws[j].id,{status:"pago",paidAt:now()});
-        clearStagedProof("proof-"+cid);
-        render();toast("Pagamento direto registrado com comprovante: "+pend.length+" entrega(s). Essa taxa saiu do acerto. ✅",5600);break}
+        /* 1.8.78: removido. Loja nao paga entregador direto,
+           nem de uma vez nem pela excecao antiga. */
+        closeAllSheets();render();
+        toast("A loja não paga o entregador direto: repasse ao Adm no Acerto e o Adm paga os entregadores.",6500);
+        break}
       case "withdraw": {
-        var unpaidByStore={};
+        /* entregador pede repasse AO ADM, nunca a loja.
+           Um pedido so, com o total das partes dele nas
+           entregas via loja (inclui parte de socorro). */
+        var totalW=0,lojasW={};
         myDeliveries().filter(function(d){
-          return (d.status==="entregue"||d.status==="devolvida")&&!d.paid&&d.storeId&&courierFeeViaStore(d)})
+          return (d.status==="entregue"||d.status==="devolvida")&&
+            d.storeId&&courierFeeViaStore(d)&&!rescueSharePaidFor(d,m.id)})
           .forEach(function(d){
-            /* 1.8.22: taxa ja paga direto pela loja ou recebida em
-               especie nao entra de novo; falta so a parte da
-               plataforma (cupom/bonus), como nas Financas. */
-            var totalD=deliveryTotalCents(d);
-            var falta=(d.directPaidAt||d.cashFeeReceivedAt)
-              ?platformPaidCentsOf(d):totalD;
-            if(falta>0)
-              unpaidByStore[d.storeId]=(unpaidByStore[d.storeId]||0)+falta;});
-        var storeIds=Object.keys(unpaidByStore);
-        if(!storeIds.length){toast("Nada a receber via plataforma no momento. Encomenda avulsa e entrega paga pelo cliente vêm direto no seu Pix.",5600);break}
-        var created=0,already=0;
-        for(var k=0;k<storeIds.length;k++){
-          var pendingW=S.withdrawals.some(function(w){
-            return w.courierId===m.id&&w.storeId===storeIds[k]&&w.status==="pendente"});
-          if(pendingW){already++;continue} /* sem saque duplicado da mesma loja */
-          await dbAdd("withdrawals",{courierId:m.id,courierName:m.name,storeId:storeIds[k],
-            amountCents:unpaidByStore[storeIds[k]],status:"pendente",dueAt:now()+24*3600000});
-          created++;
-        }
+            var share=rescueShareCentsFor(d,m.id);
+            if(share<=0)return;
+            var platShare=deliveryTotalCents(d)>0
+              ?Math.round(platformPaidCentsOf(d)*share/deliveryTotalCents(d)):0;
+            var falta=(d.directPaidAt||d.cashFeeReceivedAt)?platShare:share;
+            if(falta>0){totalW+=falta;lojasW[d.storeId]=true}});
+        if(totalW<=0){toast("Nada a receber do Adm no momento. Encomenda avulsa e entrega paga pelo cliente vêm direto no seu Pix.",5600);break}
+        var jaPediu=S.withdrawals.some(function(w){
+          return w.courierId===m.id&&w.status==="pendente"});
+        if(jaPediu){toast("Você já tem repasse pedido ao Adm aguardando — sem duplicar.",5600);render();break}
+        await dbAdd("withdrawals",{courierId:m.id,courierName:m.name,
+          requestedTo:"admin",storeId:"admin",
+          storeIds:Object.keys(lojasW),
+          amountCents:totalW,status:"pendente",dueAt:now()+24*3600000});
         render();
-        toast(created?"Pagamento solicitado! A plataforma paga você depois que a loja repassar o acerto."+
-                (already?" (Já havia solicitação pendente de outra loja.)":"")
-              :"Você já tem pagamento solicitado aguardando o acerto — sem duplicar.",5600);
+        toast("Repasse pedido ao Adm! Ele paga você depois que a loja repassar a ele no Acerto.",6000);
         break}
       case "store-invoice": openStoreInvoice();break;
       case "acerto-send": {
@@ -26575,8 +27024,15 @@ async function doActionInner(action,el){
         var cidP=el.getAttribute("data-courier");
         var courierP=profileById(cidP);
         var pendP=courierPayableDeliveries().filter(function(d){
+          /* 1.8.78: mesma lista da tela "Entregadores a pagar"
+             (courierPayoutGroups): quem pediu E o ajudante.
+             Antes o ajudante aparecia com valor e ao marcar
+             pago vinha "nada liberado" quando a corrida nao
+             estava mais no nome dele. */
+          var rP0=rescueOf(d);
           return !rescueSharePaidFor(d,cidP)&&
-            (d.courierId===cidP||(rescueOf(d)&&rescueOf(d).fromCourierId===cidP))});
+            (d.courierId===cidP||(rP0&&(rP0.fromCourierId===cidP||
+              rP0.helperId===cidP)))});
         if(!pendP.length){toast("Nada liberado para pagar a este entregador agora.");render();break}
         var grossP=pendP.reduce(function(sum,d){
           return sum+courierPayableCentsFor(d,cidP)},0);
@@ -26630,17 +27086,16 @@ async function doActionInner(action,el){
               {paid:true,paidAt:paidAtP,paidVia:"plataforma",payoutId:payoutId});
           }
         }
-        /* baixa solicitações de pagamento das lojas envolvidas */
-        var storeIdsP={};
-        pendP.forEach(function(d){if(d.storeId)storeIdsP[d.storeId]=true});
-        for(var sidP in storeIdsP){
-          var stillOwed=S.deliveries.some(function(d){
-            return d.courierId===cidP&&d.storeId===sidP&&!d.paid&&
-              pendP.indexOf(d)<0&&courierFeeViaStore(d)&&
-              (d.status==="entregue"||d.status==="devolvida")});
-          if(stillOwed)continue;
+        /* baixa o pedido de repasse feito ao Adm (e pedidos
+           antigos por loja) quando nao sobra liberado dele */
+        var sobraLiberado=S.deliveries.some(function(d){
+          return pendP.indexOf(d)<0&&courierFeeViaStore(d)&&
+            (d.status==="entregue"||d.status==="devolvida")&&
+            rescueShareCentsFor(d,cidP)>0&&!rescueSharePaidFor(d,cidP)&&
+            courierStageOf(d)==="liberado"});
+        if(!sobraLiberado){
           var wsP=S.withdrawals.filter(function(w){
-            return w.storeId===sidP&&w.courierId===cidP&&w.status==="pendente"});
+            return w.courierId===cidP&&w.status==="pendente"});
           for(var jP=0;jP<wsP.length;jP++)
             await dbUpdate("withdrawals",wsP[jP].id,{status:"pago",paidAt:paidAtP});
         }
@@ -27592,7 +28047,41 @@ function startHomeCarousel(){
       d.classList.toggle("on",i===S._homeSlide)});
   },3600);
 }
+/* 1.8.81 pedido do dono: olho ao lado de TODA senha (Adm, loja,
+   entregador, cliente, cadastro e troca) para mostrar/ocultar.
+   Toque grande (48px), type=button (nunca envia o formulario) e
+   sem mexer em autocomplete/valor: autofill continua igual. */
+function vvBindPasswordEyes(root){
+  try{
+    (root||document).querySelectorAll(
+      'input[type="password"]:not([data-vv-eye])').forEach(function(inp){
+      inp.setAttribute("data-vv-eye","1");
+      var wrap=document.createElement("span");wrap.className="pw-wrap";
+      inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+      var btn=document.createElement("button");
+      btn.type="button";btn.className="pw-eye";
+      btn.setAttribute("aria-pressed","false");
+      btn.setAttribute("aria-label","Mostrar a senha");
+      btn.setAttribute("tabindex","-1");
+      btn.innerHTML=appIcon("olho");
+      btn.addEventListener("click",function(ev){
+        ev.preventDefault();ev.stopPropagation();
+        var show=inp.type==="password";
+        var pos=null;
+        try{pos=inp.selectionStart}catch(e){}
+        inp.type=show?"text":"password";
+        btn.setAttribute("aria-pressed",show?"true":"false");
+        btn.setAttribute("aria-label",show?"Ocultar a senha":"Mostrar a senha");
+        btn.innerHTML=appIcon(show?"olho-fechado":"olho");
+        try{inp.focus({preventScroll:true});
+          if(pos!=null)inp.setSelectionRange(pos,pos)}catch(e){}
+      });
+      wrap.appendChild(btn);
+    });
+  }catch(e){}
+}
 function afterRender(){
+  vvBindPasswordEyes(document);
   maybeShowPendingAppUpdate();
   bindSlides(document);
   bindHomeGestures();
@@ -28192,15 +28681,20 @@ document.addEventListener("submit",async function(e){
       var p1=fieldVal("ap-new"),p2=fieldVal("ap-new2");
       if(p1.length<6){toast("Senha muito curta (mínimo 6 caracteres).");return}
       if(p1!==p2){toast("As senhas não conferem.");return}
-      var user=auth&&auth.currentUser;
-      if(!user||S.authRole!=="admin"||!S.admin){
+      if(!S.admin||!S.adminAuthed){
         toast("Entre de novo como administrador para trocar a senha.");return}
-      await user.updatePassword(await authPasswordFor("admin",S.admin.cpf,p1));
-      await dbSet("admin","main",{cpf:S.admin.cpf,authUid:user.uid,
-        authEmail:S.admin.authEmail||user.email,
-        passwordHash:firebase.firestore.FieldValue.delete()});
-      delete S.admin.passwordHash;
-      closeSheet();render();toast("Senha trocada. 🔐");
+      {
+        var user=auth&&auth.currentUser;
+        if(!user||S.authRole!=="admin"){
+          toast("Entre de novo como administrador para trocar a senha.");return}
+        try{
+          var cred=authCred(authEmailFor("admin",S.admin.cpf),
+            await authPasswordFor("admin",S.admin.cpf,fieldVal("ap-current")));
+          await user.reauthenticateWithCredential(cred);
+        }catch(e){toast("A senha atual não confere.");return}
+        await user.updatePassword(await authPasswordFor("admin",S.admin.cpf,p1));
+      }
+      closeSheet();render();toast("Senha do Adm trocada. 🔐");
     }
   }catch(err){toast(friendlyError(err,"concluir isso"),5600)}
   finally{if(busyForm)endBusy("form:"+form.id,submitBtn)}
