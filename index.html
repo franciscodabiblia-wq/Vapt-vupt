@@ -3082,11 +3082,18 @@ function vvOverlaySync(){
   if(key===vvOverlayShownKey)return;
   vvOverlayShownKey=key;
   try{
-    if(key&&pl.show){
-      var pr=pl.show(info);
-      if(pr&&pr.catch)pr.catch(function(){});
-    }else if(pl.hide){
-      var ph=pl.hide();if(ph&&ph.catch)ph.catch(function(){});
+    if(key){
+      /* som/vibracao insistentes nativos nos 60s da vez, mesmo
+         sem permissao de sobreposicao e com a tela desligada */
+      if(pl.startRing){var ps=pl.startRing();
+        if(ps&&ps.catch)ps.catch(function(){})}
+      if(pl.show){var pr=pl.show(info);
+        if(pr&&pr.catch)pr.catch(function(){})}
+    }else{
+      if(pl.stopRing){var pt=pl.stopRing();
+        if(pt&&pt.catch)pt.catch(function(){})}
+      if(pl.hide){var ph=pl.hide();
+        if(ph&&ph.catch)ph.catch(function(){})}
     }
   }catch(e){}
 }
@@ -3146,9 +3153,12 @@ function overlayCardHtml(){
     'do Vapt-vupt e chega notificação, como hoje.</p>'+
     '<button class="btn red btn-block" data-action="overlay-settings">'+
     'Permitir chamada por cima de outros apps</button>'+
-    '<p class="small">Abre a tela do Android: ligue '+
-    '<strong>Permitir exibição sobre outros apps</strong> para o '+
-    'Vapt-vupt e volte.</p></div>';
+    '<p class="small"><strong>Passo a passo:</strong> 1) toque no '+
+    'botão acima; 2) ligue a chave <strong>Permitir exibição '+
+    'sobre outros apps</strong>; 3) volte para o Vapt-vupt. '+
+    'Pronto — a chamada passa a cobrir qualquer tela, mesmo com '+
+    'o celular no bolso ou a tela bloqueada, tocando e vibrando '+
+    'até você aceitar ou recusar.</p></div>';
 }
 function openOverlayPromptSheet(){
   openSheet("<h2>🛵 Não perca nenhuma chamada</h2>"+
@@ -3159,6 +3169,11 @@ function openOverlayPromptSheet(){
     'a chamada aparece em <strong>tela cheia por cima de '+
     'qualquer app</strong>, com Aceitar e Recusar ao toque. Ela '+
     'só aparece quando toca uma corrida para você.</p>'+
+    '<p><strong>Passo a passo:</strong> 1) toque em Permitir '+
+    'agora; 2) ligue a chave <strong>Permitir exibição sobre '+
+    'outros apps</strong>; 3) volte para cá. A chamada passa a '+
+    'cobrir qualquer tela — outro app, tela bloqueada ou celular '+
+    'no bolso — tocando e vibrando até você aceitar ou recusar.</p>'+
     '<button class="btn red btn-block big" data-action="overlay-settings">'+
     'Permitir agora</button>'+
     '<button class="btn ghost btn-block big mt" data-action="close-sheet">'+

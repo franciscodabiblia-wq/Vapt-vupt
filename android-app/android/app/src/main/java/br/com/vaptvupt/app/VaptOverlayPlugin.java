@@ -6,7 +6,13 @@ import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
 import android.net.Uri;
+import android.os.PowerManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -44,6 +50,8 @@ public class VaptOverlayPlugin extends Plugin {
     private static String pendingKind = null;
     private static String pendingId = null;
     private static long pendingAt = 0;
+    private static Ringtone ringtone = null;
+    private static PowerManager.WakeLock wakeLock = null;
 
     private boolean canDraw() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
@@ -91,6 +99,7 @@ public class VaptOverlayPlugin extends Plugin {
         new Handler(Looper.getMainLooper()).post(() -> {
             try {
                 showWindow(title, body, value, kind, id, acceptLabel);
+                startRinging();
                 JSObject ret = new JSObject();
                 ret.put("shown", true);
                 call.resolve(ret);
@@ -105,7 +114,10 @@ public class VaptOverlayPlugin extends Plugin {
 
     @PluginMethod
     public void hide(PluginCall call) {
-        new Handler(Looper.getMainLooper()).post(() -> hideWindow());
+        new Handler(Looper.getMainLooper()).post(() -> {
+            hideWindow();
+            stopRinging();
+        });
         call.resolve();
     }
 
@@ -123,6 +135,100 @@ public class VaptOverlayPlugin extends Plugin {
         pendingKind = null;
         pendingId = null;
         call.resolve(ret);
+    }
+
+    /**
+     * Toque insistente nativo (bolso/tela desligada/outro app):
+     * som de alarme em laco + vibracao repetindo enquanto a
+     * chamada estiver na vez (60s). Nao depende do navegador,
+     * que o Android pode pausar em segundo plano.
+     */
+    @PluginMethod
+    public void startRing(PluginCall call) {
+        new Handler(Looper.getMainLooper()).post(() -> startRinging());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopRing(PluginCall call) {
+        new Handler(Looper.getMainLooper()).post(() -> stopRinging());
+        call.resolve();
+    }
+
+    private void startRinging() {
+        try {
+            acquireWake();
+            if (ringtone == null) {
+                Uri uri = RingtoneManager.getDefaultUri(
+                        RingtoneManager.TYPE_ALARM);
+                if (uri == null) uri = RingtoneManager.getDefaultUri(
+                        RingtoneManager.TYPE_NOTIFICATION);
+                if (uri != null) {
+                    ringtone = RingtoneManager.getRingtone(getContext(), uri);
+                    if (ringtone != null) {
+                        ringtone.setAudioAttributes(
+                                new AudioAttributes.Builder()
+                                        .setUsage(AudioAttributes.USAGE_ALARM)
+                                        .setContentType(
+                                                AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                        .build());
+                        if (Build.VERSION.SDK_INT
+                                >= Build.VERSION_CODES.P) {
+                            ringtone.setLooping(true);
+                        }
+                    }
+                }
+            }
+            if (ringtone != null && !ringtone.isPlaying()) ringtone.play();
+        } catch (Exception ignored) {}
+        try {
+            Vibrator vib = (Vibrator) getContext().getSystemService(
+                    Context.VIBRATOR_SERVICE);
+            if (vib != null && vib.hasVibrator()) {
+                long[] pattern = {0, 500, 250, 500, 250, 800, 600};
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vib.vibrate(VibrationEffect.createWaveform(pattern, 0));
+                } else {
+                    vib.vibrate(pattern, 0);
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private void stopRinging() {
+        try {
+            if (ringtone != null && ringtone.isPlaying()) ringtone.stop();
+        } catch (Exception ignored) {}
+        try {
+            Vibrator vib = (Vibrator) getContext().getSystemService(
+                    Context.VIBRATOR_SERVICE);
+            if (vib != null) vib.cancel();
+        } catch (Exception ignored) {}
+        releaseWake();
+    }
+
+    /** Acorda a tela para a chamada aparecer mesmo no bolso. */
+    private void acquireWake() {
+        try {
+            if (wakeLock != null && wakeLock.isHeld()) return;
+            PowerManager pm = (PowerManager) getContext()
+                    .getSystemService(Context.POWER_SERVICE);
+            if (pm == null) return;
+            wakeLock = pm.newWakeLock(
+                    PowerManager.SCREEN_BRIGHT_WAKE_LOCK
+                            | PowerManager.ACQUIRE_CAUSES_WAKEUP
+                            | PowerManager.ON_AFTER_RELEASE,
+                    "vaptvupt:chamada");
+            wakeLock.setReferenceCounted(false);
+            wakeLock.acquire(70000); // cobre os 60s da vez
+        } catch (Exception ignored) {}
+    }
+
+    private void releaseWake() {
+        try {
+            if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        } catch (Exception ignored) {}
+        wakeLock = null;
     }
 
     private int dp(float v) {
@@ -248,6 +354,7 @@ public class VaptOverlayPlugin extends Plugin {
 
     private void onAction(String action, String kind, String id) {
         hideWindow();
+        stopRinging();
         pendingAction = action;
         pendingKind = kind;
         pendingId = id;
