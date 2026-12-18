@@ -936,6 +936,8 @@ html[data-theme="dark"] .store-state-strip.incompleta,html[data-theme="dark"] .s
 .store-bell .app-ic{width:24px;height:24px}
 .store-bell .bell-dot{position:absolute;top:9px;right:11px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card,#fff)}
 .quick-row.dois.compacta{margin-bottom:10px}
+.quick-row.compacta{grid-template-columns:1fr;margin-bottom:10px}
+.quick-row.compacta .quick-tile{padding:7px 8px;gap:2px;font-size:14px;min-height:52px}
 .quick-row.dois.compacta .quick-tile{padding:7px 8px;gap:2px;font-size:14px;min-height:56px}
 .quick-row.dois.compacta .q-ic{width:30px;height:30px}
 .quick-row.dois.compacta .q-ic .app-ic{width:18px;height:18px}
@@ -2875,6 +2877,22 @@ html[data-theme="dark"] .live-map-upd{background:rgba(28,23,18,.92);color:#EDE6D
 .live-pin-col.acima{flex-direction:column-reverse}
 .live-pin-col.acima .live-name{margin-top:0;margin-bottom:2px}
 .live-pin-col.cliente .live-name{transform:translate(32px,11px)}
+/* 1.8.133: mapa da loja igual ao do cliente; motinha azul vindo
+   para a loja, verde indo para o cliente (so pedidos dela) */
+.store-map-legend{position:absolute;left:9px;bottom:9px;z-index:500;
+  display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.store-map-legend span{background:rgba(28,23,18,.9);color:#fff;
+  border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:850;
+  display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.store-map-legend i{width:11px;height:11px;border-radius:50%;
+  border:2px solid #fff;display:inline-block}
+.store-map-legend i.azul{background:#0B5FFF}
+.store-map-legend i.verde{background:#0E9F4E}
+.store-moto-wrap{display:flex;flex-direction:column;align-items:center;width:104px}
+.store-moto-wrap .live-name{margin-top:2px}
+.store-moto-wrap.azul .live-moto{border-color:#0B5FFF;background:#DCE9FF;color:#073B8F}
+.store-moto-wrap.verde .live-moto{border-color:#0E9F4E;background:#D9F2E3;color:#075C33}
 main.adm-main.adm-map-main{padding:8px 10px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .admin-map-wrap{position:relative;border-radius:18px;overflow:hidden;
   border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(28,23,18,.12);background:#E7EEE8}
@@ -3478,7 +3496,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.132";
+var APP_VERSION="1.8.133";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -8298,6 +8316,7 @@ function vvMapsLibReady(){
   window.__vvMapWarn=false;
   if(typeof navShowStatus==="function")navShowStatus("","");
   try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+  try{if(S.screen==="app"&&S.tab==="inicio")initStoreHomeMap()}catch(e){}
   try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
   try{if(S.screen==="cliente"&&
     (S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
@@ -8541,6 +8560,7 @@ function render(force){
        entregador nao muda o HTML, entao sem chamar aqui a motinha
        do cliente e o pino do Adm ficavam parados ate tocar. */
     try{if(typeof initCourierMap==="function")initCourierMap()}catch(e){}
+    try{if(S.screen==="app"&&S.tab==="inicio")initStoreHomeMap()}catch(e){}
     try{if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap()}catch(e){}
     try{if(S.screen==="cliente"&&
       (S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
@@ -10927,7 +10947,12 @@ function viewApp(){
   h+=admHelpOwnerHtml(m);
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(m.role==="store"&&S.tab!=="inicio")h+=storeRefundBannerHtml();
+  if(m.role==="store"&&S.tab==="inicio"&&S.storeSub==="cardapio"){
+    /* estado salvo antigo: cardapio virou aba do menu (1.8.133) */
+    S.tab="cardapio";S.storeSub="chamar";
+  }
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
+  else if(S.tab==="cardapio"&&m.role==="store")h+=viewCardapio();
   else if(S.tab==="pedidos")h+=viewPedidos();
   else if(S.tab==="financas")h+=m.role==="store"?viewStoreFinance():viewCourierFinance();
   else if(S.tab==="suporte")h+=viewSuporte();
@@ -10935,9 +10960,14 @@ function viewApp(){
   h+="</main>";
   /* mesmo menu inferior do cliente: pilula escura, centro amarelo
      elevado = acao principal do perfil. Suporte mora dentro de Conta. */
-  var tabs=[["inicio","inicio","Início"],
-            ["pedidos","pedidos",m.role==="store"?"Entregas":"Pedidos"],
-            ["financas","financas","Finanças"],["perfil","perfil","Conta"]];
+  /* 1.8.133 (dono): Cardapio saiu da home da loja e mora no menu,
+     entre Inicio e Entregas */
+  var tabs=m.role==="store"
+    ?[["inicio","inicio","Início"],["cardapio","cardapio","Cardápio"],
+      ["pedidos","pedidos","Entregas"],
+      ["financas","financas","Finanças"],["perfil","perfil","Conta"]]
+    :[["inicio","inicio","Início"],["pedidos","pedidos","Pedidos"],
+      ["financas","financas","Finanças"],["perfil","perfil","Conta"]];
   function tabBtn(t){
     var b=tabBadge(t[0]);
     var on=S.tab===t[0]||(t[0]==="perfil"&&S.tab==="suporte");
@@ -10962,8 +10992,9 @@ function viewApp(){
       appIcon("moto")+(disp?'<span class="tab-dot"></span>':"")+'</span>'+
       '<span>'+(disp?"Disponível":"Pausado")+"</span></button>";
   }
-  h+='<nav class="tabs" aria-label="Navegação">'+tabBtn(tabs[0])+tabBtn(tabs[1])+
-     centerHtml+tabBtn(tabs[2])+tabBtn(tabs[3])+"</nav>";
+  h+='<nav class="tabs" aria-label="Navegação">'+
+     tabs.slice(0,m.role==="store"?3:2).map(tabBtn).join("")+centerHtml+
+     tabs.slice(m.role==="store"?3:2).map(tabBtn).join("")+"</nav>";
   return h;
 }
 function updateBadges(){ /* atualiza contadores sem redesenhar (não atrapalha quem digita) */
@@ -12029,7 +12060,7 @@ function viewStoreHome(){
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   var semPreco=storeProducts(m.id).filter(function(p){return !(p.priceCents>0)});
   if(semPreco.length)
-    h+='<button type="button" class="store-card new-order" data-action="store-sub" data-sub="cardapio">'+
+    h+='<button type="button" class="store-card new-order" data-action="tab" data-tab="cardapio">'+
        '<span class="sc-ic">⚠️</span><span class="grow"><strong>'+semPreco.length+
        ' item(ns) sem preço — pausado(s) para o cliente</strong><br>'+
        '<span class="small">Item sem preço não aparece para pedir. Toque para informar o preço no cardápio.</span></span>'+
@@ -12045,13 +12076,15 @@ function viewStoreHome(){
        esc(stHome.strip)+"</div>";
   h+='<div class="store-home-row">'+storeGainPillHtml(m)+pushBellHtml()+"</div>";
   h+=storeRefundBannerHtml();
-  /* 1.8.18: chamar mora no botao central Chamar do menu */
-  h+='<div class="quick-row dois compacta">'+
+  /* 1.8.133: mapa da loja igual ao do cliente, acompanhando os
+     entregadores so dos pedidos dela */
+  h+=storeMapHtml(m);
+  /* 1.8.18: chamar mora no botao central Chamar do menu.
+     1.8.133: Cardapio saiu daqui (foi para o menu inferior). */
+  h+='<div class="quick-row compacta">'+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
        '<span class="q-ic">'+appIcon("pedidos")+"</span>Pedidos dos clientes"+
        (pend?'<span class="nb">'+pend+"</span>":"")+"</button>"+
-     '<button type="button" class="quick-tile" data-action="store-sub" data-sub="cardapio">'+
-       '<span class="q-ic">'+appIcon("cardapio")+"</span>Cardápio</button>"+
      "</div>";
   if(pend){
     var pendPay=myStoreOrders().filter(orderAwaitingPayment).length;
@@ -19088,12 +19121,168 @@ function safeRemoveLeaflet(map){
   try{map.remove()}catch(e){}
 }
 function destroyCustMaps(){
+  if(typeof destroyStoreMap==="function")destroyStoreMap();
   if(custHomeMap){safeRemoveLeaflet(custHomeMap);custHomeMap=null;custHomeMapKey=""}
   if(typeof custLive!=="undefined"&&custLive.map){
     if(custLive.anim)cancelAnimationFrame(custLive.anim);
     safeRemoveLeaflet(custLive.map);
     custLive={map:null,marker:null,key:"",display:null,anim:null,line:null};
   }
+}
+
+/* ===== 1.8.133: mapa da loja, igual ao do cliente =====
+   Acompanha os entregadores SO dos pedidos desta loja (escopo do
+   banco ja entrega so as entregas dela; aqui filtra de novo):
+   azul = vindo para a loja (aceita/devolucao), verde = indo para
+   o cliente (coletada). Nenhum outro entregador/cliente aparece. */
+var storeMapState={map:null,key:"",markers:{},view:null};
+function storeMapDeliveries(m){
+  if(!m||m.role!=="store")return [];
+  return S.deliveries.filter(function(d){
+    return d.storeId===m.id&&d.courierId&&
+      ["aceita","coletada","devolucao"].indexOf(d.status)>=0;
+  }).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});
+}
+function storeMapCourierPoint(d){
+  var pt=deliveryCourierPoint(d);
+  if(pt)return pt;
+  var c=profileById(d.courierId);
+  return c?livePoint(c.lat,c.lng):null;
+}
+function storeMapHtml(m){
+  var list=storeMapDeliveries(m);
+  var vindo=list.filter(function(d){return d.status!=="coletada"}).length;
+  var indo=list.length-vindo;
+  var chip=list.length
+    ?"🛵 "+(vindo?"🔵 "+vindo+" vindo":"")+
+      (vindo&&indo?" \u2022 ":"")+(indo?"🟢 "+indo+" indo":"")
+    :"🗺\uFE0F Nenhum entregador em corrida agora";
+  /* 1.8.133: mesmo tamanho do mapa do cliente e mesma opcao de
+     recolher; recolhido vale so nesta visita. A loja ve SO as
+     informacoes dela: a loja dela e os entregadores dos pedidos
+     dela, nenhuma outra loja. */
+  if(window.__vvStoreMapOpen===false){
+    return '<button type="button" class="ch-map-closed" data-action="store-map-toggle" '+
+      'aria-label="Abrir o mapa das minhas entregas">'+appIcon("mapa")+
+      '<span><span class="mc-t">Mapa das minhas entregas</span>'+
+      '<span class="mc-s">'+esc(chip)+'</span></span>'+
+      '<span class="mc-open">Abrir mapa \u2304</span></button>';
+  }
+  return '<div class="ch-map-wrap store-map-wrap" '+
+    'aria-label="Mapa dos entregadores dos seus pedidos">'+
+    '<div id="store-home-map" class="ch-map"></div>'+
+    '<span class="ch-map-chip">'+esc(chip)+"</span>"+
+    '<button type="button" class="ch-map-toggle" data-action="store-map-toggle" '+
+    'aria-label="Recolher o mapa">'+appIcon("mapa")+"Recolher \u2303</button>"+
+    '<div class="store-map-legend" aria-hidden="true">'+
+    '<span><i class="azul"></i>Vindo pra loja</span>'+
+    '<span><i class="verde"></i>Indo pro cliente</span></div></div>';
+}
+function destroyStoreMap(){
+  if(storeMapState.map){safeRemoveLeaflet(storeMapState.map)}
+  storeMapState={map:null,key:"",markers:{},view:storeMapState.view};
+}
+function initStoreHomeMap(){
+  var el=document.getElementById("store-home-map");
+  var m=me();
+  if(!el||!m||m.role!=="store"){destroyStoreMap();return}
+  ensureStoreFixedPoints([m]).catch(function(){});
+  if(typeof L==="undefined"){
+    vvMapWarn(el,"Carregando o mapa… se demorar, confira a internet.");
+    loadLeafletLib().catch(function(){
+      vvMapWarn(el,"O mapa não carregou agora. As entregas continuam "+
+        "na aba Entregas; tente de novo daqui a pouco.")});
+    ensureLeafletRetry();
+    return;
+  }
+  var storePt=storeFixedPoint(m);
+  var list=storeMapDeliveries(m);
+  var items=list.map(function(d){
+    var verde=d.status==="coletada";
+    return {d:d,verde:verde,cor:verde?"#0E9F4E":"#0B5FFF",
+      pt:storeMapCourierPoint(d),
+      dest:verde?(livePoint(d.lat,d.lng)||storePt):storePt};
+  });
+  var key=m.id+"|"+storePt.lat.toFixed(6)+","+storePt.lng.toFixed(6)+"|"+
+    items.map(function(x){
+      return x.d.id+":"+x.d.status+":"+
+        (x.dest?x.dest.lat.toFixed(5)+","+x.dest.lng.toFixed(5):"-")
+    }).join("|");
+  /* mesma estrutura: motinha anda sem redesenhar o mapa */
+  if(storeMapState.map&&storeMapState.key===key&&el._vvStoreMap){
+    items.forEach(function(x){
+      var rec=storeMapState.markers[x.d.id];
+      if(!rec||!x.pt)return;
+      try{
+        rec.marker.setLatLng([x.pt.lat,x.pt.lng]);
+        if(rec.line&&x.dest)
+          rec.line.setLatLngs([[x.pt.lat,x.pt.lng],[x.dest.lat,x.dest.lng]]);
+      }catch(e){}
+    });
+    return;
+  }
+  destroyStoreMap();
+  storeMapState.key=key;el._vvStoreMap=true;
+  var map=L.map(el,{zoomControl:false,attributionControl:true,
+    scrollWheelZoom:false});
+  storeMapState.map=map;
+  vvMapWarn(el,"");
+  themedTileLayer(map);
+  map.on("moveend zoomend",function(){
+    if(storeMapState.map!==map||map._vvFraming)return;
+    var c=map.getCenter();
+    storeMapState.view={lat:c.lat,lng:c.lng,zoom:map.getZoom(),user:true};
+  });
+  var points=[[storePt.lat,storePt.lng]];
+  var prod=storeProducts(m.id,true).find(function(pr){return !!prodPhoto(pr)});
+  var inner=prod?'<img src="'+esc(prodPhoto(prod))+'" alt="">'
+    :esc(initials(m.name));
+  var storeMarker=L.marker([storePt.lat,storePt.lng],
+    {icon:storePinIcon(inner,storeOpen(m),m.name),
+     title:m.name,zIndexOffset:1000}).addTo(map);
+  markerA11y(storeMarker,m.name+" (sua loja)");
+  items.forEach(function(x){
+    var d=x.d;
+    if(x.verde&&x.dest&&(x.dest.lat!==storePt.lat||x.dest.lng!==storePt.lng)){
+      points.push([x.dest.lat,x.dest.lng]);
+      L.marker([x.dest.lat,x.dest.lng],{icon:L.divIcon({className:"",
+        html:'<div class="live-pin-col"><div class="live-home">'+
+          appIcon("inicio")+'</div><span class="live-name">'+
+          esc(String(d.customerName||"Cliente").split(" ")[0])+"</span></div>",
+        iconSize:[110,58],iconAnchor:[55,16]}),
+        interactive:false,zIndexOffset:700}).addTo(map);
+    }
+    if(!x.pt)return;
+    points.push([x.pt.lat,x.pt.lng]);
+    var line=x.dest?L.polyline(
+      [[x.pt.lat,x.pt.lng],[x.dest.lat,x.dest.lng]],
+      {color:x.cor,weight:4,opacity:.85}).addTo(map):null;
+    var nome=(d.courierName||"Entregador")+
+      (d.orderNumber?" • #"+d.orderNumber:"");
+    var marker=L.marker([x.pt.lat,x.pt.lng],{icon:L.divIcon({className:"",
+      html:'<div class="store-moto-wrap '+(x.verde?"verde":"azul")+'">'+
+        liveMotoHtml(d.courierPhotoData)+
+        '<span class="live-name">'+esc(nome)+"</span></div>",
+      iconSize:[104,62],iconAnchor:[52,18]}),
+      title:nome,zIndexOffset:900}).addTo(map);
+    markerA11y(marker,nome+(x.verde
+      ?" indo para o cliente":" vindo para a loja"));
+    storeMapState.markers[d.id]={marker:marker,line:line};
+  });
+  map.invalidateSize();
+  map._vvFraming=true;
+  if(storeMapState.view&&storeMapState.view.user){
+    map.setView([storeMapState.view.lat,storeMapState.view.lng],
+      storeMapState.view.zoom);
+  }else if(points.length>1){
+    map.fitBounds(L.latLngBounds(points).pad(0.18),{maxZoom:16});
+  }else map.setView([storePt.lat,storePt.lng],15);
+  setTimeout(function(){map._vvFraming=false},350);
+  setTimeout(function(){
+    if(storeMapState.map===map&&map._container&&
+       document.contains(map._container))
+      try{map.invalidateSize()}catch(e){}
+  },60);
 }
 function initCustHomeMap(){
   var el=document.getElementById("cust-home-map");
@@ -27492,15 +27681,17 @@ function startLocationWatch(){
     if(m&&m.role==="courier"&&S.authedId===S.meId&&m.available)
       dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
     /* acompanhamento ao vivo (1.5): a posicao vai SO para as
-       entregas coletadas deste entregador — o cliente daquela
-       entrega ve a motinha; ninguem mais ve. */
+       entregas ativas deste entregador — o cliente daquela
+       entrega ve a motinha depois da coleta e a loja dela ve
+       azul vindo/verde indo (1.8.133); ninguem mais ve. */
     var rescueBoardLoc=(m&&m.role==="courier"&&
       typeof rescueAcceptedBoard==="function")?rescueAcceptedBoard():null;
     if(rescueBoardLoc&&S.mode==="cloud"&&DB.fs)
       DB.fs.collection("rescueBoard").doc(rescueBoardLoc.deliveryId)
         .update({helperLat:p.lat,helperLng:p.lng,updatedAt:t}).catch(function(){});
     (m&&m.role==="courier"?courierActive():[]).forEach(function(dd){
-      if(dd.status==="coletada"&&dd.courierId===m.id){
+      if(["aceita","coletada","devolucao"].indexOf(dd.status)>=0&&
+         dd.courierId===m.id){
         var patch={courierLat:p.lat,courierLng:p.lng,courierLocAt:t};
         /* foto no piloto do cliente: carimba uma vez na entrega
            ativa (so quem ja ve a entrega le); some ao concluir */
@@ -33505,7 +33696,14 @@ async function doActionInner(action,el){
         var acceptPatch={status:"aceita",courierId:m.id,courierName:m.name,
           courierUid:S.authUid||null,courierPlate:m.plate||"",
           courierWhatsapp:m.whatsapp||"",courierPixKey:m.pixKey||"",
-          courierVehicle:m.vehicle||"moto",acceptedAt:now()};
+          courierVehicle:m.vehicle||"moto",acceptedAt:now(),
+          courierPhotoData:courierPhoto(m)};
+        /* 1.8.133: loja ja ve a motinha azul vindo desde o aceite */
+        if(courierLocalPos){
+          acceptPatch.courierLat=courierLocalPos.lat;
+          acceptPatch.courierLng=courierLocalPos.lng;
+          acceptPatch.courierLocAt=now();
+        }
         var acc;
         try{
           acc=await dbTransact("deliveries",id,
@@ -34881,6 +35079,10 @@ async function doActionInner(action,el){
       /* --- app do cliente --- */
       case "cust-open-search":
         S.custView="pesquisa";S._focusSearch=true;render();scrollMainTop();break;
+      case "store-map-toggle": {
+        window.__vvStoreMapOpen=window.__vvStoreMapOpen===false?true:false;
+        render();
+        break}
       case "cust-map-toggle": {
         window.__vvCustMapOpen=window.__vvCustMapOpen===false?true:false;
         try{localStorage.removeItem("vv_cust_map_open")}catch(e){}
@@ -35884,6 +36086,8 @@ function afterRender(){
     updateCustStoreFee();
   }else stopCustomerLocation();
   if(typeof initCourierMap==="function")initCourierMap();
+  if(S.screen==="app"&&S.tab==="inicio"&&typeof initStoreHomeMap==="function")
+    initStoreHomeMap();
   if(S.screen==="cliente"&&S.custView==="lojas")initCustHomeMap();
   if(S.screen==="cliente"&&(S.custView==="acompanhar"||S.custView==="encomenda-acompanhar"))
     initCustLiveMap();
@@ -36808,7 +37012,7 @@ function navApplySnapshot(snap){
   var msg="";
   if(!snap||typeof snap!=="object")snap={screen:"welcome"};
   S.entryRole=snap.entryRole||S.entryRole||null;
-  S.tab=["inicio","pedidos","financas","suporte","perfil"].indexOf(snap.tab)>=0?snap.tab:"inicio";
+  S.tab=["inicio","cardapio","pedidos","financas","suporte","perfil"].indexOf(snap.tab)>=0?snap.tab:"inicio";
   S.storeSub=["chamar","pedidosapp","loja","cardapio"].indexOf(snap.storeSub)>=0?snap.storeSub:"chamar";
   S.finSub=snap.finSub==="acerto"?"acerto":"resumo";
   S.finFilter=snap.finFilter||S.finFilter;
@@ -37605,7 +37809,7 @@ function bootEarlyScreen(){
   if(saved&&saved.screen&&saved.screen!=="welcome"&&
      (!route||saved.route===route)){
     S.entryRole=saved.entryRole||null;
-    if(["inicio","pedidos","financas","suporte","perfil"].indexOf(saved.tab)>=0)
+    if(["inicio","cardapio","pedidos","financas","suporte","perfil"].indexOf(saved.tab)>=0)
       S.tab=saved.tab;
     if(["chamar","pedidosapp","loja","cardapio"].indexOf(saved.storeSub)>=0)
       S.storeSub=saved.storeSub;
