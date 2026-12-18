@@ -635,7 +635,7 @@ body .cart-bar{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bott
 .step.done:after{background:var(--green)}
 .step.now{color:var(--red)}
 .step.now:before{background:var(--red);box-shadow:0 0 0 5px #FFE7E4}
-.proof-img{width:100%;border-radius:12px;border:1.5px solid var(--line);cursor:zoom-in}
+.proof-img{display:block;width:132px;max-width:44vw;height:132px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line);cursor:zoom-in}
 .proof-zoom{width:100%;border-radius:14px;border:1.5px solid var(--line)}
 /* pagamento primeiro: instrução numerada curta, valor grande, comprovante fácil */
 .pay-instructions{background:var(--soft);border-radius:14px;padding:13px 15px;margin:12px 0}
@@ -647,7 +647,7 @@ body .cart-bar{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bott
 .proof-status .err,.proof-status .warnbox{margin-bottom:0}
 .proof-preview .okbox{margin-bottom:10px}
 .proof-preview{margin-top:12px}
-.proof-preview img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;
+.proof-preview img{display:block;width:132px;max-width:44vw;height:132px;object-fit:cover;border-radius:12px;
   border:1.5px solid var(--line);background:#fff;cursor:zoom-in}
 .cash-choice{width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;
   padding:16px;margin-bottom:12px;min-height:84px;box-shadow:0 2px 10px rgba(28,23,18,.05)}
@@ -883,6 +883,54 @@ html[data-theme="dark"] .vvst-new{background:#3A2A10;color:#FFD88A}
 html[data-theme="dark"] .store-open-big.aberta{background:#12301F;color:#8FE3B4}
 html[data-theme="dark"] .store-open-big.fechada{background:#3D1712;color:#FFB4A3}
 .store-open-big .dot{flex:none;width:14px;height:14px;border-radius:50%}
+/* 1.8.124 pacote loja: sinal forte aberta/fechada, home compacta */
+.topbar.store-top{border-bottom:5px solid var(--line)}
+.topbar.store-top.state-aberta{border-bottom-color:#1B7A43;background:linear-gradient(180deg,rgba(27,122,67,.14),transparent)}
+.topbar.store-top.state-fechada{border-bottom-color:var(--red);background:linear-gradient(180deg,rgba(252,13,26,.13),transparent)}
+.topbar.store-top.state-incompleta,.topbar.store-top.state-conferindo{border-bottom-color:#E8A100;background:linear-gradient(180deg,rgba(232,161,0,.16),transparent)}
+.open-switch .os-dot{width:11px;height:11px;border-radius:50%;background:#B9AEA0;flex:none}
+.open-switch.state-aberta{color:#0E5C36;border-color:#1B7A43;background:#E6F5ED}
+.open-switch.state-aberta .os-dot{background:#1B7A43;box-shadow:0 0 0 4px rgba(27,122,67,.22)}
+.open-switch.state-fechada{color:#AB0001;border-color:var(--red);background:#FFE7E4}
+.open-switch.state-fechada .os-dot{background:var(--red)}
+.open-switch.state-incompleta,.open-switch.state-conferindo{color:#7A5200;border-color:#E8A100;background:#FFF3D6}
+.open-switch.state-incompleta .os-dot,.open-switch.state-conferindo .os-dot{background:#E8A100}
+html[data-theme="dark"] .open-switch.state-aberta{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .open-switch.state-fechada{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .open-switch.state-incompleta,html[data-theme="dark"] .open-switch.state-conferindo{background:#3A2B08;color:#FFD98A}
+.store-state-strip{display:flex;align-items:center;gap:8px;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:850;font-size:14.5px;border:1.5px solid}
+.store-state-strip.aberta{background:#E6F5ED;border-color:#1B7A43;color:#0E5C36}
+.store-state-strip.fechada{background:#FFE7E4;border-color:var(--red);color:#AB0001}
+.store-state-strip.incompleta,.store-state-strip.conferindo{background:#FFF3D6;border-color:#E8A100;color:#7A5200}
+html[data-theme="dark"] .store-state-strip.aberta{background:#12301F;color:#8FE3B4}
+html[data-theme="dark"] .store-state-strip.fechada{background:#3D1712;color:#FFB4A3}
+html[data-theme="dark"] .store-state-strip.incompleta,html[data-theme="dark"] .store-state-strip.conferindo{background:#3A2B08;color:#FFD98A}
+.store-home-row{display:flex;align-items:stretch;gap:9px;margin-bottom:10px}
+.store-gain-pill{flex:1;display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;background:var(--card,#fff);min-width:0}
+.store-gain-pill .e-l{display:block;font-size:11px;font-weight:850;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.store-gain-pill .e-v{font-size:19px;font-weight:950;color:var(--green);white-space:nowrap}
+.store-gain-pill.counting{border-color:var(--green)}
+.store-bell{position:relative;flex:none;width:52px;border-radius:999px;border:1.5px solid var(--line);background:var(--card,#fff);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.store-bell .app-ic{width:24px;height:24px}
+.store-bell .bell-dot{position:absolute;top:9px;right:11px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card,#fff)}
+.quick-row.dois.compacta{margin-bottom:10px}
+.quick-row.dois.compacta .quick-tile{padding:7px 8px;gap:2px;font-size:14px;min-height:56px}
+.quick-row.dois.compacta .q-ic{width:30px;height:30px}
+.quick-row.dois.compacta .q-ic .app-ic{width:18px;height:18px}
+.status-head{display:flex;align-items:center;gap:8px}
+.status-head h2{flex:1;margin:0}
+.status-help{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-weight:950;color:var(--muted)}
+.status-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.status-actions .btn{min-height:46px;padding:8px 6px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.acerto-method{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.acerto-method button{border:2px solid var(--line);background:var(--card,#fff);border-radius:14px;padding:10px 4px;font:inherit;font-weight:900;font-size:13.5px;min-height:58px;color:var(--ink)}
+.acerto-method button.on{border-color:var(--green);background:#E6F5ED;color:#0E5C36}
+html[data-theme="dark"] .acerto-method button.on{background:#12301F;color:#8FE3B4}
+.door-pay-card{border:2px solid #E8A100;background:#FFF8E6;border-radius:14px;padding:11px 13px;margin:8px 0;font-weight:800}
+.door-pay-card.ok{border-color:#1B7A43;background:#E6F5ED}
+html[data-theme="dark"] .door-pay-card{background:#3A2B08}
+html[data-theme="dark"] .door-pay-card.ok{background:#12301F}
+
 .store-open-big.aberta .dot{background:#1B7A43}
 .store-open-big.fechada .dot{background:var(--red,#FC0D1A)}
 .vv96-status-img{width:100%;max-height:340px;object-fit:cover;border-radius:18px;display:block;background:var(--soft)}
@@ -910,7 +958,7 @@ html[data-theme="dark"] .store-open-big.fechada{background:#3D1712;color:#FFB4A3
 .acerto-row .vals{text-align:right;flex:none;font-size:13.5px;line-height:1.5}
 .stage-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .stage-row:last-child{border-bottom:0}
-.proof-thumb{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.proof-thumb{display:block;width:132px;max-width:44vw;height:132px;object-fit:cover;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:zoom-in}
 /* ===== entregador: mapa em tela cheia, quase nada por cima =====
    Referência do dono (iFood/99 entregador): mapa domina, pílula de
    ganhos no topo, uma ação grande embaixo, poucos botões flutuantes.
@@ -3373,7 +3421,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.123";
+var APP_VERSION="1.8.124";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4531,19 +4579,42 @@ async function sha256(txt){try{var buf=await crypto.subtle.digest("SHA-256",new 
 /* coordenadas a partir de links de localização (WhatsApp, Google, Apple, geo:, texto) */
 function parseLocationLink(text){
   if(!text)return null;var t=String(text).trim();
-  var m=t.match(/(-?\d{1,3}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})/);
-  function ok(lat,lng){lat=parseFloat(lat);lng=parseFloat(lng);
-    if(isNaN(lat)||isNaN(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return null;return{lat:lat,lng:lng}}
+  try{t=decodeURIComponent(t)}catch(e){}
+  function ok(lat,lng){lat=parseFloat(String(lat).replace(",","."));
+    lng=parseFloat(String(lng).replace(",","."));
+    if(isNaN(lat)||isNaN(lng)||Math.abs(lat)>90||Math.abs(lng)>180||
+       (lat===0&&lng===0))return null;return{lat:lat,lng:lng}}
   var patterns=[
-    /@(-?\d+\.\d+),(-?\d+\.\d+)/,                       /* google maps @lat,lng */
-    /[?&](?:q|query|ll|center|destination|daddr)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i,
-    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,                   /* google data param */
-    /geo:(-?\d+\.\d+),(-?\d+\.\d+)/i,
-    /\/maps\/place\/(-?\d+\.\d+),(-?\d+\.\d+)/
+    /@(-?\d+[.,]\d+),(-?\d+[.,]\d+)/,
+    /[?&](?:q|query|ll|center|destination|daddr|cp|to)=(-?\d+[.,]\d+)(?:,|%2C)(-?\d+[.,]\d+)/i,
+    /!3d(-?\d+[.,]\d+)!4d(-?\d+[.,]\d+)/,
+    /geo:(-?\d+[.,]\d+),(-?\d+[.,]\d+)/i,
+    /\/maps\/place\/(-?\d+[.,]\d+),(-?\d+[.,]\d+)/,
+    /#map=\d+(?:\.\d+)?\/(-?\d+[.,]\d+)\/(-?\d+[.,]\d+)/,
+    /[?&]mlat=(-?\d+[.,]\d+)[^#]*[?&]mlon=(-?\d+[.,]\d+)/i,
+    /[?&]lat=(-?\d+[.,]\d+)[^#]*[?&](?:lng|lon|long)=(-?\d+[.,]\d+)/i
   ];
-  for(var i=0;i<patterns.length;i++){var p=t.match(patterns[i]);if(p){var r=ok(p[1],p[2]);if(r)return r}}
+  for(var i=0;i<patterns.length;i++){var pp=t.match(patterns[i]);
+    if(pp){var r=ok(pp[1],pp[2]);if(r)return r}}
+  /* coordenadas soltas: -5.565000, -47.465000 ou com virgula
+     decimal brasileira -5,565000 -47,465000 */
+  var m=t.match(/(-?\d{1,3}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})/);
   if(m)return ok(m[1],m[2]);
+  var m2=t.match(/(-?\d{1,2},\d{4,})\s+(-?\d{1,3},\d{4,})/);
+  if(m2)return ok(m2[1],m2[2]);
   return null;
+}
+function locationLinkHintHtml(text,quem){
+  var link=String(text||"").trim();
+  if(!link)return "";
+  if(parseLocationLink(link))
+    return "📍 Localização reconhecida: a distância usa esse ponto.";
+  if(isShortMapLink(link))
+    return "⚠️ Link curto, sem as coordenadas dentro dele. Peça a "+
+      "<strong>localização</strong> pelo WhatsApp (anexo → Localização) "+
+      "ou confira o endereço digitado — a distância será calculada pelo endereço.";
+  return "⚠️ Não achei coordenadas nesse link. Confira o endereço "+
+    "digitado ou marque no mapa.";
 }
 function isShortMapLink(text){return /(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/|bit\.ly|tinyurl)/i.test(String(text||""))}
 
@@ -4600,7 +4671,7 @@ var S={
   courierSheetOpen:false, adminNoticeEditId:null,
   authUid:null, authRole:null, authProfileId:null, authAnonymous:false,
   adminExists:null, loginProfile:null, securityCounts:null, scopeError:"",
-  deliveriesLoaded:false
+  deliveriesLoaded:false, scopeInitialReady:true
 };
 function me(){return S.profiles.find(function(p){return p.id===S.meId})||null}
 function profileById(id){
@@ -5634,7 +5705,7 @@ function courierFeeViaStore(d){
   /* taxa com a loja: pedido do app, loja paga, ou chamada manual
      Pix/ja pago (cliente ja pagou a loja: entra no acerto) */
   return !!d&&!isEncomenda(d)&&(d.source==="cliente"||d.payer==="loja"||
-    d.payMethod==="pix");
+    d.payMethod==="pix"||d.payMethod==="maquininha");
 }
 function acertoEligible(d,storeId){
   return !!d&&d.storeId===storeId&&!isEncomenda(d)&&
@@ -5718,6 +5789,33 @@ function acertoStatusChip(status){
     enviado:'<span class="chip amber">Repasse enviado, aguardando confirmação</span>',
     desconto:'<span class="chip amber">Coberto pelo desconto em espécie — registrar o acerto</span>',
     confirmado:'<span class="chip green">Confirmado ✓</span>'}[status]||esc(status);
+}
+/* 1.8.124: acerto simples. Loja paga em dinheiro, manda o
+   comprovante no WhatsApp (sem anexar) ou Pix com comprovante
+   opcional. Adm confirma mesmo sem registro da loja. */
+function acertoMethodLabel(method){
+  return {dinheiro:"💵 Dinheiro",whatsapp:"💬 Comprovante no WhatsApp",
+    pix:"Pix",desconto:"💵 Desconto em espécie"}[method]||"Pix";
+}
+function acertoWhatsText(store,period,totalCents){
+  return "Olá! Aqui é da loja "+(store?store.name:"")+
+    ". Repasse do Vapt-vupt ("+(period?period.label:"")+") de "+
+    fmtBRL(totalCents)+". Segue o comprovante 👇";
+}
+async function applyCashDeductionToStore(storeId,periodEnd,amount){
+  var left=amount||0;
+  if(left<=0)return;
+  var rows=S.deliveries.filter(function(d){
+    return d.storeId===storeId&&cashDeductionStorePending(d)>0&&
+      d.deliveredAt<periodEnd;
+  }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)});
+  for(var i=0;i<rows.length&&left>0;i++){
+    var apply=Math.min(left,cashDeductionStorePending(rows[i]));
+    await dbUpdate("deliveries",rows[i].id,
+      {cashDeductionStoreAppliedCents:
+        (rows[i].cashDeductionStoreAppliedCents||0)+apply});
+    left-=apply;
+  }
 }
 function settlementChip(x){
   if(x.status==="confirmado")return '<span class="chip green">Confirmado ✓</span>';
@@ -7328,7 +7426,7 @@ function restartScope(identity){
   DB.unsubs.forEach(function(u){try{u()}catch(e){}});
   DB.unsubs=[];
   clearScopeSources();
-  S.scopeError="";S.deliveriesLoaded=false;
+  S.scopeError="";S.deliveriesLoaded=false;S.scopeInitialReady=false;
   var defs=scopeDefinitions(identity);
   var pending=defs.length+1; /* + settings */
   var resolveInitial;
@@ -7408,7 +7506,9 @@ function restartScope(identity){
     errHandler({essential:true})(e);
   }));
   DB.scopePromise=initial.then(function(){
+    S.scopeInitialReady=true;
     refreshLegacyFallbacks(true);
+    render();
     return identity;
   });
   return DB.scopePromise;
@@ -8270,17 +8370,16 @@ function appIcon(n){
 /* topo compacto da loja: logo, nome da loja, aberto/fechado como
    interruptor pequeno, sol/lua e o sinal da nuvem só como pontinho */
 function storeTopbar(m){
-  var aberta=storeOpen(m);
-  var ligada=storeSwitchOn(m);
+  var st=storeStateInfo(m);
   var sub=greetingWord()+" • Loja"+(m.bairro?" • "+m.bairro:"");
-  return '<div class="topbar store-top"><img src="'+LOGO+'" alt="">'+
+  return '<div class="topbar store-top state-'+st.key+'"><img src="'+LOGO+'" alt="">'+
     '<div class="grow"><div class="t">'+esc(m.name)+'</div>'+
     '<div class="s">'+esc(sub)+"</div></div>"+
-    '<button type="button" class="open-switch'+(ligada?" on":"")+'" role="switch" '+
-      'aria-checked="'+(ligada?"true":"false")+'" data-action="store-toggle-open" data-id="'+m.id+'" '+
-      'aria-label="'+(aberta?"Loja aberta para pedidos. Toque para fechar a loja."
-                             :"Loja fechada para pedidos. Toque para abrir a loja.")+'">'+
-      '<span>'+(aberta?"Aberta":"Fechada")+'</span>'+
+    '<button type="button" class="open-switch state-'+st.key+(st.switchOn?" on":"")+'" role="switch" '+
+      'aria-checked="'+(st.switchOn?"true":"false")+'" data-action="store-toggle-open" data-id="'+m.id+'" '+
+      'aria-label="Loja '+st.label+'. Toque para '+(st.switchOn?"fechar":"abrir")+' a loja.">'+
+      '<span class="os-dot" aria-hidden="true"></span>'+
+      '<span>'+st.label+'</span>'+
       '<span class="os-track" aria-hidden="true"><span class="os-knob"></span></span></button>'+
     '<button class="theme-btn" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
@@ -8786,9 +8885,9 @@ function viewEntrada(){
   if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+='<div class="card"><h3>'+(isStore?"Já tenho loja — entrar":"Já tenho cadastro — entrar")+"</h3>"+
      '<form id="entrada-login-form" data-role="'+role+'">'+
-     '<label class="fl" for="el-whats">WhatsApp cadastrado</label>'+
+     '<label class="fl" for="el-whats">WhatsApp cadastrado *</label>'+
      '<input type="tel" id="el-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
-     '<label class="fl" for="el-pass">Senha</label>'+
+     '<label class="fl" for="el-pass">Senha *</label>'+
      '<input type="password" id="el-pass" required autocomplete="current-password" placeholder="Sua senha">'+
      '<button class="btn red btn-block mt" type="submit">Entrar</button>'+
      '<button type="button" class="link-btn" data-action="forgot-password" '+
@@ -8800,13 +8899,13 @@ function viewEntrada(){
      '<details class="order-detail mt"><summary>Recebi o código do administrador</summary>'+
      '<form id="entrada-reset-form" data-role="'+role+'" class="mt">'+
      '<p class="small">Digite o código e crie a senha nova:</p>'+
-     '<label class="fl">WhatsApp cadastrado</label>'+
+     '<label class="fl">WhatsApp cadastrado *</label>'+
      '<input type="tel" name="er-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
-     '<label class="fl">Código do administrador</label>'+
+     '<label class="fl">Código do administrador *</label>'+
      '<input type="text" name="er-code" required autocomplete="one-time-code" placeholder="Ex.: K7M2PX9Q" style="text-transform:uppercase">'+
-     '<label class="fl">Criar senha nova (mínimo 4 caracteres)</label>'+
+     '<label class="fl">Criar senha nova (mínimo 4 caracteres) *</label>'+
      '<input type="password" name="er-new" required autocomplete="new-password" placeholder="Nova senha">'+
-     '<label class="fl">Repetir a senha</label>'+
+     '<label class="fl">Repetir a senha *</label>'+
      '<input type="password" name="er-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
      '<button class="btn red btn-block mt" type="submit">Criar senha nova e entrar</button>'+
      "</form></details></div>";
@@ -9096,14 +9195,14 @@ function openResetCodeSheet(role,whats){
     '<div class="card"><p class="small">Digite o <strong>código</strong> que '+
     "chegou no seu WhatsApp e crie a senha nova. Seu cadastro continua o mesmo.</p>"+
     '<form id="entrada-reset-form" data-role="'+role+'">'+
-    '<label class="fl">WhatsApp cadastrado</label>'+
+    '<label class="fl">WhatsApp cadastrado *</label>'+
     '<input type="tel" name="er-whats" required inputmode="tel" autocomplete="username" '+
     'value="'+esc(whats||"")+'" placeholder="(99) 9 9999-9999">'+
-    '<label class="fl">Código do administrador</label>'+
+    '<label class="fl">Código do administrador *</label>'+
     '<input type="text" name="er-code" required autocomplete="one-time-code" placeholder="Ex.: K7M2PX9Q" style="text-transform:uppercase">'+
-    '<label class="fl">Criar senha nova (mínimo 4 caracteres)</label>'+
+    '<label class="fl">Criar senha nova (mínimo 4 caracteres) *</label>'+
     '<input type="password" name="er-new" required autocomplete="new-password" placeholder="Nova senha">'+
-    '<label class="fl">Repetir a senha</label>'+
+    '<label class="fl">Repetir a senha *</label>'+
     '<input type="password" name="er-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
     '<button class="btn red btn-block mt" type="submit">Criar senha nova e entrar</button>'+
     "</form>"+
@@ -9224,7 +9323,7 @@ function openRecoverySheet(role){
     "<strong>2.</strong> O administrador te manda um <strong>código</strong> no WhatsApp.<br>"+
     "<strong>3.</strong> Volte aqui, toque em <strong>“Já recebi o código”</strong> e crie a senha nova.</p>"+
     '<form id="recovery-request-form" data-role="'+role+'">'+
-    '<label class="fl" for="rr-whats">Seu WhatsApp cadastrado</label>'+
+    '<label class="fl" for="rr-whats">Seu WhatsApp cadastrado *</label>'+
     '<input type="tel" id="rr-whats" required inputmode="tel" '+
     'autocomplete="username" placeholder="(99) 9 9999-9999" value="'+
     esc(jaDigitado)+'">'+
@@ -9635,7 +9734,7 @@ function viewProfileLogin(){
   }else if(hasPassword(p)){
     var lock=profileLockUntil(p);
     h+='<div class="card"><form id="profile-login-form">'+
-       '<label class="fl" for="pf-pass">Senha do perfil</label>'+
+       '<label class="fl" for="pf-pass">Senha do perfil *</label>'+
        '<input type="password" id="pf-pass" required autocomplete="current-password" placeholder="Sua senha">';
     if(lock>now()){
       h+='<div class="err mt">Muitas tentativas erradas. Tente de novo em '+
@@ -9656,13 +9755,13 @@ function viewProfileLogin(){
        "É ela que protege os pedidos e as finanças deste perfil: sem a senha, ninguém entra nele.</p>"+
        '<form id="profile-create-pass-form">'+
        (p.passwordResetAt
-         ?'<label class="fl" for="pf-reset-code">Código do administrador</label>'+
+         ?'<label class="fl" for="pf-reset-code">Código do administrador *</label>'+
           '<input type="text" id="pf-reset-code" required autocomplete="one-time-code" '+
           'placeholder="Ex.: K7M2PX9Q" style="text-transform:uppercase">'
          :"")+
-       '<label class="fl" for="pf-new">Criar senha (mínimo 4 caracteres)</label>'+
+       '<label class="fl" for="pf-new">Criar senha (mínimo 4 caracteres) *</label>'+
        '<input type="password" id="pf-new" required autocomplete="new-password" placeholder="Nova senha">'+
-       '<label class="fl" for="pf-new2">Repetir a senha</label>'+
+       '<label class="fl" for="pf-new2">Repetir a senha *</label>'+
        '<input type="password" id="pf-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
        '<button class="btn red btn-block mt" type="submit">Criar senha e entrar</button>'+
        '<p class="hint">Guarde bem a senha: ela será pedida ao entrar neste perfil em outro aparelho, '+
@@ -9854,7 +9953,7 @@ function viewRegister(){
        '<label class="fl" for="f-bairro">Bairro</label>'+
        '<input type="text" id="f-bairro" value="'+esc(p.bairro||"")+'" placeholder="Ex.: Centro">'+
        '<label class="fl" for="f-locurl">Link de localização da loja</label>'+
-       '<input type="text" id="f-locurl" value="'+esc(p.locationUrl||"")+'" placeholder="Cole o link do Google Maps / WhatsApp">'+
+       '<input type="text" id="f-locurl" value="'+esc(p.locationUrl||"")+'" placeholder="Cole o link do Maps ou as coordenadas">'+
        '<div class="btn-row mt">'+pinButtonHtml("store-profile","Marcar o endereço fixo da loja no mapa")+
         '<button type="button" class="btn green" data-action="use-my-location">📍 Estou na loja: usar minha localização</button></div>'+
        '<p class="hint" id="loc-hint">'+(p.lat!=null?"Localização salva: "+Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5):"Este é o endereço FIXO da loja no mapa do cliente: ele não anda com o celular de ninguém. Marque no mapa ou, estando na loja, use sua localização. Sem marcação, o app localiza pelo endereço escrito.")+"</p>"+
@@ -10233,11 +10332,11 @@ function viewAdminLogin(){
        '<p class="small">Primeiro acesso: crie o CPF e a senha do responsável pelo Vapt-vupt. '+
        "Guarde bem: é com eles que você entra aqui.</p>"+
        '<form id="admin-create-form">'+
-       '<label class="fl" for="a-cpf">CPF do responsável</label>'+
+       '<label class="fl" for="a-cpf">CPF do responsável *</label>'+
        '<input type="tel" id="a-cpf" inputmode="numeric" placeholder="000.000.000-00" required>'+
-       '<label class="fl" for="a-pass">Criar senha (mínimo 6 caracteres)</label>'+
+       '<label class="fl" for="a-pass">Criar senha (mínimo 6 caracteres) *</label>'+
        '<input type="password" id="a-pass" required autocomplete="new-password">'+
-       '<label class="fl" for="a-pass2">Repetir a senha</label>'+
+       '<label class="fl" for="a-pass2">Repetir a senha *</label>'+
        '<input type="password" id="a-pass2" required autocomplete="new-password">'+
        '<div class="btn-row mt"><button class="btn red big" type="submit">Criar acesso</button></div>'+
        "</form></div>";
@@ -10255,9 +10354,9 @@ function viewAdminLogin(){
          "de novo aqui com CPF + senha: o app devolve o poder sozinho.</div>";
     }
     h+='<div class="card"><form id="admin-login-form">'+
-       '<label class="fl" for="a-cpf">CPF</label>'+
+       '<label class="fl" for="a-cpf">CPF *</label>'+
        '<input type="tel" id="a-cpf" inputmode="numeric" placeholder="000.000.000-00" required autocomplete="username">'+
-       '<label class="fl" for="a-pass">Senha</label>'+
+       '<label class="fl" for="a-pass">Senha *</label>'+
        '<input type="password" id="a-pass" required autocomplete="current-password">';
     if(lock>now()){
       h+='<div class="err mt">Muitas tentativas erradas. Tente de novo em <span data-lock-countdown>'+
@@ -10562,8 +10661,8 @@ function payerLabel(d){
     ?"🎁 Cupom de 50% na entrega — entregador recebe a taxa cheia"
     :"🎁 Entrega grátis (cupom) — entregador recebe a taxa cheia";
   if(isEncomenda(d))return "Entrega paga por quem envia";
-  if(d.source==="cliente"&&d.payMethod==="maquininha")return "Cliente paga na entrega, na maquininha";
-  if(d.source==="cliente"&&d.payMethod==="dinheiro")return "Cliente paga na entrega, em dinheiro";
+  if(d.payMethod==="maquininha")return "Cliente paga na entrega, na maquininha";
+  if(d.payMethod==="dinheiro"&&(d.chargeCents||0)>0)return "Cliente paga na entrega, em dinheiro";
   if(d.source==="cliente")return "Entrega paga pelo CLIENTE no Pix da loja";
   return d.payer==="loja"?"Entrega paga pela LOJA":"Entrega paga pelo CLIENTE";
 }
@@ -11298,6 +11397,33 @@ function viewAdminPush(){
   return h;
 }
 
+/* 1.8.124: ganhos da loja na tela, igual ao entregador:
+   liquido de hoje do extrato, contando quando atualiza,
+   olho toca no valor. Separado de entregador/piloto. */
+function storeTodayGainCents(m){
+  var done=myDeliveries().filter(function(d){
+    return d.status==="entregue"||d.status==="devolvida"});
+  return storeExtratoRow(done,new Date().setHours(0,0,0,0)).net;
+}
+function storeGainPillHtml(m){
+  var cents=storeTodayGainCents(m);
+  var pill=pillDisplay("loja",cents);
+  return '<div class="store-gain-pill'+(pill.counting?" counting":"")+
+    '" data-pill="loja"><span class="grow"><span class="e-l">Ganhos de hoje</span>'+
+    '<button '+gainTapAttrs()+'<span class="e-v"><span data-pill-val="loja">'+
+    esc(pill.txt)+'</span>'+gainEyeIc()+'</span></button></span>'+
+    '<button type="button" class="gain-tap e-chev" data-action="tab" data-tab="financas" '+
+    'aria-label="Abrir as Finanças da loja">›</button></div>';
+}
+/* quinto botao: so o sino, sem faixa de texto */
+function pushBellHtml(){
+  var off=!(pushSupported()&&pushPermission()==="granted"&&
+    PUSH.token&&PUSH.savedProfileId===(me()||{}).id);
+  return '<button type="button" class="store-bell" data-action="open-push-sheet" '+
+    'aria-label="Avisos neste celular'+(off?" — ativar":" ativados")+'">'+
+    appIcon("sino")+(off?'<span class="bell-dot" aria-hidden="true"></span>':"")+
+    "</button>";
+}
 /* ================= loja: início ================= */
 function viewStoreHome(){
   var m=me();
@@ -11336,22 +11462,12 @@ function viewStoreHome(){
        ' item(ns) sem preço — pausado(s) para o cliente</strong><br>'+
        '<span class="small">Item sem preço não aparece para pedir. Toque para informar o preço no cardápio.</span></span>'+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
-  /* 1.8.105: abrir/fechar a loja em botao grande e claro no topo
-     (o interruptorzinho do topo passava despercebido) */
-  var lojaAberta=storeOpen(m),chaveLigada=storeSwitchOn(m);
-  h+='<button type="button" class="store-open-big '+(lojaAberta?"aberta":"fechada")+
-     '" data-action="store-toggle-open" data-id="'+m.id+'" role="switch" '+
-     'aria-checked="'+(chaveLigada?"true":"false")+'" aria-label="'+
-     (lojaAberta?"Loja aberta. Toque para fechar a loja."
-                :"Loja fechada. Toque para abrir a loja.")+'">'+
-     '<span class="dot" aria-hidden="true"></span><span class="grow">'+
-     '<strong style="font-size:17px">'+
-     (lojaAberta?"🟢 Loja aberta":"🔴 Loja fechada")+"</strong><br>"+
-     '<span class="small">'+
-     (lojaAberta?"Recebendo pedidos agora. Toque aqui para fechar."
-       :chaveLigada?"Chave ligada, mas ainda não recebe pedido (veja o aviso acima). Toque para desligar."
-       :"Não está recebendo pedidos. Toque aqui para abrir.")+
-     '</span></span><span style="font-size:22px" aria-hidden="true">›</span></button>';
+  /* 1.8.124: sem cartao verde duplicado. A chave fica no topo,
+     com sinal forte (cor no topo + faixa fina de estado aqui). */
+  var stHome=storeStateInfo(m);
+  h+='<div class="store-state-strip '+stHome.key+'" role="status">'+
+     esc(stHome.strip)+"</div>";
+  h+='<div class="store-home-row">'+storeGainPillHtml(m)+pushBellHtml()+"</div>";
   /* reembolso pendente: um toque cai direto na tela do reembolso */
   var refundsHome=awaitingRefundOrders();
   if(refundsHome.length)
@@ -11364,7 +11480,7 @@ function viewStoreHome(){
        ".</span></span>"+
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   /* 1.8.18: chamar mora no botao central Chamar do menu */
-  h+='<div class="quick-row dois">'+
+  h+='<div class="quick-row dois compacta">'+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
        '<span class="q-ic">'+appIcon("pedidos")+"</span>Pedidos dos clientes"+
        (pend?'<span class="nb">'+pend+"</span>":"")+"</button>"+
@@ -11391,7 +11507,6 @@ function viewStoreHome(){
        '<span class="sc-chev" aria-hidden="true">›</span></button>';
   }
   h+=storeStatusCardHtml();
-  h+=pushLineHtml();
   var active=myDeliveries().filter(isActive);
   var avail=realCouriers().filter(courierLive);
   h+='<p class="small mb">'+avail.length+" entregador(es) disponível(is) agora • Taxa: "+
@@ -11479,7 +11594,7 @@ function viewCallForm(){
      '<label class="fl" for="c-reference">Ponto de referência</label>'+
      '<input type="text" id="c-reference" value="'+esc(draftVal("reference"))+'" placeholder="Ex.: em frente à farmácia">'+
      '<label class="fl" for="c-locurl">Link de localização do cliente</label>'+
-     '<input type="text" id="c-locurl" value="'+esc(draftVal("locationUrl"))+'" placeholder="Cole o link que o cliente mandou (opcional)">'+
+     '<input type="text" id="c-locurl" value="'+esc(draftVal("locationUrl"))+'" placeholder="Cole o link do Maps ou as coordenadas (opcional)">'+
      '<p class="hint" id="c-loc-hint"></p>';
   h+='<label class="fl" for="c-items">Itens do pedido</label>'+
      '<textarea id="c-items" placeholder="Ex.: 1x X-Tudo, 1x Coca 1L">'+esc(draftVal("items"))+"</textarea>"+
@@ -11489,15 +11604,22 @@ function viewCallForm(){
      '<input type="text" id="c-value" inputmode="decimal" value="'+esc(draftVal("value"))+'" placeholder="0,00"></div>'+
      '<div><label class="fl" for="c-prep">Tempo de preparo (min)</label>'+
      '<input type="number" id="c-prep" inputmode="numeric" min="0" max="120" value="'+esc(draftVal("prep")||"15")+'"></div></div>';
-  h+='<label class="fl">Quem paga a entrega?</label><div class="seg" id="c-payer-seg">'+
+  h+='<label class="fl">Quem paga a entrega? *</label><div class="seg" id="c-payer-seg">'+
      '<button type="button" class="'+(draftVal("payer")!=="loja"?"on":"")+'" data-action="payer" data-payer="cliente">Cliente paga</button>'+
      '<button type="button" class="'+(draftVal("payer")==="loja"?"on":"")+'" data-action="payer" data-payer="loja">Loja paga</button></div>'+
      '<input type="hidden" id="c-payer" value="'+(draftVal("payer")==="loja"?"loja":"cliente")+'">';
-  h+='<label class="fl">Como o cliente paga?</label><div class="seg" id="c-paymethod-seg">'+
-     '<button type="button" class="'+(draftVal("payMethod")!=="pix"?"on":"")+'" data-action="pay-method" data-paymethod="dinheiro">💵 Dinheiro ao entregador</button>'+
-     '<button type="button" class="'+(draftVal("payMethod")==="pix"?"on":"")+'" data-action="pay-method" data-paymethod="pix">Pix / já pago</button></div>'+
-     '<input type="hidden" id="c-paymethod" value="'+(draftVal("payMethod")==="pix"?"pix":"dinheiro")+'">'+
-     '<p class="hint">Em dinheiro, ao fechar a entrega o entregador escolhe no app: deixar o dinheiro na loja ou descontar do saldo dele. O acerto se ajusta sozinho.</p>';
+  var paySel=["dinheiro","maquininha","pix"].indexOf(draftVal("payMethod"))>=0
+    ?draftVal("payMethod"):"dinheiro";
+  h+='<label class="fl">Como o cliente paga? *</label><div class="seg" id="c-paymethod-seg">'+
+     '<button type="button" class="'+(paySel==="pix"?"on":"")+'" data-action="pay-method" data-paymethod="pix">Pix / já pago</button>'+
+     '<button type="button" class="'+(paySel==="dinheiro"?"on":"")+'" data-action="pay-method" data-paymethod="dinheiro">💵 Dinheiro na entrega</button>'+
+     '<button type="button" class="'+(paySel==="maquininha"?"on":"")+'" data-action="pay-method" data-paymethod="maquininha">💳 Maquininha na entrega</button></div>'+
+     '<input type="hidden" id="c-paymethod" value="'+paySel+'">'+
+     '<p class="hint" id="c-paymethod-hint">'+
+     (paySel==="pix"?"Pix já pago: <strong>sem comprovante obrigatório</strong>. Nada a cobrar na porta."
+      :paySel==="maquininha"?"O entregador <strong>leva a maquininha da loja</strong> e cobra na porta (crédito, débito ou Pix na máquina)."
+      :"Dinheiro na porta: ao fechar, o entregador escolhe deixar o dinheiro na loja ou descontar do saldo dele.")+
+     "</p>";
   h+='<div class="grid2"><div><label class="fl" for="c-charge">Quanto cobrar do cliente (R$)</label>'+
      '<input type="text" id="c-charge" inputmode="decimal" value="'+esc(draftVal("charge"))+'" placeholder="Automático"></div>'+
      '<div><label class="fl" for="c-change">Troco para (R$)</label>'+
@@ -11792,12 +11914,7 @@ function updateFeePreview(){
   var box=document.getElementById("c-fee-preview");if(!box)return;
   var hint=document.getElementById("c-loc-hint");
   var link=fieldVal("c-locurl");
-  if(hint){
-    if(link&&isShortMapLink(link)&&!parseLocationLink(link))
-      hint.innerHTML="⚠️ Este é um link curto, sem as coordenadas dentro dele. Peça ao cliente a <strong>localização</strong> pelo WhatsApp (anexo → Localização) ou confira o endereço digitado — a distância será calculada pelo endereço.";
-    else if(link&&parseLocationLink(link))hint.textContent="📍 Localização do cliente reconhecida.";
-    else hint.textContent="";
-  }
+  if(hint)hint.innerHTML=locationLinkHintHtml(link);
   box.textContent="Taxa de entrega: calculando a distância…";
   clearTimeout(feeCalc.timer);
   var seq=++feeCalc.seq;
@@ -11881,10 +11998,12 @@ async function submitCallFormInner(){
   var bonus=parseMoney(fieldVal("c-bonus"));
   if(bonus>BONUS_MAX_CENTS){toast("Bônus muito alto (máximo "+fmtBRL(BONUS_MAX_CENTS)+" por corrida). Confira o valor.",5200);return}
   var payer=fieldVal("c-payer")==="loja"?"loja":"cliente";
-  var payMethod=fieldVal("c-paymethod")==="pix"?"pix":"dinheiro";
+  var payMethod=["dinheiro","maquininha","pix"].indexOf(fieldVal("c-paymethod"))>=0
+    ?fieldVal("c-paymethod"):"dinheiro";
   var fee=feeForKm(km);
   var charge=parseMoney(fieldVal("c-charge"));
-  if(!charge&&payMethod==="dinheiro")charge=orderValue+(payer==="cliente"?fee:0); /* bonus da loja nao sai do cliente: entra no acerto */
+  if(!charge&&(payMethod==="dinheiro"||payMethod==="maquininha"))
+    charge=orderValue+(payer==="cliente"?fee:0); /* bonus da loja nao sai do cliente: entra no acerto */
   var callFp=[m.id,name,phone,address,fieldVal("c-bairro"),
     fieldVal("c-items"),fieldVal("c-notes"),orderValue,bonus,payer,
     payMethod,charge,fieldVal("c-target")||"",km].join("|");
@@ -11905,6 +12024,7 @@ async function submitCallFormInner(){
     orderValueCents:orderValue,feeCents:fee,bonusCents:bonus,returnFeeCents:0,
     platformBonusCents:currentPlatformBonusCents(),
     km:km,payer:payer,payMethod:payMethod,chargeCents:charge,
+    doorPaymentMethod:(payMethod==="dinheiro"||payMethod==="maquininha")?payMethod:"",
     changeForCents:payMethod==="dinheiro"?parseMoney(fieldVal("c-change")):0,
     cashReceivedCents:0,cashStoreCents:0,cashChoice:"",cashStatus:"",
     cashDeductionCents:0,cashDeductionStoreAppliedCents:0,cashDeductionCourierAppliedCents:0,
@@ -12222,6 +12342,26 @@ function storeReady(store){
   return {ok:!missing.length,missing:missing};
 }
 function storeSwitchOn(store){return !!store&&store.openNow!==false}
+/* 1.8.124: chave, prontidao e carregamento sao tres coisas.
+   Antes, cardapio/Pix chegando depois fazia a loja parecer
+   fechada e "abrir sozinha" sem toque. Agora, enquanto a
+   primeira leitura da nuvem nao fecha, o estado e Conferindo;
+   chave ligada sem cardapio/Pix e Falta algo, nunca Aberta. */
+function storeStateInfo(store){
+  var ligada=storeSwitchOn(store),pronta=storeReady(store);
+  if(S.mode==="cloud"&&S.scopeInitialReady===false)
+    return {key:"conferindo",label:"Conferindo…",switchOn:ligada,ready:pronta,
+      strip:"⏳ Conferindo o estado da loja…" };
+  if(ligada&&pronta.ok)
+    return {key:"aberta",label:"Aberta",switchOn:true,ready:pronta,
+      strip:"🟢 Loja aberta — recebendo pedidos agora"};
+  if(ligada)
+    return {key:"incompleta",label:"Falta algo",switchOn:true,ready:pronta,
+      strip:"🟠 Chave ligada, mas fechada p/ cliente: falta "+
+        pronta.missing.join(" e ")};
+  return {key:"fechada",label:"Fechada",switchOn:false,ready:pronta,
+    strip:"🔴 Loja fechada — toque na chave lá em cima para abrir"};
+}
 /* 1.8.83: aberta para o cliente so com interruptor ligado E pronta.
    Loja sem cardapio/Pix nao aparece aberta. */
 function storeOpen(store){
@@ -12292,6 +12432,10 @@ function storeActiveWorkCount(storeId){
 async function toggleStoreOpen(storeId,byAdmin){
   var store=profileById(storeId);
   if(!store||store.role!=="store")return false;
+  if(S.mode==="cloud"&&S.scopeInitialReady===false){
+    toast("⏳ Um instante: conferindo o estado da loja antes de mexer na chave.",4500);
+    return false;
+  }
   var aberta=storeSwitchOn(store);
   if(!aberta){
     if(store.storeReview==="nova"&&!byAdmin){
@@ -13034,8 +13178,14 @@ function storeExtratoRow(done,from){
   function sum(fn){return list.reduce(function(s2,d){return s2+fn(d)},0)}
   var sales=sum(function(d){return d.status==="devolvida"?0:productsCentsOf(d)});
   function feeCharged(d){
-    return (d.status==="entregue"&&d.source==="cliente")
-      ?Math.max(0,(d.feeCents||0)-promoCentsOf(d))+(d.customerBonusCents||0):0;
+    if(d.status!=="entregue")return 0;
+    if(d.source==="cliente")
+      return Math.max(0,(d.feeCents||0)-promoCentsOf(d))+(d.customerBonusCents||0);
+    /* chamada manual na maquininha: cliente pagou pedido+entrega
+       na maquina da loja (se cliente paga a entrega) */
+    if(d.payMethod==="maquininha"&&d.payer==="cliente")
+      return Math.max(0,(d.feeCents||0)-promoCentsOf(d));
+    return 0;
   }
   var feeStore=sum(function(d){return d.payMethod==="dinheiro"?0:feeCharged(d)});
   var feeDoor=sum(function(d){return d.payMethod==="dinheiro"?feeCharged(d):0});
@@ -16741,7 +16891,7 @@ function storeStatusReactionsPanelHtml(compact){
   var m=me();if(!m||m.role!=="store")return "";
   var sum=storeStatusReactionSummary(m.id);
   if(!sum.rows.length)return "";
-  var h='<div class="vvst-panel"><h3>Reações dos clientes</h3>';
+  var h='<div class="vvst-panel">'+(compact?"":"<h3>Reações dos clientes</h3>");
   if(sum.novas)h+='<span class="vvst-new">🔔 '+sum.novas+
     (sum.novas===1?" novidade":" novidades")+
     " desde sua última olhada</span>";
@@ -16749,7 +16899,7 @@ function storeStatusReactionsPanelHtml(compact){
     sum.uniqueViewers+"</span>"+STATUS_REACTS.map(function(r){
     return '<span class="vvst-chip">'+r[1]+" "+sum.total[r[0]]+"</span>";
   }).join("")+"</div>";
-  h+='<p class="small" style="margin:2px 0">'+
+  if(!compact)h+='<p class="small" style="margin:2px 0">'+
     "<strong>👁️ "+sum.uniqueViewers+
     (sum.uniqueViewers===1?" pessoa viu":" pessoas viram")+"</strong>"+
     (sum.totalViews>sum.uniqueViewers
@@ -16798,27 +16948,47 @@ function storeStatusCardHtml(){
   var st=storeStatusOf(m.id);
   var items=st?statusItemsOf(st):[];
   var seguidores=storeFollowersCount(m.id);
-  return '<div class="card"><h2>📸 STATUS</h2>'+
-    '<p class="small">Fotos e vídeo curto (até 15s) do prato de hoje no '+
-    "topo do app do cliente. Cada um some sozinho em 24 horas. 🔔 <strong>"+
-    seguidores+(seguidores===1?" seguidor":" seguidores")+"</strong> "+
-    (seguidores===1?"recebe":"recebem")+" aviso quando você abre, "+
-    "posta status ou lanche novo.</p>"+
+  /* 1.8.124: textos explicativos atras do sinalzinho (?);
+     na tela so numeros e os 4 botoes harmonizados. */
+  return '<div class="card"><div class="status-head"><h2>📸 STATUS</h2>'+
+    '<button type="button" class="status-help" data-action="store-status-help" '+
+    'aria-label="Como funciona o STATUS">?</button></div>'+
+    '<p class="small" style="margin:4px 0 0">'+
     (items.length
-      ?'<p class="small"><strong>'+items.length+
-        (items.length===1?" item no ar":" itens no ar")+"</strong> • "+
-        esc(statusTimeLeft(st))+"</p>"
-      :'<p class="small muted">Nenhum status no ar agora.</p>')+
+      ?"<strong>"+items.length+(items.length===1?" item no ar":" itens no ar")+
+       "</strong> • "+esc(statusTimeLeft(st))
+      :"Nenhum status no ar agora")+
+    " • 🔔 <strong>"+seguidores+(seguidores===1?" seguidor":" seguidores")+
+    "</strong></p>"+
     storeStatusReactionsPanelHtml(true)+
-    '<div class="btn-row mt">'+
-    '<button type="button" class="btn ghost small-btn" data-action="store-status-reactions">Ver reações</button>'+
-    '<button type="button" class="btn red small-btn" data-action="store-status-open">'+
+    '<div class="status-actions">'+
+    '<button type="button" class="btn ghost" data-action="store-status-reactions">Ver reações</button>'+
+    '<button type="button" class="btn red" data-action="store-status-open">'+
     (items.length?"Postar mais foto/vídeo":"Postar foto ou vídeo")+"</button>"+
-    '<button type="button" class="btn green small-btn" data-action="store-share-open" '+
+    '<button type="button" class="btn green" data-action="store-share-open" '+
     'aria-label="Compartilhar minha loja no WhatsApp">'+appIcon("whatsapp")+
     " Compartilhar loja</button>"+
-    (items.length?'<button type="button" class="btn ghost small-btn" data-action="store-status-remove">Remover tudo</button>':"")+
+    (items.length?'<button type="button" class="btn ghost" data-action="store-status-remove">Remover tudo</button>'
+      :'<button type="button" class="btn ghost" disabled aria-disabled="true">Remover tudo</button>')+
     "</div></div>";
+}
+function openStoreStatusHelpSheet(){
+  var m=me();if(!m||m.role!=="store")return;
+  var seguidores=storeFollowersCount(m.id);
+  openSheet("<h2>📸 Como funciona o STATUS</h2>"+
+    '<p class="small">Fotos e vídeo curto (até 15s) do prato de hoje no '+
+    "topo do app do cliente. Cada um some sozinho em 24 horas.</p>"+
+    '<p class="small">🔔 <strong>'+seguidores+
+    (seguidores===1?" seguidor":" seguidores")+"</strong> "+
+    (seguidores===1?"recebe":"recebem")+" aviso quando você abre, "+
+    "posta status ou lanche novo.</p>"+
+    '<p class="small">Em <strong>Ver reações</strong> você vê quantas '+
+    "pessoas olharam e reagiram ❤️ 😋 👍, no total e em cada item. "+
+    "Só os números — sem mostrar quem reagiu.</p>"+
+    '<p class="small"><strong>Compartilhar loja</strong> manda o link '+
+    "da sua loja no WhatsApp: quem tocar cai direto nela.</p>"+
+    '<button type="button" class="btn ghost big btn-block mt" '+
+    'data-action="close-sheet">Fechar</button>',"store-status-help",m.id);
 }
 /* compartilhar da loja: mesmo botaozinho/folhinha do cliente,
    texto na voz da loja, link cai direto na loja (foto em
@@ -18240,9 +18410,9 @@ function custSenhaSheetHtml(){
          "aparelho com WhatsApp + senha. Sem senha, continua pedindo normalmente "+
          "neste aparelho.</p>"+
          '<form id="cust-create-pass-form">'+
-         '<label class="fl" for="ccp-new">Criar senha (mínimo 4 caracteres)</label>'+
+         '<label class="fl" for="ccp-new">Criar senha (mínimo 4 caracteres) *</label>'+
          '<input type="password" id="ccp-new" required autocomplete="new-password" placeholder="Nova senha">'+
-         '<label class="fl" for="ccp-new2">Repetir a senha</label>'+
+         '<label class="fl" for="ccp-new2">Repetir a senha *</label>'+
          '<input type="password" id="ccp-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
          '<button type="submit" class="btn red btn-block mt">Criar senha</button>'+
          "</form></div>";
@@ -18285,9 +18455,9 @@ function custLoginSheetHtml(){
        '<p class="small">Cadastrou em outro aparelho e criou senha? Entre aqui '+
        "para recuperar seu código e seu benefício.</p>"+
        '<form id="cust-login-form">'+
-       '<label class="fl" for="cl-whats">WhatsApp cadastrado</label>'+
+       '<label class="fl" for="cl-whats">WhatsApp cadastrado *</label>'+
        '<input type="tel" id="cl-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
-       '<label class="fl" for="cl-pass">Senha</label>'+
+       '<label class="fl" for="cl-pass">Senha *</label>'+
        '<input type="password" id="cl-pass" required autocomplete="current-password" placeholder="Sua senha">'+
        '<button type="submit" class="btn red btn-block mt">Entrar no meu cadastro</button>'+
        '<button type="button" class="link-btn" data-action="forgot-password" '+
@@ -18296,13 +18466,13 @@ function custLoginSheetHtml(){
        '<form id="cust-claim-form" class="mt">'+
        '<p class="small"><strong>Recebeu o código do administrador?</strong> '+
        "Digite aqui e crie a senha nova:</p>"+
-       '<label class="fl" for="ck-whats">WhatsApp cadastrado</label>'+
+       '<label class="fl" for="ck-whats">WhatsApp cadastrado *</label>'+
        '<input type="tel" id="ck-whats" required inputmode="tel" autocomplete="username" placeholder="(99) 9 9999-9999">'+
-       '<label class="fl" for="ck-code">Código do administrador</label>'+
+       '<label class="fl" for="ck-code">Código do administrador *</label>'+
        '<input type="text" id="ck-code" required autocomplete="one-time-code" placeholder="Ex.: K7M2PX9Q" style="text-transform:uppercase">'+
-       '<label class="fl" for="ck-new">Criar senha nova (mínimo 4 caracteres)</label>'+
+       '<label class="fl" for="ck-new">Criar senha nova (mínimo 4 caracteres) *</label>'+
        '<input type="password" id="ck-new" required autocomplete="new-password" placeholder="Nova senha">'+
-       '<label class="fl" for="ck-new2">Repetir a senha</label>'+
+       '<label class="fl" for="ck-new2">Repetir a senha *</label>'+
        '<input type="password" id="ck-new2" required autocomplete="new-password" placeholder="Repita a senha">'+
        '<button type="submit" class="btn ghost btn-block mt">Recuperar com o código</button>'+
        "</form></div>";
@@ -19043,9 +19213,10 @@ function viewCustCheckout(){
     '<label class="fl" for="co-locurl">Link de localização (opcional)</label>'+
     '<input type="text" id="co-locurl" value="'+esc(cust.locationUrl||"")+'" placeholder="Cole o link do Google Maps / WhatsApp">'+
     '<div class="btn-row mt"><button type="button" class="btn green" data-action="cust-use-location">📍 Usar minha localização</button></div>'+
-    '<p class="hint" id="co-loc-hint">'+(custDeliveryChoice()==="current"
+    '<p class="hint" id="co-loc-hint">'+(locationLinkHintHtml(cust.locationUrl)||
+      (custDeliveryChoice()==="current"
       ?"📍 Entrega onde você está agora. Confira o número e o complemento."
-      :"🏠 Entrega no seu endereço salvo.")+"</p>"+
+      :"🏠 Entrega no seu endereço salvo."))+"</p>"+
     '<input type="hidden" id="co-lat" value="'+(custDeliveryPoint()?custDeliveryPoint().lat:"")+'">'+
     '<input type="hidden" id="co-lng" value="'+(custDeliveryPoint()?custDeliveryPoint().lng:"")+'">'+
     '<label class="fl" for="co-notes">Observações</label>'+
@@ -21794,10 +21965,10 @@ function openPilotUserSheet(depois){
     'saber quantas pessoas usam o piloto. Sem senha e sem '+
     'compromisso — você continua usando do mesmo jeito.</p></div>'+
     '<div class="pilot-sheet-body">'+
-    '<label class="fl" for="pu-name">Seu nome</label>'+
+    '<label class="fl" for="pu-name">Seu nome *</label>'+
     '<input type="text" id="pu-name" autocomplete="name" '+
     'placeholder="Como você se chama" value="'+esc(u?u.name:"")+'">'+
-    '<label class="fl" for="pu-phone">Seu WhatsApp</label>'+
+    '<label class="fl" for="pu-phone">Seu WhatsApp *</label>'+
     '<input type="tel" id="pu-phone" inputmode="tel" '+
     'autocomplete="tel" placeholder="(99) 9 9999-9999" value="'+
     esc(u?fmtPhone(u.phone):"")+'">'+
@@ -21924,10 +22095,10 @@ function openPilotProfile(){
       "<br>Nome, WhatsApp e veículo vêm do seu cadastro de "+
       "entregador — sem duplicar.</div></div>";
   }else{
-    h+='<label class="fl" for="pp-name">Seu nome</label>'+
+    h+='<label class="fl" for="pp-name">Seu nome *</label>'+
       '<input type="text" id="pp-name" autocomplete="name" '+
       'placeholder="Como você se chama" value="'+esc(d.name)+'">'+
-      '<label class="fl" for="pp-phone">Seu WhatsApp</label>'+
+      '<label class="fl" for="pp-phone">Seu WhatsApp *</label>'+
       '<input type="tel" id="pp-phone" inputmode="tel" '+
       'autocomplete="tel" placeholder="(99) 9 9999-9999" value="'+
       esc(d.phone?fmtPhone(d.phone):"")+'">'+
@@ -22735,7 +22906,7 @@ function openOccurrenceSheet(){
     '<p class="pilot-sub">Foto, local e hora guardados para você '+
     "contestar se precisar. Sem punição automática.</p></div>"+
     '<div class="pilot-sheet-body">'+
-    '<label class="fl" for="occ-text">O que aconteceu?</label>'+
+    '<label class="fl" for="occ-text">O que aconteceu? *</label>'+
     '<textarea id="occ-text" rows="3" maxlength="280" '+
     'placeholder="Ex.: cliente não apareceu, endereço sem número, rua interditada"></textarea>'+
     '<div class="rua-grid" style="grid-template-columns:1fr 1fr">'+
@@ -22881,7 +23052,7 @@ function openStreetAlertsSheet(){
           '" data-action="rua-alert-type" data-val="'+t[0]+'">'+
           t[1]+"</button>";
       }).join("")+"</div>"+
-      '<label class="fl" for="alert-text">Onde e o quê? (curto)</label>'+
+      '<label class="fl" for="alert-text">Onde e o quê? (curto) *</label>'+
       '<input type="text" id="alert-text" maxlength="140" '+
       'placeholder="Ex.: Av. Industrial alagada perto da UPA">'+
       '<p class="small">'+(pos
@@ -24572,6 +24743,7 @@ function courierNavHtml(active){
     main=slideBtn("arrived-customer",d.id,
       "📍 "+(enc?"Cheguei na entrega":"Cheguei no cliente"),"cnav-slide",true);
   }else if(d.status==="coletada"){
+    h+=doorPayCardHtml(d);
     h+='<label class="cnav-code-label" for="delivery-code-input-'+d.id+'">'+
        "Entregue, confira com "+(enc?"quem recebe":"o cliente")+
        " e só então peça o código:</label>"+
@@ -25567,12 +25739,12 @@ function viewStage(d){
          ', deslize o botão abaixo: aí aparece o campo do código de entrega.</p>'+
          slideBtn("arrived-customer",d.id,"📍 "+(enc?"Cheguei na entrega":"Cheguei no cliente"))+"</div>";
     }else{
-      h+='<div class="card"><h3>Código de entrega</h3>'+
+      h+='<div class="card"><h3>Código de entrega</h3>'+doorPayCardHtml(d)+
          '<p class="small"><strong>Entregue primeiro, código depois:</strong> não peça o código antes de entregar. '+
          'Deixe '+(enc?"quem recebe conferir a encomenda":"o cliente conferir o pedido e a embalagem")+
          ', e só então peça o código '+(enc?"a quem recebe":"ao cliente")+
          ' para confirmar a entrega aqui.</p>'+
-         '<label class="fl" for="delivery-code-input-'+d.id+'">Código informado '+(enc?"por quem recebe":"pelo cliente")+'</label>'+
+         '<label class="fl" for="delivery-code-input-'+d.id+'">Código informado * '+(enc?"por quem recebe":"pelo cliente")+'</label>'+
          '<input type="tel" id="delivery-code-input-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
          'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
          '<div class="mt">'+slideBtn("confirm-delivery",d.id,"✅ Concluir entrega")+"</div></div>";
@@ -25731,7 +25903,7 @@ function openRescueTransferSheet(board){
     "<br>Entregar no bairro <strong>"+esc(board.bairro||"—")+"</strong>"+
     "<br>Sua parte: <strong>"+fmtBRL(board.helperCents||0)+"</strong>"+
     " (parte dele: "+fmtBRL(board.fromCents||0)+")</p></div>"+
-    '<label class="fl" for="rescue-code-input">Código de transferência que ele mostra</label>'+
+    '<label class="fl" for="rescue-code-input">Código de transferência que ele mostra *</label>'+
     '<input type="tel" id="rescue-code-input" inputmode="numeric" maxlength="4" placeholder="0000" '+
     'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
     '<div class="mt">'+slideBtn("rescue-confirm-bag",board.deliveryId,
@@ -26850,7 +27022,7 @@ function openDeliverySheet(id){
     else if(d.status==="coletada")
       h+='<p class="small"><strong>Entregue primeiro, código depois:</strong> confira com '+
          (enc?"quem recebe":"o cliente")+' e só então peça o código.</p>'+
-         '<label class="fl" for="delivery-code-sheet-'+d.id+'">Código informado '+
+         '<label class="fl" for="delivery-code-sheet-'+d.id+'">Código informado * '+
          (enc?"por quem recebe":"pelo cliente")+'</label>'+
          '<input type="tel" id="delivery-code-sheet-'+d.id+'" inputmode="numeric" maxlength="4" placeholder="0000" '+
          'style="text-align:center;font-size:34px;font-weight:900;letter-spacing:.3em;min-height:68px">'+
@@ -26949,7 +27121,7 @@ function openDeliverySheet(id){
      !(enc&&isCourier&&d.paid&&!d.courierConfirmedAt)){
     h+='<div class="card"><h3>Comprovante do Pix</h3>'+
        (d.proofData.indexOf("data:image/")===0
-         ?'<img src="'+esc(d.proofData)+'" alt="Comprovante do Pix" data-action="proof-zoom" title="Toque para ampliar" style="width:100%;border-radius:12px;cursor:zoom-in">'
+         ?'<img src="'+esc(d.proofData)+'" alt="Comprovante do Pix" data-action="proof-zoom" title="Toque para ampliar" class="proof-img">'
          :'<a class="btn dark" download="'+esc(d.proofName||"comprovante.pdf")+'" href="'+esc(d.proofData)+'">Baixar comprovante (PDF)</a>')+
        "</div>";
   }
@@ -27438,7 +27610,7 @@ function viewStoreAcerto(m,periods){
   var docs=storeSettlements(m.id);
   h+="<h2>Histórico de repasses</h2>";
   if(!docs.length)
-    h+='<p class="muted">Nenhum repasse enviado ainda. Quando você anexar o comprovante de um período, ele aparece aqui.</p>';
+    h+='<p class="muted">Nenhum repasse registrado ainda. Quando você registrar um período, ele aparece aqui.</p>';
   h+=docs.map(function(x){
     return '<div class="card"><div class="row"><strong class="grow">'+esc(x.periodLabel||"Período")+
       '</strong><span class="money">'+fmtBRL(x.totalCents)+'</span></div>'+
@@ -27447,7 +27619,7 @@ function viewStoreAcerto(m,periods){
       '<span class="chip">Entregadores '+fmtBRL(x.courierFeesCents)+'</span>'+
       '<span class="chip">Plataforma '+fmtBRL(x.platformFeesCents)+'</span>'+
       (x.cashDeductionCents?'<span class="chip amber">💵 Desconto em espécie −'+fmtBRL(x.cashDeductionCents)+"</span>":"")+"</div>"+
-      '<div class="small">Enviado em '+fmtDate(x.sentAt||x.createdAt)+
+      '<div class="small">'+acertoMethodLabel(x.payMethod)+' • Enviado em '+fmtDate(x.sentAt||x.createdAt)+
       (x.resentAt?" • reenviado em "+fmtDate(x.resentAt):"")+
       (x.confirmedAt?" • confirmado em "+fmtDate(x.confirmedAt):"")+
       " • "+(x.deliveryIds||[]).length+" entrega(s)</div>"+
@@ -27456,16 +27628,19 @@ function viewStoreAcerto(m,periods){
         ?'<div class="warnbox mt">'+(x.status==="parcial"
             ?"A plataforma confirmou que caiu <strong>"+fmtBRL(x.receivedCents||0)+
              "</strong> deste repasse. Falta o complemento de <strong>"+
-             fmtBRL(settlementAwaitingCents(x))+"</strong>: faça o Pix do complemento, "+
-             "anexe o comprovante e envie aqui."
-            :"A plataforma marcou que este repasse <strong>não caiu</strong> na conta dela. "+
-             "Confira o Pix de <strong>"+fmtBRL(settlementAwaitingCents(x))+
-             "</strong>, faça de novo se precisar, anexe o comprovante e reenvie aqui.")+
+             fmtBRL(settlementAwaitingCents(x))+"</strong>: pague o complemento "+
+             "em dinheiro, no Pix ou mande o comprovante no WhatsApp do Adm. Anexar aqui é opcional."
+            :"O Adm marcou que este repasse <strong>não caiu</strong>. "+
+             "Confira o pagamento de <strong>"+fmtBRL(settlementAwaitingCents(x))+
+             "</strong> e registre de novo: dinheiro, Pix ou comprovante no WhatsApp. Anexar aqui é opcional.")+
           platformPixHtml(settlementAwaitingCents(x))+
-          proofPickerHtml("acerto-resend-"+x.id,
-            x.status==="parcial"?"Enviar comprovante do complemento":"Reenviar comprovante do repasse")+
+          '<a class="btn green big btn-block mt" target="_blank" rel="noopener" href="https://wa.me/?text='+
+          encodeURIComponent(acertoWhatsText(m,{label:x.periodLabel},
+            settlementAwaitingCents(x)))+'">'+appIcon("whatsapp")+
+          ' Mandar comprovante no WhatsApp</a>'+
+          proofPickerHtml("acerto-resend-"+x.id,"Anexar comprovante (opcional)")+
           '<button class="btn green big mt" data-action="acerto-resend" data-id="'+x.id+'">'+
-          (x.status==="parcial"?"Enviar complemento de ":"Reenviar repasse de ")+
+          (x.status==="parcial"?"Registrar complemento de ":"Registrar reenvio de ")+
           fmtBRL(settlementAwaitingCents(x))+"</button></div>"
         :"")+"</div>";
   }).join("");
@@ -27543,14 +27718,40 @@ function storePeriodCardHtml(m,data,isCurrent){
     }).join("");
   }
   if(data.pending.total>0){
+    var metodo=(S._acertoMethod&&S._acertoMethod[period.start])||"pix";
     h+='<h3 class="mt">Repassar '+fmtBRL(data.pending.total)+' para o Adm</h3>'+
-       '<div class="pay-instructions"><strong>Para o lojista:</strong> faça o Pix para a chave do Adm, '+
-       'anexe o comprovante aqui e marque como enviado. O Adm confirma o recebimento e paga os entregadores.</div>'+
-       platformPixHtml(data.pending.total)+
-       proofPickerHtml("acerto-proof-"+period.start,"Enviar comprovante do repasse")+
-       '<button class="btn green big mt" data-action="acerto-send" data-id="'+period.start+'">'+
-       "Anexar comprovante e marcar como enviado</button>"+
-       '<p class="hint">Depois do envio, o administrador confirma o recebimento e paga os entregadores.</p>';
+       '<p class="small">Como você vai pagar? Toque numa opção:</p>'+
+       '<div class="acerto-method" role="group" aria-label="Como pagar o Adm">'+
+       [["dinheiro","💵 Em dinheiro"],["whatsapp","💬 Comprovante no WhatsApp"],
+        ["pix","Pix aqui no app"]].map(function(o){
+          return '<button type="button" class="'+(metodo===o[0]?"on":"")+
+            '" data-action="acerto-method" data-id="'+period.start+
+            '" data-method="'+o[0]+'" aria-pressed="'+(metodo===o[0])+'">'+
+            o[1]+"</button>"}).join("")+"</div>";
+    if(metodo==="dinheiro"){
+      h+='<p class="small">Entregue <strong>'+fmtBRL(data.pending.total)+
+         '</strong> em dinheiro ao Adm e toque no botão: fica registrado '+
+         'e o Adm confirma quando receber. Sem comprovante.</p>';
+    }else if(metodo==="whatsapp"){
+      h+='<p class="small">Faça o Pix para a chave do Adm e mande o '+
+         'comprovante <strong>no WhatsApp dele</strong>, sem anexar aqui. '+
+         'Depois toque no botão para registrar.</p>'+
+         platformPixHtml(data.pending.total)+
+         '<a class="btn green big btn-block mt" target="_blank" rel="noopener" '+
+         'href="https://wa.me/?text='+
+         encodeURIComponent(acertoWhatsText(m,period,data.pending.total))+
+         '">'+appIcon("whatsapp")+' Mandar comprovante no WhatsApp</a>';
+    }else{
+      h+='<p class="small">Faça o Pix para a chave do Adm. '+
+         'Anexar o comprovante aqui é <strong>opcional</strong>.</p>'+
+         platformPixHtml(data.pending.total)+
+         proofPickerHtml("acerto-proof-"+period.start,"Anexar comprovante (opcional)");
+    }
+    h+='<button class="btn green big mt" data-action="acerto-send" data-id="'+period.start+'">'+
+       (metodo==="dinheiro"?"💵 Vou pagar em dinheiro — registrar"
+        :metodo==="whatsapp"?"Já mandei no WhatsApp — registrar"
+        :"Já paguei o Pix — registrar")+"</button>"+
+       '<p class="hint">O Adm confirma o recebimento e paga os entregadores.</p>';
   }else if(data.pending.cashDeduction>0&&data.pendingRows.length){
     h+='<div class="okbox mt">💵 O desconto em espécie ('+fmtBRL(data.pending.cashDeduction)+
        ') cobriu todo o repasse deste período: nada a pagar no Pix. Registre o acerto para a plataforma '+
@@ -27595,7 +27796,7 @@ function viewSuporte(){
   var h="<h1>Suporte</h1>"+
     '<div class="card"><h3>Falar com o Vapt-vupt</h3>'+
     '<p class="small">Problema numa entrega, dúvida de pagamento ou sugestão? Escreva aqui que o administrador responde nesta tela.</p>'+
-    '<form id="support-form"><label class="fl" for="sup-text">Sua mensagem</label>'+
+    '<form id="support-form"><label class="fl" for="sup-text">Sua mensagem *</label>'+
     '<textarea id="sup-text" required placeholder="Descreva o que aconteceu…"></textarea>'+
     '<button class="btn red btn-block mt" type="submit">Enviar mensagem</button></form></div>';
   if(mine.length){
@@ -27635,18 +27836,18 @@ function openChangePassSheet(kind){
   var m=admin?null:me();
   var form=admin
     ?'<form id="admin-pass-form">'+
-     '<label class="fl" for="ap-current">Senha atual</label>'+
+     '<label class="fl" for="ap-current">Senha atual *</label>'+
      '<input type="password" id="ap-current" autocomplete="current-password" placeholder="Primeira senha atual">'+
-     '<label class="fl" for="ap-new">Nova senha (mínimo 6 caracteres)</label>'+
+     '<label class="fl" for="ap-new">Nova senha (mínimo 6 caracteres) *</label>'+
      '<input type="password" id="ap-new" autocomplete="new-password" placeholder="Nova senha">'+
-     '<label class="fl" for="ap-new2">Repetir a nova senha</label>'+
+     '<label class="fl" for="ap-new2">Repetir a nova senha *</label>'+
      '<input type="password" id="ap-new2" autocomplete="new-password" placeholder="Repita a nova senha">'
     :'<form id="change-pass-form">'+
-     (m&&hasPassword(m)?'<label class="fl" for="cp-current">Senha atual</label>'+
+     (m&&hasPassword(m)?'<label class="fl" for="cp-current">Senha atual *</label>'+
        '<input type="password" id="cp-current" autocomplete="current-password" placeholder="Senha atual">':"")+
-     '<label class="fl" for="cp-new">Nova senha (mínimo 4 caracteres)</label>'+
+     '<label class="fl" for="cp-new">Nova senha (mínimo 4 caracteres) *</label>'+
      '<input type="password" id="cp-new" autocomplete="new-password" placeholder="Nova senha">'+
-     '<label class="fl" for="cp-new2">Repetir a nova senha</label>'+
+     '<label class="fl" for="cp-new2">Repetir a nova senha *</label>'+
      '<input type="password" id="cp-new2" autocomplete="new-password" placeholder="Repita a nova senha">';
   openSheet('<h2>🔒 Trocar senha</h2>'+
     '<p class="small">'+(admin
@@ -28404,7 +28605,7 @@ function viewAdminEmBreve(){
       '<span class="linha-chev" aria-hidden="true">›</span></button>';
   }).join("");
   h+='<div class="card"><h3>Adicionar loja em breve</h3>'+
-    '<label class="fl" for="soon-new-name">Nome da loja</label>'+
+    '<label class="fl" for="soon-new-name">Nome da loja *</label>'+
     '<input type="text" id="soon-new-name" placeholder="Ex.: Pizzaria do bairro">'+
     '<label class="fl" for="soon-new-cat">Categoria</label>'+
     '<input type="text" id="soon-new-cat" placeholder="Ex.: Pizzaria">'+
@@ -29483,7 +29684,7 @@ function bonusFormHtml(){
      "pedido do app criada dentro do período. Quem paga é a <strong>plataforma</strong>: "+
      "não sai do cliente nem do repasse da loja, e fica registrado no acerto, "+
      "pago junto no pagamento ao entregador. Encomenda avulsa não recebe o bônus.</p>"+
-     '<label class="fl" for="ab-value">Valor por entrega (R$)</label>'+
+     '<label class="fl" for="ab-value">Valor por entrega (R$) *</label>'+
      '<input type="text" id="ab-value" inputmode="decimal" value="'+
        moneyInput(s.activeBonusCents||0)+'">'+
      '<div class="grid2"><div><label class="fl" for="ab-start">Começa em</label>'+
@@ -29511,10 +29712,10 @@ function noticeFormHtml(){
     ?(S.notices||[]).find(function(n){return n.id===S.adminNoticeEditId}):null;
   return '<form id="notice-form"><h2>'+
     (editing?"✏️ Editar aviso":"📣 Novo aviso para os entregadores")+"</h2>"+
-    '<label class="fl" for="nt-title">Título</label>'+
+    '<label class="fl" for="nt-title">Título *</label>'+
     '<input type="text" id="nt-title" maxlength="80" value="'+
       esc(editing?editing.title||"":"")+'" placeholder="Ex.: Atenção no bairro Colina Park">'+
-    '<label class="fl" for="nt-text">Texto</label>'+
+    '<label class="fl" for="nt-text">Texto *</label>'+
     '<textarea id="nt-text" maxlength="600" placeholder="Escreva o recado para os entregadores…">'+
       esc(editing?editing.text||"":"")+"</textarea>"+
     '<label class="fl" for="nt-days">Vale por quanto tempo?</label>'+
@@ -29762,6 +29963,19 @@ function openAcertoSheet(storeId){
       " • "+pd.rows.length+" entrega(s)</span></span>"+
       '<span style="text-align:right"><strong>'+fmtBRL(pd.pending.total)+"</strong><br>"+
       acertoStatusChip(pd.status)+"</span></div>";
+    if(pd.pending.total>0||(pd.pending.cashDeduction>0&&pd.pendingRows.length)){
+      line+='<div class="card flat" style="margin:10px 0 0">'+
+        '<div class="small"><strong>Recebeu sem a loja registrar?</strong> '+
+        'Confirme aqui: o período fecha confirmado, sem duplicar.</div>'+
+        '<div class="acerto-method">'+
+        [["dinheiro","💵 Recebi em dinheiro"],
+         ["whatsapp","💬 Recebi no WhatsApp"],
+         ["pix","Recebi o Pix"]].map(function(o){
+           return '<button type="button" data-action="admin-acerto-received" '+
+             'data-id="'+store.id+'" data-period="'+period.start+
+             '" data-method="'+o[0]+'">'+o[1]+"</button>"}).join("")+
+        "</div></div>";
+    }
     line+=pd.docs.map(function(x){
       var falta=settlementAwaitingCents(x);
       return '<div class="card flat" style="margin:10px 0 0"><div class="row">'+
@@ -29770,7 +29984,10 @@ function openAcertoSheet(storeId){
         '<div class="small">Entregadores '+fmtBRL(x.courierFeesCents)+
         " • Plataforma "+fmtBRL(x.platformFeesCents)+
         (x.cashDeductionCents?" • 💵 desconto em espécie −"+fmtBRL(x.cashDeductionCents):"")+
-        " • "+(x.deliveryIds||[]).length+" entrega(s)<br>Enviado em "+
+        " • "+(x.deliveryIds||[]).length+" entrega(s)<br>"+
+        acertoMethodLabel(x.payMethod)+
+        (x.registeredBy==="admin"?" (registrado pelo Adm)":"")+
+        " • Enviado em "+
         fmtDate(x.sentAt||x.createdAt)+
         (x.resentAt?" • reenviado em "+fmtDate(x.resentAt):"")+
         (x.receivedCents?"<br>Já caiu: <strong>"+fmtBRL(x.receivedCents)+
@@ -29789,11 +30006,13 @@ function openAcertoSheet(storeId){
            '<div class="btn-row mt">'+
            '<button class="btn amber" data-action="admin-settlement-partial" data-id="'+x.id+'">Recebi parcial</button>'+
            '<button class="btn ghost" data-action="admin-settlement-naocaiu" data-id="'+x.id+'">Não caiu</button></div>'
-          :x.status==="parcial"||x.status==="nao_caiu"
+            :x.status==="parcial"||x.status==="nao_caiu"
             ?'<p class="hint mt">Aguardando a loja '+
-             (x.status==="parcial"?"enviar o complemento de "+fmtBRL(falta)
-               :"reenviar o repasse de "+fmtBRL(falta))+
-             " pelo app. Entregador só libera quando fechar confirmado.</p>"+
+             (x.status==="parcial"?"pagar o complemento de "+fmtBRL(falta)
+               :"pagar de novo "+fmtBRL(falta))+
+             ". Recebeu em dinheiro ou no WhatsApp? Confirme aqui mesmo, sem a loja registrar.</p>"+
+             '<button class="btn green big mt" data-action="admin-confirm-settlement" data-id="'+x.id+
+             '">Recebi — confirmar '+fmtBRL(falta)+"</button>"+
              (store&&validWhats(store.whatsapp)
                ?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
                  waLink(store.whatsapp,"Olá, "+store.name+"! Aqui é do Vapt-vupt: o repasse de "+
@@ -30807,6 +31026,28 @@ function needsDoorCardChoice(d){
   return !!d&&!isEncomenda(d)&&d.payMethod==="maquininha"&&
     (d.chargeCents||0)>0&&!d.cashChoice;
 }
+/* 1.8.124: na chegada ao cliente, forma de pagamento em
+   destaque + botao necessario, sem quebrar codigo/deslize. */
+function doorPayCardHtml(d){
+  if(!d||isEncomenda(d))return "";
+  if(d.payMethod==="pix")
+    return '<div class="door-pay-card ok">✅ Pix já pago — nada a cobrar do cliente.</div>';
+  if(!(d.chargeCents>0))return "";
+  if(d.payMethod==="maquininha")
+    return '<div class="door-pay-card">💳 Cobre na <strong>maquininha da loja</strong>: '+
+      "<strong>"+fmtBRL(d.chargeCents)+"</strong>"+
+      '<br><span class="small">Confira o pedido com o cliente, cobre, peça o código e deslize Concluir: aí você confirma o recebimento.</span>'+
+      '<button type="button" class="btn ghost big mt" data-action="door-not-paid" data-id="'+d.id+'">Cliente não pagou</button></div>';
+  if(d.payMethod==="dinheiro")
+    return '<div class="door-pay-card">💵 Receba em <strong>dinheiro</strong>: '+
+      "<strong>"+fmtBRL(d.chargeCents)+"</strong>"+
+      (d.changeForCents>d.chargeCents
+        ?" • cliente paga com "+fmtBRL(d.changeForCents)+
+         ", devolva <strong>"+fmtBRL(d.changeForCents-d.chargeCents)+"</strong> de troco":"")+
+      '<br><span class="small">Confira o pedido com o cliente, receba, peça o código e deslize Concluir: aí você escolhe deixar na loja ou descontar do saldo.</span>'+
+      '<button type="button" class="btn ghost big mt" data-action="door-not-paid" data-id="'+d.id+'">Cliente não pagou</button></div>';
+  return "";
+}
 function openDoorCardSheet(d){
   var h="<h2>💳 Recebido na maquininha?</h2>"+
     '<div class="kv"><span class="k">Total a cobrar do cliente</span><span class="v" style="font-size:20px">'+
@@ -30815,7 +31056,7 @@ function openDoorCardSheet(d){
     'O dinheiro cai na conta da loja pela máquina; sua taxa vem pelo acerto, como sempre. '+
     'Se o valor for diferente do total, o app pede confirmação e registra a ocorrência '+
     'para a loja e o Adm conferirem.</p>'+
-    '<label class="fl" for="cash-amount">Valor recebido na maquininha (R$)</label>'+
+    '<label class="fl" for="cash-amount">Valor recebido na maquininha (R$) *</label>'+
     '<input type="text" id="cash-amount" inputmode="decimal" value="'+moneyInput(d.chargeCents)+'">'+
     '<button class="cash-choice" data-action="cash-choice" data-choice="maquininha" data-id="'+d.id+'">'+
     '<span class="c-t">💳 Recebi na maquininha</span>'+
@@ -30842,7 +31083,7 @@ function openCashChoiceSheet(d){
        'a nota que ele entregou é uma coisa, o valor do pedido que fica com você é outra.</p>')+
     '<label class="fl" for="cash-note">Nota que o cliente entregou (R$)</label>'+
     '<input type="text" id="cash-note" inputmode="decimal" value="'+moneyInput(note)+'">'+
-    '<label class="fl" for="cash-amount">Valor do pedido que ficou com você, sem o troco (R$)</label>'+
+    '<label class="fl" for="cash-amount">Valor do pedido que ficou com você, sem o troco (R$) *</label>'+
     '<input type="text" id="cash-amount" inputmode="decimal" value="'+moneyInput(charge)+'">'+
     '<p class="hint">Sua taxa nesta corrida: '+fmtBRL(fee)+
     (d.payer==="cliente"?" (já veio dentro do dinheiro)":" (vem pelo acerto)")+
@@ -30870,7 +31111,7 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "confirm-delivery-km":1,
   "arrived-store":1,"arrived-customer":1,"arrived-return":1,"collect":1,
   "confirm-delivery":1,"confirm-return":1,"door-not-paid":1,"no-show":1,
-  "acerto-send":1,"admin-confirm-settlement":1,"admin-pay-courier":1,
+  "acerto-send":1,"admin-confirm-settlement":1,"admin-acerto-received":1,"admin-pay-courier":1,
   "admin-settlement-partial":1,"admin-settlement-naocaiu":1,"acerto-resend":1,
   "adm-release-courier":1,"mark-ready":1,"request-hurry":1,
   "store-toggle-open":1};
@@ -31883,9 +32124,16 @@ async function doActionInner(action,el){
           b.classList.toggle("on",b.getAttribute("data-payer")===el.getAttribute("data-payer"))});
         saveDraftFromForm();break}
       case "pay-method": {
-        var inp2=document.getElementById("c-paymethod");if(inp2)inp2.value=el.getAttribute("data-paymethod");
+        var pmSel=el.getAttribute("data-paymethod");
+        var inp2=document.getElementById("c-paymethod");if(inp2)inp2.value=pmSel;
         $$("#c-paymethod-seg button").forEach(function(b){
-          b.classList.toggle("on",b.getAttribute("data-paymethod")===el.getAttribute("data-paymethod"))});
+          b.classList.toggle("on",b.getAttribute("data-paymethod")===pmSel)});
+        var pmHint=document.getElementById("c-paymethod-hint");
+        if(pmHint)pmHint.innerHTML=pmSel==="pix"
+          ?"Pix já pago: <strong>sem comprovante obrigatório</strong>. Nada a cobrar na porta."
+          :pmSel==="maquininha"
+          ?"O entregador <strong>leva a maquininha da loja</strong> e cobra na porta (crédito, débito ou Pix na máquina)."
+          :"Dinheiro na porta: ao fechar, o entregador escolhe deixar o dinheiro na loja ou descontar do saldo dele.";
         saveDraftFromForm();break}
       /* --- comprovante fácil --- */
       case "proof-zoom": {
@@ -32692,6 +32940,10 @@ async function doActionInner(action,el){
         toast("Repasse pedido ao Adm! Ele paga você depois que a loja repassar a ele no Acerto.",6000);
         break}
       case "store-invoice": openStoreInvoice();break;
+      case "acerto-method": {
+        S._acertoMethod=S._acertoMethod||{};
+        S._acertoMethod[id]=el.getAttribute("data-method")||"pix";
+        render();break}
       case "acerto-send": {
         /* loja anexa o comprovante: congela entregas e totais do período */
         if(!m||m.role!=="store")break;
@@ -32701,13 +32953,18 @@ async function doActionInner(action,el){
         if(dataS.pending.total<=0&&!(dataS.pending.cashDeduction>0&&dataS.pendingRows.length)){
           toast("Nada a repassar neste período.");render();break}
         var proofS=getStagedProof("acerto-proof-"+periodS.start);
-        if(dataS.pending.total>0&&!proofS){
-          toast("Anexe o comprovante do Pix para marcar o repasse como enviado.",5600);break}
+        var metodoS=dataS.pending.total>0
+          ?((S._acertoMethod&&S._acertoMethod[periodS.start])||"pix")
+          :"desconto";
         if(!(await confirmBox(dataS.pending.total>0
-            ?"Enviar o repasse de "+fmtBRL(dataS.pending.total)+
-             " ("+periodS.label+") para a plataforma? Entregadores "+
+            ?"Registrar o repasse de "+fmtBRL(dataS.pending.total)+
+             " ("+periodS.label+") para o Adm, pago "+
+             (metodoS==="dinheiro"?"em dinheiro"
+              :metodoS==="whatsapp"?"com comprovante no WhatsApp":"no Pix")+
+             "? Entregadores "+
              fmtBRL(dataS.pending.courier)+" + plataforma "+fmtBRL(dataS.pending.platform)+
-             (dataS.pending.cashDeduction?" − desconto em espécie "+fmtBRL(dataS.pending.cashDeduction):"")+"."
+             (dataS.pending.cashDeduction?" − desconto em espécie "+fmtBRL(dataS.pending.cashDeduction):"")+
+             ". O Adm confirma quando receber."
             :"Registrar o acerto de "+periodS.label+" sem Pix? O desconto em espécie ("+
              fmtBRL(dataS.pending.cashDeduction)+") cobriu todo o repasse.")))break;
         var settleIdS="acerto-loja-"+(await sha256(m.id+"|"+periodS.start+"|"+
@@ -32725,26 +32982,13 @@ async function doActionInner(action,el){
           grossTotalCents:dataS.pending.courier+dataS.pending.platform,
           totalCents:dataS.pending.total,
           proofData:proofS?proofS.data:"",proofName:proofS?proofS.name:"",
+          payMethod:metodoS,registeredBy:"loja",
           sentAt:now(),confirmedAt:0});
-        /* marca quanto do desconto em espécie já saiu do repasse da loja,
-           do mais antigo para o mais novo (o resto carrega) */
-        var deductionLeft=dataS.pending.cashDeduction||0;
-        if(deductionLeft>0){
-          var deductionRows=S.deliveries.filter(function(d){
-            return d.storeId===m.id&&cashDeductionStorePending(d)>0&&
-              d.deliveredAt<periodS.end;
-          }).sort(function(a,b){return (a.deliveredAt||0)-(b.deliveredAt||0)});
-          for(var di=0;di<deductionRows.length&&deductionLeft>0;di++){
-            var applyS=Math.min(deductionLeft,cashDeductionStorePending(deductionRows[di]));
-            await dbUpdate("deliveries",deductionRows[di].id,
-              {cashDeductionStoreAppliedCents:
-                (deductionRows[di].cashDeductionStoreAppliedCents||0)+applyS});
-            deductionLeft-=applyS;
-          }
-        }
+        await applyCashDeductionToStore(m.id,periodS.end,
+          dataS.pending.cashDeduction||0);
         clearStagedProof("acerto-proof-"+periodS.start);
         render();
-        toast("Repasse enviado! Aguardando a confirmação da plataforma. 🤝",5600);
+        toast("Repasse registrado! Aguardando a confirmação do Adm. 🤝",5600);
         break}
       case "cobranca-como": {
         openSheet("<h2>💰 Como funciona o dinheiro</h2>"+
@@ -32786,15 +33030,56 @@ async function doActionInner(action,el){
           '<button type="button" class="btn ghost big btn-block mt" '+
           'data-action="close-sheet">Fechar</button>',"encomendas");
         break}
+      case "admin-acerto-received": {
+        if(!S.adminAuthed)break;
+        var storeA=profileById(id);
+        if(!storeA||storeA.role!=="store")break;
+        var cycleA=billingCycleFor(storeA);
+        var periodA=makePeriod(cycleA,
+          parseInt(el.getAttribute("data-period"),10));
+        var dataA=storePeriodData(storeA,periodA);
+        if(dataA.pending.total<=0&&
+           !(dataA.pending.cashDeduction>0&&dataA.pendingRows.length)){
+          toast("Nada pendente neste período.");openAcertoSheet(id);break}
+        var metodoA=el.getAttribute("data-method")||"pix";
+        if(!(await confirmBox("Confirmar que você recebeu "+
+            fmtBRL(dataA.pending.total)+" da loja "+storeA.name+
+            " ("+periodA.label+"), "+
+            (metodoA==="dinheiro"?"em dinheiro"
+             :metodoA==="whatsapp"?"com comprovante no WhatsApp":"no Pix")+
+            "? Fecha o período sem a loja registrar e libera os entregadores.")))break;
+        var settleIdA="acerto-loja-"+(await sha256(storeA.id+"|"+periodA.start+"|"+
+          dataA.pendingRows.map(function(r){return r.d.id}).sort().join(","))).slice(0,40);
+        if(S.settlements.some(function(x){return x.id===settleIdA})){
+          toast("Este período já foi registrado.");openAcertoSheet(id);break}
+        var confA=now();
+        await dbAdd("settlements",{id:settleIdA,type:"loja",storeId:storeA.id,
+          storeName:storeA.name,cycle:cycleA,periodKey:periodA.key,
+          periodStart:periodA.start,periodEnd:periodA.end,
+          periodLabel:periodA.label,status:"confirmado",
+          deliveryIds:dataA.pendingRows.map(function(r){return r.d.id}),
+          courierFeesCents:dataA.pending.courier,
+          platformFeesCents:dataA.pending.platform,
+          referralDiscountCents:dataA.pending.promo||0,
+          referralCostBearer:(S.settings&&S.settings.referralCostBearer)||"decidir",
+          cashDeductionCents:dataA.pending.cashDeduction||0,
+          grossTotalCents:dataA.pending.courier+dataA.pending.platform,
+          totalCents:dataA.pending.total,receivedCents:dataA.pending.total,
+          proofData:"",proofName:"",payMethod:metodoA,
+          registeredBy:"admin",confirmedBy:"admin",
+          sentAt:confA,confirmedAt:confA});
+        await applyCashDeductionToStore(storeA.id,periodA.end,
+          dataA.pending.cashDeduction||0);
+        closeAllSheets();render();
+        toast("Recebimento confirmado em "+fmtDate(confA)+
+          ". ✅ Entregadores liberados para pagamento.",5600);
+        break}
       case "admin-confirm-settlement": {
         if(!S.adminAuthed)break;
         var docC=S.settlements.find(function(x){return x.id===id});
         if(!docC||docC.status==="confirmado"){toast("Este repasse já foi confirmado.");render();break}
-        if(docC.status!=="enviado"){
-          toast(docC.status==="parcial"
-            ?"Este repasse está parcial: aguardando a loja enviar o complemento."
-            :"Este repasse foi marcado como não caiu: aguardando a loja reenviar.",6000);
-          break}
+        if(["enviado","parcial","nao_caiu"].indexOf(docC.status)<0){
+          toast("Este repasse já está fechado.",6000);break}
         var faltaC=settlementAwaitingCents(docC);
         if(!(await confirmBox("Confirmar que você recebeu "+fmtBRL(faltaC)+
             " da loja "+(docC.storeName||"")+" ("+(docC.periodLabel||"")+ ")" +
@@ -32802,8 +33087,9 @@ async function doActionInner(action,el){
             "? Depois disso as taxas dos entregadores ficam liberadas para pagamento.")))break;
         var confAt=now();
         var rc2=await dbTransact("settlements",id,
-          function(x){return x.status==="enviado"},
-          {status:"confirmado",confirmedAt:confAt,receivedCents:docC.totalCents});
+          function(x){return ["enviado","parcial","nao_caiu"].indexOf(x.status)>=0},
+          {status:"confirmado",confirmedAt:confAt,receivedCents:docC.totalCents,
+           confirmedBy:"admin"});
         if(!rc2.ok){toast("Este repasse já foi confirmado em outro aparelho.");render();break}
         closeAllSheets();render();toast("Recebimento confirmado em "+fmtDate(confAt)+". ✅ Entregadores liberados para pagamento.",5600);
         break}
@@ -32856,15 +33142,13 @@ async function doActionInner(action,el){
           toast("Este repasse não está aguardando reenvio/complemento.",5600);render();break}
         var faltaR=settlementAwaitingCents(docR);
         var proofR=getStagedProof("acerto-resend-"+id);
-        if(!proofR){
-          toast("Anexe o comprovante do Pix para "+
-            (docR.status==="parcial"?"enviar o complemento.":"reenviar o repasse."),5600);break}
         if(!(await confirmBox((docR.status==="parcial"
-            ?"Enviar o complemento de ":"Reenviar o repasse de ")+fmtBRL(faltaR)+
-            " para a plataforma, com o comprovante anexado?")))break;
+            ?"Registrar o complemento de ":"Registrar o reenvio de ")+fmtBRL(faltaR)+
+            " para o Adm? Comprovante anexado é opcional — pode mandar no WhatsApp ou pagar em dinheiro.")))break;
         var rr=await dbTransact("settlements",id,
           function(x){return x.status==="parcial"||x.status==="nao_caiu"},
-          {status:"enviado",proofData:proofR.data,proofName:proofR.name,
+          {status:"enviado",proofData:proofR?proofR.data:(docR.proofData||""),
+           proofName:proofR?proofR.name:(docR.proofName||""),
            resentAt:now()});
         if(!rr.ok){toast("Este repasse mudou agora — confira de novo.",5600);render();break}
         clearStagedProof("acerto-resend-"+id);
@@ -33418,6 +33702,7 @@ async function doActionInner(action,el){
         await adminCustomerStatusModerate(id,"remover");break;
       case "store-status-open":
         openStoreStatusSheet();break;
+      case "store-status-help": openStoreStatusHelpSheet();break;
       case "store-status-reactions":
         openStoreStatusReactionsSheet();break;
       case "store-status-remove":
@@ -34300,7 +34585,13 @@ function afterRender(){
     coForm.addEventListener("input",function(){saveCheckoutDraft();updateCheckoutTotals()});
     ["co-address","co-bairro","co-locurl"].forEach(function(fid){
       var el=document.getElementById(fid);
-      if(el)el.addEventListener("input",scheduleCustFee);
+      if(el)el.addEventListener("input",function(){
+        if(fid==="co-locurl"){
+          var lh=document.getElementById("co-loc-hint");
+          if(lh)lh.innerHTML=locationLinkHintHtml(el.value);
+        }
+        scheduleCustFee();
+      });
     });
     if(custFee.feeCents!=null&&custFee.key===custFeeKey())updateCheckoutTotals();
     else computeCustFee();
