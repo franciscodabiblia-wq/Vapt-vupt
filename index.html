@@ -1898,24 +1898,31 @@ a.home-search{text-decoration:none}
 .home-theme-chip .tc-bars i:nth-child(3){width:24px;background:#E4D8C8}
 .home-hero.theme .home-hero-txt{z-index:2}
 .home-hero.theme h1{max-width:86%}
-/* 1.8.141: apresentacao da loja (arte aprovada): mapa do bairro no
-   fundo, com ruas, rota e pinos genericos (sem nome nem endereco de
-   loja nenhuma), harmonizando com a lojinha e os cartoes. */
-.home-hero.theme-loja{background:#D8C7A8}
+/* 1.8.141/1.8.143: apresentacoes da loja, do entregador e do piloto
+   (artes aprovadas) com o mesmo mapa do bairro no fundo, ruas, rota
+   e pinos genericos (sem nome nem endereco de loja nenhuma). O
+   cliente permanece a mesma apresentacao de sempre. */
+.home-hero.theme{background:#D8C7A8}
 .home-theme-mapbg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .home-theme-mapbg svg{display:block;width:100%;height:100%}
-.home-hero.theme-loja:after{z-index:1;background:linear-gradient(180deg,
+.home-hero.theme:after{z-index:1;background:linear-gradient(180deg,
   rgba(23,6,4,.20),rgba(23,6,4,0) 30%,rgba(23,6,4,.18) 58%,
   rgba(23,6,4,.72) 82%,rgba(23,6,4,.95) 100%)}
-.home-hero.theme-loja .home-theme-scene{z-index:2;right:2px;top:34px;
+.home-hero.theme .home-theme-scene{z-index:2;right:2px;top:34px;
   width:min(58%,252px)}
-.home-hero.theme-loja .home-theme-chip{z-index:3}
-.home-hero.theme-loja .home-hero-txt{z-index:4}
-.home-hero.theme-loja .home-dots{z-index:4}
-.home-hero.theme-loja h1,.home-hero.theme-loja p{
+.home-hero.theme-entregador .home-theme-scene{right:-4px;top:42px;
+  width:min(60%,258px)}
+.home-hero.theme-piloto .home-theme-scene{right:0;top:52px;
+  width:min(57%,246px)}
+.home-hero.theme .home-theme-chip{z-index:3}
+.home-hero.theme .home-hero-txt{z-index:4}
+.home-hero.theme .home-dots{z-index:4}
+.home-hero.theme h1,.home-hero.theme p{
   text-shadow:0 2px 14px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.65)}
-@media(max-height:700px){.home-hero.theme-loja .home-theme-scene{
-  width:min(50%,208px);top:26px}}
+@media(max-height:700px){.home-hero.theme .home-theme-scene{
+  width:min(50%,208px);top:26px}
+ .home-hero.theme-entregador .home-theme-scene{top:34px}
+ .home-hero.theme-piloto .home-theme-scene{top:42px}}
 /* porta unica do perfil: branca com contorno vermelho, como a arte */
 .home-door .home-btn.solo{background:var(--card);color:var(--red);
   border:2px solid var(--red);box-shadow:0 8px 22px rgba(252,13,26,.16)}
@@ -3651,7 +3658,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.142";
+var APP_VERSION="1.8.143";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4623,16 +4630,32 @@ function toast(msg,ms,act){var r=$("#toast-root");
      baixo da pilula de ganhos */
   function place(){
     var t=r.firstChild;if(!t)return;
-    /* folha aberta: aviso abaixo do titulo da folha, nunca sobre
-       titulo nem botoes do rodape */
+    /* 1.8.143: aviso em faixa livre, medido na tela de verdade:
+       abaixo do topo (ganhos, instrucao, logo) e acima do rodape
+       (menu, estado do entregador, deslize). Nunca sobre botao. */
+    var top=10;
     var sheet=document.querySelector(".overlay .sheet");
     if(sheet){var sr=sheet.getBoundingClientRect();
-      t.style.top=Math.round(Math.max(10,sr.top+58))+"px";return}
-    var anchor=document.querySelector(".cnav-top")||
-      document.querySelector(".cmap-top")||
-      document.querySelector(".topbar");
-    if(anchor){var rect=anchor.getBoundingClientRect();
-      if(rect.bottom>0)t.style.top=Math.round(rect.bottom+8)+"px"}
+      top=Math.max(10,sr.top+58)}
+    else{
+      var anchor=document.querySelector(".cnav-top")||
+        document.querySelector(".cmap-top")||
+        document.querySelector(".home-top")||
+        document.querySelector(".topbar");
+      if(anchor){var rect=anchor.getBoundingClientRect();
+        if(rect.bottom>0)top=Math.round(rect.bottom+8)}
+    }
+    var bottomEls=document.querySelectorAll(
+      "nav.tabs,.cust-nav,.cmap-bottom,.cnav-bottom");
+    var limit=window.innerHeight-10;
+    bottomEls.forEach(function(el){
+      var br=el.getBoundingClientRect();
+      if(br.height>0&&br.top>0&&br.top<window.innerHeight)
+        limit=Math.min(limit,br.top-8);
+    });
+    var h=t.getBoundingClientRect().height||52;
+    if(top+h>limit)top=Math.max(10,limit-h);
+    t.style.top=Math.round(top)+"px";
   }
   place();
   /* a faixa da virada pode crescer para duas linhas logo depois
@@ -9251,7 +9274,7 @@ function homeThemeScene(theme){
     '<path d="M196 134l6 16-6-4-6 4z" fill="#FC0D1A"/>'+
     '<path d="M196 166l-6-16 6 4 6-4z" fill="#fff"/></svg>';
 }
-function homeStoreMapBg(){
+function homeThemeMapBg(){
   function pin(x,y,c,sc){
     return '<g transform="translate('+x+' '+y+') scale('+(sc||1)+')">'+
       '<path d="M0-17c-9.5 0-16 6.8-16 15.5C-16 8 0 19 0 19S16 8 16-1.5'+
@@ -9306,7 +9329,7 @@ function homeThemeHero(theme){
   var dots="";
   for(var i=0;i<4;i++)dots+='<i class="'+(i===dotIdx?"on":"")+'"></i>';
   return '<section class="home-hero theme theme-'+theme+'">'+
-    (theme==="loja"?homeStoreMapBg():"")+
+    homeThemeMapBg()+
     '<div class="home-theme-scene" aria-hidden="true">'+homeThemeScene(theme)+"</div>"+
     '<div class="home-theme-chip c1" aria-hidden="true">'+
       '<span class="tc-t">'+t.chip1T+'</span><span class="tc-s">'+t.chip1S+"</span>"+
@@ -11548,9 +11571,26 @@ function pushRouteFor(role){
 var APP_UPDATE={bound:false,shown:false,checking:false,pendingVersion:"",dismissedVersion:"",watchBound:false};
 function appUpdateUnsafeNow(){
   /* 1.8.33: folha aberta tambem segura o aviso — ele nunca cobre
-     titulo nem botoes de folha; aparece quando ela fechar */
+     titulo nem botoes de folha; aparece quando ela fechar.
+     1.8.143: folha do entregador aberta tambem segura. */
   return !!(S.callId||isTyping()||(typeof NAV!=="undefined"&&NAV.sheetCur)||
-    document.querySelector(".overlay .sheet"));
+    document.querySelector(".overlay .sheet")||
+    document.querySelector(".cmap-bottom.open"));
+}
+function placeAppUpdateBanner(wrap){
+  if(!wrap||!wrap.parentNode)return;
+  /* acima do rodape que estiver na tela (menu do cliente/loja,
+     estado+botao do entregador, deslize da navegacao), com respiro */
+  var bottom=96;
+  document.querySelectorAll("nav.tabs,.cust-nav,.cmap-bottom,.cnav-bottom,"+
+    "#hold-available,.cmap-fabs .cmap-fab:last-child")
+    .forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.height>0&&r.top>0&&r.top<window.innerHeight)
+        bottom=Math.max(bottom,Math.round(window.innerHeight-r.top+10));
+    });
+  wrap.style.bottom="calc("+bottom+"px + "+
+    "max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))";
 }
 function showAppUpdateBanner(version){
   if(version&&version===APP_VERSION)return;
@@ -11567,7 +11607,7 @@ function showAppUpdateBanner(version){
      grande sobre a tela, nao cobre titulo nem botoes do topo)
      e some sozinha em poucos segundos */
   wrap.style.cssText="position:fixed;left:50%;transform:translateX(-50%);"+
-    "bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:2147483000;"+
+    "bottom:96px;z-index:2147483000;"+
     "display:flex;gap:6px;align-items:stretch;max-width:calc(100vw - 24px)";
   var bar=document.createElement("button");
   bar.type="button";
@@ -11612,6 +11652,8 @@ function showAppUpdateBanner(version){
   });
   wrap.appendChild(bar);wrap.appendChild(later);
   document.body.appendChild(wrap);
+  placeAppUpdateBanner(wrap);
+  setTimeout(function(){placeAppUpdateBanner(wrap)},450);
   /* some sozinho: quem nao tocou nao fica com aviso na tela;
      ele volta na proxima checagem/retorno ao app */
   clearTimeout(APP_UPDATE.hideTimer);
@@ -22777,6 +22819,11 @@ function openCourierMenu(){
       (it[4]?'<span class="chip amber">'+it[4]+"</span>":"")+
       '<span class="sc-chev" aria-hidden="true">›</span></button>';
   }).join("");
+  h+='<button class="profile-item" data-action="switch-to-client">'+
+     '<span class="avatar courier">🛍️</span>'+
+     '<span class="grow"><strong style="font-size:17px">Trocar para cliente</strong><br>'+
+     '<span class="small">Pedir agora sem sair da conta; as chamadas pausam</span></span>'+
+     '<span class="sc-chev" aria-hidden="true">›</span></button>';
   h+='<button class="profile-item" data-action="toggle-theme">'+
      '<span class="avatar courier"><span class="theme-ic" aria-hidden="true"></span></span>'+
      '<span class="grow"><strong style="font-size:17px">Modo escuro / claro</strong><br>'+
@@ -29992,6 +30039,12 @@ function viewPerfil(){
      '<span class="grow"><span class="linha-t">Senha do perfil</span>'+
      '<span class="linha-s">Toque para trocar quando quiser</span></span>'+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
+  h+='<button type="button" class="linha-row" data-action="switch-to-client">'+
+     '<span class="linha-ic" aria-hidden="true">🛍️</span>'+
+     '<span class="grow"><span class="linha-t">Trocar para cliente</span>'+
+     '<span class="linha-s">Abre o Pedir agora sem sair da sua conta'+
+     (m.role==="courier"?" e pausa as chamadas":"")+'</span></span>'+
+     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   h+=installButtonHtml();
   h+='<div class="linha-discreta"><span class="grow">Sessão neste aparelho</span>'+
      '<button type="button" class="pass-btn" data-action="logout-profile">Sair da conta</button></div>';
@@ -34116,6 +34169,25 @@ async function doActionInner(action,el){
       case "home-show-all-doors":
         lsSet("vv_home_hidden",[]);S._homeHiddenOpen=false;render();break;
       case "go-cliente": goCliente();break;
+      case "switch-to-client": {
+        /* 1.8.143: sair do modo entregador/loja para pedir como
+           cliente, sem sair da conta nem passar pela apresentacao
+           (onde a opcao Pedir pode estar oculta). Corrida/chamada
+           em andamento nao se abandona trocando de perfil. */
+        if(S.callId||(m&&m.role==="courier"&&courierActive().length)){
+          toast("Você está em corrida: termine a entrega para trocar para cliente.",5200);break}
+        if(typeof pilotActive==="function"&&pilotActive()&&
+           !(pilotLoad()&&pilotLoad().minimized)){
+          toast("Trajeto do piloto em andamento: minimize ou termine para trocar para cliente.",5200);break}
+        NAV.suppress++;
+        try{closeAllSheets()}finally{NAV.suppress--}
+        if(m&&m.role==="courier"&&m.available){
+          await setCourierOffline(m);
+          m.available=false;
+          toast("Chamadas pausadas. Você entrou como cliente; sua conta de entregador continua neste aparelho.",5200);
+        }
+        goCliente();
+        break}
       case "go-entrada": goEntrada(el.getAttribute("data-role"));break;
       case "home-profile": {
         /* ícone de perfil do topo: quem tem perfil salvo continua nele
@@ -37649,7 +37721,8 @@ window.addEventListener("beforeunload",navSaveBeforeLeave);
    nos botões da própria chamada.
    ===================================================================== */
 var NAV={ready:false,stack:[],index:-1,applying:false,suppress:0,
-  expectIdx:null,expectAt:0,popAt:0,sheetStack:[],sheetCur:null,
+  expectIdx:null,expectAt:0,popAt:0,welcomeGuard:false,welcomeBackAt:0,
+  sheetStack:[],sheetCur:null,
   sheetHook:null,closingSheet:false,restoringSheet:false,
   pendingSheet:null,pendingPin:null,pendingChain:null,restoreScroll:null,
   touched:{},lastDraftJson:{},draftBaseline:{},draftLastApplied:{},
@@ -37779,6 +37852,18 @@ function navUrl(route){
   return location.pathname+location.search+(route?"#/"+route:"");
 }
 function navState(snap,idx){return {vvNav:1,idx:idx,snap:snap}}
+/* 1.8.143: na apresentacao, o voltar do telefone nao fecha o app
+   de primeira: uma entrada guarda fica por cima dela; o primeiro
+   voltar so avisa, o segundo seguido (2,5s) sai de verdade. */
+function navEnsureWelcomeGuard(){
+  if(S.screen!=="welcome"||NAV.index!==0||NAV.sheetCur||pinMapState||
+     NAV.welcomeGuard)return;
+  NAV.welcomeGuard=true;
+  try{
+    var st=navState(navWelcomeSnap(),0);st.guard=1;
+    history.pushState(st,"",navUrl(""));
+  }catch(e){NAV.welcomeGuard=false}
+}
 function navPersist(snap){
   if(S.screen==="pilot-share")return;
   snap=snap||navSnapshot();
@@ -37930,6 +38015,7 @@ function navSync(){
     NAV.pendingChain=null;NAV.expectIdx=null; /* não veio: ressincroniza */
   }
   var snap=navSnapshot(),key=navKey(snap);
+  if(snap.screen!=="welcome")NAV.welcomeGuard=false;
   if(NAV.index<0||!NAV.stack[NAV.index]){
     /* primeira tela já interna (ex.: abriu o app em corrida, na
        navegação): a tela inicial/etapa fica embaixo na pilha, para o
@@ -37940,8 +38026,10 @@ function navSync(){
   var cur=NAV.stack[NAV.index],curKey=navKey(cur);
   if(key===curKey||NAV.applying){
     NAV.stack[NAV.index]=snap;
-    try{history.replaceState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
-    navPersist(snap);return;
+    if(!(snap.screen==="welcome"&&NAV.welcomeGuard)){
+      try{history.replaceState(navState(snap,NAV.index),"",navUrl(snap.route))}catch(e){}
+    }
+    navPersist(snap);navEnsureWelcomeGuard();return;
   }
   var depthNew=navDepth(snap),depthCur=navDepth(cur);
   /* voltar dentro do app (botão da tela, fechar janela, aba inicial):
@@ -38058,7 +38146,30 @@ function navAfterRender(){
 window.addEventListener("popstate",function(e){
   NAV.popAt=now();
   var st=e.state;
-  if(!st||!st.vvNav||!st.snap)return; /* sair do app: tela inicial */
+  if(!st||!st.vvNav||!st.snap){
+    /* entrada antiga sem estado (link direto/reload): se estamos
+       numa area, volta para a apresentacao em vez de fechar */
+    if(S.screen!=="welcome"){
+      NAV.stack=[navWelcomeSnap()];NAV.index=0;NAV.welcomeGuard=false;
+      S.screen="welcome";S.entryRole=null;render();scrollMainTop();
+      navEnsureWelcomeGuard();
+    }
+    return;
+  }
+  if(S.screen==="welcome"&&st.snap.screen==="welcome"&&!NAV.sheetCur&&
+     !pinMapState){
+    var agora=now();
+    if(agora-(NAV.welcomeBackAt||0)<2500){
+      NAV.welcomeBackAt=0;NAV.welcomeGuard=false;
+      try{history.go(-1)}catch(err){}
+      return; /* segundo voltar seguido: sai de verdade */
+    }
+    NAV.welcomeBackAt=agora;NAV.welcomeGuard=false;
+    NAV.stack=[navWelcomeSnap()];NAV.index=0;
+    navEnsureWelcomeGuard();
+    toast("Você já está na tela inicial. Toque voltar de novo para sair.",2600);
+    return;
+  }
   if(NAV.expectIdx!=null&&st.idx===NAV.expectIdx&&now()-NAV.expectAt<4000){
     NAV.expectIdx=null;NAV.index=st.idx;
     if(NAV.pendingChain){
@@ -38079,6 +38190,7 @@ window.addEventListener("popstate",function(e){
         navUrl(NAV.stack[NAV.index].route))}catch(err){}
       navPersist(NAV.stack[NAV.index]);
     }
+    if(S.screen==="welcome"){NAV.welcomeGuard=false;navEnsureWelcomeGuard()}
     return; /* já estamos na tela certa (voltar dentro do app) */
   }
   NAV.expectIdx=null;NAV.pendingChain=null;
