@@ -3020,8 +3020,9 @@ html[data-theme="dark"] .live-map-upd{background:rgba(28,23,18,.92);color:#EDE6D
    para a loja, verde indo para o cliente (so pedidos dela) */
 /* 1.8.136 (print do dono): legenda em UMA linha, pilula unica
    harmonizada, sem cobrir o mapa nem quebrar em duas fileiras */
+/* 1.8.149: legenda acima das letras do Leaflet/OpenStreetMap */
 .store-map-legend{position:absolute;left:50%;transform:translateX(-50%);
-  bottom:8px;z-index:500;display:flex;gap:10px;flex-wrap:nowrap;
+  bottom:28px;z-index:500;display:flex;gap:10px;flex-wrap:nowrap;
   white-space:nowrap;max-width:calc(100% - 16px);pointer-events:none;
   background:rgba(28,23,18,.9);border-radius:999px;padding:5px 11px;
   box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -3078,7 +3079,7 @@ button.adm-hero-pill{font:inherit;cursor:pointer}
 button.adm-hero-pill:active{transform:scale(.96)}
 .adm-hero-pill .app-ic{width:15px;height:15px;color:#FFCC00}
 .adm-map-legend{position:absolute;left:50%;transform:translateX(-50%);
-  bottom:10px;z-index:600;display:flex;align-items:center;gap:10px;
+  bottom:30px;z-index:600;display:flex;align-items:center;gap:10px;
   background:rgba(20,12,8,.92);color:#FFF6E8;border-radius:99px;
   padding:6px 13px;font-size:11px;font-weight:850;white-space:nowrap;
   box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:calc(100% - 16px);
@@ -3193,7 +3194,7 @@ html[data-theme="dark"] .admin-side button.on{background:#FFCC00;color:#1C1712;b
   border:2.5px dashed #8A6D00;display:flex;align-items:center;justify-content:center;
   font-size:16px;font-weight:950;box-shadow:0 5px 13px rgba(0,0,0,.35)}
 .ch-map-chip{padding:4px 8px;font-size:10.5px}
-.ch-map-legend{position:absolute;left:9px;bottom:9px;z-index:500;display:flex;gap:8px;align-items:center;
+.ch-map-legend{position:absolute;left:9px;bottom:29px;z-index:500;display:flex;gap:8px;align-items:center;
   background:rgba(28,23,18,.82);color:#fff;border-radius:999px;padding:4px 9px;
   font-size:9.5px;font-weight:800;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .ch-map-legend .lg{display:inline-flex;align-items:center;gap:3px}
@@ -3698,7 +3699,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.148";
+var APP_VERSION="1.8.149";
 /* 1.8.148: Vapt-vupt Piloto separado, da MESMA base/arquivo do
    principal. A entrada /piloto/ abre este mesmo index com
    ?app=piloto#/piloto: uma publicacao atualiza os dois na mesma
@@ -12429,6 +12430,38 @@ function gotoRoute(route){
   if(location.hash===route)applyRoute();
   else location.hash=route;
 }
+/* 1.8.149: aviso antigo nao fica na bandeja depois de resolvido.
+   Fecha etiquetas de reembolso de pedido resolvido e, sem nenhuma
+   pendencia visivel com os dados ja carregados, qualquer etiqueta
+   antiga de reembolso deste aparelho. */
+async function closeOldRefundNotifications(){
+  try{
+    var t=now();
+    if(S._refundNotifCloseAt&&t-S._refundNotifCloseAt<5000)return;
+    S._refundNotifCloseAt=t;
+    if(S.mode==="cloud"&&!S.scopeInitialReady)return;
+    var pendingIds={},resolvedIds={};
+    (S.orders||[]).forEach(function(o){
+      if(orderRefundPending(o))pendingIds[o.id]=1;
+      else if(orderRefundResolved(o))resolvedIds[o.id]=1;
+    });
+    var reg=PUSH.reg;
+    if(!reg&&"serviceWorker" in navigator)
+      reg=await navigator.serviceWorker.getRegistration();
+    if(!reg||!reg.getNotifications)return;
+    var list=await reg.getNotifications();
+    list.forEach(function(n){
+      var tag=String(n.tag||"");
+      if(tag.indexOf("vapt-reembolso")!==0&&
+         tag.indexOf("vapt-contestacao")!==0)return;
+      var id=tag.replace(/^vapt-reembolso-(cliente-|ok-loja-|ok-)?/,"")
+        .replace(/^vapt-contestacao-(resposta-)?/,"");
+      if(resolvedIds[id]||!Object.keys(pendingIds).length||
+         (id&&!pendingIds[id]&&tag.indexOf("vapt-reembolso")===0))
+        n.close();
+    });
+  }catch(e){}
+}
 function alertDirect(title,body,tag,route){
   toast(title+(body?" — "+body:""),9000,
     {action:"goto-route",id:route,cta:"Toque para resolver ›"});
@@ -12436,6 +12469,7 @@ function alertDirect(title,body,tag,route){
 }
 function check128Alerts(){
   try{
+  closeOldRefundNotifications();
   var st=S._a128||(S._a128={seen:{},seeded:false,lastStatus:0,lastCustRefund:0});
   var t=now();
   /* Adm: STATUS de cliente pendente repete a cada 60s */
@@ -12506,7 +12540,9 @@ function check128Alerts(){
   }
   /* cliente: reembolso pendente repete a cada 45s; enviado avisa
      uma vez e os avisos param; status aprovado/recusado avisa */
-  if(S.screen==="cliente"||myOrderIds().length){
+  /* 1.8.149: aviso do cliente so na tela do cliente; no Adm, loja
+     ou entregador do mesmo aparelho ele duplicava o aviso certo */
+  if(S.screen==="cliente"){
     var myOrders=myOrderIds().map(orderById).filter(Boolean);
     var pendRef=myOrders.filter(orderRefundPending);
     if(pendRef.length&&t-st.lastCustRefund>=45000){
@@ -12520,12 +12556,17 @@ function check128Alerts(){
     myOrders.forEach(function(o){
       if(orderRefundResolved(o)){
         var k="rd:"+o.id+"@"+(o.refundSentAt||o.refundResolvedAt||0);
-        if(st.seen[k])return;st.seen[k]=1;
+        var seenFinal=lsGet("vv_refund_final_seen",{});
+        if(st.seen[k]||seenFinal[k]){st.seen[k]=1;return}
+        st.seen[k]=1;seenFinal[k]=now();
+        Object.keys(seenFinal).forEach(function(x){
+          if(now()-seenFinal[x]>30*86400000)delete seenFinal[x]});
+        lsSet("vv_refund_final_seen",seenFinal);
         if(!st.seeded)return;
         alertDirect(o.refundStatus==="resolvido"?"↩️ Reembolso resolvido":"↩️ Reembolso enviado",
           fmtBRL(refundDueCents(o))+" devolvidos no seu Pix. "+
           "Toque para ver o comprovante.",
-          "vapt-reembolso-ok-"+o.id,"#/cliente/pedido/"+o.id);
+          "vapt-reembolso-cliente-"+o.id,"#/cliente/pedido/"+o.id);
       }
       if(isRefundContest(o)&&o.issueStatus==="resolvido"){
         var k2="rr:"+o.id+"@"+(o.issueResolvedAt||0);
@@ -12591,7 +12632,7 @@ function check128Alerts(){
       });
     }
   }
-  if(S.screen==="cliente"||myOrderIds().length){
+  if(S.screen==="cliente"){
     myOrderIds().map(orderById).filter(Boolean).forEach(function(o){
       if(o.issueStatus==="resolvido"&&!isRefundContest(o)){
         var k="isr:"+o.id+"@"+(o.issueResolvedAt||0);
@@ -14652,7 +14693,7 @@ function paymentConfirmedText(o){
 }
 function checkNewCustomerOrders(){
   var m=me();
-  if(!m||S.authedId!==S.meId||m.role!=="store")return false;
+  if(!m||S.authedId!==S.meId||m.role!=="store"||S.screen!=="app")return false;
   var pending=pendingAppOrders();
   /* chave inclui o envio do comprovante: reenvio depois de "não caiu"
      avisa de novo, como pedido novo */
@@ -14754,9 +14795,11 @@ function storeAlertIds(pay,ref){
 }
 function syncPaymentAlerts(alreadyAlerted){
   var m=me();
-  if(!m||S.authedId!==S.meId||m.role!=="store"){stopPaymentAlerts();return}
+  if(!m||S.authedId!==S.meId||m.role!=="store"||S.screen!=="app"){
+    stopPaymentAlerts();closeOldRefundNotifications();return}
   var list=awaitingPaymentOrders(),refunds=awaitingRefundOrders();
-  if(!list.length&&!refunds.length){stopPaymentAlerts();return}
+  if(!list.length&&!refunds.length){
+    stopPaymentAlerts();closeOldRefundNotifications();return}
   var ids=storeAlertIds(list,refunds);
   if(ids!==payAlert.ids){
     payAlert.ids=ids;
@@ -14768,7 +14811,7 @@ function syncPaymentAlerts(alreadyAlerted){
   if(!payAlert.timer){
     payAlert.timer=setInterval(function(){
       var mm=me();
-      if(!mm||S.authedId!==S.meId||mm.role!=="store"){
+      if(!mm||S.authedId!==S.meId||mm.role!=="store"||S.screen!=="app"){
         stopPaymentAlerts();return}
       var cur=awaitingPaymentOrders(),curRef=awaitingRefundOrders();
       if(!cur.length&&!curRef.length){stopPaymentAlerts();return}
@@ -14817,8 +14860,10 @@ function orderItemsText(o){
    pendente nem devido, mesmo se um retrato velho trouxer
    refundStatus pendente junto do carimbo de resolucao. */
 function orderRefundResolved(o){
-  return !!o&&((o.refundResolvedAt||0)>0||
-    o.refundStatus==="enviado"||o.refundStatus==="resolvido");
+  return !!o&&((o.refundResolvedAt||0)>0||(o.refundSentAt||0)>0||
+    !!o.refundProofData||o.refundStatus==="enviado"||
+    o.refundStatus==="resolvido"||o.refundStatus==="devolvido"||
+    o.refundStatus==="concluido");
 }
 function orderFullRefund(o){
   return !!o&&(o.refundStatus==="pendente"||orderRefundResolved(o))&&
@@ -37235,7 +37280,7 @@ async function doActionInner(action,el){
         if(!rres.ok){
           toast("Este reembolso já estava resolvido — pendência limpa.",5600);
           closeSheet();render();break}
-        closeSheet();render();
+        closeSheet();render();closeOldRefundNotifications();
         toast("✅ Reembolso marcado como resolvido. Avisos parados e pendência limpa.",7000);
         break}
       case "admin-contest-reply": {
