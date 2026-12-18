@@ -39,7 +39,8 @@
     var nav=null;try{nav=JSON.parse(localStorage.getItem("vv_nav")||"null")}catch(e){}
     var cust=null;try{cust=JSON.parse(localStorage.getItem("vv_customer")||"null")}catch(e){}
     var saved=false;
-    if(["cliente","loja","entregador","admin","acompanhar"].indexOf(route)>=0)saved=true;
+    if(["cliente","loja","entregador","admin","acompanhar","piloto"].indexOf(route)>=0||
+       /[?&]app=piloto(?:&|$)/.test(location.search||""))saved=true;
     else if(nav&&nav.screen&&nav.screen!=="welcome")saved=true;
     else if(!nav&&(localStorage.getItem("vv_me")||localStorage.getItem("vv_me_profile")||
       localStorage.getItem("vv_known_customer")||
@@ -73,6 +74,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Vapt-vupt" />
 <link rel="manifest" href="assets/manifest.webmanifest" />
+<script>(function(){try{
+  if(!/[?&]app=piloto(?:&|$)/.test(location.search||""))return;
+  document.title="Vapt-vupt Piloto — Sua rota. Seu preço. Seu ganho.";
+  var ml=document.querySelector('link[rel="manifest"]');
+  if(ml)ml.setAttribute("href","piloto/manifest.webmanifest");
+  var at=document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if(at)at.setAttribute("content","Vapt-vupt Piloto");
+  var ds=document.querySelector('meta[name="description"]');
+  if(ds)ds.setAttribute("content","Vapt-vupt Piloto: rota, preço por km e ganhos do motoboy. Sua rota. Seu preço. Seu ganho.");
+}catch(e){}})();</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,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" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
 <script type="application/ld+json">
@@ -1019,6 +1030,17 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
 .cmap-top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:20;
   display:flex;align-items:flex-start;gap:10px;pointer-events:none;justify-content:flex-start}
 .cmap-top>*{pointer-events:auto}
+/* 1.8.148: marca do app Piloto separado, sem encolher o mapa */
+.pilot-only-brand{display:flex;align-items:center;gap:7px;min-height:46px;max-width:53%;overflow:hidden;
+  padding:5px 12px 5px 6px;border-radius:999px;background:var(--ink);color:#fff;
+  box-shadow:0 6px 20px rgba(28,23,18,.32);min-width:0}
+.pilot-only-brand img{width:36px;height:36px;object-fit:contain;flex:none}
+.pilot-only-brand .pb-name{display:block;font-size:13px;font-weight:950;line-height:1.05;white-space:nowrap}
+.pilot-only-brand .pb-name span{color:var(--yellow);letter-spacing:.04em}
+.pilot-only-brand .pb-phrase{display:block;font-size:9.5px;font-weight:800;
+  color:#E8DED2;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmap-top.pilot-only-top .cmap-earnings{margin-left:auto}
+@media (max-width:380px){.pilot-only-brand .pb-phrase{display:none}}
 .cmap-menu{flex:none;width:44px;height:44px;border:0;border-radius:16px;background:#fff;color:var(--ink);
   font-size:23px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 18px rgba(28,23,18,.25)}
@@ -3676,7 +3698,17 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.147";
+var APP_VERSION="1.8.148";
+/* 1.8.148: Vapt-vupt Piloto separado, da MESMA base/arquivo do
+   principal. A entrada /piloto/ abre este mesmo index com
+   ?app=piloto#/piloto: uma publicacao atualiza os dois na mesma
+   versao, sem copia atrasada. Nesse modo so existe o piloto:
+   sem cliente, loja, entregador, pedidos, chamadas ou Adm
+   (nem a entrada discreta). Dados locais do piloto continuam
+   nas mesmas chaves do mesmo dominio. */
+var PILOT_ONLY=/[?&]app=piloto(?:&|$)/.test(location.search||"");
+function pilotOnlyUi(){return PILOT_ONLY||pilotGuestMode()}
+function navStorageKey(){return PILOT_ONLY?"vv_nav_piloto":"vv_nav"}
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4619,8 +4651,10 @@ function installButtonHtml(){
   if(typeof vvNative==="function"&&vvNative())
     return '<p class="hint center">Você já está no app instalado. Se houver dois ícones do Vapt-vupt, segure o atalho do navegador e toque em <strong>Remover</strong>; mantenha este app.</p>';
   if(isStandaloneApp())return "";
-  return '<button class="btn amber btn-block mt" data-action="install-app">'+appIcon("instalar")+'Instalar o app neste aparelho</button>'+
-    '<p class="hint center">Instale para abrir o Vapt-vupt direto da tela inicial, em tela cheia.</p>';
+  return '<button class="btn amber btn-block mt" data-action="install-app">'+appIcon("instalar")+
+    (PILOT_ONLY?"Instalar o Vapt-vupt Piloto":"Instalar o app neste aparelho")+"</button>"+
+    '<p class="hint center">Instale para abrir o '+(PILOT_ONLY?"Vapt-vupt Piloto":"Vapt-vupt")+
+    ' direto da tela inicial, em tela cheia.</p>';
 }
 function hideSplash(){
   if(splashHidden)return;splashHidden=true;
@@ -4632,11 +4666,11 @@ window.addEventListener("beforeinstallprompt",function(e){
   e.preventDefault();
   if(typeof vvNative==="function"&&vvNative())return;
   deferredInstall=e;
-  if(!isTyping()&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="entrada"||
+  if(!isTyping()&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="entrada"||S.screen==="piloto"||
      (S.screen==="app"&&S.tab==="perfil")))render();
 });
 window.addEventListener("appinstalled",function(){
-  deferredInstall=null;toast("Vapt-vupt instalado! Abra pelo ícone na tela inicial. 🎉",5200);
+  deferredInstall=null;toast((PILOT_ONLY?"Vapt-vupt Piloto":"Vapt-vupt")+" instalado! Abra pelo ícone na tela inicial. 🎉",5200);
   if(!isTyping())render();
 });
 function toast(msg,ms,act){var r=$("#toast-root");
@@ -8744,6 +8778,12 @@ function updateTimerTexts(){
   if(typeof updateCourierMapMarker==="function")updateCourierMapMarker();
 }
 function render(force){
+  /* 1.8.148: no Piloto separado nenhuma tela de cliente/loja/
+     entregador/Adm desenha, venha de onde vier (link, aviso,
+     voltar, tela salva antiga). Acompanhar ao vivo continua. */
+  if(PILOT_ONLY&&S.screen!=="piloto"&&S.screen!=="pilot-share"){
+    S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
+  }
   var app=$("#app");
   var prevMain=app.querySelector("main");
   var prevScroll=prevMain?prevMain.scrollTop:0;
@@ -8973,6 +9013,21 @@ function setRoute(route){
 function applyRoute(){
   var parts=(location.hash||"").replace(/^#\/?/,"").split("/");
   var r=parts[0];
+  if(PILOT_ONLY&&r!=="acompanhar"){
+    S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
+    if(location.hash!=="#/piloto"){
+      try{history.replaceState(history.state,"",
+        location.pathname+location.search+"#/piloto")}catch(e){}
+    }
+    render();scrollMainTop();return;
+  }
+  if(r==="piloto"){
+    S.screen="piloto";S._pilotGuest=true;render();scrollMainTop();
+    startLocationWatch();updateWakeLock();
+    if(pilotUserShouldAsk())openPilotUserSheet(null);
+    else pilotUserTouch();
+    return;
+  }
   if(r==="acompanhar"){
     /* link do piloto particular: quem recebe acompanha a motinha
        sem login, só durante o trajeto (o documento expira e some) */
@@ -9020,7 +9075,7 @@ function applyRoute(){
        voltando para onde estava, mantem a aba salva (1.8.17).
        So o aviso de recuperacao pousa direto no pedido. */
     if(S.screen==="admin"&&!parts[1]){
-      var navSalvo=lsGet("vv_nav",null);
+      var navSalvo=lsGet(navStorageKey(),null);
       S.adminTab=(navSalvo&&navSalvo.route==="admin"&&navSalvo.adminTab)
         ?navSalvo.adminTab:"mapa";
     }
@@ -9051,10 +9106,11 @@ function knownCustomer(){
   var c=customerData();
   if(c&&(c.appCustomerId||c.name||c.phone||c.address))return true;
   if(myOrderIds().length)return true;
-  var nav=lsGet("vv_nav",null);
+  var nav=lsGet(navStorageKey(),null);
   return !!(nav&&nav.route==="cliente");
 }
 function goCliente(){
+  if(PILOT_ONLY){S.screen="piloto";S._pilotGuest=true;render();return}
   lsSet("vv_known_customer",1);
   S.screen="cliente";S.custView="lojas";setRoute("cliente");render();scrollMainTop();
 }
@@ -9612,6 +9668,7 @@ function saveHomeAddress(){
   toast(haAddr?"Endereço de entrega salvo.":"Endereço apagado.");
 }
 function openAdminHidden(){
+  if(PILOT_ONLY)return; /* sem entrada discreta do Adm no Piloto */
   S.screen=(S.adminAuthed&&S.authRole==="admin")?"admin":"admin-login";
   if(S.screen==="admin")S.adminTab="mapa";
   setRoute("admin");render();scrollMainTop();
@@ -12207,6 +12264,7 @@ async function ensurePushToken(){
   }catch(e){PUSH.lastError="token";return false}
 }
 function pushOnEnter(){ /* ao entrar/abrir logado: prepara SW e token, sem pedir permissão */
+  if(PILOT_ONLY)return; /* Piloto nao registra aviso de corrida/pedido */
   if(pushPermission()!=="granted")return;
   registerPushSw(false).then(function(){ensurePushToken()});
 }
@@ -25721,7 +25779,7 @@ async function pilotShareProbe(){
   return S._pilotShareOk;
 }
 function pilotShareBoxHtml(){
-  if(pilotGuestMode())
+  if(pilotGuestMode()&&!PILOT_ONLY)
     return '<p class="small">🔗 Compartilhar localização ao vivo é do '+
       'entregador cadastrado. No piloto sem cadastro, o trajeto fica '+
       'só neste aparelho.</p>';
@@ -26713,18 +26771,22 @@ function openPilotConfirm(dest,keepNoCharge){
     '<input type="text" id="pilot-client-name" placeholder="Nome do cliente (se for corrida por fora)" '+
     'autocomplete="off" aria-label="Nome do cliente">'+
     '<button class="btn ghost" data-action="pilot-client-save">Salvar cliente</button></div>')+
-    (pilotGuestMode()
+    (PILOT_ONLY
+      ?'<div class="okbox">🪖 <strong>Vapt-vupt Piloto.</strong> '+
+       'Só você e o destino — sem chamadas das lojas neste app.</div>'
+      :pilotGuestMode()
       ?'<div class="okbox">🪖 <strong>Modo piloto particular.</strong> '+
        'Sem cadastro e sem chamadas das lojas — só você e o destino. '+
        'Para receber entregas, cadastre-se como entregador (a aprovação '+
        'é do administrador).</div>'
       :"<h3>Durante o trajeto, as lojas podem te chamar?</h3>")+
+    (PILOT_ONLY?"":
     '<button type="button" class="pilot-choice sel" data-action="pilot-choice" data-choice="pausar" aria-pressed="true" role="radio" aria-checked="true">'+
     '<span class="pc-mark" aria-hidden="true">✓</span>'+
     (avail?"⏸ Pausar para as lojas":"⏸ Continuar pausado")+
     '<span class="s-sub">Ninguém te chama durante o trajeto.'+
-    (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>"+
-    (pilotGuestMode()?""
+    (avail?" Ao chegar, você volta a ficar disponível sozinho.":"")+"</span></button>")+
+    (pilotOnlyUi()?""
       :courierApproved(m)
       ?'<button type="button" class="pilot-choice" data-action="pilot-choice" data-choice="disponivel" aria-pressed="false" role="radio" aria-checked="false">'+
        '<span class="pc-mark" aria-hidden="true">✓</span>'+
@@ -26760,7 +26822,8 @@ async function pilotStart(){
        perfil vira "confira sua internet". */
     var isCourier=!!(m&&m.role==="courier"&&S.authedId===S.meId);
     var wasAvailable=!!(isCourier&&m.available&&courierApproved(m));
-    var wantAvail=!!(isCourier&&S.pilotChoice==="disponivel"&&courierApproved(m));
+    var wantAvail=PILOT_ONLY?wasAvailable:
+      !!(isCourier&&S.pilotChoice==="disponivel"&&courierApproved(m));
     if(isCourier&&wantAvail!==wasAvailable){
       try{
         await dbUpdate("profiles",m.id,{available:wantAvail,heartbeatAt:now()});
@@ -26805,10 +26868,10 @@ async function pilotStart(){
     NAVRT.fetchSeq++;NAVRT.fetching=false;NAVRT.fallback=false;
     navResetLayers();courierFollow=true;
     closeAllSheets();
-    if(pilotGuestMode())S.screen="piloto";
+    if(pilotOnlyUi()){S.screen="piloto";S._pilotGuest=true}
     else{S.tab="inicio";S.courierSheetOpen=false}
     render();startLocationWatch();updateWakeLock();
-    toast(pilotGuestMode()?"Modo piloto começando — bom caminho!"
+    toast(pilotOnlyUi()?"Modo piloto começando — bom caminho!"
       :wantAvail
       ?"Modo piloto começando — você continua disponível para as lojas."
       :"Modo piloto começando — pausado para as lojas. Bom caminho!",2600);
@@ -26846,7 +26909,7 @@ async function pilotFinish(cancelled){
     if(m.available){S.callDeclined={};S.busyCallSeen={};startHeartbeat()}
     else stopHeartbeat();
   }
-  if(pilotGuestMode())S.screen="piloto";else S.tab="inicio";
+  if(pilotOnlyUi()){S.screen="piloto";S._pilotGuest=true}else S.tab="inicio";
   render();checkIncomingCall();updateWakeLock();
   if(gainRec){openPilotReceive(gainRec.id);return}
   toast(cancelled?"Trajeto particular cancelado."
@@ -26941,7 +27004,11 @@ function viewPilotGuest(){
     '<div class="cmap-attrib">© OpenStreetMap</div>';
   /* 1.8.36: a pilula do topo so nomeia o modo; quem chama para a
      acao e o botao de baixo (sem duplicar "Ir para um lugar"). */
-  h+='<div class="cmap-top">'+pilotEarningsPillHtml()+'</div>';
+  h+='<div class="cmap-top'+(PILOT_ONLY?" pilot-only-top":"")+'">'+
+    (PILOT_ONLY?'<div class="pilot-only-brand"><img src="'+LOGO+'" alt="">'+
+      '<span><span class="pb-name">Vapt-vupt <span>PILOTO</span></span>'+
+      '<span class="pb-phrase">Sua rota. Seu preço. Seu ganho.</span></span></div>':"")+
+    pilotEarningsPillHtml()+'</div>';
   if(p&&p.minimized)
     h+='<div class="pilot-banner"><div class="pb-t">'+pilotHelmetIcon("sm")+
       ' Trajeto particular<span class="s-sub">Para '+esc(p.name)+
@@ -26969,7 +27036,11 @@ function viewPilotGuest(){
     '<div class="pilot-guest-row">'+
     '<button type="button" class="btn red pilot-guest-go" data-action="pilot-open">'+
     'Ir para um lugar</button>'+
-    '<button type="button" class="btn ghost pilot-guest-back" data-action="pilot-exit">Voltar</button>'+
+    (PILOT_ONLY
+      ?(isStandaloneApp()
+        ?'<button type="button" class="btn ghost pilot-guest-back" data-action="pilot-profile-open">Perfil</button>'
+        :'<button type="button" class="btn ghost pilot-guest-back" data-action="install-app">Instalar</button>')
+      :'<button type="button" class="btn ghost pilot-guest-back" data-action="pilot-exit">Voltar</button>')+
     "</div></div></main>";
   return h;
 }
@@ -27002,7 +27073,7 @@ function pilotNavHtml(){
       "</div></div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
   /* 1.8.57: sem pilula de ganhos navegando (oculta na corrida) */
-  if(!pilotGuestMode())h+=gavetaTabHtml();
+  if(!pilotOnlyUi())h+=gavetaTabHtml();
   h+=pilotHudHtml();
   h+='<div class="cnav-fabs">'+
     '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
@@ -27012,7 +27083,7 @@ function pilotNavHtml(){
       appIcon("megafone")+"</button>"+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
-    (pilotGuestMode()?"":bagFabHtml("cnav-fab"))+
+    (pilotOnlyUi()?"":bagFabHtml("cnav-fab"))+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
       'data-action="courier-center" aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
@@ -28461,6 +28532,9 @@ function speakCall(d,repeat){
   }
 }
 function checkIncomingCall(){
+  if(PILOT_ONLY){S.callId=null;S.rescueCallId=null;stopRinging();
+    var cr=document.getElementById("call-root");if(cr)cr.innerHTML="";
+    updateWakeLock();return}
   updateWakeLock();
   var m=me();
   if(!m||S.authedId!==S.meId||m.role!=="courier"||!m.available||
@@ -28547,6 +28621,8 @@ function checkIncomingCall(){
   }
 }
 function renderCallOverlay(){
+  if(PILOT_ONLY){var pr=document.getElementById("call-root");
+    if(pr)pr.innerHTML="";return}
   /* 1.8.90: janela nativa por cima de outros apps acompanha a
      mesma chamada (so com o app atras de outro app) */
   try{vvOverlayWire();vvOverlaySync()}catch(e){}
@@ -33937,6 +34013,19 @@ async function doAction(action,el){
   return doActionInner(action,el);
 }
 async function doActionInner(action,el){
+  /* 1.8.148: no Piloto separado so acoes do piloto passam.
+     Qualquer outra (cliente/loja/entregador/Adm/pedido/chamada)
+     para aqui, mesmo se um botao antigo aparecer na tela. */
+  if(PILOT_ONLY&&action.indexOf("pilot-")!==0&&
+     action.indexOf("rua-")!==0&&
+     ["toggle-theme","courier-center","courier-sos","nav-voice-toggle",
+      "courier-nav-fit","close-sheet","overlay-bg","install-app",
+      "map-clean-toggle","gain-eye","open-pin-map","go-piloto",
+      "emergency-call"].indexOf(action)<0){
+    S.screen="piloto";S._pilotGuest=true;closeAllSheets();render();
+    toast("Este é o Vapt-vupt Piloto — só o modo piloto aqui. 🪖",4200);
+    return;
+  }
   var id=el.getAttribute("data-id");
   var m=me();
   if(typeof admHelpLog==="function")admHelpLog(action);
@@ -34028,6 +34117,7 @@ async function doActionInner(action,el){
         if(!pilotUserLocal())lsSet("vv_pilot_user_skipped",now());
         pilotUserContinue();render();break;
       case "pilot-exit":
+        if(PILOT_ONLY){S.screen="piloto";S._pilotGuest=true;render();break}
         S.screen="welcome";S._pilotGuest=false;render();scrollMainTop();break;
       case "pilot-open":
         if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-confirm")closeSheet();
@@ -38401,6 +38491,7 @@ var DRAFTS_KEY="vv_form_drafts",PHOTO_DRAFTS_KEY="vv_photo_drafts";
 
 function navRouteOf(snap){
   if(!snap)return "";
+  if(snap.screen==="piloto")return "piloto";
   if(snap.screen==="cliente")return "cliente";
   if(snap.screen==="admin"||snap.screen==="admin-login")return "admin";
   if(snap.screen==="app"||snap.screen==="entrada"||snap.screen==="register"||
@@ -38448,9 +38539,20 @@ function clearPersonalDraftsOnLogout(){
   NAV.stack=[navWelcomeSnap()];NAV.index=0;NAV.expectIdx=null;
   NAV.pendingChain=null;NAV.pendingSheet=null;NAV.pendingPin=null;
   NAV.logoutAt=now(); /* popstate atrasado nao regrava a tela que saiu */
-  lsSet("vv_nav",navWelcomeSnap());
+  lsSet(navStorageKey(),navWelcomeSnap());
 }
 function navWelcomeSnap(){
+  /* no Piloto separado a raiz e o piloto (voltar nao cai na
+     apresentacao do principal) */
+  if(PILOT_ONLY)return {v:1,screen:"piloto",entryRole:null,tab:"inicio",
+    storeSub:"chamar",finSub:"resumo",finFilter:"resumo",
+    pedidosFilter:"ativos",adminTab:"mapa",adminMenuStoreId:null,
+    adminDeliveryFilter:"todos",custView:"lojas",custStoreId:null,
+    custOrderId:null,custDeliveryId:null,custSearch:"",detailId:null,
+    editingProfileId:null,registerRole:"store",registerFrom:null,
+    adminReturn:false,loginProfileId:null,editingProductId:null,
+    acertoOpen:null,sheetKind:null,sheetId:null,pinTarget:null,
+    courierNav:false,courierSheetOpen:false,route:"piloto"};
   return {v:1,screen:"welcome",entryRole:null,tab:"inicio",
     storeSub:"chamar",finSub:"resumo",finFilter:"resumo",
     pedidosFilter:"ativos",adminTab:"mapa",adminMenuStoreId:null,
@@ -38463,6 +38565,8 @@ function navWelcomeSnap(){
 }
 function navSnapshot(){
   if(S.screen==="welcome"&&!NAV.sheetCur&&!pinMapState)
+    return navWelcomeSnap();
+  if(PILOT_ONLY&&S.screen==="piloto"&&!NAV.sheetCur&&!pinMapState)
     return navWelcomeSnap();
   var snap={
     v:1,screen:S.screen,entryRole:S.entryRole||null,
@@ -38499,7 +38603,7 @@ function navDepth(snap){
   else if(snap.screen==="entrada")d=1;
   else if(snap.screen==="profile-login")d=2;
   else if(snap.screen==="admin-login")d=1;
-  else if(snap.screen==="piloto")d=1; /* 1.8.62: piloto nao e raiz */
+  else if(snap.screen==="piloto")d=PILOT_ONLY?0:1; /* no app separado, piloto e raiz */
   else if(snap.screen==="register")
     d=snap.registerFrom==="welcome"?1:2;
   else if(snap.screen==="admin")d=snap.adminTab==="mapa"?1:2;
@@ -38526,12 +38630,12 @@ function navState(snap,idx){return {vvNav:1,idx:idx,snap:snap}}
    de primeira: uma entrada guarda fica por cima dela; o primeiro
    voltar so avisa, o segundo seguido (2,5s) sai de verdade. */
 function navEnsureWelcomeGuard(){
-  if(S.screen!=="welcome"||NAV.index!==0||NAV.sheetCur||pinMapState||
-     NAV.welcomeGuard)return;
+  if((S.screen!=="welcome"&&!(PILOT_ONLY&&S.screen==="piloto"))||
+     NAV.index!==0||NAV.sheetCur||pinMapState||NAV.welcomeGuard)return;
   NAV.welcomeGuard=true;
   try{
     var st=navState(navWelcomeSnap(),0);st.guard=1;
-    history.pushState(st,"",navUrl(""));
+    history.pushState(st,"",navUrl(PILOT_ONLY?"piloto":""));
   }catch(e){NAV.welcomeGuard=false}
 }
 function navPersist(snap){
@@ -38552,7 +38656,7 @@ function navPersist(snap){
   var mn=document.querySelector("main");
   keep.scroll=mn?mn.scrollTop:0;
   keep.at=now();
-  lsSet("vv_nav",keep);
+  lsSet(navStorageKey(),keep);
 }
 /* valida e aplica um snapshot salvo/histórico; devolve aviso discreto
    quando precisou cair para uma tela inicial segura */
@@ -38588,6 +38692,7 @@ function navApplySnapshot(snap){
   S.courierSheetOpen=!!snap.courierSheetOpen;
   NAV.pendingSheet=null;NAV.pendingPin=null;
   var screen=snap.screen||"welcome";
+  if(PILOT_ONLY)screen="piloto"; /* historico/tela salva antiga nao abre outra area */
   if(screen==="app"){
     var m=me();
     if(m&&S.authedId===S.meId)S.screen="app";
@@ -38819,15 +38924,20 @@ window.addEventListener("popstate",function(e){
   if(!st||!st.vvNav||!st.snap){
     /* entrada antiga sem estado (link direto/reload): se estamos
        numa area, volta para a apresentacao em vez de fechar */
-    if(S.screen!=="welcome"){
+    if(PILOT_ONLY){
+      NAV.stack=[navWelcomeSnap()];NAV.index=0;NAV.welcomeGuard=false;
+      S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
+      render();scrollMainTop();navEnsureWelcomeGuard();
+    }else if(S.screen!=="welcome"){
       NAV.stack=[navWelcomeSnap()];NAV.index=0;NAV.welcomeGuard=false;
       S.screen="welcome";S.entryRole=null;render();scrollMainTop();
       navEnsureWelcomeGuard();
     }
     return;
   }
-  if(S.screen==="welcome"&&st.snap.screen==="welcome"&&!NAV.sheetCur&&
-     !pinMapState){
+  if(((S.screen==="welcome"&&st.snap.screen==="welcome")||
+       (PILOT_ONLY&&S.screen==="piloto"&&st.snap.screen==="piloto"))&&
+     !NAV.sheetCur&&!pinMapState){
     var agora=now();
     if(agora-(NAV.welcomeBackAt||0)<2500){
       NAV.welcomeBackAt=0;NAV.welcomeGuard=false;
@@ -38837,7 +38947,8 @@ window.addEventListener("popstate",function(e){
     NAV.welcomeBackAt=agora;NAV.welcomeGuard=false;
     NAV.stack=[navWelcomeSnap()];NAV.index=0;
     navEnsureWelcomeGuard();
-    toast("Você já está na tela inicial. Toque voltar de novo para sair.",2600);
+    toast(PILOT_ONLY?"Você já está no Vapt-vupt Piloto. Toque voltar de novo para sair.":
+      "Você já está na tela inicial. Toque voltar de novo para sair.",2600);
     return;
   }
   if(NAV.expectIdx!=null&&st.idx===NAV.expectIdx&&now()-NAV.expectAt<4000){
@@ -39153,7 +39264,10 @@ function navSeedChain(snap){
   base.courierNav=!!snap.courierNav;
   /* a apresentação fica sempre embaixo de qualquer área: o voltar
      na raiz do perfil/cliente/admin cai nela, nunca sai do app */
-  if(snap.screen!=="welcome")chain.push(navWelcomeSnap());
+  if(PILOT_ONLY){
+    /* cadeia curta: raiz piloto (+ folha/perfil por cima) */
+    if(snap.sheetKind||snap.pinTarget)chain.push(navWelcomeSnap());
+  }else if(snap.screen!=="welcome")chain.push(navWelcomeSnap());
   if(snap.screen==="cliente"){
     chain.push(clone({custView:"lojas"}));
     if(snap.custView==="checkout")chain.push(clone({custView:"loja"}));
@@ -39203,8 +39317,24 @@ function navSeedHistory(snap){
 }
 function navBootRestore(){
   restorePhotoDrafts();
+  if(PILOT_ONLY){
+    NAV.ready=true;
+    var _route=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
+    if(_route==="acompanhar"){S.screen="pilot-share";render();return}
+    S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
+    var _saved=lsGet(navStorageKey(),null);
+    NAV.pendingSheet=(_saved&&_saved.sheetKind==="pilot-profile")
+      ?{kind:"pilot-profile",id:null}:null;
+    NAV.pendingPin=null;NAV.restoreScroll=null;
+    navSeedHistory(navSnapshot());
+    render();scrollMainTop();navReopenPending();navSync();
+    startLocationWatch();updateWakeLock();
+    if(pilotUserShouldAsk())setTimeout(function(){openPilotUserSheet(null)},350);
+    else pilotUserTouch();
+    return;
+  }
   var route=(location.hash||"").replace(/^#\/?/,"").split("/")[0];
-  var saved=lsGet("vv_nav",null);
+  var saved=lsGet(navStorageKey(),null);
   var msg="";
   NAV.ready=true;
   if(!route&&S._coldWelcome){
@@ -39299,6 +39429,7 @@ function navBootRestore(){
 
 /* ================= início ================= */
 function captureReferralInvite(){
+  if(PILOT_ONLY)return; /* convite de cliente nao entra no Piloto */
   try{
     var m=(location.search||"").match(/[?&]convite=([^&#]+)/)||
           (location.hash||"").match(/[?&]convite=([^&#]+)/);
@@ -39342,8 +39473,8 @@ async function connectCloud(){
     if(S._inviteOpen){S._inviteOpen=false;S.screen="cliente";
       S.custView="perfil";setRoute("cliente");render();scrollMainTop();
       toast("🎁 Convite recebido! Faça seu cadastro aqui: na sua primeira compra, quem te indicou ganha um cupom — e você ganha seu código para indicar também.",8000);}
-    startLocationWatch();startHeartbeat();updateWakeLock();checkIncomingCall();pushOnEnter();
-    checkSharedProof(); /* comprovante compartilhado do banco cai no pedido */
+    startLocationWatch();updateWakeLock();
+    if(!PILOT_ONLY){startHeartbeat();checkIncomingCall();pushOnEnter();checkSharedProof()}
   }catch(e){
     if(!S.connError)markCloudDisconnected(e);else markCloudDisconnected();
     S.mode="cloud";S.loading=false;
@@ -39363,13 +39494,19 @@ async function connectCloud(){
    tela do cliente passar antes de pousar no trajeto. */
 function bootEarlyScreen(){
   injectLocalProfileSummary();
+  if(PILOT_ONLY){
+    var _parts=(location.hash||"").replace(/^#\/?/,"").split("/");
+    if(_parts[0]==="acompanhar"){S.screen="pilot-share";
+      S._shareToken=_parts[1]||"";return}
+    S.screen="piloto";S._pilotGuest=true;S.entryRole=null;return;
+  }
   var parts=(location.hash||"").replace(/^#\/?/,"").split("/");
   var route=parts[0];
   if(route==="acompanhar"){S.screen="pilot-share";
     S._shareToken=parts[1]||"";return}
   if(/[?&](loja|item|status)=/.test((location.search||"")+"&"+(location.hash||""))){
     S.screen="cliente";S.custView="lojas";return}
-  var saved=lsGet("vv_nav",null);
+  var saved=lsGet(navStorageKey(),null);
   if(!route&&saved&&saved.screen==="cliente"&&
      (!saved.custView||saved.custView==="lojas")&&
      !/[?&](loja|item|status|convite)=/.test((location.search||"")+"&"+(location.hash||""))){
@@ -39449,7 +39586,7 @@ async function boot(){
   /* tela util ANTES da nuvem: a tela onde a pessoa estava, ja na
      primeira pintura; splash sai no primeiro desenho */
   bootEarlyScreen();
-  captureReferralInvite();
+  if(!PILOT_ONLY)captureReferralInvite();
   render();
   /* 1.8.45: a tela de verdade ja esta desenhada atras da logo;
      so agora ela pode sair (e o #app salvo, aparecer) */
