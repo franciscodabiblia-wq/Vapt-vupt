@@ -2988,10 +2988,52 @@ html[data-theme="dark"] .live-map-upd{background:rgba(28,23,18,.92);color:#EDE6D
 /* 1.8.134: aviso do mapa da loja para antes do Recolher */
 .store-map-wrap .ch-map-chip{max-width:calc(100% - 128px);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 1.8.140: apresentacao do Adm (arte aprovada pelo dono), SO depois
+   do acesso discreto: faixa com a cara do Vapt-vupt sobre o mapa
+   grande (xodo), sem revelar entrada nenhuma na apresentacao. */
+.adm-hero{position:relative;border-radius:18px;overflow:hidden;
+  padding:12px 14px 11px;margin-bottom:8px;color:#FFF6E8;
+  box-shadow:0 10px 24px rgba(28,23,18,.28);background:
+  radial-gradient(120% 120% at 92% 0%,rgba(252,13,26,.42),rgba(252,13,26,0) 55%),
+  radial-gradient(90% 110% at 0% 20%,rgba(255,204,0,.16),rgba(255,204,0,0) 55%),
+  repeating-linear-gradient(100deg,rgba(255,255,255,.03) 0 26px,rgba(0,0,0,0) 26px 52px),
+  linear-gradient(160deg,#3A0E08,#220906 58%,#170604)}
+.adm-hero-top{display:flex;align-items:flex-start;gap:10px}
+.adm-hero-shield{flex:none;width:44px;height:44px;border-radius:13px;
+  background:#FFF9F0;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.adm-hero-shield svg{width:28px;height:28px}
+.adm-hero h1{margin:0;font-size:23px;line-height:1.12;font-weight:950;
+  letter-spacing:-.01em}
+.adm-hero-bars{display:flex;gap:5px;margin:7px 0 6px}
+.adm-hero-bars i{height:6px;border-radius:99px}
+.adm-hero-bars i:nth-child(1){width:44px;background:#FC0D1A}
+.adm-hero-bars i:nth-child(2){width:36px;background:#FFCC00}
+.adm-hero-sub{margin:0;font-size:13px;font-weight:750;color:#F3E3CB}
+.adm-hero-row{display:flex;align-items:center;gap:6px;margin-top:9px;
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.adm-hero-row::-webkit-scrollbar{display:none}
+.adm-hero-pill{flex:none;display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:900;border-radius:99px;padding:5px 10px;
+  background:rgba(255,249,240,.14);color:#FFF6E8;
+  border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.adm-hero-pill.live{background:#E50914;border-color:#E50914;color:#fff}
+.adm-hero-pill.live i{width:7px;height:7px;border-radius:50%;background:#2EE66B}
+button.adm-hero-pill{font:inherit;cursor:pointer}
+button.adm-hero-pill:active{transform:scale(.96)}
+.adm-hero-pill .app-ic{width:15px;height:15px;color:#FFCC00}
+.adm-map-legend{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:10px;z-index:600;display:flex;align-items:center;gap:10px;
+  background:rgba(20,12,8,.92);color:#FFF6E8;border-radius:99px;
+  padding:6px 13px;font-size:11px;font-weight:850;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:calc(100% - 16px)}
+.adm-map-legend .lg{display:inline-flex;align-items:center;gap:5px}
+.adm-map-legend .dot{width:10px;height:10px;border-radius:50%;
+  border:2px solid #fff;flex:none}
 main.adm-main.adm-map-main{padding:8px 10px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .admin-map-wrap{position:relative;border-radius:18px;overflow:hidden;
   border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(28,23,18,.12);background:#E7EEE8}
-.admin-map{height:calc(100dvh - 198px);min-height:440px;width:100%;z-index:0}
+.admin-map{height:calc(100dvh - 330px);min-height:380px;width:100%;z-index:0}
 button.chip{border:0;font:inherit;cursor:pointer;padding:6px 10px;min-height:30px}
 button.chip:active{transform:scale(.97)}
 /* 1.7.8: faixa fina do momento sobre o mapa + filtros na lateral,
@@ -3591,7 +3633,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.139";
+var APP_VERSION="1.8.140";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -30276,16 +30318,52 @@ function adminSideHtml(filter){
   '<button type="button" class="sd-zoom" data-action="admin-map-zoom" data-dir="1" aria-label="Aproximar o mapa">+</button>'+
   '<button type="button" class="sd-zoom" data-action="admin-map-zoom" data-dir="-1" aria-label="Afastar o mapa">−</button>';
 }
+/* 1.8.140: apresentacao do Adm (arte aprovada) so DEPOIS do acesso
+   discreto: faixa com a frase da arte e numeros reais do momento;
+   nenhuma porta nova na apresentacao, entrada continua discreta. */
+function admHeroHtml(){
+  var c=adminMomentCounts();
+  var shield='<svg viewBox="0 0 48 48" aria-hidden="true">'+
+    '<path d="M24 4l16 6v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10z" '+
+    'fill="#FC0D1A"/><path d="M24 8.5l12 4.5v9c0 7.6-5 13.4-12 17.2C17 35.4 12 29.6 12 22v-9z" '+
+    'fill="#FFCC00"/><path d="M17 24l5 5 9.5-10" fill="none" stroke="#1C1712" '+
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<section class="adm-hero" aria-label="Adm: controle do bairro">'+
+    '<div class="adm-hero-top"><span class="adm-hero-shield">'+shield+"</span>"+
+    '<div><h1>O bairro inteiro,<br>no seu olhar</h1>'+
+    '<div class="adm-hero-bars" aria-hidden="true"><i></i><i></i></div>'+
+    '<p class="adm-hero-sub">Tudo sob controle \u2022 Mapa \u2022 Avisos \u2022 Entregas</p>'+
+    "</div></div>"+
+    '<div class="adm-hero-row">'+
+    '<span class="adm-hero-pill live"><i></i>AO VIVO</span>'+
+    '<span class="adm-hero-pill">'+c.abertas+
+      (c.abertas===1?" loja":" lojas")+"</span>"+
+    '<span class="adm-hero-pill">'+c.online+
+      (c.online===1?" moto":" motos")+"</span>"+
+    '<span class="adm-hero-pill">'+c.andamento+" andando</span>"+
+    '<button type="button" class="adm-hero-pill" data-action="admin-tab" '+
+      'data-tab="avisos" aria-label="Abrir Avisos">'+appIcon("sino")+
+      "Avisos</button>"+
+    "</div></section>";
+}
+function admMapLegendHtml(){
+  return '<span class="adm-map-legend" aria-hidden="true">'+
+    '<span class="lg"><span class="dot" style="background:#FFCC00"></span>Dispon\u00edvel</span>'+
+    '<span class="lg"><span class="dot" style="background:#0B5FFF"></span>Vindo \u00e0 loja</span>'+
+    '<span class="lg"><span class="dot" style="background:#0E9F4E"></span>Indo ao cliente</span>'+
+    "</span>";
+}
 function viewAdminMapa(){
   var data=adminMapData();
   var pend=adminMomentChipsHtml();
-  return '<div class="admin-map-wrap"><div id="admin-live-map" class="admin-map" '+
+  return admHeroHtml()+
+    '<div class="admin-map-wrap"><div id="admin-live-map" class="admin-map" '+
       'aria-label="Mapa ao vivo do administrador"></div>'+
     /* 1.8.24: faixa fina de pendencias; movimento fica nos filtros */
     (pend?'<div class="admin-moment" id="admin-moment" aria-label="Pendências do Adm">'+
       pend+"</div>":"")+
     '<div class="admin-side" id="admin-side">'+adminSideHtml(data.filter)+"</div>"+
-    mapLegendHtml()+"</div>";
+    admMapLegendHtml()+"</div>";
 }
 var adminLiveMap=null,adminLiveLayer=null,adminSoonLayer=null,adminLiveKey="";
 function initAdminMap(){
