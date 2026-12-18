@@ -2897,6 +2897,11 @@ html[data-theme="dark"] .live-map-upd{background:rgba(28,23,18,.92);color:#EDE6D
   border:2px solid #fff;display:inline-block}
 .store-map-legend i.azul{background:#0B5FFF}
 .store-map-legend i.verde{background:#0E9F4E}
+.store-map-legend i.amarela{background:#FFCC00}
+/* 1.8.135: entregador disponivel = bolinha amarela, sem nome/foto */
+.store-avail-dot{width:16px;height:16px;border-radius:50%;
+  background:#FFCC00;border:3px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .store-moto-wrap{display:flex;flex-direction:column;align-items:center;width:104px}
 .store-moto-wrap .live-name{margin-top:2px}
 .store-moto-wrap.azul .live-moto{border-color:#0B5FFF;background:#DCE9FF;color:#073B8F}
@@ -3507,7 +3512,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.134";
+var APP_VERSION="1.8.135";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4727,6 +4732,9 @@ var DEFAULT_SETTINGS={
   /* chamada um por vez (1.8.32): so entra na fila quem esta a ate
      callRadiusKm da loja; area de atuacao p/ aviso de longe */
   callRadiusKm:6, areaName:"Colina Park", areaLat:-5.565, areaLng:-47.465,
+  /* 1.8.135: bolinhas amarelas de disponiveis no mapa da loja;
+     o Adm liga/desliga e limita (quantidade e raio; 0 = sem limite) */
+  storeAvailShow:true, storeAvailLimit:0, storeAvailRadiusKm:null,
   nextOrderNumber:1,
   homeCategories:[] /* 1.8.122: ajustes do Adm nos circulos; vazio = automatico */
 };
@@ -19155,6 +19163,80 @@ function storeMapDeliveries(m){
       ["aceita","coletada","devolucao"].indexOf(d.status)>=0;
   }).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)});
 }
+/* 1.8.135 (dono): entregadores disponiveis no mapa da loja como
+   bolinha amarela — so a posicao, sem nome, foto ou telefone.
+   Quem ja esta em corrida desta loja aparece azul/verde, nao
+   duplica. Disponivel de verdade = aprovado, ligado e com sinal
+   recente (courierLive), com posicao conhecida. */
+function storeAvailCfg(){
+  var st=S.settings||{};
+  var radius=st.storeAvailRadiusKm==null?callRadiusKm()
+    :Number(st.storeAvailRadiusKm);
+  return {show:st.storeAvailShow!==false,
+    limit:Math.max(0,parseInt(st.storeAvailLimit,10)||0),
+    radiusKm:isFinite(radius)?radius:callRadiusKm()};
+}
+function storeMapAvailable(m,busyIds){
+  if(!m||m.role!=="store")return [];
+  var cfg=storeAvailCfg();
+  if(!cfg.show)return [];
+  var storePt=storeFixedPoint(m);
+  var list=S.profiles.filter(function(c){
+    return courierLive(c)&&!(busyIds&&busyIds[c.id])&&
+      !!livePoint(c.lat,c.lng);
+  }).map(function(c){
+    var pt=livePoint(c.lat,c.lng);
+    return {id:c.id,pt:pt,distKm:haversineKm(storePt,pt)};
+  }).filter(function(a){
+    return !(cfg.radiusKm>0)||a.distKm==null||a.distKm<=cfg.radiusKm;
+  }).sort(function(a,b){
+    return (a.distKm==null?1e9:a.distKm)-(b.distKm==null?1e9:b.distKm);
+  });
+  if(cfg.limit>0)list=list.slice(0,cfg.limit);
+  return list;
+}
+/* enquadramento com a loja no centro: limites simetricos em volta
+   dela cobrindo todos os pontos (parados ou em movimento) */
+function storeMapFrame(map,storePt,points){
+  if(!map||!storePt)return;
+  var dLat=0,dLng=0;
+  (points||[]).forEach(function(pt){
+    dLat=Math.max(dLat,Math.abs(pt[0]-storePt.lat));
+    dLng=Math.max(dLng,Math.abs(pt[1]-storePt.lng));
+  });
+  if(dLat===0&&dLng===0){map.setView([storePt.lat,storePt.lng],15);return}
+  dLat=Math.max(dLat*1.25,0.0012);dLng=Math.max(dLng*1.25,0.0012);
+  map._vvFraming=true;
+  map.fitBounds(L.latLngBounds(
+    [storePt.lat-dLat,storePt.lng-dLng],
+    [storePt.lat+dLat,storePt.lng+dLng]),{maxZoom:16});
+  setTimeout(function(){map._vvFraming=false},350);
+}
+/* em movimento: reenquadra quando alguem sai do quadro ou quando
+   da para aproximar de novo; respeita o arrasto manual enquanto
+   todos continuam visiveis */
+function storeMapMaybeFrame(map,storePt,points){
+  if(!map||!storePt||!points||points.length<2)return;
+  var b=map.getBounds(),c=map.getCenter();
+  var halfLat=Math.max(0.0001,(b.getNorth()-b.getSouth())/2);
+  var halfLng=Math.max(0.0001,(b.getEast()-b.getWest())/2);
+  var needLat=0,needLng=0,outside=false;
+  points.forEach(function(pt){
+    needLat=Math.max(needLat,Math.abs(pt[0]-storePt.lat));
+    needLng=Math.max(needLng,Math.abs(pt[1]-storePt.lng));
+    if(!b.contains(pt))outside=true;
+  });
+  var centered=Math.abs(c.lat-storePt.lat)<halfLat*0.08&&
+               Math.abs(c.lng-storePt.lng)<halfLng*0.08;
+  var userView=!!(storeMapState.view&&storeMapState.view.user);
+  if(outside||(!userView&&(!centered||
+     needLat*1.25>halfLat*0.92||needLng*1.25>halfLng*0.92||
+     (needLat*1.25<halfLat*0.5&&needLng*1.25<halfLng*0.5&&
+      map.getZoom()<16)))){
+    storeMapState.view=null;
+    storeMapFrame(map,storePt,points);
+  }
+}
 function storeMapCourierPoint(d){
   var pt=deliveryCourierPoint(d);
   if(pt)return pt;
@@ -19163,12 +19245,16 @@ function storeMapCourierPoint(d){
 }
 function storeMapHtml(m){
   var list=storeMapDeliveries(m);
+  var busy={};list.forEach(function(d){busy[d.courierId]=1});
+  var disp=storeMapAvailable(m,busy).length;
   var vindo=list.filter(function(d){return d.status!=="coletada"}).length;
   var indo=list.length-vindo;
   var chip=list.length
     ?"🛵 "+(vindo?"🔵 "+vindo+" vindo":"")+
-      (vindo&&indo?" \u2022 ":"")+(indo?"🟢 "+indo+" indo":"")
-    :"🗺\uFE0F Nenhum entregador em corrida agora";
+      (vindo&&indo?" \u2022 ":"")+(indo?"🟢 "+indo+" indo":"")+
+      (disp?" \u2022 🟡 "+disp+" disponível":"")
+    :(disp?"🟡 "+disp+" entregador(es) disponível(is) agora"
+          :"🗺\uFE0F Nenhum entregador em corrida agora");
   /* 1.8.133: mesmo tamanho do mapa do cliente e mesma opcao de
      recolher; recolhido vale so nesta visita. A loja ve SO as
      informacoes dela: a loja dela e os entregadores dos pedidos
@@ -19188,7 +19274,10 @@ function storeMapHtml(m){
     'aria-label="Recolher o mapa">'+appIcon("mapa")+"Recolher \u2303</button>"+
     '<div class="store-map-legend" aria-hidden="true">'+
     '<span><i class="azul"></i>Vindo pra loja</span>'+
-    '<span><i class="verde"></i>Indo pro cliente</span></div></div>';
+    '<span><i class="verde"></i>Indo pro cliente</span>'+
+    (storeAvailCfg().show
+      ?'<span><i class="amarela"></i>Disponível</span>':"")+
+    '</div></div>';
 }
 function destroyStoreMap(){
   if(storeMapState.map){safeRemoveLeaflet(storeMapState.map)}
@@ -19222,14 +19311,19 @@ function initStoreHomeMap(){
       pt:storeMapCourierPoint(d),
       dest:verde?(livePoint(d.lat,d.lng)||storePt):storePt};
   });
+  var busyIds={};items.forEach(function(x){busyIds[x.d.courierId]=1});
+  var avail=storeMapAvailable(m,busyIds);
   var key=m.id+"|"+storePt.lat.toFixed(6)+","+storePt.lng.toFixed(6)+"|"+
     items.map(function(x){
       return x.d.id+":"+x.d.status+":"+
         (x.dest?x.dest.lat.toFixed(5)+","+x.dest.lng.toFixed(5):"-")
-    }).join("|");
+    }).join("|")+"|disp:"+avail.map(function(a){return a.id}).join(",");
   /* mesma estrutura: motinha anda sem redesenhar o mapa */
   if(storeMapState.map&&storeMapState.key===key&&el._vvStoreMap){
+    var pts=[[storePt.lat,storePt.lng]];
     items.forEach(function(x){
+      if(x.pt)pts.push([x.pt.lat,x.pt.lng]);
+      if(x.verde&&x.dest)pts.push([x.dest.lat,x.dest.lng]);
       var rec=storeMapState.markers[x.d.id];
       if(!rec||!x.pt)return;
       try{
@@ -19238,6 +19332,13 @@ function initStoreHomeMap(){
           rec.line.setLatLngs([[x.pt.lat,x.pt.lng],[x.dest.lat,x.dest.lng]]);
       }catch(e){}
     });
+    avail.forEach(function(a){
+      pts.push([a.pt.lat,a.pt.lng]);
+      var rec=storeMapState.markers["disp:"+a.id];
+      if(rec)try{rec.marker.setLatLng([a.pt.lat,a.pt.lng])}catch(e){}
+    });
+    /* parados ou em movimento: todos enquadrados, loja no centro */
+    storeMapMaybeFrame(storeMapState.map,storePt,pts);
     return;
   }
   destroyStoreMap();
@@ -19288,25 +19389,24 @@ function initStoreHomeMap(){
       ?" indo para o cliente":" vindo para a loja"));
     storeMapState.markers[d.id]={marker:marker,line:line};
   });
+  avail.forEach(function(a){
+    points.push([a.pt.lat,a.pt.lng]);
+    var dot=L.marker([a.pt.lat,a.pt.lng],{icon:L.divIcon({className:"",
+      html:'<div class="store-avail-dot"></div>',
+      iconSize:[16,16],iconAnchor:[8,8]}),
+      title:"Entregador disponível",interactive:false,
+      zIndexOffset:600}).addTo(map);
+    storeMapState.markers["disp:"+a.id]={marker:dot,line:null};
+  });
   map.invalidateSize();
-  map._vvFraming=true;
   if(storeMapState.view&&storeMapState.view.user){
+    map._vvFraming=true;
     map.setView([storeMapState.view.lat,storeMapState.view.lng],
       storeMapState.view.zoom);
-  }else if(points.length>1){
-    /* 1.8.134 (dono): mapa centralizado na loja — limites
-       simetricos em volta dela, entregadores dentro do quadro */
-    var dLat=0,dLng=0;
-    points.forEach(function(pt){
-      dLat=Math.max(dLat,Math.abs(pt[0]-storePt.lat));
-      dLng=Math.max(dLng,Math.abs(pt[1]-storePt.lng));
-    });
-    dLat=Math.max(dLat*1.25,0.0012);dLng=Math.max(dLng*1.25,0.0012);
-    map.fitBounds(L.latLngBounds(
-      [storePt.lat-dLat,storePt.lng-dLng],
-      [storePt.lat+dLat,storePt.lng+dLng]),{maxZoom:16});
-  }else map.setView([storePt.lat,storePt.lng],15);
-  setTimeout(function(){map._vvFraming=false},350);
+    setTimeout(function(){map._vvFraming=false},350);
+    /* arrasto manual respeitado, mas ninguem some do quadro */
+    storeMapMaybeFrame(map,storePt,points);
+  }else storeMapFrame(map,storePt,points);
   setTimeout(function(){
     if(storeMapState.map===map&&map._container&&
        document.contains(map._container))
@@ -30958,6 +31058,14 @@ function viewAdminTaxas(){
     linha("taxas-chamada","📞","Chamada de entregador",
       "Um por vez, o mais perto da loja • raio de "+
       String(callRadiusKm()).replace(".",",")+" km • área "+areaName(),"Editar")+
+    linha("taxas-disponiveis","🟡","Disponíveis no mapa da loja",
+      (function(){var c=storeAvailCfg();
+        if(!c.show)return "Desligado — a loja não vê entregadores disponíveis";
+        return "Ligado • bolinha amarela, sem nome nem foto"+
+          (c.radiusKm>0?" • até "+String(c.radiusKm).replace(".",",")+" km da loja"
+                        :" • sem limite de distância")+
+          (c.limit>0?" • no máximo "+c.limit:" • sem limite de quantidade");
+      })(),"Editar")+
     linha("taxas-bonus","⭐","Bônus sugerido",
       fmtBRL(s.bonusSuggestionCents)+" após "+s.bonusAfterMinutes+
       " min sem aceite • cancelar sem custo após "+s.cancelFreeAfterMinutes+" min","Editar");
@@ -31013,6 +31121,33 @@ function openTaxasSheet(focusId){
     var el=document.getElementById(focusId);
     if(el){el.scrollIntoView({block:"center"});el.focus()}
   },120);
+}
+/* 1.8.135: o Adm liga/desliga e limita a visao de disponiveis
+   (bolinha amarela) no mapa da loja */
+function openAvailMapSheet(){
+  var c=storeAvailCfg();
+  openSheet('<form id="avail-map-form"><h2>🟡 Disponíveis no mapa da loja</h2>'+
+    '<div class="switch-row"><div class="grow">'+
+    '<strong>Mostrar entregadores disponíveis para a loja</strong>'+
+    '<div class="small">Bolinha amarela no mapa da loja, só a posição — '+
+    'sem nome, foto ou telefone. Quem está em corrida da loja continua '+
+    'azul/verde.</div></div>'+
+    '<label class="switch"><input type="checkbox" id="avail-show" '+
+    'aria-label="Mostrar entregadores disponíveis para a loja"'+
+    (c.show?" checked":"")+'><span class="tr"></span></label></div>'+
+    '<div class="grid2"><div>'+
+    '<label class="fl" for="avail-radius">Até quantos km da loja</label>'+
+    '<input type="text" id="avail-radius" inputmode="decimal" value="'+
+      String(c.radiusKm).replace(".",",")+'">'+
+    '<p class="hint">0 = sem limite de distância.</p></div><div>'+
+    '<label class="fl" for="avail-limit">No máximo quantos</label>'+
+    '<input type="number" id="avail-limit" inputmode="numeric" value="'+
+      c.limit+'">'+
+    '<p class="hint">0 = sem limite. Mostra os mais perto primeiro.</p>'+
+    '</div></div>'+
+    '<button class="btn red big mt" type="submit">Salvar</button></form>',
+    "taxas-disponiveis");
+  afterRender();
 }
 function openSegurancaSheet(){
   openSheet(viewAdminSecurity()+
@@ -33002,6 +33137,7 @@ async function doActionInner(action,el){
       case "taxas-entrega": if(S.adminAuthed)openTaxasSheet();break;
       case "taxas-chamada": if(S.adminAuthed)openTaxasSheet("set-callradius");break;
       case "taxas-bonus": if(S.adminAuthed)openTaxasSheet("set-bonus");break;
+      case "taxas-disponiveis": if(S.adminAuthed)openAvailMapSheet();break;
       case "taxas-seguranca": if(S.adminAuthed)openSegurancaSheet();break;
       case "taxas-push": if(S.adminAuthed)openPushSettingsSheet();break;
       case "carteira-texto": if(S.adminAuthed)openCarteiraTexto();break;
@@ -36658,6 +36794,23 @@ document.addEventListener("submit",async function(e){
       Object.assign(S.settings,setPatch);
       clearDraftContext("settings-form");
       closeAllSheets();toast("Taxas salvas.");render();
+    }
+    else if(form.id==="avail-map-form"){
+      if(!S.adminAuthed)throw new Error("Entre como administrador.");
+      var availPatch={
+        storeAvailShow:document.getElementById("avail-show").checked,
+        storeAvailRadiusKm:Math.min(100,Math.max(0,
+          parseFloat(String(fieldVal("avail-radius")||"0")
+            .replace(",","."))||0)),
+        storeAvailLimit:clampInt(fieldVal("avail-limit")||"0",0,200,0)
+      };
+      await dbSet("settings","main",availPatch);
+      Object.assign(S.settings,availPatch);
+      closeAllSheets();
+      toast(availPatch.storeAvailShow
+        ?"Disponíveis no mapa da loja: ligado."
+        :"Disponíveis no mapa da loja: desligado.");
+      render();
     }
     else if(form.id==="push-settings-form"){
       var vapidKey=fieldVal("push-vapid").replace(/\s+/g,"");
