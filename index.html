@@ -178,6 +178,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(28,23,18,.14)}
 .seg button:active{transform:scale(.97)}
 .seg.four button{font-size:13px;padding:10px 2px}
+.vv-voice-box{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:13px;margin:12px 0}
+.vv-voice-title{font-weight:900;font-size:16px}
+.vv-voice-sub{font-size:13px;color:var(--muted);font-weight:650;margin:2px 0 10px}
+.vv-voice-label{font-size:13px;font-weight:900;color:var(--muted);margin:10px 0 5px}
+.vv-voice-box .seg{margin-bottom:0;background:var(--card)}
+.vv-voice-box .seg button{padding:10px 5px}
+.vv-voice-voices{flex-wrap:wrap}
+.vv-voice-voices button{flex:1 1 31%}
+.vv-voice-note{font-size:12.5px;color:var(--muted);font-weight:650;margin-top:9px}
+.vv-voice-listen{width:100%;margin-top:12px}
 .store-open-hero{border-radius:20px;padding:18px;margin-bottom:14px;color:#fff}
 .store-open-hero.aberta{background:var(--green);box-shadow:0 8px 22px rgba(30,158,98,.3)}
 .store-open-hero.fechada{background:var(--red);box-shadow:0 8px 22px rgba(252,13,26,.3)}
@@ -1362,9 +1372,17 @@ main.courier-map-main .pilot-rail .pilot-nav-btn:not(.sos)::after{
    nunca somem, e a gaveta com pedido aguardando continua visivel.
    A escolha fica lembrada no aparelho. */
 main.courier-map-main.map-clean .pilot-rail button:not(.map-clean-toggle),
-main.courier-map-main.map-clean .cmap-fabs button:not(.sos),
+main.courier-map-main.map-clean .cmap-fabs button:not(.sos):not(.map-clean-toggle),
 main.courier-map-main.map-clean .cnav-fabs button:not(.sos):not(.map-clean-toggle),
 main.courier-map-main.map-clean .cmap-gaveta:not(.has){display:none}
+/* 1.8.156 (print do dono): o olho NUNCA some junto — mapa limpo
+   deixa o olho aberto com rotulo claro para restaurar os botoes. */
+.map-clean-toggle .mct-l{display:none}
+main.courier-map-main.map-clean .map-clean-toggle{
+  width:auto;height:44px;border-radius:999px;padding:0 13px;gap:6px;
+  color:var(--ink);outline:2px solid var(--yellow)}
+main.courier-map-main.map-clean .map-clean-toggle .mct-l{
+  display:inline;font-size:12.5px;font-weight:950;white-space:nowrap}
 /* 1.8.51: valor de ganhos tocavel (olho discreto dentro da
    pilula/linha que ja existem, sem botao novo na tela) */
 .gain-tap{background:none;border:0;padding:0;margin:0;font:inherit;
@@ -1442,16 +1460,22 @@ html.vv-eco *{animation:none!important;transition:none!important}
 .rua-toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line,#E7DCC8);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:800}
 .rua-toggle input{width:22px;height:22px;flex:0 0 auto}
 /* 1.8.61: perfil do piloto */
-.pp-head{display:flex;align-items:center;gap:14px;margin:2px 0 4px}
-.pp-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
+.pp-head{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;
+  border:1.5px solid var(--line,#E7DCC8);border-radius:17px;background:var(--soft,#F6EEDD)}
+.pp-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;
   border:3px solid var(--amber,#E0A800);background:var(--soft,#F6EEDD)}
-.pp-photo-ph{width:76px;height:76px;border-radius:50%;flex:none;display:flex;
-  align-items:center;justify-content:center;background:var(--soft,#F6EEDD);
+.pp-photo-ph{width:52px;height:52px;border-radius:50%;flex:none;display:flex;
+  align-items:center;justify-content:center;background:#fff;
   border:3px dashed var(--line,#E7DCC8);color:var(--muted,#7A6A55)}
-.pp-photo-ph .app-ic{width:34px;height:34px}
-.pp-name{font-size:19px;font-weight:950;line-height:1.15}
-.pp-sub{font-size:12.5px;color:var(--muted,#7A6A55);font-weight:700;margin-top:2px}
-.pp-photo-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pp-photo-ph .app-ic{width:27px;height:27px}
+.pp-name{font-size:16px;font-weight:950;line-height:1.12;overflow-wrap:anywhere}
+.pp-sub{font-size:12px;color:var(--muted,#7A6A55);font-weight:700;margin-top:1px;line-height:1.25}
+.pp-photo-note{font-size:11px;color:var(--muted,#7A6A55);font-weight:650;margin-top:3px;line-height:1.25}
+.pp-photo-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pp-photo-btns .btn{min-height:32px!important;padding:5px 9px!important;font-size:13px!important}
+.leaflet-container,.cmap,.share-map,.cust-home-map,.store-map,.pin-map{touch-action:none}
+.rua-report{margin-top:7px;border:0;background:none;color:var(--red-dark,#AB0001);
+  font:inherit;font-size:12.5px;font-weight:900;padding:4px 0}
 .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
 /* 1.8.59: receber a corrida (Pix/dinheiro) */
 .pr-amount{font-size:40px;font-weight:950;line-height:1.05;text-align:center;
@@ -1517,6 +1541,160 @@ html[data-theme="dark"] .pg-pending{background:#3A2E12;border-color:#8A6D1F}
 .pilot-dist{font-weight:900;color:var(--green)}
 .share-wrap{max-width:560px;margin:0 auto;padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .share-map{height:52dvh;min-height:300px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);z-index:0}
+
+/* ===== Rodar em grupo (1.8.154): exclusivo do Piloto separado ===== */
+.pg-pill{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:22;
+  border:0;border-radius:999px;background:rgba(20,16,13,.9);color:#fff;font-family:inherit;
+  font-weight:900;font-size:13px;padding:8px 13px;box-shadow:0 8px 22px rgba(28,23,18,.32);
+  display:flex;align-items:center;gap:7px;max-width:88vw;white-space:nowrap;overflow:hidden}
+.pg-pill .pg-dot{width:9px;height:9px;border-radius:50%;background:#35D07F;flex:none}
+.pg-pill.help{background:#B00020;animation:pgPulse 1s infinite}
+@keyframes pgPulse{50%{transform:translateX(-50%) scale(1.04)}}
+.pilot-guest-row .pilot-guest-group{flex:none;width:104px;background:#211712;color:#fff;border-color:#211712}
+html[data-theme="dark"] .pilot-guest-row .pilot-guest-group{background:#FFF3D6;color:#211712;border-color:#FFF3D6}
+.pg-hours{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.pg-hours button{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
+  border-radius:12px;min-height:46px;font-family:inherit;font-weight:900;font-size:15px}
+.pg-hours button.on{background:var(--red);border-color:var(--red);color:#fff}
+.pg-check{display:flex;gap:9px;align-items:flex-start;background:var(--soft);
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;margin:8px 0;
+  font-size:13.5px;font-weight:700;line-height:1.35}
+.pg-check input{width:20px;height:20px;flex:none;margin-top:1px}
+.pg-member{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);
+  border-radius:14px;padding:9px 10px;margin-bottom:7px;background:var(--bg)}
+.pg-member.help{border-color:#E30613;background:#FFF1F1}
+html[data-theme="dark"] .pg-member.help{background:#3A1512}
+.pg-ava{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;background:#FFE9A8;color:#211712;font-size:22px;overflow:hidden;
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pg-ava img{width:100%;height:100%;object-fit:cover}
+.pg-member-main{flex:1;min-width:0}
+.pg-member-main .pg-name{font-weight:950;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-member-main .pg-sub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.35}
+.pg-member-actions{display:flex;gap:5px;flex:none;flex-wrap:wrap;margin-left:56px}
+.pg-mini{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
+  border-radius:10px;min-height:38px;padding:5px 8px;font-family:inherit;font-weight:900;font-size:12.5px}
+.pg-mini.danger{color:#B00020}
+.pg-code{font-size:20px;font-weight:950;letter-spacing:1.5px;text-align:center;
+  background:var(--soft);border:1.5px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.pg-help-btn{width:100%;min-height:56px;border:0;border-radius:14px;background:#B00020;color:#fff;
+  font-family:inherit;font-size:17px;font-weight:950;margin:8px 0}
+.pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
+  border:3px solid #35D07F;display:flex;align-items:center;justify-content:center;
+  font-size:23px;overflow:hidden;color:#211712}
+.pg-marker .pg-m-ava img{width:100%;height:100%;object-fit:cover}
+.pg-marker .pg-m-name{display:inline-block;max-width:58px;margin-top:-4px;background:rgba(20,16,13,.9);
+  color:#fff;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:900;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-marker.stale{opacity:.62;filter:grayscale(.75) drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.pg-marker.stale .pg-m-ava{border-color:#8A8178;border-style:dashed}
+.pg-marker.help .pg-m-ava{border-color:#E30613;animation:pgHelpPulse .8s infinite}
+@keyframes pgHelpPulse{50%{transform:scale(1.12)}}
+
+/* ===== 1.8.155 (print do dono): tela inicial do piloto harmonizada.
+   Barra inferior de app: Ir | Grupo (so Piloto separado) | capacete
+   central elevado = menu principal | Ganhos | Perfil. No principal,
+   Grupo nao existe e o lugar e Retorno/Casa. Laterais duplicados
+   saem; mapa ganha espaco. SOS inteiro acima da barra. */
+.cmap-top.pilot-home-top{left:10px;right:10px;gap:8px;align-items:center}
+.cmap-top.pilot-home-top .pilot-only-brand{flex:1 1 auto;min-width:0;max-width:none;
+  min-height:44px;padding:4px 10px 4px 5px;gap:6px}
+.cmap-top.pilot-home-top .pilot-only-brand img{width:32px;height:32px}
+.cmap-top.pilot-home-top .pb-name{font-size:13.5px}
+.cmap-top.pilot-home-top .pb-phrase{font-size:9px}
+.cmap-top.pilot-home-top .cmap-earnings{flex:none;min-height:44px;
+  padding:3px 10px 3px 8px;gap:6px;margin-left:0}
+.cmap-top.pilot-home-top .cmap-earnings .e-v{font-size:16.5px}
+.cmap-top.pilot-home-top .cmap-earnings .e-l{font-size:8.5px}
+.cmap-top.pilot-home-top .cmap-earnings .e-chev{font-size:16px}
+main.courier-map-main.pilot-home .cmap-attrib{
+  bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.courier-map-main.pilot-home .cmap-fabs{
+  bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* 1.8.157: lateral esquerda restaurada abaixo do topo do piloto */
+main.courier-map-main.pilot-home .pilot-rail.home{
+  top:calc(84px + env(safe-area-inset-top,0px));gap:7px}
+main.courier-map-main.pilot-home .pilot-rail.home .pilot-nav-btn{width:66px}
+main.courier-map-main.pilot-home .pilot-rail.home .pn-l{font-size:9px;white-space:nowrap}
+main.courier-map-main.pilot-home .pilot-banner{
+  bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.courier-map-main.pilot-home .vv-map-warn{
+  bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pilot-status-row{position:absolute;left:10px;right:10px;z-index:26;
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:8px;pointer-events:none}
+.pilot-status-row>*{pointer-events:auto}
+.pilot-status-chip{flex:1;min-width:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.94);color:#4A423A;font-family:inherit;
+  font-size:12.5px;font-weight:800;padding:7px 12px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 4px 14px rgba(28,23,18,.18)}
+html[data-theme="dark"] .pilot-status-chip{background:rgba(35,30,26,.94);color:#E8DED2}
+.pilot-sos-pill{flex:none;border:0;border-radius:999px;background:#FFF1F1;
+  color:var(--red-dark);font-family:inherit;font-size:13.5px;font-weight:950;
+  padding:8px 13px;box-shadow:0 4px 14px rgba(28,23,18,.22)}
+html[data-theme="dark"] .pilot-sos-pill{background:#3A1512;color:#FF9B9B}
+.pilot-sos-pill:active{transform:scale(.95)}
+.pilot-tabbar{position:absolute;left:10px;right:10px;z-index:30;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;
+  background:var(--card);border-radius:22px;padding:6px 4px 7px;
+  box-shadow:0 10px 30px rgba(28,23,18,.30);border:1px solid var(--line)}
+.pilot-tab{border:0;background:none;font-family:inherit;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:2px;min-height:52px;padding:4px 2px 1px;border-radius:16px;min-width:0}
+.pilot-tab .app-ic{width:23px;height:23px}
+.pilot-tab .pt-l{font-size:11.5px;font-weight:900;line-height:1.1;white-space:nowrap}
+.pilot-tab:active{background:var(--soft);transform:scale(.96)}
+.pilot-tab.pt-ir{color:var(--red-dark)}
+html[data-theme="dark"] .pilot-tab.pt-ir{color:#FF8A8A}
+.pilot-tab-menu{border:0;background:none;font-family:inherit;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:1px;padding:0;min-width:0}
+.pilot-tab-menu .pt-helmet{width:62px;height:62px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--card);
+  box-shadow:0 8px 20px rgba(28,23,18,.38);
+  display:flex;align-items:center;justify-content:center;margin-top:-30px}
+.pilot-tab-menu .pt-helmet .pilot-helmet{width:42px;height:42px}
+.pilot-tab-menu .pt-l{font-size:11.5px;font-weight:950;line-height:1.1}
+.pilot-tab-menu:active .pt-helmet{transform:scale(.94)}
+.pilot-menu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0 4px}
+.pilot-menu-grid button{border:1.5px solid var(--line);background:var(--bg);
+  color:var(--ink);border-radius:14px;min-height:66px;padding:8px 4px;
+  font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.25;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pilot-menu-grid button .app-ic{width:22px;height:22px}
+.pilot-menu-grid button.on{background:#E8F0FE;border-color:#7FA8E8;color:#173A6B}
+html[data-theme="dark"] .pilot-menu-grid button.on{background:#1D2A44;color:#BCD2F5}
+@media (max-width:340px){
+  .cmap-top.pilot-home-top .pb-phrase{display:none}
+  .pilot-tabbar{grid-template-columns:1fr 1fr 68px 1fr 1fr}
+  .pilot-tab-menu .pt-helmet{width:56px;height:56px}
+  .pilot-tab .pt-l,.pilot-tab-menu .pt-l{font-size:10.5px}}
+/* 1.8.161 (so Piloto separado): Clientes entra na barra inferior
+   sem tirar Ir/Grupo/capacete/Ganhos/Perfil; barra compacta para
+   caber inteira em 360px. Principal nao usa esta classe. */
+.pilot-tabbar.separado{grid-template-columns:1fr 1fr 1fr 64px 1fr 1fr;
+  padding:6px 2px 7px}
+.pilot-tabbar.separado .pilot-tab .app-ic{width:21px;height:21px}
+.pilot-tabbar.separado .pilot-tab .pt-l{font-size:10.5px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet{width:56px;height:56px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet .pilot-helmet{
+  width:38px;height:38px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-l{font-size:10.5px}
+/* 1.8.161 (so Piloto separado): Compartilhar e Avisos na lateral
+   direita da casa do piloto, com nome curto legivel. Ficam dentro
+   de .cmap-fabs, entao o olho/mapa limpo esconde os dois junto. */
+main.courier-map-main .cmap-fab.pilot-side-btn:not(.sos){
+  width:auto;height:46px;border-radius:999px;
+  padding:0 12px;gap:6px;font-family:inherit;font-size:11.5px;
+  font-weight:950;white-space:nowrap}
+main.courier-map-main .cmap-fab.pilot-side-btn:not(.sos)::after{
+  border-radius:999px}
+.cmap-fab.pilot-side-btn .app-ic{width:20px;height:20px;flex:none}
+main.courier-map-main.pilot-home .cmap-fabs.separado-fabs{
+  bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .share-moto{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
   display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 5px 16px rgba(28,23,18,.4)}
 html[data-theme="dark"] .pilot-choice.sel{background:#12301F;color:#8FE3B4}
@@ -3719,7 +3897,14 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.153";
+var APP_VERSION="1.8.164"; /* delivery/principal (nome antigo) */
+var PILOT_VERSION="1.8.164"; /* so Vapt-vupt Piloto separado */
+/* 1.8.163 (pedido do dono): avisos de atualizacao separados.
+   - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
+   - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
+   - mexeu nos dois: sobem as duas.
+   Assim o delivery nao avisa por atualizacao do Piloto, nem o
+   Piloto avisa por atualizacao do delivery. */
 /* 1.8.148: Vapt-vupt Piloto separado, da MESMA base/arquivo do
    principal. A entrada /piloto/ abre este mesmo index com
    ?app=piloto#/piloto: uma publicacao atualiza os dois na mesma
@@ -3728,6 +3913,18 @@ var APP_VERSION="1.8.153";
    (nem a entrada discreta). Dados locais do piloto continuam
    nas mesmas chaves do mesmo dominio. */
 var PILOT_ONLY=/[?&]app=piloto(?:&|$)/.test(location.search||"");
+function appChannelVersion(){return PILOT_ONLY?PILOT_VERSION:APP_VERSION}
+function appVersionFromText(txt){
+  var name=PILOT_ONLY?"PILOT_VERSION":"APP_VERSION";
+  var mm=String(txt||"").match(new RegExp(name+"\\s*=\\s*\"([^\"]+)\""));
+  if(mm&&mm[1])return mm[1];
+  /* arquivo antigo, de antes da separacao: so tinha APP_VERSION */
+  if(PILOT_ONLY){
+    mm=String(txt||"").match(/APP_VERSION\s*=\s*"([^"]+)"/);
+    if(mm&&mm[1])return mm[1];
+  }
+  return "";
+}
 function pilotOnlyUi(){return PILOT_ONLY||pilotGuestMode()}
 function navStorageKey(){return PILOT_ONLY?"vv_nav_piloto":"vv_nav"}
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
@@ -3747,12 +3944,215 @@ function vvVoiceAvailable(){
   return !!window.speechSynthesis;
 }
 var _vvVoiceWarned=false;
+/* 1.8.164 (pedido do dono): Voz do trajeto escolhivel no delivery
+   e no Piloto. So entram vozes portuguesas que o aparelho lista de
+   verdade; feminina/masculina so quando o nome da voz diz isso.
+   Sem escolha salva, vale a voz pt-BR padrao do aparelho, nunca a
+   primeira da lista. A escolha fica neste aparelho e vale para
+   trajeto, chamada e socorro, pois tudo passa por vvSpeak. */
+function vvVoicePrefs(){
+  var p=lsGet("vv_voice_prefs",null);
+  if(!p||typeof p!=="object")p={};
+  return {
+    voiceURI:String(p.voiceURI||""),
+    voiceName:String(p.voiceName||""),
+    voiceLang:String(p.voiceLang||""),
+    gender:(p.gender==="female"||p.gender==="male")?p.gender:"",
+    tone:p.tone==="grave"?"grave":"normal",
+    speed:(p.speed==="devagar"||p.speed==="rapida")?p.speed:"normal"
+  };
+}
+function vvVoicePrefsSave(p){
+  lsSet("vv_voice_prefs",p);
+  vvVoiceOptionsRefresh();
+  return p;
+}
+function vvVoicePitch(p){
+  p=p||vvVoicePrefs();
+  return p.tone==="grave"?0.85:1.0;
+}
+function vvVoiceSpeedFactor(p){
+  p=p||vvVoicePrefs();
+  return p.speed==="devagar"?0.9:(p.speed==="rapida"?1.1:1.0);
+}
+function vvVoiceGender(v){
+  if(v&&(v.gender==="female"||v.gender==="male"))return v.gender;
+  var t=String((v&&v.name)||"")+" "+String((v&&v.voiceURI)||"");
+  t=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/female|feminina|mulher|maria|francisca|luciana|vitoria|camila|fernanda|juliana|#female|_female|-female/.test(t))
+    return "female";
+  if(/male|masculina|homem|daniel|ricardo|antonio|felipe|carlos|rafael|#male|_male|-male/.test(t))
+    return "male";
+  return "";
+}
+var _vvNativeVoices=null,_vvNativeVoicesLoading=false;
+function vvPortugueseVoices(){
+  if(vvPlugin("VaptVoice")&&_vvNativeVoices)return _vvNativeVoices;
+  if(!window.speechSynthesis||!speechSynthesis.getVoices)return [];
+  var all=[];
+  try{all=speechSynthesis.getVoices()||[]}catch(e){all=[]}
+  var pt=all.filter(function(v){return /^pt([_-]|$)/i.test(v.lang||"")});
+  var br=pt.filter(function(v){return /^pt[-_]br([_-]|$)/i.test(v.lang||"")});
+  var list=br.length?br:pt;
+  var seen={},out=[];
+  list.forEach(function(v){
+    var key=String(v.voiceURI||"")+"|"+String(v.name||"")+"|"+String(v.lang||"");
+    if(seen[key])return;
+    seen[key]=true;out.push(v);
+  });
+  return out.sort(function(a,b){
+    var sa=(a.default?4:0)+(a.localService?2:0);
+    var sb=(b.default?4:0)+(b.localService?2:0);
+    if(sb!==sa)return sb-sa;
+    return String(a.name||"").localeCompare(String(b.name||""));
+  });
+}
+function vvDefaultVoice(voices){
+  voices=voices||vvPortugueseVoices();
+  if(!voices.length)return null;
+  return voices.find(function(v){return v.default})||
+    voices.find(function(v){return v.localService})||
+    voices[0];
+}
+function vvPickVoice(voices,prefs){
+  voices=voices||vvPortugueseVoices();
+  prefs=prefs||vvVoicePrefs();
+  if(!voices.length)return null;
+  if(prefs.voiceURI){
+    var byUri=voices.find(function(v){return v.voiceURI===prefs.voiceURI});
+    if(byUri)return byUri;
+  }
+  if(prefs.voiceName){
+    var byName=voices.find(function(v){
+      return v.name===prefs.voiceName&&
+        (!prefs.voiceLang||v.lang===prefs.voiceLang);
+    });
+    if(byName)return byName;
+  }
+  if(prefs.gender){
+    var same=voices.filter(function(v){
+      return vvVoiceGender(v)===prefs.gender;
+    });
+    if(same.length)return vvDefaultVoice(same);
+  }
+  return vvDefaultVoice(voices);
+}
+function vvVoiceLabel(v,voices){
+  var g=vvVoiceGender(v);
+  if(g){
+    var same=voices.filter(function(x){return vvVoiceGender(x)===g});
+    var base=g==="female"?"Feminina":"Masculina";
+    if(same.length>1)return base+" "+(same.indexOf(v)+1);
+    return base;
+  }
+  var name=String(v.name||"Voz do aparelho")
+    .replace(/portugu[eê]s.*brasil/i,"")
+    .replace(/\s+/g," ").trim();
+  if(!name||/^pt[-_]br[-_]/i.test(name)||/^[a-z]{2}[-_][a-z]{2}[-_]x[-_]/i.test(name))
+    return "Voz do aparelho"+(voices.length>1?" "+(voices.indexOf(v)+1):"");
+  return name;
+}
+var _vvVoiceListBound=false;
+function vvBindVoiceList(){
+  var native=vvPlugin("VaptVoice");
+  if(native&&native.getVoices&&_vvNativeVoices===null&&
+     !_vvNativeVoicesLoading){
+    _vvNativeVoicesLoading=true;
+    try{
+      var pr=native.getVoices();
+      if(pr&&pr.then)pr.then(function(r){
+        _vvNativeVoices=((r&&r.voices)||[]).map(function(v){
+          return {name:String(v.name||""),voiceURI:String(v.voiceURI||v.name||""),
+            lang:String(v.lang||"pt-BR"),gender:String(v.gender||""),
+            default:!!v.default,localService:v.localService!==false};
+        });
+        _vvNativeVoicesLoading=false;vvVoiceOptionsRefresh();
+      }).catch(function(){_vvNativeVoices=[];_vvNativeVoicesLoading=false;
+        vvVoiceOptionsRefresh()});
+      else{_vvNativeVoices=[];_vvNativeVoicesLoading=false}
+    }catch(e){_vvNativeVoices=[];_vvNativeVoicesLoading=false}
+  }
+  if(_vvVoiceListBound||!window.speechSynthesis)return;
+  _vvVoiceListBound=true;
+  try{
+    speechSynthesis.addEventListener("voiceschanged",function(){
+      vvVoiceOptionsRefresh();
+    });
+  }catch(e){}
+}
+function vvVoiceOptionsHtml(){
+  vvBindVoiceList();
+  var prefs=vvVoicePrefs(),voices=vvPortugueseVoices(),
+      chosen=vvPickVoice(voices,prefs);
+  function segBtn(action,value,label,on){
+    return '<button type="button" class="'+(on?"on":"")+
+      '" data-action="'+action+'" data-value="'+esc(value)+
+      '" aria-pressed="'+(on?"true":"false")+'">'+esc(label)+"</button>";
+  }
+  var h='<div class="vv-voice-box" data-vv-voice-box>'+
+    '<div class="vv-voice-title">🔊 Voz do trajeto</div>'+
+    '<div class="vv-voice-sub">Escolha, ouça e fica salvo neste aparelho.</div>'+
+    '<div class="vv-voice-label">Voz</div>';
+  if(voices.length){
+    h+='<div class="seg vv-voice-voices" role="group" aria-label="Voz">'+
+      voices.map(function(v){
+        var on=!!chosen&&v.voiceURI===chosen.voiceURI&&
+          v.name===chosen.name&&v.lang===chosen.lang;
+        return '<button type="button" class="'+(on?"on":"")+
+          '" data-action="vv-voice-pick" data-voice-uri="'+
+          esc(v.voiceURI||"")+'" data-voice-name="'+esc(v.name||"")+
+          '" data-voice-lang="'+esc(v.lang||"")+'" data-gender="'+
+          esc(vvVoiceGender(v))+'" aria-pressed="'+
+          (on?"true":"false")+'">'+esc(vvVoiceLabel(v,voices))+
+          (v.default?" • padrão":"")+"</button>";
+      }).join("")+"</div>";
+  }else{
+    h+='<div class="vv-voice-note">Procurando as vozes em português '+
+      'deste aparelho… Se nenhuma aparecer, confira a voz em português '+
+      'nas configurações do celular.</div>';
+  }
+  h+='<div class="vv-voice-label">Tom</div>'+
+    '<div class="seg" role="group" aria-label="Tom da voz">'+
+    segBtn("vv-voice-tone","normal","Normal",prefs.tone==="normal")+
+    segBtn("vv-voice-tone","grave","Mais grave",prefs.tone==="grave")+
+    "</div>"+
+    '<div class="vv-voice-label">Velocidade</div>'+
+    '<div class="seg" role="group" aria-label="Velocidade da voz">'+
+    segBtn("vv-voice-speed","devagar","Devagar",prefs.speed==="devagar")+
+    segBtn("vv-voice-speed","normal","Normal",prefs.speed==="normal")+
+    segBtn("vv-voice-speed","rapida","Rápida",prefs.speed==="rapida")+
+    "</div>"+
+    '<button type="button" class="btn dark vv-voice-listen" '+
+    'data-action="vv-voice-listen">▶ Ouvir teste</button>'+
+    (vvPlugin("VaptVoice")
+      ?'<div class="vv-voice-note">Neste app, a voz escolhida, o tom '+
+       'e a velocidade valem na hora.</div>'
+      :"")+
+    "</div>";
+  return h;
+}
+function vvVoiceOptionsRefresh(){
+  if(!document.querySelectorAll)return;
+  document.querySelectorAll("[data-vv-voice-box]").forEach(function(box){
+    box.outerHTML=vvVoiceOptionsHtml();
+  });
+}
+function vvVoiceListen(){
+  return vvSpeak("Vire à direita na Rua Longitudinal. Bom caminho!",
+    {flush:true});
+}
 function vvSpeak(text,opts){
   opts=opts||{};
+  var prefs=vvVoicePrefs();
+  var rate=Math.max(0.5,Math.min(1.5,
+    (opts.rate||1.0)*vvVoiceSpeedFactor(prefs)));
+  var pitch=opts.pitch||vvVoicePitch(prefs);
   var tts=vvPlugin("VaptVoice");
   if(tts&&tts.speak){
     try{
-      var pr=tts.speak({text:String(text||""),rate:opts.rate||1.0,
+      var pr=tts.speak({text:String(text||""),rate:rate,pitch:pitch,
+        voiceURI:prefs.voiceURI,voiceName:prefs.voiceName,
+        voiceLang:prefs.voiceLang,gender:prefs.gender,
         flush:opts.flush!==false});
       if(pr&&pr.catch)pr.catch(function(){vvVoiceUnavailable()});
       return true;
@@ -3761,10 +4161,10 @@ function vvSpeak(text,opts){
   if(!window.speechSynthesis){vvVoiceUnavailable();return false}
   try{
     var u=new SpeechSynthesisUtterance(String(text||""));
-    u.lang="pt-BR";u.rate=opts.rate||1.0;
-    var voices=speechSynthesis.getVoices()
-      .filter(function(v){return /^pt/i.test(v.lang)});
-    if(voices.length)u.voice=voices[0];
+    u.lang="pt-BR";u.rate=rate;u.pitch=pitch;
+    var voices=vvPortugueseVoices();
+    var chosen=vvPickVoice(voices,prefs);
+    if(chosen){u.voice=chosen;u.lang=chosen.lang||"pt-BR"}
     else if(speechSynthesis.getVoices().length&&!_vvVoiceWarned){
       _vvVoiceWarned=true;
       toast("Este aparelho não tem voz em português instalada. "+
@@ -3794,19 +4194,7 @@ async function pilotVoiceTest(){
       "Confira nas configurações do celular se há voz em português.");
     return;
   }
-  var tts=vvPlugin("VaptVoice");
-  if(tts&&tts.speak){
-    try{
-      await tts.speak({text:"Voz do Vapt-vupt funcionando. Bom caminho!",
-        rate:1.0,flush:true});
-      say("🔊 Voz nativa do app instalado funcionando.");
-    }catch(e){
-      say("🔇 A voz do aparelho não respondeu agora. "+
-        "Confira o volume e a voz em português nas configurações.");
-    }
-    return;
-  }
-  var ok=vvSpeak("Voz do Vapt-vupt funcionando. Bom caminho!",{flush:true});
+  var ok=vvVoiceListen();
   say(ok?"🔊 Se você ouviu a frase, a voz está funcionando. "+
     "Se não ouviu, confira o volume do celular."
     :"🔇 Este aparelho está sem voz para o app falar.");
@@ -4979,7 +5367,7 @@ var S={
   mode:"boot",            /* boot | setup | local | cloud */
   connected:false, connError:"", cloudEverConnected:false, cloudBootAt:Date.now(), cloudDisconnectedAt:0,
   profiles:[], deliveries:[], customers:[], appCustomers:[], withdrawals:[], support:[], recoveryRequests:[],
-  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[], productLikes:[], storeLikes:[], productDelights:[], storeDelights:[],
+  products:[], orders:[], settlements:[], notices:[], accessStats:[], rescueBoards:[], pilotUsers:[], occurrences:[], streetAlerts:[], abuseReports:[], productLikes:[], storeLikes:[], productDelights:[], storeDelights:[],
   storeStatus:[], storeFollows:[], customerPhotos:[], statusReactions:[], customerStatus:[], statusViews:[],
   entryRole:null,          /* loja | entregador (tela de entrada separada) */
   custView:"lojas",        /* lojas | pesquisa | pedidos | perfil | loja | checkout | acompanhar | encomenda | encomenda-acompanhar */
@@ -7254,7 +7642,7 @@ var auth=null,db=null; /* atalhos de DB.auth/DB.fs */
 var DB={fs:null,auth:null,unsubs:[],sigs:{},sources:{},docSources:{},
         identity:null,scopeKey:"",scopePromise:null,authReady:false,
         legacyAt:{},directorySyncAt:{},claiming:{}};
-var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers","occurrences","streetAlerts","productLikes","storeLikes","productDelights","storeDelights","storeStatus","storeFollows","customerPhotos","statusReactions","customerStatus","statusViews"];
+var COLLECTIONS=["profiles","deliveries","customers","appCustomers","withdrawals","support","products","orders","settlements","notices","accessStats","recoveryRequests","rescueBoard","pilotUsers","occurrences","streetAlerts","abuseReports","productLikes","storeLikes","productDelights","storeDelights","storeStatus","storeFollows","customerPhotos","statusReactions","customerStatus","statusViews"];
 var SOURCE_PRIORITY={adminFull:100,ownFull:92,storeFull:90,customerFull:90,
   localDoc:88,courierFull:90,courierDirectory:72,legacyCourierDirectory:66,
   public:62,legacyPublic:54,board:52,legacyBoard:46,payment:64,
@@ -7297,7 +7685,7 @@ function applyLocal(db){
   S.products=db.products||[];S.orders=db.orders||[];S.settlements=db.settlements||[];
   S.notices=db.notices||[];S.accessStats=db.accessStats||[];S.recoveryRequests=db.recoveryRequests||[];
   S.rescueBoards=db.rescueBoard||[];S.pilotUsers=db.pilotUsers||[];S.productLikes=db.productLikes||[];S.storeLikes=db.storeLikes||[];S.productDelights=db.productDelights||[];S.storeDelights=db.storeDelights||[];
-  S.occurrences=db.occurrences||[];S.streetAlerts=db.streetAlerts||[];
+  S.occurrences=db.occurrences||[];S.streetAlerts=db.streetAlerts||[];S.abuseReports=db.abuseReports||[];
   S.storeStatus=db.storeStatus||[];S.storeFollows=db.storeFollows||[];S.customerPhotos=db.customerPhotos||[];S.statusReactions=db.statusReactions||[];S.customerStatus=db.customerStatus||[];S.statusViews=db.statusViews||[];
   S.settings=Object.assign({},DEFAULT_SETTINGS,db.settings||{});S.admin=db.admin||null;
   refreshTestStores();
@@ -7992,7 +8380,7 @@ function scopeDefinitions(identity){
       var query=fs.collection(coll);
       if(coll==="deliveries"||coll==="orders")
         query=query.orderBy("createdAt","desc").limit(400);
-      q(coll,"adminFull",query,coll!=="customerStatus");
+      q(coll,"adminFull",query,coll!=="customerStatus"&&coll!=="abuseReports");
     });
   }
   return defs;
@@ -9050,14 +9438,24 @@ function applyRoute(){
   var parts=(location.hash||"").replace(/^#\/?/,"").split("/");
   var r=parts[0];
   if(PILOT_ONLY&&r!=="acompanhar"){
+    var abrirGrupo=(r==="piloto"&&parts[1]==="grupo");
     S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
     if(location.hash!=="#/piloto"){
       try{history.replaceState(history.state,"",
         location.pathname+location.search+"#/piloto")}catch(e){}
     }
-    render();scrollMainTop();return;
+    render();scrollMainTop();
+    if(abrirGrupo)setTimeout(function(){openPilotGroup()},250);
+    return;
   }
   if(r==="piloto"){
+    if(parts[1]==="grupo"){
+      S.screen="piloto";S._pilotGuest=true;render();scrollMainTop();
+      try{history.replaceState(history.state,"",
+        location.pathname+location.search+"#/piloto")}catch(e){}
+      toast("Rodar em grupo é só no Vapt-vupt Piloto separado.",6000);
+      return;
+    }
     S.screen="piloto";S._pilotGuest=true;render();scrollMainTop();
     startLocationWatch();updateWakeLock();
     if(pilotUserShouldAsk())openPilotUserSheet(null);
@@ -9676,7 +10074,7 @@ function viewWelcome(){
     }
   }
   h+='<div class="home-foot">'+
-     '<button type="button" id="home-version">Versão '+APP_VERSION+"</button>"+
+     '<button type="button" id="home-version">Versão '+appChannelVersion()+"</button>"+
      '<span class="sep">•</span>'+
      '<button type="button" data-action="home-support">Suporte</button>'+
      '<span class="sep">•</span>'+
@@ -11559,7 +11957,7 @@ function viewAdminLogin(){
        "</form></div>";
   }
   h+='<button class="btn ghost big" data-action="back-welcome">Voltar</button>'+
-     '<p class="small center">Vapt-vupt \u2022 vers\u00e3o '+APP_VERSION+'</p></main>';
+     '<p class="small center">Vapt-vupt \u2022 vers\u00e3o '+appChannelVersion()+'</p></main>';
   return h;
 }
 async function submitAdminCreate(){
@@ -11767,7 +12165,8 @@ function mapCleanToggleHtml(cls){
     'aria-pressed="'+on+'" aria-label="'+(on
       ?"Mostrar os botões do mapa"
       :"Esconder os botões do mapa (mapa limpo)")+'">'+
-    appIcon(on?"olho":"olho-fechado")+"</button>";
+    appIcon(on?"olho":"olho-fechado")+
+    (on?'<span class="mct-l">Mostrar botões</span>':"")+"</button>";
 }
 function viewApp(){
   var m=me();
@@ -12028,7 +12427,7 @@ function placeAppUpdateBanner(wrap){
     "max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))";
 }
 function showAppUpdateBanner(version){
-  if(version&&version===APP_VERSION)return;
+  if(version&&version===appChannelVersion())return;
   var ver=version||APP_UPDATE.pendingVersion||"nova";
   if(APP_UPDATE.dismissedVersion===ver)return;
   if(appUpdateUnsafeNow()){APP_UPDATE.pendingVersion=ver;return}
@@ -12047,7 +12446,7 @@ function showAppUpdateBanner(version){
   var bar=document.createElement("button");
   bar.type="button";
   bar.textContent=vvNative()
-    ?("Nova versão "+ver+" — tocar para abrir")
+    ?("Nova versão "+ver+" a caminho — tocar para saber mais")
     :"Nova versão — tocar para atualizar";
   bar.setAttribute("aria-label","Nova versão disponível. Tocar para atualizar sem perder login, rascunho ou sacola.");
   bar.style.cssText="flex:none;min-height:38px;border:0;border-radius:999px;padding:8px 14px;background:#17130F;color:#FFC400;"+
@@ -12074,12 +12473,15 @@ function showAppUpdateBanner(version){
     /* sacola/login ja vivem no aparelho (vv_cart/vv_session) */
     try{if(typeof navPersist==="function")navPersist()}catch(e){}
     if(vvNative()){
-      /* APK nao se atualiza sozinho: abre a versao web nova e o
-         aviso fica honesto — o APK novo vem do link do Adm */
-      toast("Versão "+ver+" já está na web. O app instalado se "+
-        "atualiza instalando o APK novo por cima, sem perder nada.",7000);
-      try{window.open("https://franciscodabiblia-wq.github.io/Vapt-vupt/",
-        "_system")}catch(e){}
+      /* 1.8.162 (pedido do dono): tocar no aviso dentro do app
+         principal instalado NUNCA sai do app — nada de link externo,
+         nada de Chrome e nada do Piloto separado. O APK nao se
+         atualiza sozinho: a versao nova entra na proxima atualizacao
+         do app instalado, e o aviso apenas informa e fecha. */
+      APP_UPDATE.dismissedVersion=ver;
+      toast("Versão "+ver+" a caminho: ela entra na próxima "+
+        "atualização do app instalado, sem sair daqui e sem "+
+        "perder login, sacola ou rascunhos.",7000);
       wrap.remove();APP_UPDATE.shown=false;
       return;
     }
@@ -12117,8 +12519,9 @@ function checkAppUpdate(){
       {cache:"no-store"})
     .then(function(r){return r&&r.ok?r.text():""})
     .then(function(txt){
-      var mm=String(txt||"").match(/APP_VERSION\s*=\s*"([^"]+)"/);
-      if(mm&&mm[1]&&mm[1]!==APP_VERSION)showAppUpdateBanner(mm[1]);
+      var remoteVersion=appVersionFromText(txt);
+      if(remoteVersion&&remoteVersion!==appChannelVersion())
+        showAppUpdateBanner(remoteVersion);
     }).catch(function(){});
   Promise.all([swDone,htmlDone]).then(function(){
     APP_UPDATE.checking=false;
@@ -12139,12 +12542,16 @@ function bindAppUpdate(reg){
   try{
     navigator.serviceWorker.addEventListener("message",function(ev){
       var d=ev.data||{};
-      if(d.type==="VV_APP_UPDATED")showAppUpdateBanner(d.version);
+      if(d.type==="VV_APP_UPDATED"){
+        var channelVersion=PILOT_ONLY?d.pilotVersion:d.deliveryVersion;
+        if(channelVersion)showAppUpdateBanner(channelVersion);
+        else checkAppUpdate();
+      }
     });
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       /* o SW novo já assumiu (skipWaiting + claim); a página aberta
          continua na versão antiga até a pessoa tocar no aviso */
-      if(APP_UPDATE.hadController)showAppUpdateBanner();
+      if(APP_UPDATE.hadController)checkAppUpdate();
       APP_UPDATE.hadController=true;
     });
     APP_UPDATE.hadController=!!navigator.serviceWorker.controller;
@@ -12153,7 +12560,7 @@ function bindAppUpdate(reg){
     if(!worker)return;
     worker.addEventListener("statechange",function(){
       if(worker.state==="installed"&&navigator.serviceWorker.controller)
-        showAppUpdateBanner();
+        checkAppUpdate();
     });
   }
   watchWorker(reg.installing);watchWorker(reg.waiting);
@@ -20256,7 +20663,7 @@ function initStoreHomeMap(){
   }
   destroyStoreMap();
   storeMapState.key=key;el._vvStoreMap=true;
-  var map=L.map(el,{zoomControl:false,attributionControl:true,
+  var map=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:true,
     scrollWheelZoom:false});
   storeMapState.map=map;
   vvMapWarn(el,"");
@@ -20359,7 +20766,7 @@ function initCustHomeMap(){
   if(custHomeMap){safeRemoveLeaflet(custHomeMap);custHomeMap=null}
   custHomeMapKey=key;el._vvMap=true;
   var center=pos||(list.length?storeFixedPoint(list[0]):IMPERATRIZ_CENTER);
-  var map=L.map(el,{zoomControl:false,attributionControl:true,
+  var map=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:true,
     scrollWheelZoom:false});
   custHomeMap=map;
   vvMapWarn(el,"");
@@ -21049,7 +21456,7 @@ function viewCustLojas(){
   if(mostrarBanners)h+=shareLineHtml();
   /* 1.7.9: Instalar saiu da home - mora na Conta */
   h+='<button class="btn ghost ch-compact-btn" data-action="back-welcome">Voltar</button>';
-  h+='<p class="cust-version">Vapt-vupt • versão '+APP_VERSION+"</p>";
+  h+='<p class="cust-version">Vapt-vupt • versão '+appChannelVersion()+"</p>";
   h+="</main>";
   return h;
 }
@@ -22131,7 +22538,7 @@ function initCustLiveMap(){
   if(custLive.anim)cancelAnimationFrame(custLive.anim);
   custLive={map:null,marker:null,key:key,display:courierPt,anim:null,line:null};
   el._vvLive=true;
-  var map=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false});
+  var map=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:true,scrollWheelZoom:false});
   custLive.map=map;
   themedTileLayer(map);
   var points=[];
@@ -23108,7 +23515,9 @@ function courierSheetBodyHtml(m){
     var isNew=(n.createdAt||0)>seen;
     return '<div class="cs-notice"><div class="n-t">'+esc(n.title||"Aviso")+
       (isNew?' <span class="chip red">novo</span>':"")+"</div>"+
-      '<div class="n-date">'+fmtDate(n.createdAt)+"</div>"+
+      '<div class="n-date">'+fmtDate(n.createdAt)+
+      ((n.expiresAt||n.bonusEndAt||n.endAt)?" • vale até "+
+        fmtDate(bonusEndNormalized(n.bonusEndAt||n.expiresAt||n.endAt)):"")+"</div>"+
       (n.text?'<div class="n-x">'+esc(n.text)+"</div>":"")+"</div>";
   }).join("");
   h+='</div><div class="cs-sec"><h3>📊 Resumo do dia</h3>'+
@@ -23268,7 +23677,7 @@ function accountDiagHtml(m){
     "<br>Entregas carregadas: "+mine.length+" ("+doneToday+" concluída(s) hoje)"+
     (S.mode==="cloud"?(S.deliveriesLoaded?" • confirmado no servidor":" • ainda confirmando no servidor…"):"")+
     (S.scopeError?" • erro: "+esc(S.scopeError):"")+
-    "<br>Versão do app: "+esc(APP_VERSION)+"</p>";
+    "<br>Versão do app: "+esc(appChannelVersion())+"</p>";
   return h;
 }
 function openCourierMenu(){
@@ -23436,7 +23845,8 @@ function openCourierSos(){
 /* mapa do entregador: criado uma vez por tela; posição e centro são
    guardados fora do HTML para a atualização do GPS não redesenhar
    nem piscar. Arrastar o mapa desliga o "seguir"; ◎ religa. */
-var courierMap=null,courierMarker=null,courierMapCenter=null,courierMapZoom=15,courierMapUserZoom=0,
+var courierMap=null,courierMarker=null,courierTileLayer=null,
+    courierMapCenter=null,courierMapZoom=15,courierMapUserZoom=0,
     courierLocalPos=null,courierLocalAt=0,courierHeading=null,courierFollow=true,
     courierFollowTimer=null,courierSpeed=null;
 /* movimento contínuo + heading-up: a posição DESENHADA desliza suave
@@ -23718,11 +24128,79 @@ function ensureLeafletRetry(){
 }
 window.addEventListener("online",function(){
   if(!window.L){_leafletRetry=0;ensureLeafletRetry()}});
+/* 1.8.163 (print do dono): mapa do entregador com a metade direita
+   preta. O Leaflet pode nascer com o tamanho de um instante em que
+   a tela ainda estava assentando (volta do Chrome/recents, tela
+   dividida, faixa de baixo mudando) e depois ninguem mandava ele
+   medir de novo: os blocos so cobriam parte da tela. Agora o
+   tamanho e conferido na abertura, quando o elemento muda de
+   tamanho e quando o app volta para a frente; se estiver errado,
+   o Leaflet mede de novo e pede os blocos que faltam. */
+var courierMapResizeObs=null,courierMapResizeTimer=null,
+    courierMapSizeTimers=[],courierMapReturnBound=false;
+function courierMapSizeMismatch(el){
+  if(!el||!courierMap||!courierMap.getSize)return false;
+  var size=courierMap.getSize();
+  return Math.abs(size.x-el.clientWidth)>2||
+         Math.abs(size.y-el.clientHeight)>2;
+}
+function refreshCourierMapSize(force){
+  var el=document.getElementById("courier-map");
+  if(!el||!courierMap)return false;
+  var mismatch=courierMapSizeMismatch(el);
+  if(!force&&!mismatch)return false;
+  try{courierMap.invalidateSize(false)}catch(e){return false}
+  if(mismatch&&courierTileLayer&&courierTileLayer.redraw){
+    try{courierTileLayer.redraw()}catch(e){}
+  }
+  var p=courierPos();
+  if(p&&courierFollow)centerOnMoto(p,false);
+  return true;
+}
+function scheduleCourierMapSizeChecks(){
+  courierMapSizeTimers.forEach(function(t){clearTimeout(t)});
+  courierMapSizeTimers=[80,350,1000].map(function(ms){
+    return setTimeout(function(){refreshCourierMapSize(ms===350)},ms);
+  });
+  if(window.requestAnimationFrame)
+    requestAnimationFrame(function(){refreshCourierMapSize(false)});
+}
+function bindCourierMapSizeWatch(el){
+  if(window.ResizeObserver&&el&&el._vvSizeWatched!==true){
+    el._vvSizeWatched=true;
+    if(courierMapResizeObs)courierMapResizeObs.disconnect();
+    courierMapResizeObs=new ResizeObserver(function(){
+      clearTimeout(courierMapResizeTimer);
+      courierMapResizeTimer=setTimeout(function(){
+        refreshCourierMapSize(false);
+      },60);
+    });
+    courierMapResizeObs.observe(el);
+    var mainEl=el.closest?el.closest("main"):null;
+    if(mainEl)courierMapResizeObs.observe(mainEl);
+  }
+  if(!courierMapReturnBound){
+    courierMapReturnBound=true;
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden)
+        setTimeout(function(){refreshCourierMapSize(true)},80);
+    });
+    window.addEventListener("focus",function(){
+      setTimeout(function(){refreshCourierMapSize(true)},80);
+    });
+    window.addEventListener("pageshow",function(){
+      setTimeout(function(){refreshCourierMapSize(true)},80);
+    });
+  }
+}
 function initCourierMap(){
   var el=document.getElementById("courier-map");
   if(!el){courierMap=null;courierMarker=null;navResetLayers();return}
   measureNavSheet();
-  if(el._courierMapReady){navSyncMap();return}
+  if(el._courierMapReady){
+    bindCourierMapSizeWatch(el);refreshCourierMapSize(false);
+    navSyncMap();if(PILOT_ONLY)pgSyncMarkers();return;
+  }
   if(!window.L){window.__vvMapWarn=true;
     navShowStatus("O mapa demorou para carregar. "+
     "Tentando de novo sozinho — a ação da etapa continua funcionando.","warn");
@@ -23732,14 +24210,14 @@ function initCourierMap(){
   var pos=courierPos();
   var center=pos||courierLastKnownPos()||courierMapCenter||IMPERATRIZ_CENTER;
   courierFollow=true;
-  courierMap=L.map(el,{zoomControl:false,attributionControl:false,
+  courierMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:false,
     zoomSnap:1,zoomDelta:1})
     .setView([center.lat,center.lng],
       navIsActive()?(courierMapUserZoom||17):courierMapZoom);
   /* keepBuffer 2 (1.8.41): anel de blocos ao redor guardado — em
      rotacao/zoom com rede lenta os blocos ja carregados nao sao
      apagados antes dos novos chegarem (mapa nunca em branco) */
-  themedTileLayer(courierMap,false,
+  courierTileLayer=themedTileLayer(courierMap,false,
     {keepBuffer:3,updateWhenIdle:false,updateWhenZooming:true});
   if(pos){
     courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
@@ -23760,12 +24238,13 @@ function initCourierMap(){
     var c=courierMap.getCenter();
     courierMapCenter={lat:c.lat,lng:c.lng};courierMapZoom=courierMap.getZoom();
   });
-  setTimeout(function(){if(courierMap){courierMap.invalidateSize();
-    var p=courierPos();if(p&&courierFollow)centerOnMoto(p,false)}},80);
+  bindCourierMapSizeWatch(el);
+  scheduleCourierMapSizeChecks();
   updateCourierHeading();
   vvPrefetchArea(center);
   kickCourierAnim();
   navSyncMap();
+  if(PILOT_ONLY)pgSyncMarkers();
 }
 function updateCourierMapMarker(){
   var el=document.getElementById("courier-map");
@@ -24384,11 +24863,12 @@ function openPilotProfile(){
        (d.photo?'<button type="button" class="btn ghost small-btn" '+
          'data-action="pilot-profile-photo-del">Remover</button>':"")+
        "</div>")+
-    "</div></div>"+
+    '<div class="pp-photo-note">Foto no seu marcador do mapa, '+
+    (d.isCourier?"e para o cliente da entrega.":"só neste celular.")+
+    "</div></div></div>"+
     '<input type="file" id="pp-photo-cam" class="file-hidden" accept="image/*" capture="user">'+
     '<input type="file" id="pp-photo-file" class="file-hidden" accept="image/*">'+
-    '<p class="small">A foto aparece no seu marcador no mapa, '+
-    (d.isCourier?"e para o cliente da entrega.":"só neste celular.")+"</p>";
+"";
   if(d.isCourier){
     h+='<div class="rua-item"><div class="t">'+esc(d.name)+"</div>"+
       '<div class="s">📱 '+esc(fmtPhone(d.phone))+" • 🛵 "+
@@ -24418,6 +24898,7 @@ function openPilotProfile(){
     'placeholder="CPF, celular, e-mail ou chave aleatória" value="'+
     esc(d.pixKey)+'"></label>'+
     '<div id="pp-err"></div>'+
+    vvVoiceOptionsHtml()+
     "<h3>Num lugar só</h3>"+
     pilotHomeChangeBtnHtml("profile")+
     '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
@@ -24429,10 +24910,11 @@ function openPilotProfile(){
     '<span class="vals">hoje '+
     esc(gainsHidden()?"R$ ••••":fmtBRL(ganhosHoje.cents))+pilotPendingTxt()+
     '</span><span class="chev">›</span></button>'+
+    (PILOT_ONLY?"":
     '<button type="button" class="pilot-row-btn" data-action="rua-occurrence-open">'+
     '<span class="grow">📸 Minhas ocorrências</span><span class="vals">'+
     (occN?occN+(occN===1?" guardada":" guardadas"):"nenhuma ainda")+
-    '</span><span class="chev">›</span></button>'+
+    '</span><span class="chev">›</span></button>')+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="close-sheet">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-profile-save">'+
@@ -25163,6 +25645,8 @@ function pilotRainToggle(){
     var cb=document.getElementById("pilot-calc-box");
     if(cb){cb.innerHTML=pilotCalcHtml();return}
   }
+  if(typeof NAV!=="undefined"&&NAV.sheetCur&&NAV.sheetCur.kind==="pilot-menu"){
+    openPilotMenu();return}
   openPilotSheet();
 }
 function ruaGridHtml(){
@@ -25173,8 +25657,8 @@ function ruaGridHtml(){
     '" data-action="pilot-rain-toggle" aria-pressed="'+cfg.rainOn+
     '">🌧️ Chuva<br>'+(cfg.rainOn?"ligada +"+cfg.rainPct+"%":"desligada")+
     "</button>"+
-    '<button type="button" data-action="rua-occurrence-open">'+
-    "📸 Ocorrência<br>com foto</button>"+
+    (PILOT_ONLY?"":'<button type="button" data-action="rua-occurrence-open">'+
+    "📸 Ocorrência<br>com foto</button>")+
     '<button type="button" data-action="rua-alerts-open">'+
     "⚠️ Avisos da rua<br>"+(alerts?alerts+" ativo"+(alerts>1?"s":""):"nenhum agora")+
     "</button></div>";
@@ -25195,6 +25679,7 @@ function occurrencePos(){
   return pos?{lat:Number(pos.lat),lng:Number(pos.lng)}:null;
 }
 function openOccurrenceSheet(){
+  if(PILOT_ONLY){toast("Ocorrência fica no Vapt-vupt principal.");return}
   S._occPhoto="";
   var pos=occurrencePos();
   var minhas=occurrencesLoad();
@@ -25250,6 +25735,7 @@ function openOccurrenceSheet(){
   });
 }
 async function occurrenceSave(){
+  if(PILOT_ONLY){toast("Ocorrência fica no Vapt-vupt principal.");return}
   var text=fieldVal("occ-text").slice(0,280);
   if(text.length<3&&!S._occPhoto){
     toast("Escreva o que aconteceu ou tire uma foto.",4500);return;
@@ -25299,10 +25785,37 @@ function streetAlertLabel(t){
   var f=STREET_ALERT_TYPES.find(function(x){return x[0]===t});
   return f?f[1]:"⚠️ Aviso da rua";
 }
+function streetAlertForbidden(text){
+  return /blitz|fiscaliza|pol[ií]cia|radar|comando/i.test(String(text||""));
+}
+function streetAlertRemainingText(a){
+  var ms=Math.max(0,Number(a&&a.expiresAt||0)-now());
+  var min=Math.ceil(ms/60000);
+  if(min>=60)return "faltam "+Math.floor(min/60)+"h"+
+    (min%60?" "+String(min%60).padStart(2,"0")+"min":"");
+  return "faltam "+Math.max(1,min)+" min";
+}
 function streetAlertsAtivas(){
+  var hidden=lsGet("vv_street_alerts_hidden",{});
   return (S.streetAlerts||[]).filter(function(a){
-    return a&&Number(a.expiresAt||0)>now()&&!a.removedAt;
+    return a&&Number(a.expiresAt||0)>now()&&!a.removedAt&&
+      !hidden[a.id]&&!streetAlertForbidden(a.text);
   }).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+}
+async function reportAbuse(kind,targetId,summary){
+  var hidden=lsGet("vv_street_alerts_hidden",{});
+  if(kind==="streetAlert"&&targetId){hidden[targetId]=now();lsSet("vv_street_alerts_hidden",hidden)}
+  try{
+    await dbAdd("abuseReports",{kind:kind,targetId:String(targetId||""),
+      summary:String(summary||"").slice(0,300),
+      reporterUid:S.authUid||"",reporterProfileId:S.meId||"",
+      createdAt:now(),status:"pendente"});
+    toast("Denúncia enviada ao Adm. Obrigado por avisar.",6000);
+  }catch(e){
+    toast(kind==="streetAlert"
+      ?"Aviso escondido neste celular. A denúncia ao Adm entra quando a proteção nova do banco for liberada."
+      :"Não consegui enviar a denúncia agora. Saia do grupo se não confiar e avise o Adm pelo suporte.",8000);
+  }
 }
 function streetAlertCanPost(){
   var m=me();
@@ -25336,8 +25849,11 @@ function openStreetAlertsSheet(){
       return '<div class="rua-item"><div class="t">'+
         esc(streetAlertLabel(a.type))+'</div><div class="s">'+
         esc(a.text||"")+"<br>"+esc(a.authorName||"Colega")+" • "+
-        esc(agoText(a.createdAt))+dist+" • some "+
-        esc(fmtDate(a.expiresAt))+"</div></div>";
+        esc(agoText(a.createdAt))+dist+" • "+
+        esc(streetAlertRemainingText(a))+" (some "+
+        esc(fmtDate(a.expiresAt))+')</div>'+
+        '<button type="button" class="rua-report" data-action="rua-alert-report" data-id="'+
+        esc(a.id)+'">Denunciar este aviso</button></div>';
     }).join("");
   }else{
     h+='<p class="small">Nenhum aviso ativo agora. Rua livre! 🛵</p>';
@@ -25374,7 +25890,14 @@ async function streetAlertSave(){
   if(!can.ok){toast(can.msg,5600);return}
   var text=fieldVal("alert-text").slice(0,140);
   if(text.length<4){toast("Escreva onde é o problema, bem curto.",4500);return}
-  if(/blitz|fiscaliza|pol[ií]cia|radar|comando/i.test(text)){
+  var lastAlertAt=Number(lsGet("vv_street_alert_last_at",0)||0);
+  if(now()-lastAlertAt<10*60000){
+    toast("Para evitar abuso, espere um pouco antes de publicar outro aviso da rua.",6500);return;
+  }
+  if(/https?:|www\.|wa\.me|\b\d{10,11}\b/i.test(text)){
+    toast("Não coloque link nem telefone no aviso da rua. Escreva só onde é o problema.",6500);return;
+  }
+  if(streetAlertForbidden(text)){
     toast("Aqui não entra aviso de blitz ou fiscalização — só alagamento, rua interditada e área de risco.",7000);
     return;
   }
@@ -25388,6 +25911,7 @@ async function streetAlertSave(){
     createdAt:now(),expiresAt:now()+3*3600*1000};
   try{
     await dbAdd("streetAlerts",data);
+    lsSet("vv_street_alert_last_at",now());
     toast("⚠️ Aviso publicado para os colegas. Some sozinho em 3 horas.",5600);
     openStreetAlertsSheet();
   }catch(e){
@@ -25996,7 +26520,7 @@ async function initPilotShareViewer(){
     var el=document.getElementById("share-map");
     if(el&&window.L){
       if(!shareView.map){
-        shareView.map=L.map(el,{zoomControl:false,attributionControl:false})
+        shareView.map=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:false})
           .setView([d.lat,d.lng],16);
         themedTileLayer(shareView.map);
         shareView.mk=L.marker([d.lat,d.lng],{icon:L.divIcon({className:"",
@@ -26014,6 +26538,969 @@ async function initPilotShareViewer(){
   tick();
   if(!shareView.timer)shareView.timer=setInterval(tick,8000);
 }
+
+/* ================= Rodar em grupo (1.8.154) =================
+   EXCLUSIVO do Vapt-vupt Piloto separado (?app=piloto). No modo
+   piloto do app principal não há botão, rota nem compartilhamento.
+   Grupo fechado: convite longo, somente membros leem posições,
+   cada um compartilhá por 1/4/8h e pode parar/sair. O grupo não
+   recebe destino, cliente, endereço, valores, ganhos, CPF, senha
+   ou Pix. Colecoes próprias: pilotGroups, pilotGroupInvites e
+   pilotGroupMembers. */
+var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:false,
+  unsubGroup:null,unsubMembers:null,unsubPositions:{},timer:null,markers:{},markerMap:null,
+  lastPushAt:0,lastPushPos:null,lastHelpSeen:{},gpsError:"",rulesMissing:false,
+  busy:false,booted:false,removedNotice:false,batteryLow:false};
+function pgAllowed(){return !!PILOT_ONLY}
+function pgUid(){
+  if(S._pgTestUid)return S._pgTestUid;
+  if(DB&&DB.auth&&DB.auth.currentUser)return DB.auth.currentUser.uid;
+  if(S.authUid)return S.authUid;
+  var id=lsGet("vv_pilot_group_uid","");
+  if(!id){id="local-"+pgRandomHex(12);lsSet("vv_pilot_group_uid",id)}
+  return id;
+}
+function pgRandomHex(n){
+  var out="";
+  try{
+    var a=new Uint8Array(Math.ceil(n/2));
+    (window.crypto||{}).getRandomValues(a);
+    a.forEach(function(b){out+=("0"+b.toString(16)).slice(-2)});
+  }catch(e){}
+  while(out.length<n)out+=Math.floor(Math.random()*16).toString(16);
+  return out.slice(0,n);
+}
+function pgNewInviteCode(){
+  var abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="";
+  try{
+    var a=new Uint8Array(16);window.crypto.getRandomValues(a);
+    a.forEach(function(b){out+=abc[b%abc.length]});
+  }catch(e){
+    for(var i=0;i<16;i++)out+=abc[Math.floor(Math.random()*abc.length)];
+  }
+  return out;
+}
+function pgNormalizeCode(v){
+  return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+function pgFormatCode(v){
+  v=pgNormalizeCode(v);
+  return v.replace(/(.{4})/g,"$1 ").trim();
+}
+function pgInviteUrl(code){
+  return appRootUrl()+"piloto/?grupo="+encodeURIComponent(pgNormalizeCode(code));
+}
+function pgSaved(){return lsGet("vv_pilot_group",null)}
+function pgSaveLocal(patch){
+  var cur=pgSaved()||{};
+  Object.keys(patch||{}).forEach(function(k){
+    if(patch[k]==null)delete cur[k];else cur[k]=patch[k];
+  });
+  lsSet("vv_pilot_group",cur);return cur;
+}
+function pgClearLocal(){lsSet("vv_pilot_group",null);PG.inviteCode=""}
+function pgIsCloud(){return S.mode==="cloud"&&DB&&DB.fs}
+function pgLocalColl(db,name){db[name]=db[name]||[];return db[name]}
+async function pgDocGet(coll,id){
+  if(pgIsCloud()){
+    var snap=await DB.fs.collection(coll).doc(id).get();
+    return snap.exists?Object.assign({id:snap.id},snap.data()):null;
+  }
+  var db=localDb()||seedLocalDb();
+  var found=pgLocalColl(db,coll).find(function(x){return x.id===id});
+  return found?Object.assign({},found):null;
+}
+async function pgDocSet(coll,id,data){
+  data=cleanDocData(Object.assign({},data));
+  if(pgIsCloud()){await DB.fs.collection(coll).doc(id).set(data);return}
+  var db=localDb()||seedLocalDb(),arr=pgLocalColl(db,coll);
+  var i=arr.findIndex(function(x){return x.id===id});
+  var doc=Object.assign({id:id},data);
+  if(i>=0)arr[i]=doc;else arr.push(doc);
+  saveLocalDb(db);
+}
+async function pgDocSetMerge(coll,id,data){
+  data=cleanDocData(Object.assign({},data));
+  if(pgIsCloud()){
+    await DB.fs.collection(coll).doc(id).set(data,{merge:true});return;
+  }
+  var db=localDb()||seedLocalDb(),arr=pgLocalColl(db,coll);
+  var doc=arr.find(function(x){return x.id===id});
+  if(doc)Object.assign(doc,data);
+  else arr.push(Object.assign({id:id},data));
+  saveLocalDb(db);
+}
+async function pgDocUpdate(coll,id,patch){
+  patch=cleanDocData(Object.assign({},patch));
+  if(pgIsCloud()){await DB.fs.collection(coll).doc(id).update(patch);return}
+  var db=localDb()||seedLocalDb(),arr=pgLocalColl(db,coll);
+  var doc=arr.find(function(x){return x.id===id});
+  if(!doc)throw new Error("not-found");
+  Object.assign(doc,patch);saveLocalDb(db);
+}
+async function pgDocDelete(coll,id){
+  if(pgIsCloud()){await DB.fs.collection(coll).doc(id).delete();return}
+  var db=localDb()||seedLocalDb();
+  db[coll]=pgLocalColl(db,coll).filter(function(x){return x.id!==id});
+  saveLocalDb(db);
+}
+async function pgMembersFetch(groupId){
+  var out=[];
+  if(pgIsCloud()){
+    var snap=await DB.fs.collection("pilotGroupMembers")
+      .where("groupId","==",groupId).get();
+    snap.forEach(function(d){
+      out.push(Object.assign({id:d.id},d.data()))});
+  }else{
+    var db=localDb()||seedLocalDb();
+    out=pgLocalColl(db,"pilotGroupMembers")
+      .filter(function(x){return x.groupId===groupId})
+      .map(function(x){return Object.assign({},x)});
+  }
+  await pgPositionsFetch(out);
+  return out;
+}
+async function pgPositionsFetch(members){
+  PG.positions={};
+  for(var i=0;i<(members||[]).length;i++){
+    var m=members[i];
+    try{
+      var pos=await pgDocGet("pilotGroupPositions",m.id);
+      if(pos)PG.positions[m.uid]=pos;
+    }catch(e){/* posição expirada ou sem ajuda recente: regra não entrega */}
+  }
+}
+async function pgInvitesFetch(groupId){
+  if(pgIsCloud()){
+    var snap=await DB.fs.collection("pilotGroupInvites")
+      .where("groupId","==",groupId)
+      .where("ownerUid","==",pgUid()).get();
+    var out=[];snap.forEach(function(d){
+      out.push(Object.assign({id:d.id},d.data()))});
+    return out;
+  }
+  var db=localDb()||seedLocalDb();
+  return pgLocalColl(db,"pilotGroupInvites")
+    .filter(function(x){return x.groupId===groupId})
+    .map(function(x){return Object.assign({},x)});
+}
+function pgProfile(){
+  var p=pilotProfileData()||{};
+  var photo=p.photoData||"";
+  if(photo&&photo.length>60000)photo="";
+  return {name:String(p.name||"").trim().slice(0,40),
+    phone:String(p.phone||"").replace(/\D/g,"").slice(0,13),
+    photoData:photo};
+}
+function pgMemberId(groupId,uid){return groupId+"_"+uid}
+function pgMyMember(){
+  var uid=pgUid();
+  return PG.members.find(function(x){return x.uid===uid})||null;
+}
+function pgIsOwner(){
+  return !!(PG.group&&PG.group.ownerUid===pgUid());
+}
+function pgSharing(m){
+  m=m||pgMyMember();
+  return !!(m&&m.sharing&&m.shareUntil>now());
+}
+function pgActiveMembers(){
+  return PG.members.filter(function(m){
+    return m.sharing&&m.shareUntil>now()&&m.lat!=null&&m.lng!=null});
+}
+function pgAgeText(at){
+  if(!at)return "sem posição ainda";
+  var sec=Math.max(0,Math.round((now()-at)/1000));
+  if(sec<20)return "agora";
+  if(sec<90)return "há "+sec+"s";
+  var min=Math.round(sec/60);
+  if(min<90)return "há "+min+" min";
+  return "há "+Math.round(min/60)+"h";
+}
+function pgRemainingText(until){
+  var ms=Math.max(0,(until||0)-now());
+  var min=Math.ceil(ms/60000);
+  if(min<60)return min+" min";
+  var h=Math.floor(min/60),r=min%60;
+  return h+"h"+(r?(" "+r+"min"):"");
+}
+function pgStatusText(m){
+  if(!m.sharing||m.shareUntil<=now())return "não está compartilhando";
+  if(m.lat==null||!m.locAt)return "procurando GPS";
+  var age=now()-m.locAt;
+  if(age>120000)return "sem atualizar "+pgAgeText(m.locAt);
+  var speed=(m.speedKmh!=null&&isFinite(m.speedKmh))
+    ?Math.round(m.speedKmh):null;
+  if(speed!=null&&speed>=5)return "andando • "+speed+" km/h • "+pgAgeText(m.locAt);
+  return "parado • atualizado "+pgAgeText(m.locAt);
+}
+function pgErrorText(e){
+  var code=e&&(e.code||"");
+  var msg=String((e&&e.message)||e||"");
+  if(code==="permission-denied"||/permission|insufficient/i.test(msg)){
+    PG.rulesMissing=true;
+    return "Falta liberar o Rodar em grupo uma vez no banco. "+
+      "O grupo ainda não funciona ao vivo; peca o passó ao Muse.";
+  }
+  if(!navigator.onLine||/network|offline|unavailable/i.test(msg))
+    return "Sem internet agora. Confira a conexão e tente de novo.";
+  return "Não consegui concluir agora. Confira a internet e tente de novo.";
+}
+function pgRequestPosition(){
+  return new Promise(function(resolve){
+    var pos=courierPos();
+    if(pos){resolve({pos:pos,error:""});return}
+    if(!navigator.geolocation){
+      resolve({pos:null,error:"Este aparelho não informou a localização."});
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(p){
+      courierLocalPos={lat:p.coords.latitude,lng:p.coords.longitude};
+      courierLocalAt=now();
+      courierSpeed=(p.coords.speed!=null&&!isNaN(p.coords.speed))
+        ?p.coords.speed:courierSpeed;
+      resolve({pos:courierLocalPos,coords:p.coords,error:""});
+    },function(err){
+      resolve({pos:null,error:err&&err.code===1
+        ?"Localização bloqueada. Permita a localização do Vapt-vupt Piloto nas configurações do celular."
+        :"GPS sem sinal agora. Saia para um lugar aberto e tente de novo."});
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+  });
+}
+function pgMemberData(groupId,role,hours,sharePhone,inviteCode,pos,coords){
+  var prof=pgProfile(),t=now();
+  return {
+    groupId:groupId,uid:pgUid(),role:role,
+    name:prof.name||"Motoboy",photoData:prof.photoData||"",
+    phone:sharePhone?prof.phone:"",sharePhone:!!sharePhone,
+    inviteCode:inviteCode||"",
+    sharing:!!pos,shareUntil:pos?t+hours*3600000:0,
+    joinedAt:t,updatedAt:t
+  };
+}
+function pgPositionData(groupId,pos,coords,shareUntil){
+  var t=now(),speed=null;
+  if(coords&&coords.speed!=null&&!isNaN(coords.speed)&&
+     (coords.accuracy==null||coords.accuracy<=60))
+    speed=Math.max(0,Math.min(160,coords.speed*3.6));
+  return {
+    groupId:groupId,uid:pgUid(),
+    lat:pos?pos.lat:null,lng:pos?pos.lng:null,
+    locAt:pos?t:0,speedKmh:speed,
+    heading:(coords&&coords.heading!=null&&!isNaN(coords.heading))
+      ?coords.heading:null,
+    accuracy:(coords&&coords.accuracy!=null)?Math.round(coords.accuracy):null,
+    shareUntil:shareUntil||0,
+    helpAt:0,helpLat:null,helpLng:null,updatedAt:t
+  };
+}
+async function pgWriteOwnPosition(groupId,pos,coords,shareUntil){
+  if(!pos)return;
+  await pgDocSetMerge("pilotGroupPositions",
+    pgMemberId(groupId,pgUid()),
+    pgPositionData(groupId,pos,coords,shareUntil));
+}
+async function pgAfterJoin(group,inviteCode,hours,sharePhone){
+  PG.group=group;PG.gpsError="";PG.inviteCode=inviteCode||PG.inviteCode||"";
+  PG.hours=hours;PG.sharePhone=!!sharePhone;PG.rulesMissing=false;
+  pgSaveLocal({groupId:group.id,inviteCode:PG.inviteCode||null,
+    hours:hours,sharePhone:!!sharePhone});
+  await pgSubscribe(group.id);
+  pgStartTimer();startLocationWatch();
+  var pos=courierPos();
+  if(pos)pgPushPosition(pos,null,true);
+  render();openPilotGroup();
+}
+async function pgCreateGroup(){
+  if(!pgAllowed()){toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);return}
+  if(PG.busy)return;
+  var prof=pgProfile();
+  if(!prof.name){
+    toast("Monte seu perfil do piloto com seu nome primeiro.",5500);
+    openPilotProfile();return;
+  }
+  var name=(fieldVal("pg-name")||"Grupo da noite").trim().slice(0,40)||"Grupo da noite";
+  var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
+  var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
+  PG.busy=true;
+  try{
+    var got=await pgRequestPosition();
+    var t=now(),groupId="g"+pgRandomHex(24),code=pgNewInviteCode();
+    var group={name:name,ownerUid:pgUid(),createdAt:t,updatedAt:t,
+      expiresAt:t+30*24*3600000};
+    await pgDocSet("pilotGroups",groupId,group);
+    try{
+      await pgDocSet("pilotGroupInvites",code,{
+        groupId:groupId,groupName:name,ownerUid:pgUid(),active:true,
+        createdAt:t,expiresAt:t+7*24*3600000});
+      var ownerData=pgMemberData(groupId,"owner",hours,sharePhone,"",got.pos,got.coords);
+      await pgDocSet("pilotGroupMembers",pgMemberId(groupId,pgUid()),ownerData);
+      await pgWriteOwnPosition(groupId,got.pos,got.coords,ownerData.shareUntil);
+    }catch(e){
+      try{await pgDocDelete("pilotGroupInvites",code)}catch(_e){}
+      try{await pgDocDelete("pilotGroups",groupId)}catch(_e){}
+      throw e;
+    }
+    group.id=groupId;
+    await pgAfterJoin(group,code,hours,sharePhone);
+    toast(got.pos
+      ?"Grupo criado. Mande o convite para os colegas."
+      :("Grupo criado, mas sua localização não ligou. "+got.error),8000);
+  }catch(e){toast(pgErrorText(e),8000);openPilotGroup()}
+  finally{PG.busy=false}
+}
+async function pgJoinGroup(codeFromLink){
+  if(!pgAllowed()){toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);return}
+  if(PG.busy)return;
+  var prof=pgProfile();
+  if(!prof.name){
+    toast("Monte seu perfil do piloto com seu nome primeiro.",5500);
+    openPilotProfile();return;
+  }
+  var code=pgNormalizeCode(codeFromLink||fieldVal("pg-code")||"");
+  if(code.length<12){
+    toast("Confira o código do convite. Ele tem letras e números.",6000);
+    return;
+  }
+  var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
+  var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
+  PG.busy=true;
+  try{
+    var invite=await pgDocGet("pilotGroupInvites",code);
+    if(!invite||invite.active!==true||invite.expiresAt<=now()){
+      toast("Convite não vale mais. Peca um convite novo para quem criou o grupo.",7000);
+      return;
+    }
+    var got=await pgRequestPosition();
+    var memberId=pgMemberId(invite.groupId,pgUid());
+    var existing=null;
+    try{existing=await pgDocGet("pilotGroupMembers",memberId)}catch(e){}
+    var data=pgMemberData(invite.groupId,
+      invite.ownerUid===pgUid()?"owner":"member",
+      hours,sharePhone,code,got.pos,got.coords);
+    if(existing)data.joinedAt=existing.joinedAt||data.joinedAt;
+    await pgDocSet("pilotGroupMembers",memberId,data);
+    await pgWriteOwnPosition(invite.groupId,got.pos,got.coords,data.shareUntil);
+    var group=await pgDocGet("pilotGroups",invite.groupId);
+    if(!group)throw new Error("group-missing");
+    lsSet("vv_pilot_group_pending","");
+    await pgAfterJoin(group,code,hours,sharePhone);
+    toast(got.pos
+      ?"Você entrou no grupo. Só os membros veem sua motinha."
+      :("Você entrou, mas sua localização não ligou. "+got.error),8000);
+  }catch(e){toast(pgErrorText(e),8000);openPilotGroup()}
+  finally{PG.busy=false}
+}
+function pgStopSubscriptions(){
+  if(PG.unsubGroup){try{PG.unsubGroup()}catch(e){}PG.unsubGroup=null}
+  if(PG.unsubMembers){try{PG.unsubMembers()}catch(e){}PG.unsubMembers=null}
+  Object.keys(PG.unsubPositions||{}).forEach(function(k){
+    try{PG.unsubPositions[k]()}catch(e){}
+  });
+  PG.unsubPositions={};
+}
+function pgSubscribePositions(members){
+  if(!pgIsCloud())return;
+  var seen={};
+  (members||[]).forEach(function(m){
+    seen[m.uid]=1;
+    if(PG.unsubPositions[m.uid])return;
+    PG.unsubPositions[m.uid]=DB.fs.collection("pilotGroupPositions")
+      .doc(m.id).onSnapshot(function(snap){
+        if(snap.exists)
+          PG.positions[m.uid]=Object.assign({id:snap.id},snap.data());
+        else delete PG.positions[m.uid];
+        pgMergePositions();pgSyncMarkers();pgRefreshUi();
+      },function(){
+        /* expirada/sem ajuda recente: a regra corta a leitura */
+        delete PG.positions[m.uid];
+        pgMergePositions();pgSyncMarkers();pgRefreshUi();
+      });
+  });
+  Object.keys(PG.unsubPositions).forEach(function(uid){
+    if(!seen[uid]){
+      try{PG.unsubPositions[uid]()}catch(e){}
+      delete PG.unsubPositions[uid];delete PG.positions[uid];
+    }
+  });
+}
+function pgMergePositions(){
+  PG.members.forEach(function(m){
+    var p=PG.positions[m.uid];
+    var active=p&&((p.shareUntil>now()&&m.sharing&&m.shareUntil>now())||
+      (p.helpAt&&now()-p.helpAt<30*60000)||m.uid===pgUid());
+    m.lat=active?p.lat:null;m.lng=active?p.lng:null;
+    m.locAt=active?(p.locAt||0):0;
+    m.speedKmh=active?(p.speedKmh==null?null:p.speedKmh):null;
+    m.heading=active?(p.heading==null?null:p.heading):null;
+    m.accuracy=active?(p.accuracy==null?null:p.accuracy):null;
+    m.helpAt=p?(p.helpAt||0):0;
+    m.helpLat=p?(p.helpLat==null?null:p.helpLat):null;
+    m.helpLng=p?(p.helpLng==null?null:p.helpLng):null;
+    if(m.helpLat!=null&&m.lat==null){m.lat=m.helpLat;m.lng=m.helpLng}
+  });
+}
+async function pgSubscribe(groupId){
+  pgStopSubscriptions();
+  if(pgIsCloud()){
+    PG.unsubGroup=DB.fs.collection("pilotGroups").doc(groupId)
+      .onSnapshot(function(snap){
+        if(!snap.exists){pgHandleGone("Este grupo não existe mais.");return}
+        PG.group=Object.assign({id:snap.id},snap.data());
+        pgRefreshUi();
+      },function(e){pgHandleListenError(e)});
+    PG.unsubMembers=DB.fs.collection("pilotGroupMembers")
+      .where("groupId","==",groupId)
+      .onSnapshot(function(snap){
+        var out=[];snap.forEach(function(d){
+          out.push(Object.assign({id:d.id},d.data()))});
+        pgSetMembers(out);
+      },function(e){pgHandleListenError(e)});
+    /* primeira leitura imediata, sem esperar o ouvinte */
+    PG.members=await pgMembersFetch(groupId);
+    pgSetMembers(PG.members,true);
+  }else{
+    var group=await pgDocGet("pilotGroups",groupId);
+    if(group)PG.group=group;
+    pgSetMembers(await pgMembersFetch(groupId),true);
+  }
+}
+function pgHandleListenError(e){
+  var txt=pgErrorText(e);
+  if(PG.rulesMissing)pgRefreshUi();
+  else toast(txt,6500);
+}
+function pgHandleGone(msg){
+  pgStopSubscriptions();pgClearMarkers();
+  PG.group=null;PG.members=[];PG.positions={};pgClearLocal();
+  render();toast(msg,7000);
+}
+function pgSetMembers(list,first){
+  var hadGroup=!!PG.group;
+  var wasMember=!!pgMyMember();
+  PG.members=(list||[]).slice().sort(function(a,b){
+    if(a.role!==b.role)return a.role==="owner"?-1:1;
+    return String(a.name||"").localeCompare(String(b.name||""));
+  });
+  pgSubscribePositions(PG.members);
+  pgMergePositions();
+  var mine=pgMyMember();
+  if(hadGroup&&wasMember&&!mine&&!first){
+    pgHandleGone("Você saiu ou foi removido do grupo. Sua localização parou de aparecer.");
+    return;
+  }
+  pgCheckHelp(first);
+  pgSyncMarkers();pgRefreshUi();
+}
+function pgHelpActive(m){
+  return !!(m&&m.helpAt&&now()-m.helpAt<2*3600000);
+}
+function pgCheckHelp(first){
+  PG.members.forEach(function(m){
+    if(m.uid===pgUid()||!m.helpAt)return;
+    if(PG.lastHelpSeen[m.uid]===m.helpAt)return;
+    PG.lastHelpSeen[m.uid]=m.helpAt;
+    if(first||now()-m.helpAt>10*60000)return;
+    try{beepBibi()}catch(e){}
+    if(navigator.vibrate)navigator.vibrate([350,150,350,150,500]);
+    toast("🆘 "+(m.name||"Colega")+" pediu ajuda no grupo. Toque em Grupo para ver onde ele está.",12000,
+      {label:"Ver grupo",action:"pilot-group-open"});
+  });
+}
+function pgRefreshUi(){
+  var box=document.getElementById("pg-sheet-box");
+  if(box&&NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group")
+    box.innerHTML=pgSheetHtml();
+  var pill=document.getElementById("pg-pill");
+  if(pill){
+    var fresh=document.createElement("div");
+    fresh.innerHTML=pgPillHtml();
+    if(fresh.firstChild)pill.replaceWith(fresh.firstChild);
+    else pill.remove();
+  }
+}
+function pgPillHtml(){
+  if(!pgAllowed()||!PG.group)return "";
+  var help=PG.members.find(function(m){
+    return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
+  var active=pgActiveMembers().length;
+  return '<button type="button" id="pg-pill" class="pg-pill'+(help?" help":"")+
+    '" data-action="pilot-group-open" aria-label="Abrir Rodar em grupo">'+
+    '<span class="pg-dot"></span><span>'+
+    esc(help?("🆘 "+(help.name||"Colega")+" pediu ajuda")
+      :(PG.group.name+" • "+active+" ao vivo"))+'</span></button>';
+}
+function pgHoursHtml(){
+  return '<div class="pg-hours" role="group" aria-label="Tempo compartilhando">'+
+    [1,4,8].map(function(h){
+      return '<button type="button" class="'+(PG.hours===h?"on":"")+
+        '" data-action="pilot-group-hours" data-hours="'+h+'" aria-pressed="'+
+        (PG.hours===h)+'">'+h+(h===1?" hora":" horas")+'</button>';
+    }).join("")+'</div>';
+}
+function pgPhoneCheckHtml(){
+  var prof=pgProfile();
+  if(!prof.phone)return '<p class="small">Sem WhatsApp no perfil, o grupo não tera botão de ligar para você.</p>';
+  return '<label class="pg-check"><input type="checkbox" id="pg-share-phone" '+
+    (PG.sharePhone?"checked":"")+'> <span>Mostrar meu WhatsApp '+
+    esc(prof.phone)+' para os membros deste grupo, para ligarem se eu pedir ajuda.</span></label>';
+}
+function pgMemberHtml(m){
+  var mine=m.uid===pgUid(),owner=pgIsOwner();
+  var help=m.helpAt&&pgHelpActive(m);
+  var phone=m.sharePhone?String(m.phone||"").replace(/\D/g,""):"";
+  var wa=phone?("https://wa.me/"+(phone.length<=11?"55":"")+phone):"";
+  var h='<div class="pg-member'+(help?" help":"")+'">'+
+    '<div class="pg-ava">'+(m.photoData
+      ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
+    '<div class="pg-member-main"><div class="pg-name">'+
+    esc(m.name||"Motoboy")+(mine?" (você)":"")+
+    (m.role==="owner"?" • criou":"")+'</div>'+
+    '<div class="pg-sub">'+(help?"🆘 Pediu ajuda • ":"")+
+    esc(pgStatusText(m))+
+    (m.sharing&&m.shareUntil>now()
+      ?"<br>Compartilhá por mais "+esc(pgRemainingText(m.shareUntil)):"")+
+    '</div></div><div class="pg-member-actions">';
+  if(m.lat!=null&&m.sharing&&m.shareUntil>now())
+    h+='<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
+      esc(m.uid)+'">Mapa</button>';
+  if(phone&&!mine)
+    h+='<a class="pg-mini" style="text-decoration:none" href="tel:+'+
+      (phone.length<=11?"55":"")+phone+'">Ligar</a>'+
+      '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="'+
+      esc(wa)+'">WhatsApp</a>';
+  if(!mine)
+    h+='<button type="button" class="pg-mini" data-action="pilot-group-report" data-uid="'+
+      esc(m.uid)+'">Denunciar</button>';
+  if(owner&&!mine)
+    h+='<button type="button" class="pg-mini danger" data-action="pilot-group-remove" data-uid="'+
+      esc(m.uid)+'">Remover</button>';
+  return h+'</div></div>';
+}
+function pgSheetHtml(){
+  if(!pgAllowed())
+    return '<div class="warnbox">Rodar em grupo e só no Vapt-vupt Piloto separado.</div>';
+  if(PG.rulesMissing)
+    return '<div class="warnbox mb"><strong>Falta liberar uma vez no banco.</strong><br>'+
+      'O Rodar em grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
+      'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
+      'Sua rota segue normal.</div>'+pgEntryHtml();
+  if(!PG.group)return pgEntryHtml();
+  var mine=pgMyMember(),sharing=pgSharing(mine);
+  var helpOthers=PG.members.filter(function(m){
+    return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
+  var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
+  var h="";
+  helpOthers.forEach(function(m){
+    h+='<div class="warnbox mb">🆘 <strong>'+esc(m.name||"Colega")+
+      ' pediu ajuda.</strong><br>'+esc(pgStatusText(m))+
+      '<div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap">'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
+      esc(m.uid)+'">Ver no mapa</button>'+
+      (m.sharePhone&&m.phone
+        ?'<a class="pg-mini" style="text-decoration:none" href="tel:+55'+
+          esc(String(m.phone).replace(/\D/g,""))+'">Ligar</a>'+
+          '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/55'+
+          esc(String(m.phone).replace(/\D/g,""))+'">WhatsApp</a>':"")+
+      '</div></div>';
+  });
+  h+='<div class="okbox mb">👥 <strong>'+esc(PG.group.name)+'</strong> • '+
+    PG.members.length+(PG.members.length===1?" pessoa":" pessoas")+
+    '<br><span class="small">Só membros veem as motinhas. Destino, cliente, '+
+    'endereço, valores e ganhos não aparecem.</span></div>';
+  if(PG.gpsError)h+='<div class="warnbox mb">📍 '+esc(PG.gpsError)+'</div>';
+  if(!navigator.onLine)
+    h+='<div class="warnbox mb">📶 Sem internet agora. As posições podem ficar velhas ate a conexão voltar.</div>';
+  if(document.hidden)
+    h+='<div class="warnbox mb">📱 Com a tela apagada ou outro app na frente, a posição pode parar de atualizar na web.</div>';
+  if(PG.batteryLow)
+    h+='<div class="warnbox mb">🔋 Bateria baixa: o grupo atualiza mais devagar para economizar.</div>';
+  h+='<h3>Quem está no grupo</h3>'+
+    (PG.members.length?PG.members.map(pgMemberHtml).join("")
+      :'<p class="small">Carregando membros…</p>');
+  if(myHelp){
+    h+='<button type="button" class="btn green big" data-action="pilot-group-help-cancel">✅ Estou bem — cancelar ajuda</button>';
+  }else{
+    h+='<button type="button" class="pg-help-btn" data-action="pilot-group-help">🆘 Precisó de ajuda</button>'+
+      '<p class="small center">Só avisa quando você tocar. Não dispara sozinho.</p>';
+  }
+  h+='<h3>Minhá localização</h3>';
+  if(sharing){
+    h+='<p class="small">Ligada por mais <strong>'+
+      esc(pgRemainingText(mine.shareUntil))+
+      '</strong>. Desliga sozinhá no fim do tempo.</p>'+
+      '<button type="button" class="btn ghost big" data-action="pilot-group-stop">Parar de compartilhar</button>';
+  }else{
+    h+='<p class="small">Escolhá o tempo e ligue quando quiser.</p>'+pgHoursHtml()+
+      pgPhoneCheckHtml()+
+      '<button type="button" class="btn red big" data-action="pilot-group-resume">Compartilhar minhá motinha</button>';
+  }
+  if(PG.inviteCode){
+    var url=pgInviteUrl(PG.inviteCode);
+    h+='<h3>Convidar colega</h3><div class="pg-code">'+
+      esc(pgFormatCode(PG.inviteCode))+'</div>'+
+      '<div class="pilot-search-row"><input type="text" id="pg-invite-url" readonly value="'+
+      esc(url)+'" aria-label="Link do convite">'+
+      '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div>'+
+      '<a class="pilot-row-btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://wa.me/?text='+
+      encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+url+
+        " Código: "+pgFormatCode(PG.inviteCode))+
+      '"><span class="grow">💬 Mandar convite no WhatsApp</span><span class="chev">›</span></a>';
+    if(pgIsOwner())
+      h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-renew">'+
+        '<span class="grow">🔄 Criar convite novo</span>'+
+        '<span class="vals">o antigo para de valer</span><span class="chev">›</span></button>';
+  }else if(pgIsOwner()){
+    h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-renew">'+
+      '<span class="grow">🔗 Criar convite</span><span class="chev">›</span></button>';
+  }
+  h+='<button type="button" class="btn ghost big mt" data-action="pilot-group-leave">Sair do grupo</button>'+
+    '<p class="small center">Ao sair, sua motinhá some e você para de ver o grupo.</p>';
+  return h;
+}
+function pgEntryHtml(){
+  var pending=lsGet("vv_pilot_group_pending","");
+  return '<p class="pilot-sub" style="font-size:14px">Grupo fechado para colegas de moto. '+
+    'Cada um segue sua própria rota. Só os membros veem as motinhas; '+
+    'destino, cliente, endereço, valores e ganhos não aparecem.</p>'+
+    '<h3>Por quanto tempo compartilhar?</h3>'+pgHoursHtml()+pgPhoneCheckHtml()+
+    '<h3>Criar grupo</h3>'+
+    '<input type="text" id="pg-name" maxlength="40" value="Grupo da noite" '+
+    'aria-label="Nome do grupo" autocomplete="off">'+
+    '<button type="button" class="btn red big mt" data-action="pilot-group-create">Criar grupo fechado</button>'+
+    '<h3>Entrar com convite</h3>'+
+    '<input type="text" id="pg-code" maxlength="24" value="'+esc(pgFormatCode(pending))+'" '+
+    'placeholder="Código do convite" aria-label="Código do convite" autocomplete="off" '+
+    'autocapitalize="characters">'+
+    '<button type="button" class="btn green big mt" data-action="pilot-group-join">Entrar no grupo</button>'+
+    '<p class="small">Com a tela apagada, a web pode pausar a localização. '+
+    'Quando ficar velha, a motinhá mostra que está sem atualizar.</p>';
+}
+function openPilotGroup(){
+  if(!pgAllowed()){
+    toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);
+    return;
+  }
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    appIcon("pessoas")+' Rodar em grupo</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
+    '<p class="pilot-sub">Exclusivo do Vapt-vupt Piloto. Grupo fechado, '+
+    'só para quem você convidar.</p></div>'+
+    '<div class="pilot-sheet-body"><div id="pg-sheet-box">'+
+    pgSheetHtml()+'</div></div>';
+  openSheet(h,"pilot-group",null);
+}
+async function pgSetSharing(on){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();if(!mine)return;
+  if(!on){
+    await pgDocUpdate("pilotGroupMembers",mine.id,{
+      sharing:false,shareUntil:0,updatedAt:now()});
+    try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+    delete PG.positions[mine.uid];
+    mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;
+    pgSyncMarkers();pgRefreshUi();render();
+    toast("Sua motinhá saiu do mapa do grupo.");
+    return;
+  }
+  var got=await pgRequestPosition();
+  if(!got.pos){PG.gpsError=got.error;toast(got.error,8000);pgRefreshUi();return}
+  PG.gpsError="";
+  var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
+  var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
+  var prof=pgProfile();
+  var patch={sharing:true,shareUntil:now()+hours*3600000,
+    updatedAt:now(),
+    name:prof.name||mine.name,photoData:prof.photoData||"",
+    sharePhone:sharePhone,phone:sharePhone?prof.phone:""};
+  await pgDocUpdate("pilotGroupMembers",mine.id,patch);
+  await pgWriteOwnPosition(PG.group.id,got.pos,got.coords,patch.shareUntil);
+  Object.assign(mine,patch);
+  mine.lat=got.pos.lat;mine.lng=got.pos.lng;mine.locAt=now();
+  PG.positions[mine.uid]=pgPositionData(PG.group.id,got.pos,got.coords,patch.shareUntil);
+  PG.sharePhone=sharePhone;
+  pgSaveLocal({hours:hours,sharePhone:sharePhone});
+  startLocationWatch();pgRefreshUi();render();
+  toast("Motinhá ligada no grupo por "+hours+(hours===1?" hora.":" horas."));
+}
+async function pgLeave(){
+  if(!PG.group)return;
+  if(!(await confirmBox("Sair do grupo? Sua motinhá some e você para de ver os colegas.")))return;
+  var mine=pgMyMember();
+  try{
+    if(mine){
+      try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+      await pgDocDelete("pilotGroupMembers",mine.id);
+    }
+    pgHandleGone("Você saiu do grupo.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgRemove(uid){
+  if(!pgIsOwner())return;
+  var m=PG.members.find(function(x){return x.uid===uid});
+  if(!m)return;
+  if(!(await confirmBox("Remover "+(m.name||"este colega")+" do grupo? Ele perde o acessó na hora.")))return;
+  try{
+    try{await pgDocDelete("pilotGroupPositions",m.id)}catch(e){}
+    await pgDocDelete("pilotGroupMembers",m.id);
+    delete PG.positions[uid];
+    PG.members=PG.members.filter(function(x){return x.uid!==uid});
+    pgSyncMarkers();pgRefreshUi();
+    toast((m.name||"Colega")+" removido do grupo.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgRenewInvite(){
+  if(!pgIsOwner()||!PG.group)return;
+  if(!(await confirmBox("Criar convite novo? O convite antigo para de valer.")))return;
+  try{
+    var old=await pgInvitesFetch(PG.group.id);
+    var code=pgNewInviteCode(),t=now();
+    await pgDocSet("pilotGroupInvites",code,{
+      groupId:PG.group.id,groupName:PG.group.name,ownerUid:pgUid(),
+      active:true,createdAt:t,expiresAt:t+7*24*3600000});
+    for(var i=0;i<old.length;i++){
+      try{await pgDocDelete("pilotGroupInvites",old[i].id)}catch(e){}
+    }
+    PG.inviteCode=code;pgSaveLocal({inviteCode:code});
+    pgRefreshUi();toast("Convite novo criado. O antigo não vale mais.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgHelp(on){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();if(!mine)return;
+  if(!on){
+    if(pgSharing(mine)){
+      await pgDocSetMerge("pilotGroupPositions",mine.id,{
+        groupId:PG.group.id,uid:pgUid(),helpAt:0,helpLat:null,
+        helpLng:null,updatedAt:now()});
+    }else{
+      try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+      delete PG.positions[mine.uid];
+    }
+    mine.helpAt=0;pgSyncMarkers();pgRefreshUi();render();
+    toast("Ajuda cancelada. Que bom que está bem.");
+    return;
+  }
+  if(!(await confirmBox("Avisar o grupo que você precisa de ajuda agora?")))return;
+  var got=await pgRequestPosition();
+  var pos=got.pos||(mine.lat!=null?{lat:mine.lat,lng:mine.lng}:null);
+  var patch={groupId:PG.group.id,uid:pgUid(),
+    helpAt:now(),helpLat:pos?pos.lat:null,
+    helpLng:pos?pos.lng:null,updatedAt:now(),
+    shareUntil:pgSharing(mine)?mine.shareUntil:0};
+  if(pos&&pgSharing(mine)){
+    patch.lat=pos.lat;patch.lng=pos.lng;patch.locAt=now();
+    patch.speedKmh=null;patch.heading=null;patch.accuracy=null;
+  }else{
+    patch.lat=null;patch.lng=null;patch.locAt=0;patch.speedKmh=null;
+    patch.heading=null;patch.accuracy=null;
+  }
+  try{
+    await pgDocSetMerge("pilotGroupPositions",mine.id,patch);
+    PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
+    Object.assign(mine,patch);
+    if(navigator.vibrate)navigator.vibrate([200,100,200]);
+    pgSyncMarkers();pgRefreshUi();render();
+    toast(pos?"🆘 Grupo avisado com sua posição."
+      :"🆘 Grupo avisado. O GPS não deu sua posição agora.",8000);
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+function pgFocus(uid){
+  var m=PG.members.find(function(x){return x.uid===uid});
+  if(!m||m.lat==null){toast("Esse colega está sem posição agora.");return}
+  closeAllSheets();
+  if(courierMap&&window.L){
+    courierFollow=false;navUpdateFollowBtn();
+    courierMap.setView([m.lat,m.lng],Math.max(courierMap.getZoom(),16));
+    var mk=PG.markers[uid];
+    if(mk&&mk.openPopup)mk.openPopup();
+  }
+}
+function pgMarkerIcon(m){
+  var age=m.locAt?now()-m.locAt:999999999;
+  var stale=age>120000;
+  var help=m.helpAt&&pgHelpActive(m);
+  var label=(m.name||"Colega").split(/\s+/)[0]+(stale?" • velha":"");
+  return L.divIcon({className:"",iconSize:[58,70],iconAnchor:[29,58],
+    html:'<div class="pg-marker'+(stale?" stale":"")+(help?" help":"")+'">'+
+      '<div class="pg-m-ava">'+(m.photoData
+        ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
+      '<span class="pg-m-name">'+esc(label)+'</span></div>'});
+}
+function pgClearMarkers(){
+  Object.keys(PG.markers).forEach(function(k){
+    try{PG.markers[k].remove()}catch(e){}
+  });
+  PG.markers={};PG.markerMap=null;
+}
+function pgSyncMarkers(){
+  if(!pgAllowed()||!courierMap||!window.L)return;
+  if(PG.markerMap!==courierMap){PG.markers={};PG.markerMap=courierMap}
+  var seen={};
+  PG.members.forEach(function(m){
+    if(m.uid===pgUid()||!m.sharing||m.shareUntil<=now()||
+       m.lat==null||m.lng==null)return;
+    seen[m.uid]=1;
+    var mk=PG.markers[m.uid];
+    if(!mk){
+      mk=L.marker([m.lat,m.lng],{icon:pgMarkerIcon(m),zIndexOffset:850})
+        .addTo(courierMap);
+      mk.on("click",function(){openPilotGroup()});
+      PG.markers[m.uid]=mk;
+    }else{
+      mk.setLatLng([m.lat,m.lng]);mk.setIcon(pgMarkerIcon(m));
+    }
+    mk.bindPopup("<strong>"+esc(m.name||"Colega")+"</strong><br>"+
+      esc(pgStatusText(m)));
+  });
+  Object.keys(PG.markers).forEach(function(uid){
+    if(!seen[uid]){
+      try{PG.markers[uid].remove()}catch(e){}
+      delete PG.markers[uid];
+    }
+  });
+}
+function pgPushPosition(pos,coords,force){
+  if(!pgAllowed()||!PG.group||!pos)return;
+  var mine=pgMyMember();
+  if(!mine||!pgSharing(mine))return;
+  var t=now();
+  var moved=PG.lastPushPos?haversineKm(PG.lastPushPos,pos):null;
+  var minGap=PG.batteryLow?60000:15000;
+  if(!force&&t-PG.lastPushAt<minGap)return;
+  if(!force&&moved!=null&&moved<0.025&&t-PG.lastPushAt<60000)return;
+  var speed=null;
+  if(coords&&coords.speed!=null&&!isNaN(coords.speed)&&
+     (coords.accuracy==null||coords.accuracy<=60))
+    speed=Math.max(0,Math.min(160,coords.speed*3.6));
+  else if(PG.lastPushPos&&PG.lastPushAt&&t>PG.lastPushAt){
+    var kmh=(haversineKm(PG.lastPushPos,pos)||0)/
+      ((t-PG.lastPushAt)/3600000);
+    if(kmh<=140)speed=kmh;
+  }
+  PG.lastPushAt=t;PG.lastPushPos={lat:pos.lat,lng:pos.lng};
+  var patch={groupId:PG.group.id,uid:pgUid(),
+    lat:pos.lat,lng:pos.lng,locAt:t,speedKmh:speed,
+    shareUntil:mine.shareUntil,
+    helpAt:(PG.positions[mine.uid]||{}).helpAt||0,
+    helpLat:(PG.positions[mine.uid]||{}).helpLat==null?null:PG.positions[mine.uid].helpLat,
+    helpLng:(PG.positions[mine.uid]||{}).helpLng==null?null:PG.positions[mine.uid].helpLng,
+    heading:(coords&&coords.heading!=null&&!isNaN(coords.heading))
+      ?coords.heading:(courierHeading==null?null:courierHeading),
+    accuracy:(coords&&coords.accuracy!=null)
+      ?Math.round(coords.accuracy):null,
+    updatedAt:t};
+  Object.assign(mine,patch);
+  PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
+  pgDocSetMerge("pilotGroupPositions",mine.id,patch).catch(function(e){
+    if(e&&(e.code==="permission-denied"))PG.rulesMissing=true;
+  });
+}
+function pgOnPosition(pos,coords){
+  PG.gpsError="";
+  pgPushPosition(pos,coords,false);
+}
+async function pgExpireMine(){
+  var mine=pgMyMember();
+  if(!mine||!mine.sharing||mine.shareUntil>now())return;
+  mine.sharing=false;mine.lat=null;mine.lng=null;mine.helpAt=0;
+  try{
+    await pgDocUpdate("pilotGroupMembers",mine.id,{
+      sharing:false,shareUntil:0,updatedAt:now()});
+    await pgDocDelete("pilotGroupPositions",mine.id);
+    delete PG.positions[mine.uid];
+  }catch(e){}
+  pgSyncMarkers();pgRefreshUi();render();
+  toast("Tempo do grupo acabou. Sua localização desligou sozinha.",7000);
+}
+function pgStartTimer(){
+  if(PG.timer)return;
+  PG.timer=setInterval(async function(){
+    if(!pgAllowed())return;
+    if(navigator.getBattery&&!PG._batteryBound){
+      PG._batteryBound=true;
+      try{
+        var bat=await navigator.getBattery();
+        var upd=function(){
+          PG.batteryLow=bat.level<=0.15&&!bat.charging;pgRefreshUi()};
+        bat.addEventListener("levelchange",upd);
+        bat.addEventListener("chargingchange",upd);upd();
+      }catch(e){}
+    }
+    await pgExpireMine();
+    if(PG.group&&!pgIsCloud()){
+      try{
+        var group=await pgDocGet("pilotGroups",PG.group.id);
+        if(!group){pgHandleGone("Este grupo não existe mais.");return}
+        PG.group=group;
+        pgSetMembers(await pgMembersFetch(PG.group.id),false);
+      }catch(e){}
+    }
+    var pos=courierPos();
+    if(pos)pgPushPosition(pos,null,false);
+    pgSyncMarkers();
+    if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group")pgRefreshUi();
+  },15000);
+}
+function pgCaptureInvite(){
+  try{
+    var m=(location.search||"").match(/[?&]grupo=([^&#]+)/)||
+      (location.hash||"").match(/[?&]grupo=([^&#]+)/);
+    if(!m)return;
+    var code=pgNormalizeCode(decodeURIComponent(m[1]));
+    if(pgAllowed()&&code.length>=12)
+      lsSet("vv_pilot_group_pending",code);
+    /* no principal o convite não entra nem fica guardado */
+    try{history.replaceState(history.state,"",
+      location.pathname+(pgAllowed()?"?app=piloto":"")+
+      (pgAllowed()?"#/piloto":(location.hash||"")))}catch(e){}
+  }catch(e){}
+}
+async function pgBoot(){
+  if(!pgAllowed()||PG.booted)return;
+  PG.booted=true;pgCaptureInvite();pgStartTimer();
+  var saved=pgSaved();
+  if(saved){
+    PG.hours=[1,4,8].indexOf(saved.hours)>=0?saved.hours:4;
+    PG.sharePhone=!!saved.sharePhone;
+    PG.inviteCode=saved.inviteCode||"";
+  }
+  var pending=lsGet("vv_pilot_group_pending","");
+  if(saved&&saved.groupId){
+    try{
+      var group=await pgDocGet("pilotGroups",saved.groupId);
+      if(group){
+        PG.group=group;
+        await pgSubscribe(group.id);
+        render();
+        var mine=pgMyMember();
+        if(mine&&mine.sharing&&mine.shareUntil<=now())await pgExpireMine();
+        else if(pgSharing(mine)){
+          startLocationWatch();
+          var pos=courierPos();if(pos)pgPushPosition(pos,null,true);
+        }
+      }else pgClearLocal();
+    }catch(e){
+      pgErrorText(e);
+      if(PG.rulesMissing)render();
+    }
+  }
+  if(pending&&!PG.group){
+    setTimeout(function(){openPilotGroup()},650);
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  if(!pgAllowed()||!PG.group)return;
+  var pos=courierPos();
+  if(document.hidden&&pos)pgPushPosition(pos,null,true);
+  if(!document.hidden){
+    pgExpireMine();
+    if(pos)pgPushPosition(pos,null,true);
+    pgRefreshUi();
+  }
+});
+
 /* velocímetro + rua atual, grandes, só no piloto particular */
 function pilotHudHtml(){
   return '<div class="pilot-hud" id="pilot-hud" aria-live="off">'+
@@ -26084,7 +27571,12 @@ function pilotRailHtml(withShare,nav){
       appIcon("pin-mais")+'<span class="pn-l">Adicionar destino</span></button>'+
       '<button class="cmap-fab pilot-nav-btn" data-action="pilot-return" '+
       'aria-label="Retorno: voltar para o lugar de onde você saiu neste trajeto">'+
-      appIcon("retorno")+'<span class="pn-l">Retorno</span></button>';
+      appIcon("retorno")+'<span class="pn-l">Retorno</span></button>'+
+      (PILOT_ONLY
+        ?'<button class="cmap-fab pilot-nav-btn" data-action="pilot-group-open" '+
+         'aria-label="Rodar em grupo">'+appIcon("pessoas")+
+         '<span class="pn-l">Grupo</span></button>'
+        :"");
     return h+"</div>";
   }
   var lastRet=pilotLastLoad();
@@ -26098,10 +27590,38 @@ function pilotRailHtml(withShare,nav){
       'aria-label="Favoritos e lugares salvos">'+appIcon("estrela")+"</button>"+
     '<button class="cmap-fab" data-action="pilot-quick-calc" '+
       'aria-label="Calculadora rápida de corrida">'+appIcon("calculadora")+"</button>"+
+    (PILOT_ONLY
+      ?'<button class="cmap-fab pilot-nav-btn" data-action="pilot-group-open" '+
+       'aria-label="Rodar em grupo">'+appIcon("pessoas")+
+       '<span class="pn-l">Grupo</span></button>'
+      :"")+
     (withShare
       ?'<button class="cmap-fab" data-action="pilot-share-direct" '+
        'aria-label="Compartilhar minha localização ao vivo">'+appIcon("compartilhar")+"</button>"
       :"");
+  return h+"</div>";
+}
+/* 1.8.157 (print do dono): lateral esquerda da tela inicial do
+   piloto restaurada — Retorno/Casa/Favoritos/Calculadora de volta
+   onde estavam antes da barra nova, sem tirar a barra nem o menu
+   do capacete. Grupo fica so na barra do separado. */
+function pilotHomeRailHtml(){
+  var lastRet=pilotLastLoad();
+  var btn=function(action,icon,label,aria){
+    return '<button class="cmap-fab pilot-nav-btn" data-action="'+action+
+      '" aria-label="'+aria+'">'+appIcon(icon)+
+      '<span class="pn-l">'+label+"</span></button>"};
+  var h='<div class="pilot-rail home" role="group" '+
+    'aria-label="Atalhos rápidos do modo piloto">';
+  if(lastRet)
+    h+=btn("pilot-return","retorno","Retorno",
+      "Retorno: voltar para "+esc(lastRet.fromName||"o lugar de onde você saiu"));
+  h+=btn("pilot-go-home","inicio","Casa",
+      "Casa: calcular e navegar para casa")+
+    btn("pilot-favorites","estrela","Favoritos",
+      "Favoritos e lugares salvos")+
+    btn("pilot-quick-calc","calculadora","Calculadora",
+      "Calculadora rápida de corrida");
   return h+"</div>";
 }
 function pilotRouteBtnUpdate(){
@@ -26603,6 +28123,12 @@ function openPilotSheet(){
     (ganhosHoje.n?" • "+ganhosHoje.n+(ganhosHoje.n===1?" corrida":" corridas"):"")+
     pilotPendingTxt()+
     gainEyeIc()+'</span></button><span class="chev">›</span></div>'+
+    (PILOT_ONLY
+      ?'<button type="button" class="pilot-row-btn" data-action="pilot-group-open">'+
+       '<span class="grow">👥 Rodar em grupo</span>'+
+       '<span class="vals">'+(PG.group?esc(PG.group.name):"grupo fechado")+'</span>'+
+       '<span class="chev">›</span></button>'
+      :"")+
     '<button type="button" class="pilot-row-btn" data-action="pilot-profile-open">'+
     '<span class="grow">👤 Meu perfil do piloto</span>'+
     '<span class="vals">'+esc((pilotProfileData().name||"foto e dados"))+
@@ -27055,6 +28581,17 @@ function openPilotMore(){
         ?"Agora está sem cobrar. Toque só se for cobrar do cliente."
         :"Agora vai cobrar na chegada. Toque para não cobrar.")+
       '</span></span><span class="chev">›</span></button>';
+  h+='<button type="button" class="pilot-row-btn" data-action="pilot-go-home">'+
+    '<span class="grow">🏠 Casa</span><span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-favorites">'+
+    '<span class="grow">⭐ Favoritos e clientes</span><span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-quick-calc">'+
+    '<span class="grow">🧮 Calculadora rápida</span><span class="chev">›</span></button>';
+  if(PILOT_ONLY)
+    h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-open">'+
+      '<span class="grow">👥 Rodar em grupo</span>'+
+      '<span class="vals">'+(PG.group?esc(PG.group.name):"grupo fechado")+'</span>'+
+      '<span class="chev">›</span></button>';
   h+=emergencyBox()+"</div>"+
     '<div class="pilot-sheet-foot">'+
     slideBtn("pilot-cancel","piloto","✕ Cancelar trajeto particular")+"</div>";
@@ -27087,56 +28624,132 @@ function pilotEarningsPillHtml(){
     '<button type="button" class="gain-tap e-chev" data-action="pilot-earnings" '+
     'aria-label="Abrir Meus ganhos do piloto">›</button></div>';
 }
+
+/* 1.8.155: barra inferior do piloto + menu do capacete.
+   Ir, Grupo (so separado) e Perfil visiveis na barra; o capacete
+   central abre os demais atalhos, todos nos fluxos que ja existiam. */
+function pilotTabBarHtml(){
+  var lastRet=PILOT_ONLY?null:pilotLastLoad();
+  var second=PILOT_ONLY
+    ?'<button type="button" class="pilot-tab" data-action="pilot-group-open" '+
+     'aria-label="Rodar em grupo">'+appIcon("pessoas")+
+     '<span class="pt-l">Grupo</span></button>'
+    :lastRet
+    ?'<button type="button" class="pilot-tab" data-action="pilot-return" '+
+     'aria-label="Retorno: voltar para '+esc(lastRet.fromName||"o lugar de onde você saiu")+'">'+
+     appIcon("retorno")+'<span class="pt-l">Retorno</span></button>'
+    :'<button type="button" class="pilot-tab" data-action="pilot-go-home" '+
+     'aria-label="Casa: calcular e navegar para casa">'+appIcon("inicio")+
+     '<span class="pt-l">Casa</span></button>';
+  /* 1.8.161: Clientes na barra SO do Piloto separado (pedido do
+     dono); barra do principal continua exatamente como estava. */
+  var clientes=PILOT_ONLY
+    ?'<button type="button" class="pilot-tab" data-action="pilot-favorites" '+
+     'aria-label="Clientes salvos">'+appIcon("pessoas")+
+     '<span class="pt-l">Clientes</span></button>'
+    :"";
+  return '<nav class="pilot-tabbar'+(PILOT_ONLY?" separado":"")+
+    '" aria-label="Menu do modo piloto">'+
+    '<button type="button" class="pilot-tab pt-ir" data-action="pilot-open" '+
+    'aria-label="Ir para um lugar">'+appIcon("pin")+
+    '<span class="pt-l">Ir</span></button>'+second+clientes+
+    '<button type="button" class="pilot-tab-menu" data-action="pilot-menu-open" '+
+    'aria-label="Menu principal do piloto" aria-haspopup="dialog">'+
+    '<span class="pt-helmet">'+pilotHelmetIcon("")+'</span>'+
+    '<span class="pt-l">Menu</span></button>'+
+    '<button type="button" class="pilot-tab" data-action="pilot-earnings" '+
+    'aria-label="Meus ganhos do piloto">'+appIcon("dinheiro")+
+    '<span class="pt-l">Ganhos</span></button>'+
+    '<button type="button" class="pilot-tab" data-action="pilot-profile-open" '+
+    'aria-label="Meu perfil do piloto">'+appIcon("perfil")+
+    '<span class="pt-l">Perfil</span></button></nav>';
+}
+function openPilotMenu(){
+  if(pilotGuestMode())S._pilotGuest=true;
+  var cfg=pilotCfg(),lastRet=pilotLastLoad();
+  var item=function(action,icon,label,cls){
+    return '<button type="button" class="'+(cls||"")+'" data-action="'+action+'">'+
+      appIcon(icon)+"<span>"+label+"</span></button>"};
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" Menu do piloto</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar o menu">✕</button></div>'+
+    '<p class="pilot-sub">Atalhos do seu trajeto particular.</p></div>'+
+    '<div class="pilot-sheet-body"><div class="pilot-menu-grid">'+
+    item("pilot-go-home","inicio","Casa")+
+    item("pilot-favorites","estrela","Favoritos")+
+    item("pilot-favorites","pessoas","Clientes")+
+    (lastRet?item("pilot-return","retorno","Retorno"):"")+
+    item("pilot-quick-calc","calculadora","Calculadora")+
+    item("pilot-settings","financas","Meus valores")+
+    item("pilot-earnings","dinheiro","Receber / Pix")+
+    item("pilot-home-pin","pin","Mudar casa")+
+    item("pilot-share-direct","compartilhar","Compartilhar localização")+
+    '<button type="button" class="'+(cfg.rainOn?"on":"")+
+    '" data-action="pilot-rain-toggle" aria-pressed="'+cfg.rainOn+'">'+
+    '<span style="font-size:20px;line-height:1">🌧️</span><span>Chuva '+
+    (cfg.rainOn?"ligada":"desligada")+"</span></button>"+
+    (!PILOT_ONLY?item("rua-occurrence-open","pin","Ocorrência"):"")+
+    item("rua-alerts-open","sino","Avisos da rua")+
+    (PILOT_ONLY&&!isStandaloneApp()
+      ?item("install-app","instalar","Instalar na tela"):"")+
+    (!PILOT_ONLY?item("pilot-exit","retorno","Voltar"):"")+
+    "</div></div>";
+  openSheet(h,"pilot-menu",null);
+}
 function viewPilotGuest(){
   S._pilotGuest=true;
   if(pilotActive()&&!pilotLoad().minimized)
     return '<main class="'+mapMainClass()+'">'+pilotNavHtml()+"</main>";
   var p=pilotLoad();
-  var h='<main class="'+mapMainClass()+'">'+
+  var h='<main class="'+mapMainClass()+' pilot-home">'+
     '<div class="cmap-fallback"><img src="'+LOGO+'" alt="">'+
     "<div>Carregando o mapa…</div></div>"+
     '<div class="cmap" id="courier-map" aria-label="Mapa do modo piloto"></div>'+
     '<div class="cmap-attrib">© OpenStreetMap</div>';
   /* 1.8.36: a pilula do topo so nomeia o modo; quem chama para a
      acao e o botao de baixo (sem duplicar "Ir para um lugar"). */
-  h+='<div class="cmap-top'+(PILOT_ONLY?" pilot-only-top":"")+'">'+
-    (PILOT_ONLY?'<div class="pilot-only-brand"><img src="'+LOGO+'" alt="">'+
-      '<span><span class="pb-name">Vapt-vupt <span>PILOTO</span></span>'+
-      '<span class="pb-phrase">Sua rota. Seu preço. Seu ganho.</span></span></div>':"")+
+  h+='<div class="cmap-top pilot-only-top pilot-home-top">'+
+    '<div class="pilot-only-brand"><img src="'+LOGO+'" alt="">'+
+    '<span><span class="pb-name">Vapt-vupt <span>PILOTO</span></span>'+
+    '<span class="pb-phrase">'+(PILOT_ONLY
+      ?"Sua rota. Seu preço. Seu ganho.":"Modo piloto particular")+
+    "</span></span></div>"+
     pilotEarningsPillHtml()+'</div>';
   if(p&&p.minimized)
     h+='<div class="pilot-banner"><div class="pb-t">'+pilotHelmetIcon("sm")+
       ' Trajeto particular<span class="s-sub">Para '+esc(p.name)+
       '</span></div><button data-action="pilot-resume">Continuar</button>'+
       '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
-  h+='<div class="cmap-fabs">'+
-    '<button class="cmap-fab pilot-fab" data-action="pilot-open" '+
-      'aria-label="Modo piloto: ir para um lugar">'+pilotHelmetIcon("")+"</button>"+
+  if(PILOT_ONLY)h+=pgPillHtml();
+  if(!PILOT_ONLY)h+=gavetaTabHtml();
+  h+='<div class="cmap-fabs'+(PILOT_ONLY?" separado-fabs":"")+'">'+
+    mapCleanToggleHtml("cmap-fab")+
     '<button class="cmap-fab" data-action="toggle-theme" '+
       'aria-label="Alternar modo escuro e modo claro"><span class="theme-ic" aria-hidden="true"></span></button>'+
-    '<button class="cmap-fab" data-action="courier-center" '+
-      'aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
-    '<button class="cmap-fab sos" data-action="courier-sos" '+
-      'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>'+
-    pilotRailHtml(false,false);
-  h+='<div class="cnav-bottom"><div class="cmap-grab"></div>'+
-    (pilotUserLocal()
-      ?'<button type="button" class="pilot-guest-note pilot-guest-ask" '+
-        'data-action="pilot-profile-open">🪖 Olá, '+
-        esc(pilotUserLocal().name.split(" ")[0])+
-        ' • sem chamadas das lojas. Toque para o seu perfil.</button>'
-      :'<button type="button" class="pilot-guest-note pilot-guest-ask" '+
-        'data-action="pilot-profile-open">🪖 Sem cadastro, sem chamadas '+
-        'das lojas. Toque para montar seu perfil do piloto.</button>')+
-    '<div class="pilot-guest-row">'+
-    '<button type="button" class="btn red pilot-guest-go" data-action="pilot-open">'+
-    'Ir para um lugar</button>'+
+    (!PILOT_ONLY?bagFabHtml():"")+
+    /* 1.8.161: Compartilhar/Avisos na lateral direita SO do Piloto
+       separado; principal nao ganha esses atalhos. */
     (PILOT_ONLY
-      ?(isStandaloneApp()
-        ?'<button type="button" class="btn ghost pilot-guest-back" data-action="pilot-profile-open">Perfil</button>'
-        :'<button type="button" class="btn ghost pilot-guest-back" data-action="install-app">Instalar</button>')
-      :'<button type="button" class="btn ghost pilot-guest-back" data-action="pilot-exit">Voltar</button>')+
-    "</div></div></main>";
+      ?'<button class="cmap-fab pilot-side-btn" data-action="pilot-share-direct" '+
+       'aria-label="Compartilhar minha localização ao vivo">'+
+       appIcon("compartilhar")+'<span>Compartilhar</span></button>'+
+       '<button class="cmap-fab pilot-side-btn" data-action="rua-alerts-open" '+
+       'aria-label="Avisos da rua">'+appIcon("sino")+
+       '<span>Avisos</span></button>'
+      :"")+
+    '<button class="cmap-fab" data-action="courier-center" '+
+      'aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button></div>';
+  h+=pilotHomeRailHtml();
+  h+='<div class="pilot-status-row">'+
+    '<button type="button" class="pilot-status-chip" data-action="pilot-profile-open" '+
+    'aria-label="Seu perfil do piloto">'+(pilotUserLocal()
+      ?"🪖 Olá, "+esc(pilotUserLocal().name.split(" ")[0])+
+       " • sem chamadas"
+      :"🪖 Sem cadastro • sem chamadas")+"</button>"+
+    '<button type="button" class="pilot-sos-pill" data-action="courier-sos" '+
+    'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>'+
+    pilotTabBarHtml()+"</main>";
   return h;
 }
 function pilotNavHtml(){
@@ -27167,8 +28780,9 @@ function pilotNavHtml(){
         ?"cobrar "+fmtBRL(p.chargeCents):"particular")+"</span>"+
       "</div></div></div>";
   h+='<div class="cnav-status" id="nav-status" role="status"></div>';
+  if(PILOT_ONLY)h+=pgPillHtml();
   /* 1.8.57: sem pilula de ganhos navegando (oculta na corrida) */
-  if(!pilotOnlyUi())h+=gavetaTabHtml();
+  if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+=pilotHudHtml();
   h+='<div class="cnav-fabs">'+
     '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
@@ -27178,7 +28792,7 @@ function pilotNavHtml(){
       appIcon("megafone")+"</button>"+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
-    (pilotOnlyUi()?"":bagFabHtml("cnav-fab"))+
+    (!PILOT_ONLY?bagFabHtml("cnav-fab"):"")+
     '<button class="cnav-fab'+(courierFollow?" on":"")+'" id="nav-follow-btn" '+
       'data-action="courier-center" aria-label="Centralizar o mapa em mim">'+appIcon("alvo")+'</button>'+
     '<button class="cnav-fab" data-action="courier-nav-fit" '+
@@ -27352,8 +28966,7 @@ function measureNavSheet(){
   if(top&&st)st.style.top=(top.offsetTop+top.offsetHeight+10)+"px";
 }
 window.addEventListener("resize",function(){measureNavSheet();
-  if(courierMap){courierMap.invalidateSize();
-    var p=courierPos();if(p&&courierFollow)centerOnMoto(p,false);}});
+  if(courierMap)refreshCourierMapSize(true);});
 function navShowStatus(msg,kind){
   var st=document.getElementById("nav-status");if(!st)return;
   if(!msg){st.className="cnav-status";st.textContent="";return}
@@ -28937,6 +30550,7 @@ function startLocationWatch(){
        do link que ele mesmo compartilhou (ritmo proprio de 10s),
        e some ao chegar */
     if(typeof pilotSharePush==="function")pilotSharePush(p);
+    if(PILOT_ONLY&&typeof pgOnPosition==="function")pgOnPosition(p,pos.coords);
     var t=now();if(t-lastLocSent<10000)return;
     var movedKm=lastLocPos?haversineKm(lastLocPos,p):null;
     if(movedKm!=null&&movedKm<0.025&&t-lastLocSent<60000)return; /* parado: 1x/min basta */
@@ -28966,6 +30580,10 @@ function startLocationWatch(){
       }
     });
   },function(err){
+    if(PILOT_ONLY&&typeof PG!=="undefined")
+      PG.gpsError=err&&err.code===1
+        ?"Localização bloqueada. Permita a localização do Vapt-vupt Piloto nas configurações do celular."
+        :"GPS sem sinal agora. A motinha do grupo pode ficar sem atualizar.";
     if(navIsActive()){
       NAVRT.gpsError=err&&err.code===1
         ?"GPS bloqueado neste navegador — permita a localização para navegar no app."
@@ -30568,6 +32186,7 @@ function viewPerfil(){
        '<span class="linha-s">Depois de 5 segundos de toque, lê a corrida</span></span>'+
        '<button type="button" class="btn ghost small-btn linha-edit" data-action="test-voice">Testar a voz</button>'+
        '<label class="switch"><input type="checkbox" id="voice-toggle" aria-label="Voz anunciando a corrida"'+(S.voiceOn?" checked":"")+'><span class="tr"></span></label></div>';
+    h+=vvVoiceOptionsHtml();
   }
   /* 1.8.18: avisos moram no Inicio; na Conta duplicava */
   h+='<button type="button" class="linha-row" data-action="open-change-pass" data-kind="perfil">'+
@@ -31193,7 +32812,7 @@ function initAdminMap(){
   if(first){
     if(adminLiveMap){safeRemoveLeaflet(adminLiveMap);adminLiveMap=null;adminSoonLayer=null}
     el._vvAdminMap=true;
-    adminLiveMap=L.map(el,{zoomControl:false,attributionControl:true,
+    adminLiveMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:true,
       zoomSnap:0.25,zoomDelta:1});
     themedTileLayer(adminLiveMap);
     adminLiveLayer=L.layerGroup().addTo(adminLiveMap);
@@ -31486,7 +33105,7 @@ function initSoonEditMap(){
   if(soonEditMap){safeRemoveLeaflet(soonEditMap);soonEditMap=null}
   el._vvSoonMap=true;
   S.soonPinPos={lat:x.lat,lng:x.lng};
-  soonEditMap=L.map(el,{zoomControl:true,attributionControl:true});
+  soonEditMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:true,attributionControl:true});
   themedTileLayer(soonEditMap);
   soonEditMap.setView([x.lat,x.lng],16);
   var marker=L.marker([x.lat,x.lng],{draggable:true,icon:L.divIcon({className:"",
@@ -32700,6 +34319,16 @@ function viewAdminAvisos(){
       'data-action="admin-occurrence-archive" data-id="'+esc(o.id)+
       '">Arquivar (apagar)</button></div>';
   }).join("");
+  var reports=(S.abuseReports||[]).filter(function(r){return r.status!=="resolvido"})
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  h+="<h3>🛡️ Denúncias de abuso ("+reports.length+")</h3>";
+  if(!reports.length)h+='<p class="muted">Nenhuma denúncia pendente.</p>';
+  h+=reports.slice(0,30).map(function(r){
+    return '<div class="rua-item"><div class="t">'+
+      esc(r.kind==="streetAlert"?"Aviso da rua denunciado":"Membro de grupo denunciado")+
+      '</div><div class="s">'+esc(r.summary||"")+"<br>"+
+      esc(fmtDate(r.createdAt))+" • alvo "+esc(r.targetId||"")+"</div></div>";
+  }).join("");
   h+="<h3>Avisos publicados ("+notices.length+")</h3>";
   if(!notices.length)
     h+='<p class="muted">Nenhum aviso publicado ainda.</p>';
@@ -33274,7 +34903,7 @@ function openMapSheet(id){
     setTimeout(function(){
       var el=document.getElementById("map-box");if(!el||seq!==mapSeq)return;
       if(leafletMap){safeRemoveLeaflet(leafletMap);leafletMap=null}
-      leafletMap=L.map(el);
+      leafletMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true});
       themedTileLayer(leafletMap);
       var latlngs=pts.map(function(p){return [p.lat,p.lng]});
       pts.forEach(function(p){
@@ -33849,7 +35478,7 @@ function openPinMap(target,opener){
     if(st.closed||pinMapState!==st)return;
     var el=document.getElementById("pin-map");if(!el)return;
     try{
-      pinLeafletMap=L.map(el,{zoomControl:false})
+      pinLeafletMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false})
         .setView([st.center.lat,st.center.lng],saved||fromLink?17:16);
       L.control.zoom({position:"topright"}).addTo(pinLeafletMap);
       var tiles=themedTileLayer(pinLeafletMap,true);
@@ -34097,7 +35726,10 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "acerto-send":1,"admin-confirm-settlement":1,"admin-acerto-received":1,"admin-pay-courier":1,
   "admin-settlement-partial":1,"admin-settlement-naocaiu":1,"acerto-resend":1,
   "adm-release-courier":1,"mark-ready":1,"request-hurry":1,
-  "store-toggle-open":1};
+  "store-toggle-open":1,"pilot-group-create":1,"pilot-group-join":1,
+  "pilot-group-help":1,"pilot-group-help-cancel":1,"pilot-group-stop":1,
+  "pilot-group-resume":1,"pilot-group-leave":1,"pilot-group-remove":1,
+  "pilot-group-renew":1};
 async function doAction(action,el){
   if(BUSY_ACTIONS[action]){
     var key=action+":"+(el.getAttribute("data-id")||el.getAttribute("data-courier")||"");
@@ -34108,6 +35740,10 @@ async function doAction(action,el){
   return doActionInner(action,el);
 }
 async function doActionInner(action,el){
+  if(action.indexOf("pilot-group-")===0&&!PILOT_ONLY){
+    toast("Rodar em grupo é só no Vapt-vupt Piloto separado.",6000);
+    return;
+  }
   /* 1.8.148: no Piloto separado so acoes do piloto passam.
      Qualquer outra (cliente/loja/entregador/Adm/pedido/chamada)
      para aqui, mesmo se um botao antigo aparecer na tela. */
@@ -34116,7 +35752,8 @@ async function doActionInner(action,el){
      ["toggle-theme","courier-center","courier-sos","nav-voice-toggle",
       "courier-nav-fit","close-sheet","overlay-bg","install-app",
       "map-clean-toggle","gain-eye","open-pin-map","go-piloto",
-      "emergency-call"].indexOf(action)<0){
+      "emergency-call","vv-voice-pick","vv-voice-tone",
+      "vv-voice-speed","vv-voice-listen"].indexOf(action)<0){
     S.screen="piloto";S._pilotGuest=true;closeAllSheets();render();
     toast("Este é o Vapt-vupt Piloto — só o modo piloto aqui. 🪖",4200);
     return;
@@ -34204,6 +35841,7 @@ async function doActionInner(action,el){
         else pilotUserTouch();
         break;
       case "pilot-user-ask": openPilotUserSheet(null);break;
+      case "pilot-menu-open": openPilotMenu();break;
       case "pilot-profile-open": openPilotProfile();break;
       case "pilot-profile-save": await pilotProfileSave();break;
       case "pilot-profile-photo-del": await pilotProfilePhotoDelete();break;
@@ -34268,6 +35906,32 @@ async function doActionInner(action,el){
           :"⏸ Marcado: ninguém te chama durante o trajeto.",2200);
         break}
       case "pilot-voice-test": await pilotVoiceTest();break;
+      case "vv-voice-pick": {
+        var vp=vvVoicePrefs();
+        vp.voiceURI=el.getAttribute("data-voice-uri")||"";
+        vp.voiceName=el.getAttribute("data-voice-name")||"";
+        vp.voiceLang=el.getAttribute("data-voice-lang")||"";
+        vp.gender=el.getAttribute("data-gender")||"";
+        vvVoicePrefsSave(vp);vvVoiceListen();
+        toast("🔊 Voz salva neste aparelho.",2600);
+        break}
+      case "vv-voice-tone": {
+        var tp=vvVoicePrefs();
+        tp.tone=el.getAttribute("data-value")==="grave"?"grave":"normal";
+        vvVoicePrefsSave(tp);vvVoiceListen();
+        toast(tp.tone==="grave"?"🔊 Tom mais grave salvo.":
+          "🔊 Tom normal salvo.",2600);
+        break}
+      case "vv-voice-speed": {
+        var sp=vvVoicePrefs(),sv=el.getAttribute("data-value");
+        sp.speed=(sv==="devagar"||sv==="rapida")?sv:"normal";
+        vvVoicePrefsSave(sp);vvVoiceListen();
+        toast("🔊 Velocidade salva neste aparelho.",2600);
+        break}
+      case "vv-voice-listen":
+        if(!vvVoiceListen())
+          toast("🔇 Este aparelho está sem voz para o app falar.",5200);
+        break;
       case "pilot-start": await pilotStart();break;
       case "pilot-arrived": await pilotFinish(false);break;
       case "pilot-cancel": await pilotFinish(true);break;
@@ -34296,6 +35960,8 @@ async function doActionInner(action,el){
       case "pilot-earnings": openPilotEarnings();break;
       case "pilot-rain-toggle": pilotRainToggle();break;
       case "rua-occurrence-open": openOccurrenceSheet();break;
+    case "rua-alert-report": reportAbuse("streetAlert",el.dataset.id,"Aviso da rua denunciado").then(openStreetAlertsSheet);break;
+    case "pilot-group-report": reportAbuse("pilotGroupMember",el.dataset.uid,"Membro de grupo denunciado");break;
       case "rua-occurrence-save": await occurrenceSave();break;
       case "rua-alerts-open": openStreetAlertsSheet();break;
       case "rua-alert-type": {
@@ -34336,6 +36002,27 @@ async function doActionInner(action,el){
         var qb=document.getElementById("pilot-quick-result");
         if(qb)qb.innerHTML=pilotQuickCalcResultHtml();
         break}
+      case "pilot-group-open": openPilotGroup();break;
+      case "pilot-group-hours": {
+        PG.hours=Number(el.getAttribute("data-hours"))||4;
+        pgRefreshUi();break}
+      case "pilot-group-create": await pgCreateGroup();break;
+      case "pilot-group-join": await pgJoinGroup();break;
+      case "pilot-group-copy": {
+        var gurl=fieldVal("pg-invite-url");
+        try{await navigator.clipboard.writeText(gurl);
+          toast("🔗 Convite copiado — mande para o colega.")}
+        catch(e){toast(gurl,9000)}
+        break}
+      case "pilot-group-renew": await pgRenewInvite();break;
+      case "pilot-group-stop": await pgSetSharing(false);break;
+      case "pilot-group-resume": await pgSetSharing(true);break;
+      case "pilot-group-leave": await pgLeave();break;
+      case "pilot-group-remove":
+        await pgRemove(el.getAttribute("data-uid"));break;
+      case "pilot-group-help": await pgHelp(true);break;
+      case "pilot-group-help-cancel": await pgHelp(false);break;
+      case "pilot-group-focus": pgFocus(el.getAttribute("data-uid"));break;
       case "pilot-share-direct": await pilotShareDirect();break;
       case "pilot-voice": pilotVoiceSearch();break;
       case "pilot-settings": openPilotSettings();break;
@@ -38746,7 +40433,7 @@ function navPersist(snap){
   /* 1.8.63: perfil do piloto tambem se restaura — voltar da camera
      (mesmo se o celular matar a aba por memoria) cai no perfil onde
      estava, nao na apresentacao */
-  if(["delivery","map","invoice","pilot-profile"].indexOf(keep.sheetKind)<0){
+  if(["delivery","map","invoice","pilot-profile","pilot-group"].indexOf(keep.sheetKind)<0){
     keep.sheetKind=null;keep.sheetId=null;
   }
   keep.courierSheetOpen=false; /* reabrir o app volta ao mapa limpo */
@@ -38854,6 +40541,8 @@ function navApplySnapshot(snap){
     NAV.pendingSheet={kind:"invoice",id:null};
   }else if(snap.sheetKind==="pilot-profile"){
     NAV.pendingSheet={kind:"pilot-profile",id:null};
+  }else if(snap.sheetKind==="pilot-group"&&PILOT_ONLY){
+    NAV.pendingSheet={kind:"pilot-group",id:null};
   }
   if(snap.pinTarget&&PIN_TARGETS[snap.pinTarget])
     NAV.pendingPin=snap.pinTarget;
@@ -38868,6 +40557,7 @@ function navReopenPending(){
       else if(ps.kind==="map")openMapSheet(ps.id);
       else if(ps.kind==="invoice")openStoreInvoice();
       else if(ps.kind==="pilot-profile")openPilotProfile();
+      else if(ps.kind==="pilot-group"&&PILOT_ONLY)openPilotGroup();
     }
     if(NAV.pendingPin){
       var target=NAV.pendingPin;NAV.pendingPin=null;
@@ -39421,7 +41111,9 @@ function navBootRestore(){
     S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
     var _saved=lsGet(navStorageKey(),null);
     NAV.pendingSheet=(_saved&&_saved.sheetKind==="pilot-profile")
-      ?{kind:"pilot-profile",id:null}:null;
+      ?{kind:"pilot-profile",id:null}
+      :(_saved&&_saved.sheetKind==="pilot-group"
+        ?{kind:"pilot-group",id:null}:null);
     NAV.pendingPin=null;NAV.restoreScroll=null;
     navSeedHistory(navSnapshot());
     render();scrollMainTop();navReopenPending();navSync();
@@ -39571,6 +41263,7 @@ async function connectCloud(){
       S.custView="perfil";setRoute("cliente");render();scrollMainTop();
       toast("🎁 Convite recebido! Faça seu cadastro aqui: na sua primeira compra, quem te indicou ganha um cupom — e você ganha seu código para indicar também.",8000);}
     startLocationWatch();updateWakeLock();
+    if(PILOT_ONLY)pgBoot();
     if(!PILOT_ONLY){startHeartbeat();checkIncomingCall();pushOnEnter();checkSharedProof()}
   }catch(e){
     if(!S.connError)markCloudDisconnected(e);else markCloudDisconnected();
@@ -39580,6 +41273,7 @@ async function connectCloud(){
     injectLocalProfileSummary();
     NAV.ready=true;
     navBootRestore();
+    if(PILOT_ONLY)pgBoot();
   }
 }
 /* 1.8.31: primeira pintura = onde a pessoa estava. Aplica a tela
@@ -39683,6 +41377,7 @@ async function boot(){
   /* tela util ANTES da nuvem: a tela onde a pessoa estava, ja na
      primeira pintura; splash sai no primeiro desenho */
   bootEarlyScreen();
+  if(PILOT_ONLY)pgCaptureInvite();
   if(!PILOT_ONLY)captureReferralInvite();
   render();
   /* 1.8.45: a tela de verdade ja esta desenhada atras da logo;
