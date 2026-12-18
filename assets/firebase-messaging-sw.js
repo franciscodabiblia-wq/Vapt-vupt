@@ -204,13 +204,28 @@ function vvVersionOf(text) {
   var m = /APP_VERSION\s*=\s*"([^"]+)"/.exec(text || "");
   return m ? m[1] : null;
 }
-async function vvNotifyUpdated(version) {
+/* 1.8.163: delivery e Piloto separado tem versoes proprias.
+   APP_VERSION e a do delivery; PILOT_VERSION, a do Piloto. */
+function vvVersionsOf(text) {
+  var d = /APP_VERSION\s*=\s*"([^"]+)"/.exec(text || "");
+  var p = /PILOT_VERSION\s*=\s*"([^"]+)"/.exec(text || "");
+  return {
+    delivery: d ? d[1] : null,
+    pilot: p ? p[1] : (d ? d[1] : null)
+  };
+}
+async function vvNotifyUpdated(versions) {
   var list = await self.clients.matchAll({
     type: "window", includeUncontrolled: true
   });
   list.forEach(function (c) {
     try {
-      c.postMessage({ type: "VV_APP_UPDATED", version: version });
+      c.postMessage({
+        type: "VV_APP_UPDATED",
+        version: versions && versions.delivery,
+        deliveryVersion: versions && versions.delivery,
+        pilotVersion: versions && versions.pilot
+      });
     } catch (e) {}
   });
 }
@@ -220,9 +235,9 @@ async function vvRefreshAppShell(cache, root) {
   var shellUrl = root + "index.html";
   var before = await cache.match(root, { ignoreSearch: true }) ||
                await cache.match(shellUrl, { ignoreSearch: true });
-  var beforeVersion = null;
+  var beforeVersions = null;
   if (before) {
-    try { beforeVersion = vvVersionOf(await before.clone().text()); }
+    try { beforeVersions = vvVersionsOf(await before.clone().text()); }
     catch (e) {}
   }
   var resp = await fetch(shellUrl, {
@@ -230,13 +245,23 @@ async function vvRefreshAppShell(cache, root) {
   });
   if (!resp || !resp.ok) return null;
   var text = await resp.clone().text();
-  var version = vvVersionOf(text);
+  var versions = vvVersionsOf(text);
+  var version = versions.delivery;
   await cache.put(root, resp.clone());
   await cache.put(shellUrl, resp.clone());
-  var changed = !!(before && version && beforeVersion &&
-                   version !== beforeVersion);
-  if (changed) await vvNotifyUpdated(version);
-  return { resp: resp, version: version, changed: changed };
+  var changedDelivery = !!(before && versions.delivery &&
+    beforeVersions && beforeVersions.delivery &&
+    versions.delivery !== beforeVersions.delivery);
+  var changedPilot = !!(before && versions.pilot &&
+    beforeVersions && beforeVersions.pilot &&
+    versions.pilot !== beforeVersions.pilot);
+  var changed = changedDelivery || changedPilot;
+  if (changed) await vvNotifyUpdated(versions);
+  return {
+    resp: resp, version: version, versions: versions,
+    changed: changed, changedDelivery: changedDelivery,
+    changedPilot: changedPilot
+  };
 }
 self.addEventListener("fetch", function (event) {
   var req = event.request;
@@ -297,7 +322,10 @@ self.addEventListener("fetch", function (event) {
           new Promise(function (r) { setTimeout(function () { r(null); }, 600); })
         ]);
         event.waitUntil(refresh);
-        if (raced && raced.changed && isShell && raced.resp)
+        var isPilotNav = url.searchParams.get("app") === "piloto";
+        var channelChanged = raced && (isPilotNav
+          ? raced.changedPilot : raced.changedDelivery);
+        if (raced && channelChanged && isShell && raced.resp)
           return raced.resp.clone();
         return cached;
       }
