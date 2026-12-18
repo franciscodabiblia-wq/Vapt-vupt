@@ -1861,6 +1861,50 @@ a.home-search{text-decoration:none}
 .home-door-x{position:relative}
 .home-door-x:after{content:"";position:absolute;inset:-4px}
 .home-door-x:active{transform:scale(.94)}
+/* 1.8.139: apresentacao conforme o perfil aberto (artes aprovadas
+   pelo dono): cliente a mesma de sempre; sem o Pedir aberto, a
+   tela veste loja, entregador ou piloto, mesma cara do Vapt-vupt
+   (fundo escuro avermelhado, vermelho/amarelo, logo original). */
+.home-hero.theme{background:
+  radial-gradient(120% 90% at 88% 0%,rgba(252,13,26,.34),rgba(252,13,26,0) 55%),
+  radial-gradient(90% 80% at 0% 30%,rgba(255,204,0,.14),rgba(255,204,0,0) 55%),
+  repeating-linear-gradient(100deg,rgba(255,255,255,.028) 0 26px,rgba(0,0,0,0) 26px 52px),
+  linear-gradient(160deg,#3A0E08,#220906 58%,#170604)}
+.home-hero.theme:after{background:linear-gradient(180deg,rgba(23,6,4,0) 46%,
+  rgba(23,6,4,.55) 78%,rgba(23,6,4,.94) 100%)}
+.home-theme-scene{position:absolute;right:8px;top:30px;width:min(57%,246px);
+  z-index:0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.home-theme-scene svg{display:block;width:100%;height:auto}
+.home-theme-chip{position:absolute;left:14px;z-index:1;background:#FFF9F0;color:#241A12;
+  border-radius:14px;padding:8px 12px;box-shadow:0 10px 22px rgba(0,0,0,.38);
+  max-width:52%}
+.home-theme-chip .tc-t{display:block;font-size:15px;font-weight:900;line-height:1.15}
+.home-theme-chip .tc-s{display:block;font-size:11.5px;font-weight:650;color:#7A6A58;
+  line-height:1.25;margin-top:1px}
+.home-theme-chip.c1{top:14px}
+.home-theme-chip.c2{top:112px;background:rgba(24,10,6,.88);color:#FFF6E8;
+  border:1px solid rgba(255,255,255,.14)}
+.home-theme-chip.c2 .tc-s{color:#E8D9C4}
+.home-theme-chip .tc-row{display:flex;gap:6px;margin-top:6px}
+.home-theme-chip .tc-pill{font-size:10px;font-weight:900;letter-spacing:.02em;
+  border-radius:99px;padding:3px 9px;color:#fff}
+.home-theme-chip .tc-pill.ok{background:#1E9E57}
+.home-theme-chip .tc-pill.no{background:#E50914}
+.home-theme-chip .tc-pill.go{background:#E50914}
+.home-theme-chip .tc-bars{display:flex;gap:5px;margin-top:7px}
+.home-theme-chip .tc-bars i{height:7px;border-radius:99px}
+.home-theme-chip .tc-bars i:nth-child(1){width:44px;background:#FC0D1A}
+.home-theme-chip .tc-bars i:nth-child(2){width:36px;background:#FFCC00}
+.home-theme-chip .tc-bars i:nth-child(3){width:24px;background:#E4D8C8}
+.home-hero.theme .home-hero-txt{z-index:2}
+.home-hero.theme h1{max-width:86%}
+/* porta unica do perfil: branca com contorno vermelho, como a arte */
+.home-door .home-btn.solo{background:var(--card);color:var(--red);
+  border:2px solid var(--red);box-shadow:0 8px 22px rgba(252,13,26,.16)}
+.home-door .home-btn.solo svg{background:#FFE3E4}
+button.home-search{width:100%;font:inherit;text-align:left;cursor:pointer}
+@media(max-height:700px){.home-theme-scene{width:min(48%,200px);top:24px}
+  .home-theme-chip.c2{top:96px}.home-theme-chip .tc-t{font-size:13.5px}}
 .home-hidden-strip{display:flex;align-items:center;justify-content:center;gap:6px;
   width:100%;background:none;border:0;color:var(--muted);font:inherit;
   font-size:12.5px;font-weight:750;padding:7px 4px 2px;cursor:pointer}
@@ -3547,7 +3591,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.138";
+var APP_VERSION="1.8.139";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -9052,9 +9096,127 @@ function homeDoorHtml(key,btnHtml,visibleCount){
        ' desta tela">×</button>'
       :"")+"</div>";
 }
+/* 1.8.139: apresentacao por perfil (artes aprovadas). Cliente
+   permanece a mesma; se o Pedir esta oculto, a tela veste o
+   primeiro perfil aberto (loja, entregador ou piloto). */
+var HOME_THEMES={
+  loja:{topL:"Sua loja",h1:"Sua loja vendendo no bairro",
+    sub:"Pedidos \u2022 Card\u00e1pio \u2022 Entregador perto",
+    search:"Pedidos, card\u00e1pio e entregadores",
+    chip1T:"Novo pedido",chip1S:"Cliente do bairro",chip1X:"bars",
+    chip2T:"Vendas de hoje",chip2S:"subindo no bairro"},
+  entregador:{topL:"Entregador",h1:"Sua corrida, seu ganho",
+    sub:"Chamada clara \u2022 Rota guiada \u2022 Bag na m\u00e3o",
+    search:"Chamadas, rota e ganhos do dia",
+    chip1T:"Nova chamada",chip1S:"Loja do bairro",chip1X:"aceitar",
+    chip2T:"Ganhos do dia",chip2S:"na sua m\u00e3o"},
+  piloto:{topL:"Modo piloto",topV:"Seu trajeto",
+    h1:"Seu trajeto, do seu jeito",
+    sub:"Destino \u2022 Retorno \u2022 Voz no caminho",
+    search:"Destino, trajeto e retorno",
+    chip1T:"Para onde?",chip1S:"Rua, lugar ou esquina",chip1X:"destino",
+    chip2T:"Retorno",chip2S:"volta pra origem"}
+};
+function homeTheme(){
+  var hidden=homeHiddenDoors();
+  if(hidden.indexOf("pedir")<0)return null; /* cliente: a mesma */
+  var vis=HOME_DOORS.map(function(d){return d[0]})
+    .filter(function(k){return hidden.indexOf(k)<0});
+  return vis.length?vis[0]:null;
+}
+function homeThemeScene(theme){
+  if(theme==="loja")return '<svg viewBox="0 0 240 190" aria-hidden="true">'+
+    '<rect x="34" y="52" width="172" height="118" rx="10" fill="#FFF6E8"/>'+
+    '<rect x="34" y="52" width="172" height="14" fill="#F3E3CB"/>'+
+    [0,1,2,3,4,5].map(function(i){
+      return '<path d="M'+(34+i*28.7)+' 52h28.7v16a14.3 14.3 0 0 1-28.7 0z" fill="'+
+        (i%2?"#FFCC00":"#FC0D1A")+'"/>'}).join("")+
+    '<rect x="66" y="22" width="108" height="34" rx="10" fill="#1C1712"/>'+
+    '<rect x="76" y="29" width="20" height="20" rx="5" fill="#FC0D1A"/>'+
+    '<text x="86" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">V</text>'+
+    '<text x="102" y="45" font-size="14" font-weight="900" fill="#fff">Vapt-vupt</text>'+
+    '<rect x="50" y="92" width="52" height="52" rx="8" fill="#3A2418"/>'+
+    '<ellipse cx="76" cy="112" rx="17" ry="8" fill="#F0B45A"/>'+
+    '<rect x="60" y="118" width="32" height="6" rx="3" fill="#7A4A21"/>'+
+    '<ellipse cx="76" cy="130" rx="17" ry="7" fill="#E09A3E"/>'+
+    '<rect x="118" y="92" width="40" height="78" rx="6" fill="#BFE3EA"/>'+
+    '<rect x="118" y="92" width="40" height="78" rx="6" fill="none" stroke="#3A2418" stroke-width="4"/>'+
+    '<circle cx="150" cy="132" r="3.5" fill="#FFCC00"/>'+
+    '<rect x="164" y="96" width="38" height="17" rx="8.5" fill="#1E9E57"/>'+
+    '<text x="183" y="108" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">ABERTA</text>'+
+    '<path d="M170 150h14l-2 20h-10z" fill="#fff" stroke="#E4D8C8"/>'+
+    '<path d="M174 150a3.5 3.5 0 0 1 7 0" fill="none" stroke="#FC0D1A" stroke-width="2.4"/>'+
+    '<path d="M188 150h14l-2 20h-10z" fill="#fff" stroke="#E4D8C8"/>'+
+    '<path d="M192 150a3.5 3.5 0 0 1 7 0" fill="none" stroke="#FC0D1A" stroke-width="2.4"/>'+
+    '<path d="M30 182h180" stroke="#FFCC00" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>'+
+    '<path d="M214 158c-7 0-12 5-12 11 0 8 12 17 12 17s12-9 12-17c0-6-5-11-12-11z" fill="#FC0D1A"/>'+
+    '<circle cx="214" cy="169" r="4.4" fill="#fff"/></svg>';
+  if(theme==="entregador")return '<svg viewBox="0 0 240 190" aria-hidden="true">'+
+    '<path d="M8 62c40-16 66 8 104-4 30-9 52 4 84-14" fill="none" stroke="#FFCC00"'+
+    ' stroke-width="3.4" stroke-dasharray="9 8" stroke-linecap="round"/>'+
+    '<path d="M212 22c-8 0-14 6-14 13 0 9 14 20 14 20s14-11 14-20c0-7-6-13-14-13z" fill="#FC0D1A"/>'+
+    '<circle cx="212" cy="35" r="5" fill="#fff"/>'+
+    '<rect x="52" y="66" width="62" height="62" rx="12" fill="#FC0D1A"/>'+
+    '<text x="83" y="102" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">V</text>'+
+    '<path d="M94 82l18-6-6 12z" fill="#FFCC00"/>'+
+    '<text x="76" y="121" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">BAG</text>'+
+    '<circle cx="66" cy="152" r="24" fill="#241A12"/><circle cx="66" cy="152" r="15" fill="none" stroke="#CFC6B8" stroke-width="3"/>'+
+    '<circle cx="186" cy="152" r="24" fill="#241A12"/><circle cx="186" cy="152" r="15" fill="none" stroke="#CFC6B8" stroke-width="3"/>'+
+    '<path d="M66 152l34-34h44l42 34" fill="none" stroke="#FC0D1A" stroke-width="11" stroke-linejoin="round"/>'+
+    '<path d="M104 128h52l-10 24h-34z" fill="#FFCC00"/>'+
+    '<path d="M138 92l-16 40 20 20" fill="none" stroke="#26324A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M132 44c14 4 20 16 18 32l-4 24h-30l-4-34c-1-13 7-24 20-22z" fill="#FFCC00"/>'+
+    '<path d="M146 66l34 22" stroke="#FFCC00" stroke-width="13" stroke-linecap="round"/>'+
+    '<circle cx="184" cy="90" r="8" fill="#B97A56"/>'+
+    '<path d="M112 40a24 24 0 0 1 48 0v8h-48z" fill="#FC0D1A"/>'+
+    '<path d="M128 18l10 30h-14z" fill="#FFCC00"/>'+
+    '<rect x="136" y="34" width="28" height="13" rx="6" fill="#241A12"/>'+
+    '<path d="M6 182h228" stroke="#FFCC00" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" opacity=".7"/></svg>';
+  return '<svg viewBox="0 0 240 190" aria-hidden="true">'+
+    '<rect x="26" y="8" width="196" height="168" rx="18" fill="#F4EFE2"/>'+
+    '<rect x="42" y="24" width="52" height="40" rx="8" fill="#CDE6CF"/>'+
+    '<rect x="122" y="24" width="40" height="40" rx="8" fill="#F6DFB8"/>'+
+    '<rect x="42" y="92" width="52" height="40" rx="8" fill="#F6DFB8"/>'+
+    '<rect x="122" y="92" width="40" height="40" rx="8" fill="#CFE0EE"/>'+
+    '<path d="M108 8v168M176 8v168M26 78h196M26 146h196" stroke="#fff" stroke-width="13"/>'+
+    '<path d="M108 8v168M176 8v168" stroke="#C9BBA3" stroke-width="2" stroke-dasharray="7 7"/>'+
+    '<path d="M52 158c26-6 30-34 52-44 24-11 30-34 58-44 14-5 24-14 30-26" fill="none"'+
+    ' stroke="#FC0D1A" stroke-width="7" stroke-linecap="round"/>'+
+    '<path d="M52 158c26-6 30-34 52-44 24-11 30-34 58-44 14-5 24-14 30-26" fill="none"'+
+    ' stroke="#FFCC00" stroke-width="2.6" stroke-dasharray="8 8" stroke-linecap="round"/>'+
+    '<circle cx="52" cy="158" r="9" fill="#1E9E57" stroke="#fff" stroke-width="3.4"/>'+
+    '<path d="M196 18c-9 0-16 7-16 15 0 10 16 23 16 23s16-13 16-23c0-8-7-15-16-15z" fill="#FC0D1A"/>'+
+    '<circle cx="196" cy="33" r="5.6" fill="#fff"/>'+
+    '<circle cx="196" cy="150" r="21" fill="#1C1712"/>'+
+    '<path d="M196 134l6 16-6-4-6 4z" fill="#FC0D1A"/>'+
+    '<path d="M196 166l-6-16 6 4 6-4z" fill="#fff"/></svg>';
+}
+function homeThemeHero(theme){
+  var t=HOME_THEMES[theme];
+  var chip1x=t.chip1X==="bars"
+    ?'<span class="tc-bars"><i></i><i></i><i></i></span>'
+    :t.chip1X==="aceitar"
+    ?'<span class="tc-row"><span class="tc-pill ok">ACEITAR</span>'+
+     '<span class="tc-pill no">RECUSAR</span></span>'
+    :'<span class="tc-row"><span class="tc-pill go">MUDAR DESTINO</span></span>';
+  var dotIdx={loja:1,entregador:2,piloto:3}[theme]||0;
+  var dots="";
+  for(var i=0;i<4;i++)dots+='<i class="'+(i===dotIdx?"on":"")+'"></i>';
+  return '<section class="home-hero theme theme-'+theme+'">'+
+    '<div class="home-theme-scene" aria-hidden="true">'+homeThemeScene(theme)+"</div>"+
+    '<div class="home-theme-chip c1" aria-hidden="true">'+
+      '<span class="tc-t">'+t.chip1T+'</span><span class="tc-s">'+t.chip1S+"</span>"+
+      chip1x+"</div>"+
+    '<div class="home-theme-chip c2" aria-hidden="true">'+
+      '<span class="tc-t">'+t.chip2T+'</span><span class="tc-s">'+t.chip2S+"</span></div>"+
+    '<div class="home-hero-txt"><h1>'+t.h1+"</h1><p>"+t.sub+"</p></div>"+
+    '<div class="home-dots" aria-hidden="true">'+dots+"</div></section>";
+}
 function viewWelcome(){
   var m=me();
   var addrTxt=homeAddrText();
+  var theme=homeTheme();
+  var th=theme?HOME_THEMES[theme]:null;
   var h='<main class="no-nav home-main">';
 
   /* topo escuro: logo e nome, endereço de entrega, perfil */
@@ -9062,10 +9224,16 @@ function viewWelcome(){
      '<button type="button" class="home-logo" id="home-logo" aria-label="Vapt-vupt">'+
      '<img src="'+LOGO+'" alt=""></button>'+
      '<span class="home-name">Vapt-vupt</span>'+
-     '<button type="button" class="home-addr" data-action="home-address" '+
-       'aria-label="Endereço de entrega: '+esc(addrTxt)+'">'+homeIcon("pin")+
-       '<span><span class="a-l">Entregar em:</span>'+
-       '<span class="a-v" id="home-addr-v">'+esc(addrTxt)+"</span></span></button>"+
+     (theme==="piloto"
+       ?'<button type="button" class="home-addr" data-action="go-piloto" '+
+         'aria-label="Modo piloto, seu trajeto"><span>'+
+         '<span class="a-l">'+th.topL+'</span>'+
+         '<span class="a-v">'+th.topV+"</span></span></button>"
+       :'<button type="button" class="home-addr" data-action="home-address" '+
+         'aria-label="'+(th?th.topL:"Endereço de entrega")+': '+esc(addrTxt)+'">'+
+         homeIcon("pin")+
+         '<span><span class="a-l">'+(th?th.topL:"Entregar em:")+'</span>'+
+         '<span class="a-v" id="home-addr-v">'+esc(addrTxt)+"</span></span></button>")+
      '<button type="button" class="home-profile" data-action="home-profile" '+
        'aria-label="'+(m?"Continuar no seu perfil":"Meu cadastro")+'">'+
        (custPhotoHtml("")||homeIcon("pessoa"))+"</button>"+
@@ -9076,6 +9244,9 @@ function viewWelcome(){
      1.8.101: no meio do giro entra o banner promocional do lanche
      mais 😋👍 (dados reais), aparecendo de vez em quando; tocar
      nele abre o lanche na loja. Sem voto real, carrossel de sempre. */
+  if(theme){
+    h+=homeThemeHero(theme);
+  }else{
   var promo=homePromoTop();
   var fotos=["foto-pizza","foto-lanche","foto-acai","foto-espetinho"];
   var totalSlides=fotos.length+(promo?1:0);
@@ -9121,6 +9292,7 @@ function viewWelcome(){
      "</div>"+
      '<div class="home-dots" aria-hidden="true">'+dotsHtml+
      "</div></section>";
+  }
 
   /* folha branca arredondada: busca e as três portas */
   h+='<div class="home-sheet">';
@@ -9140,25 +9312,35 @@ function viewWelcome(){
          :"• toque para entrar no seu perfil")+'</span>'+
        '<span style="font-size:18px;color:var(--muted)">›</span></button>';
   }
-  h+='<form class="home-search" id="home-search-form" role="search">'+homeIcon("busca")+
-     '<input type="search" id="home-search-input" '+
-     'placeholder="Busque por restaurante, prato, mercado…" '+
-     'aria-label="Busque por restaurante, prato, mercado" '+
-     'autocomplete="off" enterkeyhint="search"></form>';
+  if(theme){
+    var thAction=theme==="piloto"
+      ?'data-action="go-piloto"'
+      :'data-action="go-entrada" data-role="'+(theme==="loja"?"store":"courier")+'"';
+    h+='<button type="button" class="home-search" '+thAction+
+       ' aria-label="'+esc(th.search)+'">'+homeIcon("busca")+
+       '<span class="ph">'+esc(th.search)+"</span></button>";
+  }else{
+    h+='<form class="home-search" id="home-search-form" role="search">'+homeIcon("busca")+
+       '<input type="search" id="home-search-input" '+
+       'placeholder="Busque por restaurante, prato, mercado…" '+
+       'aria-label="Busque por restaurante, prato, mercado" '+
+       'autocomplete="off" enterkeyhint="search"></form>';
+  }
   var hiddenDoors=homeHiddenDoors();
   var visibleDoors=HOME_DOORS.length-hiddenDoors.length;
   if(hiddenDoors.indexOf("pedir")<0)
     h+=homeDoorHtml("pedir",'<button class="home-btn pedir" data-action="go-cliente">'+
        homeIcon("pedir")+"Pedir agora</button>",visibleDoors);
+  var solo=visibleDoors===1?" solo":"";
   if(hiddenDoors.indexOf("loja")<0)
-    h+=homeDoorHtml("loja",'<button class="home-btn loja" data-action="go-entrada" data-role="store">'+
+    h+=homeDoorHtml("loja",'<button class="home-btn loja'+solo+'" data-action="go-entrada" data-role="store">'+
        homeIcon("loja")+"Sou loja</button>",visibleDoors);
   if(hiddenDoors.indexOf("entregador")<0)
-    h+=homeDoorHtml("entregador",'<button class="home-btn entregador" data-action="go-entrada" data-role="courier">'+
+    h+=homeDoorHtml("entregador",'<button class="home-btn entregador'+solo+'" data-action="go-entrada" data-role="courier">'+
        homeIcon("entregador")+"Sou entregador</button>",visibleDoors);
   if(hiddenDoors.indexOf("piloto")<0)
-    h+=homeDoorHtml("piloto",'<button class="home-btn piloto" data-action="go-piloto">'+
-       pilotHelmetIcon("sm")+"Modo piloto — ir para um lugar</button>",visibleDoors);
+    h+=homeDoorHtml("piloto",'<button class="home-btn piloto'+solo+'" data-action="go-piloto">'+
+       pilotHelmetIcon("sm")+(solo?"Modo piloto":"Modo piloto — ir para um lugar")+"</button>",visibleDoors);
   if(hiddenDoors.length){
     h+='<button type="button" class="home-hidden-strip" '+
        'data-action="home-hidden-toggle" aria-expanded="'+
