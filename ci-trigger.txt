@@ -1,1 +1,1 @@
-build 1.8.108 trigger 2026-12-17 - voz, aviso favoritos, mapa aberto
+1.8.153 2026-12-18T18:35:25Z
