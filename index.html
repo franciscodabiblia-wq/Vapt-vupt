@@ -356,6 +356,12 @@ html[data-theme="dark"] #splash .splash-tag{color:#C9BBA6}
   z-index:1600;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1.35;
   border-radius:13px;padding:10px 14px;pointer-events:none;
   width:max-content;max-width:min(92vw,420px);text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.adm-help-bar{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;
+ background:#7c2d12;color:#fff;padding:10px 12px;border-radius:0 0 14px 14px;
+ font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.adm-help-bar button{margin-left:auto;background:#fff;color:#7c2d12;border:0;
+ border-radius:999px;padding:8px 12px;font-weight:800;min-height:40px}
+
 .switch-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .switch-row:last-child{border-bottom:0}
 .switch{position:relative;width:56px;height:34px;flex:none}
@@ -3325,6 +3331,41 @@ main.cust-main .store-card.vv-store-row strong{font-size:16.5px;line-height:1.15
 .adm-cat-move button:disabled{opacity:.32;cursor:default}
 .adm-cat-preview{text-align:center}
 .adm-cat-row .linha-s{white-space:normal;line-height:1.3}
+/* 1.8.128: harmonizacao dos 5 perfis (cliente, loja, entregador,
+   piloto e Adm): mesma fonte, botoes, raios, cores e sombras.
+   So tamanhos de toque da navegacao de moto ficam maiores. */
+:root{--vv-radius:14px;--vv-radius-lg:18px;--vv-btn-h:52px;
+  --vv-btn-small-h:44px;--vv-shadow:0 4px 14px rgba(28,23,18,.10)}
+.btn{min-height:var(--vv-btn-h);border-radius:var(--vv-radius);
+  font-family:inherit;font-weight:850;letter-spacing:-.01em}
+.btn.big{min-height:56px;border-radius:16px}
+.btn.small-btn,main.cust-main .btn.small-btn,
+body.tela-seguinte .btn.small-btn{min-height:var(--vv-btn-small-h);
+  padding:9px 14px;font-size:14px;border-radius:12px}
+.card,.list-item,.store-card,.rua-item{border-radius:var(--vv-radius-lg)}
+.chip{font-family:inherit;font-weight:800}
+.seg button,.prep-quick button{font-family:inherit;border-radius:10px}
+input,select,textarea{font-family:inherit;border-radius:12px}
+.sheet{border-radius:22px 22px 0 0}
+.cust-nav button,.adm-grid button{font-family:inherit}
+.cmap-fab,.pilot-nav-btn{font-family:inherit}
+.home-foot{flex-wrap:nowrap;white-space:nowrap;padding:2px 0 0;
+  font-size:11.5px;gap:1px}
+.home-foot button,.home-foot span{padding:4px 2px}
+.home-foot button{min-height:26px}
+.home-foot .home-theme{font-size:15px;padding:4px 6px}
+.home-sheet{padding-top:10px;
+  padding-bottom:calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.home-btn{margin-bottom:7px}
+.home-hero{min-height:150px}
+.adm-help-bar{position:sticky;top:0;z-index:950;display:flex;gap:8px;
+  align-items:center;background:#1C1712;color:#fff;border:2px solid #FFCC00;
+  border-radius:14px;padding:9px 11px;margin:8px 12px;font-weight:800;
+  font-size:13.5px;box-shadow:var(--vv-shadow)}
+.adm-help-bar .grow{flex:1;min-width:0}
+.adm-help-bar button{flex:none;border:0;border-radius:10px;background:#FFCC00;
+  color:#3A2703;font:inherit;font-weight:900;padding:8px 11px;min-height:40px}
+.adm-access-card{border:2px solid var(--amber)}
 </style>
 </head>
 <body>
@@ -3437,7 +3478,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.127";
+var APP_VERSION="1.8.128";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4401,7 +4442,7 @@ window.addEventListener("appinstalled",function(){
 function toast(msg,ms,act){var r=$("#toast-root");
   r.innerHTML=act&&act.action
     ?'<button type="button" class="toast clickable" data-action="'+esc(act.action)+
-     '" data-id="'+esc(act.id||"")+'">'+esc(msg)+
+     '" data-id="'+esc(act.id||"")+'"'+(act.tab?' data-tab="'+esc(act.tab)+'"':"")+'>'+esc(msg)+
      '<span class="toast-cta">'+esc(act.cta||"Toque para abrir ›")+"</span></button>"
     :'<div class="toast">'+esc(msg)+"</div>";
   /* aviso nao cobre instrucao nem botao: na navegacao ele desce
@@ -5123,7 +5164,8 @@ function productsCentsOf(d){
    pune: o heartbeat anda mesmo sem GPS. */
 var LIVE_WINDOW_MS=6*60*1000;
 function courierLive(c){
-  if(!c||c.role!=="courier"||!c.available||!courierApproved(c))return false;
+  if(!c||c.role!=="courier"||c.active===false||!c.available||!courierApproved(c))return false;
+  if(typeof admBlockActive==="function"&&admBlockActive(c))return false;
   var seen=Math.max(c.heartbeatAt||0,c.locAt||0);
   return seen>0&&(now()-seen)<LIVE_WINDOW_MS;
 }
@@ -5145,6 +5187,199 @@ function courierApproval(c){
   return c.courierApproval||"aprovado";
 }
 function courierApproved(c){return courierApproval(c)==="aprovado"}
+
+/* ===== 1.8.128 bloqueio do Adm + ajuda temporaria =====
+   Bloqueio temporario/definitivo de loja, entregador e cliente,
+   com tempo e motivo. A pessoa entra, ve o motivo e contesta ao
+   Adm; nao opera (loja fechada, entregador fora das chamadas,
+   cliente sem pedir/postar) ate liberar ou vencer. Ajuda: Adm pede
+   permissao, dono aprova/recusa, acesso de 30 min com faixa fixa
+   na tela e registro das acoes no proprio cadastro. */
+function admBlockOf(doc){return (doc&&doc.admBlock)||null}
+function admBlockActive(doc){
+  var b=admBlockOf(doc);if(!b||!b.type)return false;
+  if(b.type==="definitivo")return true;
+  return !b.until||b.until>now();
+}
+function admBlockWhenText(b){
+  if(!b)return "";
+  return b.type==="definitivo"?"Bloqueio definitivo"
+    :"Bloqueado até "+fmtDate(b.until);
+}
+function admBlockContestPending(doc){
+  var b=admBlockOf(doc);
+  return !!(b&&b.contestStatus==="pendente");
+}
+function admBlockOwnerHtml(doc,kind){
+  var b=admBlockOf(doc);
+  if(!admBlockActive(doc)){
+    if(b&&b.contestStatus==="aprovada")
+      return '<div class="okbox mb">✅ Sua contestação foi aprovada e o bloqueio foi retirado.'+
+        (b.contestReply?"<br>"+esc(b.contestReply):"")+"</div>";
+    return "";
+  }
+  var h='<div class="err mb">🚫 <strong>'+esc(admBlockWhenText(b))+'.</strong>'+
+    (b.reason?"<br>Motivo: "+esc(b.reason):"")+
+    "<br>Enquanto estiver bloqueado, "+
+    (kind==="store"?"a loja fica fechada para pedidos novos."
+      :kind==="courier"?"você não fica disponível nem recebe chamadas."
+      :"você não consegue fazer pedidos novos nem postar no STATUS.")+
+    " Você continua vendo seus pedidos e pode contestar aqui.</div>";
+  if(b.contestStatus==="pendente")
+    h+='<div class="warnbox mb">🛡️ Contestação enviada ao Adm'+
+      (b.contestAt?" em "+fmtDate(b.contestAt):"")+
+      ". Ele aprova ou nega aqui nesta tela.</div>";
+  else{
+    if(b.contestStatus==="negada")
+      h+='<div class="warnbox mb">Sua contestação foi negada pelo Adm.'+
+        (b.contestReply?"<br>"+esc(b.contestReply):"")+
+        " Você pode contestar de novo com mais detalhes.</div>";
+    h+='<div class="card mb"><h3>🛡️ Contestar o bloqueio</h3>'+
+      '<label class="fl" for="block-contest-text">Explique para o Adm</label>'+
+      '<textarea id="block-contest-text" maxlength="400" '+
+      'placeholder="Conte o que aconteceu"></textarea>'+
+      '<button type="button" class="btn red big mt" data-action="block-contest-send" '+
+      'data-kind="'+kind+'" data-id="'+esc(doc.id)+'">Enviar contestação ao Adm</button></div>';
+  }
+  return h;
+}
+function admBlockAdminHtml(doc,kind){
+  var b=admBlockOf(doc),active=admBlockActive(doc);
+  var h='<div class="card mt"><h3>🚫 Bloqueio do Adm</h3>';
+  if(active)
+    h+='<div class="err"><strong>'+esc(admBlockWhenText(b))+'</strong>'+
+      (b.reason?"<br>Motivo: "+esc(b.reason):"")+
+      (b.at?'<br><span class="small">Desde '+fmtDate(b.at)+"</span>":"")+"</div>";
+  else h+='<p class="small">Sem bloqueio ativo.</p>';
+  if(b&&b.contestStatus==="pendente")
+    h+='<div class="warnbox mt">🛡️ <strong>Contestação aguardando você</strong>'+
+      (b.contestAt?" • "+fmtDate(b.contestAt):"")+
+      (b.contestText?"<br>“"+esc(b.contestText)+"”":"")+
+      '<label class="fl" for="block-contest-reply-'+esc(doc.id)+'">Resposta (opcional)</label>'+
+      '<textarea id="block-contest-reply-'+esc(doc.id)+'" maxlength="300" '+
+      'placeholder="Ex.: conferi e liberei"></textarea>'+
+      '<div class="btn-row mt">'+
+      '<button type="button" class="btn green small-btn" data-action="admin-block-contest-approve" data-kind="'+kind+'" data-id="'+esc(doc.id)+'">Aprovar e desbloquear</button>'+
+      '<button type="button" class="btn red small-btn" data-action="admin-block-contest-deny" data-kind="'+kind+'" data-id="'+esc(doc.id)+'">Negar contestação</button>'+
+      "</div></div>";
+  else if(b&&b.contestStatus)
+    h+='<p class="small mt">Última contestação: <strong>'+
+      esc(b.contestStatus)+"</strong>"+
+      (b.contestReply?" — "+esc(b.contestReply):"")+"</p>";
+  h+='<label class="fl" for="block-type-'+esc(doc.id)+'">Tipo de bloqueio</label>'+
+    '<select id="block-type-'+esc(doc.id)+'">'+
+    '<option value="temporario">Temporário</option>'+
+    '<option value="definitivo">Definitivo</option></select>'+
+    '<label class="fl" for="block-hours-'+esc(doc.id)+'">Tempo do temporário</label>'+
+    '<select id="block-hours-'+esc(doc.id)+'">'+
+    [[1,"1 hora"],[6,"6 horas"],[24,"1 dia"],[72,"3 dias"],[168,"7 dias"],[720,"30 dias"]]
+      .map(function(o){return '<option value="'+o[0]+'">'+o[1]+"</option>"}).join("")+
+    "</select>"+
+    '<label class="fl" for="block-reason-'+esc(doc.id)+'">Motivo (a pessoa vê)</label>'+
+    '<textarea id="block-reason-'+esc(doc.id)+'" maxlength="300" '+
+    'placeholder="Ex.: não entregou o pedido e não respondeu"></textarea>'+
+    '<div class="btn-row mt">'+
+    '<button type="button" class="btn red small-btn" data-action="admin-block-set" data-kind="'+kind+'" data-id="'+esc(doc.id)+'">'+
+    (active?"Atualizar bloqueio":"Bloquear")+"</button>"+
+    (active?'<button type="button" class="btn green small-btn" data-action="admin-block-clear" data-kind="'+kind+'" data-id="'+esc(doc.id)+'">Desbloquear</button>':"")+
+    "</div></div>";
+  return h;
+}
+function admHelpOf(doc){return (doc&&doc.admHelp)||null}
+function admHelpActive(doc){
+  var h=admHelpOf(doc);
+  return !!(h&&h.status==="autorizado"&&h.expiresAt>now());
+}
+function admHelpAdminHtml(doc){
+  var h=admHelpOf(doc);
+  var out='<div class="card mt"><h3>🛡️ Entrar para ajudar (com permissão)</h3>'+
+    '<p class="small">Só em caso sério ou específico. Você pede, a pessoa '+
+    'aprova na tela dela, e o acesso dura 30 minutos com aviso visível '+
+    'e registro de tudo que você fizer.</p>';
+  if(h&&h.status==="pedido")
+    out+='<div class="warnbox">⏳ Pedido enviado'+
+      (h.requestedAt?" em "+fmtDate(h.requestedAt):"")+
+      " — aguardando a pessoa aprovar.</div>";
+  else if(admHelpActive(doc))
+    out+='<div class="okbox">✅ Permissão ativa até '+fmtDate(h.expiresAt)+'.</div>'+
+      '<button type="button" class="btn red big mt" data-action="admin-help-enter" data-id="'+esc(doc.id)+'">Entrar no perfil para ajudar</button>';
+  else if(h&&h.status==="recusado")
+    out+='<div class="warnbox">A pessoa recusou o último pedido. Você pode pedir de novo se for sério.</div>';
+  if(!admHelpActive(doc))
+    out+='<label class="fl" for="help-reason-'+esc(doc.id)+'">Motivo do pedido (a pessoa vê)</label>'+
+      '<textarea id="help-reason-'+esc(doc.id)+'" maxlength="300" '+
+      'placeholder="Ex.: corrigir a chave Pix que está errada"></textarea>'+
+      '<button type="button" class="btn amber big mt" data-action="admin-help-request" data-id="'+esc(doc.id)+'">Pedir permissão para entrar</button>';
+  if(h&&Array.isArray(h.log)&&h.log.length)
+    out+='<h4 class="mt">Registro da ajuda</h4><div class="small">'+
+      h.log.slice(-20).map(function(x){
+        return esc(fmtDate(x.at))+" — "+esc(x.action)}).join("<br>")+"</div>";
+  return out+"</div>";
+}
+function admHelpOwnerHtml(doc){
+  var h=admHelpOf(doc);if(!h)return "";
+  if(h.status==="pedido")
+    return '<div class="warnbox mb">🛡️ <strong>O Adm pediu permissão para entrar no seu perfil para ajudar.</strong>'+
+      (h.reason?"<br>Motivo: "+esc(h.reason):"")+
+      "<br>Se aprovar, dura 30 minutos, fica um aviso fixo na tela e tudo que ele fizer fica registrado aqui."+
+      '<div class="btn-row mt">'+
+      '<button type="button" class="btn green small-btn" data-action="help-approve" data-id="'+esc(doc.id)+'">Aprovar por 30 min</button>'+
+      '<button type="button" class="btn ghost small-btn" data-action="help-refuse" data-id="'+esc(doc.id)+'">Recusar</button>'+
+      "</div></div>";
+  if(admHelpActive(doc))
+    return '<div class="warnbox mb">🛡️ <strong>Ajuda do Adm autorizada até '+
+      esc(fmtDate(h.expiresAt))+'.</strong> Quando ele entrar, um aviso fixo '+
+      'aparece na tela e as ações ficam registradas.</div>';
+  return "";
+}
+function admHelpSession(){return S._admHelpSession||null}
+function admHelpBannerHtml(){
+  var ses=admHelpSession();if(!ses)return "";
+  var left=Math.max(0,Math.ceil((ses.expiresAt-now())/60000));
+  return '<div class="adm-help-bar" role="status">🛡️ <strong>Adm ajudando '+
+    esc(ses.name)+'</strong> • faltam '+left+' min • tudo fica registrado'+
+    '<button type="button" data-action="admin-help-exit">Sair e voltar ao Adm</button></div>';
+}
+function admHelpLog(action){
+  var ses=admHelpSession();if(!ses)return;
+  if(["tab","close-sheet","toggle-theme","admin-help-exit"].indexOf(action)>=0)return;
+  ses.pendingLog=ses.pendingLog||[];
+  ses.pendingLog.push({at:now(),action:action});
+  clearTimeout(ses._logTimer);
+  ses._logTimer=setTimeout(async function(){
+    var items=(ses.pendingLog||[]).splice(0,50);
+    if(!items.length)return;
+    try{
+      var prof=profileById(ses.profileId);
+      var help=Object.assign({},(prof&&prof.admHelp)||{});
+      help.log=((help.log||[]).concat(items)).slice(-80);
+      await dbUpdate("profiles",ses.profileId,{admHelp:help});
+    }catch(e){}
+  },1500);
+}
+async function admHelpExit(reason){
+  var ses=admHelpSession();if(!ses)return;
+  S._admHelpSession=null;lsDel("vv_adm_help");
+  S.meId=ses.prevMeId||null;S.authedId=ses.prevAuthedId||null;
+  S.screen="admin";S.adminTab="cadastros";S.tab="inicio";
+  try{
+    var prof=profileById(ses.profileId);
+    var help=Object.assign({},(prof&&prof.admHelp)||{});
+    help.status="encerrado";help.endedAt=now();
+    help.log=((help.log||[]).concat(ses.pendingLog||[],
+      [{at:now(),action:reason||"saiu do perfil"}])).slice(-80);
+    await dbUpdate("profiles",ses.profileId,{admHelp:help});
+  }catch(e){}
+  render();scrollMainTop();
+}
+function checkAdmHelpExpiry(){
+  var ses=admHelpSession();
+  if(ses&&ses.expiresAt<=now()){
+    toast("⏰ A permissão de ajuda terminou. Voltando ao Adm.",6000);
+    admHelpExit("permissão venceu");
+  }
+}
+
 function pendingCouriers(){
   return realProfiles().filter(function(p){
     return p.role==="courier"&&!p.testStore&&courierApproval(p)==="aguardando"});
@@ -6134,7 +6369,7 @@ async function checkSharedProof(){
          paymentStatus:"aguardando_confirmacao"},
         proofOcrDocFields("pixProof",proof,
           {totalCents:order.totalCents,receiverName:order.storeName||"",
-           pixKey:(profileById(order.storeId)||{}).pixKey||""})));
+           pixKey:(profileById(order.storeId)||{}).pixKey||""},true)));
       clearStagedProof("co-checkout-proof");
       S.screen="cliente";S.custOrderId=order.id;S.custView="acompanhar";
       setRoute("cliente");render();scrollMainTop();
@@ -6149,7 +6384,7 @@ async function checkSharedProof(){
         proofOcrDocFields("proof",proof,
           {totalCents:deliveryTotalCents(enc),
            receiverName:enc.courierId?(profileById(enc.courierId)||{}).name||"":"",
-           pixKey:enc.courierId?(profileById(enc.courierId)||{}).pixKey||"":""})));
+           pixKey:enc.courierId?(profileById(enc.courierId)||{}).pixKey||"":""},true)));
       clearStagedProof("co-checkout-proof");
       S.screen="cliente";S.custDeliveryId=enc.id;S.custView="encomenda-acompanhar";
       setRoute("cliente");render();scrollMainTop();
@@ -6499,10 +6734,14 @@ function proofOcrBadgeHtml(id,proof){
 function savedProofOcrBadgeHtml(prefix,doc,ctx){
   var status=doc[prefix+"OcrStatus"];
   if(!status)return "";
-  var ocr=status==="lendo"?{status:"lendo"}
+  /* 1.8.128: "lendo" salvo e leitura que nao terminou (app fechou
+     ou enviou antes): nunca fica eterno nem trava a tela. */
+  var ocr=status==="lendo"?{status:"nao_lido",
+      reason:"A leitura automática não terminou neste aparelho. Confira o comprovante manualmente."}
     :status==="nao_lido"?{status:"nao_lido",reason:doc[prefix+"OcrReason"]||""}
     :{status:"lido",valueCents:doc[prefix+"OcrValueCents"]!=null?
-        doc[prefix+"OcrValueCents"]:null,
+        doc[prefix+"OcrValueCents"]
+        :(doc[prefix+"OcrAmountCents"]!=null?doc[prefix+"OcrAmountCents"]:null),
       valueConfidence:doc[prefix+"OcrValueConfidence"]||"",
       receiver:doc[prefix+"OcrReceiver"]||"",
       receiverConfidence:doc[prefix+"OcrReceiverConfidence"]||"",
@@ -6528,14 +6767,18 @@ function savedProofOcrBadgeHtml(prefix,doc,ctx){
   return '<div class="'+v.cls+'" style="margin-top:12px"><strong>'+
     esc(v.label)+"</strong><br><span class=\"small\">"+esc(v.detail)+"</span></div>";
 }
-function proofOcrDocFields(prefix,proof,ctx){
+function proofOcrDocFields(prefix,proof,ctx,restricted){
   var ocr=(proof&&proof.ocr)||{status:"lendo"};
   var v=proofVerdict(ocr,ctx);
   var f={};
   f[prefix+"OcrStatus"]=["reconhecido","divergente","incerto"]
-    .indexOf(v.key)>=0?"lido":v.key;
+    .indexOf(v.key)>=0?"lido":(v.key==="lendo"?"nao_lido":v.key);
+  if(v.key==="lendo"&&!ocr.reason)
+    ocr=Object.assign({},ocr,{reason:"A leitura automática não terminou neste aparelho. Confira o comprovante manualmente."});
   f[prefix+"OcrVerdict"]=v.key;
   f[prefix+"OcrValueCents"]=ocr.valueCents!=null?ocr.valueCents:null;
+  /* 1.8.128: nome permitido pelas regras atuais do cliente */
+  f[prefix+"OcrAmountCents"]=ocr.valueCents!=null?ocr.valueCents:null;
   f[prefix+"OcrValueConfidence"]=ocr.valueConfidence||"";
   f[prefix+"OcrReceiver"]=ocr.receiver||"";
   f[prefix+"OcrReceiverConfidence"]=ocr.receiverConfidence||"";
@@ -6544,7 +6787,14 @@ function proofOcrDocFields(prefix,proof,ctx){
   f[prefix+"OcrIsPix"]=!!ocr.isPix;
   f[prefix+"OcrReason"]=ocr.reason||"";
   /* o texto lido fica só no aparelho; no pedido vão valor/recebedor/
-     data e o veredito, sem expor o conteúdo do comprovante */
+     data e o veredito, sem expor o conteúdo do comprovante.
+     1.8.128: atualizacao do cliente so grava campos que as regras
+     atuais permitem (senao o comprovante inteiro era recusado). */
+  if(restricted){
+    delete f[prefix+"OcrVerdict"];
+    delete f[prefix+"OcrValueCents"];
+    delete f[prefix+"OcrValueConfidence"];
+  }
   return f;
 }
 async function ocrImageText(dataUrl,onProgress){
@@ -6646,7 +6896,7 @@ async function startProofOcr(id){
             receiverName:cu?cu.name:"",pixKey:cu?cu.pixKey||"":""}}
       }
       await dbUpdate(link.coll,link.id,
-        proofOcrDocFields(prefix,proof,docCtx));
+        proofOcrDocFields(prefix,proof,docCtx,true));
     }catch(e){}
   }
 }
@@ -6792,7 +7042,8 @@ function publicProfileData(p){
   return cleanDocData(Object.assign(
     pickFields(p,["role","name","ownerName","storeType","address","bairro",
       "whatsapp","lat","lng","locationUrl","openNow","active","createdAt"]),
-    {profileId:p.id,updatedAt:now()}));
+    {profileId:p.id,updatedAt:now(),
+     active:p.active!==false&&!(typeof admBlockActive==="function"&&admBlockActive(p))}));
 }
 function courierDirectoryData(p){
   if(!p||p.role!=="courier")return null;
@@ -6800,7 +7051,9 @@ function courierDirectoryData(p){
     pickFields(p,["role","name","whatsapp","pixKey","vehicle","plate",
       "available","heartbeatAt","locAt","lat","lng","homeBairro","active","createdAt",
       "courierApproval"]),
-    {profileId:p.id,updatedAt:now()}));
+    {profileId:p.id,updatedAt:now(),
+     active:p.active!==false&&!(typeof admBlockActive==="function"&&admBlockActive(p)),
+     available:!!p.available&&!(typeof admBlockActive==="function"&&admBlockActive(p))}));
 }
 /* 1.8.78: presenca minima do entregador (nome, disponivel,
    aprovacao, sinal de vida e posicao) para o colega que pediu
@@ -6812,7 +7065,9 @@ function courierPresenceData(p){
   return cleanDocData(Object.assign(
     pickFields(p,["role","name","available","heartbeatAt","locAt",
       "lat","lng","active","createdAt","courierApproval"]),
-    {profileId:p.id,updatedAt:now()}));
+    {profileId:p.id,updatedAt:now(),
+     active:p.active!==false&&!(typeof admBlockActive==="function"&&admBlockActive(p)),
+     available:!!p.available&&!(typeof admBlockActive==="function"&&admBlockActive(p))}));
 }
 function storePaymentData(p){
   if(!p||p.role!=="store")return null;
@@ -8186,6 +8441,9 @@ function onDataChanged(){
   checkCancelledDeliveries();
   checkAdminRecoveryAlerts();
   checkAdminApprovalAlerts();
+  if(typeof checkAdmHelpExpiry==="function")checkAdmHelpExpiry();
+  if(typeof check128Alerts==="function")check128Alerts();
+  if(typeof maybeOpenAdminTarget==="function")maybeOpenAdminTarget();
   if(isTyping()&&!S.callId){updateBadges();return}
   scheduleRender();
   refreshOpenSheet();
@@ -8447,7 +8705,13 @@ function applyRoute(){
     S.screen="pilot-share";S._shareToken=parts[1]||"";
     render();scrollMainTop();return;
   }
-  if(r==="cliente"){S.screen="cliente";if(!S.custView)S.custView="lojas"}
+  if(r==="cliente"){
+    S.screen="cliente";
+    if(parts[1]==="pedido"&&parts[2]){
+      S.custOrderId=parts[2];S.custView="acompanhar";
+      lsSet("vv_cust_order_target",parts[2]);
+    }else if(!S.custView)S.custView="lojas";
+  }
   else if(r==="loja"||r==="entregador"){
     /* 1.8.105: toque no aviso de reembolso/pagamento cai DIRETO
        na tela daquele pedido (antes caia na home da loja e a
@@ -8472,17 +8736,24 @@ function applyRoute(){
       S.adminTab="cadastros";
       S.adminHighlightRecoveryId=parts[2]||"";
       lsSet("vv_admin_recovery_target",S.adminHighlightRecoveryId||"1");
+    }else if(["avisos","suporte","cadastros","painel","mapa","entregas","cobranca","carteira","cardapios","categorias","indicacoes","embreve","taxas","configuracao"].indexOf(parts[1])>=0){
+      S.adminTab=parts[1];
+      S.adminTargetId=parts[2]||"";
+      lsSet("vv_admin_target",{tab:parts[1],id:parts[2]||""});
     }
     S.screen=(S.adminAuthed&&S.authRole==="admin")?"admin":"admin-login";
     /* primeira tela do Adm e o mapa (1.7.7) ao entrar de novo;
        voltando para onde estava, mantem a aba salva (1.8.17).
        So o aviso de recuperacao pousa direto no pedido. */
-    if(S.screen==="admin"&&parts[1]!=="recuperacao"){
+    if(S.screen==="admin"&&!parts[1]){
       var navSalvo=lsGet("vv_nav",null);
       S.adminTab=(navSalvo&&navSalvo.route==="admin"&&navSalvo.adminTab)
         ?navSalvo.adminTab:"mapa";
     }
-    if(S.screen==="admin")setTimeout(scrollToRecoveryTarget,350);
+    if(S.screen==="admin"){
+      setTimeout(scrollToRecoveryTarget,350);
+      setTimeout(maybeOpenAdminTarget,450);
+    }
   }
   /* caminho da compra (1.8.8): quem ja usou abre direto na home do
      cliente, sem apresentacao. Primeira vez (ou link de loja/
@@ -9319,9 +9590,43 @@ function scrollToRecoveryTarget(){
   var el=document.getElementById("recovery-"+id);
   if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
 }
+function maybeOpenAdminTarget(){
+  if(S.screen!=="admin"||!S.adminAuthed)return;
+  var t=lsGet("vv_admin_target",null);
+  var tab=(t&&t.tab)||S.adminTab,id=(t&&t.id)||S.adminTargetId||"";
+  if(!id)return;
+  if(S._adminTargetOpenedFor===tab+"/"+id)return;
+  if(tab==="cadastros"&&profileById(id)){
+    S._adminTargetOpenedFor=tab+"/"+id;lsDel("vv_admin_target");
+    S.adminTab="cadastros";render();openCadastroSheet(id);
+  }else if(tab==="avisos"){
+    var x=(S.customerStatus||[]).find(function(y){return y.id===id});
+    if(!x)return;
+    S._adminTargetOpenedFor=tab+"/"+id;lsDel("vv_admin_target");
+    S.adminTab="avisos";render();
+    if(x.kind==="video")adminCustomerStatusView(id);
+    else{
+      var el=document.getElementById("status-pendente-"+id);
+      if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+    }
+  }else if(tab==="suporte"){
+    S._adminTargetOpenedFor=tab+"/"+id;lsDel("vv_admin_target");
+    S.adminTab="suporte";render();
+    setTimeout(function(){
+      var el=document.getElementById("contestacao-"+id);
+      if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+    },250);
+  }
+}
 function adminLandAfterLogin(){
   if(location.hash==="#/admin/cadastros"){
     S.adminTab="cadastros";pushOnEnter();return;
+  }
+  var admTarget=lsGet("vv_admin_target",null);
+  if(admTarget&&admTarget.tab){
+    S.adminTab=admTarget.tab;S.adminTargetId=admTarget.id||"";
+    setTimeout(maybeOpenAdminTarget,600);
+    pushOnEnter();return;
   }
   var target=lsGet("vv_admin_recovery_target","");
   if(target){
@@ -10608,6 +10913,7 @@ function viewApp(){
   if(m.role==="courier"&&S.tab==="inicio"&&
      (!courierActive().length||S.courierNav))
     return '<main class="'+mapMainClass()+'">'+offlineBannerHtml("entregador",true)+
+      admHelpBannerHtml()+admBlockOwnerHtml(m,"courier")+admHelpOwnerHtml(m)+
       viewCourierHome()+"</main>";
   var h=(m.role==="store"?storeTopbar(m)
         :topbar(greetingWord()+" • Entregador",m.name))+
@@ -10616,6 +10922,9 @@ function viewApp(){
   if(offB)h+=offB;
   else if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml();
+  h+=admHelpBannerHtml();
+  h+=admBlockOwnerHtml(m,m.role);
+  h+=admHelpOwnerHtml(m);
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
   if(m.role==="store"&&S.tab!=="inicio")h+=storeRefundBannerHtml();
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
@@ -10814,7 +11123,8 @@ function pushIconUrl(){
   catch(e){return "https://franciscodabiblia-wq.github.io/Vapt-vupt/assets/icon-192.png"}
 }
 function pushRouteFor(role){
-  return role==="store"?"#/loja":role==="admin"?"#/admin/recuperacao":"#/entregador"}
+  return role==="store"?"#/loja":role==="admin"?"#/admin/recuperacao"
+    :role==="customer"?"#/cliente":"#/entregador"}
 var APP_UPDATE={bound:false,shown:false,checking:false,pendingVersion:"",dismissedVersion:"",watchBound:false};
 function appUpdateUnsafeNow(){
   /* 1.8.33: folha aberta tambem segura o aviso — ele nunca cobre
@@ -11007,7 +11317,10 @@ function pushIdentity(){
      mesmo com loja/entregador salvo no mesmo celular (e vice-versa) */
   if(isAdminNow()&&S.screen==="admin")return {id:"admin",role:"admin"};
   var m=me();
-  if(m&&S.authedId===S.meId&&S.screen!=="admin")return {id:m.id,role:m.role};
+  if(m&&S.authedId===S.meId&&S.screen!=="admin"&&S.screen!=="cliente")
+    return {id:m.id,role:m.role};
+  if(S.screen==="cliente"&&S.authUid)
+    return {id:S.authUid,role:"customer"};
   if(isAdminNow())return {id:"admin",role:"admin"};
   return null;
 }
@@ -11054,7 +11367,10 @@ function bindPushForeground(){
       if(/^vapt-recuperacao-/.test(tag)&&isAdminNow())return;
       var title=n.title||d.title||"Vapt-vupt";
       var body=n.body||d.body||"";
-      toast("🔔 "+title+(body?" — "+body:""),6500);
+      var url=d.url||n.click_action||"";
+      if(url)toast("🔔 "+title+(body?" — "+body:""),9000,
+        {action:"goto-route",id:url,cta:"Toque para resolver ›"});
+      else toast("🔔 "+title+(body?" — "+body:""),6500);
     });
   }catch(e){}
   try{
@@ -11166,10 +11482,15 @@ async function testPush(){
           :"Não consegui mostrar o aviso neste aparelho agora.",5500);
 }
 function pushCardHtml(){
-  var m=me();if(!m)return "";
+  var m=me();
+  if(!m||S.screen==="cliente")
+    m=S.authUid?{id:S.authUid,role:"customer"}:null;
+  if(!m)return "";
   var store=m.role==="store";
   var purpose=store
     ?"para ser avisado neste celular quando chegar pedido novo do cliente e quando um entregador aceitar a corrida — mesmo com o app fechado."
+    :m.role==="customer"
+    ?"para ser avisado neste celular do seu pedido e do reembolso — mesmo com o app fechado. Tocando no aviso, cai direto no pedido."
     :"para ser avisado neste celular quando tocar uma corrida nova para você — mesmo com o app fechado.";
   if(!pushSupported()){
     if(isIOSDevice()&&!isStandaloneApp())
@@ -11186,7 +11507,7 @@ function pushCardHtml(){
   if(perm==="denied")
     return '<div class="card"><h3>🔕 Avisos bloqueados neste aparelho</h3>'+
       '<p class="small">As notificações do Vapt-vupt estão bloqueadas neste navegador, então o celular não apita '+
-      (store?"quando chega pedido novo.":"quando toca corrida nova.")+
+      (store?"quando chega pedido novo.":m.role==="customer"?"do seu pedido e do reembolso.":"quando toca corrida nova.")+
       ' Para liberar: toque no cadeado ou no menu <strong>⋮</strong> do navegador → '+
       '<strong>Configurações do site → Notificações → Permitir</strong>'+
       (isIOSDevice()?' (no iPhone: <strong>Ajustes → Notificações → Vapt-vupt → Permitir</strong>)':"")+
@@ -11219,6 +11540,211 @@ function pushCardHtml(){
     '<div class="small">'+sub+"</div></div>"+
     '<button class="btn ghost small-btn" data-action="push-test">Testar aviso</button></div></div>';
 }
+
+/* ===== 1.8.128 avisos que caem direto onde resolve ===== */
+function pendingCustomerStatuses(){
+  return (S.customerStatus||[]).filter(function(x){
+    return x.moderationStatus==="pendente"&&(x.expiresAt||0)>now()&&!x.testStore});
+}
+function refundContests(){
+  return (S.orders||[]).filter(function(o){
+    return o.issueStatus==="aberto"&&isRefundContest(o)});
+}
+function blockContests(){
+  var out=[];
+  realProfiles().forEach(function(p){
+    if(admBlockContestPending(p))out.push({doc:p,kind:p.role})});
+  (S.appCustomers||[]).forEach(function(c){
+    if(admBlockContestPending(c))out.push({doc:c,kind:"customer"})});
+  return out;
+}
+function helpRequests(){
+  return realProfiles().filter(function(p){
+    var h=admHelpOf(p);return h&&h.status==="pedido"});
+}
+function gotoRoute(route){
+  if(location.hash===route)applyRoute();
+  else location.hash=route;
+}
+function alertDirect(title,body,tag,route){
+  toast(title+(body?" — "+body:""),9000,
+    {action:"goto-route",id:route,cta:"Toque para resolver ›"});
+  if(document.hidden)showLocalNotification(title,body,tag,route);
+}
+function check128Alerts(){
+  try{
+  var st=S._a128||(S._a128={seen:{},seeded:false,lastStatus:0,lastCustRefund:0});
+  var t=now();
+  /* Adm: STATUS de cliente pendente repete a cada 60s */
+  if(isAdminNow()){
+    var pend=pendingCustomerStatuses();
+    if(pend.length&&t-st.lastStatus>=60000){
+      st.lastStatus=t;
+      var x=pend[0];
+      beepBibi();if(navigator.vibrate)navigator.vibrate([200,100,200]);
+      alertDirect("📸 STATUS de cliente aguardando aprovação",
+        (x.customerName||"Cliente")+" • "+(x.kind==="video"?"vídeo":"foto")+
+        (pend.length>1?" • +"+(pend.length-1)+" pendente(s)":"")+
+        ". Toque para ver, aprovar ou recusar.",
+        "vapt-status-pendente-"+x.id,"#/admin/avisos/"+x.id);
+    }
+    /* contestacoes e pedidos de permissao: uma vez por acontecimento */
+    refundContests().forEach(function(o){
+      var k="rc:"+o.id+"@"+(o.issueAt||0);
+      if(st.seen[k])return;st.seen[k]=1;
+      if(!st.seeded)return;
+      alertDirect("🛡️ Cliente contestou o reembolso",
+        (o.customerName||"Cliente")+" • "+(o.storeName||"loja")+
+        ". Toque para conferir o comprovante e responder.",
+        "vapt-contestacao-"+o.id,"#/admin/suporte/"+o.id);
+    });
+    blockContests().forEach(function(x){
+      var k="bc:"+x.doc.id+"@"+(admBlockOf(x.doc).contestAt||0);
+      if(st.seen[k])return;st.seen[k]=1;
+      if(!st.seeded)return;
+      alertDirect("🛡️ Contestação de bloqueio",
+        (x.doc.name||"Conta")+" contestou o bloqueio. Toque para aprovar ou negar.",
+        "vapt-bloqueio-"+x.doc.id,
+        x.kind==="customer"?"#/admin/cadastros":"#/admin/cadastros/"+x.doc.id);
+    });
+    realProfiles().forEach(function(p){
+      var h=admHelpOf(p);if(!h)return;
+      if(h.status==="autorizado"&&h.expiresAt>t){
+        var k="ha:"+p.id+"@"+(h.decidedAt||0);
+        if(st.seen[k])return;st.seen[k]=1;
+        if(!st.seeded)return;
+        alertDirect("🛡️ Permissão de ajuda aprovada",
+          p.name+" autorizou por 30 min. Toque para entrar e ajudar.",
+          "vapt-ajuda-"+p.id,"#/admin/cadastros/"+p.id);
+      }
+    });
+  }
+  /* loja/entregador: pedido de permissao e bloqueio novos */
+  var m=me();
+  if(m&&S.authedId===S.meId&&S.screen==="app"&&!admHelpSession()){
+    var h2=admHelpOf(m);
+    if(h2&&h2.status==="pedido"){
+      var kh="hr:"+m.id+"@"+(h2.requestedAt||0);
+      if(!st.seen[kh]){st.seen[kh]=1;
+        if(st.seeded)alertDirect("🛡️ O Adm pediu permissão para ajudar",
+          (h2.reason||"Toque para aprovar ou recusar."),
+          "vapt-ajuda-pedido-"+m.id,
+          m.role==="store"?"#/loja":"#/entregador");}
+    }
+    var b2=admBlockOf(m);
+    if(admBlockActive(m)&&b2){
+      var kb="bl:"+m.id+"@"+(b2.at||0);
+      if(!st.seen[kb]){st.seen[kb]=1;
+        if(st.seeded)alertDirect("🚫 Conta bloqueada pelo Adm",
+          admBlockWhenText(b2)+(b2.reason?" • "+b2.reason:"")+
+          ". Toque para ver e contestar.",
+          "vapt-bloqueado-"+m.id,m.role==="store"?"#/loja":"#/entregador");}
+    }
+  }
+  /* cliente: reembolso pendente repete a cada 45s; enviado avisa
+     uma vez e os avisos param; status aprovado/recusado avisa */
+  if(S.screen==="cliente"||myOrderIds().length){
+    var myOrders=myOrderIds().map(orderById).filter(Boolean);
+    var pendRef=myOrders.filter(function(o){
+      return o.refundStatus==="pendente"||orderRefundDue(o)});
+    if(pendRef.length&&t-st.lastCustRefund>=45000){
+      st.lastCustRefund=t;
+      var o2=pendRef[0];
+      alertDirect("↩️ Reembolso a caminho",
+        "A loja vai devolver "+fmtBRL(refundDueCents(o2))+
+        " no seu Pix. Toque para acompanhar.",
+        "vapt-reembolso-cliente-"+o2.id,"#/cliente/pedido/"+o2.id);
+    }
+    myOrders.forEach(function(o){
+      if(o.refundStatus==="enviado"){
+        var k="rd:"+o.id+"@"+(o.refundSentAt||0);
+        if(st.seen[k])return;st.seen[k]=1;
+        if(!st.seeded)return;
+        alertDirect("↩️ Reembolso enviado",
+          fmtBRL(refundDueCents(o))+" devolvidos no seu Pix. "+
+          "Toque para ver o comprovante.",
+          "vapt-reembolso-ok-"+o.id,"#/cliente/pedido/"+o.id);
+      }
+      if(isRefundContest(o)&&o.issueStatus==="resolvido"){
+        var k2="rr:"+o.id+"@"+(o.issueResolvedAt||0);
+        if(st.seen[k2])return;st.seen[k2]=1;
+        if(!st.seeded)return;
+        alertDirect("🛡️ Resposta do suporte do Adm",
+          "Sobre sua contestação do reembolso. Toque para ler.",
+          "vapt-contestacao-resposta-"+o.id,"#/cliente/pedido/"+o.id);
+      }
+    });
+    (S.customerStatus||[]).forEach(function(x){
+      if(x.customerUid!==S.authUid)return;
+      if(x.moderationStatus==="aprovada"||x.moderationStatus==="recusada"){
+        var k3="cs:"+x.id+"@"+x.moderationStatus;
+        if(st.seen[k3])return;st.seen[k3]=1;
+        if(!st.seeded)return;
+        alertDirect(x.moderationStatus==="aprovada"
+            ?"📸 Seu STATUS está no ar!":"📸 Seu STATUS não foi aprovado",
+          x.moderationStatus==="aprovada"
+            ?"Toque para ver no STATUS.":"Ele não aparece para ninguém.",
+          "vapt-status-"+x.id,"#/cliente");
+      }
+    });
+    var acB=(typeof myAppCustomer==="function")?myAppCustomer():null;
+    if(acB&&admBlockActive(acB)){
+      var bb=admBlockOf(acB),k4="blc:"+acB.id+"@"+(bb.at||0);
+      if(!st.seen[k4]){st.seen[k4]=1;
+        if(st.seeded)alertDirect("🚫 Conta bloqueada pelo Adm",
+          admBlockWhenText(bb)+(bb.reason?" • "+bb.reason:"")+
+          ". Toque para ver e contestar.",
+          "vapt-bloqueado-cliente","#/cliente");}
+    }
+  }
+  /* suporte: resposta do Adm cai direto na conversa */
+  if(m&&S.authedId===S.meId){
+    (S.support||[]).filter(function(x){return x.profileId===m.id})
+    .forEach(function(x){
+      var reps=(typeof supportReplies==="function")?supportReplies(x):[];
+      if(!reps.length)return;
+      var last=reps[reps.length-1];
+      var k="sup:"+x.id+"@"+(last.at||reps.length);
+      if(st.seen[k])return;st.seen[k]=1;
+      if(!st.seeded)return;
+      toast("💬 O Adm respondeu seu suporte: "+String(last.text||"").slice(0,120),
+        9000,{action:"tab",id:"",tab:"suporte",
+          cta:"Toque para abrir o suporte ›"});
+      if(document.hidden)
+        showLocalNotification("💬 Resposta do suporte",
+          String(last.text||"").slice(0,140),"vapt-suporte-"+x.id,
+          m.role==="store"?"#/loja":"#/entregador");
+    });
+    /* loja: problema do cliente; cliente: resolucao da loja */
+    if(m.role==="store"){
+      myStoreOrders().forEach(function(o){
+        if(o.issueStatus!=="aberto"||isRefundContest(o))return;
+        var k="iss:"+o.id+"@"+(o.issueAt||0);
+        if(st.seen[k])return;st.seen[k]=1;
+        if(!st.seeded)return;
+        alertDirect("⚠️ Cliente relatou um problema",
+          (o.customerName||"Cliente")+" • "+issueTypeLabel(issueTypeOf(o))+
+          ". Toque para responder.",
+          "vapt-problema-"+o.id,"#/loja/pedido/"+o.id);
+      });
+    }
+  }
+  if(S.screen==="cliente"||myOrderIds().length){
+    myOrderIds().map(orderById).filter(Boolean).forEach(function(o){
+      if(o.issueStatus==="resolvido"&&!isRefundContest(o)){
+        var k="isr:"+o.id+"@"+(o.issueResolvedAt||0);
+        if(st.seen[k])return;st.seen[k]=1;
+        if(!st.seeded)return;
+        alertDirect("⚠️ A loja respondeu seu problema",
+          issueReplyLabel(o.issueReplyType)+". Toque para ver.",
+          "vapt-problema-resposta-"+o.id,"#/cliente/pedido/"+o.id);
+      }
+    });
+  }
+  st.seeded=true;
+  }catch(e){}
+}
+
 function checkAdminRecoveryAlerts(){
   if(!isAdminNow())return;
   var pend=pendingRecoveryRequests();
@@ -11239,7 +11765,8 @@ function checkAdminRecoveryAlerts(){
     var titulo="🔑 "+recoveryRoleLabel(r.role)+" precisa de código";
     var corpo=(quem?quem.name:recoveryRoleLabel(r.role))+
       " pediu ajuda para criar a senha. Toque para gerar o código.";
-    toast(titulo+" — "+corpo,8000);
+    toast(titulo+" — "+corpo,9000,{action:"goto-route",
+      id:"#/admin/recuperacao/"+r.id,cta:"Toque para gerar o código ›"});
     if(document.hidden)
       showLocalNotification(titulo,corpo,"vapt-recuperacao-"+r.id,
         "#/admin/recuperacao/"+r.id);
@@ -11257,12 +11784,13 @@ function checkAdminApprovalAlerts(){
     PUSH.storeSeen[p.id]=1;
     toast("🏪 Loja nova cadastrada (fechada): "+p.name+
       (p.storeSoonMatch?". Nome igual ao de loja em breve ("+
-        p.storeSoonMatch+") — confira se é a mesma.":"")+
-      " Abra Adm → Cadastros para conferir e liberar.",10000);
+        p.storeSoonMatch+") — confira se é a mesma.":""),10000,
+      {action:"goto-route",id:"#/admin/cadastros/"+p.id,
+       cta:"Toque para conferir e liberar ›"});
     if(document.hidden)
       showLocalNotification("🏪 Loja nova aguardando conferência",
         p.name+" se cadastrou e está fechada. Toque para conferir.",
-        "vapt-loja-nova-"+p.id,"#/admin/cadastros");
+        "vapt-loja-nova-"+p.id,"#/admin/cadastros/"+p.id);
   });
   /* foto nova de entregador: Adm fica sabendo (moderacao) */
   var comFoto=couriers().filter(function(c){return courierPhoto(c)});
@@ -11272,8 +11800,13 @@ function checkAdminApprovalAlerts(){
   }else comFoto.forEach(function(c){
     if(PUSH.photoSeen[c.id]===c.photoData)return;
     PUSH.photoSeen[c.id]=c.photoData;
-    toast("📸 "+c.name+" trocou a foto do piloto. Se não estiver boa, "+
-      "remova em Adm → Cadastros.",8000);
+    toast("📸 "+c.name+" trocou a foto do piloto.",9000,
+      {action:"goto-route",id:"#/admin/cadastros/"+c.id,
+       cta:"Toque para ver e remover se precisar ›"});
+    if(document.hidden)
+      showLocalNotification("📸 Foto do piloto trocada",
+        c.name+" trocou a foto. Toque para conferir.",
+        "vapt-foto-"+c.id,"#/admin/cadastros/"+c.id);
   });
   var pend=pendingCouriers();
   if(!PUSH.approvalSeen){
@@ -11284,12 +11817,13 @@ function checkAdminApprovalAlerts(){
   pend.forEach(function(p){
     if(PUSH.approvalSeen[p.id])return;
     PUSH.approvalSeen[p.id]=1;
-    toast("🛵 Novo entregador aguardando aprovação: "+p.name+
-      ". Abra Adm → Cadastros para aprovar ou recusar.",9000);
+    toast("🛵 Novo entregador aguardando aprovação: "+p.name,9000,
+      {action:"goto-route",id:"#/admin/cadastros/"+p.id,
+       cta:"Toque para aprovar ou recusar ›"});
     if(document.hidden)
       showLocalNotification("🛵 Entregador aguardando aprovação",
         p.name+" se cadastrou como entregador. Toque para aprovar ou recusar.",
-        "vapt-aprovacao-"+p.id,"#/admin/cadastros");
+        "vapt-aprovacao-"+p.id,"#/admin/cadastros/"+p.id);
   });
 }
 function checkCancelledDeliveries(){
@@ -11313,7 +11847,8 @@ function checkCancelledDeliveries(){
       toast("❌ Pedido #"+(d.orderNumber||prev.orderNumber||"—")+
         " cancelado"+(prev.status==="coletada"
           ?". Devolva "+(prev.enc?"para quem enviou":"na loja")+"."
-          :". Não precisa ir coletar."),9000);
+          :". Não precisa ir coletar."),9000,
+        {action:"goto-route",id:"#/entregador",cta:"Toque para ver ›"});
       if(document.hidden)
         showLocalNotification("❌ Pedido cancelado",
           "Pedido #"+(d.orderNumber||"—")+" foi cancelado"+
@@ -11908,6 +12443,78 @@ function osrmRoutesSorted(routes){
 function bestOsrmRoute(routes){
   return osrmRoutesSorted(routes)[0]||null;
 }
+/* 1.8.128: o OSRM publico muitas vezes devolve UM trajeto so,
+   mesmo com alternatives=3 (print do dono: grade de ruas e
+   "so achei um trajeto"). Para o botao Trajeto ter o que
+   alternar, geramos alternativas de verdade forcando a rota
+   por pontos laterais (corredores diferentes), sem servico
+   pago. So entra alternativa razoavel (ate 60% mais longa
+   que a melhor) e diferente das outras. */
+function osrmRouteSignature(r){
+  var g=r&&r.geometry&&r.geometry.coordinates;
+  if(g&&g.length>4){
+    var pts=[0.25,0.5,0.75].map(function(f){
+      var c=g[Math.floor(g.length*f)]||g[g.length-1];
+      return c[1].toFixed(3)+","+c[0].toFixed(3)}).join("|");
+    return pts+"|"+Math.round((r.distance||0)/100);
+  }
+  return "d"+Math.round((r&&r.distance||0)/100);
+}
+function osrmDedupeRoutes(routes){
+  var seen={},out=[],best=null;
+  osrmRoutesSorted(routes).forEach(function(r){
+    if(!best)best=r;
+    /* alternativa absurda nao entra nem vinda do OSRM */
+    if(best&&r!==best&&(r.distance||0)>(best.distance||0)*1.6+800)return;
+    var sig=osrmRouteSignature(r);
+    if(seen[sig])return;seen[sig]=1;out.push(r);
+  });
+  return out;
+}
+function osrmViaPoints(a,b){
+  var dKm=haversineKm(a,b)||0;
+  if(dKm<0.8)return [];
+  var off=Math.min(1.6,Math.max(0.35,dKm*0.22)); /* km lateral */
+  var latRad=((a.lat+b.lat)/2)*Math.PI/180;
+  var dLat=(b.lat-a.lat),dLng=(b.lng-a.lng);
+  var len=Math.sqrt(dLat*dLat+Math.pow(dLng*Math.cos(latRad),2))||1;
+  var pLat=(-dLng*Math.cos(latRad))/len,pLng=(dLat/Math.max(.2,Math.cos(latRad)))/len;
+  var kmLat=off/111,kmLng=off/(111*Math.max(.2,Math.cos(latRad)));
+  var out=[];
+  [0.5,-0.5,0.3,-0.3].forEach(function(f,idx){
+    var t=idx<2?0.5:(idx===2?0.35:0.65);
+    var sign=f>0?1:-1,scale=Math.abs(f)*2;
+    out.push({lat:a.lat+dLat*t+sign*pLat*kmLat*scale,
+              lng:a.lng+dLng*t+sign*pLng*kmLng*scale});
+  });
+  return out;
+}
+async function osrmFetchRoutes(wayPts,extra,timeoutMs){
+  var coords=wayPts.map(function(x){return x.lng+","+x.lat}).join(";");
+  var r=await fetchWithTimeout(
+    "https://router.project-osrm.org/route/v1/driving/"+coords+
+    "?overview=full&geometries=geojson&steps=true"+(extra||""),
+    {},timeoutMs||4500);
+  if(!r.ok)throw new Error("osrm");
+  var j=await r.json();
+  return j.routes||[];
+}
+async function osrmAlternatives(a,b,baseRoutes){
+  var routes=osrmDedupeRoutes(baseRoutes||[]);
+  if(routes.length>=3)return routes.slice(0,3);
+  var vias=osrmViaPoints(a,b);
+  for(var i=0;i<vias.length&&routes.length<3;i++){
+    try{
+      var extra=await osrmFetchRoutes([a,vias[i],b],"",3500);
+      var cand=osrmDedupeRoutes(extra)[0];
+      if(!cand)continue;
+      var best=routes[0];
+      if(best&&cand.distance>best.distance*1.6+800)continue;
+      routes=osrmDedupeRoutes(routes.concat([cand]));
+    }catch(e){/* corredor falhou: tenta o outro lado */}
+  }
+  return routes.slice(0,3);
+}
 async function roadKm(a,b){
   try{
     var u="https://router.project-osrm.org/route/v1/driving/"+
@@ -12379,6 +12986,9 @@ function storeStateInfo(store){
   if(S.mode==="cloud"&&S.scopeInitialReady===false)
     return {key:"conferindo",label:"Conferindo…",switchOn:ligada,ready:pronta,
       strip:"⏳ Conferindo o estado da loja…" };
+  if(typeof admBlockActive==="function"&&admBlockActive(store))
+    return {key:"bloqueada",label:"Bloqueada",switchOn:ligada,ready:pronta,
+      strip:"🚫 Loja bloqueada pelo Adm — fechada para pedidos novos"};
   if(ligada&&pronta.ok)
     return {key:"aberta",label:"Aberta",switchOn:true,ready:pronta,
       strip:"🟢 Loja aberta — recebendo pedidos agora"};
@@ -12392,7 +13002,9 @@ function storeStateInfo(store){
 /* 1.8.83: aberta para o cliente so com interruptor ligado E pronta.
    Loja sem cardapio/Pix nao aparece aberta. */
 function storeOpen(store){
-  return storeSwitchOn(store)&&storeReady(store).ok;
+  return !!store&&store.active!==false&&
+    storeSwitchOn(store)&&storeReady(store).ok&&
+    !(typeof admBlockActive==="function"&&admBlockActive(store));
 }
 function pendingStores(){
   return stores().filter(function(st){return st.storeReview==="nova"&&!st.testStore});
@@ -12987,8 +13599,9 @@ function checkNewCustomerOrders(){
     if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
     var payFirst=orderAwaitingPayment(fresh[0]);
     toast((payFirst?"💰 Pagamento para confirmar! ":"🧾 Novo pedido do app! ")+
-      fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
-      (payFirst?" — confira o Pix e confirme em “Pedidos”.":" — abra “Pedidos” na tela da loja."),6500);
+      fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents),9000,
+      {action:"store-refund-open",id:fresh[0].id,
+       cta:payFirst?"Toque para conferir e confirmar ›":"Toque para ver e aceitar ›"});
     if(document.hidden){
       showLocalNotification(payFirst?"💰 Pagamento para confirmar!":"🧾 Novo pedido do app!",
         fresh[0].customerName+" • "+fmtBRL(fresh[0].totalCents)+
@@ -13008,6 +13621,7 @@ function checkNewCustomerOrders(){
    1 minuto). Para na hora ao confirmar, ao marcar "Pagamento não
    caiu" ou se o pedido for cancelado. */
 var PAY_ALERT_MS=15000;
+var REFUND_ALERT_MS=20000; /* 1.8.128 loja: 20s */
 var payAlert={timer:null,ids:""};
 function awaitingPaymentOrders(){
   return myStoreOrders().filter(function(o){
@@ -13058,7 +13672,7 @@ function fireRefundAlert(list){
   toast("↩️ Reembolso pendente! Devolva "+fmtBRL(refundDueCents(o))+
     " no Pix de "+o.customerName+
     (list.length>1?" (+ "+(list.length-1)+" reembolso(s))":"")+
-    ". O aviso repete a cada 15 s.",9000,
+    ". O aviso repete a cada 20 s.",9000,
     {action:"store-refund-open",id:o.id,cta:"Toque para devolver o Pix ›"});
   if(document.hidden)
     showLocalNotification("↩️ Reembolso pendente!",
@@ -13079,7 +13693,8 @@ function syncPaymentAlerts(alreadyAlerted){
   if(ids!==payAlert.ids){
     payAlert.ids=ids;
     if(!alreadyAlerted){
-      if(list.length)firePaymentAlert(list);else fireRefundAlert(refunds);
+      if(list.length){payAlert.lastPay=now();firePaymentAlert(list)}
+      else{payAlert.lastRefund=now();fireRefundAlert(refunds)}
     }
   }
   if(!payAlert.timer){
@@ -13090,14 +13705,14 @@ function syncPaymentAlerts(alreadyAlerted){
       var cur=awaitingPaymentOrders(),curRef=awaitingRefundOrders();
       if(!cur.length&&!curRef.length){stopPaymentAlerts();return}
       payAlert.ids=storeAlertIds(cur,curRef);
-      /* pagamento e reembolso pendentes ao mesmo tempo: alterna o
-         aviso a cada 15 s para nenhum dos dois ficar mascarado */
-      payAlert.flip=!payAlert.flip;
-      if(cur.length&&curRef.length){
-        if(payAlert.flip)firePaymentAlert(cur);else fireRefundAlert(curRef);
-      }else if(cur.length)firePaymentAlert(cur);
-      else fireRefundAlert(curRef);
-    },PAY_ALERT_MS);
+      /* pagamento 15s, reembolso 20s: nenhum mascara o outro */
+      var tNow=now();
+      if(cur.length&&tNow-(payAlert.lastPay||0)>=PAY_ALERT_MS){
+        payAlert.lastPay=tNow;firePaymentAlert(cur);
+      }else if(curRef.length&&tNow-(payAlert.lastRefund||0)>=REFUND_ALERT_MS){
+        payAlert.lastRefund=tNow;fireRefundAlert(curRef);
+      }
+    },5000);
   }
 }
 /* folha direta do pedido da loja (reembolso/pagamento): o mesmo
@@ -13130,8 +13745,24 @@ function orderItemsText(o){
     return i.qty+"x "+i.name+(i.note?" (obs.: "+i.note+")":"");
   }).join("\n");
 }
+function orderFullRefund(o){
+  return !!o&&(o.refundStatus==="pendente"||o.refundStatus==="enviado")&&
+    o.refundReason!=="item_errado";
+}
+function orderRefundDue(o){
+  /* cancelado/recusado com Pix declarado ou confirmado e ainda sem
+     refundStatus (cliente nao pode gravar esse campo): a loja deve */
+  return !!o&&!o.refundStatus&&
+    (o.status==="cancelado"||o.status==="recusado")&&orderPixPaid(o);
+}
 function orderStatusInfo(o){
   var d=o.deliveryId?deliveryById(o.deliveryId):null;
+  /* 1.8.128: reembolso integral manda no estado: nada de
+     "preparando", atraso ou cancelar de novo. */
+  if(orderFullRefund(o)||orderRefundDue(o))
+    return {key:"cancelado",
+      label:o.refundStatus==="enviado"?"Pedido cancelado — reembolso enviado"
+        :"Pedido cancelado — reembolso a caminho",step:-1};
   if(o.status==="recusado")return {key:"recusado",
     label:o.refundStatus==="enviado"?"A loja não pôde aceitar — reembolso enviado"
       :o.refundStatus==="pendente"?"A loja não pôde aceitar — reembolso a caminho"
@@ -13230,7 +13861,8 @@ function storeExtratoRow(done,from){
     net:sales+feeStore+feeDoor+pixAdj-cour-plat};
 }
 function refundDueCents(o){return (o&&o.refundCents)||(o?o.totalCents:0)||0}
-function orderRefundPending(o){return !!o&&o.refundStatus==="pendente"}
+function orderRefundPending(o){
+  return !!o&&(o.refundStatus==="pendente"||orderRefundDue(o));}
 function awaitingRefundOrders(){
   return myStoreOrders().filter(orderRefundPending);
 }
@@ -13257,16 +13889,19 @@ function orderLateInfo(o){
   var d=o.deliveryId?deliveryById(o.deliveryId):null;
   var done=d&&(d.status==="entregue"||d.status==="devolucao"||d.status==="devolvida");
   var lateMs=now()-eta.etaAt;
-  return {eta:eta,lateMin:Math.floor(lateMs/60000),isLate:lateMs>0&&!done,
+  var refunded=orderFullRefund(o)||orderRefundDue(o);
+  return {eta:eta,lateMin:Math.floor(lateMs/60000),
+    isLate:lateMs>0&&!done&&!refunded,
     saiu:!!(d&&d.status==="coletada"),
-    canCancel:lateMs>30*60000&&!done&&!(d&&d.status==="coletada")&&
-      o.status==="aceito"};
+    canCancel:lateMs>30*60000&&!done&&!refunded&&
+      !(d&&d.status==="coletada")&&o.status==="aceito"};
 }
 function elapsedText(from){
   var min=Math.max(0,Math.floor((now()-from)/60000));
   return min<60?min+" min":Math.floor(min/60)+"h"+String(min%60).padStart(2,"0");
 }
 function etaCustomerHtml(o){
+  if(orderFullRefund(o)||orderRefundDue(o))return "";
   var info=orderStatusInfo(o);
   if(info.step<1||info.step>2)return "";
   var eta=orderEta(o),late=orderLateInfo(o);
@@ -13309,14 +13944,46 @@ function refundProofHtml(o){
       :'<a class="btn dark mt" download="'+esc(o.refundProofName||"reembolso.pdf")+
        '" href="'+esc(o.refundProofData)+'">Baixar comprovante da devolução (PDF)</a>');
 }
+function refundContestHtml(o){
+  var contest=isRefundContest(o);
+  if(contest&&o.issueStatus==="aberto")
+    return '<div class="warnbox mt">🛡️ <strong>Contestação enviada ao suporte do Adm.</strong> '+
+      'Ele confere o comprovante da loja e responde aqui neste pedido.</div>'+
+      issueInfoHtml(o);
+  if(contest&&o.issueStatus==="resolvido")
+    return '<div class="okbox mt">🛡️ <strong>Resposta do suporte do Adm</strong>'+
+      (o.issueReplyText?"<br>"+esc(o.issueReplyText):"")+
+      (o.issueResolvedAt?'<br><span class="small">Respondido em '+
+        fmtDate(o.issueResolvedAt)+"</span>":"")+"</div>";
+  if(o.issueStatus==="aberto")return "";
+  if(S.refundContestOpenId!==o.id)
+    return '<button type="button" class="btn amber big mt" data-action="refund-contest-open" data-id="'+o.id+
+      '">Não recebi / contestar o reembolso</button>'+
+      '<p class="hint">Se o dinheiro não caiu ou o valor veio errado, conteste aqui: '+
+      'vai para o suporte do Adm, que confere o comprovante da loja e responde neste pedido.</p>';
+  return '<div class="card mt"><h3>🛡️ Contestar o reembolso</h3>'+
+    '<label class="fl" for="refund-contest-text-'+o.id+'">O que aconteceu?</label>'+
+    '<textarea id="refund-contest-text-'+o.id+'" maxlength="280" '+
+    'placeholder="Ex.: o Pix não caiu na minha conta"></textarea>'+
+    proofPickerHtml("refund-contest-photo-"+o.id,"Foto do extrato (opcional)","foto")+
+    '<button type="button" class="btn red big mt" data-action="refund-contest-send" data-id="'+o.id+
+    '">Enviar contestação ao Adm</button>'+
+    '<button type="button" class="btn ghost big mt" data-action="refund-contest-open" data-id="'+o.id+
+    '">Agora não</button></div>';
+}
 function refundCustomerHtml(o){
+  if(orderRefundDue(o))
+    return '<div class="card"><h2>↩️ Reembolso a caminho</h2>'+
+      '<div class="warnbox">A loja vai devolver <strong>'+fmtBRL(o.totalCents)+
+      '</strong> no seu Pix. Quando ela enviar, o comprovante aparece aqui. '+
+      REFUND_RULE+"</div></div>";
   if(!o.refundStatus)return "";
   if(o.refundStatus==="enviado")
     return '<div class="card"><h2>↩️ Reembolso enviado</h2>'+
       '<div class="okbox">✅ A loja devolveu <strong>'+fmtBRL(refundDueCents(o))+
       '</strong> no seu Pix'+(o.refundSentAt?" em "+fmtDate(o.refundSentAt):"")+
       ' ('+esc(refundReasonLabel(o))+'). Confira na sua conta.</div>'+
-      refundProofHtml(o)+"</div>";
+      refundProofHtml(o)+refundContestHtml(o)+"</div>";
   return '<div class="card"><h2>↩️ Reembolso a caminho</h2>'+
     '<div class="warnbox">A loja vai devolver <strong>'+fmtBRL(refundDueCents(o))+
     '</strong> no seu Pix ('+esc(refundReasonLabel(o))+'). '+
@@ -13324,6 +13991,15 @@ function refundCustomerHtml(o){
 }
 function refundStoreHtml(o){
   if(!o.refundStatus){
+    if(orderRefundDue(o))
+      return '<div class="err mt">↩️ <strong>Reembolso pendente:</strong> devolva '+
+        fmtBRL(o.totalCents)+' no Pix de '+esc(o.customerName)+
+        '. Faça o Pix de volta, anexe o comprovante aqui e toque em registrar — '+
+        'o cliente vê "Reembolso enviado" com o comprovante. '+
+        '<strong>O aviso repete a cada 20 segundos</strong> enquanto estiver pendente.</div>'+
+        proofPickerHtml("refund-proof-"+o.id,"Enviar comprovante da devolução")+
+        '<button class="btn green big mt" data-action="refund-send" data-id="'+o.id+
+        '">✅ Registrar devolução de '+fmtBRL(o.totalCents)+'</button>';
     if(o.paymentMethod!=="entrega"&&(o.status==="recusado"||o.status==="cancelado"))
       return '<div class="warnbox mt">Se o Pix de <strong>'+fmtBRL(o.totalCents)+
         '</strong> aparecer na sua conta depois, registre aqui para devolver ao cliente.'+
@@ -13341,12 +14017,27 @@ function refundStoreHtml(o){
     ' ('+esc(refundReasonLabel(o))+'). '+REFUND_RULE+
     ' Faça o Pix de volta, anexe o comprovante aqui e toque em registrar — '+
     'o cliente vê "Reembolso enviado" com o comprovante. '+
-    '<strong>O aviso sonoro repete a cada 15 segundos</strong> enquanto o reembolso estiver pendente.</div>'+
+    '<strong>O aviso repete a cada 20 segundos</strong> enquanto o reembolso estiver pendente.</div>'+
     proofPickerHtml("refund-proof-"+o.id,"Enviar comprovante da devolução")+
     '<button class="btn green big mt" data-action="refund-send" data-id="'+o.id+
     '">✅ Registrar devolução de '+fmtBRL(refundDueCents(o))+'</button>';
 }
+function isRefundContest(o){
+  return !!o&&String(o.issueText||"").indexOf("[Contestação do reembolso]")===0;
+}
+function issueTypeOf(o){
+  if(isRefundContest(o))return "contestacao_reembolso";
+  var m=String((o&&o.issueText)||"").match(/^\[(Item faltando|Item errado|Embalagem violada|Qualidade do item)\]/);
+  if(m)return {"Item faltando":"faltando","Item errado":"errado",
+    "Embalagem violada":"embalagem","Qualidade do item":"qualidade"}[m[1]];
+  return (o&&o.issueType)||"";
+}
+function issueTextClean(o){
+  return String((o&&o.issueText)||"")
+    .replace(/^\[(Contestação do reembolso|Item faltando|Item errado|Embalagem violada|Qualidade do item)\]\s*/,"");
+}
 function issueTypeLabel(t){
+  if(t==="contestacao_reembolso")return "Contestação do reembolso";
   return t==="faltando"?"Item faltando":t==="errado"?"Item errado"
     :t==="embalagem"?"Embalagem violada":t==="qualidade"?"Qualidade do item"
     :"Problema no pedido";
@@ -13359,9 +14050,9 @@ function issueReplyLabel(t){
 function issueInfoHtml(o){
   if(!o.issueStatus)return "";
   var h='<div class="kv"><span class="k">Problema relatado</span><span class="v">'+
-    esc(issueTypeLabel(o.issueType))+(o.issueAt?" • "+fmtDate(o.issueAt):"")+"</span></div>"+
-    (o.issueText?'<div class="kv"><span class="k">Descrição</span><span class="v">'+
-      esc(o.issueText)+"</span></div>":"");
+    esc(issueTypeLabel(issueTypeOf(o)))+(o.issueAt?" • "+fmtDate(o.issueAt):"")+"</span></div>"+
+    (issueTextClean(o)?'<div class="kv"><span class="k">Descrição</span><span class="v">'+
+      esc(issueTextClean(o))+"</span></div>":"");
   if(o.issuePhotoData&&isSafeProofData(o.issuePhotoData)&&
      o.issuePhotoData.indexOf("data:image/")===0)
     h+='<img class="proof-img mt" src="'+esc(o.issuePhotoData)+
@@ -13374,6 +14065,7 @@ function issueInfoHtml(o){
   return h;
 }
 function issueCustomerHtml(o){
+  if(isRefundContest(o))return ""; /* mora no cartao do reembolso */
   var info=orderStatusInfo(o);
   if(o.issueStatus==="aberto")
     return '<div class="card"><h2>⚠️ Problema relatado</h2>'+issueInfoHtml(o)+
@@ -13402,6 +14094,10 @@ function issueCustomerHtml(o){
     '">Enviar para a loja</button></div>';
 }
 function issueStoreHtml(o){
+  if(isRefundContest(o))
+    return '<div class="warnbox mt">🛡️ O cliente contestou o reembolso e o '+
+      '<strong>suporte do Adm</strong> está conferindo o comprovante. '+
+      'Se ele pedir algo, fala com você pelo WhatsApp.</div>'+issueInfoHtml(o);
   if(!o.issueStatus)return "";
   if(o.issueStatus==="resolvido")
     return '<div class="mt"><strong>⚠️ Problema relatado pelo cliente</strong>'+
@@ -16376,7 +17072,14 @@ async function custPhotoSend(){
   var ok=document.getElementById("vv96-photo-ok");
   if(!ok||!ok.checked){fail("Marque a autorização para a foto poder aparecer.");return}
   var o=orderById(custPhotoDraft.orderId),p=productById(custPhotoDraft.productId);
-  if(!o||!p){fail("Pedido não encontrado.");return}
+  if(!o||!p){fail("Pedido não encontrado neste aparelho.");return}
+  if((custPhotoDraft.photoData||"").length>380000){
+    fail("Essa foto ficou pesada demais. Tire outra ou escolha uma menor.");return}
+  if(S.mode==="cloud"&&!S.authUid){
+    try{await withTimeout(ensureAnonymousAuth(),8000)}catch(e){}
+  }
+  if(S.mode==="cloud"&&!S.authUid){
+    fail("Não consegui confirmar seu acesso agora. Confira a internet e tente de novo — sua foto continua aqui.");return}
   var cust=customerData();
   var primeiro=String(cust.name||"Cliente").trim().split(/\s+/)[0]||"Cliente";
   var doc={
@@ -16394,7 +17097,10 @@ async function custPhotoSend(){
     closeSheet();render();
     toast("📸 Foto enviada! Ela aparece depois da conferência do administrador.",6200);
   }catch(e){
-    fail("Não consegui enviar agora. Confira a internet e tente de novo — sua foto não foi publicada.");
+    var codeP=String((e&&e.code)||"");
+    fail(codeP.indexOf("permission")>=0
+      ?"O banco recusou este envio (não é a internet): pode ser pedido antigo ou de outra conta. Sua foto continua aqui."
+      :"Não consegui enviar agora. Confira a internet e tente de novo — sua foto continua aqui e não foi publicada.");
   }
 }
 
@@ -16763,6 +17469,11 @@ function stopCustStatusVideoRecord(){
   if(vvStatusRec&&vvStatusRec.recording)toggleStatusVideoRecord();
 }
 async function custStatusPostSend(){
+  var acBlk2=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(acBlk2&&admBlockActive(acBlk2)){
+    custStatusPostFail("Conta bloqueada pelo Adm: não dá para postar no STATUS agora. Conteste na tela inicial.");
+    return;
+  }
   if(!custStatusDraft||custStatusDraft.sending)return;
   if(!custStatusDraft.kind){
     custStatusPostFail("Escolha uma foto ou grave um vídeo primeiro.");return}
@@ -16774,10 +17485,41 @@ async function custStatusPostSend(){
   if(ativos.length>=STATUS_MAX_ITEMS){
     custStatusPostFail("Você já tem "+STATUS_MAX_ITEMS+
       " status no ar ou esperando. Espere um sumir (24 horas).");return}
-  custStatusDraft.sending=true;
   var o=orderById(custStatusDraft.orderId),prod=productById(custStatusDraft.productId);
-  if(!o||!prod){custStatusDraft.sending=false;
-    custStatusPostFail("Pedido não encontrado.");return}
+  if(!o||!prod){
+    custStatusPostFail("Pedido não encontrado neste aparelho. Abra o pedido entregue e tente por lá.");return}
+  /* 1.8.128: conferir antes de enviar, com motivo claro e sem
+     perder o rascunho (antes tudo virava "confira a internet"). */
+  if(S.mode==="cloud"&&!S.authUid){
+    try{await withTimeout(ensureAnonymousAuth(),8000)}catch(e){}
+  }
+  if(S.mode==="cloud"&&!S.authUid){
+    custStatusPostFail("Não consegui confirmar seu acesso agora. Confira a internet e toque em enviar de novo — seu vídeo continua aqui.");return}
+  if(S.mode==="cloud"&&o.customerUid&&o.customerUid!==S.authUid){
+    custStatusPostFail("Este pedido foi feito em outra conta/sessão deste aparelho, então o banco não aceita o status por aqui. Entre com a mesma conta do pedido ou poste de um pedido novo entregue.");return}
+  if(S.mode==="cloud"&&!(o.itemIds||[]).length){
+    custStatusPostFail("Este pedido é antigo e não tem a lista de itens que o banco confere. Poste o status de um pedido entregue mais recente.");return}
+  if(S.mode==="cloud"&&(o.itemIds||[]).indexOf(prod.id)<0){
+    custStatusPostFail("Este lanche não está neste pedido. Escolha o lanche do pedido entregue.");return}
+  var delSt=o.deliveryId?deliveryById(o.deliveryId):null;
+  if(S.mode==="cloud"&&(!delSt||delSt.status!=="entregue")){
+    custStatusPostFail("O status só vai depois que a entrega consta como entregue. Se já chegou, espere um pouco e tente de novo.");return}
+  if(custStatusDraft.kind==="video"){
+    if(!custStatusDraft.videoBlob){
+      custStatusPostFail("O vídeo não ficou guardado. Grave ou escolha de novo.");return}
+    var b64Len=4*Math.ceil(custStatusDraft.videoBlob.size/3);
+    if(Math.ceil(b64Len/700000)>12){
+      custStatusPostFail("Esse vídeo é pesado demais para o STATUS. Grave um vídeo curto de até 15 segundos aqui no app.");return}
+    custStatusDraft.durationSec=Math.max(0,Math.min(15,
+      Math.round(custStatusDraft.durationSec||0)));
+    if((custStatusDraft.thumbData||"").length>380000)
+      custStatusDraft.thumbData=""; /* sem miniatura, mas o video vai */
+  }
+  if(custStatusDraft.kind==="foto"&&(custStatusDraft.photoData||"").length>380000){
+    custStatusPostFail("Essa foto ficou pesada demais. Tire outra foto ou escolha uma menor da galeria.");return}
+  custStatusDraft.sending=true;
+  var sendBtn=document.querySelector('[data-action="cust-status-post-send"]');
+  if(sendBtn){sendBtn.disabled=true;sendBtn.textContent="Enviando para aprovação…"}
   var cust=customerData();
   var primeiro=String(cust.name||o.customerName||"Cliente").trim().split(/\s+/)[0]||"Cliente";
   var created=now();
@@ -16823,7 +17565,13 @@ async function custStatusPostSend(){
     toast("📸 Status enviado! Ele aparece no STATUS depois da aprovação do administrador.",7000);
   }catch(e){
     if(custStatusDraft)custStatusDraft.sending=false;
-    custStatusPostFail("Não consegui enviar agora. Confira a internet e tente de novo — nada foi publicado sem aprovação.");
+    var btn2=document.querySelector('[data-action="cust-status-post-send"]');
+    if(btn2){btn2.disabled=false;btn2.textContent="Enviar para aprovação"}
+    var code=String((e&&e.code)||"");
+    if(code.indexOf("permission")>=0)
+      custStatusPostFail("O banco recusou este envio (não é a internet): pode ser pedido antigo ou de outra conta. Seu vídeo continua aqui; tente de um pedido entregue recente, na mesma conta.");
+    else
+      custStatusPostFail("Não consegui enviar agora. Confira a internet e toque em enviar de novo — seu vídeo continua aqui e nada foi publicado sem aprovação.");
   }
 }
 /* Adm: moderacao do status de cliente */
@@ -16842,7 +17590,7 @@ function adminCustomerStatusHtml(){
   if(!pend.length)h+='<p class="muted">Nenhum status de cliente esperando aprovação.</p>';
   h+=pend.map(function(x){
     var foto=vv96Photo(x.photoData||x.thumbData);
-    return '<div class="rua-item">'+
+    return '<div class="rua-item" id="status-pendente-'+esc(x.id)+'">'+
       (foto?'<img class="vv96-mod-img" src="'+esc(foto)+'" alt="Status enviado por cliente">':"")+
       '<div class="t" style="margin-top:8px">'+esc(x.customerName||"Cliente")+
       ' <span class="vvst-kind">cliente</span>'+(x.testStore?" 🧪 TESTE":"")+"</div>"+
@@ -17392,6 +18140,11 @@ function viewCliente(){
   var h=custTopbar();
   var offC=offlineBannerHtml("cliente");
   if(offC)h+='<div style="padding:12px 16px 0">'+offC+"</div>";
+  var acBlock=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(acBlock&&typeof admBlockOwnerHtml==="function"){
+    var bh=admBlockOwnerHtml(acBlock,"customer");
+    if(bh)h+='<div style="padding:12px 16px 0">'+bh+"</div>";
+  }
   if(S.custView==="loja"&&profileById(S.custStoreId))h+=viewCustLoja();
   else if(S.custView==="checkout"&&profileById(S.custStoreId))h+=viewCustCheckout();
   else if(S.custView==="acompanhar"&&orderById(S.custOrderId))h+=viewCustAcompanhar();
@@ -18604,6 +19357,7 @@ function viewCustPerfil(){
   var h='<main class="'+custMainClass()+'">';
   h+=custTabsHtml("perfil");
   h+="<h1>Meu cadastro</h1>";
+  h+=pushCardHtml();
   var myOrdN=myOrderIds().map(orderById).filter(Boolean);
   var myEncN=myEncomendaIds().map(deliveryById).filter(Boolean);
   var hasActive=myOrdN.some(function(o){return orderStatusInfo(o).step>=0&&orderStatusInfo(o).step<3})||
@@ -19564,6 +20318,12 @@ function scheduleCustFee(){
   custFee.timer=setTimeout(computeCustFee,550);
 }
 async function submitCustomerOrder(){
+  var acBlk=(typeof myAppCustomer==="function")?myAppCustomer():null;
+  if(acBlk&&admBlockActive(acBlk)){
+    toast("🚫 Conta bloqueada pelo Adm: "+admBlockWhenText(admBlockOf(acBlk))+
+      ". Você pode contestar na tela inicial.",7000);
+    S.custView="lojas";render();scrollMainTop();return;
+  }
   var store=profileById(S.custStoreId);if(!store)return;
   if(!storeOpen(store)){toast("A loja fechou agora. Tente de novo quando ela abrir.",5000);return}
   var name=fieldVal("co-name"),phone=normalizeWhats(fieldVal("co-phone"));
@@ -23885,7 +24645,7 @@ function pilotCycleRoute(){
   }
   var total=NAVRT.altCount||0;
   if(total&&total<2){
-    toast("Só achei um trajeto pelas ruas até esse destino.",4600);
+    toast("Tentei os corredores laterais e só achei um trajeto razoável pelas ruas até esse destino.",5200);
     return;
   }
   p.routeAltIdx=(((p.routeAltIdx)||0)+1)%(total||3);
@@ -23909,7 +24669,10 @@ async function pilotTripRecalc(announce){
     var r=await fetchWithTimeout(u,{},5000);
     if(!r.ok)throw new Error("osrm");
     var j=await r.json();
-    var sorted=osrmRoutesSorted(j.routes);
+    var sorted=osrmDedupeRoutes(j.routes);
+    if(pts.length===2&&sorted.length<3){
+      try{sorted=await osrmAlternatives(pts[0],pts[1],sorted)}catch(eAlt){}
+    }
     if(!sorted.length)throw new Error("sem rota");
     var route=sorted[((p.routeAltIdx)||0)%sorted.length];
     var km=route.distance/1000;
@@ -25504,7 +26267,13 @@ async function fetchNavRoute(force){
       ctrl?{signal:ctrl.signal}:undefined);
     if(!r.ok)throw new Error("osrm");
     var j=await r.json();
-    var sorted=osrmRoutesSorted(j.routes);
+    var sorted=osrmDedupeRoutes(j.routes);
+    /* 1.8.128: OSRM devolveu 1 so? gera corredores laterais
+       para o Trajeto alternar de verdade (so piloto, 2 pontos) */
+    if(d.kind==="piloto"&&wayPts.length===2&&sorted.length<3){
+      try{sorted=await osrmAlternatives(wayPts[0],wayPts[1],sorted)}
+      catch(eAlt){}
+    }
     NAVRT.altCount=sorted.length;
     NAVRT.altIdx=sorted.length
       ?(((pilotTrip&&pilotTrip.routeAltIdx)||0)%sorted.length):0;
@@ -28220,7 +28989,11 @@ function deliveryChargeText(d){
     (d.changeForCents?" • troco para "+fmtBRL(d.changeForCents):"");
 }
 function adminPendingBadges(){
-  var sup=(S.support||[]).filter(supportOpen).length;
+  var sup=(S.support||[]).filter(supportOpen).length+
+    (typeof refundContests==="function"?refundContests().length:0);
+  var statusPend=(typeof pendingCustomerStatuses==="function")
+    ?pendingCustomerStatuses().length:0;
+  var blockPend=(typeof blockContests==="function")?blockContests().length:0;
   /* 1.8.24: Cobranca = repasse aguardando, nao saque do entregador */
   var cob=adminAcertosPendentes().length;
   var ent=(S.deliveries||[]).filter(isActive).length;
@@ -28228,7 +29001,9 @@ function adminPendingBadges(){
   var apr=pendingCouriers().length;
   var lojasNovas=pendingStores().length;
   return {suporte:sup,cobranca:cob,entregas:ent,recuperacao:rec,
-    aprovacao:apr,lojasNovas:lojasNovas,mais:sup+cob+rec+apr+lojasNovas};
+    aprovacao:apr,lojasNovas:lojasNovas,status:statusPend,
+    bloqueio:blockPend,
+    mais:sup+cob+rec+apr+lojasNovas+blockPend};
 }
 function admBadge(n){return n?'<span class="cn-badge">'+(n>9?"9+":n)+"</span>":""}
 /* menu inferior do Adm (1.6.1), mesmo padrao da loja/cliente:
@@ -28248,7 +29023,7 @@ function admBottomNavHtml(){
     '<button type="button" class="cn-center'+(tab==="avisos"?" on":"")+
       '" data-action="admin-tab" data-tab="avisos" aria-label="Bônus e avisos">'+
       '<span class="cn-box" aria-hidden="true">'+appIcon("megafone")+
-      "</span><span>Avisos</span></button>"+
+      "</span><span>Avisos</span>"+admBadge(b.status)+"</button>"+
     item("entregas","moto","Entregas",b.entregas)+
     '<button type="button" class="'+(S.adminMoreOpen?"on":"")+
       '" data-action="admin-more" aria-label="Mais opções do Adm" aria-expanded="'+
@@ -28267,8 +29042,8 @@ function admSheetHtml(){
     'aria-label="Fechar opções">✕</button></div>'+
     '<div class="adm-grid">'+ADMIN_SECTIONS.map(function(t){
       var badge=t[0]==="suporte"?b.suporte:t[0]==="cobranca"?b.cobranca:
-        t[0]==="entregas"?b.entregas
-        :t[0]==="cadastros"?b.recuperacao+b.aprovacao+b.lojasNovas:0;
+        t[0]==="entregas"?b.entregas:t[0]==="avisos"?b.status
+        :t[0]==="cadastros"?b.recuperacao+b.aprovacao+b.lojasNovas+b.bloqueio:0;
       return '<button type="button" class="'+(S.adminTab===t[0]?"on":"")+
         '" data-action="admin-tab" data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+
         appIcon(t[2])+"<span>"+t[1]+"</span>"+admBadge(badge)+"</button>";
@@ -29383,6 +30158,7 @@ function openCadastroSheet(id){
             ?'<button class="btn ghost small-btn" data-action="admin-reject-courier" data-id="'+p.id+'">Recusar</button>':""))+
        "</div></div>"
       :"")+
+    admBlockAdminHtml(p,p.role)+admHelpAdminHtml(p)+
     '<div class="btn-row mt">'+
     (p.whatsapp?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+waLink(p.whatsapp,"Olá! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
     (p.role==="store"?'<button class="btn red small-btn" data-action="admin-store-pin" data-id="'+p.id+'">📍 Local no mapa</button>'+
@@ -29613,7 +30389,7 @@ function openIndicacaoCliente(id){
         :"")+
     (c.freeDeliveryStatus
       ?"<br><strong>"+esc(freeDeliveryStatusLabel(c))+"</strong>":"")+
-    "</div>"+referralHistoryHtml(c)+
+    "</div>"+referralHistoryHtml(c)+admBlockAdminHtml(c,"customer")+
     '<div class="btn-row mt">'+
     (validWhats(c.phone)?'<a class="btn green small-btn" target="_blank" rel="noopener" href="'+
       waLink(c.phone,"Olá, "+c.name+"! Aqui é do Vapt-vupt.")+'">WhatsApp</a>':"")+
@@ -29831,7 +30607,13 @@ function noticeFormHtml(){
 function viewAdminAvisos(){
   var b=activeBonusState();
   /* 1.8.1: bonus vigente em linha forte; formularios abrem em folha */
-  var h="<h2>📣 Bônus e avisos</h2>"+
+  var pendStatus=pendingCustomerStatuses();
+  var h=(pendStatus.length
+    ?'<div class="err mb">📸 <strong>'+pendStatus.length+
+     ' STATUS de cliente aguardando aprovação.</strong> '+
+     'O aviso repete a cada 60 segundos até você aprovar ou recusar. '+
+     'A ferramenta está logo abaixo.</div>'
+    :"")+"<h2>📣 Bônus e avisos</h2>"+
     '<p class="small mb">É isto que o entregador vê ao arrastar a parte de baixo '+
     "da tela do mapa para cima: o <strong>bônus vigente</strong> e os "+
     "<strong>avisos do administrador</strong>.</p>";
@@ -29857,8 +30639,8 @@ function viewAdminAvisos(){
      '<span class="grow"><span class="linha-t">Novo aviso</span>'+
      '<span class="linha-s">Recado no mural dos entregadores</span></span>'+
      '<span class="linha-chev" aria-hidden="true">›</span></button>';
-  h+=adminCustomerPhotosHtml();
   h+=adminCustomerStatusHtml();
+  h+=adminCustomerPhotosHtml();
   var notices=sortedNotices();
   /* 1.8.60: moderacao dos avisos da rua + ocorrencias com prova */
   var ruaAtivos=streetAlertsAtivas();
@@ -30293,6 +31075,49 @@ function viewAdminCobranca(){
     '<span class="linha-chev" aria-hidden="true">›</span></button>';
   return h;
 }
+function adminRefundContestsHtml(){
+  var list=refundContests().slice()
+    .sort(function(a,b){return (a.issueAt||0)-(b.issueAt||0)});
+  var done=(S.orders||[]).filter(function(o){
+    return isRefundContest(o)&&o.issueStatus==="resolvido"})
+    .sort(function(a,b){return (b.issueResolvedAt||0)-(a.issueResolvedAt||0)})
+    .slice(0,10);
+  if(!list.length&&!done.length)return "";
+  var h="<h2>🛡️ Contestações de reembolso ("+list.length+" aberta"+
+    (list.length===1?"":"s")+")</h2>"+
+    '<p class="small mb">Cliente diz que o reembolso não caiu ou veio errado. '+
+    'Confira o comprovante da loja aqui e responda: o cliente lê a resposta '+
+    'no pedido dele.</p>';
+  h+=list.map(function(o){
+    return '<div class="card new-order" id="contestacao-'+esc(o.id)+'">'+
+      '<strong>'+esc(o.customerName||"Cliente")+"</strong> • "+
+      esc(o.storeName||"loja")+
+      (o.orderNumber?" • pedido #"+esc(o.orderNumber):"")+
+      '<div class="small">Contestou em '+fmtDate(o.issueAt)+
+      " • reembolso de <strong>"+fmtBRL(refundDueCents(o))+"</strong>"+
+      (o.refundSentAt?" enviado em "+fmtDate(o.refundSentAt):"")+"</div>"+
+      issueInfoHtml(o)+
+      '<h4 class="mt">Comprovante da loja</h4>'+
+      (o.refundProofData?refundProofHtml(o)
+        :'<div class="warnbox">A loja não anexou comprovante da devolução.</div>')+
+      '<label class="fl" for="contest-reply-'+esc(o.id)+'">Sua resposta ao cliente</label>'+
+      '<textarea id="contest-reply-'+esc(o.id)+'" maxlength="400" '+
+      'placeholder="Ex.: conferi o comprovante: caiu na conta terminada em 1234 no dia..."></textarea>'+
+      '<div class="btn-row mt">'+
+      '<button type="button" class="btn green small-btn" data-action="admin-contest-reply" data-id="'+esc(o.id)+'">Responder ao cliente</button>'+
+      (o.customerPhone&&validWhats(o.customerPhone)
+        ?'<a class="btn ghost small-btn" target="_blank" rel="noopener" href="'+
+          waLink(o.customerPhone,"Olá, "+(o.customerName||"")+"! Aqui é do Vapt-vupt, sobre a contestação do seu reembolso.")+
+          '">WhatsApp do cliente</a>':"")+
+      "</div></div>";
+  }).join("");
+  if(done.length)
+    h+='<p class="small mt"><strong>Respondidas:</strong> '+
+      done.map(function(o){
+        return esc(o.customerName||"Cliente")+" ("+fmtDate(o.issueResolvedAt)+")"
+      }).join(" • ")+"</p>";
+  return h;
+}
 function viewAdminSuporte(){
   /* 1.8.24: aberto mais antigo primeiro (quem espera ha mais tempo
      nao some no fundo), filtro por papel e por aberto/respondido,
@@ -30312,7 +31137,8 @@ function viewAdminSuporte(){
       return '<button class="'+(cur===o[0]?"on":"")+'" data-action="'+action+
         '" data-f="'+o[0]+'">'+o[1]+"</button>"}).join("")+"</div>";
   }
-  var h=seg([["abertos","Abertos ("+abertos.length+")"],
+  var h=adminRefundContestsHtml()+
+        seg([["abertos","Abertos ("+abertos.length+")"],
              ["respondidos","Respondidos ("+respondidos.length+")"],
              ["todos","Todos"]],f,"admin-support-filter")+
         seg([["todos","Todos"],["store","🏪 Lojas"],
@@ -31222,10 +32048,13 @@ async function doAction(action,el){
 async function doActionInner(action,el){
   var id=el.getAttribute("data-id");
   var m=me();
+  if(typeof admHelpLog==="function")admHelpLog(action);
   try{
     switch(action){
       case "minha-loja":
         S.tab="inicio";S.storeSub="loja";render();scrollMainTop();break;
+      case "goto-route":
+        closeAllSheets();gotoRoute(id||"#/cliente");break;
       case "tab":
         S.tab=el.getAttribute("data-tab");
         if(S.tab==="inicio"&&m&&m.role==="courier"&&courierActive().length)
@@ -31500,6 +32329,11 @@ async function doActionInner(action,el){
       case "store-toggle-open": {
         var stToggle=profileById(id);
         if(!stToggle||stToggle.role!=="store")break;
+        if(admBlockActive(stToggle)&&!(S.screen==="admin"&&S.adminAuthed)){
+          toast("🚫 Loja bloqueada pelo Adm: "+admBlockWhenText(admBlockOf(stToggle))+
+            ". Você pode contestar na tela inicial.",7000);
+          render();break;
+        }
         if(S.screen==="admin"&&S.adminAuthed)await toggleStoreOpen(id,true);
         else if(m&&m.role==="store"&&m.id===id&&S.authedId===S.meId)
           await toggleStoreOpen(id,false);
@@ -33601,19 +34435,24 @@ async function doActionInner(action,el){
         var orr=orderById(id);if(!orr)break;
         if(!m||m.role!=="store"||orr.storeId!==m.id){toast("Só a loja dona responde este pedido.");break}
         if(!orderRefundPending(orr)){toast("Este reembolso já foi registrado.");render();break}
+        var orrDue=orderRefundDue(orr);
         var proofRf=getStagedProof("refund-proof-"+id);
         if(!proofRf){
           toast("Faça o Pix de volta para "+orr.customerName+" ("+
             fmtBRL(refundDueCents(orr))+") e anexe o comprovante da devolução aqui.",6500);
           break}
         var patchSend=Object.assign(
-          {refundStatus:"enviado",refundProofData:proofRf.data,
+          {refundStatus:"enviado",
+           refundCents:refundDueCents(orr),
+           refundReason:orr.refundReason||(orr.status==="recusado"?"recusado_loja":"cancelado_cliente"),
+           refundRequestedAt:orr.refundRequestedAt||orr.cancelRequestedAt||now(),
+           refundProofData:proofRf.data,
            refundProofName:proofRf.name||"",refundSentAt:now(),
            refundSentBy:m?m.name:""},
           proofOcrDocFields("refundProof",proofRf,
             {totalCents:refundDueCents(orr),receiverName:orr.customerName||"",pixKey:""}));
         var rs=await dbTransact("orders",id,
-          function(x){return x.refundStatus==="pendente"},patchSend);
+          function(x){return x.refundStatus==="pendente"||orderRefundDue(x)},patchSend);
         if(!rs.ok){toast("Este reembolso já foi registrado em outro aparelho.",5200);render();break}
         linkProofDoc("orders",id,proofRf.data);
         clearStagedProof("refund-proof-"+id);
@@ -33629,12 +34468,13 @@ async function doActionInner(action,el){
         var photoIssue=getStagedProof("issue-photo-"+id);
         var ri=await dbTransact("orders",id,
           function(x){return x.issueStatus!=="aberto"},
+          /* 1.8.128: so campos que as regras deixam o cliente gravar;
+             o tipo vai codificado no comeco do texto. */
           {issueStatus:"aberto",
-           issueType:fieldVal("issue-type-"+id)||"faltando",
-           issueText:fieldVal("issue-text-"+id).trim().slice(0,300),
+           issueText:"["+issueTypeLabel(fieldVal("issue-type-"+id)||"faltando")+"] "+
+             fieldVal("issue-text-"+id).trim().slice(0,280),
            issuePhotoData:photoIssue?photoIssue.data:"",
-           issuePhotoName:photoIssue?photoIssue.name||"":"",
-           issueAt:now(),issueReplyType:"",issueReplyText:"",issueResolvedAt:0});
+           issueAt:now()});
         if(!ri.ok){toast("Este problema já foi enviado.",5200);render();break}
         clearStagedProof("issue-photo-"+id);
         S.issueOpenId=null;render();
@@ -34082,7 +34922,7 @@ async function doActionInner(action,el){
         if(await confirmBox("Cancelar esta encomenda?")){
           var re=await dbTransact("deliveries",id,
             function(x){return x.status==="aguardando"},
-            {status:"cancelada",cancelledAt:now(),cancelledBy:"cliente"});
+            {status:"cancelada",cancelledAt:now()});
           if(!re.ok){toast("Um entregador já aceitou: fale com ele no WhatsApp para cancelar.",5500);render();break}
           render();toast("Encomenda cancelada.");
         }break}
@@ -34099,10 +34939,9 @@ async function doActionInner(action,el){
             ?" "+REFUND_RULE+" A devolução fica registrada aqui no app e a loja confirma a devolução no pedido."
             :oc.paymentMethod==="entrega"?" Nada foi pago ainda: você pagaria na entrega."
             :" A loja marcou que não encontrou seu Pix. Se o dinheiro saiu da sua conta, a devolução é registrada aqui no app."))){
-          var patchOc={status:"cancelado",cancelledAt:now(),cancelledBy:"cliente"};
-          if(ocPaid)Object.assign(patchOc,{refundStatus:"pendente",
-            refundCents:oc.totalCents,refundReason:"cancelado_cliente",
-            refundRequestedAt:now()});
+          /* 1.8.128: cliente grava so o que as regras permitem;
+             a loja nasce com o reembolso pendente na tela dela. */
+          var patchOc={status:"cancelado",cancelRequestedAt:now()};
           var ro=await dbTransact("orders",id,
             function(x){return x.status==="aguardando_loja"||x.status==="aguardando_pagamento"},
             patchOc);
@@ -34122,23 +34961,164 @@ async function doActionInner(action,el){
         if(await confirmBox("Cancelar por atraso? O pedido está "+liOl.lateMin+
             " min além do estimado e ainda não saiu para entrega. "+
             REFUND_RULE)){
-          var patchOl={status:"cancelado",cancelledAt:now(),
-            cancelledBy:"cliente_atraso"};
-          if(orderPixConfirmed(ol))Object.assign(patchOl,{refundStatus:"pendente",
-            refundCents:ol.totalCents,refundReason:"atraso",
-            refundRequestedAt:now()});
+          var patchOl={status:"cancelado",cancelRequestedAt:now()};
           var rol=await dbTransact("orders",id,
             function(x){return x.status==="aceito"},patchOl);
           if(!rol.ok){toast("O pedido mudou agora (saiu para entrega ou foi respondido) — nada foi cancelado.",6000);render();break}
-          if(ol.deliveryId)
-            await dbTransact("deliveries",ol.deliveryId,
+          if(ol.deliveryId){
+            try{await dbTransact("deliveries",ol.deliveryId,
               function(x){return x.status==="aguardando"||x.status==="aceita"},
-              {status:"cancelada",cancelledAt:now(),cancelledBy:"cliente_atraso"});
+              {status:"cancelada",cancelledAt:now()});
+            }catch(eDel){/* pedido ja cancelado; loja/Adm encerram a entrega */}
+          }
           render();
           toast(orderPixConfirmed(ol)?"Pedido cancelado por atraso. ↩️ A loja vai devolver "+
             fmtBRL(ol.totalCents)+" no seu Pix e o comprovante aparece aqui."
             :"Pedido cancelado por atraso. Nada foi pago ainda.",7000);
         }break}
+
+      case "refund-contest-open":
+        S.refundContestOpenId=S.refundContestOpenId===id?null:id;render();break;
+      case "refund-contest-send": {
+        var orc=orderById(id);if(!orc)break;
+        if(orc.issueStatus==="aberto"){toast("Sua contestação já foi enviada ao Adm.");render();break}
+        var txtRc=fieldVal("refund-contest-text-"+id).trim();
+        if(!txtRc){toast("Conte rapidinho o que aconteceu com o reembolso.");break}
+        var photoRc=getStagedProof("refund-contest-photo-"+id);
+        var rrc=await dbTransact("orders",id,
+          function(x){return x.issueStatus!=="aberto"},
+          {issueStatus:"aberto",
+           issueText:"[Contestação do reembolso] "+txtRc.slice(0,280),
+           issuePhotoData:photoRc?photoRc.data:"",issueAt:now()});
+        if(!rrc.ok){toast("Sua contestação já foi enviada.",5200);render();break}
+        clearStagedProof("refund-contest-photo-"+id);
+        S.refundContestOpenId=null;render();
+        toast("🛡️ Contestação enviada ao suporte do Adm. Ele confere o comprovante da loja e responde aqui neste pedido.",8000);
+        break}
+      case "block-contest-send": {
+        var kindBc=el.getAttribute("data-kind")||"customer";
+        var collBc=kindBc==="customer"?"appCustomers":"profiles";
+        var docBc=kindBc==="customer"
+          ?(S.appCustomers||[]).find(function(x){return x.id===id})
+          :profileById(id);
+        if(!docBc)break;
+        var txtBc=fieldVal("block-contest-text").trim();
+        if(!txtBc){toast("Explique para o Adm o que aconteceu.");break}
+        var blkBc=Object.assign({},admBlockOf(docBc)||{},
+          {contestStatus:"pendente",contestText:txtBc.slice(0,400),
+           contestAt:now(),contestReply:"",contestRepliedAt:0});
+        await dbUpdate(collBc,id,{admBlock:blkBc});
+        docBc.admBlock=blkBc;render();
+        toast("🛡️ Contestação enviada ao Adm. Ele aprova ou nega aqui nesta tela.",7000);
+        break}
+      case "admin-block-set": case "admin-block-clear":
+      case "admin-block-contest-approve": case "admin-block-contest-deny": {
+        if(!S.adminAuthed){toast("Só o Adm faz isso.");break}
+        var kindAb=el.getAttribute("data-kind")||"customer";
+        var collAb=kindAb==="customer"?"appCustomers":"profiles";
+        var docAb=kindAb==="customer"
+          ?(S.appCustomers||[]).find(function(x){return x.id===id})
+          :profileById(id);
+        if(!docAb){toast("Cadastro não encontrado.");break}
+        var blkAb=Object.assign({},admBlockOf(docAb)||{});
+        if(action==="admin-block-set"){
+          var typeAb=fieldVal("block-type-"+id)||"temporario";
+          var hoursAb=Number(fieldVal("block-hours-"+id))||24;
+          var reasonAb=fieldVal("block-reason-"+id).trim();
+          if(!reasonAb){toast("Escreva o motivo: a pessoa precisa saber por quê.",6000);break}
+          if(!(await confirmBox("Bloquear "+(docAb.name||"esta conta")+" "+
+              (typeAb==="definitivo"?"definitivamente":"por "+hoursAb+" hora(s)")+
+              "? Motivo: "+reasonAb)))break;
+          blkAb={type:typeAb,until:typeAb==="definitivo"?0:now()+hoursAb*3600000,
+            reason:reasonAb.slice(0,300),at:now(),by:"Adm",
+            contestStatus:"",contestText:"",contestAt:0,
+            contestReply:"",contestRepliedAt:0};
+        }else if(action==="admin-block-clear"){
+          if(!(await confirmBox("Desbloquear "+(docAb.name||"esta conta")+" agora?")))break;
+          blkAb={type:"",until:0,reason:"",at:0,by:"",
+            contestStatus:blkAb.contestStatus||"",contestText:blkAb.contestText||"",
+            contestAt:blkAb.contestAt||0,contestReply:blkAb.contestReply||"",
+            contestRepliedAt:blkAb.contestRepliedAt||0};
+        }else{
+          var replyAb=fieldVal("block-contest-reply-"+id).trim().slice(0,300);
+          if(action==="admin-block-contest-approve"){
+            blkAb.type="";blkAb.until=0;
+            blkAb.contestStatus="aprovada";
+          }else blkAb.contestStatus="negada";
+          blkAb.contestReply=replyAb;blkAb.contestRepliedAt=now();
+        }
+        await dbUpdate(collAb,id,{admBlock:blkAb});
+        docAb.admBlock=blkAb;
+        if(kindAb!=="customer")openCadastroSheet(id);
+        else openIndicacaoCliente(id);
+        toast(action==="admin-block-set"?"🚫 Bloqueio aplicado com motivo e tempo. A pessoa vê e pode contestar."
+          :action==="admin-block-clear"?"✅ Desbloqueado."
+          :action==="admin-block-contest-approve"?"✅ Contestação aprovada e bloqueio retirado."
+          :"Contestação negada. A pessoa vê sua resposta.",7000);
+        break}
+      case "admin-help-request": {
+        if(!S.adminAuthed){toast("Só o Adm pede permissão.");break}
+        var profHr=profileById(id);if(!profHr)break;
+        var reasonHr=fieldVal("help-reason-"+id).trim();
+        if(!reasonHr){toast("Escreva o motivo: a pessoa decide sabendo por quê.",6000);break}
+        var helpHr={status:"pedido",reason:reasonHr.slice(0,300),
+          requestedAt:now(),expiresAt:0,decidedAt:0,
+          log:((admHelpOf(profHr)||{}).log||[]).concat(
+            [{at:now(),action:"Adm pediu permissão: "+reasonHr.slice(0,120)}]).slice(-80)};
+        await dbUpdate("profiles",id,{admHelp:helpHr});
+        profHr.admHelp=helpHr;openCadastroSheet(id);
+        toast("🛡️ Pedido enviado. A pessoa aprova ou recusa na tela dela.",7000);
+        break}
+      case "help-approve": case "help-refuse": {
+        var profHa=profileById(id);if(!profHa)break;
+        var helpHa=Object.assign({},admHelpOf(profHa)||{});
+        if(action==="help-approve"){
+          helpHa.status="autorizado";helpHa.expiresAt=now()+30*60000;
+        }else{helpHa.status="recusado";helpHa.expiresAt=0}
+        helpHa.decidedAt=now();
+        helpHa.log=((helpHa.log||[]).concat([{at:now(),
+          action:action==="help-approve"?"dono aprovou por 30 min":"dono recusou"}])).slice(-80);
+        await dbUpdate("profiles",id,{admHelp:helpHa});
+        profHa.admHelp=helpHa;render();
+        toast(action==="help-approve"
+          ?"✅ Permissão dada por 30 minutos. Quando o Adm entrar, o aviso fica fixo na tela."
+          :"Pedido recusado. O Adm não entra no seu perfil.",7000);
+        break}
+      case "admin-help-enter": {
+        if(!S.adminAuthed||S.authRole!=="admin"){toast("Entre no Adm primeiro.");break}
+        var profHe=profileById(id);if(!profHe)break;
+        if(!admHelpActive(profHe)){
+          toast("Sem permissão ativa desta pessoa. Peça de novo e aguarde aprovar.",6500);
+          openCadastroSheet(id);break}
+        S._admHelpSession={profileId:id,role:profHe.role,name:profHe.name,
+          expiresAt:admHelpOf(profHe).expiresAt,
+          prevMeId:S.meId,prevAuthedId:S.authedId,pendingLog:[]};
+        lsSet("vv_adm_help",{profileId:id,expiresAt:S._admHelpSession.expiresAt});
+        S.meId=id;S.authedId=id;S.sessionAt=now();
+        S.screen="app";S.tab="inicio";
+        S.storeSub="chamar";closeAllSheets();render();scrollMainTop();
+        admHelpLog("entrou no perfil para ajudar");
+        toast("🛡️ Você está ajudando "+profHe.name+". A faixa no topo mostra o tempo e tudo fica registrado.",8000);
+        break}
+      case "admin-help-exit":
+        await admHelpExit("saiu do perfil");
+        toast("Você voltou ao Adm. O registro da ajuda ficou no cadastro.",6000);
+        break;
+
+      case "admin-contest-reply": {
+        if(!S.adminAuthed){toast("Só o Adm responde contestação.");break}
+        var ocr2=orderById(id);if(!ocr2)break;
+        var txtCr=fieldVal("contest-reply-"+id).trim();
+        if(!txtCr){toast("Escreva a resposta para o cliente.");break}
+        var rcr=await dbTransact("orders",id,
+          function(x){return x.issueStatus==="aberto"&&isRefundContest(x)},
+          {issueStatus:"resolvido",issueReplyType:"explicar",
+           issueReplyText:txtCr.slice(0,400),issueResolvedAt:now(),
+           issueResolvedBy:"Adm (suporte)"});
+        if(!rcr.ok){toast("Esta contestação já foi respondida.",5200);render();break}
+        render();
+        toast("🛡️ Resposta enviada: o cliente lê no pedido dele.",7000);
+        break}
       case "admin-delete-profile": {
         var p=profileById(id);
         if(!p||p.historyOnly){
@@ -34390,6 +35370,11 @@ function bindHoldBtn(btn){
 async function toggleAvailable(){
   var m=me();if(!m)return;
   var next=!m.available;
+  if(next&&admBlockActive(m)){
+    toast("🚫 Conta bloqueada pelo Adm: "+admBlockWhenText(admBlockOf(m))+
+      ". Você pode contestar na tela inicial.",7000);
+    render();return;
+  }
   if(next&&courierNeedsCpf(m)){
     toast("Complete seu cadastro com o CPF para ficar disponível e "+
       "receber chamadas. O modo piloto continua liberado.",7200);
@@ -34810,7 +35795,7 @@ async function handleProofFile(id,file,mode,viaPaste){
       await dbUpdate("orders",S.custOrderId,Object.assign(
         {pixProofData:proof.data,pixProofName:proof.name||"",pixPaidAt:now(),
          paymentStatus:"aguardando_confirmacao"},
-        proofOcrDocFields("pixProof",proof,proofContextFor(id))));
+        proofOcrDocFields("pixProof",proof,proofContextFor(id),true)));
       clearStagedProof(id);
       render();
       toast("Comprovante enviado! ✅ Aguardando a loja confirmar o pagamento. 💰",6500);
@@ -34819,7 +35804,7 @@ async function handleProofFile(id,file,mode,viaPaste){
       await dbUpdate("deliveries",S.custDeliveryId,Object.assign(
         {paid:true,paidAt:now(),proofData:proof.data,proofName:proof.name||"",
          paymentStatus:"aguardando_confirmacao",courierConfirmedAt:0},
-        proofOcrDocFields("proof",proof,proofContextFor(id))));
+        proofOcrDocFields("proof",proof,proofContextFor(id),true)));
       clearStagedProof(id);
       render();
       toast("Comprovante enviado! ✅ Aguardando o entregador confirmar o recebimento. 💰",6500);
@@ -35174,6 +36159,8 @@ setInterval(function(){
   lastBonusSig=sigNow;
   updateTimerTexts();
   checkLateAlerts();
+  if(typeof check128Alerts==="function")check128Alerts();
+  if(typeof checkAdmHelpExpiry==="function")checkAdmHelpExpiry();
   if(S.callId){
     var callD=deliveryById(S.callId);
     var remain=callD?Math.ceil((Number(callD.callExpiresAt||0)-now())/1000):0;
