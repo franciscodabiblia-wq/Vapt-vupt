@@ -347,6 +347,10 @@ html[data-theme="dark"] #splash .splash-tag{color:#C9BBA6}
   #splash .speed{display:none}
   @keyframes splashCalm{from{opacity:0}to{opacity:1;stroke-dashoffset:0}}
 }
+/* 1.8.127: aviso de reembolso/pagamento clicavel cai direto na tela */
+.toast.clickable{pointer-events:auto;cursor:pointer;text-align:left;font-family:inherit;max-width:min(92vw,460px)}
+.toast.clickable .toast-cta{display:block;margin-top:4px;color:#FFCC00;font-weight:900}
+.status-invite{border:2px solid var(--yellow,#FFCC00)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);
   top:calc(10px + env(safe-area-inset-top,0px));
   z-index:1600;background:var(--ink);color:#fff;font-weight:700;font-size:14px;line-height:1.35;
@@ -3433,7 +3437,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
-var APP_VERSION="1.8.126";
+var APP_VERSION="1.8.127";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4394,7 +4398,12 @@ window.addEventListener("appinstalled",function(){
   deferredInstall=null;toast("Vapt-vupt instalado! Abra pelo ícone na tela inicial. 🎉",5200);
   if(!isTyping())render();
 });
-function toast(msg,ms){var r=$("#toast-root");r.innerHTML='<div class="toast">'+esc(msg)+"</div>";
+function toast(msg,ms,act){var r=$("#toast-root");
+  r.innerHTML=act&&act.action
+    ?'<button type="button" class="toast clickable" data-action="'+esc(act.action)+
+     '" data-id="'+esc(act.id||"")+'">'+esc(msg)+
+     '<span class="toast-cta">'+esc(act.cta||"Toque para abrir ›")+"</span></button>"
+    :'<div class="toast">'+esc(msg)+"</div>";
   /* aviso nao cobre instrucao nem botao: na navegacao ele desce
      para baixo da faixa da virada; no mapa do entregador, para
      baixo da pilula de ganhos */
@@ -8374,6 +8383,7 @@ function appIcon(n){
     trajeto:'<path d="M12 21v-5.5"/><path d="M12 15.5c0-3.8-4.8-4-4.8-8.5"/><path d="M12 15.5c0-3.8 4.8-4 4.8-8.5"/><path d="M4.7 9.5 7.2 5.8l2.5 3.7"/><path d="M14.3 9.5l2.5-3.7 2.5 3.7"/>',
     'pin-troca':'<path d="M10 20.5s-5.2-4.5-5.2-8.6a5.2 5.2 0 0 1 10.4 0c0 4.1-5.2 8.6-5.2 8.6z"/><circle cx="10" cy="11.7" r="2"/><path d="M15.8 15.2h4.4M18.5 13.5l1.7 1.7-1.7 1.7M20.2 19.4h-4.4M17.5 17.7l-1.7 1.7 1.7 1.7"/>',
     'pin-mais':'<path d="M10.5 21s-6-5.2-6-9.7a6 6 0 0 1 12 0c0 4.5-6 9.7-6 9.7z"/><circle cx="10.5" cy="11" r="2.2"/><path d="M18.5 14.5v6M15.5 17.5h6"/>',
+    camera:'<path d="M4 8h3l1.8-2.5h6.4L17 8h3a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.6"/>',
     circulos:'<circle cx="7.5" cy="7.5" r="4"/><circle cx="16.5" cy="7.5" r="4"/><circle cx="7.5" cy="16.5" r="4"/><circle cx="16.5" cy="16.5" r="4"/>',
     'olho-fechado':'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.2 6 9.2 6a16.6 16.6 0 0 1-2.7 3.3M6.1 8A16.4 16.4 0 0 0 2.8 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/>'
   };
@@ -10607,6 +10617,7 @@ function viewApp(){
   else if(connErrorVisible())h+='<div class="err">'+esc(S.connError)+"</div>";
   h+=scopeErrorHtml();
   if(m.role==="courier")h+=bonusAlertBannerHtml(m,false);
+  if(m.role==="store"&&S.tab!=="inicio")h+=storeRefundBannerHtml();
   if(S.tab==="inicio")h+=m.role==="store"?viewStoreHome():viewCourierHome();
   else if(S.tab==="pedidos")h+=viewPedidos();
   else if(S.tab==="financas")h+=m.role==="store"?viewStoreFinance():viewCourierFinance();
@@ -11437,6 +11448,20 @@ function pushBellHtml(){
     "</button>";
 }
 /* ================= loja: início ================= */
+/* faixa de reembolso pendente (1.8.127): aparece na home e nas
+   outras abas da loja; um toque cai direto na tela de devolver */
+function storeRefundBannerHtml(){
+  var refunds=awaitingRefundOrders();
+  if(!refunds.length)return "";
+  return '<button type="button" class="store-card new-order" data-action="store-refund-open" data-id="'+
+    refunds[0].id+'"><span class="sc-ic">↩️</span><span class="grow">'+
+    "<strong>Reembolso pendente: "+fmtBRL(refundDueCents(refunds[0]))+
+    " para "+esc(refunds[0].customerName)+"</strong><br>"+
+    '<span class="small">Toque aqui e caia direto na tela de devolver o Pix'+
+    (refunds.length>1?" (+ "+(refunds.length-1)+" outro(s))":"")+
+    ".</span></span>"+
+    '<span class="sc-chev" aria-hidden="true">›</span></button>';
+}
 function viewStoreHome(){
   var m=me();
   var pend=pendingAppOrders().length;
@@ -11480,17 +11505,7 @@ function viewStoreHome(){
   h+='<div class="store-state-strip '+stHome.key+'" role="status">'+
      esc(stHome.strip)+"</div>";
   h+='<div class="store-home-row">'+storeGainPillHtml(m)+pushBellHtml()+"</div>";
-  /* reembolso pendente: um toque cai direto na tela do reembolso */
-  var refundsHome=awaitingRefundOrders();
-  if(refundsHome.length)
-    h+='<button type="button" class="store-card new-order" data-action="store-refund-open" data-id="'+
-       refundsHome[0].id+'"><span class="sc-ic">↩️</span><span class="grow">'+
-       "<strong>Reembolso pendente: "+fmtBRL(refundDueCents(refundsHome[0]))+
-       " para "+esc(refundsHome[0].customerName)+"</strong><br>"+
-       '<span class="small">Toque aqui e caia direto na tela de devolver o Pix'+
-       (refundsHome.length>1?" (+"+(refundsHome.length-1)+" outro(s))":"")+
-       ".</span></span>"+
-       '<span class="sc-chev" aria-hidden="true">›</span></button>';
+  h+=storeRefundBannerHtml();
   /* 1.8.18: chamar mora no botao central Chamar do menu */
   h+='<div class="quick-row dois compacta">'+
      '<button type="button" class="quick-tile" data-action="store-sub" data-sub="pedidosapp">'+
@@ -13014,7 +13029,8 @@ function firePaymentAlert(list){
   if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
   toast("💰 Pagamento para confirmar: "+o.customerName+" • "+
     fmtBRL(o.totalCents)+" ("+paymentWaitingText(o)+")"+
-    (list.length>1?" +"+(list.length-1)+" pedido(s)":""),5000);
+    (list.length>1?" +"+(list.length-1)+" pedido(s)":""),9000,
+    {action:"store-refund-open",id:o.id,cta:"Toque para conferir e confirmar ›"});
   if(document.hidden)
     showLocalNotification("💰 Pagamento para confirmar!",
       o.customerName+" • "+fmtBRL(o.totalCents)+" — aguardando "+
@@ -13042,7 +13058,8 @@ function fireRefundAlert(list){
   toast("↩️ Reembolso pendente! Devolva "+fmtBRL(refundDueCents(o))+
     " no Pix de "+o.customerName+
     (list.length>1?" (+ "+(list.length-1)+" reembolso(s))":"")+
-    " e registre o comprovante em Pedidos. O aviso repete a cada 15 s.",9000);
+    ". O aviso repete a cada 15 s.",9000,
+    {action:"store-refund-open",id:o.id,cta:"Toque para devolver o Pix ›"});
   if(document.hidden)
     showLocalNotification("↩️ Reembolso pendente!",
       "Devolva "+fmtBRL(refundDueCents(o))+" para "+o.customerName+
@@ -16561,6 +16578,73 @@ function myCustomerStatusFor(orderId,productId){
       (x.expiresAt||0)>now()})||null;
 }
 var custStatusDraft=null,custStatusRec=null;
+/* 1.8.127: STATUS no menu do cliente (entre Inicio e Pedidos) e
+   convite ao receber o lanche. Postar continua so de pedido
+   entregue, com aprovacao do Adm. */
+function custDeliveredStatusItems(){
+  var out=[];
+  myOrderIds().map(orderById).filter(Boolean)
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)})
+    .forEach(function(o){
+      if(orderStatusInfo(o).step!==3)return;
+      (o.items||[]).forEach(function(it){
+        if(it.productId&&!out.some(function(x){
+          return x.orderId===o.id&&x.productId===it.productId}))
+          out.push({orderId:o.id,productId:it.productId,name:it.name,
+            storeName:o.storeName||"",createdAt:o.createdAt});
+      });
+    });
+  return out;
+}
+function openCustStatusMenuSheet(){
+  var items=custDeliveredStatusItems().slice(0,8);
+  var h="<h2>📸 Postar no STATUS</h2>";
+  if(!items.length){
+    h+='<p class="small">Quando um pedido seu for <strong>entregue</strong>, '+
+      "você posta aqui uma foto ou vídeo curto recebendo ou comendo o lanche. "+
+      "Vai para a conferência do administrador e aparece no STATUS, com o selo "+
+      "<strong>cliente</strong>, depois da aprovação.</p>"+
+      '<button type="button" class="btn red big btn-block mt" data-action="cust-back-lojas">Ver as lojas</button>'+
+      '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Agora não</button>';
+  }else{
+    h+='<p class="small">Escolha o lanche que você já recebeu:</p>'+
+      items.map(function(it){
+        var stMeu=myCustomerStatusFor(it.orderId,it.productId);
+        return '<button type="button" class="store-card new-order" '+
+          'data-action="cust-status-post-open" data-id="'+esc(it.orderId)+
+          '" data-product="'+esc(it.productId)+'">'+
+          '<span class="sc-ic">📸</span><span class="grow"><strong>'+
+          esc(it.name)+"</strong><br>"+
+          '<span class="small">'+esc(it.storeName)+" • "+fmtDate(it.createdAt)+
+          (stMeu?(stMeu.moderationStatus==="aprovada"?" • No STATUS ✅":
+            stMeu.moderationStatus==="recusada"?" • Postar outro":
+            " • Em conferência ⏳"):"")+"</span></span>"+
+          '<span class="sc-chev" aria-hidden="true">›</span></button>';
+      }).join("")+
+      '<button type="button" class="btn ghost big btn-block mt" data-action="close-sheet">Agora não</button>';
+  }
+  openSheet(h,"cust-status-menu");
+}
+function custStatusInviteHtml(o){
+  if(orderStatusInfo(o).step!==3)return "";
+  var items=(o.items||[]).filter(function(it,i,arr){
+    return it.productId&&arr.findIndex(function(x){
+      return x.productId===it.productId})===i});
+  if(!items.length)return "";
+  return '<div class="card status-invite"><h2>📸 Chegou! Que tal postar no STATUS?</h2>'+
+    '<p class="small">Mostre você recebendo ou comendo. Foto ou vídeo curto, '+
+    "com seu primeiro nome e o selo <strong>cliente</strong>, depois da aprovação do administrador.</p>"+
+    items.map(function(it){
+      var stMeu=myCustomerStatusFor(o.id,it.productId);
+      return '<button type="button" class="btn red big btn-block mt" '+
+        'data-action="cust-status-post-open" data-id="'+esc(o.id)+
+        '" data-product="'+esc(it.productId)+'">📸 '+
+        (stMeu?(stMeu.moderationStatus==="aprovada"?"No STATUS ✅ — postar outro":
+          stMeu.moderationStatus==="recusada"?"Postar outro status":
+          "Status em conferência ⏳")
+          :"Postar no STATUS")+" — "+esc(it.name)+"</button>";
+    }).join("")+"</div>";
+}
 function openCustStatusPostSheet(orderId,productId){
   var o=orderById(orderId),prod=productById(productId);
   if(!o||!prod){toast("Pedido não encontrado.");return}
@@ -17348,6 +17432,7 @@ function custBottomNavHtml(){
   return '<nav class="cust-nav" aria-label="Navegação do cliente">'+
     '<span class="cn-side">'+
     item(["lojas","pesquisa"],"cust-back-lojas","inicio","Início")+
+    item([],"cust-status-menu","camera","STATUS")+
     item(["pedidos","acompanhar"],"cust-my-orders","pedidos","Pedidos",true)+
     "</span>"+
     '<button type="button" class="cn-center'+(active==="loja"?" on":"")+
@@ -19920,6 +20005,7 @@ function viewCustAcompanhar(){
   h+=etaCustomerHtml(o);
   h+=refundCustomerHtml(o);
   h+=orderLikeRowHtml(o);
+  h+=custStatusInviteHtml(o);
   if(info.step>=1&&info.step<3){
     h+='<div class="card center"><div class="small" style="font-weight:800;text-transform:uppercase">Seu código de entrega</div>'+
        '<div class="code-big">'+esc(o.deliveryCode)+"</div>"+
@@ -33693,6 +33779,8 @@ async function doActionInner(action,el){
         openCustPhotoSheet(id,el.getAttribute("data-product"));break;
       case "cust-photo-send":
         await custPhotoSend();break;
+      case "cust-status-menu":
+        openCustStatusMenuSheet();break;
       case "cust-status-post-open":
         openCustStatusPostSheet(id,el.getAttribute("data-product"));break;
       case "cust-status-post-send":
