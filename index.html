@@ -927,12 +927,12 @@ html[data-theme="dark"] .open-switch.state-incompleta,html[data-theme="dark"] .o
 html[data-theme="dark"] .store-state-strip.aberta{background:#12301F;color:#8FE3B4}
 html[data-theme="dark"] .store-state-strip.fechada{background:#3D1712;color:#FFB4A3}
 html[data-theme="dark"] .store-state-strip.incompleta,html[data-theme="dark"] .store-state-strip.conferindo{background:#3A2B08;color:#FFD98A}
-.store-home-row{display:flex;align-items:stretch;gap:9px;margin-bottom:10px}
-.store-gain-pill{flex:1;display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;background:var(--card,#fff);min-width:0}
-.store-gain-pill .e-l{display:block;font-size:11px;font-weight:850;text-transform:uppercase;color:var(--muted);line-height:1.1}
-.store-gain-pill .e-v{font-size:19px;font-weight:950;color:var(--green);white-space:nowrap}
+.store-home-row{display:flex;align-items:stretch;gap:8px;margin-bottom:10px}
+.store-gain-pill{flex:1;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card,#fff);min-width:0}
+.store-gain-pill .e-l{display:block;font-size:10px;font-weight:850;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.store-gain-pill .e-v{font-size:16px;font-weight:950;color:var(--green);white-space:nowrap}
 .store-gain-pill.counting{border-color:var(--green)}
-.store-bell{position:relative;flex:none;width:52px;border-radius:999px;border:1.5px solid var(--line);background:var(--card,#fff);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.store-bell{position:relative;flex:none;width:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card,#fff);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .store-bell .app-ic{width:24px;height:24px}
 .store-bell .bell-dot{position:absolute;top:9px;right:11px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card,#fff)}
 .quick-row.dois.compacta{margin-bottom:10px}
@@ -3478,7 +3478,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.131";
+var APP_VERSION="1.8.132";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -10276,7 +10276,7 @@ function viewRegister(){
      (editing?"":'<p class="hint">É com este WhatsApp e a sua senha que você entra em outro aparelho. Ninguém vê o seu cadastro numa lista.</p>');
   if(role==="store"){
     h+='<label class="fl" for="f-address">Endereço da loja *</label>'+
-       '<input type="text" id="f-address" required value="'+esc(p.address||"")+'" placeholder="Rua, número">'+
+       '<input type="text" id="f-address" required value="'+esc(p.address||"")+'" placeholder="Rua e número, nome do lugar ou esquina">'+
        '<label class="fl" for="f-bairro">Bairro</label>'+
        '<input type="text" id="f-bairro" value="'+esc(p.bairro||"")+'" placeholder="Ex.: Centro">'+
        '<label class="fl" for="f-locurl">Link de localização da loja</label>'+
@@ -12037,8 +12037,12 @@ function viewStoreHome(){
   /* 1.8.124: sem cartao verde duplicado. A chave fica no topo,
      com sinal forte (cor no topo + faixa fina de estado aqui). */
   var stHome=storeStateInfo(m);
-  h+='<div class="store-state-strip '+stHome.key+'" role="status">'+
-     esc(stHome.strip)+"</div>";
+  /* 1.8.132 (dono): aberta nao repete faixa verde — a chave
+     Aberta do topo ja diz. Faixa so quando ha o que resolver:
+     fechada, falta algo, conferindo ou bloqueada. */
+  if(stHome.key!=="aberta")
+    h+='<div class="store-state-strip '+stHome.key+'" role="status">'+
+       esc(stHome.strip)+"</div>";
   h+='<div class="store-home-row">'+storeGainPillHtml(m)+pushBellHtml()+"</div>";
   h+=storeRefundBannerHtml();
   /* 1.8.18: chamar mora no botao central Chamar do menu */
@@ -12145,7 +12149,7 @@ function viewCallForm(){
      '<input type="tel" id="c-phone" inputmode="tel" value="'+esc(draftVal("phone"))+'" placeholder="(99) 9 9999-9999">'+
      '<p class="hint">O código de entrega aparece no pedido. Só envie ao cliente depois que o entregador coletar — e ele só deve passar o código depois de receber e conferir o pedido.</p>';
   h+='<label class="fl" for="c-address">Endereço de entrega *</label>'+
-     '<div class="addr-row"><input type="text" id="c-address" required value="'+esc(draftVal("address"))+'" placeholder="Rua, número">'+
+     '<div class="addr-row"><input type="text" id="c-address" required value="'+esc(draftVal("address"))+'" placeholder="Rua e número, nome do lugar ou esquina">'+
      pinButtonHtml("store-customer","Marcar endereço do cliente no mapa")+"</div>"+
      '<p class="hint pin-hint" id="c-pin-hint">'+
        (draftVal("lat")!==""&&draftVal("lng")!==""?"📍 Local marcado no mapa":"")+"</p>"+
@@ -12326,14 +12330,211 @@ async function fetchWithTimeout(url,opts,ms){
   try{return await fetch(url,Object.assign({},opts,{signal:ctl.signal}))}
   finally{clearTimeout(timer)}
 }
-async function geocode(query){
-  var q=encodeURIComponent(query+", Imperatriz, MA, Brasil");
-  var r=await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+q,
-    {headers:{"Accept":"application/json"}},2500);
-  if(!r.ok)throw new Error("geocode");
+/* 1.8.132 (pedido do dono): busca do jeito que o povo fala, no
+   piloto, no cliente e na loja: nome do local (loja, escola,
+   instituicao), rua esquina com rua e rua entre duas ruas.
+   Esquina/entre: cruzamento real das ruas no mapa (Overpass);
+   nome do local: variantes que o mapa entende (sigla por extenso,
+   escola municipal/estadual, "em frente a..." vira o ponto de
+   referencia). Resultado de outra cidade nao vence o daqui. */
+function addrNorm(t){
+  return String(t||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
+function addrStreetClean(name){
+  var t=addrNorm(name)
+    .replace(/^(a|o|da|do|das|dos)\s+/,"")
+    .replace(/\s+(no|na|em)\s+bairro\s+.+$/,"")
+    .replace(/\s+bairro\s+.+$/,"")
+    .replace(/\s+(imperatriz|maranhao|ma|brasil)(\s+(imperatriz|maranhao|ma|brasil))*$/,"")
+    .replace(/\s+numero\s+\d+$/,"")
+    .replace(/\b0+(\d+)\b/g,"$1")
+    .trim();
+  return t;
+}
+function addrParseCross(q){
+  var t=" "+addrNorm(q)+" ";
+  var T="(rua|avenida|av|travessa|alameda|estrada|rodovia|beco|praca|largo)";
+  function st(type,name){name=addrStreetClean(name);
+    return name.length>=2?{type:type==="av"?"avenida":type,name:name}:null}
+  var m=t.match(new RegExp("\\b"+T+"\\s+(.+?)\\s+entre\\s+(?:a\\s+|o\\s+)?"+T+
+    "\\s+(.+?)\\s+e\\s+(?:a\\s+|o\\s+)?"+T+"\\s+(.+?)\\s*$"));
+  if(m){var a=st(m[1],m[2]),b=st(m[3],m[4]),c=st(m[5],m[6]);
+    if(a&&b&&c)return {kind:"entre",a:a,b:b,c:c}}
+  m=t.match(new RegExp("\\b(?:esquina|cruzamento)(?:\\s+da|\\s+do)?\\s+"+T+
+    "\\s+(.+?)\\s+com\\s+(?:a\\s+|o\\s+)?"+T+"\\s+(.+?)\\s*$"));
+  if(!m)m=t.match(new RegExp("\\b"+T+"\\s+(.+?)\\s+(?:esquina|cruzamento)\\s+com\\s+(?:a\\s+|o\\s+)?"+
+    T+"\\s+(.+?)\\s*$"));
+  if(!m)m=t.match(new RegExp("\\b"+T+"\\s+(.+?)\\s+(?:com|x)\\s+(?:a\\s+|o\\s+)?"+
+    T+"\\s+(.+?)\\s*$"));
+  if(m){var a2=st(m[1],m[2]),b2=st(m[3],m[4]);
+    if(a2&&b2&&a2.name!==b2.name)return {kind:"esquina",a:a2,b:b2}}
+  return null;
+}
+function addrStreetLabel(st){
+  var type=st.type.charAt(0).toUpperCase()+st.type.slice(1);
+  var name=st.name.split(" ").map(function(w){
+    return /^(de|da|do|das|dos|e)$/.test(w)?w
+      :w.charAt(0).toUpperCase()+w.slice(1)}).join(" ");
+  return type+" "+name;
+}
+function addrCrossLabel(cross){
+  if(cross.kind==="entre")
+    return addrStreetLabel(cross.a)+", entre "+addrStreetLabel(cross.b)+
+      " e "+addrStreetLabel(cross.c);
+  return "Esquina da "+addrStreetLabel(cross.a)+" com a "+
+    addrStreetLabel(cross.b);
+}
+function addrNameRegex(st){
+  function pat(s){
+    return s.split(" ").map(function(w){
+      if(/^\d+$/.test(w))return "0*"+(w.replace(/^0+/,"")||"0");
+      return w.split("").map(function(ch){
+        var map={a:"[aáàâã]",e:"[eéê]",i:"[ií]",o:"[oóôõ]",u:"[uú]",c:"[cç]"};
+        return map[ch]||ch;
+      }).join("");
+    }).join("\\s+");
+  }
+  var full=st.type+" "+st.name,alts=[pat(full),pat(st.name)];
+  if(/longitudinal/.test(full))
+    alts.push(pat(full.replace(/longitudinal/g,"longitudina")));
+  if(/longitudina(?!l)/.test(full))
+    alts.push(pat(full.replace(/longitudina(?!l)/g,"longitudinal")));
+  return "^("+alts.join("|")+")$";
+}
+async function addrIntersection(a,b,timeoutMs){
+  var q="[out:json][timeout:10];"+
+    "way[\"highway\"][\"name\"~\""+addrNameRegex(a)+"\",i]"+
+    "(around:30000,-5.5265,-47.4917)->.a;"+
+    "way[\"highway\"][\"name\"~\""+addrNameRegex(b)+"\",i]"+
+    "(around:30000,-5.5265,-47.4917)->.b;"+
+    "node(w.a)(w.b);out body 5;";
+  var r=await fetchWithTimeout("https://overpass-api.de/api/interpreter",
+    {method:"POST",
+     headers:{"Content-Type":"application/x-www-form-urlencoded"},
+     body:"data="+encodeURIComponent(q)},timeoutMs||8000);
+  if(!r.ok)throw new Error("esquina");
   var j=await r.json();
-  if(!j.length)return null;
-  return {lat:parseFloat(j[0].lat),lng:parseFloat(j[0].lon)};
+  var els=(j.elements||[]).filter(function(e){return e.lat!=null&&e.lon!=null});
+  if(!els.length)return null;
+  var center={lat:-5.5265,lng:-47.4917};
+  els.sort(function(x,y){
+    return (haversineKm(center,{lat:x.lat,lng:x.lon})||999)-
+           (haversineKm(center,{lat:y.lat,lng:y.lon})||999)});
+  return {lat:els[0].lat,lng:els[0].lon};
+}
+async function addrCrossPoint(cross,timeoutMs){
+  if(cross.kind==="entre"){
+    var both=await Promise.all([
+      addrIntersection(cross.a,cross.b,timeoutMs).catch(function(){return null}),
+      addrIntersection(cross.a,cross.c,timeoutMs).catch(function(){return null})]);
+    if(both[0]&&both[1])
+      return {lat:(both[0].lat+both[1].lat)/2,
+              lng:(both[0].lng+both[1].lng)/2};
+    return both[0]||both[1];
+  }
+  return addrIntersection(cross.a,cross.b,timeoutMs);
+}
+function addrPlaceVariants(q){
+  var clean=addrNorm(q),list=[],seen={};
+  function add(x){
+    x=String(x||"").replace(/\s+/g," ").trim();
+    if(x.length>=3&&!seen[x]){seen[x]=1;list.push(x)}
+  }
+  /* ponto de referencia: "em frente a farmacia X" busca a farmacia */
+  var m=clean.match(/\b(?:em frente|defronte|ao lado|perto|atras|junto)\s+(?:a|ao|de|da|do|das|dos)\s+(.+)$/);
+  if(m)add(m[1]);
+  var base=clean.replace(/^(fica|e|eh)\s+(na|no|em|a|o)?\s*/,"");
+  add(base);
+  var sig={upa:"unidade de pronto atendimento",
+    ubs:"unidade basica de saude",
+    ifma:"instituto federal do maranhao",
+    ufma:"universidade federal do maranhao",
+    uemasul:"universidade estadual da regiao tocantina do maranhao",
+    senai:"senai",sesc:"sesc",sesi:"sesi",inss:"inss"};
+  Object.keys(sig).forEach(function(w){
+    if(new RegExp("\\b"+w+"\\b").test(base)){
+      add(base.replace(new RegExp("\\b"+w+"\\b"),sig[w]));
+      add(sig[w]);
+    }
+  });
+  if(/\bposto de saude\b/.test(base))
+    add(base.replace(/\bposto de saude\b/,"unidade basica de saude"));
+  if(/\brodoviaria\b/.test(base))
+    add(base.replace(/\brodoviaria\b/,"terminal rodoviario"));
+  if(/\b(escola|colegio)\b/.test(base)){
+    var rest=base.replace(/\b(escola|colegio|municipal|estadual)\b/g," ")
+      .replace(/\s+/g," ").trim();
+    if(rest.length>=3){
+      add("escola municipal "+rest);
+      add("escola estadual "+rest);
+      add("colegio "+rest);
+      add(rest);
+    }
+  }
+  return list.slice(0,6);
+}
+function addrPlaceIcon(x){
+  var c=x&&x.class||"",t=x&&x.type||"";
+  if(t==="school"||t==="university"||t==="college"||t==="kindergarten")
+    return "🏫";
+  if(t==="hospital"||t==="clinic"||t==="doctors")return "🏥";
+  if(t==="pharmacy")return "💊";
+  if(t==="place_of_worship")return "⛪";
+  if(t==="fuel")return "⛽";
+  if(t==="bus_station"||t==="station")return "🚌";
+  if(c==="aeroway")return "✈️";
+  if(c==="shop")return "🏪";
+  if(c==="tourism")return "🏨";
+  if(c==="leisure")return "🌳";
+  if(c==="office"||t==="townhall"||t==="courthouse")return "🏛️";
+  if(c==="highway")return "🛣️";
+  return "📍";
+}
+async function addrNominatimSearch(query,limit,timeoutMs){
+  var u="https://nominatim.openstreetmap.org/search?format=jsonv2"+
+    "&addressdetails=1&limit="+(limit||5)+"&countrycodes=br"+
+    "&accept-language=pt-BR&viewbox=-47.70,-5.32,-47.28,-5.72&bounded=0&q="+
+    encodeURIComponent(query);
+  var r=await fetchWithTimeout(u,{headers:{"Accept":"application/json"}},
+    timeoutMs||4500);
+  if(!r.ok)throw new Error("busca");
+  return r.json();
+}
+function addrPickNear(list){
+  var center={lat:-5.5265,lng:-47.4917},fallback=null;
+  var items=(list||[]).map(function(x){
+    return {x:x,lat:parseFloat(x.lat),lng:parseFloat(x.lon)}})
+    .filter(function(r){return !isNaN(r.lat)&&!isNaN(r.lng)});
+  for(var i=0;i<items.length;i++){
+    var km=haversineKm(center,items[i]);
+    items[i].km=km;
+    if(km!=null&&km<=40)return items[i];
+    if(!fallback||(km!=null&&km<fallback.km))fallback=items[i];
+  }
+  return fallback;
+}
+async function geocode(query){
+  var cross=addrParseCross(query);
+  if(cross){
+    try{var cp=await addrCrossPoint(cross,7000);if(cp)return cp}catch(e){}
+  }
+  var variants=[String(query||"").trim()];
+  addrPlaceVariants(query).forEach(function(v){
+    if(addrNorm(v)!==addrNorm(query))variants.push(v)});
+  var fallback=null;
+  for(var i=0;i<Math.min(variants.length,4);i++){
+    try{
+      var list=await addrNominatimSearch(
+        variants[i]+", Imperatriz, MA, Brasil",5,2500);
+      var pick=addrPickNear(list);
+      if(pick&&pick.km!=null&&pick.km<=40)
+        return {lat:pick.lat,lng:pick.lng};
+      if(pick&&!fallback)fallback=pick;
+    }catch(e){if(i===0&&variants.length===1)throw e}
+  }
+  return fallback?{lat:fallback.lat,lng:fallback.lng}:null;
 }
 /* ===== endereço FIXO da loja =====
    Regra do dono (2026-12-15): o pino da loja no mapa do cliente
@@ -19207,7 +19408,7 @@ function custDadosSheetHtml(){
     (ac?'<p class="hint">Para o cupom entrar, o pedido precisa usar o WhatsApp do cadastro ('+
         esc(fmtPhone(ac.phone))+").</p>":"")+
     '<label class="fl" for="cd-address">Endereço salvo</label>'+
-    '<input type="text" id="cd-address" value="'+esc(saved.address)+'" placeholder="Rua, número" autocomplete="street-address">'+
+    '<input type="text" id="cd-address" value="'+esc(saved.address)+'" placeholder="Rua e número, nome do lugar ou esquina" autocomplete="street-address">'+
     '<label class="fl" for="cd-bairro">Bairro</label>'+
     '<input type="text" id="cd-bairro" value="'+esc(saved.bairro)+'" placeholder="Ex.: Bacuri">'+
     '<label class="fl" for="cd-reference">Ponto de referência</label>'+
@@ -20054,7 +20255,7 @@ function viewCustCheckout(){
     '<label class="fl" for="co-phone">WhatsApp *</label>'+
     '<input type="tel" id="co-phone" required inputmode="tel" value="'+esc(cust.phone||"")+'" placeholder="(99) 9 9999-9999" autocomplete="tel">'+
     '<label class="fl" for="co-address">Endereço *</label>'+
-    '<div class="addr-row"><input type="text" id="co-address" required value="'+esc(custDeliveryAddress().address||"")+'" placeholder="Rua, número" autocomplete="street-address">'+
+    '<div class="addr-row"><input type="text" id="co-address" required value="'+esc(custDeliveryAddress().address||"")+'" placeholder="Rua e número, nome do lugar ou esquina" autocomplete="street-address">'+
     pinButtonHtml("checkout","Marcar seu endereço de entrega no mapa")+"</div>"+
     '<p class="hint pin-hint" id="co-pin-hint">'+(custDeliveryPoint()?"📍 Local marcado no mapa":"")+"</p>"+
     '<label class="fl" for="co-bairro">Bairro *</label>'+
@@ -21005,7 +21206,7 @@ function viewCustEncomenda(){
     '<label class="fl" for="enc-sender-phone">Seu WhatsApp *</label>'+
     '<input type="tel" id="enc-sender-phone" required inputmode="tel" value="'+esc(v("senderPhone",cust.phone||(ac&&ac.phone)))+'" placeholder="(99) 9 9999-9999" autocomplete="tel">'+
     '<label class="fl" for="enc-pickup-address">Onde buscar *</label>'+
-    '<div class="addr-row"><input type="text" id="enc-pickup-address" required value="'+esc(v("pickupAddress",cust.address))+'" placeholder="Rua, número" autocomplete="street-address">'+
+    '<div class="addr-row"><input type="text" id="enc-pickup-address" required value="'+esc(v("pickupAddress",cust.address))+'" placeholder="Rua e número, nome do lugar ou esquina" autocomplete="street-address">'+
     pinButtonHtml("enc-pickup","Marcar local de coleta no mapa")+"</div>"+
     '<p class="hint pin-hint" id="enc-pickup-pin-hint">'+
       (dr.pickupLat!=null&&dr.pickupLng!=null?"📍 Local marcado no mapa":"")+"</p>"+
@@ -21030,7 +21231,7 @@ function viewCustEncomenda(){
     '<label class="fl" for="enc-receiver-phone">WhatsApp de quem recebe *</label>'+
     '<input type="tel" id="enc-receiver-phone" required inputmode="tel" value="'+esc(v("receiverPhone",""))+'" placeholder="(99) 9 9999-9999">'+
     '<label class="fl" for="enc-address">Endereço de entrega *</label>'+
-    '<div class="addr-row"><input type="text" id="enc-address" required value="'+esc(v("address",""))+'" placeholder="Rua, número">'+
+    '<div class="addr-row"><input type="text" id="enc-address" required value="'+esc(v("address",""))+'" placeholder="Rua e número, nome do lugar ou esquina">'+
     pinButtonHtml("enc-delivery","Marcar endereço de entrega no mapa")+"</div>"+
     '<p class="hint pin-hint" id="enc-delivery-pin-hint">'+
       (dr.deliveryLat!=null&&dr.deliveryLng!=null?"📍 Local marcado no mapa":"")+"</p>"+
@@ -24786,7 +24987,7 @@ function openPilotEditDest(mode){
        (stops.length?" (as paradas continuam)":"")+
        ". Escolha o novo destino: a rota recalcula na hora.")+"</p>"+
     '<div class="pilot-search-row">'+
-    '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
+    '<input type="text" id="pilot-q" placeholder="Rua, nome do lugar ou esquina" '+
     'autocomplete="off" enterkeyhint="search" aria-label="Buscar destino">'+
     '<button type="button" class="pilot-mic" id="pilot-voice-btn" data-action="pilot-voice" '+
     'aria-label="Falar o destino">'+appIcon("mic")+"</button>"+
@@ -24977,7 +25178,7 @@ function openPilotSheet(){
     '<p class="pilot-sub">Particular, sem pedido e sem ninguém vendo. '+
     "A calculadora mostra quanto cobrar antes de sair.</p>"+
     '<div class="pilot-search-row">'+
-    '<input type="text" id="pilot-q" placeholder="Digite rua, número ou lugar" '+
+    '<input type="text" id="pilot-q" placeholder="Rua, nome do lugar ou esquina" '+
     'autocomplete="off" enterkeyhint="search" aria-label="Buscar destino">'+
     '<button type="button" class="pilot-mic" id="pilot-voice-btn" data-action="pilot-voice" '+
     'aria-label="Falar o destino">'+appIcon("mic")+"</button>"+
@@ -25078,6 +25279,9 @@ function pilotQueryVariants(q){
   }
   add(noBairro+", "+city);
   add(clean+", "+city);
+  /* 1.8.132: nome do local (escola, loja, instituicao) e
+     referencia ("em frente a...") do jeito que o mapa entende */
+  addrPlaceVariants(clean).forEach(function(v){add(v+", "+city)});
   /* nome no mapa pode estar no singular: Colinas Park x Colina Park */
   var singular=noBairro.split(" ").map(function(w){
     return w.length>4&&/s$/.test(w)?w.slice(0,-1):w}).join(" ");
@@ -25185,6 +25389,23 @@ async function pilotSearch(){
   var seen={};
   S._pilotResults.forEach(function(x){
     seen[Number(x.lat).toFixed(4)+","+Number(x.lng).toFixed(4)]=1});
+  var pinned=local.length;
+  /* 1.8.132: "rua X esquina com rua Y" / "rua X entre Y e Z"
+     cai no cruzamento real, no topo da lista */
+  var cross=addrParseCross(q);
+  if(cross){
+    try{
+      var cp=await addrCrossPoint(cross,8000);
+      if(seq!==S._pilotSearchSeq)return;
+      if(cp){
+        S._pilotResults.unshift({name:addrCrossLabel(cross),
+          addr:"Imperatriz-MA",lat:cp.lat,lng:cp.lng,icon:"✚"});
+        seen[cp.lat.toFixed(4)+","+cp.lng.toFixed(4)]=1;
+        pinned++;
+        paint("Buscando mais lugares…");
+      }
+    }catch(e){if(seq!==S._pilotSearchSeq)return}
+  }
   var variants=pilotQueryVariants(q),tried=0,netFail=false,foundAt=-1;
   for(var vi=0;vi<variants.length;vi++){
     if(S._pilotResults.length>=6)break;
@@ -25210,9 +25431,10 @@ async function pilotSearch(){
         var parts=String(x.display_name||"").split(",")
           .map(function(t){return t.trim()});
         S._pilotResults.push({name:x.name||parts[0]||q,
-          addr:parts.slice(0,4).join(", "),lat:lat,lng:lng});
+          addr:parts.slice(0,4).join(", "),lat:lat,lng:lng,
+          icon:addrPlaceIcon(x)});
       });
-      pilotRankResults(local.length,pos);
+      pilotRankResults(pinned,pos);
       if(S._pilotResults.length){
         if(foundAt<0)foundAt=vi;
         paint("");
@@ -25225,7 +25447,7 @@ async function pilotSearch(){
     }
   }
   if(seq!==S._pilotSearchSeq)return;
-  pilotRankResults(local.length,pos);
+  pilotRankResults(pinned,pos);
   if(S._pilotResults.length){paint("");return}
   /* beco sem saida nao: mostra o que entendeu e os jeitos de sair */
   var clean=pilotCleanQuery(q).replace(/\bbairro\b/g," ")
@@ -31560,7 +31782,7 @@ function pinSearchMessage(msg){
 async function searchPinPlace(){
   var st=pinMapState;if(!st||st.closed)return;
   var q=fieldVal("pin-search");
-  if(q.length<3){pinSearchMessage("Digite o nome da rua ou do bairro para buscar.");return}
+  if(q.length<3){pinSearchMessage("Digite a rua, o nome do lugar ou a esquina para buscar.");return}
   if(st.searchAbort)try{st.searchAbort.abort()}catch(e){}
   var ctrl=(window.AbortController)?new AbortController():null;
   st.searchAbort=ctrl;
@@ -31569,30 +31791,65 @@ async function searchPinPlace(){
   if(box)box.innerHTML='<div class="hint">Buscando “'+esc(q)+'” em Imperatriz…</div>';
   var timer=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
   try{
-    var u="https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1"+
-      "&limit=5&countrycodes=br&accept-language=pt-BR"+
-      "&viewbox=-47.68,-5.32,-47.30,-5.74&bounded=0&q="+
-      encodeURIComponent(q+", Imperatriz, MA, Brasil");
-    var r=await fetch(u,Object.assign({headers:{"Accept":"application/json"}},
-      ctrl?{signal:ctrl.signal}:{}));
-    if(!r.ok)throw new Error("search");
-    var list=await r.json();
+    /* 1.8.132: esquina/entre ruas e nome do local tambem aqui
+       (cliente, loja e Adm marcam o pino do mesmo jeito) */
+    var list=[],seenPin={};
+    var cross=addrParseCross(q);
+    if(cross){
+      try{
+        var cp=await addrCrossPoint(cross,8000);
+        if(st.closed||seq!==st.searchSeq||pinMapState!==st)return;
+        if(cp){
+          list.push({lat:String(cp.lat),lon:String(cp.lng),
+            name:addrCrossLabel(cross),class:"highway",type:"crossing",
+            display_name:addrCrossLabel(cross)+", Imperatriz, Maranhão",
+            address:{}});
+          seenPin[cp.lat.toFixed(4)+","+cp.lng.toFixed(4)]=1;
+        }
+      }catch(e){}
+    }
+    var pinVariants=[q];
+    addrPlaceVariants(q).forEach(function(v){
+      if(addrNorm(v)!==addrNorm(q))pinVariants.push(v)});
+    for(var vi=0;vi<Math.min(pinVariants.length,4)&&list.length<5;vi++){
+      if(vi>0&&list.length>=3)break;
+      try{
+        var u="https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1"+
+          "&limit=5&countrycodes=br&accept-language=pt-BR"+
+          "&viewbox=-47.68,-5.32,-47.30,-5.74&bounded=0&q="+
+          encodeURIComponent(pinVariants[vi]+", Imperatriz, MA, Brasil");
+        var r=await fetch(u,Object.assign({headers:{"Accept":"application/json"}},
+          ctrl?{signal:ctrl.signal}:{}));
+        if(!r.ok)throw new Error("search");
+        var found=await r.json();
+        if(st.closed||seq!==st.searchSeq||pinMapState!==st)return;
+        (found||[]).forEach(function(x){
+          var k=parseFloat(x.lat).toFixed(4)+","+parseFloat(x.lon).toFixed(4);
+          if(seenPin[k])return;seenPin[k]=1;list.push(x)});
+      }catch(e){
+        if(st.closed||seq!==st.searchSeq||pinMapState!==st)return;
+        if(vi===0&&!list.length)throw e;
+      }
+    }
     if(st.closed||seq!==st.searchSeq||pinMapState!==st)return;
     if(!list.length){
-      pinSearchMessage("Não achei essa rua/bairro. Confira a escrita ou arraste o mapa até o local.");
+      pinSearchMessage("Não achei esse lugar. Tente o nome da loja/escola, a rua com número ou “rua X esquina com rua Y” — ou arraste o mapa até o local.");
       return;
     }
     st.searchResults=list.map(function(j){
       var parsed=parseNominatimAddress(j);
       var first=String(j.display_name||"").split(",")[0].trim();
+      var nomeLocal=(j.name&&j.class!=="highway")?j.name:"";
       return {lat:parseFloat(j.lat),lng:parseFloat(j.lon),
-        address:parsed.address,bairro:parsed.bairro,cityLabel:parsed.cityLabel,
-        label:parsed.address||j.name||first||"Local encontrado",
-        sub:[parsed.bairro,parsed.cityLabel].filter(Boolean).join(" • ")||
-            String(j.display_name||"")};
+        address:parsed.address||nomeLocal,bairro:parsed.bairro,
+        cityLabel:parsed.cityLabel,
+        label:(nomeLocal?addrPlaceIcon(j)+" "+nomeLocal:"")||
+          parsed.address||j.name||first||"Local encontrado",
+        sub:[nomeLocal?parsed.address:"",parsed.bairro,parsed.cityLabel]
+          .filter(Boolean).join(" • ")||String(j.display_name||"")};
     }).filter(function(x){return !isNaN(x.lat)&&!isNaN(x.lng)});
     if(!st.searchResults.length){
-      pinSearchMessage("Não achei essa rua/bairro. Arraste o mapa até o local.");
+      pinSearchMessage("Não achei esse lugar. Arraste o mapa até o local.");
       return;
     }
     box.innerHTML=st.searchResults.map(function(x,i){
@@ -31826,8 +32083,8 @@ function openPinMap(target,opener){
           :cfg.subtitle)+"</div></div>"+
       "</div>"+
       '<div class="pin-search-wrap"><div class="pin-search-row">'+
-        '<input type="text" id="pin-search" placeholder="Buscar rua ou bairro" '+
-          'autocomplete="off" enterkeyhint="search" aria-label="Buscar rua ou bairro">'+
+        '<input type="text" id="pin-search" placeholder="Rua, nome do lugar ou esquina" '+
+          'autocomplete="off" enterkeyhint="search" aria-label="Buscar rua, nome do lugar ou esquina">'+
         '<button type="button" class="pin-search-btn" id="pin-search-btn">Buscar</button>'+
       '</div><div class="pin-search-results" id="pin-search-results"></div></div>'+
       '<div class="pin-map-wrap">'+
