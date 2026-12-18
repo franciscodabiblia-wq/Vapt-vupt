@@ -3237,6 +3237,25 @@ main.cust-main .store-card.vv-store-row strong{font-size:16.5px;line-height:1.15
 .ch-pin.em-breve .ch-pin-img{width:32px;height:32px;opacity:.82}
 .ch-pin.em-breve .app-ic{width:13px;height:13px}
 .ch-cluster{width:38px;height:38px}.ch-cluster-n{width:34px;height:34px;font-size:14px;opacity:.92}
+/* 1.8.122: editor Adm dos circulos de categoria (automatico a priori) */
+.adm-cat-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;
+ margin:0 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.adm-cat-row.oculta{opacity:.58}
+.adm-cat-main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;border:0;
+ background:transparent;color:var(--ink);font:inherit;text-align:left;padding:2px;cursor:pointer}
+.adm-cat-ball{position:relative;width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden;
+ border:2px solid #fff;background:linear-gradient(145deg,#FFF3C4,#FFE0B2);
+ box-shadow:0 5px 14px rgba(122,58,0,.18);display:flex;align-items:center;justify-content:center}
+.adm-cat-ball img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adm-cat-ball svg{width:36px;height:36px;position:relative;z-index:1}
+.adm-cat-ball.grande{width:88px;height:88px;margin:4px auto 8px}
+.adm-cat-ball.grande svg{width:54px;height:54px}
+.adm-cat-move{display:flex;flex-direction:column;gap:4px;flex:none}
+.adm-cat-move button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+ background:var(--soft);color:var(--ink);font:inherit;font-size:19px;font-weight:950;cursor:pointer}
+.adm-cat-move button:disabled{opacity:.32;cursor:default}
+.adm-cat-preview{text-align:center}
+.adm-cat-row .linha-s{white-space:normal;line-height:1.3}
 </style>
 </head>
 <body>
@@ -3349,7 +3368,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.121";
+var APP_VERSION="1.8.122";
 /* 1.8.81 leva 2: ponte com o app instalado (Capacitor). No navegador
    nada muda: voz do navegador e foto pelo seletor, com os mesmos
    cuidados. No APK: voz nativa do Android (plugin VaptVoice) e
@@ -4541,7 +4560,8 @@ var DEFAULT_SETTINGS={
   /* chamada um por vez (1.8.32): so entra na fila quem esta a ate
      callRadiusKm da loja; area de atuacao p/ aviso de longe */
   callRadiusKm:6, areaName:"Colina Park", areaLat:-5.565, areaLng:-47.465,
-  nextOrderNumber:1
+  nextOrderNumber:1,
+  homeCategories:[] /* 1.8.122: ajustes do Adm nos circulos; vazio = automatico */
 };
 var S={
   mode:"boot",            /* boot | setup | local | cloud */
@@ -8237,6 +8257,7 @@ function appIcon(n){
     trajeto:'<path d="M12 21v-5.5"/><path d="M12 15.5c0-3.8-4.8-4-4.8-8.5"/><path d="M12 15.5c0-3.8 4.8-4 4.8-8.5"/><path d="M4.7 9.5 7.2 5.8l2.5 3.7"/><path d="M14.3 9.5l2.5-3.7 2.5 3.7"/>',
     'pin-troca':'<path d="M10 20.5s-5.2-4.5-5.2-8.6a5.2 5.2 0 0 1 10.4 0c0 4.1-5.2 8.6-5.2 8.6z"/><circle cx="10" cy="11.7" r="2"/><path d="M15.8 15.2h4.4M18.5 13.5l1.7 1.7-1.7 1.7M20.2 19.4h-4.4M17.5 17.7l-1.7 1.7 1.7 1.7"/>',
     'pin-mais':'<path d="M10.5 21s-6-5.2-6-9.7a6 6 0 0 1 12 0c0 4.5-6 9.7-6 9.7z"/><circle cx="10.5" cy="11" r="2.2"/><path d="M18.5 14.5v6M15.5 17.5h6"/>',
+    circulos:'<circle cx="7.5" cy="7.5" r="4"/><circle cx="16.5" cy="7.5" r="4"/><circle cx="7.5" cy="16.5" r="4"/><circle cx="16.5" cy="16.5" r="4"/>',
     'olho-fechado':'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.2 6 9.2 6a16.6 16.6 0 0 1-2.7 3.3M6.1 8A16.4 16.4 0 0 0 2.8 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/>'
   };
   return '<svg class="app-ic" viewBox="0 0 24 24" aria-hidden="true">'+(p[n]||"")+"</svg>";
@@ -12356,7 +12377,7 @@ async function decodeScaledImage(file,maxDim){
    capture continua, com decode reduzido (decodeScaledImage).
    O resultado entra no MESMO input, entao todos os fluxos
    (perfil, cardapio, ocorrencia, comprovante) seguem iguais. */
-var VV_CAM_MAX={"pf-photo-cam":560,"menu-photo-cam":1080,
+var VV_CAM_MAX={"pf-photo-cam":560,"menu-photo-cam":1080,"adm-cat-photo-cam":320,
   "cust-photo-cam":320,"pp-photo-cam":512,"courier-photo-cam":512,
   "occ-photo-cam":900};
 /* 1.8.85: camera nativa propria (plugin VaptCamera). O plugin
@@ -12373,17 +12394,22 @@ function vvPhotoFileFromBase64(b64){
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new File([bytes],"foto-vapt.jpg",{type:"image/jpeg"});
 }
-function vvApplyNativePhoto(inputId,b64,proofId,tries){
+function vvApplyNativePhoto(inputId,b64,proofId,tries,admCatQ){
   tries=tries||0;
   var input=inputId?document.getElementById(inputId):null;
   if(!input&&inputId==="pp-photo-cam"&&tries===0){
     try{openPilotProfile()}catch(e){}
     input=document.getElementById(inputId);
   }
+  if(!input&&inputId==="adm-cat-photo-cam"&&admCatQ&&S.adminAuthed&&tries===0){
+    try{S.screen="admin";S.adminTab="categorias";render();
+      openAdmCatSheet(admCatQ)}catch(e){}
+    input=document.getElementById(inputId);
+  }
   if(!input){
     if(tries<6){
       setTimeout(function(){
-        vvApplyNativePhoto(inputId,b64,proofId,tries+1)},700);
+        vvApplyNativePhoto(inputId,b64,proofId,tries+1,admCatQ)},700);
       return;
     }
     toast("Sua foto foi tirada, mas a tela dela fechou. "+
@@ -12407,13 +12433,14 @@ async function vvRestoreNativePhoto(){
       try{pend=JSON.parse(localStorage.getItem("vv_cam_pending")||"null")}
       catch(e){}
       vvApplyNativePhoto(photo.inputId||(pend&&pend.inputId)||"",
-        photo.base64String,pend&&pend.proofId,0);
+        photo.base64String,pend&&pend.proofId,0,pend&&pend.admCatQ);
     }
   }catch(e){}
   try{localStorage.removeItem("vv_cam_pending")}catch(e){}
 }
 async function vvNativePhoto(input){
   var proofId=input.getAttribute("data-proof-input");
+  var admCatQ=input.id==="adm-cat-photo-cam"?input.getAttribute("data-id"):null;
   var maxDim=proofId?1200:(VV_CAM_MAX[input.id]||900);
   var front=/photo-cam$/.test(input.id||"")&&
     input.getAttribute("capture")==="user";
@@ -12421,14 +12448,14 @@ async function vvNativePhoto(input){
   if(own&&own.takePhoto){
     try{
       try{localStorage.setItem("vv_cam_pending",JSON.stringify(
-        {inputId:input.id||"",proofId:proofId||"",at:Date.now()}))}
+        {inputId:input.id||"",proofId:proofId||"",admCatQ:admCatQ||"",at:Date.now()}))}
       catch(e){}
       toast("Abrindo a câmera…",2200);
       var photo=await own.takePhoto({maxDim:maxDim,quality:72,
         front:front,inputId:input.id||""});
       try{localStorage.removeItem("vv_cam_pending")}catch(e){}
       if(!photo||photo.cancelled||!photo.base64String)return true;
-      vvApplyNativePhoto(input.id,photo.base64String,proofId,0);
+      vvApplyNativePhoto(input.id,photo.base64String,proofId,0,admCatQ);
       return true;
     }catch(e){
       try{localStorage.removeItem("vv_cam_pending")}catch(e2){}
@@ -12452,7 +12479,7 @@ async function vvNativePhoto(input){
       direction:front?"FRONT":"REAR",
       promptLabelHeader:"Foto",promptLabelCancel:"Cancelar"});
     if(!photo2||!photo2.base64String)return true; /* cancelou */
-    vvApplyNativePhoto(input.id,photo2.base64String,proofId,0);
+    vvApplyNativePhoto(input.id,photo2.base64String,proofId,0,admCatQ);
     return true;
   }catch(e){
     var msg=String((e&&e.message)||e||"");
@@ -17196,6 +17223,83 @@ var CUST_CATS=[
   {q:"sushi",name:"Sushi"},
   {q:"massa",name:"Massas"}
 ];
+/* 1.8.122 (dono): circulos AUTOMATICOS a priori — foto do cardapio
+   ou desenho, ordem pelas lojas abertas. O Adm pode editar nome,
+   foto (camera/galeria), ordem e mostrar/esconder em
+   Adm -> Categorias; ajustes esparsos em settings.homeCategories
+   (admin escreve, cliente le pelas regras atuais, sem regra nova).
+   O caminho da busca (q) nunca muda: renomear nao quebra o filtro.
+   Restaurar apaga o ajuste e volta o automatico. */
+function homeCatPhotoOk(x){
+  return x&&/^data:image\/(jpeg|png|webp);base64,/.test(x)&&x.length<45000?x:"";
+}
+function homeCatOverrides(){
+  var saved=S.settings&&S.settings.homeCategories;
+  if(!Array.isArray(saved))return [];
+  var valid={},seen={},out=[];
+  CUST_CATS.forEach(function(c){valid[c.q]=1});
+  saved.forEach(function(x){
+    if(!x||!valid[x.q]||seen[x.q])return;
+    seen[x.q]=1;
+    var o={q:String(x.q)};
+    if(x.name&&String(x.name).trim())o.name=String(x.name).trim().slice(0,28);
+    var ph=homeCatPhotoOk(x.photoData);if(ph)o.photoData=ph;
+    if(x.hidden)o.hidden=true;
+    if(x.order!=null&&isFinite(Number(x.order)))o.order=Number(x.order);
+    if(Object.keys(o).length>1)out.push(o);
+  });
+  return out;
+}
+function homeCatOverride(q){
+  return homeCatOverrides().find(function(x){return x.q===q})||null;
+}
+function custCatsEffective(includeHidden){
+  return CUST_CATS.map(function(c,i){
+    var ov=homeCatOverride(c.q)||{};
+    return {q:c.q,name:ov.name||c.name,defaultName:c.name,
+      photoData:ov.photoData||"",hidden:!!ov.hidden,
+      order:ov.order!=null?ov.order:null,i:i,edited:!!homeCatOverride(c.q)};
+  }).filter(function(c){return includeHidden||!c.hidden});
+}
+function custCatsOrdered(includeHidden){
+  var arr=custCatsEffective(includeHidden).map(function(c){
+    return Object.assign({},c,{n:custCatOpenCount(c.q),
+      soon:custCatSoonCount(c.q)})});
+  var hasOrder=arr.some(function(c){return c.order!=null});
+  return arr.sort(function(a,b){
+    if(hasOrder){
+      if(a.order!=null&&b.order!=null&&a.order!==b.order)
+        return a.order-b.order;
+      if(a.order!=null&&b.order==null)return -1;
+      if(a.order==null&&b.order!=null)return 1;
+    }
+    return b.n-a.n||b.soon-a.soon||a.i-b.i;
+  });
+}
+async function saveHomeCategories(list){
+  if(JSON.stringify(list).length>650000)
+    throw new Error("Fotos demais para guardar de uma vez. Troque uma foto por vez.");
+  var prev=S.settings.homeCategories;
+  S.settings.homeCategories=list;
+  try{await dbSet("settings","main",{homeCategories:list})}
+  catch(e){S.settings.homeCategories=prev;throw e}
+}
+async function patchHomeCategory(q,patch){
+  var def=CUST_CATS.find(function(c){return c.q===q});
+  if(!def)throw new Error("Categoria não encontrada.");
+  var list=homeCatOverrides(),idx=list.findIndex(function(x){return x.q===q});
+  var next=Object.assign({},idx>=0?list[idx]:{q:q},patch||{});
+  if(!next.name||next.name===def.name)delete next.name;
+  else next.name=String(next.name).trim().slice(0,28);
+  if(!homeCatPhotoOk(next.photoData))delete next.photoData;
+  if(!next.hidden)delete next.hidden;
+  if(next.order==null||!isFinite(Number(next.order)))delete next.order;
+  else next.order=Number(next.order);
+  if(Object.keys(next).length<=1){if(idx>=0)list.splice(idx,1)}
+  else if(idx>=0)list[idx]=next;else list.push(next);
+  await saveHomeCategories(list);
+  return next;
+}
 /* desenho simples de cada segmento (traco no padrao do app) */
 function custCatIcon(q){
   var p={
@@ -17277,18 +17381,16 @@ function custCatsHtml(){
      nome embaixo, fileira longa de rolagem com praticamente
      todos os segmentos. Toque filtra/busca como antes; selo
      verde = lojas abertas de verdade; "em breve" honesto. */
-  var catsOrdenadas=CUST_CATS.map(function(c,i){return{c:c,i:i,
-      n:custCatOpenCount(c.q),soon:custCatSoonCount(c.q)}})
-    .sort(function(a,b){return b.n-a.n||b.soon-a.soon||a.i-b.i});
+  var catsOrdenadas=custCatsOrdered(false);
   return '<div class="ch-cats" aria-label="Fome de quê? Escolha uma categoria">'+
-    catsOrdenadas.map(function(x){
-      var c=x.c,n=x.n,soon=x.soon;
+    catsOrdenadas.map(function(c){
+      var n=c.n,soon=c.soon,foto=c.photoData||custCatPhoto(c.q);
       var sub=(n===1?"1 loja aberta agora":n>1?n+" lojas abertas agora":"")+
         (soon?(n?" • ":"")+soon+" em breve":"")||"em breve no bairro";
       return '<button type="button" class="ch-cat-ball" data-action="cust-category" '+
         'data-q="'+esc(c.q)+'" aria-label="'+esc(c.name)+" — "+sub+'">'+
-        '<span class="ball">'+(custCatPhoto(c.q)
-          ?'<img class="cat-photo" src="'+esc(custCatPhoto(c.q))+'" alt="" loading="lazy">'
+        '<span class="ball">'+(foto
+          ?'<img class="cat-photo" src="'+esc(foto)+'" alt="" loading="lazy">'
           :custCatIcon(c.q))+
         (n>0?'<span class="ball-n" aria-hidden="true">'+n+"</span>":"")+
         '</span><span class="ball-name">'+esc(c.name)+"</span>"+
@@ -17335,7 +17437,7 @@ function custVoiceVocab(){
     lanche:1,marmita:1,almoco:1,comida:1,bolo:1,doce:1,sorvete:1,
     picole:1,sanduiche:1,frango:1,calabresa:1,presunto:1,ovo:1};
   try{
-    CUST_CATS.forEach(function(c){normSearch(c.q+" "+c.name).split(/[^a-z0-9]+/)
+    custCatsEffective(true).forEach(function(c){normSearch(c.q+" "+c.name+" "+c.defaultName).split(/[^a-z0-9]+/)
       .forEach(function(w){if(w.length>2)v[w]=1})});
     stores().forEach(function(st){normSearch(st.name+" "+(st.storeType||""))
       .split(/[^a-z0-9]+/).forEach(function(w){if(w.length>2)v[w]=1})});
@@ -27540,6 +27642,7 @@ var ADMIN_SECTIONS=[
   ["painel","Painel","inicio"],["mapa","Mapa ao vivo","mapa"],
   ["embreve","Lojas em breve","estrela"],["carteira","Carteira","pessoas"],
   ["cadastros","Cadastros","lista"],["cardapios","Cardápios","cardapio"],
+  ["categorias","Categorias","circulos"],
   ["indicacoes","Indicações","presente"],["avisos","Bônus e avisos","megafone"],
   ["taxas","Taxas","dinheiro"],["entregas","Entregas","moto"],
   ["cobranca","Cobrança","financas"],["suporte","Suporte","suporte"],
@@ -27800,6 +27903,7 @@ function viewAdmin(){
   else if(S.adminTab==="carteira")h+=viewAdminCarteira();
   else if(S.adminTab==="cadastros")h+=viewAdminCadastros();
   else if(S.adminTab==="cardapios")h+=viewAdminCardapios();
+  else if(S.adminTab==="categorias")h+=viewAdminCategorias();
   else if(S.adminTab==="indicacoes")h+=viewAdminIndicacoes();
   else if(S.adminTab==="avisos")h+=viewAdminAvisos();
   else if(S.adminTab==="taxas")h+=viewAdminTaxas();
@@ -28090,6 +28194,90 @@ function soonPinMarked(x){
   var def=COMING_SOON_DEFAULT.find(function(d){return d.id===x.id});
   if(!def)return true;
   return Math.abs(x.lat-def.lat)>1e-9||Math.abs(x.lng-def.lng)>1e-9;
+}
+/* 1.8.122: editor dos circulos de categoria. Automatico a priori;
+   aqui o Adm ajusta nome, foto, ordem e visibilidade, ou restaura. */
+function admCatBallHtml(c,grande){
+  var foto=c.photoData||custCatPhoto(c.q);
+  return '<span class="adm-cat-ball'+(grande?" grande":"")+'" aria-hidden="true">'+
+    (foto?'<img src="'+esc(foto)+'" alt="">':custCatIcon(c.q))+"</span>";
+}
+function viewAdminCategorias(){
+  var cats=custCatsOrdered(true),ajustes=homeCatOverrides().length;
+  var h="<h2>⭕ Categorias ("+cats.length+")</h2>"+
+    '<p class="small mb">Os círculos da tela do cliente são <strong>automáticos</strong>: '+
+    "foto do cardápio ou desenho, na ordem das lojas abertas. Toque numa categoria "+
+    "para mudar nome ou foto, mostrar/esconder e restaurar o automático. "+
+    "As setas mudam a ordem. O caminho da busca não muda ao renomear.</p>";
+  h+=cats.map(function(c,idx){
+    var sub="busca: "+c.q+" • "+(c.n?c.n+(c.n===1?" loja aberta":" lojas abertas"):"nenhuma aberta")+
+      " • "+(c.photoData?"foto sua":"foto automática")+
+      (c.edited?" • ✏️ editada":"")+(c.hidden?" • oculta":"");
+    return '<div class="adm-cat-row'+(c.hidden?' oculta':'')+'">'+
+      '<button type="button" class="adm-cat-main" data-action="admin-cat-open" '+
+      'data-id="'+esc(c.q)+'" aria-label="Editar categoria '+esc(c.name)+'">'+
+      admCatBallHtml(c)+'<span class="grow"><span class="linha-t">'+esc(c.name)+
+      '</span><span class="linha-s">'+esc(sub)+"</span></span>"+
+      (c.hidden?'<span class="soon-badge">Oculta</span>':"")+
+      '<span class="linha-chev" aria-hidden="true">›</span></button>'+
+      '<span class="adm-cat-move">'+
+      '<button type="button" data-action="admin-cat-move" data-id="'+esc(c.q)+
+      '" data-dir="-1" '+(idx===0?"disabled ":"")+
+      'aria-label="Mover '+esc(c.name)+' para cima">↑</button>'+
+      '<button type="button" data-action="admin-cat-move" data-id="'+esc(c.q)+
+      '" data-dir="1" '+(idx===cats.length-1?"disabled ":"")+
+      'aria-label="Mover '+esc(c.name)+' para baixo">↓</button></span></div>';
+  }).join("");
+  if(ajustes)h+='<details class="faq-item"><summary>Restaurar tudo</summary>'+
+    '<p class="small">Apaga nome, foto, ordem e ocultações de todas as categorias '+
+    "e volta ao automático.</p>"+
+    '<button type="button" class="btn ghost btn-block" data-action="admin-cats-restore-all">'+
+    "Restaurar todas ao automático</button></details>";
+  return h;
+}
+function openAdmCatSheet(q){
+  var c=custCatsOrdered(true).find(function(x){return x.q===q});
+  if(!c)return;
+  S.admCatEditQ=q;
+  var cats=custCatsOrdered(true),idx=cats.findIndex(function(x){return x.q===q});
+  var h='<div class="adm-cat-preview">'+admCatBallHtml(c,true)+
+    "<h2>"+esc(c.name)+"</h2>"+
+    '<p class="small">Caminho da busca: <strong>'+esc(c.q)+"</strong> • "+
+    (c.hidden?"oculta do cliente":"visível para o cliente")+" • posição "+(idx+1)+
+    " de "+cats.length+"</p></div>"+
+    '<label class="fl" for="adm-cat-name">Nome no círculo</label>'+
+    '<input type="text" id="adm-cat-name" maxlength="28" value="'+esc(c.name)+'">'+
+    '<p class="hint">Padrão automático: '+esc(c.defaultName)+
+    ". Renomear não muda o caminho da busca.</p>"+
+    '<button type="button" class="btn red btn-block" data-action="admin-cat-save" '+
+    'data-id="'+esc(c.q)+'">Salvar nome</button>'+
+    '<label class="fl">Foto do círculo</label>'+
+    '<p class="small">'+(c.photoData
+      ?"Foto escolhida por você. Ela fica no lugar da foto automática."
+      :"Automática: foto do cardápio de loja aberta, ou o desenho quando não há foto.")+"</p>"+
+    '<div class="btn-row"><label class="btn dark" for="adm-cat-photo-cam">📷 Tirar foto</label>'+
+    '<label class="btn ghost" for="adm-cat-photo">🖼️ Galeria</label></div>'+
+    '<input type="file" id="adm-cat-photo-cam" class="file-hidden" accept="image/*" '+
+    'capture="environment" data-id="'+esc(c.q)+'">'+
+    '<input type="file" id="adm-cat-photo" class="file-hidden" accept="image/*" '+
+    'data-id="'+esc(c.q)+'">'+
+    (c.photoData?'<button type="button" class="btn ghost btn-block mt" '+
+      'data-action="admin-cat-photo-remove" data-id="'+esc(c.q)+
+      '">Voltar foto automática</button>':"")+
+    '<label class="fl">Ordem e visibilidade</label>'+
+    '<div class="btn-row">'+
+    '<button type="button" class="btn ghost" data-action="admin-cat-move" data-id="'+
+    esc(c.q)+'" data-dir="-1" '+(idx===0?"disabled":"")+'>↑ Subir</button>'+
+    '<button type="button" class="btn ghost" data-action="admin-cat-move" data-id="'+
+    esc(c.q)+'" data-dir="1" '+(idx===cats.length-1?"disabled":"")+'>↓ Descer</button>'+
+    '<button type="button" class="btn ghost" data-action="admin-cat-toggle" data-id="'+
+    esc(c.q)+'">'+(c.hidden?"Mostrar ao cliente":"Ocultar")+"</button></div>"+
+    (c.edited?'<button type="button" class="btn ghost btn-block mt" '+
+      'data-action="admin-cat-restore" data-id="'+esc(c.q)+
+      '">↩️ Restaurar esta ao automático</button>':"")+
+    '<button type="button" class="btn ghost btn-block mt" data-action="close-sheet">Fechar</button>';
+  openSheet(h,"admin-categoria",q);
+  afterRender(); /* liga camera/galeria da folha */
 }
 function viewAdminEmBreve(){
   var all=comingSoonAll();
@@ -31111,6 +31299,74 @@ async function doActionInner(action,el){
         await dbDelete("occurrences",id);
         render();toast("Ocorrência arquivada.");
         break}
+      case "admin-cat-open": {
+        if(!S.adminAuthed)break;
+        S.adminTab="categorias";openAdmCatSheet(id);break}
+      case "admin-cat-save": {
+        if(!S.adminAuthed)break;
+        var catName=fieldVal("adm-cat-name").trim().slice(0,28);
+        if(!catName){toast("Escreva o nome da categoria.");break}
+        try{await patchHomeCategory(id,{name:catName});
+          render();openAdmCatSheet(id);
+          toast("✅ Categoria salva — o cliente já vê o nome novo.");}
+        catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.",6000)}
+        break}
+      case "admin-cat-toggle": {
+        if(!S.adminAuthed)break;
+        var catT=custCatsEffective(true).find(function(x){return x.q===id});
+        if(!catT)break;
+        if(!catT.hidden&&custCatsEffective(false).length<=1){
+          toast("Deixe pelo menos uma categoria visível para o cliente.",6000);break}
+        try{await patchHomeCategory(id,{hidden:!catT.hidden});
+          render();if(S.admCatEditQ===id)openAdmCatSheet(id);
+          toast(catT.hidden?"⭕ "+catT.name+" voltou para o cliente."
+                           :"🙈 "+catT.name+" oculta do cliente.");}
+        catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.",6000)}
+        break}
+      case "admin-cat-move": {
+        if(!S.adminAuthed)break;
+        var catDir=Number(el.getAttribute("data-dir"))||0;
+        var catList=custCatsOrdered(true);
+        var catIdx=catList.findIndex(function(x){return x.q===id});
+        var catNew=catIdx+catDir;
+        if(catIdx<0||catNew<0||catNew>=catList.length)break;
+        var catTmp=catList[catIdx];catList[catIdx]=catList[catNew];
+        catList[catNew]=catTmp;
+        try{
+          var catOverrides=homeCatOverrides();
+          catList.forEach(function(c,i){
+            var o=catOverrides.find(function(x){return x.q===c.q});
+            if(o)o.order=i;else catOverrides.push({q:c.q,order:i});
+          });
+          await saveHomeCategories(catOverrides);
+          render();if(S.admCatEditQ===id)openAdmCatSheet(id);
+          toast("Ordem salva — o cliente já vê assim.");}
+        catch(e){toast("Não consegui salvar a ordem agora. Confira a internet.",6000)}
+        break}
+      case "admin-cat-photo-remove": {
+        if(!S.adminAuthed)break;
+        try{await patchHomeCategory(id,{photoData:""});
+          render();openAdmCatSheet(id);
+          toast("Foto automática de volta. ⭕");}
+        catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.",6000)}
+        break}
+      case "admin-cat-restore": {
+        if(!S.adminAuthed)break;
+        if(!(await confirmBox("Restaurar esta categoria ao automático? Nome, foto, ordem e visibilidade voltam ao padrão.")))break;
+        try{await saveHomeCategories(homeCatOverrides()
+            .filter(function(x){return x.q!==id}));
+          S.admCatEditQ=null;closeAllSheets();render();
+          toast("Categoria restaurada ao automático. ⭕");}
+        catch(e){toast("Não consegui restaurar agora. Confira a internet.",6000)}
+        break}
+      case "admin-cats-restore-all": {
+        if(!S.adminAuthed)break;
+        if(!(await confirmBox("Restaurar TODAS as categorias ao automático? Nome, foto, ordem e ocultações serão apagados.")))break;
+        try{await saveHomeCategories([]);
+          S.admCatEditQ=null;closeAllSheets();render();
+          toast("Categorias restauradas ao automático. ⭕");}
+        catch(e){toast("Não consegui restaurar agora. Confira a internet.",6000)}
+        break}
       case "admin-soon-add": {
         if(!S.adminAuthed)break;
         var soonNewName=fieldVal("soon-new-name");
@@ -33946,6 +34202,26 @@ function afterRender(){
     if(encFee.feeCents!=null&&encFee.key===encFeeKey())updateEncTotals();
     else computeEncFee();
   }
+  /* 1.8.122: foto do circulo de categoria (Adm): camera/galeria,
+     quadrada e leve (160px) p/ caber em settings/main */
+  ["adm-cat-photo","adm-cat-photo-cam"].forEach(function(fid){
+    var inp=document.getElementById(fid);
+    if(!inp||inp._bound)return;
+    inp._bound=true;
+    inp.addEventListener("change",async function(){
+      var f=inp.files[0];inp.value="";if(!f)return;
+      var q=inp.getAttribute("data-id")||S.admCatEditQ;
+      if(!S.adminAuthed||!q)return;
+      try{
+        toast("Preparando a foto…",2500);
+        var data=await compressSquarePhoto(f,160,0.68);
+        if(data.length>32000)data=await compressSquarePhoto(f,128,0.58);
+        await patchHomeCategory(q,{photoData:data});
+        render();openAdmCatSheet(q);
+        toast("✅ Foto salva — o cliente já vê no círculo.");
+      }catch(e){toast("Não consegui salvar essa foto. Tente outra da galeria ou confira a internet.",6500)}
+    });
+  });
   /* foto do banner: câmera (capture) ou galeria, redimensionada no aparelho */
   ["menu-photo","menu-photo-cam"].forEach(function(fid){
     var photo=document.getElementById(fid);
@@ -34675,7 +34951,7 @@ function navApplySnapshot(snap){
   S.finSub=snap.finSub==="acerto"?"acerto":"resumo";
   S.finFilter=snap.finFilter||S.finFilter;
   S.pedidosFilter=snap.pedidosFilter==="todos"?"todos":"ativos";
-  S.adminTab=["painel","mapa","embreve","carteira","cadastros","cardapios","indicacoes","avisos","taxas","entregas","cobranca","suporte","configuracao"].indexOf(snap.adminTab)>=0?snap.adminTab:"mapa";
+  S.adminTab=["painel","mapa","embreve","carteira","cadastros","cardapios","categorias","indicacoes","avisos","taxas","entregas","cobranca","suporte","configuracao"].indexOf(snap.adminTab)>=0?snap.adminTab:"mapa";
   S.adminMenuStoreId=snap.adminMenuStoreId||null;
   if(S.adminMenuStoreId&&!profileById(S.adminMenuStoreId))S.adminMenuStoreId=null;
   S.adminDeliveryFilter=snap.adminDeliveryFilter||"todos";
