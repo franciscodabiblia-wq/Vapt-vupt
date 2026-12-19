@@ -1822,6 +1822,35 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
   .cnav-top.piloto-nav .cnav-meta .time{font-size:18px}
   .cnav-wrong{width:64px;font-size:12.5px}
 }
+/* 1.8.203 (dono, so Piloto separado): cartao da instrucao menor
+   e meio translucido — le a virada/rua/km/tempo e ve o mapa atras */
+.cnav-top.piloto-nav.separado-nav{left:8px;right:8px;gap:6px}
+.cnav-top.piloto-nav.separado-nav .cnav-back{width:38px;height:38px;
+  border-radius:13px;font-size:24px;background:rgba(255,255,255,.88)}
+.cnav-top.piloto-nav.separado-nav .cnav-dest{
+  background:rgba(24,18,14,.78);border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;padding:7px 11px 8px;
+  box-shadow:0 4px 14px rgba(28,23,18,.22);
+  backdrop-filter:blur(3px) saturate(1.15);
+  -webkit-backdrop-filter:blur(3px) saturate(1.15);
+  text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.cnav-top.piloto-nav.separado-nav .cnav-turn{font-size:18.5px;line-height:1.14}
+.cnav-top.piloto-nav.separado-nav .cnav-turn .t-dist{font-size:19.5px}
+.cnav-top.piloto-nav.separado-nav .cnav-nextnext{margin-top:2px;font-size:12.5px}
+.cnav-top.piloto-nav.separado-nav .cnav-turnbar{height:5px;margin-top:4px}
+.cnav-top.piloto-nav.separado-nav .cnav-hint{margin-top:3px;font-size:12.5px}
+.cnav-top.piloto-nav.separado-nav .cnav-meta{gap:7px;margin-top:3px}
+.cnav-top.piloto-nav.separado-nav .cnav-meta .dest-name{font-size:13px}
+.cnav-top.piloto-nav.separado-nav .cnav-meta .dist{font-size:21px}
+.cnav-top.piloto-nav.separado-nav .cnav-meta .time{font-size:18px}
+.cnav-top.piloto-nav.separado-nav .cnav-meta .prazo{font-size:11.5px}
+@media(max-width:380px){
+  .cnav-top.piloto-nav.separado-nav .cnav-turn{font-size:17px}
+  .cnav-top.piloto-nav.separado-nav .cnav-turn .t-dist{font-size:18px}
+  .cnav-top.piloto-nav.separado-nav .cnav-meta .dest-name{font-size:12px}
+  .cnav-top.piloto-nav.separado-nav .cnav-meta .dist{font-size:19px}
+  .cnav-top.piloto-nav.separado-nav .cnav-meta .time{font-size:16.5px}
+}
 .pilot-tabbar.separado{grid-template-columns:.72fr 1.42fr .92fr 60px .92fr .92fr}
 .pilot-tabbar.separado .pt-group-l{font-size:9.5px;line-height:1.05;
   white-space:normal;text-align:center}
@@ -2279,6 +2308,10 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
   box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,23,18,.3)}
 .cnav-fab.voice{width:auto;min-width:58px;height:44px;border-radius:999px;padding:0 11px;gap:5px;font-size:13px;font-weight:950}
 .cnav-fab.voice .voice-l{line-height:1}
+.cnav-fab.voice.bad{background:#B3261E!important;color:#fff!important;box-shadow:0 0 0 4px rgba(179,38,30,.35),0 5px 18px rgba(28,23,18,.3)}
+.vv-voice-status{border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.35;background:#E8F5E9;color:#14532D}
+.vv-voice-status.bad{background:#FDECEA;color:#7F1D1D}
+.vv-voice-status.wait{background:#FFF3CC;color:#7A5200}
 .cnav-fab.sos{width:auto;height:44px;border-radius:999px;padding:0 13px;color:var(--red-dark);
   font-size:15px;font-weight:900;letter-spacing:.02em}
 .cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;
@@ -3116,6 +3149,15 @@ main.courier-map-main .pilot-hud{left:10px;border-radius:15px;padding:6px 11px 7
 main.courier-map-main .pilot-hud .ph-speed{font-size:29px}
 main.courier-map-main .pilot-hud .ph-speed small{font-size:12px}
 main.courier-map-main .pilot-hud .ph-street{font-size:12.5px;margin-top:2px}
+/* 1.8.203 (print do dono, so Piloto separado): cartao rua/velocidade
+   a direita da coluna — Area de risco nunca cobre o cartao, em
+   nenhuma altura de tela; meio translucido como a instrucao */
+main.courier-map-main .pilot-hud.separado{left:70px;
+  max-width:min(240px,calc(100vw - 158px));
+  background:rgba(20,16,13,.78);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(3px) saturate(1.15);
+  -webkit-backdrop-filter:blur(3px) saturate(1.15);
+  text-shadow:0 1px 2px rgba(0,0,0,.55)}
 main.courier-map-main .cnav-bottom{padding:6px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 main.courier-map-main .slide.cnav-slide{height:64px}
 main.courier-map-main .slide.cnav-slide .track-label{font-size:17.5px;padding-left:64px}
@@ -4348,7 +4390,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.202"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.203"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -4472,8 +4514,10 @@ function vvPortugueseVoices(){
     seen[key]=true;out.push(v);
   });
   return out.sort(function(a,b){
-    var sa=(a.default?4:0)+(a.localService?2:0);
-    var sb=(b.default?4:0)+(b.localService?2:0);
+    var sa=PILOT_ONLY?(a.localService?8:0)+(a.default?4:0)
+                     :(a.default?4:0)+(a.localService?2:0);
+    var sb=PILOT_ONLY?(b.localService?8:0)+(b.default?4:0)
+                     :(b.default?4:0)+(b.localService?2:0);
     if(sb!==sa)return sb-sa;
     return String(a.name||"").localeCompare(String(b.name||""));
   });
@@ -4481,6 +4525,10 @@ function vvPortugueseVoices(){
 function vvDefaultVoice(voices){
   voices=voices||vvPortugueseVoices();
   if(!voices.length)return null;
+  if(PILOT_ONLY&&!vvPlugin("VaptVoice")){
+    var local=voices.filter(function(v){return v.localService});
+    if(local.length)return local.find(function(v){return v.default})||local[0];
+  }
   return voices.find(function(v){return v.default})||
     voices.find(function(v){return v.localService})||
     voices[0];
@@ -4491,14 +4539,16 @@ function vvPickVoice(voices,prefs){
   if(!voices.length)return null;
   if(prefs.voiceURI){
     var byUri=voices.find(function(v){return v.voiceURI===prefs.voiceURI});
-    if(byUri)return byUri;
+    if(byUri&&!(PILOT_ONLY&&!vvPlugin("VaptVoice")&&!byUri.localService&&
+       voices.some(function(v){return v.localService})))return byUri;
   }
   if(prefs.voiceName){
     var byName=voices.find(function(v){
       return v.name===prefs.voiceName&&
         (!prefs.voiceLang||v.lang===prefs.voiceLang);
     });
-    if(byName)return byName;
+    if(byName&&!(PILOT_ONLY&&!vvPlugin("VaptVoice")&&!byName.localService&&
+       voices.some(function(v){return v.localService})))return byName;
   }
   if(prefs.gender){
     var same=voices.filter(function(v){
@@ -4620,11 +4670,74 @@ function vvVoiceListen(){
    precisar cacar no Perfil/Conta e sem cobrir velocidade, rua
    ou o deslize Cheguei. Perfil/Conta continuam como estavam. */
 function navVoiceButtonHtml(){
+  var bad=PILOT_ONLY&&S.navVoiceOn&&pilotVoiceHealth().state==="bad";
   return '<button type="button" class="cnav-fab voice'+
-    (S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
+    (bad?" bad":S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
     'data-action="nav-voice-open" aria-label="Opções da voz do trajeto. '+
-    (S.navVoiceOn?"Voz ligada.":"Voz desligada.")+'">'+
-    appIcon("megafone")+'<span class="voice-l">Voz</span></button>';
+    (bad?"Voz sem falar. Toque para testar e reativar.":
+     S.navVoiceOn?"Voz ligada.":"Voz desligada.")+'">'+
+    appIcon("megafone")+'<span class="voice-l">'+(bad?"Voz!":"Voz")+'</span></button>';
+}
+function pilotVoiceHealth(){
+  var h=lsGet("vv_pilot_voice_health",null);
+  if(!h||typeof h!=="object")h={};
+  return {state:String(h.state||""),msg:String(h.msg||""),at:Number(h.at||0)};
+}
+function pilotVoiceHealthSet(state,msg){
+  if(!PILOT_ONLY)return;
+  lsSet("vv_pilot_voice_health",{state:state,msg:msg||"",at:Date.now()});
+  var b=document.getElementById("nav-voice-btn");
+  if(b&&typeof S!=="undefined"){
+    var bad=state==="bad"&&S.navVoiceOn;
+    b.className="cnav-fab voice"+(bad?" bad":S.navVoiceOn?" on":" off");
+    b.innerHTML=appIcon("megafone")+'<span class="voice-l">'+(bad?"Voz!":"Voz")+'</span>';
+  }
+  var st=document.getElementById("nav-voice-status");
+  if(st){st.className="vv-voice-status"+(state==="bad"?" bad":state==="wait"?" wait":"");
+    st.textContent=msg||"";}
+}
+function pilotVoiceStatusHtml(){
+  if(!PILOT_ONLY)return "";
+  var h=pilotVoiceHealth();
+  var msg=h.msg||"Toque em Testar e reativar para ouvir a confirmação agora.";
+  return '<div id="nav-voice-status" class="vv-voice-status'+
+    (h.state==="bad"?" bad":h.state==="wait"?" wait":"")+'" role="status">'+
+    esc(msg)+'</div>'+
+    '<button type="button" class="btn green big" data-action="nav-voice-reactivate">'+
+    '▶ Testar e reativar a voz agora</button>';
+}
+/* 1.8.203: destravar som no toque (Começar/Voz). AudioContext
+   sozinho nao garante TTS no Chrome Android: quem prova e a
+   frase curta falada no proprio gesto + onstart confirmado. */
+var _pilotAudioCtx=null;
+function pilotVoiceUnlockAudio(){
+  if(!PILOT_ONLY)return;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC&&!_pilotAudioCtx)_pilotAudioCtx=new AC();
+    if(_pilotAudioCtx&&_pilotAudioCtx.state==="suspended")
+      _pilotAudioCtx.resume();
+  }catch(e){}
+  vvBindVoiceList();
+  if(window.speechSynthesis){try{speechSynthesis.getVoices()}catch(e){}}
+}
+function pilotVoiceBeep(){
+  if(!PILOT_ONLY)return false;
+  try{
+    pilotVoiceUnlockAudio();
+    var ctx=_pilotAudioCtx;if(!ctx)return false;
+    [0,0.24].forEach(function(off){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime+off);
+      g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+off+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+off+0.18);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(ctx.currentTime+off);o.stop(ctx.currentTime+off+0.2);
+    });
+    if(navigator.vibrate)navigator.vibrate([180,90,180]);
+    return true;
+  }catch(e){return false}
 }
 function navVoiceToggleBtnHtml(){
   return '<button type="button" class="btn '+
@@ -4637,6 +4750,7 @@ function navVoiceToggleBtnHtml(){
 function openNavVoiceSheet(){
   var h='<div class="pilot-sheet-body">'+
     navVoiceToggleBtnHtml()+
+    pilotVoiceStatusHtml()+
     vvVoiceOptionsHtml()+
     '<button type="button" class="btn ghost big" '+
     'data-action="close-sheet">Voltar ao mapa</button></div>';
@@ -4645,12 +4759,13 @@ function openNavVoiceSheet(){
 function vvSpeak(text,opts){
   opts=opts||{};
   var prefs=vvVoicePrefs();
-  var rate=Math.max(0.5,Math.min(1.5,
+  var rate=opts.plain?1.0:Math.max(0.5,Math.min(1.5,
     (opts.rate||1.0)*vvVoiceSpeedFactor(prefs)));
-  var pitch=opts.pitch||vvVoicePitch(prefs);
+  var pitch=opts.plain?1.0:(opts.pitch||vvVoicePitch(prefs));
   var tts=opts.forceWeb?null:vvPlugin("VaptVoice");
   if(tts&&tts.speak){
     try{
+      if(opts.onstart)try{opts.onstart()}catch(e){}
       var pr=tts.speak({text:String(text||""),rate:rate,pitch:pitch,
         voiceURI:prefs.voiceURI,voiceName:prefs.voiceName,
         voiceLang:prefs.voiceLang,gender:prefs.gender,
@@ -4671,21 +4786,38 @@ function vvSpeak(text,opts){
   if(!window.speechSynthesis){vvVoiceUnavailable();return false}
   try{
     var u=new SpeechSynthesisUtterance(String(text||""));
-    u.lang="pt-BR";u.rate=rate;u.pitch=pitch;
+    u.lang="pt-BR";u.rate=rate;u.pitch=pitch;u.volume=1;
     var voices=vvPortugueseVoices();
-    var chosen=vvPickVoice(voices,prefs);
+    var chosen=null;
+    if(opts.voiceMode==="system")chosen=null;
+    else if(opts.voiceMode==="local")
+      chosen=voices.find(function(v){return v.localService})||null;
+    else if(opts.voiceMode==="any"){
+      var all=[];try{all=speechSynthesis.getVoices()||[]}catch(e){}
+      chosen=voices[0]||all.find(function(v){return v.default})||all[0]||null;
+    }else chosen=vvPickVoice(voices,prefs);
     if(chosen){u.voice=chosen;u.lang=chosen.lang||"pt-BR"}
-    else if(speechSynthesis.getVoices().length&&!_vvVoiceWarned){
+    else if(!PILOT_ONLY&&speechSynthesis.getVoices().length&&!_vvVoiceWarned){
       _vvVoiceWarned=true;
       toast("Este aparelho não tem voz em português instalada. "+
         "A navegação continua na tela, sem falar.",6200);
     }
+    if(opts.onstart)u.onstart=opts.onstart;
     if(opts.onend)u.onend=opts.onend;
     if(opts.onerror)u.onerror=opts.onerror;
-    if(opts.flush!==false)speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    var speakNow=function(){
+      try{speechSynthesis.resume()}catch(e){}
+      speechSynthesis.speak(u);
+    };
+    if(opts.flush!==false&&(speechSynthesis.speaking||speechSynthesis.pending||speechSynthesis.paused)){
+      speechSynthesis.cancel();
+      /* Chrome Android engole speak() colado no cancel(): espera */
+      if(PILOT_ONLY)setTimeout(speakNow,280);else speakNow();
+    }else speakNow();
     return true;
-  }catch(e){vvVoiceUnavailable();return false}
+  }catch(e){
+    if(opts.onerror){try{opts.onerror(e)}catch(x){}return true}
+    vvVoiceUnavailable();return false}
 }
 function vvVoiceUnavailable(){
   if(_vvVoiceWarned)return;_vvVoiceWarned=true;
@@ -4698,6 +4830,7 @@ function vvStopSpeak(){
   if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
 }
 async function pilotVoiceTest(){
+  if(PILOT_ONLY){pilotVoiceReactivate();return}
   var st=document.getElementById("pilot-voice-status");
   function say(msg){if(st)st.textContent=msg;toast(msg,5200)}
   if(!vvVoiceAvailable()){
@@ -4710,7 +4843,6 @@ async function pilotVoiceTest(){
     "Se não ouviu, confira o volume do celular."
     :"🔇 Este aparelho está sem voz para o app falar.");
 }
-
 /* 1.8.90: sobreposicao da chamada (pedido do dono apos ver as
    permissoes do 99). No app instalado, com a permissao "exibir
    sobre outros apps", a chamada aparece em tela cheia por cima
@@ -31484,7 +31616,8 @@ window.addEventListener("online",function(){pgResumePresence("online")});
 
 /* velocímetro + rua atual, grandes, só no piloto particular */
 function pilotHudHtml(){
-  return '<div class="pilot-hud" id="pilot-hud" aria-live="off">'+
+  return '<div class="pilot-hud'+(PILOT_ONLY?" separado":"")+
+    '" id="pilot-hud" aria-live="off">'+
     '<div class="ph-speed"><span id="pilot-speed">0</span> <small>km/h</small></div>'+
     '<div class="ph-street" id="pilot-street">Localizando a rua…</div></div>';
 }
@@ -32877,6 +33010,7 @@ function pilotExternalLinkInit(){
 }
 async function pilotStart(){
   if(S._pilotStarting)return; /* duplo toque nao comeca duas vezes */
+  pilotVoicePrimeOnStart(); /* no gesto, antes de esperar rota/rede */
   var dest=S._pilotDest;
   if(!dest){toast("Escolha o destino de novo para começar o trajeto.",4200);return}
   S._pilotStarting=true;
@@ -33810,33 +33944,66 @@ function navVoiceQueueArm(ms){
   },ms||1000);
 }
 function navVoiceQueueStart(item){
-  NAVVOICEQ.current=item;item.startedAt=now();
+  NAVVOICEQ.current=item;item.startedAt=now();item.began=false;
+  item.attemptAt=now();
   var done=false;
-  function finish(ok){
+  function finish(ok,err){
     if(done)return;done=true;
     if(NAVVOICEQ.current!==item)return;
     NAVVOICEQ.current=null;
-    if(!ok&&item.retries<2&&S.navVoiceOn&&!S.callId){
-      item.retries++;item.startedAt=0;
+    if(!ok&&item.retries<3&&S.navVoiceOn&&!S.callId){
+      item.retries++;item.startedAt=0;item.began=false;
       NAVVOICEQ.pending=item;
-      navVoiceQueueArm(300);return;
+      /* erro/interrupcao: espera curta e tenta outro caminho;
+         nunca marca como falada sem onstart */
+      navVoiceQueueArm(err==="interrupted"||err==="audio-busy"?2500:450);
+      return;
+    }
+    if(!ok&&PILOT_ONLY){
+      pilotVoiceHealthSet("bad",
+        "🔇 A voz não começou neste aparelho. Toque em Voz → "+
+        "Testar e reativar. Confira o volume de mídia.");
+      if(!item.quietFail){
+        pilotVoiceBeep();
+        toast("🔇 Sem voz agora: "+item.text+
+          " Toque no botão Voz para reativar.",9000);
+      }
+      if(item.onfail)try{item.onfail()}catch(e){}
     }
     var next=NAVVOICEQ.pending;NAVVOICEQ.pending=null;
     if(next&&S.navVoiceOn&&!S.callId)navVoiceQueueStart(next);
   }
   item.finish=finish;
-  /* 1.8.199: segunda tentativa vai pela voz do navegador se a
-     nativa do Galaxy falhar; nenhuma tentativa corta a frase
-     que ja esta falando (flush sempre desligado na fila) */
+  /* tentativas: 0 voz escolhida/local, 1 padrao do sistema
+     (sem voz forcada, tom/velocidade normais), 2 voz local,
+     3 qualquer voz. Frase atual nunca e cortada por outra. */
+  var modes=["chosen","system","local","any"];
+  var mode=modes[Math.min(item.retries,3)];
   var ok=vvSpeak(item.text,{flush:false,
     forceWeb:item.retries>=2,
-    onend:function(){finish(true)},
+    voiceMode:mode,
+    plain:item.retries===1,
+    onstart:function(){
+      item.began=true;item.beganAt=now();
+      if(PILOT_ONLY)pilotVoiceHealthSet("ok","🔊 Voz falando normalmente.");
+      if(item.onstart)try{item.onstart()}catch(e){}
+    },
+    onend:function(){
+      /* terminou sem comecar e rapido demais = Chrome engoliu */
+      if(PILOT_ONLY&&!item.began&&now()-item.attemptAt<500&&
+         !vvPlugin("VaptVoice")){finish(false,"nao-comecou");return}
+      finish(true);
+    },
     onerror:function(ev){
       var err=String((ev&&ev.error)||ev||"");
-      finish(err==="canceled"||err==="cancelled"||err==="interrupted");
+      /* cancelada por nos (desligar voz/chamada) nao repete;
+         interrompida/erro/nao-permitido repete por outro caminho */
+      if(item.intentionalStop&&(err==="canceled"||err==="cancelled"))
+        finish(true);
+      else finish(false,err);
     }});
-  if(!ok){finish(false);return}
-  navVoiceQueueArm(700);
+  if(!ok){finish(false,"sem-voz");return}
+  navVoiceQueueArm(650);
 }
 function pilotVoiceQueueOn(){
   if(PILOT_ONLY)return true;
@@ -33845,81 +34012,89 @@ function pilotVoiceQueueOn(){
 }
 function navVoiceQueueTick(){
   NAVVOICEQ.timer=null;NAVVOICEQ.timerAt=0;
-  if(!pilotVoiceQueueOn()||!S.navVoiceOn||S.callId){navVoiceQueueClear();return}
+  if(!pilotVoiceQueueOn()||!S.navVoiceOn){navVoiceQueueClear();return}
+  if(S.callId){navVoiceQueueArm(1500);return} /* espera, nao perde */
   var ss=window.speechSynthesis;
   var nativeVoice=!!vvPlugin("VaptVoice");
   var item=NAVVOICEQ.current;
   if(!item){
     var next=NAVVOICEQ.pending;
     if(next){
-      if(!nativeVoice&&ss&&(ss.speaking||ss.paused)){
-        /* fala antiga travada sem dono: retoma; se nao andar,
-           cancela e a frase nova entra */
+      if(!nativeVoice&&ss&&(ss.speaking||ss.paused||ss.pending)){
         try{ss.resume()}catch(e){}
         if(!NAVVOICEQ._stuckSince)NAVVOICEQ._stuckSince=now();
-        if(now()-NAVVOICEQ._stuckSince>4000){
+        if(now()-NAVVOICEQ._stuckSince>3500){
           try{ss.cancel()}catch(e){}
           NAVVOICEQ._stuckSince=0;
-          NAVVOICEQ.pending=null;navVoiceQueueStart(next);return;
+          NAVVOICEQ.pending=null;
+          setTimeout(function(){
+            if(S.navVoiceOn&&!NAVVOICEQ.current)navVoiceQueueStart(next);
+          },300);
+          return;
         }
-        navVoiceQueueArm(1000);return;
+        navVoiceQueueArm(900);return;
       }
       NAVVOICEQ._stuckSince=0;
       NAVVOICEQ.pending=null;navVoiceQueueStart(next);
     }
     return;
   }
-  if(!nativeVoice&&ss&&ss.paused){try{ss.resume()}catch(e){}}
-  var limit=Math.max(9000,String(item.text||"").length*260);
   var age=now()-(item.startedAt||now());
-  if(!nativeVoice&&ss&&!ss.speaking&&!ss.paused&&age>900){
-    /* Android encerrou sem onend: libera a fila */
-    if(item.finish)item.finish(true);
+  if(!nativeVoice&&ss&&ss.paused){try{ss.resume()}catch(e){}}
+  /* NAO comecou: speaking falso apos 1,4s = frase engolida.
+     Antes isto era tratado como sucesso e a voz sumia calada. */
+  if(PILOT_ONLY&&!nativeVoice&&!item.began&&age>1400&&
+     ss&&!ss.speaking&&!ss.pending){
+    if(item.finish)item.finish(false,"nao-comecou");
     return;
   }
+  if(!nativeVoice&&ss&&!ss.speaking&&!ss.paused&&!ss.pending&&age>900){
+    if(item.began||!PILOT_ONLY){if(item.finish)item.finish(true);return}
+    if(age>1400){if(item.finish)item.finish(false,"nao-comecou");return}
+  }
+  var limit=Math.max(10000,String(item.text||"").length*320);
   if(age>limit){
     if(!item._resumed){
       item._resumed=true;
       if(!nativeVoice&&ss){try{ss.resume()}catch(e){}}
       navVoiceQueueArm(2500);return;
     }
-    /* travada de verdade (bem alem do tempo da frase): so aqui
-       para e repete; instrucao nova nunca corta a atual */
-    vvStopSpeak();
-    if(item.finish)item.finish(false);
+    item.intentionalStop=true;vvStopSpeak();
+    if(item.finish)item.finish(item.began,"travada");
     return;
   }
-  navVoiceQueueArm(1200);
+  navVoiceQueueArm(900);
 }
-function speakNav(text,force){
+function speakNav(text,force,onfail,onstart){
   if(!S.navVoiceOn)return false;
-  if(S.callId)return false; /* chamada nova manda no áudio */
+  if(S.callId&&!PILOT_ONLY)return false;
   if(!pilotVoiceQueueOn()||
      (!vvPlugin("VaptVoice")&&!window.speechSynthesis)){
+    if(PILOT_ONLY&&!window.speechSynthesis){
+      pilotVoiceHealthSet("bad","🔇 Este aparelho está sem voz para o app falar.");
+      pilotVoiceBeep();
+      toast("🔇 Sem voz neste aparelho: "+String(text||""),9000);
+      if(onfail)try{onfail()}catch(e){}
+      return false;
+    }
     if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
        !vvPlugin("VaptVoice"))return false;
     return vvSpeak(text,{flush:!!force});
   }
-  /* 1.8.199 (dono: "voz corta no meio da frase"): a fila vale
-     TAMBEM na voz nativa do Galaxy — antes ela era pulada no
-     APK e cada "agora"/recalculo cortava a frase atual. Agora
-     nenhuma instrucao nova interrompe a fala em andamento:
-     ela espera na fila (so a mais nova fica; a antiga ainda
-     nao falada e descartada sem cortar nada) e entra assim
-     que a frase atual termina. */
   var item={id:++NAVVOICEQ.seq,text:String(text||""),
-    force:!!force,retries:0,startedAt:0};
+    force:!!force,retries:0,startedAt:0,onfail:onfail||null,
+    onstart:onstart||null};
   if(!item.text)return false;
   var cur=NAVVOICEQ.current,pend=NAVVOICEQ.pending;
   if((cur&&cur.text===item.text)||(pend&&pend.text===item.text))
-    return true; /* mesma frase ja falando/esperando: nao duplica */
-  if(cur){
+    return true;
+  if(cur||S.callId){
     NAVVOICEQ.pending=item;
-    navVoiceQueueArm(800);
+    navVoiceQueueArm(S.callId?1500:800);
     return true;
   }
   if(!vvPlugin("VaptVoice")&&window.speechSynthesis&&
-     (speechSynthesis.speaking||speechSynthesis.paused)){
+     (speechSynthesis.speaking||speechSynthesis.paused||speechSynthesis.pending)){
     NAVVOICEQ.pending=item;
     navVoiceQueueArm(800);
     return true;
@@ -33927,11 +34102,63 @@ function speakNav(text,force){
   navVoiceQueueStart(item);
   return true;
 }
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden||!pilotVoiceQueueOn())return;
-  if(window.speechSynthesis){
-    try{speechSynthesis.resume()}catch(e){}
+/* testar/reativar sem sair da rota: fala no gesto e so diz que
+   deu certo quando o aparelho confirma que comecou (onstart) */
+function pilotVoiceReactivate(){
+  if(!PILOT_ONLY)return;
+  pilotVoiceUnlockAudio();
+  if(!S.navVoiceOn){S.navVoiceOn=true;lsSet("vv_nav_voice",true)}
+  var tb=document.getElementById("nav-voice-toggle-btn");
+  if(tb){tb.className="btn dark big";tb.setAttribute("aria-pressed","true");
+    tb.textContent="🔊 Voz ligada — tocar para desligar"}
+  if(!window.speechSynthesis&&!vvPlugin("VaptVoice")){
+    pilotVoiceHealthSet("bad","🔇 Este aparelho está sem voz para o app falar. "+
+      "Confira a voz em português nas configurações do celular.");
+    pilotVoiceBeep();return;
   }
+  pilotVoiceHealthSet("wait","⏳ Testando a voz… ouça a frase.");
+  /* limpa fala travada antiga, espera, e fala a confirmacao */
+  if(NAVVOICEQ.current)NAVVOICEQ.current.intentionalStop=true;
+  navVoiceQueueClear();
+  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+  setTimeout(function(){
+    var heard=false;
+    speakNav("Voz do trajeto ligada. Bom caminho!",true,
+      function(){
+        pilotVoiceHealthSet("bad","🔇 Não ouviu? A voz não começou. "+
+          "Confira o volume de mídia e a voz em português do celular, "+
+          "e toque de novo em Testar e reativar.");
+      },
+      function(){
+        heard=true;
+        pilotVoiceHealthSet("ok","🔊 Voz reativada e falando. "+
+          "Se não ouviu, confira o volume de mídia.");
+        toast("🔊 Voz reativada.",3200);
+      });
+    setTimeout(function(){
+      if(!heard&&pilotVoiceHealth().state==="wait")
+        pilotVoiceHealthSet("wait","⏳ Ainda tentando falar… "+
+          "se nada sair, confira o volume de mídia.");
+    },3500);
+  },320);
+}
+/* destravar no gesto do Começar: frase curta falada NA HORA,
+   antes de qualquer espera de rota/rede */
+function pilotVoicePrimeOnStart(){
+  if(!PILOT_ONLY||!S.navVoiceOn)return;
+  pilotVoiceUnlockAudio();
+  if(!window.speechSynthesis&&!vvPlugin("VaptVoice"))return;
+  pilotVoiceHealthSet("wait","⏳ Ligando a voz do trajeto…");
+  speakNav("Voz ligada. Bom caminho!",true,
+    function(){pilotVoiceHealthSet("bad",
+      "🔇 A voz não começou. Toque no botão Voz para reativar.")},
+    function(){pilotVoiceHealthSet("ok","🔊 Voz falando normalmente.")});
+}
+document.addEventListener("visibilitychange",function(){
+  if(!pilotVoiceQueueOn())return;
+  if(document.hidden)return; /* frase fica guardada, nao some */
+  pilotVoiceUnlockAudio();
+  if(window.speechSynthesis){try{speechSynthesis.resume()}catch(e){}}
   if(NAVVOICEQ.current||NAVVOICEQ.pending)navVoiceQueueArm(350);
 });
 function navVoiceCancelStale(){
@@ -33963,7 +34190,8 @@ function navVoiceAnnounce(d,dest,proj){
       ?(isEncomenda(d)?"Rumo à coleta":"Rumo à loja "+(dest.name||""))
       :dest.kind==="return"?"Voltando para a loja"
       :"Rumo ao cliente";
-    if(speakNav(where+". Faltam "+kmTxt+"."))st.started=true;
+    if(speakNav(where+". Faltam "+kmTxt+".",false,
+      function(){st.started=false}))st.started=true;
     return;
   }
   /* velocidade atual (m/s) manda no tempo dos avisos: distancia
@@ -33983,7 +34211,7 @@ function navVoiceAnnounce(d,dest,proj){
       ?(isEncomenda(d)?"Você chegou na coleta.":"Você chegou na loja.")
       :dest.kind==="return"?"Você chegou na loja."
       :"Você chegou no cliente.";
-    if(speakNav(arrivedTxt,true))st.arrived=true;
+    if(speakNav(arrivedTxt,true,function(){st.arrived=false}))st.arrived=true;
     return;
   }
   var next=navNextStep(proj);
@@ -34002,11 +34230,13 @@ function navVoiceAnnounce(d,dest,proj){
   if(next.dist<=preDist&&next.dist>nowDist&&!st.announced[id+":pre"]){
     var distTxt=next.dist<100?Math.round(next.dist/10)*10:Math.round(next.dist/50)*50;
     if(speakNav("Em "+distTxt+" metros, "+
-        v.verb.charAt(0).toLowerCase()+v.verb.slice(1)+street+"."))
+        v.verb.charAt(0).toLowerCase()+v.verb.slice(1)+street+".",false,
+        function(){delete st.announced[id+":pre"]}))
       st.announced[id+":pre"]=true;
   }else if(next.dist<=nowDist&&!st.announced[id+":now"]){
-    if(speakNav("Agora, "+
-        v.verb.charAt(0).toLowerCase()+v.verb.slice(1)+street+".",true))
+      if(speakNav("Agora, "+
+        v.verb.charAt(0).toLowerCase()+v.verb.slice(1)+street+".",true,
+        function(){delete st.announced[id+":now"]}))
       st.announced[id+":now"]=true;
   }
 }
@@ -34313,7 +34543,7 @@ function navPilotHintUpdate(d,proj,nextStep,point,pos){
     hint.className="cnav-hint"+(msg?" show":"")+(bad?" bad":"");
   }
   if(voiceTxt&&warnKey&&NAVRT.warnKey!==warnKey&&S.navVoiceOn)
-    speakNav(voiceTxt,false);
+    speakNav(voiceTxt,false,function(){if(NAVRT.warnKey===warnKey)NAVRT.warnKey=""});
   if(warnKey)NAVRT.warnKey=warnKey;
   /* circulo de incerteza do GPS fraco */
   try{
@@ -34397,7 +34627,8 @@ function navUpdateEta(pos){
         if(straightDest<35){
           turnHtml="🏁 Você chegou ao destino";
           if(NAVRT.voice&&!NAVRT.voice.arrived&&S.navVoiceOn){
-            if(speakNav("Você chegou ao destino.",true))
+            if(speakNav("Você chegou ao destino.",true,
+              function(){NAVRT.voice.arrived=false}))
               NAVRT.voice.arrived=true;
           }
         }
@@ -40983,7 +41214,7 @@ async function doActionInner(action,el){
   if(PILOT_ONLY&&action.indexOf("pilot-")!==0&&
      action.indexOf("rua-")!==0&&
      ["toggle-theme","courier-center","courier-sos","nav-voice-toggle","nav-voice-open",
-      "courier-nav-fit","close-sheet","overlay-bg","install-app",
+      "courier-nav-fit","close-sheet","overlay-bg","install-app","nav-voice-reactivate",
       "map-clean-toggle","gain-eye","open-pin-map","go-piloto",
       "emergency-call","home-support","home-terms","retry-cloud","vv-voice-pick","vv-voice-tone",
       "vv-voice-speed","vv-voice-listen"].indexOf(action)<0){
@@ -41021,7 +41252,8 @@ async function doActionInner(action,el){
       case "courier-board": openCourierBoard();break;
       case "courier-bag": openCourierBag();break;
       case "courier-sos": openCourierSos();break;
-      case "nav-voice-open": openNavVoiceSheet();break;
+      case "nav-voice-open": pilotVoiceUnlockAudio();openNavVoiceSheet();break;
+      case "nav-voice-reactivate": pilotVoiceReactivate();break;
       case "courier-center": centerCourierMap();break;
       case "nav-voice-toggle": {
         S.navVoiceOn=!S.navVoiceOn;lsSet("vv_nav_voice",S.navVoiceOn);
@@ -41041,7 +41273,8 @@ async function doActionInner(action,el){
             :"🔇 Voz desligada — tocar para ligar";
         }
         if(!S.navVoiceOn&&!S.callId){
-          if(PILOT_ONLY)navVoiceQueueClear();
+          if(PILOT_ONLY){if(NAVVOICEQ.current)
+            NAVVOICEQ.current.intentionalStop=true;navVoiceQueueClear()}
           vvStopSpeak();
         }
         if(S.navVoiceOn&&!vvVoiceAvailable()){
@@ -41049,7 +41282,8 @@ async function doActionInner(action,el){
             "Use Ouvir teste aqui para conferir.",6200);
         }else{
           toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
-          if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
+          if(S.navVoiceOn&&PILOT_ONLY)pilotVoiceReactivate();
+          else if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
         }
         break}
       case "courier-home-toggle": {
@@ -41206,7 +41440,8 @@ async function doActionInner(action,el){
         toast("🔊 Velocidade salva neste aparelho.",2600);
         break}
       case "vv-voice-listen":
-        if(!vvVoiceListen())
+        if(PILOT_ONLY)pilotVoiceReactivate();
+        else if(!vvVoiceListen())
           toast("🔇 Este aparelho está sem voz para o app falar.",5200);
         break;
       case "pilot-start": await pilotStart();break;
@@ -46944,7 +47179,10 @@ async function boot(){
   /* tela util ANTES da nuvem: a tela onde a pessoa estava, ja na
      primeira pintura; splash sai no primeiro desenho */
   bootEarlyScreen();
-  if(PILOT_ONLY){pgCaptureInvite();pilotExternalLinkInit()}
+  if(PILOT_ONLY){pgCaptureInvite();pilotExternalLinkInit();
+    vvBindVoiceList();
+    document.addEventListener("pointerdown",function(){
+      pilotVoiceUnlockAudio()},{once:true});}
   if(!PILOT_ONLY)captureReferralInvite();
   render();
   /* 1.8.45: a tela de verdade ja esta desenhada atras da logo;
