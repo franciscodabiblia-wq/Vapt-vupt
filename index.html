@@ -2035,6 +2035,26 @@ html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-ir{color:#fff}
 html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-loja{color:#FF8A8A}
 .pilot-tabbar.separado .pilot-tab.pt-loja .app-ic{width:27px;height:27px}
 .pilot-tabbar.separado .pilot-tab.pt-loja .app-ic *{stroke-width:2.3}
+/* 1.8.196 (so Piloto separado): Contatos direto na barra, ao lado
+   de Rodar em Grupo, sem tirar Ir/Grupo/Clientes/capacete/Loja/
+   Ganhos/Perfil. Oito encaixes compactos p/ 412 e 360px. */
+.pilot-tabbar.separado{grid-template-columns:.88fr 1.02fr .96fr .84fr 50px .96fr .8fr .76fr;
+  padding:6px 1px 7px}
+.pilot-tabbar.separado .pilot-tab{min-width:0;padding-left:1px;padding-right:1px}
+.pilot-tabbar.separado .pilot-tab .pt-l{font-size:8.6px;line-height:1.02;white-space:normal;text-align:center}
+.pilot-tabbar.separado .pt-group-l{font-size:8.5px;line-height:1.02;white-space:normal}
+.pilot-tabbar.separado .pilot-tab-menu{min-width:0}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet{width:50px;height:50px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet .pilot-helmet{width:40px;height:40px}
+.pilot-tabbar.separado .pilot-tab.pt-contatos{color:var(--red-dark)}
+html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-contatos{color:#FF8A8A}
+.pilot-tabbar.separado .pilot-tab.pt-contatos .app-ic{width:23px;height:23px}
+.pg-sheet-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}
+.pg-sheet-tabs button{border:1.5px solid var(--line);background:var(--card);
+  color:var(--muted);border-radius:14px;padding:12px 8px;font:inherit;
+  font-size:15px;font-weight:900;cursor:pointer}
+.pg-sheet-tabs button.on{background:linear-gradient(180deg,#F01822,#C40010);
+  border-color:#C40010;color:#fff}
 /* 1.8.161/1.8.167 (so Piloto separado): lateral direita da casa
    harmonizada — olho, dia/noite, Compartilhar, Avisos e centro
    no mesmo desenho da lateral esquerda (cartao 66px, icone e nome
@@ -4268,7 +4288,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.193"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.196"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -9829,6 +9849,7 @@ function appIcon(n){
     estrela:'<path d="M12 4l2.3 4.9 5.2.7-3.8 3.6.9 5.3L12 16l-4.6 2.5.9-5.3L4.5 9.6l5.2-.7z"/>',
     presente:'<rect x="4" y="10" width="16" height="4"/><path d="M6 14v6h12v-6M12 10v10"/><path d="M12 10a2.6 2.6 0 1 1 2.6-2.6C14.6 9 12 10 12 10zM12 10a2.6 2.6 0 1 0-2.6-2.6C9.4 9 12 10 12 10z"/>',
     lista:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    agenda:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="9.5" r="2.5"/><path d="M8 17.5c.8-2 2.2-3 4-3s3.2 1 4 3"/>',
     pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c1.1-3 3.2-4.5 5.5-4.5s4.4 1.5 5.5 4.5"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.5.7 2.6 2.1 3.2 4.2"/>',
     whatsapp:'<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.2c.2 2.8 3.9 6.4 6.7 6.7l1-1.7-2.4-1.2-1 .8c-.9-.5-1.7-1.3-2.2-2.2l.8-1L10.7 7.2z"/>',
     calculadora:'<rect x="6" y="3" width="12" height="18" rx="2.2"/><rect x="8.6" y="5.8" width="6.8" height="3.6" rx="1"/><path d="M9.2 13h.01M12 13h.01M14.8 13h.01M9.2 16.4h.01M12 16.4h.01M14.8 16.4h.01"/>',
@@ -29367,6 +29388,16 @@ async function pgLeaveGroupId(groupId){
     toast("Você saiu desse grupo. Os outros continuam salvos.");
   }catch(e){toast(pgErrorText(e),7000)}
 }
+function pgSheetTabsHtml(){
+  var tab=PG.sheetTab==="contatos"?"contatos":"grupos";
+  return '<div class="pg-sheet-tabs" role="tablist" aria-label="Grupos e contatos">'+
+    '<button type="button" role="tab" aria-selected="'+(tab==="grupos")+
+    '" class="'+(tab==="grupos"?"on":"")+
+    '" data-action="pilot-group-tab" data-tab="grupos">Meus grupos</button>'+
+    '<button type="button" role="tab" aria-selected="'+(tab==="contatos")+
+    '" class="'+(tab==="contatos"?"on":"")+
+    '" data-action="pilot-group-tab" data-tab="contatos">Contatos Vapt</button></div>';
+}
 function pgSheetHtml(){
   if(!pgAllowed())
     return '<div class="warnbox">Rodar em Grupo e só no Vapt-vupt Piloto separado.</div>';
@@ -29374,17 +29405,21 @@ function pgSheetHtml(){
     return '<div class="warnbox mb"><strong>Falta liberar uma vez no banco.</strong><br>'+
       'O Rodar em Grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
       'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
-      'Sua rota segue normal.</div>'+pgContactsHtml()+pgEntryHtml();
-  if(!PG.group)return pgMyGroupsHtml()+
-    (pgSavedAll().groups.length&&!PG.showEntry?"":pgEntryHtml())+
-    pgContactsHtml()+pgRiskHtml()+pgLegendHtml();
+      'Sua rota segue normal.</div>'+pgSheetTabsHtml()+
+      (PG.sheetTab==="contatos"?pgContactsHtml():pgEntryHtml());
+  if(!PG.group)return pgSheetTabsHtml()+(PG.sheetTab==="contatos"
+    ?pgContactsHtml()
+    :pgMyGroupsHtml()+
+     (pgSavedAll().groups.length&&!PG.showEntry?"":pgEntryHtml())+
+     pgRiskHtml()+pgLegendHtml());
   var mine=pgMyMember(),sharing=pgSharing(mine),owner=pgIsOwner();
   var onlineCount=PG.members.filter(function(m){
     return m.sharing&&m.shareUntil>now()}).length;
   var helpOthers=PG.members.filter(function(m){
     return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
   var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
-  var h=pgMyGroupsHtml()+pgContactsHtml()+pgTargetHtml()+(PG.showEntry?pgEntryHtml():"");
+  if(PG.sheetTab==="contatos")return pgSheetTabsHtml()+pgContactsHtml();
+  var h=pgSheetTabsHtml()+pgMyGroupsHtml()+pgTargetHtml()+(PG.showEntry?pgEntryHtml():"");
   helpOthers.forEach(function(m){
     h+='<div class="warnbox mb">🆘 <strong>'+esc(m.name||"Colega")+
       ' pediu ajuda.</strong><br>'+esc(pgStatusText(m))+
@@ -29517,7 +29552,8 @@ function pgEntryHtml(){
     '<button type="button" class="btn ghost big" data-action="pilot-terms">Privacidade e termos do Piloto</button>';
 }
 
-function openPilotGroup(){
+function openPilotGroup(tab){
+  if(tab==="contatos"||tab==="grupos")PG.sheetTab=tab;
   if(!pgAllowed()){
     toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);
     return;
@@ -32582,7 +32618,7 @@ function pilotTabBarHtml(){
   var second=PILOT_ONLY
     ?'<button type="button" class="pilot-tab" data-action="pilot-group-open" '+
      'aria-label="Rodar em Grupo">'+appIcon("pessoas")+
-     '<span class="pt-l pt-group-l">Rodar em Grupo</span></button>'
+     '<span class="pt-l pt-group-l">Rodar em<br>Grupo</span></button>'
     :lastRet
     ?'<button type="button" class="pilot-tab" data-action="pilot-return" '+
      'aria-label="Retorno: voltar para '+esc(lastRet.fromName||"o lugar de onde você saiu")+'">'+
@@ -32592,16 +32628,21 @@ function pilotTabBarHtml(){
      '<span class="pt-l">Casa</span></button>';
   /* 1.8.161: Clientes na barra SO do Piloto separado (pedido do
      dono); barra do principal continua exatamente como estava. */
+  var contatos=PILOT_ONLY
+    ?'<button type="button" class="pilot-tab pt-contatos" '+
+     'data-action="pilot-contacts-open" aria-label="Contatos Vapt">'+
+     appIcon("agenda")+'<span class="pt-l">Contatos</span></button>'
+    :"";
   var clientes=PILOT_ONLY
     ?'<button type="button" class="pilot-tab" data-action="pilot-clients" '+
-     'aria-label="Clientes salvos">'+appIcon("pessoas")+
+     'aria-label="Clientes salvos">'+appIcon("perfil")+
      '<span class="pt-l">Clientes</span></button>'
     :"";
   return '<nav class="pilot-tabbar'+(PILOT_ONLY?" separado":"")+
     '" aria-label="Menu do modo piloto">'+
     '<button type="button" class="pilot-tab pt-ir" data-action="pilot-open" '+
     'aria-label="Ir para um lugar">'+appIcon("pin")+
-    '<span class="pt-l">Ir</span></button>'+second+clientes+
+    '<span class="pt-l">Ir</span></button>'+second+contatos+clientes+
     (function(){
       var _on=PILOT_ONLY&&typeof pgMyMember==="function"&&pgMyMember()&&
         pgMyMember().sharing&&pgMyMember().shareUntil>now();
@@ -32620,7 +32661,7 @@ function pilotTabBarHtml(){
     })()+
     (PILOT_ONLY?'<button type="button" class="pilot-tab pt-loja" '+
      'data-action="pilot-loja-open" aria-label="Rodar em Loja">'+
-     appIcon("loja")+'<span class="pt-l pt-group-l">Rodar em Loja</span></button>':"")+
+     appIcon("loja")+'<span class="pt-l pt-group-l">Rodar em<br>Loja</span></button>':"")+
     '<button type="button" class="pilot-tab" data-action="pilot-earnings" '+
     'aria-label="Meus ganhos do piloto">'+appIcon("dinheiro")+
     '<span class="pt-l">Ganhos</span></button>'+
@@ -40846,7 +40887,11 @@ async function doActionInner(action,el){
         var qb=document.getElementById("pilot-quick-result");
         if(qb)qb.innerHTML=pilotQuickCalcResultHtml();
         break}
-      case "pilot-group-open": openPilotGroup();break;
+      case "pilot-group-open": openPilotGroup("grupos");break;
+      case "pilot-contacts-open": openPilotGroup("contatos");break;
+      case "pilot-group-tab":
+        PG.sheetTab=el.getAttribute("data-tab")==="contatos"?"contatos":"grupos";
+        pgRefreshUi();break;
       case "pilot-contact-save": {
         var _cm=PG.members.find(function(x){return x.uid===el.getAttribute("data-uid")});
         if(_cm&&pgContactSaveMember(_cm))
