@@ -1581,7 +1581,9 @@ html[data-theme="dark"] .pg-member.help{background:#3A1512}
 .pg-member-main{flex:1;min-width:0}
 .pg-member-main .pg-name{font-weight:950;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg-member-main .pg-sub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.35}
-.pg-member-actions{display:flex;gap:5px;flex:none;flex-wrap:wrap;margin-left:56px}
+.pg-member-actions{display:flex;gap:5px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;max-width:58%}
+.pg-member-main{flex:1 1 130px}
+@media(max-width:380px){.pg-member-actions{max-width:100%;flex-basis:100%}}
 .pg-mini{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
   border-radius:10px;min-height:38px;padding:5px 8px;font-family:inherit;font-weight:900;font-size:12.5px}
 .pg-mini.danger{color:#B00020}
@@ -1589,6 +1591,41 @@ html[data-theme="dark"] .pg-member.help{background:#3A1512}
   background:var(--soft);border:1.5px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0}
 .pg-help-btn{width:100%;min-height:56px;border:0;border-radius:14px;background:#B00020;color:#fff;
   font-family:inherit;font-size:17px;font-weight:950;margin:8px 0}
+/* 1.8.168 (so Piloto separado): grupo permanente/temporario, folha
+   deslizante com integrantes em bolhas verticais (arte aprovada). */
+.pg-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 2px}
+.pg-group-title{font-size:21px;font-weight:950;line-height:1.15}
+.pg-badge{background:#FFCC00;color:#211712;border-radius:999px;padding:4px 10px;
+  font-size:12px;font-weight:950;white-space:nowrap}
+.pg-badge.temp{background:#FFE9A8}
+.pg-badge.adm{background:#E30613;color:#fff;padding:2px 8px;font-size:11px}
+.pg-group-sub{font-size:13px;color:var(--muted);font-weight:750;margin-bottom:8px}
+.pg-group-sub .on{color:#0E9F4E;font-weight:950}
+.pg-kind{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.pg-kind button{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);
+  border-radius:12px;min-height:52px;font-family:inherit;font-weight:900;font-size:14.5px;
+  padding:6px 8px;line-height:1.2}
+.pg-kind button small{display:block;font-size:11.5px;font-weight:700;opacity:.75}
+.pg-kind button.on{background:#211712;border-color:#211712;color:#fff}
+.pg-ava-wrap{position:relative;flex:none}
+.pg-stat-dot{position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;
+  border-radius:50%;border:3px solid var(--bg);background:#9AA0A6}
+.pg-stat-dot.on{background:#20C997}
+.pg-stat-dot.wait{background:#F2C94C}
+.pg-member{border-radius:16px}
+.pg-member.mine{border-color:#F3B8BC;background:#FFF6F6}
+html[data-theme="dark"] .pg-member.mine{background:#2A1512}
+.pg-member .pg-ava{width:54px;height:54px;font-size:25px}
+.pg-member-main .pg-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;white-space:normal}
+.pg-state-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.pg-state-row .grow{flex:1;min-width:150px;font-size:13.5px;font-weight:750}
+.pg-foot{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 4px}
+.pg-foot .pg-help-btn{margin:0;min-height:54px;font-size:15.5px}
+.pg-invite-btn{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:14px;min-height:54px;font-family:inherit;font-weight:950;font-size:15px}
+.pg-pending-card{border:1.5px dashed #E3B505;background:#FFF9E3;border-radius:16px;
+  padding:10px;margin-bottom:7px}
+html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
   border:3px solid #35D07F;display:flex;align-items:center;justify-content:center;
@@ -3928,7 +3965,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
 var APP_VERSION="1.8.165"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.167"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.168"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26691,6 +26728,7 @@ async function initPilotShareViewer(){
    ou Pix. Colecoes próprias: pilotGroups, pilotGroupInvites e
    pilotGroupMembers. */
 var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:false,
+  groupKind:"permanent",tempHours:4,rulesOld:false,
   unsubGroup:null,unsubMembers:null,unsubPositions:{},timer:null,markers:{},markerMap:null,
   lastPushAt:0,lastPushPos:null,lastHelpSeen:{},gpsError:"",rulesMissing:false,
   busy:false,booted:false,removedNotice:false,batteryLow:false};
@@ -26843,6 +26881,26 @@ function pgMyMember(){
 function pgIsOwner(){
   return !!(PG.group&&PG.group.ownerUid===pgUid());
 }
+/* 1.8.168: permanente fica salvo (expiresAt 0 = sem prazo; a
+   localizacao continua por tempo escolhido). Temporario expira
+   sozinho. Grupo antigo sem kind e tratado como temporario com o
+   prazo que ja tinha (30 dias da criacao). */
+function pgGroupKind(g){
+  g=g||PG.group;
+  return (g&&g.kind==="permanent")?"permanent":"temporary";
+}
+function pgGroupExpired(g){
+  g=g||PG.group;
+  if(!g||pgGroupKind(g)==="permanent")return false;
+  return !!(g.expiresAt&&g.expiresAt<=now());
+}
+function pgKindBadgeHtml(g){
+  if(pgGroupKind(g)==="permanent")
+    return '<span class="pg-badge">∞ Permanente</span>';
+  return '<span class="pg-badge temp">⏳ Temporário'+
+    (g&&g.expiresAt?(" • termina em "+esc(pgRemainingText(g.expiresAt))):"")+
+    '</span>';
+}
 function pgSharing(m){
   m=m||pgMyMember();
   return !!(m&&m.sharing&&m.shareUntil>now());
@@ -26868,7 +26926,7 @@ function pgRemainingText(until){
   return h+"h"+(r?(" "+r+"min"):"");
 }
 function pgStatusText(m){
-  if(!m.sharing||m.shareUntil<=now())return "não está compartilhando";
+  if(!m.sharing||m.shareUntil<=now())return "Offline • continua no grupo";
   if(m.lat==null||!m.locAt)return "procurando GPS";
   var age=now()-m.locAt;
   if(age>120000)return "sem atualizar "+pgAgeText(m.locAt);
@@ -26963,19 +27021,35 @@ async function pgCreateGroup(){
     openPilotProfile();return;
   }
   var name=(fieldVal("pg-name")||"Grupo da noite").trim().slice(0,40)||"Grupo da noite";
+  var kind=PG.groupKind==="temporary"?"temporary":"permanent";
+  var tempHours=[1,4,8].indexOf(PG.tempHours)>=0?PG.tempHours:4;
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
   var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
   PG.busy=true;
   try{
     var got=await pgRequestPosition();
     var t=now(),groupId="g"+pgRandomHex(24),code=pgNewInviteCode();
-    var group={name:name,ownerUid:pgUid(),createdAt:t,updatedAt:t,
-      expiresAt:t+30*24*3600000};
-    await pgDocSet("pilotGroups",groupId,group);
+    var group={name:name,ownerUid:pgUid(),kind:kind,createdAt:t,updatedAt:t,
+      expiresAt:kind==="permanent"?0:t+tempHours*3600000};
+    PG.rulesOld=false;
+    try{
+      await pgDocSet("pilotGroups",groupId,group);
+    }catch(e){
+      /* regras antigas (1.8.159) ainda nao conhecem kind/prazo:
+         cria no formato antigo para nao quebrar e avisa que o
+         permanente/temporario firme entra ao publicar as regras
+         novas. */
+      if(!(e&&(e.code==="permission-denied"||/permission/i.test(String(e.message||e)))))throw e;
+      PG.rulesOld=true;
+      group={name:name,ownerUid:pgUid(),createdAt:t,updatedAt:t,
+        expiresAt:t+30*24*3600000};
+      await pgDocSet("pilotGroups",groupId,group);
+    }
     try{
       await pgDocSet("pilotGroupInvites",code,{
         groupId:groupId,groupName:name,ownerUid:pgUid(),active:true,
-        createdAt:t,expiresAt:t+7*24*3600000});
+        createdAt:t,expiresAt:kind==="permanent"?t+7*24*3600000:
+          Math.min(t+7*24*3600000,t+tempHours*3600000)});
       var ownerData=pgMemberData(groupId,"owner",hours,sharePhone,"",got.pos,got.coords);
       await pgDocSet("pilotGroupMembers",pgMemberId(groupId,pgUid()),ownerData);
       await pgWriteOwnPosition(groupId,got.pos,got.coords,ownerData.shareUntil);
@@ -26986,9 +27060,11 @@ async function pgCreateGroup(){
     }
     group.id=groupId;
     await pgAfterJoin(group,code,hours,sharePhone);
-    toast(got.pos
+    toast(PG.rulesOld
+      ?"Grupo criado no formato antigo. Para permanente/temporário firme, falta publicar as regras novas do banco."
+      :(got.pos
       ?"Grupo criado. Mande o convite para os colegas."
-      :("Grupo criado, mas sua localização não ligou. "+got.error),8000);
+      :("Grupo criado, mas sua localização não ligou. "+got.error)),9000);
   }catch(e){toast(pgErrorText(e),8000);openPilotGroup()}
   finally{PG.busy=false}
 }
@@ -27026,6 +27102,12 @@ async function pgJoinGroup(codeFromLink){
     await pgWriteOwnPosition(invite.groupId,got.pos,got.coords,data.shareUntil);
     var group=await pgDocGet("pilotGroups",invite.groupId);
     if(!group)throw new Error("group-missing");
+    if(pgGroupExpired(group)){
+      try{await pgDocDelete("pilotGroupPositions",memberId)}catch(e){}
+      try{await pgDocDelete("pilotGroupMembers",memberId)}catch(e){}
+      toast("Este grupo temporário já terminou. Peça um convite novo.",8000);
+      return;
+    }
     lsSet("vv_pilot_group_pending","");
     await pgAfterJoin(group,code,hours,sharePhone);
     toast(got.pos
@@ -27090,6 +27172,7 @@ async function pgSubscribe(groupId){
       .onSnapshot(function(snap){
         if(!snap.exists){pgHandleGone("Este grupo não existe mais.");return}
         PG.group=Object.assign({id:snap.id},snap.data());
+        if(pgGroupExpired(PG.group)){pgExpireGroup();return}
         pgRefreshUi();
       },function(e){pgHandleListenError(e)});
     PG.unsubMembers=DB.fs.collection("pilotGroupMembers")
@@ -27191,35 +27274,35 @@ function pgPhoneCheckHtml(){
 function pgMemberHtml(m){
   var mine=m.uid===pgUid(),owner=pgIsOwner();
   var help=m.helpAt&&pgHelpActive(m);
+  var online=!!(m.sharing&&m.shareUntil>now());
   var phone=m.sharePhone?String(m.phone||"").replace(/\D/g,""):"";
   var wa=phone?("https://wa.me/"+(phone.length<=11?"55":"")+phone):"";
-  var h='<div class="pg-member'+(help?" help":"")+'">'+
-    '<div class="pg-ava">'+(m.photoData
+  var h='<div class="pg-member'+(help?" help":"")+(mine?" mine":"")+'">'+
+    '<div class="pg-ava-wrap"><div class="pg-ava">'+(m.photoData
       ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
+    '<span class="pg-stat-dot'+(online?" on":"")+'" aria-hidden="true"></span></div>'+
     '<div class="pg-member-main"><div class="pg-name">'+
     esc(m.name||"Motoboy")+(mine?" (você)":"")+
-    (m.role==="owner"?" • criou":"")+'</div>'+
+    (m.role==="owner"?'<span class="pg-badge adm">ADM</span>':"")+'</div>'+
     '<div class="pg-sub">'+(help?"🆘 Pediu ajuda • ":"")+
     esc(pgStatusText(m))+
-    (m.sharing&&m.shareUntil>now()
-      ?"<br>Compartilhá por mais "+esc(pgRemainingText(m.shareUntil)):"")+
+    (online?"<br>Online por mais "+esc(pgRemainingText(m.shareUntil)):"")+
     '</div></div><div class="pg-member-actions">';
-  if(m.lat!=null&&m.sharing&&m.shareUntil>now())
+  if(m.lat!=null&&online)
     h+='<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
-      esc(m.uid)+'">Mapa</button>';
+      esc(m.uid)+'">📍 Mapa</button>';
   if(phone&&!mine)
-    h+='<a class="pg-mini" style="text-decoration:none" href="tel:+'+
-      (phone.length<=11?"55":"")+phone+'">Ligar</a>'+
-      '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="'+
-      esc(wa)+'">WhatsApp</a>';
+    h+='<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="'+
+      esc(wa)+'">Whats</a>';
   if(!mine)
     h+='<button type="button" class="pg-mini" data-action="pilot-group-report" data-uid="'+
       esc(m.uid)+'">Denunciar</button>';
   if(owner&&!mine)
     h+='<button type="button" class="pg-mini danger" data-action="pilot-group-remove" data-uid="'+
-      esc(m.uid)+'">Remover</button>';
+      esc(m.uid)+'">Excluir</button>';
   return h+'</div></div>';
 }
+
 function pgSheetHtml(){
   if(!pgAllowed())
     return '<div class="warnbox">Rodar em grupo e só no Vapt-vupt Piloto separado.</div>';
@@ -27229,7 +27312,9 @@ function pgSheetHtml(){
       'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
       'Sua rota segue normal.</div>'+pgEntryHtml();
   if(!PG.group)return pgEntryHtml();
-  var mine=pgMyMember(),sharing=pgSharing(mine);
+  var mine=pgMyMember(),sharing=pgSharing(mine),owner=pgIsOwner();
+  var onlineCount=PG.members.filter(function(m){
+    return m.sharing&&m.shareUntil>now()}).length;
   var helpOthers=PG.members.filter(function(m){
     return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
   var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
@@ -27241,16 +27326,20 @@ function pgSheetHtml(){
       '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
       esc(m.uid)+'">Ver no mapa</button>'+
       (m.sharePhone&&m.phone
-        ?'<a class="pg-mini" style="text-decoration:none" href="tel:+55'+
-          esc(String(m.phone).replace(/\D/g,""))+'">Ligar</a>'+
-          '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/55'+
+        ?'<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/55'+
           esc(String(m.phone).replace(/\D/g,""))+'">WhatsApp</a>':"")+
       '</div></div>';
   });
-  h+='<div class="okbox mb">👥 <strong>'+esc(PG.group.name)+'</strong> • '+
-    PG.members.length+(PG.members.length===1?" pessoa":" pessoas")+
-    '<br><span class="small">Só membros veem as motinhas. Destino, cliente, '+
-    'endereço, valores e ganhos não aparecem.</span></div>';
+  h+='<div class="pg-group-head"><span class="pg-group-title">'+
+    esc(PG.group.name)+'</span>'+pgKindBadgeHtml(PG.group)+'</div>'+
+    '<div class="pg-group-sub">'+PG.members.length+
+    (PG.members.length===1?" integrante":" integrantes")+
+    ' • <span class="on">'+onlineCount+' online</span>'+
+    (owner?" • você é o ADM":"")+
+    '<br>Só membros veem as motinhas. Destino, cliente, endereço, valores e ganhos não aparecem.</div>';
+  if(PG.rulesOld)
+    h+='<div class="warnbox mb">Este grupo foi criado no formato antigo do banco. '+
+      'Permanente/temporário firme entra ao publicar as regras novas.</div>';
   if(PG.gpsError)h+='<div class="warnbox mb">📍 '+esc(PG.gpsError)+'</div>';
   if(!navigator.onLine)
     h+='<div class="warnbox mb">📶 Sem internet agora. As posições podem ficar velhas ate a conexão voltar.</div>';
@@ -27258,58 +27347,86 @@ function pgSheetHtml(){
     h+='<div class="warnbox mb">📱 Com a tela apagada ou outro app na frente, a posição pode parar de atualizar na web.</div>';
   if(PG.batteryLow)
     h+='<div class="warnbox mb">🔋 Bateria baixa: o grupo atualiza mais devagar para economizar.</div>';
-  h+='<h3>Quem está no grupo</h3>'+
-    (PG.members.length?PG.members.map(pgMemberHtml).join("")
-      :'<p class="small">Carregando membros…</p>');
-  if(myHelp){
-    h+='<button type="button" class="btn green big" data-action="pilot-group-help-cancel">✅ Estou bem — cancelar ajuda</button>';
-  }else{
-    h+='<button type="button" class="pg-help-btn" data-action="pilot-group-help">🆘 Precisó de ajuda</button>'+
-      '<p class="small center">Só avisa quando você tocar. Não dispara sozinho.</p>';
-  }
-  h+='<h3>Minhá localização</h3>';
-  if(sharing){
-    h+='<p class="small">Ligada por mais <strong>'+
-      esc(pgRemainingText(mine.shareUntil))+
-      '</strong>. Desliga sozinhá no fim do tempo.</p>'+
-      '<button type="button" class="btn ghost big" data-action="pilot-group-stop">Parar de compartilhar</button>';
-  }else{
-    h+='<p class="small">Escolhá o tempo e ligue quando quiser.</p>'+pgHoursHtml()+
+  /* meu estado: online / offline / sair sao coisas diferentes */
+  h+='<div class="pg-state-row"><span class="grow">'+(sharing
+    ?'🟢 <strong>Você está online</strong> por mais '+esc(pgRemainingText(mine.shareUntil))+'. Desliga sozinho no fim.'
+    :'⚪ <strong>Você está offline.</strong> Continua no grupo, sem aparecer no mapa.')+
+    '</span>'+(sharing
+    ?'<button type="button" class="btn ghost" data-action="pilot-group-stop">Ficar offline</button>'
+    :'')+'</div>';
+  if(!sharing){
+    h+='<p class="small">Ficar online por quanto tempo?</p>'+pgHoursHtml()+
       pgPhoneCheckHtml()+
-      '<button type="button" class="btn red big" data-action="pilot-group-resume">Compartilhar minhá motinha</button>';
+      '<button type="button" class="btn red big" data-action="pilot-group-resume">Ficar online</button>';
   }
-  if(PG.inviteCode){
+  h+='<h3>Integrantes</h3>'+
+    (PG.members.length?PG.members.map(pgMemberHtml).join("")
+      :'<p class="small">Carregando integrantes…</p>');
+  if(owner&&PG.inviteCode){
     var url=pgInviteUrl(PG.inviteCode);
-    h+='<h3>Convidar colega</h3><div class="pg-code">'+
-      esc(pgFormatCode(PG.inviteCode))+'</div>'+
+    h+='<div class="pg-pending-card"><div class="pg-member" style="border:0;background:none;margin:0;padding:0">'+
+      '<div class="pg-ava-wrap"><div class="pg-ava">👤</div>'+
+      '<span class="pg-stat-dot wait"></span></div>'+
+      '<div class="pg-member-main"><div class="pg-name">Convidado</div>'+
+      '<div class="pg-sub">Convite ativo • aguardando entrar</div></div>'+
+      '<div class="pg-member-actions">'+
+      '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+
+      encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+url+
+        " Código: "+pgFormatCode(PG.inviteCode))+'">Reenviar</a>'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-renew">Renovar</button>'+
+      '</div></div>'+
+      '<div class="pg-code">'+esc(pgFormatCode(PG.inviteCode))+'</div>'+
       '<div class="pilot-search-row"><input type="text" id="pg-invite-url" readonly value="'+
       esc(url)+'" aria-label="Link do convite">'+
-      '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div>'+
-      '<a class="pilot-row-btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://wa.me/?text='+
-      encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+url+
-        " Código: "+pgFormatCode(PG.inviteCode))+
-      '"><span class="grow">💬 Mandar convite no WhatsApp</span><span class="chev">›</span></a>';
-    if(pgIsOwner())
-      h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-renew">'+
-        '<span class="grow">🔄 Criar convite novo</span>'+
-        '<span class="vals">o antigo para de valer</span><span class="chev">›</span></button>';
-  }else if(pgIsOwner()){
-    h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-renew">'+
-      '<span class="grow">🔗 Criar convite</span><span class="chev">›</span></button>';
+      '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div></div>';
   }
-  h+='<button type="button" class="btn ghost big mt" data-action="pilot-group-leave">Sair do grupo</button>'+
-    '<p class="small center">Ao sair, sua motinhá some e você para de ver o grupo.</p>';
+  h+='<div class="pg-foot">'+(owner
+    ?(PG.inviteCode
+      ?'<a class="pg-invite-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="https://wa.me/?text='+
+        encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+pgInviteUrl(PG.inviteCode)+
+          " Código: "+pgFormatCode(PG.inviteCode))+'">＋ Convidar integrante</a>'
+      :'<button type="button" class="pg-invite-btn" data-action="pilot-group-renew">＋ Convidar integrante</button>')
+    :'<button type="button" class="pg-invite-btn" data-action="pilot-group-leave">Sair do grupo</button>')+
+    (myHelp
+      ?'<button type="button" class="pg-help-btn" style="background:#0E9F4E" data-action="pilot-group-help-cancel">✅ Estou bem</button>'
+      :'<button type="button" class="pg-help-btn" data-action="pilot-group-help">🆘 Preciso de ajuda</button>')+
+    '</div>'+
+    '<p class="small center">Ajuda só avisa quando você tocar. Não dispara sozinho.</p>';
+  if(owner)
+    h+='<button type="button" class="btn ghost big mt" data-action="pilot-group-leave">Sair do grupo</button>';
+  h+='<p class="small center">Ao sair, sua motinha some, você perde o acesso e precisa de novo convite para voltar.</p>';
+  if(owner)
+    h+='<button type="button" class="btn ghost big mt" data-action="pilot-group-end">'+
+      (pgGroupKind()==="permanent"?"Apagar grupo permanente":"Encerrar grupo agora")+'</button>';
   return h;
+}
+
+function pgKindHtml(){
+  return '<div class="pg-kind" role="group" aria-label="Tipo de grupo">'+
+    '<button type="button" class="'+(PG.groupKind!=="temporary"?"on":"")+
+    '" data-action="pilot-group-kind" data-kind="permanent" aria-pressed="'+
+    (PG.groupKind!=="temporary")+'">∞ Permanente<small>fica salvo; offline continua membro</small></button>'+
+    '<button type="button" class="'+(PG.groupKind==="temporary"?"on":"")+
+    '" data-action="pilot-group-kind" data-kind="temporary" aria-pressed="'+
+    (PG.groupKind==="temporary")+'">⏳ Temporário<small>termina sozinho no prazo</small></button></div>'+
+    (PG.groupKind==="temporary"
+      ?'<p class="small">O grupo temporário dura:</p><div class="pg-hours" role="group" aria-label="Duração do grupo temporário">'+
+        [1,4,8].map(function(h){
+          return '<button type="button" class="'+(PG.tempHours===h?"on":"")+
+            '" data-action="pilot-group-temp-hours" data-hours="'+h+'" aria-pressed="'+
+            (PG.tempHours===h)+'">'+h+(h===1?" hora":" horas")+'</button>';
+        }).join("")+'</div>'
+      :'<p class="small">Permanente não é localização sempre ligada: cada um escolhe ficar online, offline ou sair.</p>');
 }
 function pgEntryHtml(){
   var pending=lsGet("vv_pilot_group_pending","");
   return '<p class="pilot-sub" style="font-size:14px">Grupo fechado para colegas de moto. '+
     'Cada um segue sua própria rota. Só os membros veem as motinhas; '+
     'destino, cliente, endereço, valores e ganhos não aparecem.</p>'+
-    '<h3>Por quanto tempo compartilhar?</h3>'+pgHoursHtml()+pgPhoneCheckHtml()+
     '<h3>Criar grupo</h3>'+
     '<input type="text" id="pg-name" maxlength="40" value="Grupo da noite" '+
-    'aria-label="Nome do grupo" autocomplete="off">'+
+    'aria-label="Nome do grupo" autocomplete="off">'+pgKindHtml()+
+    '<h3>Ficar online por quanto tempo?</h3>'+pgHoursHtml()+pgPhoneCheckHtml()+
     '<button type="button" class="btn red big mt" data-action="pilot-group-create">Criar grupo fechado</button>'+
     '<h3>Entrar com convite</h3>'+
     '<input type="text" id="pg-code" maxlength="24" value="'+esc(pgFormatCode(pending))+'" '+
@@ -27317,15 +27434,16 @@ function pgEntryHtml(){
     'autocapitalize="characters">'+
     '<button type="button" class="btn green big mt" data-action="pilot-group-join">Entrar no grupo</button>'+
     '<p class="small">Com a tela apagada, a web pode pausar a localização. '+
-    'Quando ficar velha, a motinhá mostra que está sem atualizar.</p>';
+    'Quando ficar velha, a motinha mostra que está sem atualizar.</p>';
 }
+
 function openPilotGroup(){
   if(!pgAllowed()){
     toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);
     return;
   }
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    appIcon("pessoas")+' Rodar em grupo</h2>'+
+    appIcon("pessoas")+' '+(PG.group?esc(PG.group.name):'Rodar em grupo')+'</h2>'+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
     '<p class="pilot-sub">Exclusivo do Vapt-vupt Piloto. Grupo fechado, '+
@@ -27344,7 +27462,7 @@ async function pgSetSharing(on){
     delete PG.positions[mine.uid];
     mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;
     pgSyncMarkers();pgRefreshUi();render();
-    toast("Sua motinhá saiu do mapa do grupo.");
+    toast("Você ficou offline. Continua no grupo, sem aparecer no mapa.");
     return;
   }
   var got=await pgRequestPosition();
@@ -27365,7 +27483,48 @@ async function pgSetSharing(on){
   PG.sharePhone=sharePhone;
   pgSaveLocal({hours:hours,sharePhone:sharePhone});
   startLocationWatch();pgRefreshUi();render();
-  toast("Motinhá ligada no grupo por "+hours+(hours===1?" hora.":" horas."));
+  toast("Você ficou online no grupo por "+hours+(hours===1?" hora.":" horas."));
+}
+async function pgCleanupGroupDocs(){
+  /* ADM apaga posicoes, membros, convites e o grupo; integrante
+     comum apaga so o seu. Sem apagar nada de outro grupo. */
+  var mine=pgMyMember(),owner=pgIsOwner();
+  if(owner){
+    for(var i=0;i<PG.members.length;i++){
+      try{await pgDocDelete("pilotGroupPositions",PG.members[i].id)}catch(e){}
+    }
+    for(var j=0;j<PG.members.length;j++){
+      try{await pgDocDelete("pilotGroupMembers",PG.members[j].id)}catch(e){}
+    }
+    try{
+      var invs=await pgInvitesFetch(PG.group.id);
+      for(var k=0;k<invs.length;k++){
+        try{await pgDocDelete("pilotGroupInvites",invs[k].id)}catch(e){}
+      }
+    }catch(e){}
+    await pgDocDelete("pilotGroups",PG.group.id);
+  }else if(mine){
+    try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+    try{await pgDocDelete("pilotGroupMembers",mine.id)}catch(e){}
+  }
+}
+async function pgExpireGroup(){
+  if(!PG.group||!pgGroupExpired(PG.group))return false;
+  try{await pgCleanupGroupDocs()}catch(e){}
+  pgHandleGone("O grupo temporário terminou. As posições foram apagadas.");
+  return true;
+}
+async function pgEndGroup(){
+  if(!pgIsOwner()||!PG.group)return;
+  var perm=pgGroupKind()==="permanent";
+  if(!(await confirmBox(perm
+    ?"Apagar o grupo permanente para todos? Integrantes, convites e posições somem. Não tem volta."
+    :"Encerrar o grupo temporário agora para todos? Posições e convites somem.")))return;
+  if(perm&&!(await confirmBox("Tem certeza? O grupo permanente será apagado de vez.")))return;
+  try{
+    await pgCleanupGroupDocs();
+    pgHandleGone(perm?"Grupo permanente apagado.":"Grupo encerrado.");
+  }catch(e){toast(pgErrorText(e),7000)}
 }
 async function pgLeave(){
   if(!PG.group)return;
@@ -27555,7 +27714,7 @@ async function pgExpireMine(){
     delete PG.positions[mine.uid];
   }catch(e){}
   pgSyncMarkers();pgRefreshUi();render();
-  toast("Tempo do grupo acabou. Sua localização desligou sozinha.",7000);
+  toast("Seu tempo online acabou. Você ficou offline, mas continua no grupo.",7000);
 }
 function pgStartTimer(){
   if(PG.timer)return;
@@ -27571,6 +27730,7 @@ function pgStartTimer(){
         bat.addEventListener("chargingchange",upd);upd();
       }catch(e){}
     }
+    if(await pgExpireGroup())return;
     await pgExpireMine();
     if(PG.group&&!pgIsCloud()){
       try{
@@ -27613,7 +27773,11 @@ async function pgBoot(){
   if(saved&&saved.groupId){
     try{
       var group=await pgDocGet("pilotGroups",saved.groupId);
-      if(group){
+      if(group&&pgGroupExpired(group)){
+        PG.group=group;
+        try{PG.members=await pgMembersFetch(group.id)}catch(e){}
+        await pgExpireGroup();
+      }else if(group){
         PG.group=group;
         await pgSubscribe(group.id);
         render();
@@ -35876,7 +36040,7 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "store-toggle-open":1,"pilot-group-create":1,"pilot-group-join":1,
   "pilot-group-help":1,"pilot-group-help-cancel":1,"pilot-group-stop":1,
   "pilot-group-resume":1,"pilot-group-leave":1,"pilot-group-remove":1,
-  "pilot-group-renew":1};
+  "pilot-group-renew":1,"pilot-group-end":1};
 async function doAction(action,el){
   if(BUSY_ACTIONS[action]){
     var key=action+":"+(el.getAttribute("data-id")||el.getAttribute("data-courier")||"");
@@ -36167,6 +36331,14 @@ async function doActionInner(action,el){
       case "pilot-group-hours": {
         PG.hours=Number(el.getAttribute("data-hours"))||4;
         pgRefreshUi();break}
+      case "pilot-group-kind": {
+        PG.groupKind=el.getAttribute("data-kind")==="temporary"
+          ?"temporary":"permanent";
+        pgRefreshUi();break}
+      case "pilot-group-temp-hours": {
+        PG.tempHours=Number(el.getAttribute("data-hours"))||4;
+        pgRefreshUi();break}
+      case "pilot-group-end": await pgEndGroup();break;
       case "pilot-group-create": await pgCreateGroup();break;
       case "pilot-group-join": await pgJoinGroup();break;
       case "pilot-group-copy": {
