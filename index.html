@@ -1227,9 +1227,9 @@ button[aria-busy="true"]{opacity:.75}
 .pilot-banner button.ghostb{background:rgba(255,255,255,.16);color:#fff}
 
 /* modo piloto 1.8.27: capacete, calculadora, HUD e compartilhar */
-.pilot-helmet{width:34px;height:34px;flex:none;display:inline-block;vertical-align:-9px}
-.pilot-helmet.sm{width:24px;height:24px;vertical-align:-6px}
-.pilot-helmet.lg{width:44px;height:44px;vertical-align:-13px}
+.pilot-helmet{width:auto;height:34px;aspect-ratio:184/144;flex:none;display:inline-block;vertical-align:-9px}
+.pilot-helmet.sm{width:auto;height:24px;vertical-align:-6px}
+.pilot-helmet.lg{width:auto;height:44px;vertical-align:-13px}
 .cs-shortcut.pilot-shortcut{flex-direction:row;align-items:center;gap:11px}
 .cs-shortcut.pilot-shortcut .pilot-helmet{width:40px;height:40px}
 .avatar.courier.pilot-avatar{background:#FFF1F1;display:flex;align-items:center;justify-content:center}
@@ -1963,9 +1963,22 @@ html[data-theme="dark"] .pilot-tab.pt-ir{color:#FF8A8A}
   background:#1C1712;border:3px solid var(--card);outline:2px solid rgba(255,204,0,.65);
   box-shadow:0 8px 20px rgba(28,23,18,.38);
   display:flex;align-items:center;justify-content:center;margin-top:-30px}
-.pilot-tab-menu .pt-helmet .pilot-helmet{width:42px;height:42px}
+.pilot-tab-menu .pt-helmet .pilot-helmet{width:auto;height:42px}
 .pilot-tab-menu .pt-l{font-size:11.5px;font-weight:950;line-height:1.1}
 .pilot-tab-menu:active .pt-helmet{transform:scale(.94)}
+.pilot-tab-menu .pt-helmet{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pilot-tab-menu .pt-helmet::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  background:conic-gradient(#35D07F calc(var(--fill,0)*1turn),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  opacity:0;transition:opacity .15s}
+.pilot-tab-menu.filling .pt-helmet::after{opacity:1}
+.pilot-tab-menu.online .pt-helmet{outline:3px solid #35D07F;box-shadow:0 0 0 4px rgba(53,208,127,.25),0 8px 20px rgba(28,23,18,.38)}
+.pilot-tab-menu.online .pt-helmet::after{opacity:1;--fill:1}
+.pilot-tab-menu .pt-on-dot{position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;
+  background:#35D07F;border:2.5px solid #fff;display:none;z-index:2}
+.pilot-tab-menu.online .pt-on-dot{display:block}
+.pilot-tab-menu .pt-hint{font-size:9.5px;font-weight:800;opacity:.75;line-height:1}
 .pilot-menu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0 4px}
 .pilot-menu-grid button{border:1.5px solid var(--line);background:var(--bg);
   color:var(--ink);border-radius:14px;min-height:66px;padding:8px 4px;
@@ -4255,7 +4268,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.188"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.189"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -25641,13 +25654,20 @@ function pilotPlaceRowHtml(x,i){
    de acompanhar, quando ELE toca em compartilhar — e some ao
    chegar ou cancelar. */
 function pilotHelmetIcon(cls){
-  if(PILOT_ONLY)return '<svg class="pilot-helmet '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true">'+
-    '<path d="M5 32C5 18.5 14.5 7 27 7c9.5 0 16 6.6 16 15.5V32H28.5l-3.6-8.2H12.4C9.6 23.8 8 25.4 8 28v4z" fill="#FC0D1A"/>'+
-    '<path d="M25.6 16.5h13.2c2 0 3.2 1.2 3.2 3.2v3.1H29.2z" fill="#1C1712"/>'+
-    '<path d="M10 19l4.6 8.4L19 19h3.4l-5.6 12h-4.4L7.4 19z" fill="#fff"/>'+
-    '<path d="M19.5 27.5c3-3.4 6.6-5 11-5.2-1.6 2-3.8 2.9-6.4 3l5 .4c-1.4 1.8-3.8 2.6-6.4 2.6l4 .6c-1.4 1.4-3.8 2-6.2 1.8l3 .6c-1.6 1.1-3.4 1.2-4.8.6z" fill="#FFCC00"/>'+
-    '<rect x="5" y="34.5" width="38" height="5" rx="2.5" fill="#1C1712"/>'+
-    '<circle cx="13" cy="30" r="1.7" fill="#FFCC00"/></svg>';
+  /* Mesma arte do capacete grande da entrada, só reduzida
+     proporcionalmente (viewBox recorta o capacete da cena). */
+  if(PILOT_ONLY)return '<svg class="pilot-helmet '+(cls||"")+'" viewBox="44 20 184 144" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'+
+    '<path d="M54 124c-6-50 24-90 74-96 48-6 86 26 90 70l2 20c0 12-8 20-22 21l-48 2c-4 10-14 16-26 15l-46-4c-16-1-22-12-24-28z" fill="#FC0D1A" stroke="#FFF9F0" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="M82 48c22-14 58-18 86-6l-10 14c-26-10-52-8-70 4z" fill="#FFCC00"/>'+
+    '<path d="M132 62c30-8 64 4 78 26l4 14c-24 6-56 4-78-6-10-12-10-26-4-34z" fill="#162033" stroke="#FFF9F0" stroke-width="3.5" stroke-linejoin="round"/>'+
+    '<path d="M148 70c18-4 38 2 52 14" fill="none" stroke="#BFE3EA" stroke-width="6" stroke-linecap="round" opacity=".75"/>'+
+    '<path d="M72 80l20 38 16-40h14l-22 54H86L58 80z" fill="#fff"/>'+
+    '<path transform="translate(25 62) scale(.8 .5)" d="M96 116c16-20 36-30 62-32-8 12-20 17-34 18l28 2c-6 10-18 15-32 15l22 3c-6 8-18 12-32 11l16 3c-8 7-20 8-30 4z" fill="#FFCC00" stroke="#1C1712" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M58 132c38 10 102 10 158-4l2 12c-58 14-122 14-156 4z" fill="#1C1712" opacity=".92"/>'+
+    '<rect x="178" y="116" width="30" height="10" rx="5" fill="#1C1712"/>'+
+    '<path d="M184 121h18" stroke="#FFCC00" stroke-width="3" stroke-linecap="round"/>'+
+    '<rect x="104" y="140" width="24" height="15" rx="4" fill="#FFCC00" stroke="#1C1712" stroke-width="3"/>'+
+    '<path d="M76 58c10-14 28-24 48-27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".38"/></svg>';
   return '<svg class="pilot-helmet '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true">'+
     '<path d="M5 32C5 18.5 14.5 7 27 7c9.5 0 16 6.6 16 15.5V32H28.5l-3.6-8.2H12.4C9.6 23.8 8 25.4 8 28v4z" fill="#FC0D1A"/>'+
     '<path d="M25.6 16.5h13.2c2 0 3.2 1.2 3.2 3.2v3.1H29.2z" fill="#1C1712"/>'+
@@ -25655,6 +25675,78 @@ function pilotHelmetIcon(cls){
     '<rect x="5" y="34.5" width="38" height="5" rx="2.5" fill="#1C1712"/>'+
     '<circle cx="13" cy="30" r="1.7" fill="#FFCC00"/></svg>';
 }
+
+/* Capacete Menu: segurar preenche e fica online no grupo
+   escolhido; tocar duas vezes abre o menu; toque simples só avisa. */
+var _helmetPress={timer:null,raf:null,start:0,fired:false,firedAt:0,lastTap:0,hintTimer:null};
+function pilotHelmetOnline(){
+  var m=(typeof pgMyMember==="function")?pgMyMember():null;
+  return !!(m&&m.sharing&&m.shareUntil>now());
+}
+function pilotHelmetHintState(){
+  var h=lsGet("vv_pilot_helmet_hint_v1",null);
+  if(!h||typeof h!=="object")h={online:0,menu:0,learned:false};
+  h.online=Math.min(2,Math.max(0,+h.online||0));
+  h.menu=Math.min(2,Math.max(0,+h.menu||0));
+  h.learned=!!h.learned||(h.online>=2&&h.menu>=2);
+  return h;
+}
+function pilotHelmetHintLearn(kind){
+  var h=pilotHelmetHintState();
+  if(h.learned)return h;
+  if(kind==="online")h.online=Math.min(2,h.online+1);
+  if(kind==="menu")h.menu=Math.min(2,h.menu+1);
+  if(h.online>=2&&h.menu>=2)h.learned=true;
+  lsSet("vv_pilot_helmet_hint_v1",h);
+  return h;
+}
+async function pilotHelmetToggleOnline(){
+  if(!PILOT_ONLY)return;
+  if(!PG.group){
+    toast("Escolha um grupo primeiro. Depois segure o capacete para ficar online nele.",7000);
+    openPilotGroup();return;
+  }
+  var on=pilotHelmetOnline();
+  await pgSetSharing(!on);
+  if(!on)pilotHelmetHintLearn("online");
+  toast(on?("⚪ Você ficou offline em "+PG.group.name+".")
+    :("🟢 Você está online em "+PG.group.name+"."),6000);
+  render();
+}
+document.addEventListener("pointerdown",function(e){
+  if(!PILOT_ONLY)return;
+  var btn=e.target.closest?e.target.closest(".pilot-tab-menu"):null;
+  if(!btn)return;
+  var ring=btn.querySelector(".pt-helmet");
+  _helmetPress.fired=false;_helmetPress.start=Date.now();
+  btn.classList.add("filling");
+  var step=function(){
+    var p=Math.min(1,(Date.now()-_helmetPress.start)/900);
+    if(ring)ring.style.setProperty("--fill",p);
+    if(p>=1){
+      _helmetPress.fired=true;_helmetPress.firedAt=Date.now();btn.classList.remove("filling");
+      if(navigator.vibrate)navigator.vibrate(60);
+      pilotHelmetToggleOnline();
+      return;
+    }
+    _helmetPress.raf=requestAnimationFrame(step);
+  };
+  _helmetPress.raf=requestAnimationFrame(step);
+},true);
+function _helmetPressCancel(){
+  if(_helmetPress.raf)cancelAnimationFrame(_helmetPress.raf);
+  _helmetPress.raf=null;
+  document.querySelectorAll(".pilot-tab-menu.filling").forEach(function(b){
+    b.classList.remove("filling");
+    var r=b.querySelector(".pt-helmet");if(r)r.style.setProperty("--fill",0);
+  });
+}
+document.addEventListener("pointerup",_helmetPressCancel,true);
+document.addEventListener("pointercancel",_helmetPressCancel,true);
+document.addEventListener("contextmenu",function(e){
+  if(PILOT_ONLY&&e.target.closest&&e.target.closest(".pilot-tab-menu"))
+    e.preventDefault();
+},true);
 function pilotCfgKey(){return "vv_pilot_cfg_"+pilotOwnerId()}
 function pilotClientsKey(){return "vv_pilot_clients_"+pilotOwnerId()}
 function pilotCfg(){
@@ -32336,10 +32428,22 @@ function pilotTabBarHtml(){
     '<button type="button" class="pilot-tab pt-ir" data-action="pilot-open" '+
     'aria-label="Ir para um lugar">'+appIcon("pin")+
     '<span class="pt-l">Ir</span></button>'+second+clientes+
-    '<button type="button" class="pilot-tab-menu" data-action="pilot-menu-open" '+
-    'aria-label="Menu principal do piloto" aria-haspopup="dialog">'+
-    '<span class="pt-helmet">'+pilotHelmetIcon("")+'</span>'+
-    '<span class="pt-l">Menu</span></button>'+
+    (function(){
+      var _on=PILOT_ONLY&&typeof pgMyMember==="function"&&pgMyMember()&&
+        pgMyMember().sharing&&pgMyMember().shareUntil>now();
+      var _hint=PILOT_ONLY&&!pilotHelmetHintState().learned;
+      return '<button type="button" class="pilot-tab-menu'+(_on?" online":"")+
+      '" data-action="pilot-menu-open" '+
+      'aria-label="Menu principal do piloto. '+
+      (PILOT_ONLY?(_on?"Você está online no grupo escolhido. Segure para ficar offline. Toque duas vezes para abrir o menu."
+        :"Segure o capacete para ficar online no grupo escolhido. Toque duas vezes para abrir o menu.")
+        :"")+'" aria-haspopup="dialog" aria-pressed="'+(!!_on)+'">'+
+      '<span class="pt-helmet">'+pilotHelmetIcon("")+
+      '<span class="pt-on-dot"></span></span>'+
+      '<span class="pt-l">Menu'+(_on?' <span style="color:#0E9F4E">● online</span>':"")+'</span>'+
+      (_hint?'<span class="pt-hint">'+(_on?"segure: offline":"segure: online")+' • 2 toques: menu</span>':"")+
+      '</button>';
+    })()+
     (PILOT_ONLY?'<button type="button" class="pilot-tab pt-loja" '+
      'data-action="pilot-loja-open" aria-label="Rodar em Loja">'+
      appIcon("loja")+'<span class="pt-l pt-group-l">Rodar em Loja</span></button>':"")+
@@ -40272,7 +40376,27 @@ async function doActionInner(action,el){
         else pilotUserTouch();
         break;
       case "pilot-user-ask": openPilotUserSheet(null);break;
-      case "pilot-menu-open": openPilotMenu();break;
+      case "pilot-menu-open": {
+        if(!PILOT_ONLY){openPilotMenu();break}
+        if(_helmetPress.fired&&Date.now()-_helmetPress.firedAt<700)
+          {_helmetPress.fired=false;break}
+        _helmetPress.fired=false;
+        var _now=Date.now();
+        if(_now-_helmetPress.lastTap<380){
+          _helmetPress.lastTap=0;
+          if(_helmetPress.hintTimer)clearTimeout(_helmetPress.hintTimer);
+          pilotHelmetHintLearn("menu");
+          openPilotMenu();
+        }else{
+          _helmetPress.lastTap=_now;
+          _helmetPress.hintTimer=setTimeout(function(){
+            if(pilotHelmetHintState().learned)return;
+            toast(pilotHelmetOnline()
+              ?"Segure o capacete para ficar offline • toque 2x para o menu"
+              :"Segure o capacete para ficar online • toque 2x para o menu",4500);
+          },400);
+        }
+        break}
       case "pilot-profile-open": openPilotProfile();break;
       case "pilot-profile-save": await pilotProfileSave();break;
       case "pilot-profile-photo-del": await pilotProfilePhotoDelete();break;
