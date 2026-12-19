@@ -1552,7 +1552,7 @@ html[data-theme="dark"] .pg-pending{background:#3A2E12;border-color:#8A6D1F}
 .share-wrap{max-width:560px;margin:0 auto;padding:14px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .share-map{height:52dvh;min-height:300px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);z-index:0}
 
-/* ===== Rodar em grupo (1.8.154): exclusivo do Piloto separado ===== */
+/* ===== Rodar em Grupo (1.8.154): exclusivo do Piloto separado ===== */
 .pg-pill{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:22;
   border:0;border-radius:999px;background:rgba(20,16,13,.9);color:#fff;font-family:inherit;
   font-weight:900;font-size:13px;padding:8px 13px;box-shadow:0 8px 22px rgba(28,23,18,.32);
@@ -1638,6 +1638,75 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .pg-marker.stale .pg-m-ava{border-color:#8A8178;border-style:dashed}
 .pg-marker.help .pg-m-ava{border-color:#E30613;animation:pgHelpPulse .8s infinite}
 @keyframes pgHelpPulse{50%{transform:scale(1.12)}}
+
+
+/* 1.8.169 (so Piloto separado): km/tempo grandes de relance,
+   Rodar em Grupo com nome inteiro e acoes Ir ate ele/Chamar ele. */
+.cnav-top.separado-nav .cnav-meta{align-items:center;gap:8px;margin-top:5px}
+.cnav-top.separado-nav .cnav-meta .dest-name{font-size:14px}
+.cnav-top.separado-nav .cnav-meta .dist{font-size:25px;line-height:1;
+  letter-spacing:-.02em}
+.cnav-top.separado-nav .cnav-meta .time{font-size:21px;line-height:1;
+  font-weight:950;color:#fff}
+.cnav-top.separado-nav .cnav-meta .prazo{font-size:12.5px}
+@media(max-width:380px){
+  .cnav-top.separado-nav .cnav-meta{gap:6px}
+  .cnav-top.separado-nav .cnav-meta .dest-name{font-size:12.5px}
+  .cnav-top.separado-nav .cnav-meta .dist{font-size:22px}
+  .cnav-top.separado-nav .cnav-meta .time{font-size:18px}
+  .cnav-top.separado-nav .cnav-meta .prazo{display:none}
+}
+.pilot-tabbar.separado{grid-template-columns:.72fr 1.42fr .92fr 60px .92fr .92fr}
+.pilot-tabbar.separado .pt-group-l{font-size:9.5px;line-height:1.05;
+  white-space:normal;text-align:center}
+.pilot-rail .pn-group-l{white-space:normal}
+.pg-meet-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;
+  flex-basis:100%;width:100%;margin-top:2px}
+.pg-meet-btn{border:0;border-radius:12px;min-height:44px;padding:7px 8px;
+  font-family:inherit;font-weight:950;font-size:14px;line-height:1.15}
+.pg-meet-btn.go{background:#0E9F4E;color:#fff}
+.pg-meet-btn.call{background:#FFCC00;color:#211712}
+.pg-meet-btn:disabled{opacity:.45}
+.pg-meet-card{border:2px solid #0E9F4E;background:#EAF8F0;border-radius:16px;
+  padding:11px 12px;margin-bottom:9px}
+html[data-theme="dark"] .pg-meet-card{background:#10251A}
+.pg-meet-card.call{border-color:#E3B505;background:#FFF8DC}
+html[data-theme="dark"] .pg-meet-card.call{background:#2E2708}
+.pg-meet-card .pg-meet-title{font-size:16.5px;font-weight:950;line-height:1.25}
+.pg-meet-card .pg-meet-sub{font-size:13px;font-weight:750;color:var(--muted);
+  margin-top:2px;line-height:1.35}
+.pg-meet-card .pg-meet-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.pg-meet-card .pg-meet-row .pg-mini{min-height:42px;font-size:13.5px}
+.pg-pill.meet{background:#0E9F4E;animation:pgPulse 1s infinite}
+
+.pg-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.pg-quick-btn{border:1.5px solid var(--line);background:var(--soft);
+  color:var(--ink);border-radius:14px;min-height:56px;padding:7px 8px;
+  font-family:inherit;font-weight:950;font-size:14.5px;line-height:1.15;
+  display:flex;align-items:center;gap:8px;text-align:left}
+.pg-quick-btn .pg-q-emoji{font-size:25px;line-height:1;flex:none}
+.pg-quick-btn.on{background:#0E9F4E;border-color:#0E9F4E;color:#fff}
+.pg-quick-btn.sos{background:#B00020;border-color:#B00020;color:#fff}
+.pg-quick-chip{display:inline-flex;align-items:center;gap:5px;margin-top:4px;
+  background:#FFF3CD;color:#5B4300;border:1px solid #E3B505;
+  border-radius:999px;padding:3px 8px;font-size:12.5px;font-weight:950}
+html[data-theme="dark"] .pg-quick-chip{background:#2E2708;color:#FFE9A8}
+.pg-marker.has-quick{width:104px;height:92px}
+
+.pg-voice-hold{width:100%;min-height:58px;border:0;border-radius:14px;
+  background:#211712;color:#fff;font-family:inherit;font-size:15.5px;
+  font-weight:950;padding:10px;touch-action:none;user-select:none;
+  -webkit-user-select:none}
+.pg-voice-hold.recording{background:#B00020;animation:pgPulse 1s infinite}
+.pg-member.nearest{border-color:#0E9F4E;box-shadow:0 0 0 2px rgba(14,159,78,.25)}
+#pg-convoy-dest{width:100%;min-height:48px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  font-family:inherit;font-weight:850;padding:8px}
+.pg-marker .pg-m-quick{display:block;max-width:104px;margin:2px auto 0;
+  background:#FFCC00;color:#211712;border-radius:999px;padding:3px 7px;
+  font-size:11px;font-weight:950;line-height:1.15;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+
 
 /* ===== 1.8.155 (print do dono): tela inicial do piloto harmonizada.
    Barra inferior de app: Ir | Grupo (so Piloto separado) | capacete
@@ -3965,7 +4034,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.165"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.168"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.169"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -4275,6 +4344,7 @@ function vvSpeak(text,opts){
         "A navegação continua na tela, sem falar.",6200);
     }
     if(opts.onend)u.onend=opts.onend;
+    if(opts.onerror)u.onerror=opts.onerror;
     if(opts.flush!==false)speechSynthesis.cancel();
     speechSynthesis.speak(u);
     return true;
@@ -9607,7 +9677,7 @@ function applyRoute(){
       S.screen="piloto";S._pilotGuest=true;render();scrollMainTop();
       try{history.replaceState(history.state,"",
         location.pathname+location.search+"#/piloto")}catch(e){}
-      toast("Rodar em grupo é só no Vapt-vupt Piloto separado.",6000);
+      toast("Rodar em Grupo é só no Vapt-vupt Piloto separado.",6000);
       return;
     }
     S.screen="piloto";S._pilotGuest=true;render();scrollMainTop();
@@ -25083,7 +25153,14 @@ function openPilotProfile(){
     '<span class="vals">hoje '+
     esc(gainsHidden()?"R$ ••••":fmtBRL(ganhosHoje.cents))+pilotPendingTxt()+
     '</span><span class="chev">›</span></button>'+
-    (PILOT_ONLY?"":
+    (PILOT_ONLY?
+    '<button type="button" class="pilot-row-btn" data-action="pilot-terms">'+
+    '<span class="grow">🔒 Privacidade e termos do Piloto</span>'+
+    '<span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-delete-data">'+
+    '<span class="grow">🗑️ Excluir meus dados do Piloto</span>'+
+    '<span class="chev">›</span></button>'
+    :
     '<button type="button" class="pilot-row-btn" data-action="rua-occurrence-open">'+
     '<span class="grow">📸 Minhas ocorrências</span><span class="vals">'+
     (occN?occN+(occN===1?" guardada":" guardadas"):"nenhuma ainda")+
@@ -26719,7 +26796,7 @@ async function initPilotShareViewer(){
   if(!shareView.timer)shareView.timer=setInterval(tick,8000);
 }
 
-/* ================= Rodar em grupo (1.8.154) =================
+/* ================= Rodar em Grupo (1.8.154) =================
    EXCLUSIVO do Vapt-vupt Piloto separado (?app=piloto). No modo
    piloto do app principal não há botão, rota nem compartilhamento.
    Grupo fechado: convite longo, somente membros leem posições,
@@ -26731,7 +26808,16 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   groupKind:"permanent",tempHours:4,rulesOld:false,
   unsubGroup:null,unsubMembers:null,unsubPositions:{},timer:null,markers:{},markerMap:null,
   lastPushAt:0,lastPushPos:null,lastHelpSeen:{},gpsError:"",rulesMissing:false,
-  busy:false,booted:false,removedNotice:false,batteryLow:false};
+  busy:false,booted:false,removedNotice:false,batteryLow:false,
+  meets:[],unsubMeets:[],lastMeetSeen:{},meetBusy:false,
+  meetRulesMissing:false,lastMeetRouteAt:0,
+  lastQuickSeen:{},lastQuickSentAt:0,quickRulesMissing:false,
+  convoy:null,convoyInvites:[],notes:[],blocks:[],unsubExtras:[],
+  extraRulesMissing:false,privateFor:"",recording:null,lastNoteSentAt:0,
+  nearestUid:"",stopTrack:{},stoppedAlerts:{},stoppedMin:20,
+  sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
+  lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
+  summaryRulesMissing:false};
 function pgAllowed(){return !!PILOT_ONLY}
 function pgUid(){
   if(S._pgTestUid)return S._pgTestUid;
@@ -26940,7 +27026,7 @@ function pgErrorText(e){
   var msg=String((e&&e.message)||e||"");
   if(code==="permission-denied"||/permission|insufficient/i.test(msg)){
     PG.rulesMissing=true;
-    return "Falta liberar o Rodar em grupo uma vez no banco. "+
+    return "Falta liberar o Rodar em Grupo uma vez no banco. "+
       "O grupo ainda não funciona ao vivo; peca o passó ao Muse.";
   }
   if(!navigator.onLine||/network|offline|unavailable/i.test(msg))
@@ -27013,7 +27099,7 @@ async function pgAfterJoin(group,inviteCode,hours,sharePhone){
   render();openPilotGroup();
 }
 async function pgCreateGroup(){
-  if(!pgAllowed()){toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);return}
+  if(!pgAllowed()){toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);return}
   if(PG.busy)return;
   var prof=pgProfile();
   if(!prof.name){
@@ -27025,6 +27111,7 @@ async function pgCreateGroup(){
   var tempHours=[1,4,8].indexOf(PG.tempHours)>=0?PG.tempHours:4;
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
   var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
+  if(!(await pgConsentLocation()))return;
   PG.busy=true;
   try{
     var got=await pgRequestPosition();
@@ -27069,7 +27156,7 @@ async function pgCreateGroup(){
   finally{PG.busy=false}
 }
 async function pgJoinGroup(codeFromLink){
-  if(!pgAllowed()){toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);return}
+  if(!pgAllowed()){toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);return}
   if(PG.busy)return;
   var prof=pgProfile();
   if(!prof.name){
@@ -27083,6 +27170,7 @@ async function pgJoinGroup(codeFromLink){
   }
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
   var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
+  if(!(await pgConsentLocation()))return;
   PG.busy=true;
   try{
     var invite=await pgDocGet("pilotGroupInvites",code);
@@ -27123,6 +27211,10 @@ function pgStopSubscriptions(){
     try{PG.unsubPositions[k]()}catch(e){}
   });
   PG.unsubPositions={};
+  (PG.unsubMeets||[]).forEach(function(u){try{u()}catch(e){}});
+  PG.unsubMeets=[];
+  (PG.unsubExtras||[]).forEach(function(u){try{u()}catch(e){}});
+  PG.unsubExtras=[];
 }
 function pgSubscribePositions(members){
   if(!pgIsCloud())return;
@@ -27135,11 +27227,11 @@ function pgSubscribePositions(members){
         if(snap.exists)
           PG.positions[m.uid]=Object.assign({id:snap.id},snap.data());
         else delete PG.positions[m.uid];
-        pgMergePositions();pgSyncMarkers();pgRefreshUi();
+        pgMergePositions();pgSyncMarkers();pgMeetSyncRoute();pgRefreshUi();
       },function(){
         /* expirada/sem ajuda recente: a regra corta a leitura */
         delete PG.positions[m.uid];
-        pgMergePositions();pgSyncMarkers();pgRefreshUi();
+        pgMergePositions();pgSyncMarkers();pgMeetSyncRoute();pgRefreshUi();
       });
   });
   Object.keys(PG.unsubPositions).forEach(function(uid){
@@ -27163,6 +27255,18 @@ function pgMergePositions(){
     m.helpLat=p?(p.helpLat==null?null:p.helpLat):null;
     m.helpLng=p?(p.helpLng==null?null:p.helpLng):null;
     if(m.helpLat!=null&&m.lat==null){m.lat=m.helpLat;m.lng=m.helpLng}
+    m.batteryPct=active&&p&&p.batteryPct!=null?p.batteryPct:null;
+    var qActive=!!(active&&p&&p.quickCode&&p.quickUntil>now());
+    m.quickCode=qActive?p.quickCode:"";
+    m.quickAt=qActive?(p.quickAt||0):0;
+    m.quickUntil=qActive?(p.quickUntil||0):0;
+    if(m.uid!==pgUid()&&m.quickCode&&
+       PG.lastQuickSeen[m.uid]!==m.quickAt){
+      var firstSeen=PG.lastQuickSeen[m.uid]==null;
+      PG.lastQuickSeen[m.uid]=m.quickAt;
+      if(!firstSeen&&now()-m.quickAt<10*60000&&navigator.vibrate)
+        navigator.vibrate(80);
+    }
   });
 }
 async function pgSubscribe(groupId){
@@ -27190,6 +27294,7 @@ async function pgSubscribe(groupId){
     if(group)PG.group=group;
     pgSetMembers(await pgMembersFetch(groupId),true);
   }
+  pgMeetSubscribe();pgExtraSubscribe();
 }
 function pgHandleListenError(e){
   var txt=pgErrorText(e);
@@ -27198,7 +27303,7 @@ function pgHandleListenError(e){
 }
 function pgHandleGone(msg){
   pgStopSubscriptions();pgClearMarkers();
-  PG.group=null;PG.members=[];PG.positions={};pgClearLocal();
+  PG.group=null;PG.members=[];PG.positions={};PG.meets=[];pgClearLocal();
   render();toast(msg,7000);
 }
 function pgSetMembers(list,first){
@@ -27215,6 +27320,7 @@ function pgSetMembers(list,first){
     pgHandleGone("Você saiu ou foi removido do grupo. Sua localização parou de aparecer.");
     return;
   }
+  pgMeetSyncRoute();pgStoppedCheck();
   pgCheckHelp(first);
   pgSyncMarkers();pgRefreshUi();
 }
@@ -27235,8 +27341,9 @@ function pgCheckHelp(first){
 }
 function pgRefreshUi(){
   var box=document.getElementById("pg-sheet-box");
-  if(box&&NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group")
-    box.innerHTML=pgSheetHtml();
+  if(box&&NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group"){
+    box.innerHTML=pgSheetHtml();pgBindVoiceButtons();
+  }
   var pill=document.getElementById("pg-pill");
   if(pill){
     var fresh=document.createElement("div");
@@ -27249,9 +27356,22 @@ function pgPillHtml(){
   if(!pgAllowed()||!PG.group)return "";
   var help=PG.members.find(function(m){
     return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
+  var meet=(PG.meets||[]).find(function(r){
+    return pgMeetActive(r)&&r.toUid===pgUid()&&
+      ((r.type==="call"&&r.status==="pending")||
+       (r.type==="go"&&r.status==="active"))});
+  if(meet&&!help){
+    return '<button type="button" id="pg-pill" class="pg-pill meet" '+
+      'data-action="pilot-group-open" aria-label="Abrir Rodar em Grupo">'+
+      '<span class="pg-dot"></span><span>'+
+      esc(meet.type==="call"
+        ?("📣 "+(meet.fromName||"Amigo")+" chamou você")
+        :("🛵 "+(meet.fromName||"Amigo")+" vindo ao seu encontro"))+
+      '</span></button>';
+  }
   var active=pgActiveMembers().length;
   return '<button type="button" id="pg-pill" class="pg-pill'+(help?" help":"")+
-    '" data-action="pilot-group-open" aria-label="Abrir Rodar em grupo">'+
+    '" data-action="pilot-group-open" aria-label="Abrir Rodar em Grupo">'+
     '<span class="pg-dot"></span><span>'+
     esc(help?("🆘 "+(help.name||"Colega")+" pediu ajuda")
       :(PG.group.name+" • "+active+" ao vivo"))+'</span></button>';
@@ -27271,13 +27391,120 @@ function pgPhoneCheckHtml(){
     (PG.sharePhone?"checked":"")+'> <span>Mostrar meu WhatsApp '+
     esc(prof.phone)+' para os membros deste grupo, para ligarem se eu pedir ajuda.</span></label>';
 }
+
+/* 1.8.169 (so Piloto separado): emojis de recado rapido, um
+   toque, sem digitar andando. Vale 15 min, trocar substitui,
+   limpar apaga. SOS nao duplica: usa a ajuda que ja existe. */
+var PG_QUICK=[
+  {code:"ok",emoji:"👍",label:"Tudo bem"},
+  {code:"indo",emoji:"🏍️",label:"Estou indo"},
+  {code:"esperando",emoji:"⏳",label:"Esperando"},
+  {code:"abastecendo",emoji:"⛽",label:"Abastecendo"},
+  {code:"comendo",emoji:"🍔",label:"Comendo"},
+  {code:"problema",emoji:"🔧",label:"Problema na moto"},
+  {code:"chuva",emoji:"🌧️",label:"Chuva aqui"},
+  {code:"cheguei",emoji:"📍",label:"Cheguei"},
+  {code:"casa",emoji:"🏠",label:"Indo para casa"}
+];
+function pgQuickInfo(code){
+  return PG_QUICK.find(function(x){return x.code===code})||null;
+}
+function pgQuickAgeText(m){
+  if(!m||!m.quickAt)return "";
+  var min=Math.floor((now()-m.quickAt)/60000);
+  return min<1?"agora":"há "+min+" min";
+}
+function pgQuickChipHtml(m){
+  var q=pgQuickInfo(m&&m.quickCode);
+  if(!q||(m.helpAt&&pgHelpActive(m)))return "";
+  return '<span class="pg-quick-chip">'+q.emoji+" "+esc(q.label)+
+    " • "+esc(pgQuickAgeText(m))+"</span>";
+}
+function pgQuickHtml(){
+  var mine=pgMyMember(),sharing=pgSharing(mine);
+  var h='<h3>Recado rápido</h3>';
+  if(!sharing){
+    return h+'<p class="small">Fique online para mandar um recado '+
+      'de um toque para o grupo. Offline, seu recado some.</p>';
+  }
+  if(PG.quickRulesMissing)
+    h+='<div class="warnbox mb">O recado rápido ainda precisa das '+
+      'regras novas do banco para chegar aos colegas.</div>';
+  h+='<div class="pg-quick-grid">';
+  PG_QUICK.forEach(function(q){
+    var on=mine&&mine.quickCode===q.code;
+    h+='<button type="button" class="pg-quick-btn'+(on?" on":"")+
+      '" data-action="pilot-group-quick" data-code="'+q.code+
+      '" aria-pressed="'+!!on+'"><span class="pg-q-emoji">'+q.emoji+
+      '</span><span>'+esc(q.label)+'</span></button>';
+  });
+  var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
+  h+='<button type="button" class="pg-quick-btn sos" data-action="'+
+    (myHelp?"pilot-group-help-cancel":"pilot-group-help")+
+    '"><span class="pg-q-emoji">🆘</span><span>'+
+    (myHelp?"Estou bem":"Preciso de ajuda")+'</span></button></div>';
+  if(mine&&mine.quickCode)
+    h+='<button type="button" class="btn ghost big" '+
+      'data-action="pilot-group-quick-clear">Limpar meu recado</button>';
+  h+='<p class="small center">Um toque manda. Vale por 15 minutos; '+
+    'tocar em outro troca na hora.</p>';
+  return h;
+}
+async function pgQuickSend(code){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();
+  if(!mine||!pgSharing(mine)){
+    toast("Fique online no grupo para mandar recado rápido.",6000);return;
+  }
+  var q=pgQuickInfo(code);if(!q)return;
+  if(mine.quickCode===code){
+    toast("Esse recado já está no seu cartão.");return;
+  }
+  if(now()-PG.lastQuickSentAt<10000){
+    toast("Espere 10 segundos para trocar o recado.",5000);return;
+  }
+  var t=now();
+  var patch={groupId:PG.group.id,uid:pgUid(),
+    quickCode:code,quickAt:t,quickUntil:t+15*60000,updatedAt:t};
+  try{
+    await pgDocSetMerge("pilotGroupPositions",mine.id,patch);
+    PG.lastQuickSentAt=t;PG.quickRulesMissing=false;
+    PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
+    Object.assign(mine,patch);
+    pgSyncMarkers();pgRefreshUi();render();
+    toast(q.emoji+" Recado enviado: "+q.label+". Vale 15 minutos.");
+  }catch(e){
+    if(e&&e.code==="permission-denied"){
+      PG.quickRulesMissing=true;pgRefreshUi();
+      toast("O recado ainda precisa das regras novas do banco para chegar aos colegas.",8000);
+    }else toast(pgErrorText(e),7000);
+  }
+}
+async function pgQuickClear(silent){
+  var mine=pgMyMember();if(!mine||!PG.group)return;
+  var patch={groupId:PG.group.id,uid:pgUid(),
+    quickCode:"",quickAt:now(),quickUntil:0,updatedAt:now()};
+  try{
+    await pgDocSetMerge("pilotGroupPositions",mine.id,patch);
+    PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
+    Object.assign(mine,patch);PG.quickRulesMissing=false;
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.quickRulesMissing=true;
+    if(!silent){pgRefreshUi();
+      toast("Limpar o recado ainda precisa das regras novas do banco.",7000);
+      return;}
+  }
+  pgSyncMarkers();pgRefreshUi();render();
+  if(!silent)toast("Recado limpo.");
+}
+
 function pgMemberHtml(m){
   var mine=m.uid===pgUid(),owner=pgIsOwner();
   var help=m.helpAt&&pgHelpActive(m);
   var online=!!(m.sharing&&m.shareUntil>now());
   var phone=m.sharePhone?String(m.phone||"").replace(/\D/g,""):"";
   var wa=phone?("https://wa.me/"+(phone.length<=11?"55":"")+phone):"";
-  var h='<div class="pg-member'+(help?" help":"")+(mine?" mine":"")+'">'+
+  var h='<div class="pg-member'+(help?" help":"")+(mine?" mine":"")+(PG.nearestUid===m.uid?" nearest":"")+'">'+
     '<div class="pg-ava-wrap"><div class="pg-ava">'+(m.photoData
       ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
     '<span class="pg-stat-dot'+(online?" on":"")+'" aria-hidden="true"></span></div>'+
@@ -27287,6 +27514,9 @@ function pgMemberHtml(m){
     '<div class="pg-sub">'+(help?"🆘 Pediu ajuda • ":"")+
     esc(pgStatusText(m))+
     (online?"<br>Online por mais "+esc(pgRemainingText(m.shareUntil)):"")+
+    (pgQuickChipHtml(m)?"<br>"+pgQuickChipHtml(m):"")+
+    (pgBatteryChipHtml(m)?" "+pgBatteryChipHtml(m):"")+
+    (m.homeAt&&m.nightDate===pgTodayKey()?"<br>🏠 Chegou em casa":"")+
     '</div></div><div class="pg-member-actions">';
   if(m.lat!=null&&online)
     h+='<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
@@ -27300,15 +27530,32 @@ function pgMemberHtml(m){
   if(owner&&!mine)
     h+='<button type="button" class="pg-mini danger" data-action="pilot-group-remove" data-uid="'+
       esc(m.uid)+'">Excluir</button>';
-  return h+'</div></div>';
+  if(!mine)
+    h+='<button type="button" class="pg-mini" data-action="pilot-group-private-open" data-uid="'+
+      esc(m.uid)+'">🔒 Recado só para ele</button>'+
+      (pgBlocked(m.uid)
+        ?'<button type="button" class="pg-mini" data-action="pilot-group-unblock" data-uid="'+esc(m.uid)+'">Desbloquear</button>'
+        :'<button type="button" class="pg-mini danger" data-action="pilot-group-block" data-uid="'+esc(m.uid)+'">Bloquear privado</button>');
+  h+='</div>'+pgPrivatePanelHtml(m);
+  if(!mine&&online&&pgMemberOnline(pgMyMember())){
+    h+='<div class="pg-meet-actions">'+
+      '<button type="button" class="pg-meet-btn go" data-action="pilot-group-meet-go" data-uid="'+
+      esc(m.uid)+'">🧭 Ir até ele</button>'+
+      '<button type="button" class="pg-meet-btn call" data-action="pilot-group-meet-call" data-uid="'+
+      esc(m.uid)+'">📣 Chamar ele</button></div>';
+  }else if(!mine&&online){
+    h+='<div class="pg-meet-actions"><span class="small">Fique online '+
+      'para Ir até ele ou Chamar ele.</span></div>';
+  }
+  return h+'</div>';
 }
 
 function pgSheetHtml(){
   if(!pgAllowed())
-    return '<div class="warnbox">Rodar em grupo e só no Vapt-vupt Piloto separado.</div>';
+    return '<div class="warnbox">Rodar em Grupo e só no Vapt-vupt Piloto separado.</div>';
   if(PG.rulesMissing)
     return '<div class="warnbox mb"><strong>Falta liberar uma vez no banco.</strong><br>'+
-      'O Rodar em grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
+      'O Rodar em Grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
       'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
       'Sua rota segue normal.</div>'+pgEntryHtml();
   if(!PG.group)return pgEntryHtml();
@@ -27347,13 +27594,22 @@ function pgSheetHtml(){
     h+='<div class="warnbox mb">📱 Com a tela apagada ou outro app na frente, a posição pode parar de atualizar na web.</div>';
   if(PG.batteryLow)
     h+='<div class="warnbox mb">🔋 Bateria baixa: o grupo atualiza mais devagar para economizar.</div>';
+  h+=pgMeetCardsHtml();
+  h+=pgStoppedHtml();
+  h+=pgNearestHtml();
+  h+=pgConvoyHtml();
+  h+=pgNotesHtml();
+  h+=pgQuickHtml();
   /* meu estado: online / offline / sair sao coisas diferentes */
   h+='<div class="pg-state-row"><span class="grow">'+(sharing
     ?'🟢 <strong>Você está online</strong> por mais '+esc(pgRemainingText(mine.shareUntil))+'. Desliga sozinho no fim.'
     :'⚪ <strong>Você está offline.</strong> Continua no grupo, sem aparecer no mapa.')+
     '</span>'+(sharing
-    ?'<button type="button" class="btn ghost" data-action="pilot-group-stop">Ficar offline</button>'
-    :'')+'</div>';
+    ?'<button type="button" class="btn ghost" data-action="pilot-group-stop">Ficar offline</button>'+
+     '<button type="button" class="btn green" data-action="pilot-group-home">🏠 Cheguei em casa</button>'
+    :'')+
+    '<button type="button" class="btn dark" data-action="pilot-group-nearest">📍 Amigo mais perto</button>'+
+    '</div>';
   if(!sharing){
     h+='<p class="small">Ficar online por quanto tempo?</p>'+pgHoursHtml()+
       pgPhoneCheckHtml()+
@@ -27380,6 +27636,8 @@ function pgSheetHtml(){
       esc(url)+'" aria-label="Link do convite">'+
       '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div></div>';
   }
+  h+=pgSummaryHtml();
+  h+=pgShieldHtml();
   h+='<div class="pg-foot">'+(owner
     ?(PG.inviteCode
       ?'<a class="pg-invite-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="https://wa.me/?text='+
@@ -27434,16 +27692,17 @@ function pgEntryHtml(){
     'autocapitalize="characters">'+
     '<button type="button" class="btn green big mt" data-action="pilot-group-join">Entrar no grupo</button>'+
     '<p class="small">Com a tela apagada, a web pode pausar a localização. '+
-    'Quando ficar velha, a motinha mostra que está sem atualizar.</p>';
+    'Quando ficar velha, a motinha mostra que está sem atualizar.</p>'+
+    '<button type="button" class="btn ghost big" data-action="pilot-terms">Privacidade e termos do Piloto</button>';
 }
 
 function openPilotGroup(){
   if(!pgAllowed()){
-    toast("Rodar em grupo e só no Vapt-vupt Piloto separado.",5000);
+    toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);
     return;
   }
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    appIcon("pessoas")+' '+(PG.group?esc(PG.group.name):'Rodar em grupo')+'</h2>'+
+    appIcon("pessoas")+' '+(PG.group?esc(PG.group.name):'Rodar em Grupo')+'</h2>'+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
     '<p class="pilot-sub">Exclusivo do Vapt-vupt Piloto. Grupo fechado, '+
@@ -27451,20 +27710,26 @@ function openPilotGroup(){
     '<div class="pilot-sheet-body"><div id="pg-sheet-box">'+
     pgSheetHtml()+'</div></div>';
   openSheet(h,"pilot-group",null);
+  pgBindVoiceButtons();
 }
 async function pgSetSharing(on){
   if(!pgAllowed()||!PG.group)return;
   var mine=pgMyMember();if(!mine)return;
   if(!on){
+    await pgSummaryPersist({});
+    await pgMeetCancelMine();
+    try{await pgConvoyLeave(true)}catch(e){}
     await pgDocUpdate("pilotGroupMembers",mine.id,{
       sharing:false,shareUntil:0,updatedAt:now()});
     try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
     delete PG.positions[mine.uid];
-    mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;
+    mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;
+    PG.sessionKm=0;PG.onlineSince=0;
     pgSyncMarkers();pgRefreshUi();render();
     toast("Você ficou offline. Continua no grupo, sem aparecer no mapa.");
     return;
   }
+  if(!(await pgConsentLocation()))return;
   var got=await pgRequestPosition();
   if(!got.pos){PG.gpsError=got.error;toast(got.error,8000);pgRefreshUi();return}
   PG.gpsError="";
@@ -27480,12 +27745,30 @@ async function pgSetSharing(on){
   Object.assign(mine,patch);
   mine.lat=got.pos.lat;mine.lng=got.pos.lng;mine.locAt=now();
   PG.positions[mine.uid]=pgPositionData(PG.group.id,got.pos,got.coords,patch.shareUntil);
-  PG.sharePhone=sharePhone;
+  PG.sharePhone=sharePhone;PG.sessionKm=0;PG.onlineSince=now();
+  mine.homeAt=0;
+  pgSummaryPersist({homeAt:0,lastOnlineAt:now()});
   pgSaveLocal({hours:hours,sharePhone:sharePhone});
   startLocationWatch();pgRefreshUi();render();
   toast("Você ficou online no grupo por "+hours+(hours===1?" hora.":" horas."));
 }
 async function pgCleanupGroupDocs(){
+  try{await pgConvoyLeave(true)}catch(e){}
+  if(PG.convoy&&PG.convoy.leaderUid===pgUid()){
+    try{await pgDocDelete("pilotGroupConvoys",PG.group.id)}catch(e){}
+  }
+  var invs2=(PG.convoyInvites||[]).slice();
+  for(var ci=0;ci<invs2.length;ci++){
+    try{await pgDocDelete("pilotGroupConvoyInvites",invs2[ci].id)}catch(e){}
+  }
+  var notes2=(PG.notes||[]).filter(function(n){return n.fromUid===pgUid()});
+  for(var ni=0;ni<notes2.length;ni++){
+    try{await pgDocDelete("pilotGroupNotes",notes2[ni].id)}catch(e){}
+  }
+  var known=(PG.meets||[]).slice();
+  for(var mi=0;mi<known.length;mi++){
+    try{await pgDocDelete("pilotGroupMeetRequests",known[mi].id)}catch(e){}
+  }
   /* ADM apaga posicoes, membros, convites e o grupo; integrante
      comum apaga so o seu. Sem apagar nada de outro grupo. */
   var mine=pgMyMember(),owner=pgIsOwner();
@@ -27531,6 +27814,13 @@ async function pgLeave(){
   if(!(await confirmBox("Sair do grupo? Sua motinhá some e você para de ver os colegas.")))return;
   var mine=pgMyMember();
   try{
+    await pgSummaryPersist({});
+    await pgMeetCancelMine();
+    try{await pgConvoyLeave(true)}catch(e){}
+    var myNotes=(PG.notes||[]).filter(function(n){return n.fromUid===pgUid()});
+    for(var nli=0;nli<myNotes.length;nli++){
+      try{await pgDocDelete("pilotGroupNotes",myNotes[nli].id)}catch(e){}
+    }
     if(mine){
       try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
       await pgDocDelete("pilotGroupMembers",mine.id);
@@ -27544,6 +27834,11 @@ async function pgRemove(uid){
   if(!m)return;
   if(!(await confirmBox("Remover "+(m.name||"este colega")+" do grupo? Ele perde o acessó na hora.")))return;
   try{
+    var rel=(PG.meets||[]).filter(function(r){
+      return pgMeetActive(r)&&(r.fromUid===uid||r.toUid===uid)});
+    for(var ri=0;ri<rel.length;ri++){
+      try{await pgMeetTransition(rel[ri].id,"cancelled")}catch(e){}
+    }
     try{await pgDocDelete("pilotGroupPositions",m.id)}catch(e){}
     await pgDocDelete("pilotGroupMembers",m.id);
     delete PG.positions[uid];
@@ -27602,12 +27897,1190 @@ async function pgHelp(on){
     await pgDocSetMerge("pilotGroupPositions",mine.id,patch);
     PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
     Object.assign(mine,patch);
+    pgSummaryPersist({helpCount:((mine.nightDate===pgTodayKey()?mine.helpCount:0)||0)+1});
     if(navigator.vibrate)navigator.vibrate([200,100,200]);
     pgSyncMarkers();pgRefreshUi();render();
     toast(pos?"🆘 Grupo avisado com sua posição."
       :"🆘 Grupo avisado. O GPS não deu sua posição agora.",8000);
   }catch(e){toast(pgErrorText(e),7000)}
 }
+/* 1.8.169 (so Piloto separado): amigo especifico dentro do
+   Rodar em Grupo. "Ir ate ele" navega ate a posicao ao vivo e
+   avisa so ele. "Chamar ele" pede para ele vir ate mim; ele
+   aceita/recusa. Pedidos proprios, curtos e so entre membros
+   online do mesmo grupo fechado. */
+function pgMemberOnline(m){
+  return !!(m&&m.sharing&&m.shareUntil>now()&&m.lat!=null&&m.lng!=null&&
+    m.locAt&&now()-m.locAt<5*60000);
+}
+function pgMeetId(type,fromUid,toUid){
+  return PG.group.id+"_"+fromUid+"_"+toUid+"_"+type;
+}
+function pgMeetActive(r){
+  return !!(r&&["pending","active","accepted"].indexOf(r.status)>=0&&
+    r.expiresAt>now());
+}
+function pgMeetEta(fromPos,toPos){
+  if(!fromPos||!toPos)return {distKm:null,etaMin:null};
+  var km=(haversineKm(fromPos,toPos)||0)*1.3;
+  return {distKm:Math.round(km*10)/10,
+    etaMin:Math.max(1,Math.round(km/30*60))};
+}
+function pgMeetEtaText(r){
+  if(!r||r.distKm==null)return "";
+  return " • "+String(r.distKm).replace(".",",")+" km • ~"+
+    (r.etaMin||1)+" min";
+}
+async function pgMeetsFetch(){
+  if(!PG.group)return [];
+  var gid=PG.group.id,uid=pgUid(),out=[],seen={};
+  function add(x){if(x&&!seen[x.id]){seen[x.id]=1;out.push(x)}}
+  if(pgIsCloud()){
+    var queries=[
+      DB.fs.collection("pilotGroupMeetRequests")
+        .where("groupId","==",gid).where("fromUid","==",uid).get(),
+      DB.fs.collection("pilotGroupMeetRequests")
+        .where("groupId","==",gid).where("toUid","==",uid).get()
+    ];
+    var snaps=await Promise.all(queries);
+    snaps.forEach(function(snap){snap.forEach(function(d){
+      add(Object.assign({id:d.id},d.data()))})});
+  }else{
+    var db=localDb()||seedLocalDb();
+    pgLocalColl(db,"pilotGroupMeetRequests").forEach(function(x){
+      if(x.groupId===gid&&(x.fromUid===uid||x.toUid===uid))
+        add(Object.assign({},x));
+    });
+  }
+  return out;
+}
+function pgMeetSubscribe(){
+  (PG.unsubMeets||[]).forEach(function(u){try{u()}catch(e){}});
+  PG.unsubMeets=[];
+  if(!PG.group)return;
+  if(!pgIsCloud()){
+    pgMeetsFetch().then(function(list){pgSetMeets(list,true)}).catch(function(){});
+    return;
+  }
+  var gid=PG.group.id,uid=pgUid();
+  [["fromUid",uid],["toUid",uid]].forEach(function(pair){
+    try{
+      PG.unsubMeets.push(DB.fs.collection("pilotGroupMeetRequests")
+        .where("groupId","==",gid).where(pair[0],"==",pair[1])
+        .onSnapshot(function(){
+          pgMeetsFetch().then(function(list){pgSetMeets(list,false)})
+            .catch(function(){});
+        },function(e){
+          if(e&&e.code==="permission-denied")PG.meetRulesMissing=true;
+          pgRefreshUi();
+        }));
+    }catch(e){PG.meetRulesMissing=true}
+  });
+  pgMeetsFetch().then(function(list){pgSetMeets(list,true)})
+    .catch(function(e){
+      if(e&&e.code==="permission-denied")PG.meetRulesMissing=true;
+    });
+}
+function pgSetMeets(list,first){
+  var old={};
+  (PG.meets||[]).forEach(function(r){old[r.id]=r});
+  PG.meets=(list||[]).slice().sort(function(a,b){
+    return (b.updatedAt||0)-(a.updatedAt||0)});
+  PG.meets.forEach(function(r){
+    var prev=old[r.id];
+    if(!first&&(!prev||prev.status!==r.status||
+       prev.updatedAt!==r.updatedAt))pgMeetNotify(r,prev);
+  });
+  pgMeetSyncRoute();
+  pgRefreshUi();render();
+}
+function pgMeetNotify(r,prev){
+  if(!r)return;
+  var uid=pgUid(),key=r.id+":"+r.status+":"+r.updatedAt;
+  if(PG.lastMeetSeen[key])return;
+  PG.lastMeetSeen[key]=1;
+  var msg="",title="Rodar em Grupo";
+  if(r.toUid===uid&&r.type==="call"&&r.status==="pending")
+    msg=(r.fromName||"Um amigo")+" chamou você para ir até ele"+
+      pgMeetEtaText(r)+".";
+  else if(r.toUid===uid&&r.type==="go"&&r.status==="active")
+    msg=(r.fromName||"Um amigo")+" está indo ao seu encontro"+
+      pgMeetEtaText(r)+".";
+  else if(r.fromUid===uid&&r.type==="call"&&r.status==="accepted")
+    msg=(r.toName||"Seu amigo")+" aceitou e está indo até você.";
+  else if(r.fromUid===uid&&r.status==="declined")
+    msg=(r.toName||"Seu amigo")+" recusou agora.";
+  else if(r.status==="cancelled"&&prev&&pgMeetActive(prev))
+    msg="O pedido de encontro foi cancelado.";
+  else if(r.status==="arrived"&&
+      ((r.type==="go"&&r.toUid===uid)||
+       (r.type==="call"&&r.fromUid===uid)))
+    msg="Seu amigo chegou perto de você.";
+  if(!msg)return;
+  try{beepBibi()}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([300,150,300]);
+  toast("👥 "+msg,12000,{label:"Ver grupo",action:"pilot-group-open"});
+  if(typeof showLocalNotification==="function")
+    showLocalNotification(title,msg,"vapt-grupo-"+r.id,"#/piloto");
+}
+function pgMeetCardsHtml(){
+  var uid=pgUid(),h="";
+  (PG.meets||[]).filter(pgMeetActive).forEach(function(r){
+    if(r.toUid===uid&&r.type==="call"&&r.status==="pending"){
+      h+='<div class="pg-meet-card call"><div class="pg-meet-title">📣 '+
+        esc(r.fromName||"Um amigo")+' chamou você</div>'+
+        '<div class="pg-meet-sub">Ele pediu para você ir até ele'+
+        esc(pgMeetEtaText(r))+'. Vale por mais '+
+        esc(pgRemainingText(r.expiresAt))+'.</div>'+
+        '<div class="pg-meet-row">'+
+        '<button type="button" class="pg-mini" data-action="pilot-group-meet-accept" data-id="'+
+        esc(r.id)+'">🧭 Ir até ele</button>'+
+        '<button type="button" class="pg-mini danger" data-action="pilot-group-meet-decline" data-id="'+
+        esc(r.id)+'">Recusar</button></div></div>';
+    }else if(r.toUid===uid&&r.type==="go"&&r.status==="active"){
+      h+='<div class="pg-meet-card"><div class="pg-meet-title">🛵 '+
+        esc(r.fromName||"Um amigo")+' está indo ao seu encontro</div>'+
+        '<div class="pg-meet-sub">'+esc(pgMeetEtaText(r).replace(/^ • /,""))+
+        '</div><div class="pg-meet-row">'+
+        '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+
+        esc(r.fromUid)+'">📍 Ver no mapa</button>'+
+        '<button type="button" class="pg-mini danger" data-action="pilot-group-meet-decline" data-id="'+
+        esc(r.id)+'">Recusar / ocultar</button></div></div>';
+    }else if(r.fromUid===uid){
+      var txt=r.type==="go"
+        ?"Você está indo até "+(r.toName||"seu amigo")
+        :(r.status==="accepted"
+          ?(r.toName||"Seu amigo")+" aceitou e está vindo até você"
+          :"Você chamou "+(r.toName||"seu amigo")+" para vir até você");
+      h+='<div class="pg-meet-card"><div class="pg-meet-title">👥 '+
+        esc(txt)+'</div><div class="pg-meet-sub">'+
+        esc(pgMeetEtaText(r).replace(/^ • /,""))+
+        (r.type==="call"&&r.status==="pending"
+          ?" • esperando resposta por mais "+esc(pgRemainingText(r.expiresAt)):"")+
+        '</div><div class="pg-meet-row">'+
+        '<button type="button" class="pg-mini danger" data-action="pilot-group-meet-cancel" data-id="'+
+        esc(r.id)+'">Cancelar pedido</button></div></div>';
+    }else if(r.toUid===uid&&r.type==="call"&&r.status==="accepted"){
+      h+='<div class="pg-meet-card"><div class="pg-meet-title">🧭 Você está indo até '+
+        esc(r.fromName||"seu amigo")+'</div><div class="pg-meet-sub">'+
+        esc(pgMeetEtaText(r).replace(/^ • /,""))+'</div>'+
+        '<div class="pg-meet-row"><button type="button" class="pg-mini danger" '+
+        'data-action="pilot-group-meet-cancel" data-id="'+esc(r.id)+
+        '">Cancelar pedido</button></div></div>';
+    }
+  });
+  if(PG.meetRulesMissing)
+    h+='<div class="warnbox mb">Ir até ele / Chamar ele ainda precisa '+
+      'das regras novas do banco para avisar o amigo. A rota até ele '+
+      'funciona, mas o aviso só entra depois que Francisco publicar '+
+      'as regras 1.8.169.</div>';
+  return h;
+}
+async function pgMeetWrite(r){
+  var data=Object.assign({},r);delete data.id;
+  await pgDocSet("pilotGroupMeetRequests",r.id,data);
+  var i=(PG.meets||[]).findIndex(function(x){return x.id===r.id});
+  if(i>=0)PG.meets[i]=Object.assign({},r);else PG.meets.unshift(Object.assign({},r));
+  PG.meetRulesMissing=false;
+}
+async function pgMeetTransition(id,status,extra){
+  var r=(PG.meets||[]).find(function(x){return x.id===id});
+  if(!r)return null;
+  var next=Object.assign({},r,extra||{},{status:status,updatedAt:now()});
+  try{
+    await pgDocUpdate("pilotGroupMeetRequests",id,
+      Object.assign({},extra||{},{status:status,updatedAt:next.updatedAt}));
+    Object.assign(r,next);PG.meetRulesMissing=false;
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.meetRulesMissing=true;
+    throw e;
+  }
+  pgRefreshUi();render();
+  return r;
+}
+function pgMeetStartRoute(m,requestId,type){
+  if(!m||m.lat==null)return false;
+  var pos=courierPos()||courierLastKnownPos();
+  var old=pilotLoad();
+  pilotSave({tripId:old&&old.groupMeet&&
+      old.groupMeet.requestId===requestId?old.tripId:uid(),
+    name:(m.name||"Amigo")+" • Rodar em Grupo",
+    addr:"Posição ao vivo do amigo no grupo",
+    lat:Number(m.lat),lng:Number(m.lng),startedAt:now(),
+    fromLat:pos?Number(pos.lat):null,fromLng:pos?Number(pos.lng):null,
+    wasAvailable:false,changedAvail:false,minimized:false,
+    casa:false,semCobrar:true,chargeCents:null,fuelCents:null,
+    km:null,min:null,roundTrip:false,clientName:"",stops:[],
+    routeAltIdx:0,
+    groupMeet:{requestId:requestId||"",type:type||"go",
+      uid:m.uid,groupId:PG.group?PG.group.id:""}});
+  NAVRT.route=null;NAVRT.routeKey="";NAVRT.lineLayers=null;
+  NAVRT.nextTurnDist=null;NAVRT.remainingDist=null;NAVRT.lastEtaText="";
+  NAVRT.altCount=0;NAVRT.altIdx=0;NAVRT.fetchSeq++;
+  NAVRT.fetching=false;NAVRT.fallback=false;
+  navResetLayers();courierFollow=true;navVoiceReset();
+  closeAllSheets();S.screen="piloto";S._pilotGuest=true;
+  render();startLocationWatch();updateWakeLock();
+  return true;
+}
+async function pgMeetCreate(type,uid){
+  if(!pgAllowed()||!PG.group||PG.meetBusy)return;
+  var mine=pgMyMember();
+  var m=PG.members.find(function(x){return x.uid===uid});
+  if(!mine||!pgMemberOnline(mine)){
+    toast("Fique online no grupo primeiro para usar Ir até ele / Chamar ele.",6500);
+    return;
+  }
+  if(!m||uid===pgUid()||!pgMemberOnline(m)){
+    toast("Esse amigo está offline agora. Ele precisa ficar online no grupo.",6500);
+    return;
+  }
+  var id=pgMeetId(type,pgUid(),uid);
+  var existing=(PG.meets||[]).find(function(x){return x.id===id});
+  if(existing&&pgMeetActive(existing)){
+    toast(type==="go"
+      ?"Você já está indo até "+(m.name||"esse amigo")+"."
+      :"Você já chamou "+(m.name||"esse amigo")+". Espere a resposta.",6000);
+    if(type==="go")pgMeetStartRoute(m,id,type);
+    return;
+  }
+  if(existing&&existing.status==="declined"&&
+     now()-existing.updatedAt<5*60000){
+    toast((m.name||"Esse amigo")+" recusou há pouco. Espere 5 minutos para tentar de novo.",7000);
+    return;
+  }
+  if(existing&&now()-existing.updatedAt<60000){
+    toast("Espere um minuto para mandar outro pedido para esse amigo.",6000);
+    return;
+  }
+  var ok=await confirmBox(type==="go"
+    ?"Ir até "+(m.name||"esse amigo")+" agora? Ele será avisado que você está indo ao encontro dele."
+    :"Chamar "+(m.name||"esse amigo")+" para vir até você? Ele pode aceitar ou recusar.");
+  if(!ok)return;
+  PG.meetBusy=true;
+  try{
+    var pos=courierPos()||{lat:mine.lat,lng:mine.lng};
+    var eta=pgMeetEta(pos,{lat:m.lat,lng:m.lng});
+    var t=now();
+    var r={id:id,groupId:PG.group.id,type:type,
+      fromUid:pgUid(),toUid:uid,
+      fromName:mine.name||"Motoboy",toName:m.name||"Motoboy",
+      status:type==="go"?"active":"pending",
+      distKm:eta.distKm,etaMin:eta.etaMin,
+      fromLat:pos?pos.lat:null,fromLng:pos?pos.lng:null,
+      createdAt:t,updatedAt:t,
+      expiresAt:t+(type==="go"?2*3600000:10*60000)};
+    var sent=true;
+    try{await pgMeetWrite(r)}
+    catch(e){
+      sent=false;
+      if(e&&e.code==="permission-denied")PG.meetRulesMissing=true;
+    }
+    if(type==="go"){
+      pgMeetStartRoute(m,id,type);
+      toast(sent
+        ?"🧭 Rota até "+(m.name||"seu amigo")+". Ele foi avisado."
+        :"🧭 Rota até "+(m.name||"seu amigo")+
+          ", mas o aviso ainda precisa das regras novas do banco.",8000);
+    }else{
+      pgRefreshUi();
+      toast(sent
+        ?"📣 "+(m.name||"Seu amigo")+" foi chamado. Vale por 10 minutos."
+        :"O chamado ainda precisa das regras novas do banco para chegar ao amigo.",8000);
+    }
+  }finally{PG.meetBusy=false}
+}
+async function pgMeetAccept(id){
+  var r=(PG.meets||[]).find(function(x){return x.id===id});
+  if(!r||r.type!=="call"||r.toUid!==pgUid())return;
+  var sender=PG.members.find(function(x){return x.uid===r.fromUid});
+  if(!sender||!pgMemberOnline(sender)){
+    toast("Quem chamou ficou offline. O pedido foi encerrado.",6500);
+    try{await pgMeetTransition(id,"cancelled")}catch(e){}
+    return;
+  }
+  try{
+    await pgMeetTransition(id,"accepted",{expiresAt:now()+2*3600000});
+  }catch(e){toast(pgErrorText(e),7000);return}
+  pgSummaryPersist({meetCount:(((pgMyMember()||{}).nightDate===pgTodayKey()?(pgMyMember()||{}).meetCount:0)||0)+1});
+  pgMeetStartRoute(sender,id,"call");
+  toast("🧭 Rota até "+(sender.name||"seu amigo")+". Ele sabe que você aceitou.",7000);
+}
+async function pgMeetDecline(id){
+  try{
+    await pgMeetTransition(id,"declined");
+    toast("Pedido recusado e ocultado.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgMeetCancel(id,silent){
+  var r=(PG.meets||[]).find(function(x){return x.id===id});
+  if(!r||!pgMeetActive(r))return;
+  try{await pgMeetTransition(id,"cancelled")}
+  catch(e){if(!silent)toast(pgErrorText(e),7000);return}
+  var p=pilotLoad();
+  if(p&&p.groupMeet&&p.groupMeet.requestId===id){
+    delete p.groupMeet;pilotSave(p);
+  }
+  if(!silent)toast("Pedido de encontro cancelado.");
+}
+async function pgMeetCancelMine(){
+  var uid=pgUid();
+  var list=(PG.meets||[]).filter(function(r){
+    return pgMeetActive(r)&&(r.fromUid===uid||r.toUid===uid)});
+  for(var i=0;i<list.length;i++){
+    try{await pgMeetTransition(list[i].id,"cancelled")}catch(e){}
+  }
+}
+function pgMeetSyncRoute(){
+  if(!pgAllowed()||!PG.group)return;
+  var p=pilotLoad();
+  /* pedido vencido/recusado/cancelado encerra o aviso e desliga
+     o acompanhamento ao vivo, sem apagar a rota da tela */
+  (PG.meets||[]).forEach(function(r){
+    if(p&&p.groupMeet&&p.groupMeet.requestId===r.id&&
+       !pgMeetActive(r)&&r.status!=="arrived"){
+      delete p.groupMeet;pilotSave(p);
+      if(r.status==="declined")
+        toast("Seu amigo recusou. A rota ao vivo foi encerrada.",7000);
+    }
+  });
+  p=pilotLoad();
+  if(!p||!p.groupMeet||p.groupMeet.groupId!==PG.group.id)return;
+  var m=PG.members.find(function(x){return x.uid===p.groupMeet.uid});
+  var r=(PG.meets||[]).find(function(x){
+    return x.id===p.groupMeet.requestId});
+  if(!m||!pgMemberOnline(m)){
+    if(r&&pgMeetActive(r))pgMeetCancel(r.id,true);
+    delete p.groupMeet;pilotSave(p);
+    toast("Seu amigo ficou offline. O aviso de encontro foi encerrado.",7000);
+    return;
+  }
+  var moved=(haversineKm({lat:p.lat,lng:p.lng},
+    {lat:m.lat,lng:m.lng})||0)*1000;
+  var pos=courierPos();
+  if(pos&&(haversineKm(pos,{lat:m.lat,lng:m.lng})||0)*1000<60){
+    if(r&&pgMeetActive(r)){
+      pgMeetTransition(r.id,"arrived").catch(function(){});
+      toast("🏁 Você chegou perto de "+(m.name||"seu amigo")+".",7000);
+    }
+    delete p.groupMeet;pilotSave(p);
+    return;
+  }
+  if(moved>40&&now()-(PG.lastMeetRouteAt||0)>20000){
+    PG.lastMeetRouteAt=now();
+    p.lat=Number(m.lat);p.lng=Number(m.lng);pilotSave(p);
+    NAVRT.routeKey="";NAVRT.pinKey="";
+    if(typeof navSyncMap==="function")navSyncMap();
+    if(r&&pgMeetActive(r)&&pos&&now()-(r._etaAt||0)>60000){
+      r._etaAt=now();
+      var eta=pgMeetEta(pos,{lat:m.lat,lng:m.lng});
+      pgDocUpdate("pilotGroupMeetRequests",r.id,
+        {distKm:eta.distKm,etaMin:eta.etaMin,updatedAt:now()})
+        .catch(function(){});
+    }
+  }
+}
+async function pgMeetExpireMine(){
+  var uid=pgUid(),list=(PG.meets||[]).filter(function(r){
+    return ["pending","active","accepted"].indexOf(r.status)>=0&&
+      r.expiresAt<=now()&&(r.fromUid===uid||r.toUid===uid)});
+  for(var i=0;i<list.length;i++){
+    try{await pgMeetTransition(list[i].id,"expired")}catch(e){}
+  }
+}
+
+/* 1.8.169 (so Piloto separado): parado, casa, bateria, comboio,
+   mais perto, recado de voz, aviso privado, resumo e blindagem
+   de consentimento/retencao. Nada disto entra no principal. */
+function pgConsents(){return lsGet("vv_pilot_consents",{})||{}}
+function pgConsentSet(patch){
+  var c=Object.assign({},pgConsents(),patch||{});
+  lsSet("vv_pilot_consents",c);return c;
+}
+async function pgConsentLocation(){
+  if(pgConsents().locationGroupAt)return true;
+  var ok=await confirmBox(
+    "Compartilhar sua localização só com este grupo fechado, pelo tempo que você escolher? "+
+    "Serve para os colegas verem sua motinha, ajudarem e se encontrarem. "+
+    "Destino, cliente, ganhos e telefone não aparecem (telefone só se você marcar). "+
+    "Você pode ficar offline, sair ou tocar Cheguei em casa para apagar a posição. "+
+    "Menor de idade só com responsável. Não use para perseguir, abordar, cometer crime ou avisar blitz/fiscalização.");
+  if(ok)pgConsentSet({locationGroupAt:now(),adultResponsibleAt:now()});
+  return ok;
+}
+async function pgConsentPrivate(){
+  if(pgConsents().privateNotesAt)return true;
+  var ok=await confirmBox(
+    "Ativar avisos privados no grupo? Só a pessoa escolhida vê seu emoji ou ouve seu recado de voz. "+
+    "Você pode denunciar e bloquear quem abusar. O recado some em 30 minutos.");
+  if(ok)pgConsentSet({privateNotesAt:now()});
+  return ok;
+}
+async function pgConsentVoice(){
+  if(pgConsents().voiceAt)return true;
+  var ok=await confirmBox(
+    "Usar o microfone só enquanto você segurar o botão, por até 10 segundos? "+
+    "Nada grava escondido. Pare em local seguro antes de mexer no celular. "+
+    "Não grave terceiros sem permissão. O recado some em 30 minutos.");
+  if(ok)pgConsentSet({voiceAt:now()});
+  return ok;
+}
+function openPilotTerms(){
+  if(!pgAllowed())return;
+  openSheet('<div class="pilot-sheet-head"><div class="pilot-head-row">'+
+    '<h2>Privacidade e termos do Piloto</h2>'+
+    '<button type="button" class="pilot-x" data-action="pilot-group-open" aria-label="Voltar ao grupo">✕</button></div>'+
+    '<p class="pilot-sub">Linguagem simples. Isto não substitui revisão de advogado antes de lançamento público.</p></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<h3>Quais dados e para quê</h3><p class="small">Nome/foto que você colocar, posição ao vivo quando ficar online no grupo, recados, bateria baixa se você autorizar, pedidos de encontro, comboio e resumo do dia. Serve para navegar, rodar com colegas, pedir ajuda e se encontrar com segurança.</p>'+
+    '<h3>Quem vê</h3><p class="small">Só membros do grupo fechado veem posição e recados do grupo. Aviso privado só a pessoa escolhida. Comboio: destino só para participantes. Destino comum, cliente, endereço de entrega, ganhos e Pix não vão para o grupo. Telefone só se você marcar mostrar.</p>'+
+    '<h3>Prazo e limpeza</h3><p class="small">Posição: só no tempo online escolhido; offline, sair, ser removido ou Cheguei em casa apaga/corta. Emoji: 15 min. Voz e aviso privado: 30 min. Chamar ele: 10 min. Ir até ele/comboio: até chegar, cancelar, encerrar ou vencer (máx. 2h/4h). Resumo: só do dia e é substituído no dia seguinte. Denúncia guarda registro mínimo para o Adm apurar abuso.</p>'+
+    '<h3>Seus direitos</h3><p class="small">Você pode revogar consentimentos ficando offline, desligando bateria/avisos, sair do grupo, bloquear colega e apagar seus dados do grupo na folha do grupo. Pela LGPD, pode pedir acesso, correção, exclusão, portabilidade e informação de compartilhamento pelo contato abaixo. Não vendemos dados nem compartilhamos para publicidade.</p>'+
+    '<h3>Proibido</h3><p class="small">Usar para perseguir, abordar, cometer crime, avisar blitz/fiscalização, gravar terceiros sem permissão, mandar spam ou assediar. Avisos da rua não podem ter blitz, link ou telefone. O Adm pode remover, bloquear e guardar denúncia mínima. Menor só com responsável.</p>'+
+    '<h3>Segurança na rua</h3><p class="small">Botões grandes e voz são para não digitar andando, mas pare em local seguro antes de mexer. SOS/ajuda do grupo não substitui emergência: 190 polícia, 192 SAMU, 193 bombeiros.</p>'+
+    '<h3>Localização em segundo plano</h3><p class="small">Na web, com tela apagada a posição pode pausar. Se um dia o app nativo pedir localização em segundo plano, será com justificativa clara, consentimento explícito e declaração na Play (Data Safety), antes de ligar.</p>'+
+    '<p class="small"><strong>Contato de privacidade:</strong> franciscodabiblia@gmail.com</p>'+
+    '<button type="button" class="btn red big" data-action="pilot-group-open">Voltar ao Rodar em Grupo</button>'+
+    '</div>',"pilot-terms",null);
+}
+function pgTodayKey(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+async function pgSummaryPersist(extra){
+  var mine=pgMyMember();if(!mine||!PG.group)return;
+  var today=pgTodayKey();
+  var base=(mine.nightDate===today)?mine:{};
+  var patch=Object.assign({
+    nightDate:today,
+    nightKm:Math.round(((base.nightKm||0)+(PG.sessionKm||0))*10)/10,
+    onlineMin:Math.round((base.onlineMin||0)+
+      (PG.onlineSince?Math.max(0,(now()-PG.onlineSince)/60000):0)),
+    homeAt:base.homeAt||0,
+    helpCount:base.helpCount||0,
+    meetCount:base.meetCount||0,
+    lastOnlineAt:now(),updatedAt:now()
+  },extra||{});
+  Object.assign(mine,patch);
+  try{
+    await pgDocUpdate("pilotGroupMembers",mine.id,patch);
+    PG.summaryRulesMissing=false;
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.summaryRulesMissing=true;
+  }
+}
+function pgSummaryHtml(){
+  var today=pgTodayKey();
+  var rows=PG.members.map(function(m){
+    var cur=m.nightDate===today;
+    var km=cur?(m.nightKm||0):0;
+    if(m.uid===pgUid()&&pgSharing(m))km+=PG.sessionKm||0;
+    var online=m.sharing&&m.shareUntil>now();
+    return '<div class="pg-member"><div class="pg-ava-wrap"><div class="pg-ava">'+
+      (m.photoData?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div></div>'+
+      '<div class="pg-member-main"><div class="pg-name">'+esc(m.name||"Motoboy")+
+      (m.uid===pgUid()?" (você)":"")+'</div><div class="pg-sub">'+
+      (online?"🟢 online agora":"⚪ offline")+
+      (cur&&m.onlineMin?" • online "+esc(pgRemainingText(now()+m.onlineMin*60000)):"")+
+      "<br>🛣️ "+String(Math.round(km*10)/10).replace(".",",")+" km compartilhados hoje"+
+      (cur&&m.homeAt?"<br>🏠 Chegou em casa às "+esc(new Date(m.homeAt).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})):"")+
+      (cur&&(m.helpCount||m.meetCount)?"<br>🆘 ajudas pedidas "+(m.helpCount||0)+
+        " • 🤝 encontros atendidos "+(m.meetCount||0):"")+
+      '</div></div></div>';
+  }).join("");
+  return '<h3>Resumo da noite do grupo</h3>'+
+    '<p class="small">Só grupo, sem ganhos, sem destino e sem cliente. '+
+    'Vale só hoje e é substituído no dia seguinte.'+
+    (PG.summaryRulesMissing?' Resumo completo entra depois das regras novas do banco.':'')+
+    '</p>'+rows;
+}
+async function pgHomeArrived(){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();if(!mine)return;
+  if(!(await confirmBox("Chegou em casa? O grupo será avisado no resumo, sua posição será apagada e você fica offline. Continua membro do grupo.")))return;
+  await pgSummaryPersist({homeAt:now()});
+  await pgMeetCancelMine();
+  try{await pgConvoyLeave(true)}catch(e){}
+  try{await pgQuickClear(true)}catch(e){}
+  await pgDocUpdate("pilotGroupMembers",mine.id,{
+    sharing:false,shareUntil:0,updatedAt:now()});
+  try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+  delete PG.positions[mine.uid];
+  mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;
+  mine.helpAt=0;mine.quickCode="";mine.homeAt=now();
+  PG.sessionKm=0;PG.onlineSince=0;
+  pgSyncMarkers();pgRefreshUi();render();
+  toast("🏠 Cheguei em casa registrado. Posição apagada e você está offline.",8000);
+}
+async function pgBatterySync(force){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();
+  if(!mine||!pgSharing(mine))return;
+  if(!pgConsents().batteryAt)return;
+  if(PG.batteryPct==null)return;
+  var low=PG.batteryPct<=20&&!PG.batteryCharging;
+  var value=low?Math.round(PG.batteryPct):null;
+  if(!force&&now()-(PG.lastBatterySyncAt||0)<5*60000)return;
+  if(!force&&PG.lastBatteryValue===value)return;
+  if(PG.batteryRulesMissing&&now()-(PG.batteryRulesAt||0)<30*60000)return;
+  PG.lastBatterySyncAt=now();
+  try{
+    await pgDocSetMerge("pilotGroupPositions",mine.id,{
+      groupId:PG.group.id,uid:pgUid(),batteryPct:value,updatedAt:now()});
+    PG.lastBatteryValue=value;PG.batteryRulesMissing=false;
+    PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},
+      {batteryPct:value});
+    mine.batteryPct=value;
+  }catch(e){
+    if(e&&e.code==="permission-denied"){
+      PG.batteryRulesMissing=true;PG.batteryRulesAt=now();
+    }
+  }
+}
+function pgBatteryChipHtml(m){
+  if(!m||m.batteryPct==null||m.batteryPct>20)return "";
+  return '<span class="pg-quick-chip">🪫 '+Math.round(m.batteryPct)+'%</span>';
+}
+function pgNearest(){
+  var mine=pgMyMember(),pos=courierPos()||
+    (mine&&mine.lat!=null?{lat:mine.lat,lng:mine.lng}:null);
+  var list=PG.members.filter(function(m){
+    return m.uid!==pgUid()&&pgMemberOnline(m)});
+  if(!pos||!list.length){
+    PG.nearestUid="";pgRefreshUi();
+    toast(!list.length?"Nenhum amigo online no grupo agora.":
+      "Sem sua localização agora para achar o mais perto.",6500);
+    return;
+  }
+  list.sort(function(a,b){
+    return (haversineKm(pos,a)||999)-(haversineKm(pos,b)||999)});
+  PG.nearestUid=list[0].uid;pgRefreshUi();
+  toast("📍 Mais perto: "+(list[0].name||"amigo")+".",5000);
+}
+function pgNearestHtml(){
+  if(!PG.nearestUid)return "";
+  var m=PG.members.find(function(x){return x.uid===PG.nearestUid});
+  var mine=pgMyMember(),pos=courierPos()||
+    (mine&&mine.lat!=null?{lat:mine.lat,lng:mine.lng}:null);
+  if(!m||!pgMemberOnline(m)||!pos)
+    return '<div class="warnbox mb">O amigo mais perto ficou offline.</div>';
+  var eta=pgMeetEta(pos,{lat:m.lat,lng:m.lng});
+  return '<div class="pg-meet-card"><div class="pg-meet-title">📍 Amigo mais perto: '+
+    esc(m.name||"Amigo")+'</div><div class="pg-meet-sub">'+
+    esc(String(eta.distKm).replace(".",","))+" km • ~"+eta.etaMin+' min</div>'+
+    '<div class="pg-meet-row">'+
+    '<button type="button" class="pg-mini" data-action="pilot-group-meet-go" data-uid="'+esc(m.uid)+'">🧭 Ir até ele</button>'+
+    '<button type="button" class="pg-mini" data-action="pilot-group-meet-call" data-uid="'+esc(m.uid)+'">📣 Chamar ele</button>'+
+    '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+esc(m.uid)+'">Ver no mapa</button>'+
+    '</div></div>';
+}
+function pgStoppedCheck(){
+  if(!pgAllowed()||!PG.group)return;
+  var limit=(PG.stoppedMin||20)*60000;
+  PG.members.forEach(function(m){
+    if(m.uid===pgUid())return;
+    var online=pgMemberOnline(m);
+    if(!online||!m.locAt||now()-m.locAt>5*60000){
+      delete PG.stopTrack[m.uid];delete PG.stoppedAlerts[m.uid];return;
+    }
+    var tr=PG.stopTrack[m.uid];
+    var moved=tr?(haversineKm(tr,{lat:m.lat,lng:m.lng})||0)*1000:999;
+    var moving=(m.speedKmh!=null&&m.speedKmh>=8)||moved>80;
+    if(!tr||moving){
+      PG.stopTrack[m.uid]={lat:m.lat,lng:m.lng,since:now(),alerted:false};
+      delete PG.stoppedAlerts[m.uid];return;
+    }
+    if(m.quickAt&&m.quickAt>tr.since){
+      tr.since=m.quickAt;tr.alerted=false;delete PG.stoppedAlerts[m.uid];
+    }
+    if(now()-tr.since>=limit&&!tr.alerted){
+      tr.alerted=true;
+      PG.stoppedAlerts[m.uid]={since:tr.since,at:now()};
+      if(navigator.vibrate)navigator.vibrate(120);
+      toast("⏳ "+(m.name||"Amigo")+" está parado há "+
+        Math.round((now()-tr.since)/60000)+" min no grupo.",9000,
+        {label:"Ver grupo",action:"pilot-group-open"});
+      pgRefreshUi();
+    }
+  });
+}
+function pgStoppedHtml(){
+  var h='<div class="pg-state-row"><span class="grow">⏳ Avisar amigo parado há:</span>'+
+    [10,20,30].map(function(n){
+      return '<button type="button" class="pg-mini'+
+        ((PG.stoppedMin||20)===n?" danger":"")+
+        '" data-action="pilot-group-stopped-min" data-min="'+n+'">'+n+' min</button>';
+    }).join("")+'</div>';
+  Object.keys(PG.stoppedAlerts||{}).forEach(function(uid){
+    var m=PG.members.find(function(x){return x.uid===uid});
+    var a=PG.stoppedAlerts[uid];
+    if(!m||!a)return;
+    h+='<div class="warnbox mb">⏳ <strong>'+esc(m.name||"Amigo")+
+      ' parado há '+Math.round((now()-a.since)/60000)+' min.</strong><br>'+
+      esc(pgStatusText(m))+'<div class="pg-meet-row">'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+esc(uid)+'">Ver no mapa</button>'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-meet-go" data-uid="'+esc(uid)+'">🧭 Ir até ele</button>'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-meet-call" data-uid="'+esc(uid)+'">📣 Chamar ele</button>'+
+      '</div></div>';
+  });
+  return h;
+}
+/* ---------- comboio ---------- */
+function pgConvoyInviteId(uid){return PG.group.id+"_"+uid}
+function pgMyConvoyInvite(){
+  return (PG.convoyInvites||[]).find(function(x){
+    return x.toUid===pgUid()})||null;
+}
+function pgConvoyActive(){
+  return !!(PG.convoy&&PG.convoy.status==="active"&&
+    PG.convoy.expiresAt>now());
+}
+function pgConvoyDestOptions(){
+  var out=[],p=pilotLoad();
+  if(p)out.push({id:"rota",name:p.name||"Meu destino atual",
+    lat:Number(p.lat),lng:Number(p.lng)});
+  pilotPlaces().forEach(function(x,i){
+    out.push({id:"lugar"+i,name:(x.casa?"🏠 ":"⭐ ")+(x.name||"Lugar salvo"),
+      lat:Number(x.lat),lng:Number(x.lng)});
+  });
+  return out;
+}
+async function pgConvoyCreate(){
+  if(!pgAllowed()||!PG.group)return;
+  var mine=pgMyMember();
+  if(!mine||!pgMemberOnline(mine)){
+    toast("Fique online no grupo para criar comboio.",6000);return;
+  }
+  if(pgConvoyActive()){
+    toast("Já existe um comboio ativo neste grupo.",6000);return;
+  }
+  var sel=document.getElementById("pg-convoy-dest");
+  var opts=pgConvoyDestOptions();
+  var dest=opts.find(function(x){return x.id===(sel&&sel.value)})||opts[0];
+  if(!dest){
+    toast("Trace uma rota ou salve Casa/favorito antes de criar o comboio.",7000);
+    return;
+  }
+  var online=PG.members.filter(function(m){
+    return m.uid!==pgUid()&&pgMemberOnline(m)});
+  if(!online.length){
+    toast("Nenhum amigo online para convidar para o comboio.",6500);return;
+  }
+  if(!(await confirmBox("Criar comboio para "+dest.name+" e convidar "+
+      online.length+" amigo(s) online? O destino só aparece para quem aceitar.")))return;
+  var t=now();
+  var convoy={groupId:PG.group.id,leaderUid:pgUid(),
+    leaderName:mine.name||"Motoboy",destName:String(dest.name).slice(0,60),
+    destLat:dest.lat,destLng:dest.lng,status:"active",
+    createdAt:t,updatedAt:t,expiresAt:t+4*3600000};
+  try{
+    await pgDocSet("pilotGroupConvoys",PG.group.id,convoy);
+    PG.convoy=Object.assign({id:PG.group.id},convoy);
+    for(var i=0;i<online.length;i++){
+      var inv={groupId:PG.group.id,leaderUid:pgUid(),
+        leaderName:mine.name||"Motoboy",toUid:online[i].uid,
+        toName:online[i].name||"Motoboy",status:"pending",
+        createdAt:t,updatedAt:t,expiresAt:t+30*60000};
+      await pgDocSet("pilotGroupConvoyInvites",
+        pgConvoyInviteId(online[i].uid),inv);
+    }
+    PG.extraRulesMissing=false;
+    await pgExtraFetch();pgRefreshUi();
+    toast("🚩 Comboio criado. Amigos online foram convidados.",7000);
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.extraRulesMissing=true;
+    toast(PG.extraRulesMissing
+      ?"Comboio ainda precisa das regras novas do banco."
+      :pgErrorText(e),8000);pgRefreshUi();
+  }
+}
+async function pgConvoyAccept(){
+  var inv=pgMyConvoyInvite();
+  if(!inv||inv.status!=="pending")return;
+  try{
+    await pgDocUpdate("pilotGroupConvoyInvites",inv.id,
+      {status:"accepted",updatedAt:now()});
+    inv.status="accepted";
+    await pgExtraFetch();
+    if(!pgConvoyActive()){
+      toast("O comboio já terminou ou venceu.",6500);return;
+    }
+    var dest={uid:PG.convoy.leaderUid,name:"Comboio • "+PG.convoy.destName,
+      lat:PG.convoy.destLat,lng:PG.convoy.destLng};
+    pgMeetStartRoute(dest,"comboio-"+PG.group.id,"convoy");
+    var p=pilotLoad();
+    if(p){p.groupConvoy={groupId:PG.group.id,leaderUid:PG.convoy.leaderUid};
+      delete p.groupMeet;pilotSave(p)}
+    toast("🚩 Você entrou no comboio. Rota para o mesmo destino.",7000);
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgConvoyDecline(){
+  var inv=pgMyConvoyInvite();if(!inv)return;
+  try{
+    await pgDocUpdate("pilotGroupConvoyInvites",inv.id,
+      {status:"declined",updatedAt:now()});
+    inv.status="declined";pgRefreshUi();toast("Convite do comboio recusado.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+async function pgConvoyLeave(silent){
+  var inv=pgMyConvoyInvite();
+  var p=pilotLoad();
+  if(p&&p.groupConvoy){delete p.groupConvoy;pilotSave(p)}
+  if(inv&&inv.status==="accepted"){
+    try{
+      await pgDocUpdate("pilotGroupConvoyInvites",inv.id,
+        {status:"left",updatedAt:now()});
+      inv.status="left";
+    }catch(e){if(!silent)throw e}
+  }
+  pgRefreshUi();
+  if(!silent)toast("Você saiu do comboio. Continua no grupo.");
+}
+async function pgConvoyEnd(){
+  if(!PG.convoy||PG.convoy.leaderUid!==pgUid())return;
+  if(!(await confirmBox("Encerrar o comboio para todos?")))return;
+  try{
+    await pgDocUpdate("pilotGroupConvoys",PG.group.id,
+      {status:"ended",updatedAt:now()});
+    PG.convoy.status="ended";pgRefreshUi();
+    toast("🚩 Comboio encerrado.");
+  }catch(e){toast(pgErrorText(e),7000)}
+}
+function pgConvoyHtml(){
+  var h='<h3>Comboio</h3>';
+  if(PG.extraRulesMissing)
+    h+='<div class="warnbox mb">Comboio, voz e aviso privado completos entram depois das regras novas do banco.</div>';
+  var inv=pgMyConvoyInvite();
+  if(inv&&inv.status==="pending"&&inv.expiresAt>now()){
+    h+='<div class="pg-meet-card call"><div class="pg-meet-title">🚩 '+
+      esc(inv.leaderName||"Um amigo")+' convidou você para um comboio</div>'+
+      '<div class="pg-meet-sub">O destino só aparece se você aceitar. Vale por '+
+      esc(pgRemainingText(inv.expiresAt))+'.</div><div class="pg-meet-row">'+
+      '<button type="button" class="pg-mini" data-action="pilot-group-convoy-accept">Aceitar e traçar rota</button>'+
+      '<button type="button" class="pg-mini danger" data-action="pilot-group-convoy-decline">Recusar</button>'+
+      '</div></div>';
+  }
+  if(pgConvoyActive()&&(PG.convoy.leaderUid===pgUid()||
+      (inv&&inv.status==="accepted"))){
+    var parts=(PG.convoyInvites||[]).filter(function(x){
+      return x.status==="accepted"});
+    var leader=PG.members.find(function(m){
+      return m.uid===PG.convoy.leaderUid});
+    var rows=parts.map(function(x){
+      var m=PG.members.find(function(y){return y.uid===x.toUid});
+      var distDest=m&&m.lat!=null
+        ?(haversineKm(m,{lat:PG.convoy.destLat,lng:PG.convoy.destLng})||0)*1.3:null;
+      var distLeader=m&&leader&&m.lat!=null&&leader.lat!=null
+        ?(haversineKm(m,leader)||0)*1.3:null;
+      return {name:x.toName||(m&&m.name)||"Amigo",distDest:distDest,
+        distLeader:distLeader,online:!!(m&&pgMemberOnline(m))};
+    }).sort(function(a,b){
+      return (a.distDest==null?999:a.distDest)-(b.distDest==null?999:b.distDest)});
+    h+='<div class="pg-meet-card"><div class="pg-meet-title">🚩 Comboio de '+
+      esc(PG.convoy.leaderName||"líder")+' → '+esc(PG.convoy.destName)+'</div>'+
+      '<div class="pg-meet-sub">Ordem por quem está mais perto do destino. '+
+      'Cliente e ganhos ocultos.</div>'+
+      rows.map(function(r,i){
+        return '<div class="pg-sub">'+(i+1)+'º '+esc(r.name)+
+          (r.online?" 🟢":" ⚪ offline")+
+          (r.distDest!=null?" • faltam "+String(Math.round(r.distDest*10)/10).replace(".",",")+" km":"")+
+          (r.distLeader!=null&&r.distLeader>0.3?" • "+String(Math.round(r.distLeader*10)/10).replace(".",",")+" km do líder":"")+
+          '</div>';
+      }).join("")+
+      '<div class="pg-meet-row">'+
+      (PG.convoy.leaderUid===pgUid()
+        ?'<button type="button" class="pg-mini danger" data-action="pilot-group-convoy-end">Encerrar comboio</button>'
+        :'<button type="button" class="pg-mini danger" data-action="pilot-group-convoy-leave">Sair do comboio</button>')+
+      '</div></div>';
+  }else if(!inv||inv.status!=="pending"){
+    var opts=pgConvoyDestOptions();
+    if(opts.length){
+      h+='<label class="fl" for="pg-convoy-dest">Destino do comboio</label>'+
+        '<select id="pg-convoy-dest">'+opts.map(function(o){
+          return '<option value="'+esc(o.id)+'">'+esc(o.name)+'</option>';
+        }).join("")+'</select>'+
+        '<button type="button" class="btn dark big mt" data-action="pilot-group-convoy-create">🚩 Criar comboio e convidar online</button>';
+    }else{
+      h+='<p class="small">Trace uma rota ou salve Casa/favorito para criar um comboio.</p>';
+    }
+  }
+  return h;
+}
+/* ---------- recados de voz e privados ---------- */
+function pgBlocked(uid){
+  return (PG.blocks||[]).some(function(b){return b.blockedUid===uid});
+}
+async function pgBlock(uid){
+  var m=PG.members.find(function(x){return x.uid===uid});
+  if(!(await confirmBox("Bloquear "+(m&&m.name||"este colega")+
+      " para avisos privados? Ele continua no grupo, mas não manda recado só para você.")))return;
+  var doc={groupId:PG.group.id,blockerUid:pgUid(),blockedUid:uid,
+    createdAt:now(),updatedAt:now()};
+  try{
+    await pgDocSet("pilotGroupBlocks",PG.group.id+"_"+pgUid()+"_"+uid,doc);
+    PG.blocks.push(Object.assign({id:PG.group.id+"_"+pgUid()+"_"+uid},doc));
+  }catch(e){
+    if(e&&e.code==="permission-denied"){
+      PG.extraRulesMissing=true;
+      var local=lsGet("vv_pilot_group_blocks",[]);
+      if(local.indexOf(uid)<0)local.push(uid);
+      lsSet("vv_pilot_group_blocks",local);
+      PG.blocks.push(Object.assign({id:"local-"+uid},doc));
+    }else{toast(pgErrorText(e),7000);return}
+  }
+  pgRefreshUi();toast("Colega bloqueado para avisos privados.");
+}
+async function pgUnblock(uid){
+  try{await pgDocDelete("pilotGroupBlocks",PG.group.id+"_"+pgUid()+"_"+uid)}
+  catch(e){}
+  PG.blocks=(PG.blocks||[]).filter(function(b){return b.blockedUid!==uid});
+  var local=lsGet("vv_pilot_group_blocks",[]).filter(function(x){return x!==uid});
+  lsSet("vv_pilot_group_blocks",local);
+  pgRefreshUi();toast("Bloqueio retirado.");
+}
+async function pgNoteSend(note){
+  if(now()-(PG.lastNoteSentAt||0)<30000){
+    toast("Espere 30 segundos para mandar outro recado de voz/privado.",6000);
+    return false;
+  }
+  var t=now();
+  var id=PG.group.id+"_"+pgUid()+"_"+t;
+  var doc=Object.assign({groupId:PG.group.id,fromUid:pgUid(),
+    fromName:(pgMyMember()||{}).name||"Motoboy",toUid:"",
+    type:"emoji",code:"",audioData:"",mime:"",durationMs:0,
+    createdAt:t,expiresAt:t+30*60000},note||{});
+  try{
+    await pgDocSet("pilotGroupNotes",id,doc);
+    PG.lastNoteSentAt=t;PG.extraRulesMissing=false;
+    PG.notes.unshift(Object.assign({id:id},doc));
+    pgRefreshUi();
+    toast(doc.toUid?"🔒 Aviso privado enviado. Some em 30 minutos."
+      :"🎙️ Recado enviado ao grupo. Some em 30 minutos.");
+    return true;
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.extraRulesMissing=true;
+    toast(PG.extraRulesMissing
+      ?"Este recado ainda precisa das regras novas do banco para chegar."
+      :pgErrorText(e),8000);
+    pgRefreshUi();return false;
+  }
+}
+async function pgPrivateEmoji(uid,code){
+  if(!(await pgConsentPrivate()))return;
+  if(pgBlocked(uid)){toast("Você bloqueou este colega.");return}
+  await pgNoteSend({toUid:uid,type:"emoji",code:code});
+}
+function pgNotesHtml(){
+  var uid=pgUid();
+  var list=(PG.notes||[]).filter(function(n){
+    return n.expiresAt>now()&&!pgBlocked(n.fromUid)&&
+      (n.toUid===""||n.toUid===uid||n.fromUid===uid);
+  }).slice(0,12);
+  var h='<h3>Recados de voz e privados</h3>';
+  if(!pgConsents().privateNotesAt)
+    h+='<p class="small">Aviso privado só aparece depois que você ativar. '+
+      'Recado de voz do grupo some em 30 minutos.</p>';
+  if(!list.length)
+    h+='<p class="small">Nenhum recado ativo agora.</p>';
+  list.forEach(function(n){
+    var priv=!!n.toUid;
+    var q=pgQuickInfo(n.code);
+    h+='<div class="pg-meet-card'+(priv?" call":"")+'">'+
+      '<div class="pg-meet-title">'+(priv?"🔒 ":"🎙️ ")+
+      esc(n.fromName||"Amigo")+(priv?(n.fromUid===uid?" → aviso privado":" → só para você"):" → grupo")+
+      '</div><div class="pg-meet-sub">'+esc(pgAgeText(n.createdAt))+
+      ' • some em '+esc(pgRemainingText(n.expiresAt))+'</div>';
+    if(n.type==="emoji"&&q)
+      h+='<div style="font-size:24px;font-weight:950;margin-top:6px">'+
+        q.emoji+" "+esc(q.label)+'</div>';
+    if(n.type==="voice"&&n.audioData)
+      h+='<audio controls preload="none" src="'+esc(n.audioData)+
+        '" style="width:100%;margin-top:8px"></audio>';
+    if(n.fromUid!==uid)
+      h+='<div class="pg-meet-row">'+
+        '<button type="button" class="pg-mini" data-action="pilot-group-report" data-uid="'+esc(n.fromUid)+'">Denunciar</button>'+
+        (pgBlocked(n.fromUid)
+          ?'<button type="button" class="pg-mini" data-action="pilot-group-unblock" data-uid="'+esc(n.fromUid)+'">Desbloquear</button>'
+          :'<button type="button" class="pg-mini danger" data-action="pilot-group-block" data-uid="'+esc(n.fromUid)+'">Bloquear privado</button>')+
+        '</div>';
+    h+='</div>';
+  });
+  h+='<button type="button" class="pg-voice-hold" data-to="">'+
+    '🎙️ Segurar para gravar recado ao grupo (até 10s)</button>'+
+    '<p class="small center">Solte para enviar. Pare em local seguro. '+
+    'Microfone só enquanto segurar.</p>';
+  return h;
+}
+function pgPrivatePanelHtml(m){
+  if(PG.privateFor!==m.uid)return "";
+  return '<div class="pg-meet-actions"><span class="small" style="flex-basis:100%">'+
+    '🔒 Só '+esc(m.name||"ele")+' vê/ouve. Some em 30 minutos.</span>'+
+    '<div class="pg-quick-grid" style="flex-basis:100%;width:100%">'+
+    PG_QUICK.map(function(q){
+      return '<button type="button" class="pg-quick-btn" data-action="pilot-group-private-emoji" data-uid="'+
+        esc(m.uid)+'" data-code="'+q.code+'"><span class="pg-q-emoji">'+
+        q.emoji+'</span><span>'+esc(q.label)+'</span></button>';
+    }).join("")+'</div>'+
+    '<button type="button" class="pg-voice-hold" data-to="'+esc(m.uid)+
+    '">🎙️ Segurar para voz só para ele (até 10s)</button></div>';
+}
+async function pgVoiceStart(toUid,btn){
+  if(PG.recording)return;
+  if(toUid&&!(await pgConsentPrivate()))return;
+  if(!(await pgConsentVoice()))return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||
+     typeof MediaRecorder==="undefined"){
+    toast("Este aparelho/navegador não liberou gravação de voz aqui.",7000);
+    return;
+  }
+  try{
+    var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    var chunks=[],rec=new MediaRecorder(stream);
+    PG.recording={toUid:toUid||"",stream:stream,recorder:rec,
+      chunks:chunks,startedAt:now(),btn:btn};
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=function(){pgVoiceFinish()};
+    rec.start();
+    if(btn){btn.classList.add("recording");
+      btn.textContent="🔴 Gravando… solte para enviar"}
+    toast("🔴 Gravando. Solte para enviar.",3000);
+    PG.recording.timer=setTimeout(function(){pgVoiceStop()},10000);
+  }catch(e){
+    toast("Microfone não autorizado. Nada foi gravado.",7000);
+  }
+}
+function pgVoiceStop(){
+  var r=PG.recording;if(!r)return;
+  if(r.timer)clearTimeout(r.timer);
+  try{if(r.recorder.state!=="inactive")r.recorder.stop()}catch(e){pgVoiceFinish()}
+}
+async function pgVoiceFinish(){
+  var r=PG.recording;if(!r)return;
+  PG.recording=null;
+  try{r.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+  var duration=Math.min(10000,now()-r.startedAt);
+  var blob=new Blob(r.chunks,{type:r.recorder.mimeType||"audio/webm"});
+  if(duration<500||blob.size<500){
+    toast("Recado muito curto. Nada foi enviado.");pgRefreshUi();return;
+  }
+  if(blob.size>240000){
+    toast("Recado grande demais. Nada foi enviado.",7000);pgRefreshUi();return;
+  }
+  var dataUrl=await new Promise(function(resolve){
+    var fr=new FileReader();
+    fr.onload=function(){resolve(String(fr.result||""))};
+    fr.onerror=function(){resolve("")};
+    fr.readAsDataURL(blob);
+  });
+  if(!dataUrl||dataUrl.length>340000){
+    toast("Recado grande demais para guardar com segurança.",7000);
+    pgRefreshUi();return;
+  }
+  await pgNoteSend({toUid:r.toUid,type:"voice",audioData:dataUrl,
+    mime:blob.type||"audio/webm",durationMs:duration});
+}
+function pgBindVoiceButtons(){
+  document.querySelectorAll(".pg-voice-hold").forEach(function(btn){
+    if(btn._pgVoiceBound)return;btn._pgVoiceBound=true;
+    var to=btn.getAttribute("data-to")||"";
+    btn.addEventListener("pointerdown",function(e){
+      e.preventDefault();pgVoiceStart(to,btn)});
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      btn.addEventListener(ev,function(){pgVoiceStop()});
+    });
+    btn.addEventListener("contextmenu",function(e){e.preventDefault()});
+  });
+}
+/* ---------- extras: leitura/assinatura/limpeza ---------- */
+async function pgQueryList(coll,field,value){
+  if(pgIsCloud()){
+    var snap=await DB.fs.collection(coll)
+      .where("groupId","==",PG.group.id).where(field,"==",value).get();
+    var out=[];snap.forEach(function(d){
+      out.push(Object.assign({id:d.id},d.data()))});
+    return out;
+  }
+  var db=localDb()||seedLocalDb();
+  return pgLocalColl(db,coll).filter(function(x){
+    return x.groupId===PG.group.id&&x[field]===value
+  }).map(function(x){return Object.assign({},x)});
+}
+async function pgExtraFetch(){
+  if(!PG.group)return;
+  var uid=pgUid();
+  try{
+    PG.convoy=await pgDocGet("pilotGroupConvoys",PG.group.id);
+  }catch(e){PG.convoy=null}
+  try{
+    if(pgIsCloud()){
+      var snap=await DB.fs.collection("pilotGroupConvoyInvites")
+        .where("groupId","==",PG.group.id).get();
+      PG.convoyInvites=[];snap.forEach(function(d){
+        PG.convoyInvites.push(Object.assign({id:d.id},d.data()))});
+    }else{
+      var db=localDb()||seedLocalDb();
+      PG.convoyInvites=pgLocalColl(db,"pilotGroupConvoyInvites")
+        .filter(function(x){return x.groupId===PG.group.id})
+        .map(function(x){return Object.assign({},x)});
+    }
+  }catch(e){
+    try{
+      var a=await pgQueryList("pilotGroupConvoyInvites","toUid",uid);
+      var b=await pgQueryList("pilotGroupConvoyInvites","leaderUid",uid);
+      var seen={};PG.convoyInvites=[];
+      a.concat(b).forEach(function(x){
+        if(!seen[x.id]){seen[x.id]=1;PG.convoyInvites.push(x)}});
+    }catch(e2){PG.convoyInvites=PG.convoyInvites||[]}
+  }
+  try{
+    var n1=await pgQueryList("pilotGroupNotes","toUid","");
+    var n2=await pgQueryList("pilotGroupNotes","toUid",uid);
+    var n3=await pgQueryList("pilotGroupNotes","fromUid",uid);
+    var seenN={};PG.notes=[];
+    n1.concat(n2,n3).forEach(function(x){
+      if(!seenN[x.id]&&x.expiresAt>now()){
+        seenN[x.id]=1;PG.notes.push(x)}});
+    PG.notes.sort(function(a,b){return b.createdAt-a.createdAt});
+  }catch(e){
+    if(e&&e.code==="permission-denied")PG.extraRulesMissing=true;
+    PG.notes=PG.notes||[];
+  }
+  try{
+    PG.blocks=await pgQueryList("pilotGroupBlocks","blockerUid",uid);
+  }catch(e){PG.blocks=PG.blocks||[]}
+  (lsGet("vv_pilot_group_blocks",[])||[]).forEach(function(blockedUid){
+    if(!PG.blocks.some(function(b){return b.blockedUid===blockedUid}))
+      PG.blocks.push({id:"local-"+blockedUid,groupId:PG.group.id,
+        blockerUid:uid,blockedUid:blockedUid});
+  });
+  var p=pilotLoad();
+  if(p&&p.groupConvoy&&!pgConvoyActive()){
+    delete p.groupConvoy;pilotSave(p);
+  }
+  pgRefreshUi();
+}
+function pgExtraSubscribe(){
+  (PG.unsubExtras||[]).forEach(function(u){try{u()}catch(e){}});
+  PG.unsubExtras=[];
+  if(!PG.group)return;
+  if(!pgIsCloud()){pgExtraFetch().catch(function(){});return}
+  var gid=PG.group.id,uid=pgUid();
+  var queries=[
+    ["pilotGroupConvoys",null,null],
+    ["pilotGroupConvoyInvites","toUid",uid],
+    ["pilotGroupConvoyInvites","leaderUid",uid],
+    ["pilotGroupNotes","toUid",""],
+    ["pilotGroupNotes","toUid",uid],
+    ["pilotGroupNotes","fromUid",uid],
+    ["pilotGroupBlocks","blockerUid",uid]
+  ];
+  queries.forEach(function(q){
+    try{
+      var ref=q[1]
+        ?DB.fs.collection(q[0]).where("groupId","==",gid).where(q[1],"==",q[2])
+        :DB.fs.collection(q[0]).doc(gid);
+      PG.unsubExtras.push(ref.onSnapshot(function(){
+        clearTimeout(PG._extraFetchTimer);
+        PG._extraFetchTimer=setTimeout(function(){
+          pgExtraFetch().catch(function(){})},250);
+      },function(e){
+        if(e&&e.code==="permission-denied")PG.extraRulesMissing=true;
+      }));
+    }catch(e){PG.extraRulesMissing=true}
+  });
+  pgExtraFetch().catch(function(){});
+}
+async function pgRetentionCleanup(){
+  if(!PG.group)return;
+  var uid=pgUid();
+  var expired=(PG.notes||[]).filter(function(n){return n.expiresAt<=now()});
+  for(var i=0;i<expired.length;i++){
+    try{await pgDocDelete("pilotGroupNotes",expired[i].id)}catch(e){}
+  }
+  if(expired.length)PG.notes=PG.notes.filter(function(n){
+    return n.expiresAt>now()});
+  if(PG.convoy&&PG.convoy.status==="active"&&
+     PG.convoy.expiresAt<=now()&&PG.convoy.leaderUid===uid){
+    try{
+      await pgDocUpdate("pilotGroupConvoys",PG.group.id,
+        {status:"ended",updatedAt:now()});
+      PG.convoy.status="ended";
+    }catch(e){}
+  }
+  var mine=pgMyMember();
+  if(mine&&mine.quickCode&&mine.quickUntil<=now())
+    pgQuickClear(true);
+  if(mine&&mine.nightDate&&mine.nightDate!==pgTodayKey()&&
+     !pgSharing(mine)){
+    pgSummaryPersist({homeAt:0,helpCount:0,meetCount:0,
+      nightKm:0,onlineMin:0});
+    PG.sessionKm=0;
+  }
+}
+async function pgDeleteMyGroupData(){
+  if(!PG.group)return;
+  if(pgIsOwner()){
+    toast("Você é o ADM: encerre/apague o grupo antes de apagar seus dados, para não deixar o grupo sem dono.",9000);
+    return;
+  }
+  if(!(await confirmBox("Apagar seus dados deste grupo? Sai do grupo, apaga posição, recados seus, pedidos, comboio e bloqueios. Não tem volta.")))return;
+  if(!(await confirmBox("Tem certeza? Seus dados do grupo serão apagados.")))return;
+  var uid=pgUid(),mine=pgMyMember();
+  try{
+    await pgMeetCancelMine();
+    var notes=(PG.notes||[]).filter(function(n){return n.fromUid===uid});
+    for(var i=0;i<notes.length;i++){
+      try{await pgDocDelete("pilotGroupNotes",notes[i].id)}catch(e){}
+    }
+    var inv=pgMyConvoyInvite();
+    if(inv)try{await pgDocDelete("pilotGroupConvoyInvites",inv.id)}catch(e){}
+    var blocks=(PG.blocks||[]).slice();
+    for(var j=0;j<blocks.length;j++){
+      try{await pgDocDelete("pilotGroupBlocks",blocks[j].id)}catch(e){}
+    }
+    if(mine){
+      try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
+      await pgDocDelete("pilotGroupMembers",mine.id);
+    }
+    lsSet("vv_pilot_group_blocks",[]);
+    pgHandleGone("Seus dados do grupo foram apagados e você saiu do grupo.");
+  }catch(e){toast(pgErrorText(e),8000)}
+}
+async function pgDeletePilotData(){
+  if(!pgAllowed())return;
+  if(!(await confirmBox("Excluir seus dados do Piloto neste aparelho e do grupo? Casa, favoritos, clientes, valores, ganhos locais e consentimentos somem deste aparelho.")))return;
+  if(PG.group&&!pgIsOwner())await pgDeleteMyGroupData();
+  else if(PG.group&&pgIsOwner()){
+    toast("Você é ADM de um grupo: encerre o grupo antes para apagar tudo.",8000);
+    return;
+  }
+  Object.keys(localStorage).filter(function(k){
+    return k.indexOf("vv_pilot")===0||k==="vv_voice_prefs";
+  }).forEach(function(k){lsDel(k)});
+  try{
+    if(DB&&DB.auth&&DB.auth.currentUser&&DB.auth.currentUser.isAnonymous)
+      await DB.auth.currentUser.delete();
+  }catch(e){}
+  render();
+  toast("Dados do Piloto apagados neste aparelho. Para excluir conta/login, peça pelo contato de privacidade.",9000);
+}
+function pgShieldHtml(){
+  var c=pgConsents();
+  return '<h3>Consentimentos e privacidade</h3>'+
+    '<p class="small">Localização do grupo: '+(c.locationGroupAt?"autorizada":"não autorizada")+
+    ' • Bateria baixa: '+(c.batteryAt?"autorizada":"desligada")+
+    ' • Aviso privado: '+(c.privateNotesAt?"autorizado":"desligado")+
+    ' • Microfone: '+(c.voiceAt?"autorizado ao segurar":"não autorizado")+'</p>'+
+    '<div class="pg-meet-row">'+
+    '<button type="button" class="pg-mini" data-action="pilot-group-battery-consent">'+
+    (c.batteryAt?"Desligar bateria":"Autorizar bateria baixa")+'</button>'+
+    '<button type="button" class="pg-mini" data-action="pilot-terms">Privacidade e termos</button>'+
+    '<button type="button" class="pg-mini danger" data-action="pilot-group-delete-data">Apagar meus dados do grupo</button>'+
+    '</div><p class="small">Não vendemos dados nem usamos para publicidade. '+
+    'Pare em local seguro antes de mexer. Emergência: 190, 192, 193.</p>';
+}
+
 function pgFocus(uid){
   var m=PG.members.find(function(x){return x.uid===uid});
   if(!m||m.lat==null){toast("Esse colega está sem posição agora.");return}
@@ -27623,12 +29096,20 @@ function pgMarkerIcon(m){
   var age=m.locAt?now()-m.locAt:999999999;
   var stale=age>120000;
   var help=m.helpAt&&pgHelpActive(m);
+  var q=help?null:pgQuickInfo(m.quickCode);
   var label=(m.name||"Colega").split(/\s+/)[0]+(stale?" • velha":"");
-  return L.divIcon({className:"",iconSize:[58,70],iconAnchor:[29,58],
-    html:'<div class="pg-marker'+(stale?" stale":"")+(help?" help":"")+'">'+
+  return L.divIcon({className:"",
+    iconSize:(q||(m.batteryPct!=null&&m.batteryPct<=20))?[104,104]:[58,70],iconAnchor:(q||(m.batteryPct!=null&&m.batteryPct<=20))?[52,58]:[29,58],
+    html:'<div class="pg-marker'+(stale?" stale":"")+(help?" help":"")+
+      (q?" has-quick":"")+'">'+
       '<div class="pg-m-ava">'+(m.photoData
         ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
-      '<span class="pg-m-name">'+esc(label)+'</span></div>'});
+      '<span class="pg-m-name">'+esc(label)+'</span>'+
+      (q?'<span class="pg-m-quick">'+q.emoji+" "+esc(q.label)+
+        " • "+esc(pgQuickAgeText(m))+"</span>":"")+
+      (m.batteryPct!=null&&m.batteryPct<=20
+        ?'<span class="pg-m-quick">🪫 '+Math.round(m.batteryPct)+'%</span>':"")+
+      '</div>'});
 }
 function pgClearMarkers(){
   Object.keys(PG.markers).forEach(function(k){
@@ -27653,8 +29134,10 @@ function pgSyncMarkers(){
     }else{
       mk.setLatLng([m.lat,m.lng]);mk.setIcon(pgMarkerIcon(m));
     }
+    var q=pgQuickInfo(m.quickCode);
     mk.bindPopup("<strong>"+esc(m.name||"Colega")+"</strong><br>"+
-      esc(pgStatusText(m)));
+      esc(pgStatusText(m))+(q&&!(m.helpAt&&pgHelpActive(m))
+        ?"<br>"+q.emoji+" "+esc(q.label)+" • "+esc(pgQuickAgeText(m)):""));
   });
   Object.keys(PG.markers).forEach(function(uid){
     if(!seen[uid]){
@@ -27681,6 +29164,8 @@ function pgPushPosition(pos,coords,force){
       ((t-PG.lastPushAt)/3600000);
     if(kmh<=140)speed=kmh;
   }
+  if(moved!=null&&moved>0&&moved<1)PG.sessionKm=(PG.sessionKm||0)+moved;
+  if(!PG.onlineSince)PG.onlineSince=t;
   PG.lastPushAt=t;PG.lastPushPos={lat:pos.lat,lng:pos.lng};
   var patch={groupId:PG.group.id,uid:pgUid(),
     lat:pos.lat,lng:pos.lng,locAt:t,speedKmh:speed,
@@ -27698,6 +29183,7 @@ function pgPushPosition(pos,coords,force){
   pgDocSetMerge("pilotGroupPositions",mine.id,patch).catch(function(e){
     if(e&&(e.code==="permission-denied"))PG.rulesMissing=true;
   });
+  pgBatterySync(false);
 }
 function pgOnPosition(pos,coords){
   PG.gpsError="";
@@ -27706,7 +29192,11 @@ function pgOnPosition(pos,coords){
 async function pgExpireMine(){
   var mine=pgMyMember();
   if(!mine||!mine.sharing||mine.shareUntil>now())return;
-  mine.sharing=false;mine.lat=null;mine.lng=null;mine.helpAt=0;
+  mine.sharing=false;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;
+  await pgSummaryPersist({});
+  PG.sessionKm=0;PG.onlineSince=0;
+  await pgMeetCancelMine();
+  try{await pgConvoyLeave(true)}catch(e){}
   try{
     await pgDocUpdate("pilotGroupMembers",mine.id,{
       sharing:false,shareUntil:0,updatedAt:now()});
@@ -27725,19 +29215,31 @@ function pgStartTimer(){
       try{
         var bat=await navigator.getBattery();
         var upd=function(){
-          PG.batteryLow=bat.level<=0.15&&!bat.charging;pgRefreshUi()};
+          PG.batteryPct=Math.round(bat.level*100);
+          PG.batteryCharging=!!bat.charging;
+          PG.batteryLow=bat.level<=0.15&&!bat.charging;
+          pgBatterySync(false);pgRefreshUi()};
         bat.addEventListener("levelchange",upd);
         bat.addEventListener("chargingchange",upd);upd();
       }catch(e){}
     }
     if(await pgExpireGroup())return;
     await pgExpireMine();
+    await pgMeetExpireMine();
+    await pgRetentionCleanup();
+    pgStoppedCheck();
+    if(PG.group&&pgSharing(pgMyMember())&&
+       now()-(PG._summaryAt||0)>5*60000){
+      PG._summaryAt=now();pgSummaryPersist({});
+    }
     if(PG.group&&!pgIsCloud()){
       try{
         var group=await pgDocGet("pilotGroups",PG.group.id);
         if(!group){pgHandleGone("Este grupo não existe mais.");return}
         PG.group=group;
         pgSetMembers(await pgMembersFetch(PG.group.id),false);
+        pgSetMeets(await pgMeetsFetch(),false);
+        await pgExtraFetch();
       }catch(e){}
     }
     var pos=courierPos();
@@ -27881,8 +29383,8 @@ function pilotRailHtml(withShare,nav){
       appIcon("retorno")+'<span class="pn-l">Retorno</span></button>'+
       (PILOT_ONLY
         ?'<button class="cmap-fab pilot-nav-btn" data-action="pilot-group-open" '+
-         'aria-label="Rodar em grupo">'+appIcon("pessoas")+
-         '<span class="pn-l">Grupo</span></button>'
+         'aria-label="Rodar em Grupo">'+appIcon("pessoas")+
+         '<span class="pn-l pn-group-l">Rodar em<br>Grupo</span></button>'
         :"");
     return h+"</div>";
   }
@@ -27899,8 +29401,8 @@ function pilotRailHtml(withShare,nav){
       'aria-label="Calculadora rápida de corrida">'+appIcon("calculadora")+"</button>"+
     (PILOT_ONLY
       ?'<button class="cmap-fab pilot-nav-btn" data-action="pilot-group-open" '+
-       'aria-label="Rodar em grupo">'+appIcon("pessoas")+
-       '<span class="pn-l">Grupo</span></button>'
+       'aria-label="Rodar em Grupo">'+appIcon("pessoas")+
+       '<span class="pn-l pn-group-l">Rodar em<br>Grupo</span></button>'
       :"")+
     (withShare
       ?'<button class="cmap-fab" data-action="pilot-share-direct" '+
@@ -28432,7 +29934,7 @@ function openPilotSheet(){
     gainEyeIc()+'</span></button><span class="chev">›</span></div>'+
     (PILOT_ONLY
       ?'<button type="button" class="pilot-row-btn" data-action="pilot-group-open">'+
-       '<span class="grow">👥 Rodar em grupo</span>'+
+       '<span class="grow">👥 Rodar em Grupo</span>'+
        '<span class="vals">'+(PG.group?esc(PG.group.name):"grupo fechado")+'</span>'+
        '<span class="chev">›</span></button>'
       :"")+
@@ -28824,6 +30326,11 @@ async function pilotFinish(cancelled){
   }
   /* 1.8.49/1.8.52: corrida cobrada concluida entra sozinha
      nos ganhos; o aviso so promete o que registrou */
+  if(PILOT_ONLY&&p&&p.groupMeet&&p.groupMeet.requestId&&
+     typeof pgMeetTransition==="function"){
+    try{await pgMeetTransition(p.groupMeet.requestId,
+      cancelled?"cancelled":"arrived")}catch(e){}
+  }
   var gainRec=cancelled?null:pilotGainRecord(p);
   /* 1.8.59: corrida cobrada abre a folha Receber; o valor so
      entra nos ganhos depois do "Recebi" (ou fica pendente) */
@@ -28896,7 +30403,7 @@ function openPilotMore(){
     '<span class="grow">🧮 Calculadora rápida</span><span class="chev">›</span></button>';
   if(PILOT_ONLY)
     h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-open">'+
-      '<span class="grow">👥 Rodar em grupo</span>'+
+      '<span class="grow">👥 Rodar em Grupo</span>'+
       '<span class="vals">'+(PG.group?esc(PG.group.name):"grupo fechado")+'</span>'+
       '<span class="chev">›</span></button>';
   h+=emergencyBox()+"</div>"+
@@ -28939,8 +30446,8 @@ function pilotTabBarHtml(){
   var lastRet=PILOT_ONLY?null:pilotLastLoad();
   var second=PILOT_ONLY
     ?'<button type="button" class="pilot-tab" data-action="pilot-group-open" '+
-     'aria-label="Rodar em grupo">'+appIcon("pessoas")+
-     '<span class="pt-l">Grupo</span></button>'
+     'aria-label="Rodar em Grupo">'+appIcon("pessoas")+
+     '<span class="pt-l pt-group-l">Rodar em Grupo</span></button>'
     :lastRet
     ?'<button type="button" class="pilot-tab" data-action="pilot-return" '+
      'aria-label="Retorno: voltar para '+esc(lastRet.fromName||"o lugar de onde você saiu")+'">'+
@@ -29083,7 +30590,7 @@ function pilotNavHtml(){
     "O botão Cheguei continua funcionando.</span></div></div>"+
     '<div class="cmap" id="courier-map" aria-label="Mapa do trajeto particular"></div>'+
     '<div class="cmap-attrib">© OpenStreetMap</div>';
-  h+='<div class="cnav-top">'+
+  h+='<div class="cnav-top'+(PILOT_ONLY?" separado-nav":"")+'">'+
     '<button class="cnav-back" data-action="pilot-minimize" '+
       'aria-label="Voltar ao mapa sem cancelar o trajeto">‹</button>'+
     '<div class="cnav-dest">'+
@@ -29578,13 +31085,147 @@ function navTurnText(proj,disp){
 /* voz do trajeto: instruções faladas em português com a voz do
    aparelho. Alerta de corrida nova (bibi/chamada) tem prioridade
    absoluta: com chamada tocando, a voz do trajeto espera calada. */
+/* 1.8.169 (so Piloto separado; teste de rua do dono): a voz
+   comecou e parou. Causa no codigo: se o Android deixava
+   speechSynthesis.speaking travado/pausado, speakNav devolvia
+   false para sempre e nenhum aviso seguinte saia; tambem nao
+   havia onend/onerror nem retomada. Agora, so no separado, ha
+   fila curta: uma frase por vez, pendente so a mais nova,
+   "agora" tem prioridade, erro/pausa retoma e fala travada e
+   cancelada e repetida uma vez. Principal segue no caminho
+   antigo, sem esta fila. */
+var NAVVOICEQ={current:null,pending:null,timer:null,seq:0};
+function navVoiceQueueClear(){
+  NAVVOICEQ.current=null;NAVVOICEQ.pending=null;
+  if(NAVVOICEQ.timer){clearTimeout(NAVVOICEQ.timer);NAVVOICEQ.timer=null}
+  NAVVOICEQ.timerAt=0;
+}
+function navVoiceQueueArm(ms){
+  /* GPS/rota chamam speakNav toda hora: nao adiar o vigia que
+     retoma a voz pausada/travada do Android. */
+  var at=now()+(ms||1000);
+  if(NAVVOICEQ.timer&&NAVVOICEQ.timerAt&&NAVVOICEQ.timerAt<=at)return;
+  if(NAVVOICEQ.timer)clearTimeout(NAVVOICEQ.timer);
+  NAVVOICEQ.timerAt=at;
+  NAVVOICEQ.timer=setTimeout(function(){
+    NAVVOICEQ.timer=null;NAVVOICEQ.timerAt=0;navVoiceQueueTick();
+  },ms||1000);
+}
+function navVoiceQueueStart(item){
+  NAVVOICEQ.current=item;item.startedAt=now();
+  var done=false;
+  function finish(ok){
+    if(done)return;done=true;
+    if(NAVVOICEQ.current!==item)return;
+    NAVVOICEQ.current=null;
+    if(!ok&&item.retries<1&&S.navVoiceOn&&!S.callId){
+      item.retries++;item.startedAt=0;
+      NAVVOICEQ.pending=item;
+      navVoiceQueueArm(300);return;
+    }
+    var next=NAVVOICEQ.pending;NAVVOICEQ.pending=null;
+    if(next&&S.navVoiceOn&&!S.callId)navVoiceQueueStart(next);
+  }
+  item.finish=finish;
+  var ok=vvSpeak(item.text,{flush:false,
+    onend:function(){finish(true)},
+    onerror:function(ev){
+      var err=String((ev&&ev.error)||"");
+      /* cancelado por nos para dar vez ao "agora": nao repete */
+      finish(err==="canceled"||err==="cancelled"||err==="interrupted");
+    }});
+  if(!ok){finish(false);return}
+  navVoiceQueueArm(700);
+}
+function navVoiceQueueTick(){
+  NAVVOICEQ.timer=null;NAVVOICEQ.timerAt=0;
+  if(!PILOT_ONLY||!S.navVoiceOn||S.callId){navVoiceQueueClear();return}
+  var ss=window.speechSynthesis;
+  var item=NAVVOICEQ.current;
+  if(!item){
+    var next=NAVVOICEQ.pending;
+    if(next){
+      if(ss&&(ss.speaking||ss.paused)){
+        /* fala antiga travada sem dono: retoma; se nao andar,
+           cancela e a frase nova entra */
+        try{ss.resume()}catch(e){}
+        if(!NAVVOICEQ._stuckSince)NAVVOICEQ._stuckSince=now();
+        if(now()-NAVVOICEQ._stuckSince>4000){
+          try{ss.cancel()}catch(e){}
+          NAVVOICEQ._stuckSince=0;
+          NAVVOICEQ.pending=null;navVoiceQueueStart(next);return;
+        }
+        navVoiceQueueArm(1000);return;
+      }
+      NAVVOICEQ._stuckSince=0;
+      NAVVOICEQ.pending=null;navVoiceQueueStart(next);
+    }
+    return;
+  }
+  if(ss&&ss.paused){try{ss.resume()}catch(e){}}
+  var limit=Math.max(7000,String(item.text||"").length*220);
+  var age=now()-(item.startedAt||now());
+  if(ss&&!ss.speaking&&!ss.paused&&age>900){
+    /* Android encerrou sem onend: libera a fila */
+    if(item.finish)item.finish(true);
+    return;
+  }
+  if(age>limit){
+    if(!item._resumed){
+      item._resumed=true;
+      if(ss){try{ss.resume()}catch(e){}}
+      navVoiceQueueArm(2500);return;
+    }
+    if(ss){try{ss.cancel()}catch(e){}}
+    if(item.finish)item.finish(false);
+    return;
+  }
+  navVoiceQueueArm(1200);
+}
 function speakNav(text,force){
   if(!S.navVoiceOn)return false;
   if(S.callId)return false; /* chamada nova manda no áudio */
-  if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
-     !vvPlugin("VaptVoice"))return false;
-  return vvSpeak(text,{flush:!!force});
+  if(!PILOT_ONLY||vvPlugin("VaptVoice")||!window.speechSynthesis){
+    if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
+       !vvPlugin("VaptVoice"))return false;
+    return vvSpeak(text,{flush:!!force});
+  }
+  var item={id:++NAVVOICEQ.seq,text:String(text||""),
+    force:!!force,retries:0,startedAt:0};
+  if(!item.text)return false;
+  if(force){
+    NAVVOICEQ.pending=null;
+    var cur=NAVVOICEQ.current;
+    if(cur){
+      NAVVOICEQ.current=null;
+      try{speechSynthesis.cancel()}catch(e){}
+      /* cancelar e falar no mesmo instante derruba a frase no
+         Android: espera um respiro curto */
+      NAVVOICEQ.pending=item;navVoiceQueueArm(120);
+      return true;
+    }
+    if(speechSynthesis.speaking||speechSynthesis.paused){
+      try{speechSynthesis.cancel()}catch(e){}
+      NAVVOICEQ.pending=item;navVoiceQueueArm(120);
+      return true;
+    }
+    navVoiceQueueStart(item);return true;
+  }
+  if(NAVVOICEQ.current||speechSynthesis.speaking||speechSynthesis.paused){
+    NAVVOICEQ.pending=item; /* so a instrucao mais nova espera */
+    navVoiceQueueArm(800);
+    return true;
+  }
+  navVoiceQueueStart(item);
+  return true;
 }
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden||!PILOT_ONLY)return;
+  if(window.speechSynthesis){
+    try{speechSynthesis.resume()}catch(e){}
+  }
+  if(NAVVOICEQ.current||NAVVOICEQ.pending)navVoiceQueueArm(350);
+});
 function navVoiceReset(){
   NAVRT.voice={key:"",announced:{},arrived:false,started:false};
 }
@@ -36040,7 +37681,16 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "store-toggle-open":1,"pilot-group-create":1,"pilot-group-join":1,
   "pilot-group-help":1,"pilot-group-help-cancel":1,"pilot-group-stop":1,
   "pilot-group-resume":1,"pilot-group-leave":1,"pilot-group-remove":1,
-  "pilot-group-renew":1,"pilot-group-end":1};
+  "pilot-group-renew":1,"pilot-group-end":1,
+  "pilot-group-meet-go":1,"pilot-group-meet-call":1,
+  "pilot-group-meet-accept":1,"pilot-group-meet-decline":1,
+  "pilot-group-meet-cancel":1,"pilot-group-quick":1,
+  "pilot-group-quick-clear":1,"pilot-group-home":1,
+  "pilot-group-convoy-create":1,"pilot-group-convoy-accept":1,
+  "pilot-group-convoy-decline":1,"pilot-group-convoy-leave":1,
+  "pilot-group-convoy-end":1,"pilot-group-private-emoji":1,
+  "pilot-group-block":1,"pilot-group-unblock":1,
+  "pilot-group-delete-data":1,"pilot-delete-data":1};
 async function doAction(action,el){
   if(BUSY_ACTIONS[action]){
     var key=action+":"+(el.getAttribute("data-id")||el.getAttribute("data-courier")||"");
@@ -36052,7 +37702,7 @@ async function doAction(action,el){
 }
 async function doActionInner(action,el){
   if(action.indexOf("pilot-group-")===0&&!PILOT_ONLY){
-    toast("Rodar em grupo é só no Vapt-vupt Piloto separado.",6000);
+    toast("Rodar em Grupo é só no Vapt-vupt Piloto separado.",6000);
     return;
   }
   /* 1.8.148: no Piloto separado so acoes do piloto passam.
@@ -36118,7 +37768,10 @@ async function doActionInner(action,el){
             ?"🔊 Voz ligada — tocar para desligar"
             :"🔇 Voz desligada — tocar para ligar";
         }
-        if(!S.navVoiceOn&&!S.callId)vvStopSpeak();
+        if(!S.navVoiceOn&&!S.callId){
+          if(PILOT_ONLY)navVoiceQueueClear();
+          vvStopSpeak();
+        }
         if(S.navVoiceOn&&!vvVoiceAvailable()){
           toast("🔇 Este aparelho está sem voz para o app falar. "+
             "Use Ouvir teste aqui para conferir.",6200);
@@ -36356,6 +38009,65 @@ async function doActionInner(action,el){
       case "pilot-group-help": await pgHelp(true);break;
       case "pilot-group-help-cancel": await pgHelp(false);break;
       case "pilot-group-focus": pgFocus(el.getAttribute("data-uid"));break;
+      case "pilot-group-meet-go":
+        await pgMeetCreate("go",el.getAttribute("data-uid"));break;
+      case "pilot-group-meet-call":
+        await pgMeetCreate("call",el.getAttribute("data-uid"));break;
+      case "pilot-group-meet-accept":
+        await pgMeetAccept(el.getAttribute("data-id"));break;
+      case "pilot-group-meet-decline":
+        await pgMeetDecline(el.getAttribute("data-id"));break;
+      case "pilot-group-meet-cancel":
+        await pgMeetCancel(el.getAttribute("data-id"));break;
+      case "pilot-group-quick":
+        await pgQuickSend(el.getAttribute("data-code"));break;
+      case "pilot-group-quick-clear": await pgQuickClear(false);break;
+      case "pilot-group-home": await pgHomeArrived();break;
+      case "pilot-group-nearest": pgNearest();break;
+      case "pilot-group-stopped-min":
+        PG.stoppedMin=Number(el.getAttribute("data-min"))||20;
+        PG.stopTrack={};PG.stoppedAlerts={};pgRefreshUi();break;
+      case "pilot-group-convoy-create": await pgConvoyCreate();break;
+      case "pilot-group-convoy-accept": await pgConvoyAccept();break;
+      case "pilot-group-convoy-decline": await pgConvoyDecline();break;
+      case "pilot-group-convoy-leave": await pgConvoyLeave(false);break;
+      case "pilot-group-convoy-end": await pgConvoyEnd();break;
+      case "pilot-group-private-open":
+        if(await pgConsentPrivate()){
+          PG.privateFor=PG.privateFor===el.getAttribute("data-uid")
+            ?"":el.getAttribute("data-uid");
+          pgRefreshUi();
+        }break;
+      case "pilot-group-private-emoji":
+        await pgPrivateEmoji(el.getAttribute("data-uid"),
+          el.getAttribute("data-code"));break;
+      case "pilot-group-block":
+        await pgBlock(el.getAttribute("data-uid"));break;
+      case "pilot-group-unblock":
+        await pgUnblock(el.getAttribute("data-uid"));break;
+      case "pilot-group-battery-consent": {
+        var cons=pgConsents();
+        if(cons.batteryAt){
+          pgConsentSet({batteryAt:0});
+          PG.lastBatteryValue=undefined;
+          var mineB=pgMyMember();
+          if(mineB&&pgSharing(mineB)){
+            try{await pgDocSetMerge("pilotGroupPositions",mineB.id,
+              {groupId:PG.group.id,uid:pgUid(),batteryPct:null,updatedAt:now()})}catch(e){}
+            mineB.batteryPct=null;
+          }
+          toast("Bateria desligada para o grupo.");
+        }else if(await confirmBox("Mostrar só quando sua bateria estiver baixa (20% ou menos), para o grupo saber que você pode sumir? Você pode desligar quando quiser.")){
+          pgConsentSet({batteryAt:now()});
+          PG.batteryRulesMissing=false;PG.lastBatteryValue=undefined;
+          await pgBatterySync(true);
+          toast("🪫 Bateria baixa autorizada para o grupo.");
+        }
+        pgRefreshUi();break;
+      }
+      case "pilot-terms": openPilotTerms();break;
+      case "pilot-group-delete-data": await pgDeleteMyGroupData();break;
+      case "pilot-delete-data": await pgDeletePilotData();break;
       case "pilot-share-direct": await pilotShareDirect();break;
       case "pilot-voice": pilotVoiceSearch();break;
       case "pilot-settings": openPilotSettings();break;
