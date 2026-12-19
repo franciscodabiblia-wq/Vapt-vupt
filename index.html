@@ -3979,6 +3979,7 @@ function vvVoiceSpeedFactor(p){
   return p.speed==="devagar"?0.9:(p.speed==="rapida"?1.1:1.0);
 }
 function vvVoiceGender(v){
+  if(v&&(v.gender==="female"||v.gender==="male"))return v.gender;
   var t=String((v&&v.name)||"")+" "+String((v&&v.voiceURI)||"");
   t=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   if(/female|feminina|mulher|maria|francisca|luciana|vitoria|camila|fernanda|juliana|#female|_female|-female/.test(t))
@@ -3987,7 +3988,9 @@ function vvVoiceGender(v){
     return "male";
   return "";
 }
+var _vvNativeVoices=null,_vvNativeVoicesLoading=false;
 function vvPortugueseVoices(){
+  if(vvPlugin("VaptVoice")&&_vvNativeVoices)return _vvNativeVoices;
   if(!window.speechSynthesis||!speechSynthesis.getVoices)return [];
   var all=[];
   try{all=speechSynthesis.getVoices()||[]}catch(e){all=[]}
@@ -4048,10 +4051,30 @@ function vvVoiceLabel(v,voices){
   var name=String(v.name||"Voz do aparelho")
     .replace(/portugu[eê]s.*brasil/i,"")
     .replace(/\s+/g," ").trim();
-  return name||"Voz do aparelho";
+  if(!name||/^pt[-_]br[-_]/i.test(name)||/^[a-z]{2}[-_][a-z]{2}[-_]x[-_]/i.test(name))
+    return "Voz do aparelho"+(voices.length>1?" "+(voices.indexOf(v)+1):"");
+  return name;
 }
 var _vvVoiceListBound=false;
 function vvBindVoiceList(){
+  var native=vvPlugin("VaptVoice");
+  if(native&&native.getVoices&&_vvNativeVoices===null&&
+     !_vvNativeVoicesLoading){
+    _vvNativeVoicesLoading=true;
+    try{
+      var pr=native.getVoices();
+      if(pr&&pr.then)pr.then(function(r){
+        _vvNativeVoices=((r&&r.voices)||[]).map(function(v){
+          return {name:String(v.name||""),voiceURI:String(v.voiceURI||v.name||""),
+            lang:String(v.lang||"pt-BR"),gender:String(v.gender||""),
+            default:!!v.default,localService:v.localService!==false};
+        });
+        _vvNativeVoicesLoading=false;vvVoiceOptionsRefresh();
+      }).catch(function(){_vvNativeVoices=[];_vvNativeVoicesLoading=false;
+        vvVoiceOptionsRefresh()});
+      else{_vvNativeVoices=[];_vvNativeVoicesLoading=false}
+    }catch(e){_vvNativeVoices=[];_vvNativeVoicesLoading=false}
+  }
   if(_vvVoiceListBound||!window.speechSynthesis)return;
   _vvVoiceListBound=true;
   try{
@@ -4105,8 +4128,8 @@ function vvVoiceOptionsHtml(){
     '<button type="button" class="btn dark vv-voice-listen" '+
     'data-action="vv-voice-listen">▶ Ouvir teste</button>'+
     (vvPlugin("VaptVoice")
-      ?'<div class="vv-voice-note">No app instalado, a velocidade já '+
-       'vale. A voz escolhida e o tom entram no próximo APK.</div>'
+      ?'<div class="vv-voice-note">Neste app, a voz escolhida, o tom '+
+       'e a velocidade valem na hora.</div>'
       :"")+
     "</div>";
   return h;
