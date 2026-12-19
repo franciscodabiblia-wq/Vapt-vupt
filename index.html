@@ -1492,6 +1492,10 @@ main.courier-map-main.map-clean .map-clean-toggle{
 .pilot-loja-row{display:flex;gap:7px;align-items:stretch;margin-top:10px}
 .pilot-loja-row input{flex:1;min-width:0}
 .pilot-loja-row .btn{flex:1}
+.pilot-loja-loc-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pilot-loja-loc-btns .btn{min-height:54px}
+.pilot-loja-pin-ok{color:#0E5C36!important;font-weight:850}
+html[data-theme="dark"] .pilot-loja-pin-ok{color:#7EE2A8!important}
 .pilot-loja-falta{background:var(--soft);border:1.5px solid var(--line);
   border-radius:14px;padding:11px 13px;font-size:16px;margin-bottom:4px}
 .pilot-loja-hist{background:none;border:0;text-align:left;color:var(--ink);padding:0}
@@ -4235,7 +4239,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.185"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.186"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26572,6 +26576,11 @@ function pilotLojaPeriod(d,desde){
   r.km=Math.round(r.km*10)/10;
   return r;
 }
+function pilotLojaPosTxt(pos){
+  return pos&&pos.lat!=null&&pos.lng!=null
+    ?"📍 Pino da loja marcado no mapa. Toque em Marcar pino no mapa para conferir ou mudar."
+    :"Sem pino no mapa ainda — marque a porta da loja ou guarde seu local de agora.";
+}
 function pilotLojaHead(titulo,sub){
   return '<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
     pilotHelmetIcon("sm")+" "+titulo+"</h2>"+
@@ -26628,6 +26637,7 @@ function openPilotLoja(){
       '<div class="pg-name">🏪 '+esc(st.name)+"</div>"+
       '<div class="pg-sub">'+esc(pilotLojaRuleTxt(pilotLojaRuleOf(st)))+
       (st.payDay?" • paga "+esc(st.payDay):"")+
+      (st.lat!=null&&st.lng!=null?"<br>📍 Pino da loja no mapa":"")+
       (hjN||hjKm?"<br>Hoje: "+hjN+" entregas • "+pilotKmTxt(hjKm):"")+
       (debt?"<br><strong>Falta receber "+fmtBRL(debt)+"</strong>":"")+
       "</div></div>"+
@@ -26692,11 +26702,14 @@ function openPilotLojaEdit(id){
     '<label class="fl" for="loja-addr">Endereço (se quiser)</label>'+
     '<input type="text" id="loja-addr" maxlength="120" value="'+
     esc(st?st.addr||"":"")+'" placeholder="Rua, número, bairro" autocomplete="off">'+
-    '<button type="button" class="btn ghost btn-block mt" '+
-    'data-action="pilot-loja-here">📍 Guardar meu local de agora como a loja</button>'+
-    '<p class="small" id="loja-pos-txt">'+
-    (S._lojaDraftPos?"📍 Local da loja guardado no mapa."
-      :"Sem local no mapa ainda — o endereço escrito já ajuda.")+"</p>"+
+    '<div class="pilot-loja-loc-btns">'+
+    '<button type="button" class="btn red btn-block" '+
+    'data-action="open-pin-map" data-target="pilot-loja-store">'+
+    "📍 Marcar pino no mapa</button>"+
+    '<button type="button" class="btn ghost btn-block" '+
+    'data-action="pilot-loja-here">◎ Guardar meu local de agora como a loja</button></div>'+
+    '<p class="small'+(S._lojaDraftPos?" pilot-loja-pin-ok":"")+
+    '" id="loja-pos-txt">'+esc(pilotLojaPosTxt(S._lojaDraftPos))+"</p>"+
     '<label class="fl" for="loja-whats">WhatsApp da loja (se quiser)</label>'+
     '<input type="tel" id="loja-whats" maxlength="20" value="'+
     esc(st?st.whats||"":"")+'" placeholder="(99) 99999-9999" autocomplete="off">'+
@@ -26736,6 +26749,7 @@ function openPilotLojaEdit(id){
     '<button type="button" class="btn ghost btn-block mt" '+
     'data-action="pilot-loja-open">Voltar</button></div>';
   openSheet(h,"pilot-loja-edit",st?st.id:null);
+  bindPinCoordClearing();
   pilotLojaPayFieldsSync();
 }
 function pilotLojaPayFieldsSync(){
@@ -38796,6 +38810,11 @@ var PIN_TARGETS={
   "pilot-dest":{title:"Marcar destino",panelLabel:"Seu destino",
     subtitle:"Busque ou arraste o mapa até onde você quer ir",
     addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
+  "pilot-loja-store":{autoGps:true,title:"Marcar a loja no mapa",
+    panelLabel:"Local da loja",
+    subtitle:"Toque no mapa ou arraste até a porta da loja — o pino fica no centro",
+    addressId:"loja-addr",bairroId:null,latId:null,lngId:null,linkId:null,
+    hintId:"loja-pos-txt"},
   "pilot-home":{title:"Marcar minha casa",panelLabel:"Minha casa",
     subtitle:"Arraste o mapa até a sua casa — fica só neste celular",
     addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
@@ -38813,7 +38832,12 @@ function clearPinCoords(key,cfg){
      pino é programático e não dispara este evento) */
   var la=document.getElementById(cfg.latId),ln=document.getElementById(cfg.lngId),
       hint=document.getElementById(cfg.hintId);
-  if(la)la.value="";if(ln)ln.value="";if(hint)hint.textContent="";
+  if(la)la.value="";if(ln)ln.value="";
+  if(key==="pilot-loja-store"){
+    S._lojaDraftPos=null;
+    if(hint){hint.textContent=pilotLojaPosTxt(null);
+      hint.classList.remove("pilot-loja-pin-ok")}
+  }else if(hint)hint.textContent="";
   if(key==="checkout"){saveCustomerData({lat:null,lng:null});invalidateCustFee()}
   if(key==="enc-pickup"||key==="enc-delivery")invalidateEncFee();
   /* loja/encomenda: o rascunho é salvo pelo listener do formulário,
@@ -39103,6 +39127,21 @@ async function confirmPinMap(){
     }
     return;
   }
+  if(key==="pilot-loja-store"){
+    closePinMap(false);
+    S._lojaDraftPos={lat:point.lat,lng:point.lng};
+    var lojaAddr=document.getElementById("loja-addr");
+    if(lojaAddr&&foundAddress)
+      lojaAddr.value=[foundAddress,foundBairro].filter(Boolean).join(" • ");
+    var lojaHint=document.getElementById("loja-pos-txt");
+    if(lojaHint){lojaHint.textContent=pilotLojaPosTxt(S._lojaDraftPos);
+      lojaHint.classList.add("pilot-loja-pin-ok")}
+    if(opener&&document.contains(opener)){
+      try{opener.focus({preventScroll:true})}catch(e){}
+    }
+    toast("📍 Pino da loja marcado. Toque em Salvar loja para guardar.",5200);
+    return;
+  }
   if(key==="admin-store"){
     var storeId=st.storeId,storeName=st.storeName||"loja";
     closePinMap(false);
@@ -39184,6 +39223,8 @@ function openPinMap(target,opener){
     ?pilotPlaces().find(function(x){return x.casa}):null;
   var saved=adminStore?storeFixedPoint(adminStore)
     :casaAtual?{lat:Number(casaAtual.lat),lng:Number(casaAtual.lng)}
+    :target==="pilot-loja-store"&&S._lojaDraftPos
+      ?{lat:Number(S._lojaDraftPos.lat),lng:Number(S._lojaDraftPos.lng)}
     :pointFromHidden(cfg.latId,cfg.lngId);
   var fromLink=saved?null:parseLocationLink(fieldVal(cfg.linkId));
   var center=saved||fromLink||IMPERATRIZ_CENTER;
@@ -39826,8 +39867,9 @@ async function doActionInner(action,el){
         var lp=courierPos()||courierLastKnownPos();
         if(lp){S._lojaDraftPos={lat:Number(lp.lat),lng:Number(lp.lng)};
           var lt=document.getElementById("loja-pos-txt");
-          if(lt)lt.textContent="📍 Local da loja guardado no mapa.";
-          toast("📍 Local da loja guardado. Toque em Salvar loja.")}
+          if(lt){lt.textContent=pilotLojaPosTxt(S._lojaDraftPos);
+            lt.classList.add("pilot-loja-pin-ok")}
+          toast("📍 Pino da loja marcado no seu local de agora. Toque em Salvar loja.",5200)}
         else toast("GPS sem sinal agora — tente de novo na porta da loja.",5200);
         break}
       case "pilot-loja-save": pilotLojaSaveForm();break;
