@@ -1801,6 +1801,13 @@ html[data-theme="dark"] .pg-member.mine{background:#2A1512}
 .pg-pending-card{border:1.5px dashed #E3B505;background:#FFF9E3;border-radius:16px;
   padding:10px;margin-bottom:7px}
 html[data-theme="dark"] .pg-pending-card{background:#2E2708}
+.pg-pick-list{display:grid;gap:7px;margin:8px 0}.pg-pick{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;background:var(--card,#fff);cursor:pointer;font-weight:850}
+.pg-pick input{width:22px;height:22px;accent-color:#E30613;flex:none}.pg-pick .grow{flex:1;min-width:0}.pg-pick small{display:block;opacity:.75;font-weight:700}
+.pg-invite-card{border:1.5px solid #E3B505;background:#FFF9E3;border-radius:16px;padding:12px;margin:10px 0}html[data-theme="dark"] .pg-invite-card{background:#2E2708}
+.pg-invite-qr{width:min(230px,72vw);margin:10px auto;background:#fff;border-radius:14px;padding:8px}.pg-invite-qr svg{display:block;width:100%;height:auto}
+.pg-invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pg-invite-actions .btn{min-height:50px}
+.pg-directory{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin:10px 0;background:var(--card,#fff)}
+.pg-found{display:flex;gap:10px;align-items:center;border:1.5px solid #0E9F4E;background:rgba(14,159,78,.08);border-radius:14px;padding:10px;margin:9px 0}.pg-found .grow{flex:1;min-width:0}
 .pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
   border:3px solid #35D07F;display:flex;align-items:center;justify-content:center;
@@ -4431,7 +4438,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.206"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.207"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26637,14 +26644,14 @@ function qrEncode(text){
   set(8,size-8,true);
   return mod;
 }
-function qrSvgHtml(text){
+function qrSvgHtml(text,label){
   var mod=qrEncode(text);
   if(!mod)return "";
   var n=mod.length,q=4,total=n+q*2,d="";
   for(var y=0;y<n;y++)for(var x=0;x<n;x++)
     if(mod[y][x])d+="M"+(x+q)+" "+(y+q)+"h1v1h-1z";
   return '<svg viewBox="0 0 '+total+" "+total+'" role="img" '+
-    'aria-label="QR Code Pix para o cliente pagar">'+
+    'aria-label="'+esc(label||"QR Code Pix para o cliente pagar")+'">'+
     '<rect width="'+total+'" height="'+total+'" fill="#fff"/>'+
     '<path d="'+d+'" fill="#111"/></svg>';
 }
@@ -28475,6 +28482,8 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   convoy:null,convoyInvites:[],notes:[],blocks:[],unsubExtras:[],
   extraRulesMissing:false,privateFor:"",recording:null,lastNoteSentAt:0,
   nearestUid:"",stopTrack:{},stoppedAlerts:{},stoppedMin:20,
+  createPick:{},inviteContacts:[],inviteOpen:false,inviteScroll:false,inviteExpiresAt:0,
+  directoryResult:null,directoryMsg:"",directoryBusy:false,
   sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
   lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
   summaryRulesMissing:false,riskCircles:{},riskLabels:{},lastRiskSeen:{},lastRiskToggleAt:0,riskRulesMissing:false,riskCloudOk:false,riskTimer:null,quickStripTimer:null,savedGroups:[],showEntry:false,lastPresenceAt:0,presenceBusy:false,lastResumeAt:0};
@@ -28515,7 +28524,91 @@ function pgFormatCode(v){
   return v.replace(/(.{4})/g,"$1 ").trim();
 }
 function pgInviteUrl(code){
-  return appRootUrl()+"piloto/?grupo="+encodeURIComponent(pgNormalizeCode(code));
+  var base=appRootUrl();
+  try{
+    if(/\/piloto\/?$/.test(location.pathname||""))
+      base=location.origin+location.pathname.replace(/\/?$/,"/");
+  }catch(e){}
+  return base+"piloto/?grupo="+encodeURIComponent(pgNormalizeCode(code));
+}
+function pgInviteText(){
+  return "Entra no meu grupo fechado do Vapt-vupt Piloto"+
+    (PG.group?(" ("+PG.group.name+")"):"")+": "+
+    pgInviteUrl(PG.inviteCode)+" Código: "+pgFormatCode(PG.inviteCode);
+}
+async function pgShareInvite(){
+  if(!PG.inviteCode){await pgRenewInvite();if(!PG.inviteCode)return}
+  var text=pgInviteText();
+  try{
+    if(navigator.share){
+      await navigator.share({title:"Grupo Vapt-vupt Piloto",text:text,
+        url:pgInviteUrl(PG.inviteCode)});return;
+    }
+  }catch(e){if(e&&e.name==="AbortError")return}
+  await copyText(text,"🔗 Convite copiado — cole onde quiser chamar.");
+}
+function pgInviteCardHtml(){
+  if(!pgAllowed()||!PG.group||!pgIsOwner())return "";
+  if(!PG.inviteCode)
+    return '<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar para o grupo</h3>'+
+      '<p class="small">Crie um link com QR Code para a pessoa entrar. '+
+      'Ela escolhe se fica online; ninguém entra sem tocar no link.</p>'+
+      '<button type="button" class="btn red big" data-action="pilot-group-renew">'+
+      'Criar link e QR Code</button></div>';
+  var url=pgInviteUrl(PG.inviteCode);
+  var h='<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar para o grupo</h3>'+
+    '<p class="small">Mande o link ou mostre o QR Code. A pessoa cai '+
+    'direto na entrada do grupo e escolhe ficar online.</p>'+
+    '<div class="pg-invite-qr">'+
+    qrSvgHtml(url,"QR Code do convite do grupo Vapt-vupt Piloto")+'</div>'+
+    '<div class="pg-code">'+esc(pgFormatCode(PG.inviteCode))+'</div>'+
+    '<div class="pilot-search-row"><input type="text" id="pg-invite-url" readonly value="'+
+    esc(url)+'" aria-label="Link do convite do grupo">'+
+    '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div>'+
+    '<div class="pg-invite-actions">'+
+    '<button type="button" class="btn green" data-action="pilot-group-share-invite">Compartilhar link</button>'+
+    '<a class="btn dark" style="display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+
+    encodeURIComponent(pgInviteText())+'">Enviar no WhatsApp</a>'+
+    '<button type="button" class="btn ghost" data-action="pilot-group-renew">Redefinir link</button>'+
+    '<button type="button" class="btn ghost" data-action="pilot-group-invite-toggle">Fechar convite</button></div>'+
+    '<p class="small">Redefinir cria outro link e QR Code; o antigo para de valer. '+
+    'Quem já está no grupo continua no grupo.</p>';
+  if(PG.inviteContacts&&PG.inviteContacts.length){
+    h+='<h3>Contatos escolhidos</h3><div class="pg-pick-list">';
+    PG.inviteContacts.forEach(function(c){
+      var phone=c.sharePhone?String(c.phone||"").replace(/\D/g,""):"";
+      h+='<div class="pg-pick"><div class="grow">'+esc(c.name)+
+        '<small>'+(phone?"Convite pronto para o WhatsApp dela":
+          "Use Compartilhar link e escolha a pessoa")+'</small></div>'+
+        (phone?'<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+
+          (phone.length<=11?"55":"")+phone+'?text='+
+          encodeURIComponent(pgInviteText())+'">Enviar</a>'
+          :'<button type="button" class="pg-mini" data-action="pilot-group-share-invite">Compartilhar</button>')+
+        '</div>';
+    });
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function pgCreatePickHtml(){
+  var list=pgContactsAll();
+  var h='<h3>Adicionar participantes</h3>';
+  if(!list.length)
+    return h+'<p class="small">Nenhum Contato Vapt salvo ainda. Crie o grupo '+
+      'e mande o link/QR Code, ou salve a pessoa pelo número na aba Contatos Vapt.</p>'+
+      '<button type="button" class="btn dark big" data-action="pilot-group-tab" data-tab="contatos">'+
+      'Salvar contato pelo número</button>';
+  h+='<p class="small">Escolha quem você quer chamar. Ao criar, o Piloto '+
+    'prepara o convite para essas pessoas; elas entram pelo link/QR e '+
+    'escolhem ficar online.</p><div class="pg-pick-list">';
+  list.forEach(function(c){
+    h+='<label class="pg-pick"><input type="checkbox" data-pg-create-pick="'+
+      esc(c.uid)+'" '+(PG.createPick[c.uid]?"checked":"")+'>'+
+      '<span class="grow">'+esc(c.name)+'<small>'+
+      (pgContactOnline(c)?"online agora no grupo escolhido":"Contato Vapt salvo")+
+      '</small></span></label>';
+  });
+  return h+'</div>';
 }
 /* Varios grupos salvos: lista local + grupo ativo. Migra o
    formato antigo vv_pilot_group sem perder o grupo atual. */
@@ -28824,6 +28917,7 @@ async function pgCreateGroup(){
     openPilotProfile();return;
   }
   var name=(fieldVal("pg-name")||"Grupo da noite").trim().slice(0,40)||"Grupo da noite";
+  var picked=pgContactsAll().filter(function(c){return PG.createPick[c.uid]});
   var kind=PG.groupKind==="temporary"?"temporary":"permanent";
   var tempHours=[1,4,8].indexOf(PG.tempHours)>=0?PG.tempHours:4;
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
@@ -28863,6 +28957,7 @@ async function pgCreateGroup(){
       throw e;
     }
     group.id=groupId;
+    PG.inviteContacts=picked;PG.inviteOpen=true;PG.inviteScroll=true;PG.createPick={};
     await pgAfterJoin(group,code,hours,sharePhone);
     toast(PG.rulesOld
       ?"Grupo criado no formato antigo. Para permanente/temporário firme, falta publicar as regras novas do banco."
@@ -28880,7 +28975,9 @@ async function pgJoinGroup(codeFromLink){
     toast("Monte seu perfil do piloto com seu nome primeiro.",5500);
     openPilotProfile();return;
   }
-  var code=pgNormalizeCode(codeFromLink||fieldVal("pg-code")||"");
+  var rawCode=String(codeFromLink||fieldVal("pg-code")||"");
+  var codeMatch=rawCode.match(/[?&]grupo=([^&#\s]+)/);
+  var code=pgNormalizeCode(codeMatch?decodeURIComponent(codeMatch[1]):rawCode);
   if(code.length<12){
     toast("Confira o código do convite. Ele tem letras e números.",6000);
     return;
@@ -29092,6 +29189,13 @@ function pgRefreshUi(){
   var box=document.getElementById("pg-sheet-box");
   if(box&&NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group"){
     box.innerHTML=pgSheetHtml();pgBindVoiceButtons();
+    if(PG.inviteScroll){
+      PG.inviteScroll=false;
+      setTimeout(function(){
+        var card=document.getElementById("pg-invite-card");
+        if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+      },80);
+    }
   }
   var pill=document.getElementById("pg-pill");
   if(pill){
@@ -29703,6 +29807,133 @@ function pgContactOnline(c){
   var m=pgContactMember(c);
   return !!(m&&m.sharing&&m.shareUntil>now());
 }
+function pgDirectoryPhone(v){return normalizeWhats(v||"")}
+async function pgDirectoryId(phone){
+  return (await sha256("vapt-piloto-diretorio-v1|"+phone)).toUpperCase();
+}
+function pgFindable(){return !!lsGet("vv_pilot_findable",0)}
+async function pgPilotUserCloudSync(){
+  var prof=pgProfile();
+  if(!prof.name||!pgDirectoryPhone(prof.phone))return false;
+  if(!pgIsCloud())return true;
+  var uid=pgUid(),u=pilotUserLocal();
+  var at=(u&&u.at)||lsGet("vv_pilot_user_at",0)||now();
+  lsSet("vv_pilot_user_at",at);
+  if(!u)lsSet("vv_pilot_user",{name:prof.name,phone:pgDirectoryPhone(prof.phone),at:at});
+  await DB.fs.collection("pilotUsers").doc(uid).set({
+    authUid:uid,name:prof.name,phone:pgDirectoryPhone(prof.phone),
+    createdAt:at,lastUsedAt:now(),updatedAt:now()},{merge:true});
+  return true;
+}
+async function pgDirectorySync(on){
+  if(!pgAllowed())return false;
+  var prof=pgProfile(),phone=pgDirectoryPhone(prof.phone);
+  if(on&&(!prof.name||!phone)){
+    toast("Monte seu perfil do piloto com nome e WhatsApp primeiro.",6000);
+    openPilotProfile();return false;
+  }
+  try{
+    if(on)await pgPilotUserCloudSync();
+    var id=await pgDirectoryId(phone);
+    if(on){
+      await pgDocSet("pilotDirectory",id,{uid:pgUid(),name:prof.name,
+        photoData:prof.photoData||"",active:true,updatedAt:now()});
+      lsSet("vv_pilot_findable",1);
+      toast("✅ Agora quem digitar seu número completo pode te encontrar e salvar como contato. Seu número não aparece na busca.",8000);
+    }else{
+      if(phone)await pgDocDelete("pilotDirectory",id);
+      lsSet("vv_pilot_findable",0);
+      toast("Busca pelo seu número desligada.");
+    }
+    PG.directoryMsg="";pgRefreshUi();return true;
+  }catch(e){
+    PG.directoryMsg="A busca pelo número ainda precisa ser liberada no banco. "+
+      "O convite por link/QR continua funcionando.";
+    toast(PG.directoryMsg,8000);pgRefreshUi();return false;
+  }
+}
+async function pgDirectorySearch(){
+  if(!pgAllowed()||PG.directoryBusy)return;
+  var phone=pgDirectoryPhone(fieldVal("pg-directory-phone"));
+  PG.directoryResult=null;
+  if(!phone){
+    PG.directoryMsg="Digite o número completo com DDD.";
+    pgRefreshUi();return;
+  }
+  var prof=pgProfile();
+  if(!prof.name||!pgDirectoryPhone(prof.phone)){
+    toast("Monte seu perfil do piloto com nome e WhatsApp primeiro.",6000);
+    openPilotProfile();return;
+  }
+  var tries=lsGet("vv_pilot_directory_tries",[]);
+  tries=(Array.isArray(tries)?tries:[]).filter(function(t){return t>now()-3600000});
+  if(tries.length>=10){
+    PG.directoryMsg="Muitas buscas seguidas. Espere um pouco e tente de novo.";
+    pgRefreshUi();return;
+  }
+  tries.push(now());lsSet("vv_pilot_directory_tries",tries);
+  PG.directoryBusy=true;PG.directoryMsg="Procurando…";pgRefreshUi();
+  try{
+    await pgPilotUserCloudSync();
+    var doc=await pgDocGet("pilotDirectory",await pgDirectoryId(phone));
+    if(doc&&doc.active===true&&doc.uid&&doc.uid!==pgUid()){
+      PG.directoryResult={uid:doc.uid,name:String(doc.name||"Pessoa do Vapt").slice(0,40),
+        photoData:(doc.photoData&&doc.photoData.length<=60000)?doc.photoData:""};
+      PG.directoryMsg="Confira se é a pessoa certa antes de salvar.";
+    }else if(doc&&doc.uid===pgUid()){
+      PG.directoryMsg="Esse é o seu número.";
+    }else{
+      PG.directoryMsg="Não achei ninguém com esse número. A pessoa precisa "+
+        "autorizar “ser encontrada pelo meu número” no Piloto dela, ou te mandar o convite de contato.";
+    }
+  }catch(e){
+    PG.directoryMsg="A busca pelo número ainda precisa ser liberada no banco. "+
+      "Peça o convite de contato ou o link do grupo.";
+  }finally{PG.directoryBusy=false;pgRefreshUi()}
+}
+function pgDirectorySave(){
+  var r=PG.directoryResult;if(!r)return;
+  var name=(fieldVal("pg-directory-name")||r.name||"Pessoa do Vapt").trim().slice(0,40);
+  if(!name){toast("Escreva o nome do contato.",5000);return}
+  var list=pgContactsAll(),cur=list.find(function(c){return c.uid===r.uid})||{};
+  var item={uid:r.uid,name:name,photoData:r.photoData||cur.photoData||"",
+    sharePhone:false,phone:"",groups:cur.groups||[],
+    savedAt:cur.savedAt||now(),updatedAt:now(),source:"numero"};
+  list=list.filter(function(c){return c.uid!==r.uid});
+  list.unshift(item);pgContactsSave(list);
+  PG.directoryResult=null;PG.directoryMsg="";
+  toast("👥 "+name+" salvo nos Contatos Vapt. Isso não liga localização nenhuma.",8000);
+  pgRefreshUi();
+}
+function pgDirectoryHtml(){
+  var prof=pgProfile(),on=pgFindable();
+  var h='<div class="pg-directory"><h3>Salvar contato pelo número</h3>'+
+    '<p class="small">Digite o número completo. Só aparece quem autorizou '+
+    'ser encontrado assim. Não existe lista de pessoas e o número não '+
+    'aparece no resultado.</p>'+
+    '<div class="pilot-search-row"><input type="tel" id="pg-directory-phone" '+
+    'inputmode="tel" autocomplete="tel" placeholder="DDD + número" '+
+    'aria-label="Número completo com DDD">'+
+    '<button type="button" class="btn red" data-action="pilot-directory-search" '+
+    (PG.directoryBusy?"disabled":"")+'>'+(PG.directoryBusy?"Procurando…":"Buscar")+'</button></div>';
+  if(PG.directoryMsg)h+='<p class="small" role="status">'+esc(PG.directoryMsg)+'</p>';
+  if(PG.directoryResult){
+    var r=PG.directoryResult;
+    h+='<div class="pg-found"><div class="pg-ava">'+
+      (r.photoData?'<img src="'+esc(r.photoData)+'" alt="">':"🛵")+'</div>'+
+      '<div class="grow"><strong>'+esc(r.name)+'</strong>'+
+      '<div class="small">Encontrado pelo número que você digitou.</div></div></div>'+
+      '<label class="fl" for="pg-directory-name">Salvar como</label>'+
+      '<input type="text" id="pg-directory-name" maxlength="40" value="'+esc(r.name)+'">'+
+      '<button type="button" class="btn green big mt" data-action="pilot-directory-save">Salvar contato</button>';
+  }
+  h+='<label class="pg-check"><input type="checkbox" id="pg-findable" '+
+    (on?"checked":"")+' data-pg-findable> <span>Permitir que me encontrem '+
+    'pelo meu número'+(prof.phone?(" "+esc(fmtPhone(prof.phone))):"")+
+    '. Só quem digitar o número completo vê meu nome/foto para salvar contato. '+
+    'Não mostra minha localização.</span></label></div>';
+  return h;
+}
 function pgContactsHtml(){
   if(!pgAllowed())return "";
   pgSyncActivity();
@@ -29716,6 +29947,7 @@ function pgContactsHtml(){
     '<p class="small">Pessoas salvas neste aparelho, como contatos do WhatsApp. '+
     '<strong>Contato salvo não vê sua localização automaticamente</strong> — '+
     'só no grupo escolhido, se estiver online, ou pelo link que você mandar.</p>';
+  h+=pgDirectoryHtml();
   if(!list.length)
     h+='<p class="small">Nenhum contato salvo ainda. Salve um integrante do grupo '+
       'ou cole o convite de contato de uma pessoa.</p>';
@@ -29792,6 +30024,7 @@ async function pgContactAddToGroup(uid){
     return;
   }
   if(!PG.inviteCode){await pgRenewInvite()}
+  PG.inviteContacts=[c];PG.inviteOpen=true;PG.inviteScroll=true;PG.sheetTab="grupos";
   var url=pgInviteUrl(PG.inviteCode);
   var text="Entra no meu grupo fechado do Vapt-vupt Piloto ("+PG.group.name+"): "+
     url+" Código: "+pgFormatCode(PG.inviteCode);
@@ -29801,9 +30034,8 @@ async function pgContactAddToGroup(uid){
       "?text="+encodeURIComponent(text),"_blank");
     toast("Convite do grupo pronto no WhatsApp para "+c.name+".");
   }else{
-    try{await navigator.clipboard.writeText(text);
-      toast("🔗 Convite do grupo copiado — mande para "+c.name+". Ela não autorizou mostrar o número aqui.",8000);
-    }catch(e){toast(text,10000)}
+    pgRefreshUi();
+    toast("🔗 Convite pronto no cartão acima. Toque Compartilhar link e escolha "+c.name+".",8000);
   }
 }
 function pgTargetHtml(){
@@ -29850,7 +30082,7 @@ function pgMyGroupsHtml(){
     if(PG.groupOptionsId===g.groupId){
       var _owner=g.ownerUid===pgUid();
       h+='<div class="pg-contact-actions" style="margin:-2px 0 8px">'+
-        (active&&_owner?'<button type="button" class="pg-mini" data-action="pilot-group-renew">＋ Convidar integrante</button>':"")+
+        (active&&_owner?'<button type="button" class="pg-mini" data-action="pilot-group-invite-toggle">＋ Convidar integrante</button>':"")+
         (active&&!pgSharing()?'<button type="button" class="pg-mini" data-action="pilot-group-resume">🟢 Ficar online neste grupo</button>':"")+
         (active&&pgSharing()?'<button type="button" class="pg-mini" data-action="pilot-group-stop">⚪ Ficar offline</button>':"")+
         (!active?'<button type="button" class="pg-mini" data-action="pilot-group-switch" data-id="'+esc(g.groupId)+'">Trocar para este grupo</button>':"")+
@@ -29958,6 +30190,7 @@ function pgSheetHtml(){
     ' • <span class="on">'+onlineCount+' online</span>'+
     (owner?" • você é o ADM":"")+
     '<br>Só membros veem as motinhas. Destino, cliente, endereço, valores e ganhos não aparecem.</div>';
+  if(owner&&PG.inviteOpen)h+=pgInviteCardHtml();
   if(PG.rulesOld)
     h+='<div class="warnbox mb">Este grupo foi criado no formato antigo do banco. '+
       'Permanente/temporário firme entra ao publicar as regras novas.</div>';
@@ -29994,32 +30227,10 @@ function pgSheetHtml(){
   h+='<h3>Integrantes</h3>'+
     (PG.members.length?PG.members.map(pgMemberHtml).join("")
       :'<p class="small">Carregando integrantes…</p>');
-  if(owner&&PG.inviteCode){
-    var url=pgInviteUrl(PG.inviteCode);
-    h+='<div class="pg-pending-card"><div class="pg-member" style="border:0;background:none;margin:0;padding:0">'+
-      '<div class="pg-ava-wrap"><div class="pg-ava">👤</div>'+
-      '<span class="pg-stat-dot wait"></span></div>'+
-      '<div class="pg-member-main"><div class="pg-name">Convidado</div>'+
-      '<div class="pg-sub">Convite ativo • aguardando entrar</div></div>'+
-      '<div class="pg-member-actions">'+
-      '<a class="pg-mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+
-      encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+url+
-        " Código: "+pgFormatCode(PG.inviteCode))+'">Reenviar</a>'+
-      '<button type="button" class="pg-mini" data-action="pilot-group-renew">Renovar</button>'+
-      '</div></div>'+
-      '<div class="pg-code">'+esc(pgFormatCode(PG.inviteCode))+'</div>'+
-      '<div class="pilot-search-row"><input type="text" id="pg-invite-url" readonly value="'+
-      esc(url)+'" aria-label="Link do convite">'+
-      '<button type="button" class="btn red" data-action="pilot-group-copy">Copiar</button></div></div>';
-  }
   h+=pgSummaryHtml();
   h+=pgShieldHtml();
   h+='<div class="pg-foot">'+(owner
-    ?(PG.inviteCode
-      ?'<a class="pg-invite-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="https://wa.me/?text='+
-        encodeURIComponent("Entra no meu grupo fechado do Vapt-vupt Piloto para rodarmos juntos: "+pgInviteUrl(PG.inviteCode)+
-          " Código: "+pgFormatCode(PG.inviteCode))+'">＋ Convidar integrante</a>'
-      :'<button type="button" class="pg-invite-btn" data-action="pilot-group-renew">＋ Convidar integrante</button>')
+    ?'<button type="button" class="pg-invite-btn" data-action="pilot-group-invite-toggle">＋ Convidar integrante</button>' 
     :'<button type="button" class="pg-invite-btn" data-action="pilot-group-leave">Sair do grupo</button>')+
     (myHelp
       ?'<button type="button" class="pg-help-btn" style="background:#0E9F4E" data-action="pilot-group-help-cancel">✅ Estou bem</button>'
@@ -30057,14 +30268,16 @@ function pgEntryHtml(){
   return '<p class="pilot-sub" style="font-size:14px">Grupo fechado para colegas de moto. '+
     'Cada um segue sua própria rota. Só os membros veem as motinhas; '+
     'destino, cliente, endereço, valores e ganhos não aparecem.</p>'+
+    (pending?'<div class="warnbox mb"><strong>Convite recebido.</strong><br>Confira seu nome/perfil e toque Entrar no grupo abaixo.</div>':"")+
     '<h3>Criar grupo</h3>'+
     '<input type="text" id="pg-name" maxlength="40" value="Grupo da noite" '+
     'aria-label="Nome do grupo" autocomplete="off">'+pgKindHtml()+
+    pgCreatePickHtml()+
     '<h3>Ficar online por quanto tempo?</h3>'+pgHoursHtml()+pgPhoneCheckHtml()+
     '<button type="button" class="btn red big mt" data-action="pilot-group-create">Criar grupo fechado</button>'+
     '<h3>Entrar com convite</h3>'+
     '<input type="text" id="pg-code" maxlength="24" value="'+esc(pgFormatCode(pending))+'" '+
-    'placeholder="Código do convite" aria-label="Código do convite" autocomplete="off" '+
+    'placeholder="Cole o link ou código do convite" aria-label="Código do convite" autocomplete="off" '+
     'autocapitalize="characters">'+
     '<button type="button" class="btn green big mt" data-action="pilot-group-join">Entrar no grupo</button>'+
     '<p class="small">Online, você continua aparecendo no grupo mesmo em outro app. Se o Chrome/Android suspender a página, fica a última posição como “Online • sem atualizar” até retomar.</p>'+
@@ -30226,7 +30439,7 @@ async function pgRemove(uid){
 }
 async function pgRenewInvite(){
   if(!pgIsOwner()||!PG.group)return;
-  if(!(await confirmBox("Criar convite novo? O convite antigo para de valer.")))return;
+  if(PG.inviteCode&&!(await confirmBox("Redefinir o link? O link e o QR Code antigos param de valer. Quem já está no grupo continua.")))return;
   try{
     var old=await pgInvitesFetch(PG.group.id);
     var code=pgNewInviteCode(),t=now();
@@ -30236,8 +30449,9 @@ async function pgRenewInvite(){
     for(var i=0;i<old.length;i++){
       try{await pgDocDelete("pilotGroupInvites",old[i].id)}catch(e){}
     }
-    PG.inviteCode=code;pgSaveLocal({inviteCode:code});
-    pgRefreshUi();toast("Convite novo criado. O antigo não vale mais.");
+    PG.inviteCode=code;PG.inviteOpen=true;PG.inviteScroll=true;PG.inviteExpiresAt=t+7*24*3600000;
+    pgSaveLocal({inviteCode:code});
+    pgRefreshUi();toast("Link e QR Code novos criados. O antigo não vale mais.");
   }catch(e){toast(pgErrorText(e),7000)}
 }
 async function pgHelp(on){
@@ -31811,6 +32025,7 @@ function pgCaptureInvite(){
 async function pgBoot(){
   if(!pgAllowed()||PG.booted)return;
   PG.booted=true;pgCaptureInvite();pgCaptureContact();pgStartTimer();
+  if(pgFindable())pgDirectorySync(true).catch(function(){});
   if(PG.contactJustSaved){var _cn=PG.contactJustSaved;PG.contactJustSaved="";setTimeout(function(){openPilotGroup();toast("👥 "+_cn+" salvo nos Contatos Vapt. Isso não liga localização nenhuma.",8000)},700)}
   var saved=pgSaved();
   if(saved){
@@ -31848,6 +32063,16 @@ async function pgBoot(){
     setTimeout(function(){openPilotGroup()},650);
   }
 }
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(!t||!pgAllowed())return;
+  if(t.hasAttribute&&t.hasAttribute("data-pg-create-pick")){
+    PG.createPick[t.getAttribute("data-pg-create-pick")]=!!t.checked;return;
+  }
+  if(t.hasAttribute&&t.hasAttribute("data-pg-findable")){
+    pgDirectorySync(!!t.checked);
+  }
+});
 document.addEventListener("visibilitychange",function(){
   if(!pgAllowed()||!PG.group)return;
   if(document.hidden){
@@ -42069,6 +42294,11 @@ async function doActionInner(action,el){
       case "pilot-group-end": await pgEndGroup();break;
       case "pilot-group-create": await pgCreateGroup();break;
       case "pilot-group-join": await pgJoinGroup();break;
+      case "pilot-directory-search": await pgDirectorySearch();break;
+      case "pilot-directory-save": pgDirectorySave();break;
+      case "pilot-group-share-invite": await pgShareInvite();break;
+      case "pilot-group-invite-toggle":
+        PG.inviteOpen=!PG.inviteOpen;PG.inviteScroll=PG.inviteOpen;PG.sheetTab="grupos";pgRefreshUi();break;
       case "pilot-group-copy": {
         var gurl=fieldVal("pg-invite-url");
         try{await navigator.clipboard.writeText(gurl);
