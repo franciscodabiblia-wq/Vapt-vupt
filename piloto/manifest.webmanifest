@@ -2,6 +2,10 @@
   "background_color": "#FFF9F0",
   "description": "Vapt-vupt Piloto: rota, preço por km e ganhos do motoboy. Sua rota. Seu preço. Seu ganho.",
   "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "icons": [
     {
       "purpose": "any",
