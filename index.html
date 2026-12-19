@@ -1474,6 +1474,34 @@ main.courier-map-main.map-clean .map-clean-toggle{
 .pg-row .pg-val{text-align:right;flex:none}
 .pg-row .pg-val strong{font-size:15.5px}
 .pg-row .pg-val .pg-sub{display:block}
+.pilot-loja-card{display:flex;gap:8px;align-items:center;background:var(--soft);
+  border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.pilot-loja-card .grow{flex:1;min-width:0}
+.pilot-loja-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.pilot-loja-active{width:100%;display:flex;align-items:center;gap:8px;text-align:left;
+  background:#0E5C36;color:#fff;border:0;border-radius:14px;padding:12px 13px;
+  margin-bottom:10px;font-size:15px}
+.pilot-loja-active .grow{flex:1;min-width:0}
+.pilot-loja-active .s-sub{display:block;opacity:.9;font-size:12.5px;font-weight:650}
+.pilot-loja-opt{width:100%;display:block;text-align:left;background:var(--bg);
+  border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:7px;
+  color:var(--ink);font-size:15px}
+.pilot-loja-opt .s-sub{display:block;color:var(--muted);font-size:12.5px;font-weight:650}
+.pilot-loja-opt.sel{border-color:#0E5C36;background:var(--soft);
+  box-shadow:inset 0 0 0 1.5px #0E5C36}
+.pilot-loja-row{display:flex;gap:7px;align-items:stretch;margin-top:10px}
+.pilot-loja-row input{flex:1;min-width:0}
+.pilot-loja-row .btn{flex:1}
+.pilot-loja-falta{background:var(--soft);border:1.5px solid var(--line);
+  border-radius:14px;padding:11px 13px;font-size:16px;margin-bottom:4px}
+.pilot-loja-hist{background:none;border:0;text-align:left;color:var(--ink);padding:0}
+.pilot-loja-hist .pg-name,.pilot-loja-hist .pg-sub{display:block}
+.sheet.pilot-sheet .fl{display:block;font-weight:800;font-size:13.5px;margin:9px 0 4px}
+.pilot-loja-card{padding:10px 12px}
+.pilot-loja-btns .btn{padding:9px 14px;font-size:14.5px}
+.pilot-loja-opt{padding:9px 12px;margin-bottom:6px}
+.pilot-loja-row .btn.big{min-height:48px;font-size:15.5px}
+.pilot-loja-falta{padding:9px 12px}
 .pg-del{flex:none;width:38px;height:38px;border-radius:11px;
   border:1.5px solid var(--line);background:var(--bg);color:var(--muted);
   font-size:15px;font-weight:900;display:flex;align-items:center;
@@ -4175,7 +4203,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.179"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.180"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26408,6 +26436,519 @@ function batteryWatch(){
     }).catch(function(){});
   }catch(e){}
 }
+/* ===== Rodar em Loja (1.8.180, SO Piloto separado) =====
+   O motoboy salva as lojas onde costuma rodar e como cada uma
+   paga. Tudo neste aparelho (chave do aparelho, como os ganhos),
+   sem nuvem e sem regra nova. Valores sao controle dele: o app
+   nao promete vinculo nem pagamento, so soma o combinado. */
+function pilotLojaKey(){return "vv_pilot_lojas_device"}
+function pilotLojaLoad(){
+  var d=lsGet(pilotLojaKey(),null);
+  if(!d||typeof d!=="object")d={};
+  if(!Array.isArray(d.stores))d.stores=[];
+  if(!Array.isArray(d.sessions))d.sessions=[];
+  if(typeof d.activeId!=="string")d.activeId="";
+  return d;
+}
+function pilotLojaSave(d){
+  d.sessions=d.sessions.slice(0,400);
+  lsSet(pilotLojaKey(),d);
+}
+function pilotLojaStore(d,id){
+  return d.stores.find(function(x){return x.id===id})||null;
+}
+function pilotLojaSession(d,id){
+  return d.sessions.find(function(x){return x.id===id})||null;
+}
+function pilotLojaRuleOf(st){
+  return {payType:st.payType||"fixa",
+    perKmCents:st.perKmCents||0,minCents:st.minCents||0,
+    fixedCents:st.fixedCents||0,fixedKm:st.fixedKm||0,
+    extraPerKmCents:st.extraPerKmCents||0,
+    dailyCents:st.dailyCents||0,
+    perDeliveryCents:st.perDeliveryCents||0};
+}
+function pilotLojaRuleTxt(r){
+  if(r.payType==="km")
+    return "Por km • "+fmtBRL(r.perKmCents)+"/km"+
+      (r.minCents?" • mínima "+fmtBRL(r.minCents)+" por entrega":"");
+  if(r.payType==="diaria")
+    return "Só diária • "+fmtBRL(r.dailyCents);
+  if(r.payType==="diaria_entrega")
+    return "Diária + entrega • "+fmtBRL(r.dailyCents)+" + "+
+      fmtBRL(r.perDeliveryCents)+" por entrega";
+  return "Taxa fixa • "+fmtBRL(r.fixedCents)+" por entrega"+
+    (r.fixedKm&&r.extraPerKmCents
+      ?" até "+pilotKmTxt(r.fixedKm)+", depois "+
+        fmtBRL(r.extraPerKmCents)+"/km extra":"");
+}
+function pilotLojaSessKm(s){
+  var km=(s.deliveries||[]).reduce(function(a,x){
+    return a+(Number(x.km)||0)},0)+(Number(s.kmAdjust)||0);
+  return Math.max(0,Math.round(km*10)/10);
+}
+/* conta exata da sessao conforme a regra guardada na abertura */
+function pilotLojaSessTotal(s){
+  var r=s.rule||{},ds=s.deliveries||[],total=0;
+  if(r.payType==="km"){
+    ds.forEach(function(x){
+      total+=Math.max(r.minCents||0,
+        Math.round((Number(x.km)||0)*(r.perKmCents||0)))});
+    if(s.kmAdjust)total+=Math.round(s.kmAdjust*(r.perKmCents||0));
+  }else if(r.payType==="diaria"){
+    total=r.dailyCents||0;
+  }else if(r.payType==="diaria_entrega"){
+    total=(r.dailyCents||0)+ds.length*(r.perDeliveryCents||0);
+  }else{
+    ds.forEach(function(x){
+      var extra=0;
+      if(r.fixedKm&&r.extraPerKmCents)
+        extra=Math.max(0,(Number(x.km)||0)-r.fixedKm);
+      total+=(r.fixedCents||0)+Math.round(extra*(r.extraPerKmCents||0))});
+  }
+  return Math.max(0,total);
+}
+function pilotLojaSessFalta(s){
+  return Math.max(0,pilotLojaSessTotal(s)-(s.receivedCents||0));
+}
+function pilotLojaDebt(d,storeId){
+  return d.sessions.filter(function(s){
+      return !storeId||s.storeId===storeId})
+    .reduce(function(a,s){return a+pilotLojaSessFalta(s)},0);
+}
+function pilotLojaPeriod(d,desde){
+  var r={cents:0,falta:0,n:0,km:0,sessoes:0};
+  d.sessions.forEach(function(s){
+    if((s.startedAt||0)>=desde){
+      r.cents+=pilotLojaSessTotal(s);
+      r.falta+=pilotLojaSessFalta(s);
+      r.n+=(s.deliveries||[]).length;
+      r.km+=pilotLojaSessKm(s);r.sessoes++;
+    }});
+  r.km=Math.round(r.km*10)/10;
+  return r;
+}
+function pilotLojaHead(titulo,sub){
+  return '<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" "+titulo+"</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    (sub?'<p class="pilot-sub">'+sub+"</p>":"")+"</div>";
+}
+function openPilotLoja(){
+  if(!PILOT_ONLY){toast("Rodar em Loja é só no Vapt-vupt Piloto separado.",5000);return}
+  S._lojaRouteSessionId=null;
+  var d=pilotLojaLoad();
+  var active=d.activeId?pilotLojaSession(d,d.activeId):null;
+  if(active&&active.endedAt)active=null;
+  var hoje0=new Date();hoje0.setHours(0,0,0,0);
+  var dow=(hoje0.getDay()+6)%7;
+  var hoje=pilotLojaPeriod(d,hoje0.getTime());
+  var semana=pilotLojaPeriod(d,hoje0.getTime()-dow*86400000);
+  var h=pilotLojaHead("Rodar em Loja",
+    "Suas lojas e como cada uma paga. Só neste celular.")+
+    '<div class="pilot-sheet-body">';
+  if(active){
+    h+='<button type="button" class="pilot-loja-active" '+
+      'data-action="pilot-loja-session" data-id="'+esc(active.id)+'">'+
+      '<span class="grow">🛵 Rodando agora: <strong>'+
+      esc(active.storeName)+"</strong>"+
+      '<span class="s-sub">'+(active.deliveries||[]).length+
+      " entregas • "+pilotKmTxt(pilotLojaSessKm(active))+" • falta "+
+      fmtBRL(pilotLojaSessFalta(active))+"</span></span>"+
+      '<span class="chev">›</span></button>';
+  }
+  h+='<div class="pg-cards">'+
+    '<div class="pg-card hoje"><div class="pg-t">HOJE</div>'+
+    '<div class="pg-v">'+fmtBRL(hoje.cents)+'</div>'+
+    '<div class="pg-s">'+hoje.n+" entregas<br>"+pilotKmTxt(hoje.km)+
+    "</div></div>"+
+    '<div class="pg-card"><div class="pg-t">SEMANA</div>'+
+    '<div class="pg-v">'+fmtBRL(semana.cents)+'</div>'+
+    '<div class="pg-s">'+semana.n+" entregas<br>"+pilotKmTxt(semana.km)+
+    "</div></div>"+
+    '<div class="pg-card"><div class="pg-t">FALTA RECEBER</div>'+
+    '<div class="pg-v">'+fmtBRL(pilotLojaDebt(d))+'</div>'+
+    '<div class="pg-s">todas as lojas</div></div></div>';
+  h+="<h3>Minhas lojas</h3>";
+  if(!d.stores.length)
+    h+='<p class="small">Nenhuma loja salva ainda. Adicione a primeira '+
+      "e diga como ela paga: por km, taxa fixa ou diária.</p>";
+  h+=d.stores.map(function(st){
+    var debt=pilotLojaDebt(d,st.id);
+    var hj=d.sessions.filter(function(s){
+      return s.storeId===st.id&&(s.startedAt||0)>=hoje0.getTime()});
+    var hjN=hj.reduce(function(a,s){return a+(s.deliveries||[]).length},0);
+    var hjKm=hj.reduce(function(a,s){return a+pilotLojaSessKm(s)},0);
+    return '<div class="pilot-loja-card"><div class="grow">'+
+      '<div class="pg-name">🏪 '+esc(st.name)+"</div>"+
+      '<div class="pg-sub">'+esc(pilotLojaRuleTxt(pilotLojaRuleOf(st)))+
+      (st.payDay?" • paga "+esc(st.payDay):"")+
+      (hjN||hjKm?"<br>Hoje: "+hjN+" entregas • "+pilotKmTxt(hjKm):"")+
+      (debt?"<br><strong>Falta receber "+fmtBRL(debt)+"</strong>":"")+
+      "</div></div>"+
+      '<div class="pilot-loja-btns">'+
+      '<button type="button" class="btn green" data-action="pilot-loja-start" '+
+      'data-id="'+esc(st.id)+'">'+
+      (active&&active.storeId===st.id?"Continuar":"Começar")+"</button>"+
+      '<button type="button" class="btn ghost" data-action="pilot-loja-edit" '+
+      'data-id="'+esc(st.id)+'">Editar</button></div></div>';
+  }).join("");
+  h+='<button type="button" class="btn red big btn-block mt" '+
+    'data-action="pilot-loja-edit" data-id="">+ Adicionar loja</button>';
+  if(d.sessions.length){
+    h+="<h3>Histórico</h3>"+d.sessions.slice(0,15).map(function(s){
+      return '<div class="pg-row"><button type="button" class="grow pilot-loja-hist" '+
+        'data-action="pilot-loja-session" data-id="'+esc(s.id)+'">'+
+        '<span class="pg-name">🏪 '+esc(s.storeName)+"</span>"+
+        '<span class="pg-sub">'+pilotGainWhen(s.startedAt)+" • "+
+        (s.deliveries||[]).length+" entregas • "+
+        pilotKmTxt(pilotLojaSessKm(s))+
+        (s.endedAt?"":" • rodando")+"</span></button>"+
+        '<div class="pg-val"><strong>'+fmtBRL(pilotLojaSessTotal(s))+
+        "</strong>"+(pilotLojaSessFalta(s)
+          ?'<span class="pg-sub">falta '+fmtBRL(pilotLojaSessFalta(s))+"</span>"
+          :'<span class="pg-sub">recebido ✓</span>')+"</div>"+
+        '<button type="button" class="pg-del" data-action="pilot-loja-sess-del" '+
+        'data-id="'+esc(s.id)+'" aria-label="Apagar este turno do histórico">✕</button></div>';
+    }).join("");
+  }
+  h+='<p class="small">Os valores são o seu controle do combinado com a '+
+    "loja. O app não promete pagamento nem vínculo — só soma para você.</p></div>";
+  openSheet(h,"pilot-loja",null);
+}
+function pilotLojaMoneyVal(cents){
+  return cents?String((cents/100).toFixed(2)).replace(".",","):"";
+}
+function openPilotLojaEdit(id){
+  if(!PILOT_ONLY)return;
+  var d=pilotLojaLoad();
+  var st=id?pilotLojaStore(d,id):null;
+  S._lojaEditId=st?st.id:"";
+  S._lojaPayType=st?st.payType:"fixa";
+  S._lojaDraftPos=st&&st.lat!=null?{lat:st.lat,lng:st.lng}:null;
+  var r=st?pilotLojaRuleOf(st):{};
+  function opt(t,label,sub){
+    return '<button type="button" class="pilot-loja-opt'+
+      (S._lojaPayType===t?" sel":"")+'" data-action="pilot-loja-paytype" '+
+      'data-val="'+t+'" aria-pressed="'+(S._lojaPayType===t)+'">'+
+      "<strong>"+label+"</strong>"+
+      '<span class="s-sub">'+sub+"</span></button>";
+  }
+  function field(fid,label,val,ph){
+    return '<label class="fl" for="'+fid+'">'+label+"</label>"+
+      '<input type="text" id="'+fid+'" inputmode="decimal" value="'+
+      esc(val)+'" placeholder="'+ph+'" autocomplete="off">';
+  }
+  var h=pilotLojaHead(st?"Configurar a loja":"Adicionar loja",
+    "Como essa loja paga você?")+'<div class="pilot-sheet-body">'+
+    '<label class="fl" for="loja-name">Nome da loja *</label>'+
+    '<input type="text" id="loja-name" maxlength="60" value="'+
+    esc(st?st.name:"")+'" placeholder="Ex.: Loja do Zé" autocomplete="off">'+
+    '<label class="fl" for="loja-addr">Endereço (se quiser)</label>'+
+    '<input type="text" id="loja-addr" maxlength="120" value="'+
+    esc(st?st.addr||"":"")+'" placeholder="Rua, número, bairro" autocomplete="off">'+
+    '<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="pilot-loja-here">📍 Guardar meu local de agora como a loja</button>'+
+    '<p class="small" id="loja-pos-txt">'+
+    (S._lojaDraftPos?"📍 Local da loja guardado no mapa."
+      :"Sem local no mapa ainda — o endereço escrito já ajuda.")+"</p>"+
+    '<label class="fl" for="loja-whats">WhatsApp da loja (se quiser)</label>'+
+    '<input type="tel" id="loja-whats" maxlength="20" value="'+
+    esc(st?st.whats||"":"")+'" placeholder="(99) 99999-9999" autocomplete="off">'+
+    "<h3>Como a loja paga?</h3>"+
+    opt("km","Por km","Valor por km rodado, com mínima por entrega se quiser")+
+    opt("fixa","Taxa fixa","Valor certo por entrega, com extra depois de X km se quiser")+
+    opt("diaria","Só diária","Valor certo pelo turno, independente das entregas")+
+    opt("diaria_entrega","Diária + entrega","Diária mais um valor por entrega")+
+    '<div id="loja-pay-fields">'+
+    field("loja-perkm","R$ por km",pilotLojaMoneyVal(r.perKmCents),"Ex.: 2,50")+
+    field("loja-min","Mínima por entrega (R$, se tiver)",
+      pilotLojaMoneyVal(r.minCents),"Ex.: 7,00")+
+    field("loja-fixed","Taxa fixa por entrega (R$)",
+      pilotLojaMoneyVal(r.fixedCents),"Ex.: 8,00")+
+    field("loja-fixedkm","Fixa vale até quantos km? (se tiver extra)",
+      r.fixedKm?String(r.fixedKm).replace(".",","):"","Ex.: 5")+
+    field("loja-extra","R$ por km extra depois disso",
+      pilotLojaMoneyVal(r.extraPerKmCents),"Ex.: 1,50")+
+    field("loja-daily","Diária (R$)",pilotLojaMoneyVal(r.dailyCents),
+      "Ex.: 120,00")+
+    field("loja-perdel","Valor por entrega (R$)",
+      pilotLojaMoneyVal(r.perDeliveryCents),"Ex.: 3,00")+
+    "</div>"+
+    '<label class="fl" for="loja-schedule">Dia e horário que costuma rodar (se quiser)</label>'+
+    '<input type="text" id="loja-schedule" maxlength="60" value="'+
+    esc(st?st.schedule||"":"")+'" placeholder="Ex.: seg a sex, 18h às 23h" autocomplete="off">'+
+    '<label class="fl" for="loja-payday">Dia do pagamento (se quiser)</label>'+
+    '<input type="text" id="loja-payday" maxlength="40" value="'+
+    esc(st?st.payDay||"":"")+'" placeholder="Ex.: toda sexta" autocomplete="off">'+
+    "</div>"+
+    '<div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn green big btn-block" '+
+    'data-action="pilot-loja-save">Salvar loja</button>'+
+    (st?'<button type="button" class="btn ghost btn-block mt" '+
+      'data-action="pilot-loja-del" data-id="'+esc(st.id)+'">'+
+      "Apagar esta loja e o histórico dela</button>":"")+
+    '<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="pilot-loja-open">Voltar</button></div>';
+  openSheet(h,"pilot-loja-edit",st?st.id:null);
+  pilotLojaPayFieldsSync();
+}
+function pilotLojaPayFieldsSync(){
+  var t=S._lojaPayType||"fixa";
+  var show={km:["loja-perkm","loja-min"],
+    fixa:["loja-fixed","loja-fixedkm","loja-extra"],
+    diaria:["loja-daily"],
+    diaria_entrega:["loja-daily","loja-perdel"]}[t]||[];
+  ["loja-perkm","loja-min","loja-fixed","loja-fixedkm","loja-extra",
+   "loja-daily","loja-perdel"].forEach(function(fid){
+    var el=document.getElementById(fid);
+    if(!el)return;
+    var on=show.indexOf(fid)>=0;
+    el.style.display=on?"":"none";
+    var lab=document.querySelector('label[for="'+fid+'"]');
+    if(lab)lab.style.display=on?"":"none";
+  });
+  $$(".pilot-loja-opt").forEach(function(b){
+    var on=b.getAttribute("data-val")===t;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function pilotLojaSaveForm(){
+  if(!PILOT_ONLY)return;
+  var name=fieldVal("loja-name").slice(0,60);
+  if(!name){toast("Digite o nome da loja para salvar.");return}
+  var t=S._lojaPayType||"fixa";
+  var st={id:S._lojaEditId||("loja"+now()+"-"+Math.floor(Math.random()*1e6)),
+    name:name,addr:fieldVal("loja-addr").slice(0,120),
+    lat:S._lojaDraftPos?S._lojaDraftPos.lat:null,
+    lng:S._lojaDraftPos?S._lojaDraftPos.lng:null,
+    whats:fieldVal("loja-whats").replace(/\D/g,"").slice(0,13),
+    payType:t,
+    perKmCents:parseMoney(fieldVal("loja-perkm")),
+    minCents:parseMoney(fieldVal("loja-min")),
+    fixedCents:parseMoney(fieldVal("loja-fixed")),
+    fixedKm:parseFloat(fieldVal("loja-fixedkm").replace(",","."))||0,
+    extraPerKmCents:parseMoney(fieldVal("loja-extra")),
+    dailyCents:parseMoney(fieldVal("loja-daily")),
+    perDeliveryCents:parseMoney(fieldVal("loja-perdel")),
+    schedule:fieldVal("loja-schedule").slice(0,60),
+    payDay:fieldVal("loja-payday").slice(0,40)};
+  var need={km:st.perKmCents,fixa:st.fixedCents,diaria:st.dailyCents,
+    diaria_entrega:st.dailyCents}[t];
+  if(!(need>0)){
+    toast("Informe o valor combinado com a loja para salvar.",5200);return}
+  var d=pilotLojaLoad();
+  var i=d.stores.findIndex(function(x){return x.id===st.id});
+  if(i>=0){st.createdAt=d.stores[i].createdAt;d.stores[i]=st}
+  else{st.createdAt=now();d.stores.push(st)}
+  pilotLojaSave(d);
+  toast("🏪 "+name+" salva. "+pilotLojaRuleTxt(pilotLojaRuleOf(st))+".",5200);
+  openPilotLoja();
+}
+async function pilotLojaDelete(id){
+  var d=pilotLojaLoad(),st=pilotLojaStore(d,id);
+  if(!st)return;
+  if(!(await confirmBox("Apagar "+st.name+" e todo o histórico dela "+
+      "deste celular? Não tem volta.")))return;
+  d.stores=d.stores.filter(function(x){return x.id!==id});
+  d.sessions=d.sessions.filter(function(s){return s.storeId!==id});
+  if(d.activeId&&!pilotLojaSession(d,d.activeId))d.activeId="";
+  pilotLojaSave(d);
+  toast("Loja apagada deste celular.");
+  setTimeout(openPilotLoja,80);
+}
+function pilotLojaStart(id){
+  if(!PILOT_ONLY)return;
+  var d=pilotLojaLoad(),st=pilotLojaStore(d,id);
+  if(!st)return;
+  var active=d.activeId?pilotLojaSession(d,d.activeId):null;
+  if(active&&!active.endedAt){
+    if(active.storeId===id){openPilotLojaSession(active.id);return}
+    toast("Você já está rodando em "+active.storeName+
+      ". Encerre esse turno antes de começar em outra loja.",6500);
+    openPilotLojaSession(active.id);return;
+  }
+  var s={id:"turno"+now()+"-"+Math.floor(Math.random()*1e6),
+    storeId:st.id,storeName:st.name,startedAt:now(),endedAt:0,
+    rule:pilotLojaRuleOf(st),deliveries:[],kmAdjust:0,
+    receivedCents:0,payments:[]};
+  d.sessions.unshift(s);d.activeId=s.id;
+  pilotLojaSave(d);
+  toast("🛵 Rodando em "+st.name+". "+
+    pilotLojaRuleTxt(s.rule)+".",5600);
+  openPilotLojaSession(s.id);
+}
+function openPilotLojaSession(id){
+  if(!PILOT_ONLY)return;
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s){openPilotLoja();return}
+  var st=pilotLojaStore(d,s.storeId);
+  var total=pilotLojaSessTotal(s),falta=pilotLojaSessFalta(s);
+  var rodando=!s.endedAt&&d.activeId===s.id;
+  var hora=new Date(s.startedAt);
+  var h=pilotLojaHead("Rodando na loja",
+    esc(s.storeName)+" • começou "+
+    String(hora.getHours()).padStart(2,"0")+":"+
+    String(hora.getMinutes()).padStart(2,"0")+
+    (s.endedAt?" • turno encerrado":""))+
+    '<div class="pilot-sheet-body">'+
+    '<div class="pg-cards">'+
+    '<div class="pg-card hoje"><div class="pg-t">ENTREGAS</div>'+
+    '<div class="pg-v">'+(s.deliveries||[]).length+"</div>"+
+    '<div class="pg-s">neste turno</div></div>'+
+    '<div class="pg-card"><div class="pg-t">KM RODADOS</div>'+
+    '<div class="pg-v">'+pilotKmTxt(pilotLojaSessKm(s))+"</div>"+
+    '<div class="pg-s">entregas + ajuste</div></div>'+
+    '<div class="pg-card"><div class="pg-t">A RECEBER</div>'+
+    '<div class="pg-v">'+fmtBRL(total)+"</div>"+
+    '<div class="pg-s">'+esc(pilotLojaRuleTxt(s.rule))+"</div></div></div>"+
+    '<div class="pilot-loja-falta">Falta receber <strong>'+
+    fmtBRL(falta)+"</strong>"+
+    (s.receivedCents?" • já recebeu "+fmtBRL(s.receivedCents):"")+"</div>";
+  if(rodando){
+    h+='<div class="pilot-loja-row">'+
+      '<input type="text" id="loja-del-km" inputmode="decimal" '+
+      'placeholder="Km desta entrega (se souber)" aria-label="Km desta entrega">'+
+      '<button type="button" class="btn green big" '+
+      'data-action="pilot-loja-delivery" data-id="'+esc(s.id)+'">'+
+      "✅ Entrega feita</button></div>"+
+      '<button type="button" class="btn red big btn-block mt" '+
+      'data-action="pilot-loja-route" data-id="'+esc(s.id)+'">'+
+      "🛵 Nova entrega com rota</button>"+
+      '<p class="small">Com rota: você busca o cliente, navega e ao '+
+      "deslizar Cheguei a entrega e os km da rota entram sozinhos aqui, "+
+      "sem cobrar do cliente e sem duplicar nos Ganhos.</p>";
+  }
+  if(falta>0||rodando){
+    h+='<div class="pilot-loja-row">'+
+      '<input type="text" id="loja-receive-val" inputmode="decimal" '+
+      'placeholder="Valor recebido (vazio = tudo)" aria-label="Valor recebido">'+
+      '<button type="button" class="btn green big" '+
+      'data-action="pilot-loja-receive" data-id="'+esc(s.id)+'">'+
+      "💰 Recebi</button></div>";
+  }
+  h+='<div class="pilot-loja-row">'+
+    '<input type="text" id="loja-km-total" inputmode="decimal" value="'+
+    String(pilotLojaSessKm(s)).replace(".",",")+
+    '" aria-label="Km total do turno">'+
+    '<button type="button" class="btn ghost" '+
+    'data-action="pilot-loja-km-adjust" data-id="'+esc(s.id)+'">'+
+    "Ajustar km total</button></div>";
+  if((s.deliveries||[]).length){
+    h+="<h3>Entregas deste turno</h3>"+
+      s.deliveries.slice().reverse().slice(0,15).map(function(x){
+        return '<div class="pg-row"><div class="grow">'+
+          '<div class="pg-name">✅ '+pilotGainWhen(x.at)+"</div>"+
+          '<div class="pg-sub">'+(x.km?pilotKmTxt(x.km):"sem km")+
+          (x.source==="rota"?" • pela rota":" • manual")+"</div></div></div>";
+      }).join("")+
+      '<button type="button" class="btn ghost btn-block mt" '+
+      'data-action="pilot-loja-undo" data-id="'+esc(s.id)+'">'+
+      "Desfazer última entrega</button>";
+  }
+  if(st&&(st.whats||st.lat!=null)){
+    h+='<div class="pilot-loja-row mt">';
+    if(st.whats){
+      var wa=st.whats.length<=11?"55"+st.whats:st.whats;
+      h+='<a class="btn ghost" target="_blank" rel="noopener" '+
+        'style="text-decoration:none;text-align:center" href="https://wa.me/'+
+        esc(wa)+'">💬 WhatsApp da loja</a>';
+    }
+    if(st.lat!=null)
+      h+='<button type="button" class="btn ghost" '+
+        'data-action="pilot-loja-go" data-id="'+esc(st.id)+'">'+
+        "📍 Ir até a loja</button>";
+    h+="</div>";
+  }
+  h+="</div>"+
+    '<div class="pilot-sheet-foot">'+
+    (rodando?'<button type="button" class="btn red big btn-block" '+
+      'data-action="pilot-loja-end" data-id="'+esc(s.id)+'">'+
+      "Encerrar turno</button>":"")+
+    '<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="pilot-loja-open">Minhas lojas</button></div>';
+  openSheet(h,"pilot-loja-session",s.id);
+}
+function pilotLojaDelivery(id,km,source){
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s||s.endedAt)return null;
+  s.deliveries.push({id:"ent"+now()+"-"+Math.floor(Math.random()*1e6),
+    at:now(),km:Math.max(0,Math.round((Number(km)||0)*10)/10),
+    source:source||"manual"});
+  pilotLojaSave(d);
+  return s;
+}
+function pilotLojaReceive(id){
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s)return;
+  var falta=pilotLojaSessFalta(s);
+  if(falta<=0){toast("Nada faltando neste turno. ✓");return}
+  var v=parseMoney(fieldVal("loja-receive-val"));
+  if(!(v>0))v=falta;
+  if(v>falta)v=falta;
+  s.receivedCents=(s.receivedCents||0)+v;
+  s.payments=s.payments||[];
+  s.payments.push({at:now(),cents:v});
+  pilotLojaSave(d);
+  var resto=pilotLojaSessFalta(s);
+  toast(resto>0
+    ?"💰 Recebido "+fmtBRL(v)+" de "+s.storeName+
+      ". Ainda falta "+fmtBRL(resto)+"."
+    :"💰 Recebido tudo de "+s.storeName+": "+
+      fmtBRL(pilotLojaSessTotal(s))+". ✓",6200);
+  openPilotLojaSession(id);
+}
+async function pilotLojaEnd(id){
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s||s.endedAt)return;
+  if(!(await confirmBox("Encerrar o turno em "+s.storeName+"? "+
+      (s.deliveries||[]).length+" entregas, "+
+      pilotKmTxt(pilotLojaSessKm(s))+", a receber "+
+      fmtBRL(pilotLojaSessTotal(s))+
+      (pilotLojaSessFalta(s)
+        ?" (falta "+fmtBRL(pilotLojaSessFalta(s))+")":"")+".")))return;
+  s.endedAt=now();
+  if(d.activeId===id)d.activeId="";
+  pilotLojaSave(d);
+  toast("🏁 Turno encerrado em "+s.storeName+": "+
+    fmtBRL(pilotLojaSessTotal(s))+
+    (pilotLojaSessFalta(s)
+      ?" • falta receber "+fmtBRL(pilotLojaSessFalta(s))
+      :" • tudo recebido ✓"),7000);
+  setTimeout(openPilotLoja,80);
+}
+async function pilotLojaSessDelete(id){
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s)return;
+  if(!(await confirmBox("Apagar o turno de "+s.storeName+" ("+
+      pilotGainWhen(s.startedAt)+", "+fmtBRL(pilotLojaSessTotal(s))+
+      ") do histórico?")))return;
+  d.sessions=d.sessions.filter(function(x){return x.id!==id});
+  if(d.activeId===id)d.activeId="";
+  pilotLojaSave(d);
+  toast("Turno apagado do histórico.");
+  setTimeout(openPilotLoja,80);
+}
+/* resumo curto para a folha de Ganhos (separado, sem duplicar) */
+function pilotLojaEarningsHtml(){
+  if(!PILOT_ONLY)return "";
+  var d=pilotLojaLoad();
+  if(!d.stores.length&&!d.sessions.length)
+    return '<button type="button" class="pilot-row-btn" '+
+      'data-action="pilot-loja-open"><span class="grow">🏪 Rodar em Loja'+
+      '<span class="s-sub">Salve suas lojas e como cada uma paga</span>'+
+      '</span><span class="chev">›</span></button>';
+  var hoje0=new Date();hoje0.setHours(0,0,0,0);
+  var hoje=pilotLojaPeriod(d,hoje0.getTime());
+  return '<button type="button" class="pilot-row-btn" '+
+    'data-action="pilot-loja-open"><span class="grow">🏪 Rodar em Loja'+
+    '<span class="s-sub">Hoje '+fmtBRL(hoje.cents)+" • "+hoje.n+
+    " entregas • falta receber "+fmtBRL(pilotLojaDebt(d))+
+    " (conta separada das corridas)</span></span>"+
+    '<span class="chev">›</span></button>';
+}
 function openPilotEarnings(){
   if(pilotGuestMode())S._pilotGuest=true;
   var g=pilotGainsLoad(),st=pilotGainsStats();
@@ -26446,6 +26987,7 @@ function openPilotEarnings(){
         'data-id="'+esc(x.id)+'">Receber</button></div>';
     }).join("")+"</div>";
   }
+  h+=pilotLojaEarningsHtml();
   /* meta do dia, opcional e simples */
   if(g.goalCents>0){
     var pct=Math.min(100,Math.round(st.hoje.cents/g.goalCents*100));
@@ -30963,7 +31505,9 @@ async function pilotStart(){
       try{c=await pilotRouteCalc(dest)}catch(e){c=null}
     }
     var isHome=pilotDestIsHome(dest);
-    var noCharge=isHome||!!S._pilotNoCharge;
+    var lojaSessId=(PILOT_ONLY&&S._lojaRouteSessionId)||null;
+    if(lojaSessId)S._lojaRouteSessionId=null;
+    var noCharge=isHome||!!S._pilotNoCharge||!!lojaSessId;
     var clientName=noCharge?"":(fieldVal("pilot-client-name")||"").trim();
     if(clientName)pilotClientSave(dest,clientName);
     var posIni=courierPos()||courierLastKnownPos();
@@ -30977,6 +31521,7 @@ async function pilotStart(){
       fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
       min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
       clientName:noCharge?"":clientName||dest.clientName||"",
+      lojaSessionId:lojaSessId,
       stops:[],routeAltIdx:0});
     pilotRemember(dest,false);
     if(posIni)pilotOriginNameFill(pilotLoad()&&pilotLoad().tripId,
@@ -31020,6 +31565,9 @@ async function pilotFinish(cancelled){
     try{await pgMeetTransition(p.groupMeet.requestId,
       cancelled?"cancelled":"arrived")}catch(e){}
   }
+  var lojaCounted=null;
+  if(!cancelled&&PILOT_ONLY&&p&&p.lojaSessionId)
+    lojaCounted=pilotLojaDelivery(p.lojaSessionId,p.km,"rota");
   var gainRec=cancelled?null:pilotGainRecord(p);
   /* 1.8.59: corrida cobrada abre a folha Receber; o valor so
      entra nos ganhos depois do "Recebi" (ou fica pendente) */
@@ -31035,6 +31583,10 @@ async function pilotFinish(cancelled){
   }
   if(pilotOnlyUi()){S.screen="piloto";S._pilotGuest=true}else S.tab="inicio";
   render();checkIncomingCall();updateWakeLock();
+  if(lojaCounted){openPilotLojaSession(lojaCounted.id);
+    toast("✅ Entrega da loja contada: "+
+      (lojaCounted.deliveries||[]).length+" entregas, falta receber "+
+      fmtBRL(pilotLojaSessFalta(lojaCounted))+".",6500);return}
   if(gainRec){openPilotReceive(gainRec.id);return}
   toast(cancelled?"Trajeto particular cancelado."
     :(p&&p.casa?"🏁 Você chegou em casa!"+
@@ -31190,6 +31742,7 @@ function openPilotMenu(){
     item("pilot-quick-calc","calculadora","Calculadora")+
     item("pilot-settings","financas","Meus valores")+
     item("pilot-earnings","dinheiro","Receber / Pix")+
+    (PILOT_ONLY?item("pilot-loja-open","loja","Rodar em Loja"):"")+
     item("pilot-home-pin","pin","Mudar casa")+
     item("pilot-share-direct","compartilhar","Compartilhar localização")+
     '<button type="button" class="'+(cfg.rainOn?"on":"")+
@@ -39218,6 +39771,59 @@ async function doActionInner(action,el){
       case "pilot-favorites": openPilotFavorites();break;
       case "pilot-quick-calc": openPilotQuickCalc();break;
       case "pilot-earnings": openPilotEarnings();break;
+      case "pilot-loja-open": openPilotLoja();break;
+      case "pilot-loja-edit": openPilotLojaEdit(id);break;
+      case "pilot-loja-paytype":
+        S._lojaPayType=el.getAttribute("data-val");pilotLojaPayFieldsSync();break;
+      case "pilot-loja-here": {
+        var lp=courierPos()||courierLastKnownPos();
+        if(lp){S._lojaDraftPos={lat:Number(lp.lat),lng:Number(lp.lng)};
+          var lt=document.getElementById("loja-pos-txt");
+          if(lt)lt.textContent="📍 Local da loja guardado no mapa.";
+          toast("📍 Local da loja guardado. Toque em Salvar loja.")}
+        else toast("GPS sem sinal agora — tente de novo na porta da loja.",5200);
+        break}
+      case "pilot-loja-save": pilotLojaSaveForm();break;
+      case "pilot-loja-del": await pilotLojaDelete(id);break;
+      case "pilot-loja-start": pilotLojaStart(id);break;
+      case "pilot-loja-session": openPilotLojaSession(id);break;
+      case "pilot-loja-delivery": {
+        var dkm=parseFloat(fieldVal("loja-del-km").replace(",","."))||0;
+        var ds2=pilotLojaDelivery(id,dkm,"manual");
+        if(ds2){toast("✅ Entrega feita em "+ds2.storeName+": "+
+          (ds2.deliveries||[]).length+" entregas, falta receber "+
+          fmtBRL(pilotLojaSessFalta(ds2))+".",5200);
+          openPilotLojaSession(id)}
+        break}
+      case "pilot-loja-route":
+        S._lojaRouteSessionId=id;closeAllSheets();openPilotSheet();
+        toast("🛵 Busque o cliente da loja. Ao deslizar Cheguei, a entrega conta sozinha.",6500);
+        break;
+      case "pilot-loja-receive": pilotLojaReceive(id);break;
+      case "pilot-loja-km-adjust": {
+        var dd=pilotLojaLoad(),ss=pilotLojaSession(dd,id);
+        var alvo=parseFloat(fieldVal("loja-km-total").replace(",","."));
+        if(ss&&alvo>=0){
+          var soma=(ss.deliveries||[]).reduce(function(a,x){
+            return a+(Number(x.km)||0)},0);
+          ss.kmAdjust=Math.round((alvo-soma)*10)/10;
+          pilotLojaSave(dd);
+          toast("Km do turno ajustado para "+pilotKmTxt(alvo)+".");
+          openPilotLojaSession(id)}
+        break}
+      case "pilot-loja-undo": {
+        var du=pilotLojaLoad(),su=pilotLojaSession(du,id);
+        if(su&&(su.deliveries||[]).length){
+          su.deliveries.pop();pilotLojaSave(du);
+          toast("Última entrega desfeita.");openPilotLojaSession(id)}
+        break}
+      case "pilot-loja-end": await pilotLojaEnd(id);break;
+      case "pilot-loja-sess-del": await pilotLojaSessDelete(id);break;
+      case "pilot-loja-go": {
+        var dg=pilotLojaLoad(),sg=pilotLojaStore(dg,id);
+        if(sg&&sg.lat!=null)openPilotConfirm({name:sg.name,
+          addr:sg.addr||"",lat:Number(sg.lat),lng:Number(sg.lng)});
+        break}
       case "pilot-rain-toggle": pilotRainToggle();break;
       case "rua-occurrence-open": openOccurrenceSheet();break;
     case "rua-alert-report": reportAbuse("streetAlert",el.dataset.id,"Aviso da rua denunciado").then(openStreetAlertsSheet);break;
