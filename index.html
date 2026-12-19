@@ -1702,6 +1702,33 @@ html[data-theme="dark"] .pg-quick-chip{background:#2E2708;color:#FFE9A8}
 #pg-convoy-dest{width:100%;min-height:48px;border-radius:12px;
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
   font-family:inherit;font-weight:850;padding:8px}
+.pg-marker.risk .pg-m-ava{border-color:#FFC400;box-shadow:0 0 0 5px rgba(255,196,0,.35)}
+.pg-marker .pg-m-status{display:block;max-width:118px;margin:2px auto 0;background:#211712;color:#fff;border-radius:999px;padding:3px 7px;font-size:11px;font-weight:950;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-marker.risk .pg-m-status{background:#FFC400;color:#211712}
+.pg-marker.help .pg-m-status{background:#E30613;color:#fff}
+.pg-marker.stale .pg-m-status{background:#5A5148;color:#fff}
+.pg-risk-circle{animation:pgRiskPulse 1.6s ease-in-out infinite}
+.pg-help-circle{animation:pgRiskPulse .9s ease-in-out infinite}
+@keyframes pgRiskPulse{50%{stroke-opacity:.35;fill-opacity:.08}}
+.pg-risk-label{background:#FFC400;color:#211712;border:2px solid #fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:950;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}
+.pg-risk-label.help{background:#E30613;color:#fff}
+.pilot-risk-pill{flex:none;border:2px solid #E3B505;border-radius:999px;background:#FFF3CD;color:#5B4300;min-height:46px;padding:8px 16px;font-family:inherit;font-weight:950;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.pilot-risk-pill.on{background:#FFC400;color:#211712}
+html[data-theme="dark"] .pilot-risk-pill{background:#2E2708;color:#FFE9A8}
+html[data-theme="dark"] .pilot-risk-pill.on{background:#FFC400;color:#211712}
+.pg-risk-btn{width:100%;min-height:58px;border:2px solid #E3B505;border-radius:14px;background:#FFF3CD;color:#5B4300;font-family:inherit;font-size:16px;font-weight:950;padding:10px}
+.pg-risk-btn.on{background:#FFC400;color:#211712}
+html[data-theme="dark"] .pg-risk-btn{background:#2E2708;color:#FFE9A8}
+html[data-theme="dark"] .pg-risk-btn.on{background:#FFC400;color:#211712}
+.pg-status-chip{display:inline-flex;align-items:center;gap:5px;margin-top:4px;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:950;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+.pg-status-chip.online{border-color:#0E9F4E}
+.pg-status-chip.offline,.pg-status-chip.stale{border-style:dashed;color:var(--muted)}
+.pg-status-chip.risk{background:#FFC400;border-color:#E3B505;color:#211712}
+.pg-status-chip.help{background:#E30613;border-color:#E30613;color:#fff}
+.pg-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pg-legend .pg-status-chip{margin-top:0}
+.pg-member.risk{border-color:#E3B505;box-shadow:0 0 0 2px rgba(255,196,0,.35)}
+.pilot-rail .pn-risk-l{white-space:normal}
 .pg-marker .pg-m-quick{display:block;max-width:104px;margin:2px auto 0;
   background:#FFCC00;color:#211712;border-radius:999px;padding:3px 7px;
   font-size:11px;font-weight:950;line-height:1.15;white-space:nowrap;
@@ -4034,7 +4061,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.165"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.169"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.170"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26817,7 +26844,7 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   nearestUid:"",stopTrack:{},stoppedAlerts:{},stoppedMin:20,
   sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
   lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
-  summaryRulesMissing:false};
+  summaryRulesMissing:false,riskCircles:{},riskLabels:{},lastRiskSeen:{},lastRiskToggleAt:0,riskRulesMissing:false,riskCloudOk:false,riskTimer:null};
 function pgAllowed(){return !!PILOT_ONLY}
 function pgUid(){
   if(S._pgTestUid)return S._pgTestUid;
@@ -27256,6 +27283,21 @@ function pgMergePositions(){
     m.helpLng=p?(p.helpLng==null?null:p.helpLng):null;
     if(m.helpLat!=null&&m.lat==null){m.lat=m.helpLat;m.lng=m.helpLng}
     m.batteryPct=active&&p&&p.batteryPct!=null?p.batteryPct:null;
+    m.riskAt=p?(p.riskAt||0):0;
+    m.riskUntil=(active&&p&&p.riskUntil>now())?p.riskUntil:0;
+    if(m.uid!==pgUid()&&!(m.riskUntil>now())&&
+       PG.lastRiskSeen[m.uid]==null)PG.lastRiskSeen[m.uid]=0;
+    if(m.uid!==pgUid()&&m.riskUntil>now()&&
+       PG.lastRiskSeen[m.uid]!==m.riskAt){
+      var firstRisk=PG.lastRiskSeen[m.uid]==null;
+      PG.lastRiskSeen[m.uid]=m.riskAt;
+      if(!firstRisk&&now()-m.riskAt<10*60000){
+        if(navigator.vibrate)navigator.vibrate([160,80,160]);
+        toast("⚠️ "+(m.name||"Colega")+" entrou em área de risco. "+
+          "O círculo amarelo está ao redor dele no mapa.",10000,
+          {label:"Ver grupo",action:"pilot-group-open"});
+      }
+    }
     var qActive=!!(active&&p&&p.quickCode&&p.quickUntil>now());
     m.quickCode=qActive?p.quickCode:"";
     m.quickAt=qActive?(p.quickAt||0):0;
@@ -27302,6 +27344,7 @@ function pgHandleListenError(e){
   else toast(txt,6500);
 }
 function pgHandleGone(msg){
+  pgRiskClearLocal();
   pgStopSubscriptions();pgClearMarkers();
   PG.group=null;PG.members=[];PG.positions={};PG.meets=[];pgClearLocal();
   render();toast(msg,7000);
@@ -27498,20 +27541,187 @@ async function pgQuickClear(silent){
   if(!silent)toast("Recado limpo.");
 }
 
+
+/* 1.8.170 (so Piloto separado): Area de risco. Um toque liga o
+   circulo amarelo ao redor da motinha por 30 min. Fora do grupo
+   funciona local; online no grupo fechado, os membros veem o
+   circulo e o aviso uma vez. Texto neutro: area que o piloto
+   considera de risco (nao marca bairro, nao e blitz). Status
+   sempre com icone + texto, nunca so cor. */
+function pgRiskLocal(){
+  var r=lsGet("vv_pilot_risk",null);
+  if(!r||!r.until||r.until<=now())return null;
+  return r;
+}
+function pgRiskActiveMine(){return !!pgRiskLocal()}
+function pgRiskActive(m){
+  if(!m)return false;
+  if(m.uid===pgUid())return pgRiskActiveMine();
+  return !!(m.riskUntil&&m.riskUntil>now()&&
+    m.sharing&&m.shareUntil>now());
+}
+function pgConvoyBadge(m){
+  if(!m||!pgConvoyActive())return "";
+  if(PG.convoy.leaderUid===m.uid)return "🚩 Comboio • líder";
+  var acc=(PG.convoyInvites||[]).filter(function(x){
+    return x.status==="accepted"});
+  var inv=acc.find(function(x){return x.toUid===m.uid});
+  if(!inv)return "";
+  var dest={lat:PG.convoy.destLat,lng:PG.convoy.destLng};
+  var sorted=acc.slice().sort(function(a,b){
+    var ma=PG.members.find(function(y){return y.uid===a.toUid});
+    var mb=PG.members.find(function(y){return y.uid===b.toUid});
+    var da=ma&&ma.lat!=null?(haversineKm(ma,dest)||999):999;
+    var db=mb&&mb.lat!=null?(haversineKm(mb,dest)||999):999;
+    return da-db});
+  var idx=sorted.findIndex(function(x){return x.toUid===m.uid});
+  return "🚩 Comboio"+(idx>=0?(" • "+(idx+1)+"º"):"");
+}
+function pgStatusInfo(m){
+  if(!m)return {key:"offline",icon:"⚪",label:"Offline"};
+  if(m.helpAt&&pgHelpActive(m))
+    return {key:"help",icon:"🆘",label:"Precisa de ajuda"};
+  if(pgRiskActive(m))
+    return {key:"risk",icon:"⚠️",label:"Área de risco"};
+  var online=!!(m.sharing&&m.shareUntil>now());
+  var stopped=PG.stoppedAlerts&&PG.stoppedAlerts[m.uid];
+  if(online&&stopped)
+    return {key:"stopped",icon:"⏳",label:"Parado há "+
+      Math.max(1,Math.round((now()-stopped.since)/60000))+" min"};
+  if(online&&(!m.locAt||now()-m.locAt>120000))
+    return {key:"stale",icon:"📍",label:"Sem atualizar"};
+  if(!online&&m.homeAt&&m.nightDate===pgTodayKey())
+    return {key:"home",icon:"🏠",label:"Em casa"};
+  if(online)return {key:"online",icon:"🟢",label:"Online"};
+  return {key:"offline",icon:"⚪",label:"Offline"};
+}
+function pgStatusChipHtml(m){
+  var st=pgStatusInfo(m);
+  var h='<span class="pg-status-chip '+st.key+'">'+st.icon+" "+
+    esc(st.label)+"</span>";
+  var convoy=pgConvoyBadge(m);
+  if(convoy)h+=' <span class="pg-status-chip">'+esc(convoy)+"</span>";
+  return h;
+}
+function pgLegendHtml(){
+  var items=[["online","🟢 Online"],["offline","⚪ Offline"],
+    ["risk","⚠️ Área de risco"],["help","🆘 Precisa de ajuda"],
+    ["stopped","⏳ Parado há muito tempo"],
+    ["stale","📍 Sem atualizar"],["home","🏠 Em casa"]];
+  return '<h3>Como ler o status</h3><div class="pg-legend">'+
+    items.map(function(x){
+      return '<span class="pg-status-chip '+x[0]+'">'+x[1]+"</span>"}).join("")+
+    '<span class="pg-status-chip">🪫 Bateria fraca</span>'+
+    '<span class="pg-status-chip">🚩 Comboio</span></div>'+
+    '<p class="small">Ajuda vem primeiro, depois área de risco, '+
+    'parado/sem atualizar e online/offline. Bateria e comboio são '+
+    'selos pequenos. Sempre tem ícone e texto, não só cor.</p>';
+}
+function pgRiskBtnHtml(cls){
+  var on=pgRiskActiveMine();
+  return '<button type="button" class="'+(cls||"pg-risk-btn")+
+    (on?" on":"")+'" data-action="pilot-risk-toggle" aria-pressed="'+
+    !!on+'" aria-label="'+(on?"Saí da área de risco":
+    "Área de risco: ligar círculo amarelo ao meu redor")+'">'+
+    (on?"✅ Saí da área":"⚠️ Área de risco")+"</button>";
+}
+function pgRiskHtml(){
+  var on=pgRiskActiveMine(),mine=pgMyMember();
+  var groupOn=!!(PG.group&&mine&&pgSharing(mine));
+  var h='<h3>Área de risco</h3>'+pgRiskBtnHtml();
+  if(PG.riskRulesMissing)
+    h+='<div class="warnbox mb">O círculo já funciona no seu mapa. '+
+      'Para o grupo ver, faltam as regras novas do banco.</div>';
+  h+='<p class="small">'+(on
+    ?"Círculo amarelo ligado por mais "+
+      esc(pgRemainingText(pgRiskLocal().until))+
+      ". Toque em Saí da área para desligar."
+    :"Um toque liga o círculo amarelo ao seu redor por 30 minutos.")+
+    (groupOn
+      ?" Online no grupo, os integrantes veem o círculo e são avisados uma vez."
+      :" Fora do grupo ou offline, só você vê; fique online no Rodar em Grupo para os integrantes verem.")+
+    " É a área que você considera de risco. Não é aviso de blitz "+
+    "nem marca o bairro. Emergência: 190, 192, 193.</p>";
+  return h;
+}
+async function pgRiskSyncCloud(){
+  var mine=pgMyMember();
+  if(!PG.group||!mine||!pgSharing(mine))return false;
+  var r=pgRiskLocal(),t=now();
+  var patch={groupId:PG.group.id,uid:pgUid(),
+    riskAt:r?r.at:t,riskUntil:r?r.until:0,updatedAt:t};
+  try{
+    await pgDocSetMerge("pilotGroupPositions",mine.id,patch);
+    PG.riskCloudOk=true;PG.riskRulesMissing=false;
+    PG.positions[mine.uid]=Object.assign({},
+      PG.positions[mine.uid]||{},patch);
+    Object.assign(mine,patch);
+    return true;
+  }catch(e){
+    if(e&&(e.code==="permission-denied"||/permission/i.test(String(e.message||e)))){
+      PG.riskRulesMissing=true;PG.riskCloudOk=false;
+    }
+    return false;
+  }
+}
+function pgRiskClearLocal(){
+  lsSet("vv_pilot_risk",null);
+  if(PG.riskTimer){clearTimeout(PG.riskTimer);PG.riskTimer=null}
+}
+async function pgRiskToggle(){
+  if(!pgAllowed()){
+    toast("Área de risco é só no Vapt-vupt Piloto separado.",5000);return}
+  var t=now();
+  if(t-(PG.lastRiskToggleAt||0)<5000){
+    toast("Espere alguns segundos para ligar ou desligar de novo.",4500);
+    return;
+  }
+  PG.lastRiskToggleAt=t;
+  if(pgRiskActiveMine()){
+    pgRiskClearLocal();
+    await pgRiskSyncCloud();
+    pgSyncMarkers();pgRefreshUi();render();
+    toast("✅ Você saiu da área de risco. Círculo desligado.");
+    return;
+  }
+  lsSet("vv_pilot_risk",{at:t,until:t+30*60000});
+  if(PG.riskTimer)clearTimeout(PG.riskTimer);
+  PG.riskTimer=setTimeout(async function(){
+    if(pgRiskLocal())return;
+    pgRiskClearLocal();await pgRiskSyncCloud();
+    pgSyncMarkers();pgRefreshUi();render();
+    toast("⚠️ Área de risco desligou sozinha depois de 30 minutos.",7000);
+  },30*60000+500);
+  var mine=pgMyMember(),groupOn=!!(PG.group&&mine&&pgSharing(mine));
+  var synced=groupOn?await pgRiskSyncCloud():false;
+  if(navigator.vibrate)navigator.vibrate(120);
+  pgSyncMarkers();pgRefreshUi();render();
+  toast(groupOn
+    ?(synced?"⚠️ Área de risco ligada. O grupo vê o círculo amarelo ao seu redor."
+      :"⚠️ Círculo amarelo ligado no seu mapa. Para o grupo ver, faltam as regras novas do banco.")
+    :"⚠️ Círculo amarelo ligado no seu mapa. Fique online no Rodar em Grupo para os integrantes verem.",
+    8500);
+}
+async function pgRiskOffSilent(){
+  if(!pgRiskActiveMine())return;
+  pgRiskClearLocal();
+  await pgRiskSyncCloud();
+}
+
 function pgMemberHtml(m){
   var mine=m.uid===pgUid(),owner=pgIsOwner();
   var help=m.helpAt&&pgHelpActive(m);
   var online=!!(m.sharing&&m.shareUntil>now());
   var phone=m.sharePhone?String(m.phone||"").replace(/\D/g,""):"";
   var wa=phone?("https://wa.me/"+(phone.length<=11?"55":"")+phone):"";
-  var h='<div class="pg-member'+(help?" help":"")+(mine?" mine":"")+(PG.nearestUid===m.uid?" nearest":"")+'">'+
+  var h='<div class="pg-member'+(help?" help":"")+(!help&&pgRiskActive(m)?" risk":"")+(mine?" mine":"")+(PG.nearestUid===m.uid?" nearest":"")+'">'+
     '<div class="pg-ava-wrap"><div class="pg-ava">'+(m.photoData
       ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
     '<span class="pg-stat-dot'+(online?" on":"")+'" aria-hidden="true"></span></div>'+
     '<div class="pg-member-main"><div class="pg-name">'+
     esc(m.name||"Motoboy")+(mine?" (você)":"")+
     (m.role==="owner"?'<span class="pg-badge adm">ADM</span>':"")+'</div>'+
-    '<div class="pg-sub">'+(help?"🆘 Pediu ajuda • ":"")+
+    '<div class="pg-sub">'+pgStatusChipHtml(m)+"<br>"+
     esc(pgStatusText(m))+
     (online?"<br>Online por mais "+esc(pgRemainingText(m.shareUntil)):"")+
     (pgQuickChipHtml(m)?"<br>"+pgQuickChipHtml(m):"")+
@@ -27558,7 +27768,7 @@ function pgSheetHtml(){
       'O Rodar em Grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
       'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
       'Sua rota segue normal.</div>'+pgEntryHtml();
-  if(!PG.group)return pgEntryHtml();
+  if(!PG.group)return pgRiskHtml()+pgLegendHtml()+pgEntryHtml();
   var mine=pgMyMember(),sharing=pgSharing(mine),owner=pgIsOwner();
   var onlineCount=PG.members.filter(function(m){
     return m.sharing&&m.shareUntil>now()}).length;
@@ -27600,6 +27810,8 @@ function pgSheetHtml(){
   h+=pgConvoyHtml();
   h+=pgNotesHtml();
   h+=pgQuickHtml();
+  h+=pgRiskHtml();
+  h+=pgLegendHtml();
   /* meu estado: online / offline / sair sao coisas diferentes */
   h+='<div class="pg-state-row"><span class="grow">'+(sharing
     ?'🟢 <strong>Você está online</strong> por mais '+esc(pgRemainingText(mine.shareUntil))+'. Desliga sozinho no fim.'
@@ -27723,7 +27935,8 @@ async function pgSetSharing(on){
       sharing:false,shareUntil:0,updatedAt:now()});
     try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
     delete PG.positions[mine.uid];
-    mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;
+    mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;mine.riskAt=0;mine.riskUntil=0;
+    pgRiskClearLocal();
     PG.sessionKm=0;PG.onlineSince=0;
     pgSyncMarkers();pgRefreshUi();render();
     toast("Você ficou offline. Continua no grupo, sem aparecer no mapa.");
@@ -28408,7 +28621,8 @@ async function pgHomeArrived(){
   try{await pgDocDelete("pilotGroupPositions",mine.id)}catch(e){}
   delete PG.positions[mine.uid];
   mine.sharing=false;mine.shareUntil=0;mine.lat=null;mine.lng=null;
-  mine.helpAt=0;mine.quickCode="";mine.homeAt=now();
+  mine.helpAt=0;mine.quickCode="";mine.homeAt=now();mine.riskAt=0;mine.riskUntil=0;
+  pgRiskClearLocal();
   PG.sessionKm=0;PG.onlineSince=0;
   pgSyncMarkers();pgRefreshUi();render();
   toast("🏠 Cheguei em casa registrado. Posição apagada e você está offline.",8000);
@@ -28499,7 +28713,8 @@ function pgStoppedCheck(){
       PG.stoppedAlerts[m.uid]={since:tr.since,at:now()};
       if(navigator.vibrate)navigator.vibrate(120);
       toast("⏳ "+(m.name||"Amigo")+" está parado há "+
-        Math.round((now()-tr.since)/60000)+" min no grupo.",9000,
+        Math.round((now()-tr.since)/60000)+" min"+
+        (pgRiskActive(m)?" em área de risco":"")+" no grupo.",9000,
         {label:"Ver grupo",action:"pilot-group-open"});
       pgRefreshUi();
     }
@@ -28517,7 +28732,9 @@ function pgStoppedHtml(){
     var a=PG.stoppedAlerts[uid];
     if(!m||!a)return;
     h+='<div class="warnbox mb">⏳ <strong>'+esc(m.name||"Amigo")+
-      ' parado há '+Math.round((now()-a.since)/60000)+' min.</strong><br>'+
+      ' parado há '+Math.round((now()-a.since)/60000)+' min'+
+      (pgRiskActive(m)?' em área de risco':'')+'.</strong><br>'+
+      pgStatusChipHtml(m)+"<br>"+
       esc(pgStatusText(m))+'<div class="pg-meet-row">'+
       '<button type="button" class="pg-mini" data-action="pilot-group-focus" data-uid="'+esc(uid)+'">Ver no mapa</button>'+
       '<button type="button" class="pg-mini" data-action="pilot-group-meet-go" data-uid="'+esc(uid)+'">🧭 Ir até ele</button>'+
@@ -29077,7 +29294,7 @@ function pgShieldHtml(){
     (c.batteryAt?"Desligar bateria":"Autorizar bateria baixa")+'</button>'+
     '<button type="button" class="pg-mini" data-action="pilot-terms">Privacidade e termos</button>'+
     '<button type="button" class="pg-mini danger" data-action="pilot-group-delete-data">Apagar meus dados do grupo</button>'+
-    '</div><p class="small">Não vendemos dados nem usamos para publicidade. '+
+    '</div><p class="small">Área de risco é só o círculo que você liga por 30 minutos; no grupo online os membros veem, fora dele só você. Não vendemos dados nem usamos para publicidade. '+
     'Pare em local seguro antes de mexer. Emergência: 190, 192, 193.</p>';
 }
 
@@ -29096,19 +29313,24 @@ function pgMarkerIcon(m){
   var age=m.locAt?now()-m.locAt:999999999;
   var stale=age>120000;
   var help=m.helpAt&&pgHelpActive(m);
-  var q=help?null:pgQuickInfo(m.quickCode);
-  var label=(m.name||"Colega").split(/\s+/)[0]+(stale?" • velha":"");
+  var risk=!help&&pgRiskActive(m);
+  var st=pgStatusInfo(m);
+  var q=(help||risk)?null:pgQuickInfo(m.quickCode);
+  var label=(m.name||"Colega").split(/\s+/)[0];
+  var convoy=pgConvoyBadge(m);
   return L.divIcon({className:"",
-    iconSize:(q||(m.batteryPct!=null&&m.batteryPct<=20))?[104,104]:[58,70],iconAnchor:(q||(m.batteryPct!=null&&m.batteryPct<=20))?[52,58]:[29,58],
-    html:'<div class="pg-marker'+(stale?" stale":"")+(help?" help":"")+
-      (q?" has-quick":"")+'">'+
+    iconSize:[118,112],iconAnchor:[59,58],
+    html:'<div class="pg-marker'+(stale&&!help&&!risk?" stale":"")+(help?" help":"")+(risk?" risk":"")+
+      ' has-quick" style="width:118px">'+
       '<div class="pg-m-ava">'+(m.photoData
         ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
-      '<span class="pg-m-name">'+esc(label)+'</span>'+
+      '<span class="pg-m-name" style="max-width:118px">'+esc(label)+'</span>'+
+      '<span class="pg-m-status">'+st.icon+" "+esc(st.label)+"</span>"+
       (q?'<span class="pg-m-quick">'+q.emoji+" "+esc(q.label)+
         " • "+esc(pgQuickAgeText(m))+"</span>":"")+
       (m.batteryPct!=null&&m.batteryPct<=20
         ?'<span class="pg-m-quick">🪫 '+Math.round(m.batteryPct)+'%</span>':"")+
+      (convoy?'<span class="pg-m-quick">'+esc(convoy)+"</span>":"")+
       '</div>'});
 }
 function pgClearMarkers(){
@@ -29116,10 +29338,77 @@ function pgClearMarkers(){
     try{PG.markers[k].remove()}catch(e){}
   });
   PG.markers={};PG.markerMap=null;
+  Object.keys(PG.riskCircles||{}).forEach(function(k){
+    try{PG.riskCircles[k].remove()}catch(e){}
+  });
+  Object.keys(PG.riskLabels||{}).forEach(function(k){
+    try{PG.riskLabels[k].remove()}catch(e){}
+  });
+  PG.riskCircles={};PG.riskLabels={};
+}
+function pgSyncRiskCircles(){
+  if(!pgAllowed()||!courierMap||!window.L)return;
+  var seen={};
+  var add=function(uid,pos,help){
+    if(!pos||pos.lat==null||pos.lng==null)return;
+    seen[uid]=1;
+    var color=help?"#E30613":"#FFC400";
+    var c=PG.riskCircles[uid];
+    if(c&&c._pgHelp!==!!help){try{c.remove()}catch(e){}c=null;delete PG.riskCircles[uid]}
+    if(!c){
+      c=L.circle([pos.lat,pos.lng],{radius:220,color:color,weight:4,
+        fillColor:color,fillOpacity:.18,className:help?"pg-help-circle":"pg-risk-circle",
+        interactive:false}).addTo(courierMap);
+      c._pgHelp=!!help;
+      PG.riskCircles[uid]=c;
+    }else{
+      c.setLatLng([pos.lat,pos.lng]);
+      c.setStyle({color:color,fillColor:color,
+        className:help?"pg-help-circle":"pg-risk-circle"});
+    }
+    var lb=PG.riskLabels[uid];
+    var html='<div class="pg-risk-label'+(help?" help":"")+'">'+
+      (help?"🆘 PRECISA DE AJUDA":"⚠️ ÁREA DE RISCO")+"</div>";
+    if(!lb){
+      lb=L.marker([pos.lat,pos.lng],{interactive:false,zIndexOffset:840,
+        icon:L.divIcon({className:"",iconSize:[170,34],iconAnchor:[85,-34],html:html})
+      }).addTo(courierMap);
+      PG.riskLabels[uid]=lb;
+    }else{
+      lb.setLatLng([pos.lat,pos.lng]);
+      lb.setIcon(L.divIcon({className:"",iconSize:[170,34],
+        iconAnchor:[85,-34],html:html}));
+    }
+  };
+  var mine=pgMyMember();
+  var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
+  if(pgRiskActiveMine()||myHelp){
+    var pos=courierPos()||courierLastKnownPos()||
+      (mine&&mine.lat!=null?{lat:mine.lat,lng:mine.lng}:null);
+    add(pgUid(),pos,!!myHelp);
+  }
+  PG.members.forEach(function(m){
+    if(m.uid===pgUid())return;
+    var help=m.helpAt&&pgHelpActive(m);
+    if((help||pgRiskActive(m))&&m.lat!=null&&m.lng!=null)
+      add(m.uid,{lat:m.lat,lng:m.lng},!!help);
+  });
+  Object.keys(PG.riskCircles).forEach(function(uid){
+    if(!seen[uid]){
+      try{PG.riskCircles[uid].remove()}catch(e){}
+      delete PG.riskCircles[uid];
+    }
+  });
+  Object.keys(PG.riskLabels).forEach(function(uid){
+    if(!seen[uid]){
+      try{PG.riskLabels[uid].remove()}catch(e){}
+      delete PG.riskLabels[uid];
+    }
+  });
 }
 function pgSyncMarkers(){
   if(!pgAllowed()||!courierMap||!window.L)return;
-  if(PG.markerMap!==courierMap){PG.markers={};PG.markerMap=courierMap}
+  if(PG.markerMap!==courierMap){PG.markers={};PG.riskCircles={};PG.riskLabels={};PG.markerMap=courierMap}
   var seen={};
   PG.members.forEach(function(m){
     if(m.uid===pgUid()||!m.sharing||m.shareUntil<=now()||
@@ -29136,7 +29425,7 @@ function pgSyncMarkers(){
     }
     var q=pgQuickInfo(m.quickCode);
     mk.bindPopup("<strong>"+esc(m.name||"Colega")+"</strong><br>"+
-      esc(pgStatusText(m))+(q&&!(m.helpAt&&pgHelpActive(m))
+      pgStatusChipHtml(m)+"<br>"+esc(pgStatusText(m))+(q&&!(m.helpAt&&pgHelpActive(m))
         ?"<br>"+q.emoji+" "+esc(q.label)+" • "+esc(pgQuickAgeText(m)):""));
   });
   Object.keys(PG.markers).forEach(function(uid){
@@ -29145,6 +29434,7 @@ function pgSyncMarkers(){
       delete PG.markers[uid];
     }
   });
+  pgSyncRiskCircles();
 }
 function pgPushPosition(pos,coords,force){
   if(!pgAllowed()||!PG.group||!pos)return;
@@ -29178,6 +29468,11 @@ function pgPushPosition(pos,coords,force){
     accuracy:(coords&&coords.accuracy!=null)
       ?Math.round(coords.accuracy):null,
     updatedAt:t};
+  if(PG.riskCloudOk){
+    var rl=pgRiskLocal();
+    patch.riskAt=rl?rl.at:(PG.positions[mine.uid]||{}).riskAt||0;
+    patch.riskUntil=rl?rl.until:0;
+  }
   Object.assign(mine,patch);
   PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
   pgDocSetMerge("pilotGroupPositions",mine.id,patch).catch(function(e){
@@ -29192,7 +29487,8 @@ function pgOnPosition(pos,coords){
 async function pgExpireMine(){
   var mine=pgMyMember();
   if(!mine||!mine.sharing||mine.shareUntil>now())return;
-  mine.sharing=false;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;
+  mine.sharing=false;mine.lat=null;mine.lng=null;mine.helpAt=0;mine.quickCode="";mine.quickAt=0;mine.quickUntil=0;mine.batteryPct=null;mine.riskAt=0;mine.riskUntil=0;
+  pgRiskClearLocal();
   await pgSummaryPersist({});
   PG.sessionKm=0;PG.onlineSince=0;
   await pgMeetCancelMine();
@@ -29224,6 +29520,7 @@ function pgStartTimer(){
       }catch(e){}
     }
     if(await pgExpireGroup())return;
+    if(PG.riskTimer==null&&pgRiskLocal()){/* religa o vigia */}
     await pgExpireMine();
     await pgMeetExpireMine();
     await pgRetentionCleanup();
@@ -29384,7 +29681,14 @@ function pilotRailHtml(withShare,nav){
       (PILOT_ONLY
         ?'<button class="cmap-fab pilot-nav-btn" data-action="pilot-group-open" '+
          'aria-label="Rodar em Grupo">'+appIcon("pessoas")+
-         '<span class="pn-l pn-group-l">Rodar em<br>Grupo</span></button>'
+         '<span class="pn-l pn-group-l">Rodar em<br>Grupo</span></button>'+
+         '<button class="cmap-fab pilot-nav-btn'+(pgRiskActiveMine()?" on":"")+
+         '" data-action="pilot-risk-toggle" aria-pressed="'+!!pgRiskActiveMine()+
+         '" aria-label="'+(pgRiskActiveMine()?"Saí da área de risco":"Área de risco")+
+         '"><span style="font-size:20px;line-height:1">'+
+         (pgRiskActiveMine()?"✅":"⚠️")+'</span>'+
+         '<span class="pn-l pn-risk-l">'+
+         (pgRiskActiveMine()?"Saí da<br>área":"Área de<br>risco")+"</span></button>"
         :"");
     return h+"</div>";
   }
@@ -30575,6 +30879,7 @@ function viewPilotGuest(){
          ?"🪖 Olá, "+esc(pilotUserLocal().name.split(" ")[0])+
           " • sem chamadas"
          :"🪖 Sem cadastro • sem chamadas")+"</button>")+
+    (PILOT_ONLY?pgRiskBtnHtml("pilot-risk-pill"):"")+
     '<button type="button" class="pilot-sos-pill" data-action="courier-sos" '+
     'aria-label="Ajuda rápida, emergência">⚠ SOS</button></div>'+
     pilotTabBarHtml()+"</main>";
@@ -37690,7 +37995,7 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "pilot-group-convoy-decline":1,"pilot-group-convoy-leave":1,
   "pilot-group-convoy-end":1,"pilot-group-private-emoji":1,
   "pilot-group-block":1,"pilot-group-unblock":1,
-  "pilot-group-delete-data":1,"pilot-delete-data":1};
+  "pilot-group-delete-data":1,"pilot-delete-data":1,"pilot-risk-toggle":1};
 async function doAction(action,el){
   if(BUSY_ACTIONS[action]){
     var key=action+":"+(el.getAttribute("data-id")||el.getAttribute("data-courier")||"");
@@ -38006,6 +38311,7 @@ async function doActionInner(action,el){
       case "pilot-group-leave": await pgLeave();break;
       case "pilot-group-remove":
         await pgRemove(el.getAttribute("data-uid"));break;
+      case "pilot-risk-toggle": await pgRiskToggle();break;
       case "pilot-group-help": await pgHelp(true);break;
       case "pilot-group-help-cancel": await pgHelp(false);break;
       case "pilot-group-focus": pgFocus(el.getAttribute("data-uid"));break;
