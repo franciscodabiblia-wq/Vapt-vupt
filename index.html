@@ -1373,7 +1373,7 @@ main.courier-map-main .pilot-rail .pilot-nav-btn:not(.sos)::after{
    A escolha fica lembrada no aparelho. */
 main.courier-map-main.map-clean .pilot-rail button:not(.map-clean-toggle),
 main.courier-map-main.map-clean .cmap-fabs button:not(.sos):not(.map-clean-toggle),
-main.courier-map-main.map-clean .cnav-fabs button:not(.sos):not(.map-clean-toggle),
+main.courier-map-main.map-clean .cnav-fabs button:not(.sos):not(.voice):not(.map-clean-toggle),
 main.courier-map-main.map-clean .cmap-gaveta:not(.has){display:none}
 /* 1.8.156 (print do dono): o olho NUNCA some junto — mapa limpo
    deixa o olho aberto com rotulo claro para restaurar os botoes. */
@@ -1830,6 +1830,8 @@ html[data-theme="dark"] .bonus-alert .ba-d{color:#E8D9A8}
 .cnav-fab:active{transform:scale(.94)}
 .cnav-fab.on{background:var(--ink);color:var(--yellow);
   box-shadow:0 0 0 4px rgba(30,158,98,.45),0 5px 18px rgba(28,23,18,.3)}
+.cnav-fab.voice{width:auto;min-width:58px;height:44px;border-radius:999px;padding:0 11px;gap:5px;font-size:13px;font-weight:950}
+.cnav-fab.voice .voice-l{line-height:1}
 .cnav-fab.sos{width:auto;height:44px;border-radius:999px;padding:0 13px;color:var(--red-dark);
   font-size:15px;font-weight:900;letter-spacing:.02em}
 .cnav-bottom{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;
@@ -2630,9 +2632,10 @@ main.courier-map-main .cmap-fab.pilot-fab .pilot-helmet{
   width:26px;height:26px}
 main.courier-map-main .cnav-fab.on{
   background:rgba(28,23,18,.88);color:var(--yellow)}
+main.courier-map-main .cnav-fab.voice{width:auto;min-width:66px;height:38px;padding:0 12px}
 main.courier-map-main .cnav-fab.voice.off{opacity:.75;filter:none}
 main.courier-map-main .cnav-fab.voice.off::before{
-  content:"";position:absolute;left:7px;right:7px;top:50%;height:2px;
+  content:"";position:absolute;left:9px;width:24px;top:50%;height:2px;
   border-radius:2px;background:currentColor;transform:rotate(-38deg)}
 main.courier-map-main .cmap-fabs,
 main.courier-map-main .cnav-fabs{gap:7px;right:10px}
@@ -2662,7 +2665,7 @@ main.courier-map-main .cnav-dest{padding:7px 12px 8px;border-radius:16px}
 main.courier-map-main .cnav-turn{font-size:16px;line-height:1.22}
 main.courier-map-main .cnav-meta{font-size:12.5px;margin-top:2px}
 main.courier-map-main .cnav-meta .dist{font-size:15px}
-main.courier-map-main .pilot-hud{left:10px;border-radius:15px;padding:6px 11px 7px;min-width:92px}
+main.courier-map-main .pilot-hud{left:10px;border-radius:15px;padding:6px 11px 7px;min-width:92px;max-width:min(300px,calc(50vw - 44px));bottom:calc(var(--cnav-sheet-h,150px) + 4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 main.courier-map-main .pilot-hud .ph-speed{font-size:29px}
 main.courier-map-main .pilot-hud .ph-speed small{font-size:12px}
 main.courier-map-main .pilot-hud .ph-street{font-size:12.5px;margin-top:2px}
@@ -3897,8 +3900,8 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.164"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.164"; /* so Vapt-vupt Piloto separado */
+var APP_VERSION="1.8.165"; /* delivery/principal (nome antigo) */
+var PILOT_VERSION="1.8.165"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -4117,6 +4120,34 @@ function vvVoiceOptionsRefresh(){
 function vvVoiceListen(){
   return vvSpeak("Vire à direita na Rua Longitudinal. Bom caminho!",
     {flush:true});
+}
+/* 1.8.165 (pedido do dono): opcoes de voz NA TELA DA ROTA.
+   O alto-falante que ja ficava na coluna da direita agora abre
+   Voz do trajeto (voz/tom/velocidade/Ouvir teste/salvar), sem
+   precisar cacar no Perfil/Conta e sem cobrir velocidade, rua
+   ou o deslize Cheguei. Perfil/Conta continuam como estavam. */
+function navVoiceButtonHtml(){
+  return '<button type="button" class="cnav-fab voice'+
+    (S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
+    'data-action="nav-voice-open" aria-label="Opções da voz do trajeto. '+
+    (S.navVoiceOn?"Voz ligada.":"Voz desligada.")+'">'+
+    appIcon("megafone")+'<span class="voice-l">Voz</span></button>';
+}
+function navVoiceToggleBtnHtml(){
+  return '<button type="button" class="btn '+
+    (S.navVoiceOn?"dark":"ghost")+' big" id="nav-voice-toggle-btn" '+
+    'data-action="nav-voice-toggle" aria-pressed="'+
+    (S.navVoiceOn?"true":"false")+'">'+
+    (S.navVoiceOn?"🔊 Voz ligada — tocar para desligar"
+                 :"🔇 Voz desligada — tocar para ligar")+"</button>";
+}
+function openNavVoiceSheet(){
+  var h='<div class="pilot-sheet-body">'+
+    navVoiceToggleBtnHtml()+
+    vvVoiceOptionsHtml()+
+    '<button type="button" class="btn ghost big" '+
+    'data-action="close-sheet">Voltar ao mapa</button></div>';
+  openSheet(h,"nav-voice",null);
 }
 function vvSpeak(text,opts){
   opts=opts||{};
@@ -28762,11 +28793,7 @@ function pilotNavHtml(){
   if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+=pilotHudHtml();
   h+='<div class="cnav-fabs">'+
-    '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
-      'data-action="nav-voice-toggle" aria-label="'+
-      (S.navVoiceOn?"Voz do trajeto ligada. Toque para desligar."
-                   :"Voz do trajeto desligada. Toque para ligar.")+'">'+
-      appIcon("megafone")+"</button>"+
+    navVoiceButtonHtml()+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
     (!PILOT_ONLY?bagFabHtml("cnav-fab"):"")+
@@ -28823,11 +28850,7 @@ function courierNavHtml(active){
   h+=gavetaTabHtml();
   h+='<div class="cnav-fabs">'+
     mapCleanToggleHtml("cnav-fab")+
-    '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
-      'data-action="nav-voice-toggle" aria-label="'+
-      (S.navVoiceOn?"Voz do trajeto ligada. Toque para desligar."
-                   :"Voz do trajeto desligada. Toque para ligar.")+'">'+
-      appIcon("megafone")+"</button>"+
+    navVoiceButtonHtml()+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
     bagFabHtml("cnav-fab")+
@@ -30094,9 +30117,7 @@ function rescueNavHtml(board){
   h+=gavetaTabHtml();
   h+='<div class="cnav-fabs">'+
     mapCleanToggleHtml("cnav-fab")+
-    '<button class="cnav-fab voice'+(S.navVoiceOn?" on":" off")+'" id="nav-voice-btn" '+
-      'data-action="nav-voice-toggle" aria-label="Voz do trajeto">'+
-      appIcon("megafone")+"</button>"+
+    navVoiceButtonHtml()+
     '<button class="cnav-fab" data-action="toggle-theme" '+
       'aria-label="Modo dia e noite"><span class="theme-ic" aria-hidden="true"></span></button>'+
     bagFabHtml("cnav-fab")+
@@ -35726,7 +35747,7 @@ async function doActionInner(action,el){
      para aqui, mesmo se um botao antigo aparecer na tela. */
   if(PILOT_ONLY&&action.indexOf("pilot-")!==0&&
      action.indexOf("rua-")!==0&&
-     ["toggle-theme","courier-center","courier-sos","nav-voice-toggle",
+     ["toggle-theme","courier-center","courier-sos","nav-voice-toggle","nav-voice-open",
       "courier-nav-fit","close-sheet","overlay-bg","install-app",
       "map-clean-toggle","gain-eye","open-pin-map","go-piloto",
       "emergency-call","vv-voice-pick","vv-voice-tone",
@@ -35765,21 +35786,29 @@ async function doActionInner(action,el){
       case "courier-board": openCourierBoard();break;
       case "courier-bag": openCourierBag();break;
       case "courier-sos": openCourierSos();break;
+      case "nav-voice-open": openNavVoiceSheet();break;
       case "courier-center": centerCourierMap();break;
       case "nav-voice-toggle": {
         S.navVoiceOn=!S.navVoiceOn;lsSet("vv_nav_voice",S.navVoiceOn);
         var vb=document.getElementById("nav-voice-btn");
         if(vb){
           vb.className="cnav-fab voice"+(S.navVoiceOn?" on":" off");
-          vb.innerHTML=appIcon("megafone");
-          vb.setAttribute("aria-label",S.navVoiceOn
-            ?"Voz do trajeto ligada. Toque para desligar."
-            :"Voz do trajeto desligada. Toque para ligar.");
+          vb.innerHTML=appIcon("megafone")+'<span class="voice-l">Voz</span>';
+          vb.setAttribute("aria-label","Opções da voz do trajeto. "+
+            (S.navVoiceOn?"Voz ligada.":"Voz desligada."));
+        }
+        var tb=document.getElementById("nav-voice-toggle-btn");
+        if(tb){
+          tb.className="btn "+(S.navVoiceOn?"dark":"ghost")+" big";
+          tb.setAttribute("aria-pressed",S.navVoiceOn?"true":"false");
+          tb.textContent=S.navVoiceOn
+            ?"🔊 Voz ligada — tocar para desligar"
+            :"🔇 Voz desligada — tocar para ligar";
         }
         if(!S.navVoiceOn&&!S.callId)vvStopSpeak();
         if(S.navVoiceOn&&!vvVoiceAvailable()){
           toast("🔇 Este aparelho está sem voz para o app falar. "+
-            "Use Testar a voz na folha do piloto para conferir.",6200);
+            "Use Ouvir teste aqui para conferir.",6200);
         }else{
           toast(S.navVoiceOn?"🔊 Voz do trajeto ligada.":"🔇 Voz do trajeto desligada.");
           if(S.navVoiceOn)speakNav("Voz do trajeto ligada.",true);
