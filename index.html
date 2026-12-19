@@ -1807,6 +1807,21 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .pg-invite-qr{width:min(230px,72vw);margin:10px auto;background:#fff;border-radius:14px;padding:8px}.pg-invite-qr svg{display:block;width:100%;height:auto}
 .pg-invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pg-invite-actions .btn{min-height:50px}
 .pg-directory{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin:10px 0;background:var(--card,#fff)}
+/* 1.8.208 folha Contatos simples (so Piloto) */
+.pg-home-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 4px}
+.pg-home-btns .btn{min-height:56px;font-size:16px;line-height:1.15}
+.pg-slogan{font-size:12.5px;font-weight:800;opacity:.72;margin:2px 0 8px}
+.pg-slogan b{color:#C40010}
+.pg-sec{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin:14px 0 2px}
+.pg-back-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.pg-back-row h3{margin:0;font-size:19px}
+.pg-chips{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
+.pg-chip{border:1.5px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:7px 12px;font-weight:850;cursor:pointer}
+.pg-notfound{border:1.5px solid #FFC400;background:#FFF7DB;border-radius:16px;padding:11px;margin:10px 0}
+.pg-notfound strong{font-size:16px}
+.pg-pick.on{border-color:#0E9F4E;background:#EAF7EF}
+.pg-checkline{font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;margin:8px 0}
+.pg-checkline .dot{width:10px;height:10px;border-radius:50%;background:#0E9F4E;flex:none}
 .pg-found{display:flex;gap:10px;align-items:center;border:1.5px solid #0E9F4E;background:rgba(14,159,78,.08);border-radius:14px;padding:10px;margin:9px 0}.pg-found .grow{flex:1;min-width:0}
 .pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
@@ -4438,7 +4453,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.207"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.208"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -28483,7 +28498,7 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   extraRulesMissing:false,privateFor:"",recording:null,lastNoteSentAt:0,
   nearestUid:"",stopTrack:{},stoppedAlerts:{},stoppedMin:20,
   createPick:{},inviteContacts:[],inviteOpen:false,inviteScroll:false,inviteExpiresAt:0,
-  directoryResult:null,directoryMsg:"",directoryBusy:false,
+  directoryResult:null,directoryMsg:"",directoryBusy:false,contactsView:"",contactsQuery:"",directoryPhone:"",directoryNotFound:false,
   sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
   lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
   summaryRulesMissing:false,riskCircles:{},riskLabels:{},lastRiskSeen:{},lastRiskToggleAt:0,riskRulesMissing:false,riskCloudOk:false,riskTimer:null,quickStripTimer:null,savedGroups:[],showEntry:false,lastPresenceAt:0,presenceBusy:false,lastResumeAt:0};
@@ -28908,7 +28923,7 @@ async function pgAfterJoin(group,inviteCode,hours,sharePhone){
   if(pos)pgPushPosition(pos,null,true);
   render();openPilotGroup();
 }
-async function pgCreateGroup(){
+async function pgCreateGroup(simple){
   if(!pgAllowed()){toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);return}
   if(PG.busy)return;
   var prof=pgProfile();
@@ -28918,14 +28933,14 @@ async function pgCreateGroup(){
   }
   var name=(fieldVal("pg-name")||"Grupo da noite").trim().slice(0,40)||"Grupo da noite";
   var picked=pgContactsAll().filter(function(c){return PG.createPick[c.uid]});
-  var kind=PG.groupKind==="temporary"?"temporary":"permanent";
+  var kind=simple?"permanent":(PG.groupKind==="temporary"?"temporary":"permanent");
   var tempHours=[1,4,8].indexOf(PG.tempHours)>=0?PG.tempHours:4;
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
-  var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
-  if(!(await pgConsentLocation()))return;
+  var sharePhone=simple?false:!!(document.getElementById("pg-share-phone")||{}).checked;
+  if(!simple&&!(await pgConsentLocation()))return;
   PG.busy=true;
   try{
-    var got=await pgRequestPosition();
+    var got=simple?{pos:null,coords:null,error:""}:await pgRequestPosition();
     var t=now(),groupId="g"+pgRandomHex(24),code=pgNewInviteCode();
     var group={name:name,ownerUid:pgUid(),kind:kind,createdAt:t,updatedAt:t,
       expiresAt:kind==="permanent"?0:t+tempHours*3600000};
@@ -28958,12 +28973,15 @@ async function pgCreateGroup(){
     }
     group.id=groupId;
     PG.inviteContacts=picked;PG.inviteOpen=true;PG.inviteScroll=true;PG.createPick={};
+    PG.contactsView="";PG.sheetTab="grupos";
     await pgAfterJoin(group,code,hours,sharePhone);
     toast(PG.rulesOld
       ?"Grupo criado no formato antigo. Para permanente/temporário firme, falta publicar as regras novas do banco."
+      :(simple
+      ?"Grupo criado e salvo. Você está offline nele; fique online quando quiser. Mande o convite para os colegas marcados."
       :(got.pos
       ?"Grupo criado. Mande o convite para os colegas."
-      :("Grupo criado, mas sua localização não ligou. "+got.error)),9000);
+      :("Grupo criado, mas sua localização não ligou. "+got.error))),9000);
   }catch(e){toast(pgErrorText(e),8000);openPilotGroup()}
   finally{PG.busy=false}
 }
@@ -29855,7 +29873,7 @@ async function pgDirectorySync(on){
 async function pgDirectorySearch(){
   if(!pgAllowed()||PG.directoryBusy)return;
   var phone=pgDirectoryPhone(fieldVal("pg-directory-phone"));
-  PG.directoryResult=null;
+  PG.directoryResult=null;PG.directoryPhone=phone;PG.directoryNotFound=false;
   if(!phone){
     PG.directoryMsg="Digite o número completo com DDD.";
     pgRefreshUi();return;
@@ -29883,8 +29901,9 @@ async function pgDirectorySearch(){
     }else if(doc&&doc.uid===pgUid()){
       PG.directoryMsg="Esse é o seu número.";
     }else{
-      PG.directoryMsg="Não achei ninguém com esse número. A pessoa precisa "+
-        "autorizar “ser encontrada pelo meu número” no Piloto dela, ou te mandar o convite de contato.";
+      PG.directoryNotFound=true;
+      PG.directoryMsg="Não achei esse número no Piloto. Pode ser que a pessoa "+
+        "ainda não tenha o Piloto ou não tenha autorizado ser encontrada pelo número.";
     }
   }catch(e){
     PG.directoryMsg="A busca pelo número ainda precisa ser liberada no banco. "+
@@ -29903,6 +29922,22 @@ function pgDirectorySave(){
   list.unshift(item);pgContactsSave(list);
   PG.directoryResult=null;PG.directoryMsg="";
   toast("👥 "+name+" salvo nos Contatos Vapt. Isso não liga localização nenhuma.",8000);
+  pgRefreshUi();
+}
+function pgContactSavePhone(){
+  var phone=PG.directoryPhone||pgDirectoryPhone(fieldVal("pg-directory-phone"));
+  var name=(fieldVal("pg-phone-name")||"").trim().slice(0,40);
+  if(!phone){toast("Digite o número completo com DDD.",6000);return}
+  if(!name){toast("Escreva o nome do colega.",5000);return}
+  var uid="tel"+phone;
+  var list=pgContactsAll(),cur=list.find(function(c){return c.uid===uid})||{};
+  var item={uid:uid,name:name,photoData:cur.photoData||"",
+    sharePhone:true,phone:phone,groups:cur.groups||[],
+    savedAt:cur.savedAt||now(),updatedAt:now(),source:"numero-local",semPiloto:true};
+  list=list.filter(function(c){return c.uid!==uid});
+  list.unshift(item);pgContactsSave(list);
+  PG.directoryNotFound=false;PG.directoryMsg="";PG.contactsView="";
+  toast("👥 "+name+" salvo nos seus contatos. Salvar contato não liga localização nenhuma.",8000);
   pgRefreshUi();
 }
 function pgDirectoryHtml(){
@@ -29938,19 +29973,23 @@ function pgContactsHtml(){
   if(!pgAllowed())return "";
   pgSyncActivity();
   var act=pgActivityAll();
-  var list=pgContactsAll().slice().sort(function(a,b){
+  var q=String(PG.contactsQuery||"").trim().toLowerCase();
+  var qd=q.replace(/\D/g,"");
+  var list=pgContactsAll().filter(function(c){
+    if(!q)return true;
+    if(String(c.name||"").toLowerCase().indexOf(q)>=0)return true;
+    return qd.length>=4&&String(c.phone||"").replace(/\D/g,"").indexOf(qd)>=0;
+  }).sort(function(a,b){
+    var oa=pgContactOnline(a)?1:0,ob=pgContactOnline(b)?1:0;
+    if(ob!==oa)return ob-oa;
     var aa=(act.people[a.uid]||{}).at||0,bb=(act.people[b.uid]||{}).at||0;
     if(bb!==aa)return bb-aa;
     return String(a.name||"").localeCompare(String(b.name||""));
   });
-  var h='<div class="pg-my-groups"><h3>👥 Contatos Vapt</h3>'+
-    '<p class="small">Pessoas salvas neste aparelho, como contatos do WhatsApp. '+
-    '<strong>Contato salvo não vê sua localização automaticamente</strong> — '+
-    'só no grupo escolhido, se estiver online, ou pelo link que você mandar.</p>';
-  h+=pgDirectoryHtml();
+  var h='<div class="pg-sec">Meus contatos</div>';
   if(!list.length)
-    h+='<p class="small">Nenhum contato salvo ainda. Salve um integrante do grupo '+
-      'ou cole o convite de contato de uma pessoa.</p>';
+    h+='<p class="small">'+(q?"Nenhum contato com essa busca.":
+      "Nenhum contato salvo ainda. Toque em Adicionar contato e digite o número do colega.")+'</p>';
   list.forEach(function(c){
     var online=pgContactOnline(c);
     var m=pgContactMember(c);
@@ -29998,19 +30037,9 @@ function pgContactsHtml(){
     }
     h+='</div>';
   });
-  h+='<div class="pilot-search-row"><input type="text" id="pg-contact-paste" '+
-    'placeholder="Cole o convite/link de contato" aria-label="Convite de contato" autocomplete="off">'+
-    '<button type="button" class="btn red" data-action="pilot-contact-paste-save">Salvar</button></div>'+
-    '<button type="button" class="btn dark big" data-action="pilot-contact-my-invite">'+
-    '🔗 Copiar meu convite de contato</button>'+
-    '<button type="button" class="btn green big" data-action="pilot-share-direct">'+
-    '📍 Compartilhar minha localização (sem grupo)</button>'+
-    '<p class="small">Quem abrir seu convite salva você como contato. '+
-    'Isso não liga localização nenhuma.</p>'+
-    '<button type="button" class="btn ghost big" data-action="pilot-contacts-clear-local">'+
-    '🗑 Apagar lista local (contatos e movimentação)</button>'+
-    '<p class="small">Apaga só neste aparelho. Não sai de grupo nenhum e '+
-    'não apaga nada dos colegas.</p></div>';
+  h+='<p class="small">Contato salvo <strong>não vê sua localização</strong>. '+
+    'Só no grupo escolhido, se estiver online, ou pelo link que você mandar. '+
+    'Segure o dedo num contato para apagar.</p></div>';
   return h;
 }
 async function pgContactAddToGroup(uid){
@@ -30043,23 +30072,30 @@ function pgTargetHtml(){
   return '<div class="pg-target">📍 Grupo atual: <strong>'+esc(PG.group.name)+
     '</strong><br><span style="font-weight:700">Localização, avisos, emojis, textos, voz, ajuda e área de risco vão só para este grupo — nunca para todos.</span></div>';
 }
-function pgMyGroupsHtml(){
+function pgMyGroupsHtml(compact){
   pgSyncActivity();
   var all=pgSavedAll();
   if(!all.groups.length)
-    return '<div class="pg-my-groups"><h3>Meus grupos</h3>'+
-    '<p class="small">Nenhum grupo ainda. Crie o seu ou entre com o convite '+
-    'de um colega — logo abaixo. Você pode guardar vários grupos e ficar '+
+    return '<div class="pg-my-groups">'+(compact?'<div class="pg-sec">Meus grupos</div>':'<h3>Meus grupos</h3>')+
+    '<p class="small">Nenhum grupo ainda. Toque em Novo grupo ou entre com o convite '+
+    'de um colega. Você pode guardar vários grupos e ficar '+
     'online em um por vez.</p></div>';
   var actAll=pgActivityAll();
-  all.groups=all.groups.slice().sort(function(a,b){
+  var _q=compact?String(PG.contactsQuery||"").trim().toLowerCase():"";
+  all.groups=all.groups.filter(function(g){
+    return !_q||String(g.name||"").toLowerCase().indexOf(_q)>=0;
+  }).sort(function(a,b){
+    var oa=(PG.group&&PG.group.id===a.groupId&&PG.members.some(function(m){return m.sharing&&m.shareUntil>now()}))?1:0;
+    var ob=(PG.group&&PG.group.id===b.groupId&&PG.members.some(function(m){return m.sharing&&m.shareUntil>now()}))?1:0;
+    if(ob!==oa)return ob-oa;
     var aa=(actAll.groups[a.groupId]||{}).at||0;
     var bb=(actAll.groups[b.groupId]||{}).at||0;
     if(bb!==aa)return bb-aa;
     return String(a.name||"").localeCompare(String(b.name||""));
   });
-  var h='<div class="pg-my-groups"><h3>Meus grupos</h3>'+
-    '<p class="small">Você pode guardar vários. Online, só em um por vez. Pressione um grupo para apagar conversa, sair ou apagar o grupo.</p>';
+  var h='<div class="pg-my-groups">'+(compact?'<div class="pg-sec">Meus grupos</div>':'<h3>Meus grupos</h3>')+
+    (compact?"":'<p class="small">Você pode guardar vários. Online, só em um por vez. Pressione um grupo para apagar conversa, sair ou apagar o grupo.</p>')+
+    (compact&&!all.groups.length?'<p class="small">Nenhum grupo com essa busca.</p>':"");
   all.groups.forEach(function(g){
     var active=PG.group&&PG.group.id===g.groupId;
     var expired=g.kind!=="permanent"&&g.expiresAt&&g.expiresAt<=now();
@@ -30094,8 +30130,10 @@ function pgMyGroupsHtml(){
         (_owner?"Apagar/encerrar: vale para todos.":"")+'</span></div>';
     }
   });
-  h+='<button type="button" class="btn dark big" data-action="pilot-group-new">'+
-    (PG.showEntry?"Fechar novo grupo":"＋ Criar ou entrar em outro grupo")+'</button></div>';
+  if(!compact)
+    h+='<button type="button" class="btn dark big" data-action="pilot-group-new">'+
+      (PG.showEntry?"Fechar novo grupo":"＋ Criar ou entrar em outro grupo")+'</button>';
+  h+='</div>';
   return h;
 }
 async function pgTurnOffGroupId(groupId){
@@ -30150,28 +30188,155 @@ function pgSheetTabsHtml(){
     '" class="'+(tab==="contatos"?"on":"")+
     '" data-action="pilot-group-tab" data-tab="contatos">Contatos Vapt</button></div>';
 }
+/* ===== Folha Contatos simples (1.8.208, so Piloto separado) =====
+   Fluxo conhecido: busca no topo, Novo grupo, Adicionar contato.
+   Visual Vapt-vupt. Sem busca aberta por nome: numero/codigo exato. */
+function pgContactsBackHtml(title){
+  return '<div class="pg-back-row"><button type="button" class="pg-mini" '+
+    'data-action="pilot-contacts-home" aria-label="Voltar para Contatos">← Voltar</button>'+
+    '<h3>'+esc(title)+'</h3></div>';
+}
+function pgNewGroupHtml(){
+  var list=pgContactsAll().slice().sort(function(a,b){
+    var oa=pgContactOnline(a)?1:0,ob=pgContactOnline(b)?1:0;
+    if(ob!==oa)return ob-oa;
+    return String(a.name||"").localeCompare(String(b.name||""));
+  });
+  var picked=list.filter(function(c){return PG.createPick[c.uid]}).length;
+  var h=pgContactsBackHtml("Novo grupo")+
+    '<div class="pg-sec">Nome do grupo</div>'+
+    '<input type="text" id="pg-name" maxlength="40" value="Grupo da noite" '+
+    'aria-label="Nome do grupo" autocomplete="off">'+
+    '<div class="pg-chips">'+
+    ["Grupo da noite","Colegas do corre","Grupo do bairro"].map(function(n){
+      return '<button type="button" class="pg-chip" data-action="pilot-group-name-suggest" data-name="'+esc(n)+'">'+esc(n)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="pg-sec">Marque os colegas</div>';
+  if(!list.length)
+    h+='<p class="small">Nenhum contato salvo ainda. Crie o grupo e mande o '+
+      'link de convite, ou volte e toque em Adicionar contato.</p>';
+  else{
+    h+='<div class="pg-pick-list">';
+    list.forEach(function(c){
+      var on=!!PG.createPick[c.uid],online=pgContactOnline(c);
+      h+='<label class="pg-pick'+(on?" on":"")+'"><input type="checkbox" data-pg-create-pick="'+
+        esc(c.uid)+'" '+(on?"checked":"")+'>'+
+        '<span class="grow">'+esc(c.name)+'<small>'+
+        (online?"● online agora":(c.semPiloto?"ainda sem o Piloto — convite vai no WhatsApp":"offline"))+
+        '</small></span></label>';
+    });
+    h+='</div><p class="small">Toque no colega para marcar. Toque de novo para desmarcar.</p>';
+  }
+  h+='<p class="small">Quem você marcar <strong>recebe o convite e entra com um toque</strong> — '+
+    'ninguém entra num grupo sem querer. O grupo nasce salvo e você fica offline '+
+    'nele até tocar Ficar online.</p>'+
+    '<button type="button" class="btn red big mt" data-action="pilot-group-create">'+
+    'Criar grupo'+(picked?" · "+picked+(picked===1?" marcado":" marcados"):"")+'</button>';
+  return h;
+}
+function pgAddContactHtml(){
+  var h=pgContactsBackHtml("Adicionar contato")+
+    '<p class="small">Digite o <strong>número completo</strong> do colega, com DDD. '+
+    'Só aparece quem autorizou ser encontrado assim — não existe lista de pessoas.</p>'+
+    '<div class="pilot-search-row"><input type="tel" id="pg-directory-phone" '+
+    'inputmode="tel" autocomplete="tel" placeholder="Digite o número do colega" '+
+    'aria-label="Número completo com DDD" value="'+esc(PG.directoryPhone?fmtPhone(PG.directoryPhone):"")+'">'+
+    '<button type="button" class="btn red" data-action="pilot-directory-search" '+
+    (PG.directoryBusy?"disabled":"")+'>'+(PG.directoryBusy?"Procurando…":"Buscar")+'</button></div>';
+  if(PG.directoryMsg&&!PG.directoryNotFound)
+    h+='<p class="small" role="status">'+esc(PG.directoryMsg)+'</p>';
+  if(PG.directoryResult){
+    var r=PG.directoryResult;
+    h+='<div class="pg-found"><div class="pg-ava">'+
+      (r.photoData?'<img src="'+esc(r.photoData)+'" alt="">':"🛵")+'</div>'+
+      '<div class="grow"><strong>'+esc(r.name)+'</strong>'+
+      '<div class="small">Encontrado pelo número que você digitou.</div></div></div>'+
+      '<div class="pg-sec">Nome do colega</div>'+
+      '<input type="text" id="pg-directory-name" maxlength="40" value="'+esc(r.name)+'">'+
+      '<button type="button" class="btn green big mt" data-action="pilot-directory-save">Salvar contato</button>';
+  }else if(PG.directoryNotFound){
+    var phone=PG.directoryPhone||"";
+    var jaTem=pgContactsAll().some(function(c){
+      return String(c.phone||"").replace(/\D/g,"")===phone});
+    h+='<div class="pg-notfound"><strong>Não está nos seus contatos</strong>'+
+      '<p class="small" style="margin:4px 0 0">É só escrever o nome dele e salvar. '+
+      esc(PG.directoryMsg)+'</p></div>'+
+      (jaTem?'<p class="small">Esse número já está salvo nos seus contatos.</p>':"")+
+      '<div class="pg-sec">Nome do colega</div>'+
+      '<input type="text" id="pg-phone-name" maxlength="40" placeholder="Escreva o nome" autocomplete="off">'+
+      '<button type="button" class="btn green big mt" data-action="pilot-contact-save-phone">Salvar contato</button>'+
+      '<a class="btn dark big mt" style="display:flex;align-items:center;justify-content:center;text-decoration:none" '+
+      'target="_blank" rel="noopener" href="https://wa.me/'+(phone.length<=11?"55":"")+esc(phone)+
+      '?text='+encodeURIComponent("Oi! Estou usando o Vapt-vupt Piloto, o app do seu corre, para rodarmos em grupo com segurança. Entra aqui: "+pgContactInviteUrl())+
+      '">Convidar no WhatsApp</a>'+
+      '<p class="small center">se ele ainda não tem o Piloto</p>';
+  }
+  h+='<p class="small">Salvar contato <strong>não liga localização nenhuma</strong>. '+
+    'É só guardar a pessoa, igual à agenda do celular.</p>'+
+    '<div class="pg-sec">Recebeu um convite?</div>'+
+    '<div class="pilot-search-row"><input type="text" id="pg-contact-paste" '+
+    'placeholder="Cole o convite/link de contato" aria-label="Convite de contato" autocomplete="off">'+
+    '<button type="button" class="btn red" data-action="pilot-contact-paste-save">Salvar</button></div>'+
+    '<button type="button" class="btn dark big" data-action="pilot-contact-my-invite">'+
+    '🔗 Copiar meu convite de contato</button>'+
+    '<p class="small">Quem abrir seu convite salva você como contato. Isso não liga localização nenhuma.</p>'+
+    pgFindableHtml();
+  return h;
+}
+function pgFindableHtml(){
+  var prof=pgProfile(),on=pgFindable();
+  return '<label class="pg-check"><input type="checkbox" id="pg-findable" '+
+    (on?"checked":"")+' data-pg-findable> <span>Permitir que me encontrem '+
+    'pelo meu número'+(prof.phone?(" "+esc(fmtPhone(prof.phone))):"")+
+    '. Só quem digitar o número completo vê meu nome/foto para salvar contato. '+
+    'Não mostra minha localização.</span></label>';
+}
+function pgContactsHomeHtml(){
+  if(PG.contactsView==="novo-grupo")return pgNewGroupHtml();
+  if(PG.contactsView==="add-contato")return pgAddContactHtml();
+  var q=String(PG.contactsQuery||"").trim();
+  var qd=q.replace(/\D/g,"");
+  var h='<div class="pilot-search-row"><input type="search" id="pg-contacts-search" '+
+    'placeholder="Buscar grupo, contato ou digitar o número" aria-label="Buscar grupo ou contato" '+
+    'autocomplete="off" value="'+esc(q)+'"></div>'+
+    '<div class="pg-home-btns">'+
+    '<button type="button" class="btn red" data-action="pilot-contacts-new-group">＋ Novo grupo</button>'+
+    '<button type="button" class="btn green" data-action="pilot-contacts-add">＋ Adicionar contato</button></div>';
+  if(qd.length>=10){
+    var jaTem=pgContactsAll().some(function(c){
+      return String(c.phone||"").replace(/\D/g,"").slice(-11)===qd.slice(-11)});
+    if(!jaTem)
+      h+='<div class="pg-notfound"><strong>Não está nos seus contatos</strong>'+
+        '<p class="small" style="margin:4px 0 8px">'+esc(fmtPhone(qd))+'</p>'+
+        '<button type="button" class="btn green" data-action="pilot-contacts-add-number" data-phone="'+esc(qd)+'">Adicionar esse número</button></div>';
+  }
+  h+=pgMyGroupsHtml(true)+pgContactsHtml()+
+    '<button type="button" class="btn green big" data-action="pilot-share-direct">'+
+    '📍 Compartilhar minha localização (sem grupo)</button>'+
+    '<button type="button" class="btn ghost big" data-action="pilot-contacts-clear-local">'+
+    '🗑 Apagar lista local (contatos e movimentação)</button>'+
+    '<p class="small">Apaga só neste aparelho. Não sai de grupo nenhum e não apaga nada dos colegas.</p>';
+  return h;
+}
 function pgSheetHtml(){
   if(!pgAllowed())
     return '<div class="warnbox">Rodar em Grupo e só no Vapt-vupt Piloto separado.</div>';
+  if(PG.sheetTab==="contatos")return pgContactsHomeHtml();
   if(PG.rulesMissing)
     return '<div class="warnbox mb"><strong>Falta liberar uma vez no banco.</strong><br>'+
       'O Rodar em Grupo ainda não funciona ao vivo. Peca o passó ao Muse; '+
       'depois que Francisco publicar as regras novas, ele passa a funcionar. '+
-      'Sua rota segue normal.</div>'+pgSheetTabsHtml()+
-      (PG.sheetTab==="contatos"?pgContactsHtml():pgEntryHtml());
-  if(!PG.group)return pgSheetTabsHtml()+(PG.sheetTab==="contatos"
-    ?pgContactsHtml()
-    :pgMyGroupsHtml()+
+      'Sua rota segue normal.</div>'+pgEntryHtml();
+  if(!PG.group)return pgMyGroupsHtml()+
      (pgSavedAll().groups.length&&!PG.showEntry?"":pgEntryHtml())+
-     pgRiskHtml()+pgLegendHtml());
+     pgRiskHtml()+pgLegendHtml();
   var mine=pgMyMember(),sharing=pgSharing(mine),owner=pgIsOwner();
   var onlineCount=PG.members.filter(function(m){
     return m.sharing&&m.shareUntil>now()}).length;
   var helpOthers=PG.members.filter(function(m){
     return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
   var myHelp=mine&&mine.helpAt&&pgHelpActive(mine);
-  if(PG.sheetTab==="contatos")return pgSheetTabsHtml()+pgContactsHtml();
-  var h=pgSheetTabsHtml()+pgMyGroupsHtml()+pgTargetHtml()+(PG.showEntry?pgEntryHtml():"");
+  var h=pgMyGroupsHtml()+pgTargetHtml()+(PG.showEntry?pgEntryHtml():"");
   helpOthers.forEach(function(m){
     h+='<div class="warnbox mb">🆘 <strong>'+esc(m.name||"Colega")+
       ' pediu ajuda.</strong><br>'+esc(pgStatusText(m))+
@@ -30227,6 +30392,8 @@ function pgSheetHtml(){
   h+='<h3>Integrantes</h3>'+
     (PG.members.length?PG.members.map(pgMemberHtml).join("")
       :'<p class="small">Carregando integrantes…</p>');
+  if(owner)h+='<div class="pg-directory"><h3>Tipo do grupo</h3>'+pgKindHtml()+
+    '<button type="button" class="btn dark big" data-action="pilot-group-kind-save">Salvar tipo do grupo</button></div>';
   h+=pgSummaryHtml();
   h+=pgShieldHtml();
   h+='<div class="pg-foot">'+(owner
@@ -30271,10 +30438,11 @@ function pgEntryHtml(){
     (pending?'<div class="warnbox mb"><strong>Convite recebido.</strong><br>Confira seu nome/perfil e toque Entrar no grupo abaixo.</div>':"")+
     '<h3>Criar grupo</h3>'+
     '<input type="text" id="pg-name" maxlength="40" value="Grupo da noite" '+
-    'aria-label="Nome do grupo" autocomplete="off">'+pgKindHtml()+
+    'aria-label="Nome do grupo" autocomplete="off">'+
     pgCreatePickHtml()+
-    '<h3>Ficar online por quanto tempo?</h3>'+pgHoursHtml()+pgPhoneCheckHtml()+
-    '<button type="button" class="btn red big mt" data-action="pilot-group-create">Criar grupo fechado</button>'+
+    '<p class="small">O grupo nasce salvo e você fica offline nele. Tipo do grupo, '+
+    'tempo online e mostrar telefone você escolhe dentro do grupo, quando quiser.</p>'+
+    '<button type="button" class="btn red big mt" data-action="pilot-group-create">Criar grupo</button>'+
     '<h3>Entrar com convite</h3>'+
     '<input type="text" id="pg-code" maxlength="24" value="'+esc(pgFormatCode(pending))+'" '+
     'placeholder="Cole o link ou código do convite" aria-label="Código do convite" autocomplete="off" '+
@@ -30286,16 +30454,18 @@ function pgEntryHtml(){
 
 function openPilotGroup(tab){
   if(tab==="contatos"||tab==="grupos")PG.sheetTab=tab;
+  if(tab==="contatos"){PG.contactsView="";PG.contactsQuery=""}
   if(!pgAllowed()){
     toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);
     return;
   }
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    appIcon("pessoas")+' '+(PG.group?esc(PG.group.name):'Rodar em Grupo')+'</h2>'+
+    appIcon("pessoas")+' '+(PG.sheetTab==="contatos"?'Contatos':(PG.group?esc(PG.group.name):'Rodar em Grupo'))+'</h2>'+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
-    '<p class="pilot-sub">Exclusivo do Vapt-vupt Piloto. Grupo fechado, '+
-    'só para quem você convidar.</p></div>'+
+    '<p class="pilot-sub">'+(PG.sheetTab==="contatos"
+      ?'Vapt-vupt Piloto, o app do seu corre. Grupos e contatos num lugar só.'
+      :'Exclusivo do Vapt-vupt Piloto. Grupo fechado, só para quem você convidar.')+'</p></div>'+
     '<div class="pilot-sheet-body"><div id="pg-sheet-box">'+
     pgSheetHtml()+'</div></div>';
   openSheet(h,"pilot-group",null);
@@ -32063,11 +32233,22 @@ async function pgBoot(){
     setTimeout(function(){openPilotGroup()},650);
   }
 }
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(!t||!pgAllowed()||t.id!=="pg-contacts-search")return;
+  PG.contactsQuery=t.value;
+  var pos=t.selectionStart;
+  pgRefreshUi();
+  var i=document.getElementById("pg-contacts-search");
+  if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_e){}}
+});
 document.addEventListener("change",function(e){
   var t=e.target;
   if(!t||!pgAllowed())return;
   if(t.hasAttribute&&t.hasAttribute("data-pg-create-pick")){
-    PG.createPick[t.getAttribute("data-pg-create-pick")]=!!t.checked;return;
+    PG.createPick[t.getAttribute("data-pg-create-pick")]=!!t.checked;
+    if(PG.contactsView==="novo-grupo")pgRefreshUi();
+    return;
   }
   if(t.hasAttribute&&t.hasAttribute("data-pg-findable")){
     pgDirectorySync(!!t.checked);
@@ -42292,7 +42473,35 @@ async function doActionInner(action,el){
         PG.tempHours=Number(el.getAttribute("data-hours"))||4;
         pgRefreshUi();break}
       case "pilot-group-end": await pgEndGroup();break;
-      case "pilot-group-create": await pgCreateGroup();break;
+      case "pilot-contacts-home":
+        PG.contactsView="";PG.directoryNotFound=false;PG.directoryResult=null;pgRefreshUi();break;
+      case "pilot-contacts-new-group":
+        PG.contactsView="novo-grupo";PG.createPick={};pgRefreshUi();break;
+      case "pilot-contacts-add":
+        PG.contactsView="add-contato";pgRefreshUi();
+        setTimeout(function(){var i=document.getElementById("pg-directory-phone");if(i)i.focus()},80);break;
+      case "pilot-contacts-add-number":
+        PG.directoryPhone=pgDirectoryPhone(el.getAttribute("data-phone"));
+        PG.contactsView="add-contato";PG.directoryNotFound=false;PG.directoryResult=null;
+        pgRefreshUi();await pgDirectorySearch();break;
+      case "pilot-group-name-suggest": {
+        var _ni=document.getElementById("pg-name");
+        if(_ni)_ni.value=el.getAttribute("data-name")||"Grupo da noite";
+        break}
+      case "pilot-contact-save-phone": pgContactSavePhone();break;
+      case "pilot-group-kind-save": {
+        if(!PG.group||!pgIsOwner())break;
+        var _kind=PG.groupKind==="temporary"?"temporary":"permanent";
+        var _exp=_kind==="permanent"?0:now()+([1,4,8].indexOf(PG.tempHours)>=0?PG.tempHours:4)*3600000;
+        try{
+          await pgDocUpdate("pilotGroups",PG.group.id,{kind:_kind,expiresAt:_exp,updatedAt:now()});
+          PG.group.kind=_kind;PG.group.expiresAt=_exp;
+          pgRememberGroup(PG.group,{});
+          toast(_kind==="permanent"?"Grupo permanente salvo. Cada um fica online quando quiser.":
+            "Grupo temporário salvo. Ele termina sozinho no prazo.",7000);
+        }catch(e){toast("Não consegui salvar o tipo do grupo agora. "+pgErrorText(e),8000)}
+        pgRefreshUi();break}
+      case "pilot-group-create": await pgCreateGroup(true);break;
       case "pilot-group-join": await pgJoinGroup();break;
       case "pilot-directory-search": await pgDirectorySearch();break;
       case "pilot-directory-save": pgDirectorySave();break;
