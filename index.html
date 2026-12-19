@@ -1704,6 +1704,38 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
   .cnav-top.separado-nav .cnav-meta .time{font-size:18px}
   .cnav-top.separado-nav .cnav-meta .prazo{display:none}
 }
+/* 1.8.175/1.8.168 (dono, "Todos"): navegacao basica nos DOIS
+   pilotos — virada grande, depois-da-virada, contagem, avisos
+   honestos (GPS fraco/sem internet/rua) e Errei a rua. */
+.cnav-top.piloto-nav .cnav-turn{font-size:21px;line-height:1.18}
+.cnav-top.piloto-nav .cnav-turn .t-dist{font-size:22px}
+.cnav-top.piloto-nav .cnav-meta{align-items:center;gap:8px;margin-top:5px}
+.cnav-top.piloto-nav .cnav-meta .dest-name{font-size:14px}
+.cnav-top.piloto-nav .cnav-meta .dist{font-size:25px;line-height:1}
+.cnav-top.piloto-nav .cnav-meta .time{font-size:21px;line-height:1;font-weight:950;color:#fff}
+.cnav-nextnext{display:none;margin-top:4px;font-size:13.5px;font-weight:850;color:#FFE9A8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnav-nextnext.show{display:block}
+.cnav-turnbar{display:none;height:7px;border-radius:99px;background:rgba(255,255,255,.22);
+  margin-top:6px;overflow:hidden}
+.cnav-turnbar.show{display:block}
+.cnav-turnbar>i{display:block;height:100%;width:0;border-radius:99px;background:#FFC400;
+  transition:width .45s linear}
+.cnav-hint{display:none;margin-top:5px;font-size:13px;font-weight:850;line-height:1.25;
+  color:#FFE9A8}
+.cnav-hint.show{display:block}
+.cnav-hint.bad{color:#FFB3A7}
+.cnav-wrong{flex:none;width:72px;border:2px solid #E3B505;border-radius:999px;
+  background:#FFF3CC;color:#5B4300;font-family:inherit;font-weight:950;
+  font-size:13.5px;line-height:1.1;min-height:62px;padding:4px}
+.cnav-wrong:active{transform:scale(.96)}
+@media(max-width:380px){
+  .cnav-top.piloto-nav .cnav-turn{font-size:19px}
+  .cnav-top.piloto-nav .cnav-turn .t-dist{font-size:20px}
+  .cnav-top.piloto-nav .cnav-meta .dist{font-size:22px}
+  .cnav-top.piloto-nav .cnav-meta .time{font-size:18px}
+  .cnav-wrong{width:64px;font-size:12.5px}
+}
 .pilot-tabbar.separado{grid-template-columns:.72fr 1.42fr .92fr 60px .92fr .92fr}
 .pilot-tabbar.separado .pt-group-l{font-size:9.5px;line-height:1.05;
   white-space:normal;text-align:center}
@@ -4127,8 +4159,8 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.167"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.174"; /* so Vapt-vupt Piloto separado */
+var APP_VERSION="1.8.168"; /* delivery/principal (nome antigo) */
+var PILOT_VERSION="1.8.175"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -24215,7 +24247,8 @@ function courierAnimLoop(ts){
      em vez de parar e pular — previsao curta (max 2 s), so
      navegando e andando; o GPS novo corrige na hora */
   if(target&&navIsActive()&&courierHeading!=null&&
-     courierSpeed!=null&&courierSpeed>2&&courierLocalAt){
+     courierSpeed!=null&&courierSpeed>2&&courierLocalAt&&
+     !(NAVRT.pilotNav&&courierAccuracy!=null&&courierAccuracy>50)){
     var ageMs=Math.min(2000,Math.max(0,Date.now()-courierLocalAt));
     if(ageMs>120){
       var distM=courierSpeed*ageMs/1000;
@@ -24250,15 +24283,16 @@ function courierAnimLoop(ts){
   var navAtiva=navIsActive();
   var headingUp=navAtiva&&courierFollow&&
     courierHeading!=null&&!isNaN(courierHeading)&&
-    (courierSpeed==null||courierSpeed>1.2);
+    (NAVRT.pilotNav?(courierSpeed!=null&&courierSpeed>1.2)
+      :(courierSpeed==null||courierSpeed>1.2));
   if(headingUp){
     if(courierAnim.headingSmooth==null)
       courierAnim.headingSmooth=courierHeading;
     else{
       var dh=angleDelta(courierAnim.headingSmooth,courierHeading);
-      if(Math.abs(dh)>3) /* zona morta: não treme com ruído do GPS */
+      if(Math.abs(dh)>(NAVRT.pilotNav?5:3)) /* zona morta: não treme com ruído do GPS */
         courierAnim.headingSmooth=
-          (courierAnim.headingSmooth+dh*(1-Math.exp(-dt/450))+360)%360; /* 1.8.58: rumo acompanha a curva mais rapido */
+          (courierAnim.headingSmooth+dh*(1-Math.exp(-dt/(NAVRT.pilotNav?650:450)))+360)%360;
     }
   }
   var targetRot=(navAtiva&&courierFollow&&
@@ -24299,9 +24333,11 @@ function courierAnimLoop(ts){
            quadro obriga recarregar os blocos sem parar e, com rede
            lenta, o mapa pode apagar (conferencia 1.8.41) */
         var curZ=courierMap.getZoom(),wantZ=navTargetZoom();
+        /* zoom manual do piloto vale por 20 s; ◎ volta ao automatico */
         if(Math.abs(wantZ-curZ)>=1&&
+           !(NAVRT.pilotNav&&Date.now()<NAVRT.manualZoomUntil)&&
            ts-(courierAnim.lastZoomAt||0)>2500){
-          courierAnim.lastZoomAt=ts;
+          courierAnim.lastZoomAt=ts;NAVRT.autoZoomAt=Date.now();
           zoomArg=curZ+(wantZ>curZ?1:-1);
         }
       }
@@ -24334,6 +24370,18 @@ function navTargetZoom(){
   var d=turn!=null?turn:rem;
   /* 1.8.70: zoom INTEIRO — fracionado borrava os blocos e cada
      degrau recarregava o mapa inteiro (video do dono 20:43) */
+  if(NAVRT.pilotNav){
+    /* 1.8.175/1.8.168: zoom conforme a velocidade nos dois
+       pilotos — devagar aproxima a esquina, rapido afasta para
+       ver mais caminho; perto da virada aproxima de qualquer
+       jeito. Degraus inteiros e troca no maximo 1x/2,5s (anim). */
+    var kmh=(courierSpeed!=null&&courierSpeed>0)?courierSpeed*3.6:0;
+    if(d!=null&&d<110)return 18;
+    if(kmh<16)return (d!=null&&d<350)?18:17;
+    if(kmh<38)return (d!=null&&d<220)?18:17;
+    if(kmh<58)return (d!=null&&d<300)?17:16;
+    return (d!=null&&d<350)?17:15;
+  }
   if(d==null)return 17;
   if(d<120)return 18;
   if(d<600)return 17;
@@ -24577,6 +24625,8 @@ function initCourierMap(){
   });
   courierMap.on("zoomstart",function(){
     if(NAVRT.routePreviewActive)pilotRoutePreviewTouch();
+    else if(NAVRT.pilotNav&&Date.now()-NAVRT.autoZoomAt>1200)
+      NAVRT.manualZoomUntil=Date.now()+20000;
   });
   courierMap.on("zoomend",function(){
     if(courierMap)courierMapUserZoom=courierMap.getZoom();
@@ -24609,6 +24659,7 @@ function updateCourierMapMarker(){
   navOnGpsMove(pos,!courierMarker);
 }
 function centerCourierMap(){
+  NAVRT.manualZoomUntil=0; /* ◎ volta ao zoom automatico */
   if(NAVRT.routePreviewActive)pilotRoutePreviewClose(false);
   else if(typeof pilotRoutePreviewCancel==="function")
     pilotRoutePreviewCancel();
@@ -24650,7 +24701,9 @@ var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   routePreviewTick:null,altRoutes:[],
   fetchCtrl:null,fetchStartedAt:0,lastRerouteAt:0,offSince:0,offFirstPos:null,
   offPrev:null,offStrong:false,projRoute:null,lastAlong:null,altFetchSeq:0,
-  rerouteStartedAt:0,lastRerouteMs:null,altFetchAt:0,altFetchPos:null};
+  rerouteStartedAt:0,lastRerouteMs:null,altFetchAt:0,altFetchPos:null,
+  pilotNav:false,manualZoomUntil:0,autoZoomAt:0,warnKey:"",offlineRoute:false,
+  gpsWeak:false,uncertaintyLayer:null,safeRoute:null};
 function navIsActive(){
   var m=me();
   if(S.screen==="piloto")
@@ -30840,6 +30893,10 @@ function openPilotConfirm(dest,keepNoCharge){
        "o trajeto particular fica guardado e volta depois da entrega.</span></button>"
       :'<div class="warnbox">⏳ <strong>Aguardando aprovação do Adm</strong> para '+
        'receber chamadas das lojas. O trajeto particular funciona normalmente.</div>')+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-safe-route-toggle">'+
+    '<span class="grow">'+(navPilotSafeOn()?"🛡️ Caminho mais seguro: ligado":"🛡️ Caminho mais seguro: desligado")+
+    '<span class="s-sub">Evita alagamento/rua interditada avisados por colegas, mesmo um pouco mais longe. Rua de terra sem aviso o mapa pode não saber.</span></span>'+
+    '<span class="chev">›</span></button>'+
     '<button type="button" class="btn ghost btn-block mt" data-action="pilot-voice-test">🔊 Testar a voz</button>'+
     '<p class="small center" id="pilot-voice-status" role="status"></p>'+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
@@ -31010,7 +31067,11 @@ function openPilotMore(){
         ?"Agora está sem cobrar. Toque só se for cobrar do cliente."
         :"Agora vai cobrar na chegada. Toque para não cobrar.")+
       '</span></span><span class="chev">›</span></button>';
-  h+='<button type="button" class="pilot-row-btn" data-action="pilot-go-home">'+
+  h+='<button type="button" class="pilot-row-btn" data-action="pilot-safe-route-toggle">'+
+    '<span class="grow">'+(navPilotSafeOn()?"🛡️ Caminho mais seguro: ligado":"🛡️ Caminho mais seguro: desligado")+
+    '<span class="s-sub">Evita avisos conhecidos de alagamento/interdição. Sem promessa de segurança absoluta.</span></span>'+
+    '<span class="chev">›</span></button>'+
+    '<button type="button" class="pilot-row-btn" data-action="pilot-go-home">'+
     '<span class="grow">🏠 Casa</span><span class="chev">›</span></button>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-favorites">'+
     '<span class="grow">⭐ Favoritos e clientes</span><span class="chev">›</span></button>'+
@@ -31206,12 +31267,15 @@ function pilotNavHtml(){
     "O botão Cheguei continua funcionando.</span></div></div>"+
     '<div class="cmap" id="courier-map" aria-label="Mapa do trajeto particular"></div>'+
     '<div class="cmap-attrib">© OpenStreetMap</div>';
-  h+='<div class="cnav-top'+(PILOT_ONLY?" separado-nav":"")+'">'+
+  h+='<div class="cnav-top piloto-nav'+(PILOT_ONLY?" separado-nav":"")+'">'+
     '<button class="cnav-back" data-action="pilot-minimize" '+
       'aria-label="Voltar ao mapa sem cancelar o trajeto">‹</button>'+
     '<div class="cnav-dest">'+
       '<div class="cnav-turn" id="nav-turn" aria-live="polite" '+
       'data-default="'+esc(turnDefault)+'">'+esc(turnDefault)+"</div>"+
+      '<div class="cnav-nextnext" id="nav-nextnext"></div>'+
+      '<div class="cnav-turnbar" id="nav-turnbar"><i id="nav-turnbar-fill"></i></div>'+
+      '<div class="cnav-hint" id="nav-hint" role="status"></div>'+
       '<div class="cnav-meta">'+
       '<span class="dest-name">📍 '+esc(dest.name||"Destino")+"</span>"+
       '<span class="dist" id="nav-dist">'+
@@ -31247,6 +31311,8 @@ function pilotNavHtml(){
      slideBtn("pilot-arrived","piloto",
        pilotStops(p).length?"📍 Cheguei na parada":"📍 Cheguei",
        "cnav-slide",true)+
+     '<button type="button" class="cnav-wrong" data-action="pilot-wrong-road" '+
+     'aria-label="Errei a rua: recalcular o trajeto agora">↩ Errei a rua</button>'+
      '<button type="button" class="cnav-more" data-action="pilot-more" '+
      'aria-label="Mais opções: compartilhar localização, emergência e cancelar trajeto">•••<br>Mais</button>'+
      "</div></div>";
@@ -31427,7 +31493,7 @@ function navResetLayers(){
      rota ficaram no mapa velho. Zerar as referencias para o
      navSyncMap redesenhar a linha no mapa novo (era isso que
      fazia a linha sumir andando). */
-  NAVRT.lineLayers=null;
+  NAVRT.lineLayers=null;NAVRT.uncertaintyLayer=null;
   if(NAVRT.route){NAVRT.route.lineLayer=null;
     NAVRT.route.casingLayer=null;NAVRT.route.traveledLayer=null;}
 }
@@ -32044,6 +32110,237 @@ function navManeuverArrowUpdate(d,proj,next){
   };
   a.raf=requestAnimationFrame(tick);
 }
+
+/* ===== 1.8.175/1.8.168: os 12 itens de navegacao (dois pilotos) ===== */
+function navPilotSafeOn(){
+  if(NAVRT.safeRoute==null)
+    NAVRT.safeRoute=!!lsGet("vv_pilot_safe_route",false);
+  return !!NAVRT.safeRoute;
+}
+function navIsNight(){
+  var h=new Date().getHours();return h>=18||h<6;
+}
+function navStepsAhead(proj){
+  var r=NAVRT.route,out=[];
+  if(!r||!proj||!r.steps)return out;
+  for(var i=0;i<r.steps.length;i++){
+    var s=r.steps[i];
+    if(!navStepMeaningful(s))continue;
+    if(s.along!=null&&s.along>proj.along+20)
+      out.push({step:s,index:i,dist:s.along-proj.along});
+  }
+  return out;
+}
+function navAlertPenaltyLine(line){
+  /* avisos conhecidos (alagamento/interditada/risco) perto da
+     linha. Rua de terra sem aviso o OSRM nao informa: nao inventa. */
+  var alerts=(typeof streetAlertsAtivas==="function")
+    ?streetAlertsAtivas():[];
+  if(!alerts.length||!line||line.length<2)return 0;
+  var step=Math.max(1,Math.floor(line.length/160)),pen=0;
+  alerts.forEach(function(a){
+    if(a.lat==null||a.lng==null)return;
+    var best=1e9;
+    for(var i=0;i<line.length;i+=step){
+      var km=haversineKm({lat:Number(a.lat),lng:Number(a.lng)},
+        {lat:line[i][0],lng:line[i][1]});
+      if(km!=null&&km*1000<best)best=km*1000;
+    }
+    if(best<180)pen+=10000+(180-best)*10;
+  });
+  return pen;
+}
+function navRouteAlertAhead(proj){
+  var alerts=(typeof streetAlertsAtivas==="function")
+    ?streetAlertsAtivas():[];
+  var best=null;
+  alerts.forEach(function(a){
+    if(a.lat==null||a.lng==null)return;
+    var pr=navProject({lat:Number(a.lat),lng:Number(a.lng)});
+    if(!pr)return;
+    var ahead=pr.along-proj.along;
+    if(ahead>-60&&ahead<900&&pr.off<220&&(!best||ahead<best.ahead))
+      best={alert:a,ahead:Math.max(0,ahead),off:pr.off};
+  });
+  return best;
+}
+function navArrivalSideText(proj,point){
+  if(!proj||!point||proj.remaining>280)return "";
+  var r=NAVRT.route;
+  if(!r||!r.line||r.line.length<3)
+    return "🏁 Destino logo à frente — confira o número.";
+  var end=r.line[r.line.length-1];
+  var before=navRoutePointAt(Math.max(0,proj.total-60));
+  if(!before)return "🏁 Destino logo à frente — confira o número.";
+  var lat0=end[0]*Math.PI/180;
+  var vx=(end[1]-before.lng)*111320*Math.cos(lat0);
+  var vy=(end[0]-before.lat)*110540;
+  var wx=(point.lng-end[1])*111320*Math.cos(lat0);
+  var wy=(point.lat-end[0])*110540;
+  var vlen=Math.sqrt(vx*vx+vy*vy)||1;
+  var lateral=(vx*wy-vy*wx)/vlen; /* + esquerda, - direita */
+  if(lateral>10)return "🏁 Destino à sua esquerda — pare com cuidado desse lado.";
+  if(lateral<-10)return "🏁 Destino à sua direita — pare com cuidado desse lado.";
+  return "🏁 Destino logo à frente — o mapa não sabe o lado; confira o número.";
+}
+function navSaveOfflineRoute(d,routeKey){
+  if(!d||d.kind!=="piloto"||!NAVRT.route)return;
+  try{
+    var r=NAVRT.route;
+    var data={key:routeKey,savedAt:now(),
+      line:r.line.map(function(p){
+        return [Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6]}),
+      cum:r.cum,distance:r.distance,duration:r.duration,
+      steps:r.steps,altRoutes:NAVRT.altRoutes||[],
+      altCount:NAVRT.altCount||0};
+    var txt=JSON.stringify(data);
+    if(txt.length<900000)localStorage.setItem("vv_pilot_route_offline",txt);
+  }catch(e){}
+}
+function navRestoreOfflineRoute(d,routeKey){
+  if(!d||d.kind!=="piloto")return false;
+  try{
+    var raw=localStorage.getItem("vv_pilot_route_offline");
+    if(!raw)return false;
+    var data=JSON.parse(raw);
+    if(!data||data.key!==routeKey||!data.line||data.line.length<2)
+      return false;
+    NAVRT.route={line:data.line,cum:data.cum,
+      distance:data.distance,duration:data.duration,
+      steps:data.steps||[],lineLayer:null,casingLayer:null};
+    NAVRT.routeKey=routeKey;NAVRT.fallback=false;
+    NAVRT.offlineRoute=true;
+    NAVRT.altRoutes=data.altRoutes||[];
+    NAVRT.altCount=data.altCount||NAVRT.altRoutes.length;
+    NAVRT.projRoute=NAVRT.route;NAVRT.lastAlong=null;NAVRT.disp=null;
+    navDrawRouteLine(data.line,false);
+    navShowStatus("Sem internet — seguindo pelo trajeto guardado "+
+      "neste aparelho. O mapa pode ficar sem blocos novos.","warn");
+    return true;
+  }catch(e){return false}
+}
+function navPilotHintUpdate(d,proj,nextStep,point,pos){
+  var hint=document.getElementById("nav-hint");
+  var nn=document.getElementById("nav-nextnext");
+  var bar=document.getElementById("nav-turnbar");
+  var fill=document.getElementById("nav-turnbar-fill");
+  if(!d||d.kind!=="piloto"||!proj){
+    if(hint){hint.className="cnav-hint";hint.textContent=""}
+    if(nn){nn.className="cnav-nextnext";nn.textContent=""}
+    if(bar)bar.className="cnav-turnbar";
+    return;
+  }
+  /* depois da virada: a proxima da proxima, quando a rua e curta */
+  var ahead=navStepsAhead(proj);
+  var first=ahead[0],second=ahead[1];
+  if(nn){
+    var showNN=!!(first&&second&&second.step.type!=="arrive"&&
+      (first.dist<380||(second.dist-first.dist)<280));
+    if(showNN){
+      var v2=navStepVerb(second.step);
+      var gap=Math.max(0,second.dist-first.dist);
+      var txt="Depois, em "+fmtNavDist(gap)+": "+v2.arrow+" "+
+        v2.verb+(second.step.name?" na "+second.step.name:"");
+      if(nn.textContent!==txt)nn.textContent=txt;
+      nn.className="cnav-nextnext show";
+    }else{nn.className="cnav-nextnext";nn.textContent=""}
+  }
+  /* contagem ate a virada: barra enche conforme aproxima */
+  if(bar&&fill){
+    if(first&&first.step.type!=="arrive"&&first.dist<450){
+      bar.className="cnav-turnbar show";
+      fill.style.width=Math.round(
+        Math.max(4,Math.min(100,(1-first.dist/450)*100)))+"%";
+    }else bar.className="cnav-turnbar";
+  }
+  /* avisos honestos, por prioridade */
+  var msg="",bad=false,warnKey="",voiceTxt="";
+  var ageMs=courierLocalAt?now()-courierLocalAt:999999;
+  var weak=(courierAccuracy!=null&&courierAccuracy>50)||ageMs>15000;
+  NAVRT.gpsWeak=weak;
+  var headDiff=null;
+  if(courierHeading!=null&&proj.bearing!=null)
+    headDiff=Math.abs(angleDelta(proj.bearing,courierHeading));
+  var wrongWay=headDiff!=null&&headDiff>130&&
+    courierSpeed!=null&&courierSpeed>3&&proj.off<45;
+  var alertAhead=navRouteAlertAhead(proj);
+  var endRoad=null;
+  ahead.forEach(function(x){
+    if(!endRoad&&x.step.type==="end of road"&&x.dist<550)endRoad=x;
+  });
+  if(weak){
+    msg="📡 GPS fraco — segurando a última posição e direção. "+
+      "Não invento onde você está.";
+    bad=true;warnKey="gps";
+  }else if(wrongWay){
+    msg="⛔ Parece contramão neste trecho — pare num lugar seguro "+
+      "e toque em Errei a rua.";
+    bad=true;warnKey="wrongway";
+    voiceTxt="Atenção: parece contramão. Pare num lugar seguro.";
+  }else if(endRoad){
+    msg="⚠️ Fim da rua em "+fmtNavDist(endRoad.dist)+
+      " — siga a seta da manobra.";
+    warnKey="endroad:"+(endRoad.step.point
+      ?endRoad.step.point.lat.toFixed(4):endRoad.index);
+    voiceTxt="Atenção: fim da rua à frente.";
+  }else if(alertAhead){
+    var a=alertAhead.alert;
+    msg=streetAlertLabel(a.type)+" em "+
+      fmtNavDist(alertAhead.ahead)+": "+(a.text||"aviso de colega")+
+      (navIsNight()&&!navPilotSafeOn()
+        ?" À noite, ligue Caminho mais seguro em Mais.":"");
+    warnKey="alert:"+a.id;
+    voiceTxt=streetAlertLabel(a.type).replace(/^\S+\s/,"")+
+      " à frente, em "+Math.round(alertAhead.ahead/10)*10+" metros.";
+  }else if(NAVRT.offlineRoute||navigator.onLine===false){
+    msg="📴 Sem internet — seguindo pelo trajeto guardado. "+
+      "Blocos novos do mapa podem não carregar.";
+    warnKey="offline";
+  }else if(proj.remaining<280){
+    msg=navArrivalSideText(proj,point);
+    warnKey="arrival";
+  }
+  if(hint){
+    if(hint.textContent!==msg)hint.textContent=msg;
+    hint.className="cnav-hint"+(msg?" show":"")+(bad?" bad":"");
+  }
+  if(voiceTxt&&warnKey&&NAVRT.warnKey!==warnKey&&S.navVoiceOn)
+    speakNav(voiceTxt,false);
+  if(warnKey)NAVRT.warnKey=warnKey;
+  /* circulo de incerteza do GPS fraco */
+  try{
+    if(weak&&courierMap&&window.L&&pos){
+      var radius=Math.max(40,Math.min(220,courierAccuracy||80));
+      if(!NAVRT.uncertaintyLayer){
+        NAVRT.uncertaintyLayer=L.circle([pos.lat,pos.lng],{
+          radius:radius,color:"#E3B505",weight:2,dashArray:"6 8",
+          fillColor:"#FFC400",fillOpacity:.12,interactive:false})
+          .addTo(courierMap);
+      }else{
+        NAVRT.uncertaintyLayer.setLatLng([pos.lat,pos.lng]);
+        NAVRT.uncertaintyLayer.setRadius(radius);
+      }
+    }else if(NAVRT.uncertaintyLayer){
+      if(courierMap)courierMap.removeLayer(NAVRT.uncertaintyLayer);
+      NAVRT.uncertaintyLayer=null;
+    }
+  }catch(e){}
+}
+window.addEventListener("offline",function(){
+  if(NAVRT.pilotNav&&navIsActive())
+    navShowStatus("Sem internet — seguindo pelo trajeto guardado "+
+      "neste aparelho. O mapa pode ficar sem blocos novos.","warn");
+});
+window.addEventListener("online",function(){
+  if(!NAVRT.pilotNav||!navIsActive())return;
+  var pos=courierPos();
+  var proj=pos&&NAVRT.route?navProject(pos):null;
+  if(NAVRT.offlineRoute||(proj&&proj.off>28)){
+    NAVRT.offlineRoute=false;
+    navShowStatus("Internet voltou — atualizando o trajeto…");
+    fetchNavRoute(3);
+  }else navShowStatus("");
+});
 function navUpdateEta(pos){
   var distEl=document.getElementById("nav-dist");
   var timeEl=document.getElementById("nav-time");
@@ -32051,6 +32348,7 @@ function navUpdateEta(pos){
   if(!distEl||!timeEl)return;
   var d=navCurrentDelivery();
   if(!d)return;
+  NAVRT.pilotNav=!!(d.kind==="piloto");
   var dest=navDestination(d);
   var point=navDestPoint(d,dest);
   var distText="—",timeText="",turnHtml="";
@@ -32079,6 +32377,7 @@ function navUpdateEta(pos){
         disp.remaining/1000/cityKmh*3600);
       timeText=fmtNavTime(etaSec);
       turnHtml=navTurnText(proj,disp);
+      navPilotHintUpdate(d,proj,nextStep,point,pos);
       navTrimRoute(proj,pos);
       navManeuverArrowUpdate(d,proj,nextStep);
       navVoiceAnnounce(d,dest,proj);
@@ -32189,12 +32488,15 @@ function navDrawRouteLine(line,dashed){
   });
   NAVRT.lineLayers=null;
   if(!line||line.length<2||!courierMap)return;
+  var _d0=navCurrentDelivery();
   /* linha bem visivel andando, no sol: contorno branco largo por
      baixo e linha vermelha grossa por cima, desenhada por cima de
      qualquer area aproximada. O percorrido entra apagado embaixo
      (navTrimRoute alimenta ele conforme a motinha anda). */
-  var traveled=L.polyline([line[0],line[0]],{color:"#8A7F72",weight:8,
-    opacity:.45,lineCap:"round",lineJoin:"round",
+  var _isPilot=!!(_d0&&_d0.kind==="piloto");
+  var traveled=L.polyline([line[0],line[0]],{
+    color:_isPilot?"#9A9186":"#8A7F72",weight:_isPilot?7:8,
+    opacity:_isPilot?.38:.45,lineCap:"round",lineJoin:"round",
     interactive:false}).addTo(courierMap);
   traveled._navRoute=true;traveled._navTraveled=true;
   var casing=L.polyline(line,{color:"#FFFFFF",weight:15,opacity:.95,
@@ -32323,6 +32625,10 @@ async function fetchNavRoute(force){
   }
   var t=now();
   var pilotReroute=!!(force===3&&d.kind==="piloto");
+  if(d.kind==="piloto"&&navigator.onLine===false&&
+     navRestoreOfflineRoute(d,navRouteKey(d,dest))){
+    navUpdateEta(pos);return;
+  }
   if(NAVRT.fetching){
     if(!pilotReroute)return;
     /* 1.8.172: pedido velho nao segura o novo. Cancela a busca
@@ -32364,6 +32670,20 @@ async function fetchNavRoute(force){
     if(!r.ok)throw new Error("osrm");
     var j=await r.json();
     var sorted=osrmDedupeRoutes(j.routes);
+    if(d.kind==="piloto"&&navPilotSafeOn()&&sorted.length>1){
+      /* caminho mais seguro: evita avisos conhecidos perto da
+         linha, mesmo um pouco mais longe; sem prometer seguranca
+         absoluta nem saber de rua de terra sem aviso */
+      sorted=sorted.slice().sort(function(a,b){
+        var la=(a.geometry&&a.geometry.coordinates||[])
+          .map(function(c){return [c[1],c[0]]});
+        var lb=(b.geometry&&b.geometry.coordinates||[])
+          .map(function(c){return [c[1],c[0]]});
+        var pa=navAlertPenaltyLine(la),pb=navAlertPenaltyLine(lb);
+        if(pa!==pb)return pa-pb;
+        return (a.duration||0)-(b.duration||0);
+      });
+    }
     /* 1.8.172/1.8.173 dois pilotos: a primeira rota boa entra JA.
        Antes, gerar corredores alternativos segurava a linha nova
        por segundos (ate o timeout de 6 s) e o piloto seguia vendo
@@ -32416,6 +32736,7 @@ async function fetchNavRoute(force){
             ?Number(s.maneuver.bearing_after):null,
           exit:s.maneuver&&s.maneuver.exit!=null
             ?Number(s.maneuver.exit):null,
+          mode:s.mode||"",drivingSide:s.driving_side||"",
           along:null,
           finalArrive:!!(s.maneuver&&s.maneuver.type==="arrive"&&
             li===legs.length-1),
@@ -32463,7 +32784,9 @@ async function fetchNavRoute(force){
       }
     }
     if(NAVRT.retryTimer){clearTimeout(NAVRT.retryTimer);NAVRT.retryTimer=null}
+    NAVRT.offlineRoute=false;
     navDrawRouteLine(line,false);
+    navSaveOfflineRoute(d,routeKey);
     vvPrefetchTiles(line,[16,17],1);
     navDrawFutureLeg(d,dest);
     navShowStatus("");
@@ -32476,6 +32799,16 @@ async function fetchNavRoute(force){
     /* 1.8.58: recalculo falhou mas ja havia rota boa — mantem a
        rota antiga na tela (nunca troca por tracejada) e tenta de
        novo em 4 s */
+    if(d.kind==="piloto"&&(navigator.onLine===false||!NAVRT.route)&&
+       navRestoreOfflineRoute(d,routeKey)){
+      if(NAVRT.retryTimer)clearTimeout(NAVRT.retryTimer);
+      NAVRT.retryTimer=setTimeout(function(){
+        NAVRT.retryTimer=null;
+        if(navIsActive()&&navigator.onLine!==false)fetchNavRoute(3);
+      },8000);
+      navUpdateEta(courierPos());
+      return;
+    }
     if(NAVRT.route&&NAVRT.routeKey===routeKey){
       if(NAVRT.retryTimer)clearTimeout(NAVRT.retryTimer);
       NAVRT.retryTimer=setTimeout(function(){
@@ -38822,6 +39155,35 @@ async function doActionInner(action,el){
           await pilotFinish(true);
         break}
       case "pilot-more": openPilotMore();break;
+      case "pilot-wrong-road": {
+        navVoiceCancelStale();
+        if(typeof navManeuverArrowClear==="function")navManeuverArrowClear();
+        NAVRT.lastRerouteAt=0;NAVRT.offSince=0;NAVRT.offFirstPos=null;
+        NAVRT.warnKey="";
+        if(navigator.onLine===false){
+          toast("Sem internet — seguindo pelo trajeto guardado. "+
+            "Assim que voltar, recalcula daqui.",5200);
+          navShowStatus("Sem internet — trajeto guardado valendo.","warn");
+        }else{
+          navShowStatus("Recalculando daqui…");
+          fetchNavRoute(3);
+        }
+        break}
+      case "pilot-safe-route-toggle": {
+        var safeOn=!navPilotSafeOn();
+        NAVRT.safeRoute=safeOn;
+        lsSet("vv_pilot_safe_route",safeOn);
+        var trip=pilotLoad();
+        if(trip){trip.routeAltIdx=0;pilotSave(trip)}
+        toast(safeOn
+          ?"🛡️ Caminho mais seguro ligado: evita avisos conhecidos, mesmo um pouco mais longe."
+          :"Caminho mais seguro desligado: vale o trajeto mais rápido.",5600);
+        if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-confirm"&&S._pilotDest)
+          openPilotConfirm(S._pilotDest,true);
+        else if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-more")
+          openPilotMore();
+        if(navIsActive()&&pilotLoad())fetchNavRoute(3);
+        break}
       case "pilot-charge-toggle": {
         var pc=pilotLoad();if(!pc||pc.casa)break;
         pc.semCobrar=!pc.semCobrar;
