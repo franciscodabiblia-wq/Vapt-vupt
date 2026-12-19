@@ -32,6 +32,6 @@
   "orientation": "portrait",
   "scope": "../",
   "short_name": "Vapt Piloto",
-  "start_url": "../?app=piloto",
+  "start_url": "../?app=piloto#/piloto",
   "theme_color": "#FC0D1A"
 }
