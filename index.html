@@ -1377,6 +1377,41 @@ main.courier-map-main .pilot-rail .pilot-nav-btn:not(.sos)::after{
   background:var(--yellow);color:var(--ink);font-size:10px;font-weight:950;
   border-radius:999px;padding:2px 6px;border:1.5px solid #fff;
   box-shadow:0 2px 8px rgba(28,23,18,.3)}
+/* 1.8.173/1.8.166 (dono): previa dos trajetos 1/3 legivel nos
+   DOIS pilotos — cartao grande com km/tempo e botoes de um toque,
+   sem cobrir a instrucao do topo nem o deslize Cheguei. */
+.pilot-route-preview-card{position:absolute;left:10px;right:10px;z-index:24;
+  bottom:calc(var(--vv-nav-sheet-h,118px) + 10px);
+  background:rgba(20,16,13,.96);color:#fff;border-radius:20px;
+  padding:12px 12px 10px;box-shadow:0 14px 36px rgba(0,0,0,.42);
+  border:2px solid rgba(255,255,255,.22)}
+.pilot-route-preview-card .prp-head{display:flex;align-items:center;gap:10px}
+.pilot-route-preview-card .prp-dot{flex:none;width:22px;height:22px;border-radius:50%;
+  border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.pilot-route-preview-card .prp-title{font-size:19px;font-weight:950;line-height:1.1}
+.pilot-route-preview-card .prp-sub{font-size:13px;font-weight:800;color:#E8DED2;line-height:1.25}
+.pilot-route-preview-card .prp-count{margin-left:auto;flex:none;font-size:12px;
+  font-weight:900;color:#FFC400;white-space:nowrap}
+.pilot-route-preview-card .prp-btns{display:grid;grid-template-columns:1fr 1fr 1.25fr;
+  gap:8px;margin-top:10px}
+.pilot-route-preview-card button{min-height:52px;border:0;border-radius:14px;
+  font-family:inherit;font-size:15px;font-weight:950;background:#fff;color:#14100D;
+  padding:8px 6px}
+.pilot-route-preview-card button.prp-use{background:#FFC400;color:#14100D}
+.pilot-route-preview-card button:active{transform:scale(.97)}
+.pilot-route-preview-card .prp-fit{width:100%;margin-top:8px;min-height:44px;
+  background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.prp-pin{position:absolute;left:0;top:0;width:max-content;display:flex;align-items:center;gap:5px;background:#14100D;color:#fff;
+  border:2.5px solid #fff;border-radius:999px;padding:5px 10px 5px 6px;
+  font-size:13px;font-weight:950;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);transform:translate(-50%,-150%)}
+.prp-pin .prp-pin-ico{display:grid;place-items:center;width:24px;height:24px;
+  border-radius:50%;background:#FFC400;color:#14100D;font-size:14px}
+@media (max-width:380px){
+  .pilot-route-preview-card .prp-title{font-size:17px}
+  .pilot-route-preview-card button{font-size:13.5px;min-height:50px}
+}
+
 /* mapa limpo (pedido do dono: menos poluido): um toque no olho
    esconde todos os botoes laterais; SOS, deslize, instrucao e HUD
    nunca somem, e a gaveta com pedido aguardando continua visivel.
@@ -4079,8 +4114,8 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.165"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.172"; /* so Vapt-vupt Piloto separado */
+var APP_VERSION="1.8.166"; /* delivery/principal (nome antigo) */
+var PILOT_VERSION="1.8.173"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -24488,7 +24523,12 @@ function initCourierMap(){
   measureNavSheet();
   if(el._courierMapReady){
     bindCourierMapSizeWatch(el);refreshCourierMapSize(false);
-    navSyncMap();if(PILOT_ONLY)pgSyncMarkers();return;
+    navSyncMap();if(PILOT_ONLY)pgSyncMarkers();
+    if(NAVRT.routePreviewActive){
+      courierFollow=false;navUpdateFollowBtn();
+      pilotRoutePreviewDraw();
+    }
+    return;
   }
   if(!window.L){window.__vvMapWarn=true;
     navShowStatus("O mapa demorou para carregar. "+
@@ -24498,7 +24538,7 @@ function initCourierMap(){
   navResetLayers();
   var pos=courierPos();
   var center=pos||courierLastKnownPos()||courierMapCenter||IMPERATRIZ_CENTER;
-  courierFollow=true;
+  courierFollow=!NAVRT.routePreviewActive;
   courierMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:false,
     zoomSnap:1,zoomDelta:1})
     .setView([center.lat,center.lng],
@@ -24514,10 +24554,16 @@ function initCourierMap(){
     centerOnMoto(pos,false);
   }
   courierMap.on("dragstart",function(){
+    /* 1.8.173: na previa dos trajetos, arrastar/zoom e o piloto
+       olhando — nao cancela nem religa o seguir por baixo. */
+    if(NAVRT.routePreviewActive){pilotRoutePreviewTouch();return}
     if(typeof pilotRoutePreviewCancel==="function")
       pilotRoutePreviewCancel();
     courierFollow=false;navUpdateFollowBtn();
     scheduleFollowResume(6000);
+  });
+  courierMap.on("zoomstart",function(){
+    if(NAVRT.routePreviewActive)pilotRoutePreviewTouch();
   });
   courierMap.on("zoomend",function(){
     if(courierMap)courierMapUserZoom=courierMap.getZoom();
@@ -24534,6 +24580,10 @@ function initCourierMap(){
   kickCourierAnim();
   navSyncMap();
   if(PILOT_ONLY)pgSyncMarkers();
+  if(NAVRT.routePreviewActive){
+    courierFollow=false;navUpdateFollowBtn();
+    pilotRoutePreviewDraw();
+  }
 }
 function updateCourierMapMarker(){
   var el=document.getElementById("courier-map");
@@ -24546,7 +24596,8 @@ function updateCourierMapMarker(){
   navOnGpsMove(pos,!courierMarker);
 }
 function centerCourierMap(){
-  if(typeof pilotRoutePreviewCancel==="function")
+  if(NAVRT.routePreviewActive)pilotRoutePreviewClose(false);
+  else if(typeof pilotRoutePreviewCancel==="function")
     pilotRoutePreviewCancel();
   if(courierFollowTimer){clearTimeout(courierFollowTimer);courierFollowTimer=null}
   courierFollow=true;navUpdateFollowBtn();
@@ -24581,6 +24632,8 @@ var NAVRT={deliveryId:null,routeKey:"",pinKey:"",route:null,fallback:false,
   geoCache:{},geoTried:{},futureCache:{},futureFetching:{},lastTrimAt:0,lastEtaText:"",gpsError:"",
   retryTimer:null,futureRetryTimer:null,lineLayers:null,nextTurnDist:null,remainingDist:null,altCount:0,altIdx:0,
   routePreviewPending:false,routePreviewTimer:null,routePreviewUntil:0,
+  routePreviewActive:false,routePreviewLayers:[],routePreviewSaved:null,
+  routePreviewTick:null,altRoutes:[],
   fetchCtrl:null,fetchStartedAt:0,lastRerouteAt:0,offSince:0,offFirstPos:null,
   offPrev:null,offStrong:false,projRoute:null,lastAlong:null,altFetchSeq:0,
   rerouteStartedAt:0,lastRerouteMs:null,altFetchAt:0,altFetchPos:null};
@@ -29735,7 +29788,7 @@ function pilotRailHtml(withShare,nav){
     h+='<button class="cmap-fab pilot-nav-btn" id="pilot-route-btn" '+
       'data-action="pilot-route-cycle" aria-label="Trajeto '+(idx+1)+
       ' de '+total+' ('+pilotRouteColorName(idx)+
-      '). Toque para ver outro trajeto inteiro por 5 segundos.">'+
+      '). Toque para ver o trajeto inteiro e comparar.">'+
       appIcon("trajeto")+'<span class="pn-l">Trajeto</span>'+
       '<span class="pn-badge" style="background:'+pilotRouteColor(idx)+
       ';color:#fff">'+(idx+1)+"/"+total+"</span></button>"+
@@ -29815,54 +29868,231 @@ function pilotRouteBtnUpdate(){
   if(bd){bd.textContent=(idx+1)+"/"+total;
     bd.style.background=pilotRouteColor(idx);bd.style.color="#fff";}
   b.setAttribute("aria-label","Trajeto "+(idx+1)+" de "+total+
-    " ("+pilotRouteColorName(idx)+"). Toque para ver outro trajeto inteiro por 5 segundos.");
+    " ("+pilotRouteColorName(idx)+"). Toque para ver o trajeto inteiro e comparar.");
 }
 
-/* 1.8.131 (pedido do dono): ao tocar em Trajeto, antes de seguir
-   ele ve o trajeto NOVO inteiro no mapa por 5 segundos; depois o
-   mapa volta sozinho para a navegacao (motinha acompanhada, zoom
-   de rua). Tocar de novo durante a previa troca a opcao e os 5s
-   recomecam quando a linha nova entra. Arrastar o mapa ou tocar
-   em centralizar cancela a previa. */
+/* 1.8.131/1.8.173 (dono): previa dos trajetos 1/3 nos DOIS
+   pilotos. Antes era so enquadrar por 5s: o mapa girava de volta
+   ao norte enquanto enquadrava, o respiro lateral de 96px de cada
+   lado espremia a rota, arrastar cancelava a previa e nao havia
+   km/tempo para comparar — "visao pessima, zoom nao funciona".
+   Agora: norte fixo na previa (pinch/arrastar certos), rota
+   inteira com margem pequena, linha grossa com contorno, outras
+   opcoes discretas, origem/destino nomeados, cartao grande com
+   km/tempo/diferenca e Anterior/Proximo/Usar este. O tempo pausa
+   enquanto ele mexe no mapa; andando rapido volta sozinha. */
+function pilotPreviewFmtKm(m){
+  if(m==null||isNaN(m))return "—";
+  return m<1000?Math.round(m)+" m"
+    :(m/1000).toFixed(1).replace(".",",")+" km";
+}
+function pilotPreviewFmtMin(sec){
+  if(sec==null||isNaN(sec))return "—";
+  var min=Math.max(1,Math.round(sec/60));
+  return min<60?("~"+min+" min")
+    :("~"+Math.floor(min/60)+"h"+String(min%60).padStart(2,"0"));
+}
+function pilotPreviewAlt(idx){
+  var alts=NAVRT.altRoutes||[];
+  if(alts.length)return alts[((idx%alts.length)+alts.length)%alts.length];
+  if(NAVRT.route)return {line:NAVRT.route.line,
+    distance:NAVRT.route.distance,duration:NAVRT.route.duration};
+  return null;
+}
+function pilotRoutePreviewClearLayers(){
+  (NAVRT.routePreviewLayers||[]).forEach(function(l){
+    try{if(courierMap)courierMap.removeLayer(l)}catch(e){}});
+  NAVRT.routePreviewLayers=[];
+  var card=document.getElementById("pilot-route-preview-card");
+  if(card)card.remove();
+}
 function pilotRoutePreviewCancel(){
   NAVRT.routePreviewPending=false;NAVRT.routePreviewUntil=0;
   if(NAVRT.routePreviewTimer){
     clearTimeout(NAVRT.routePreviewTimer);NAVRT.routePreviewTimer=null;}
+  if(NAVRT.routePreviewTick){
+    clearInterval(NAVRT.routePreviewTick);NAVRT.routePreviewTick=null;}
+  if(NAVRT.routePreviewActive){
+    NAVRT.routePreviewActive=false;NAVRT.routePreviewSaved=null;
+    pilotRoutePreviewClearLayers();
+  }
+}
+function pilotRoutePreviewClose(resume){
+  var saved=NAVRT.routePreviewSaved;
+  pilotRoutePreviewCancel();
+  if(!navIsActive())return;
+  courierFollow=true;navUpdateFollowBtn();
+  var pos=courierPos()||courierLastKnownPos();
+  if(pos)centerOnMoto(pos,true,
+    resume&&saved&&saved.zoom?saved.zoom:navTargetZoom());
+  kickCourierAnim();
+}
+function pilotRoutePreviewArm(){
+  if(NAVRT.routePreviewTimer)clearTimeout(NAVRT.routePreviewTimer);
+  var fast=courierSpeed!=null&&courierSpeed>7;
+  var ms=fast?6000:10000;
+  NAVRT.routePreviewUntil=now()+ms;
+  NAVRT.routePreviewTimer=setTimeout(function(){
+    NAVRT.routePreviewTimer=null;
+    pilotRoutePreviewClose(true);
+  },ms);
+  if(NAVRT.routePreviewTick)clearInterval(NAVRT.routePreviewTick);
+  NAVRT.routePreviewTick=setInterval(function(){
+    var el=document.getElementById("prp-count");
+    if(!el||!NAVRT.routePreviewActive)return;
+    var left=Math.max(0,Math.ceil((NAVRT.routePreviewUntil-now())/1000));
+    el.textContent="volta em "+left+"s";
+  },400);
+}
+function pilotRoutePreviewTouch(){
+  /* mexendo no mapa = olhando: o tempo recomeca. Andando rapido
+     nao estica — volta sozinha sem exigir toque. */
+  if(!NAVRT.routePreviewActive)return;
+  if(courierSpeed!=null&&courierSpeed>7)return;
+  pilotRoutePreviewArm();
+}
+function pilotRoutePreviewFit(line){
+  if(!courierMap||!window.L||!line||line.length<2)return;
+  var pts=line.slice();
+  var pos=courierPos()||courierLastKnownPos();
+  if(pos)pts.push([pos.lat,pos.lng]);
+  var d=navCurrentDelivery();
+  if(d){var point=navDestPoint(d,navDestination(d));
+    if(point)pts.push([point.lat,point.lng]);}
+  var size=courierMap.getSize();
+  var mainEl=document.querySelector("main.courier-map-main");
+  var W=mainEl?mainEl.clientWidth:size.x;
+  var H=mainEl?mainEl.clientHeight:size.y;
+  var y=motoScreenY()||H/2;
+  /* area visivel dentro do elemento gigante do mapa */
+  var visLeft=size.x/2-W/2, visTop=size.y/2-y;
+  var topEl=document.querySelector(".cnav-top");
+  var topH=topEl?(topEl.offsetTop+topEl.offsetHeight):96;
+  var card=document.getElementById("pilot-route-preview-card");
+  var cardH=card?card.offsetHeight+14:150;
+  var sheetEl=document.getElementById("cnav-bottom");
+  var sheetH=sheetEl?sheetEl.offsetHeight:110;
+  courierMap.fitBounds(L.latLngBounds(pts).pad(0.04),{
+    paddingTopLeft:[visLeft+58,visTop+topH+16],
+    paddingBottomRight:[visLeft+58,
+      Math.max(0,size.y-(visTop+H))+cardH+sheetH+16],
+    animate:true});
+}
+function pilotRoutePreviewDraw(){
+  pilotRoutePreviewClearLayers();
+  if(!courierMap||!window.L)return;
+  var p=pilotLoad();
+  var total=Math.max(1,NAVRT.altCount||(NAVRT.altRoutes||[]).length||1);
+  var idx=total?(((p&&p.routeAltIdx)||0)%total):0;
+  var alts=NAVRT.altRoutes||[];
+  /* outras opcoes discretas, so para comparar sem confundir */
+  alts.forEach(function(alt,i){
+    if(i===idx||!alt.line||alt.line.length<2)return;
+    var l=L.polyline(alt.line,{color:pilotRouteColor(i),weight:5,
+      opacity:.38,dashArray:"2 9",lineCap:"round",lineJoin:"round",
+      interactive:false}).addTo(courierMap);
+    NAVRT.routePreviewLayers.push(l);
+  });
+  var sel=pilotPreviewAlt(idx);
+  var line=sel&&sel.line;
+  if(line&&line.length>=2){
+    var casing=L.polyline(line,{color:"#FFFFFF",weight:17,opacity:.98,
+      lineCap:"round",lineJoin:"round",interactive:false}).addTo(courierMap);
+    var main=L.polyline(line,{color:pilotRouteColor(idx),weight:11,
+      opacity:1,lineCap:"round",lineJoin:"round",
+      interactive:false}).addTo(courierMap);
+    NAVRT.routePreviewLayers.push(casing,main);
+  }
+  var pos=courierPos()||courierLastKnownPos();
+  var d=navCurrentDelivery();
+  var dest=d?navDestination(d):null;
+  var point=d?navDestPoint(d,dest):null;
+  var pin=function(pt,ico,label){
+    if(!pt)return;
+    var m=L.marker([pt.lat,pt.lng],{interactive:false,zIndexOffset:1200,
+      icon:L.divIcon({className:"",iconSize:[0,0],iconAnchor:[0,0],
+        html:'<div class="prp-pin"><span class="prp-pin-ico">'+ico+
+          '</span>'+esc(label)+'</div>'})}).addTo(courierMap);
+    NAVRT.routePreviewLayers.push(m);
+  };
+  pin(pos,"🏍️","Você");
+  pin(point,"🏁",(dest&&dest.name)||"Destino");
+  /* cartao de comparacao */
+  var mainEl=document.querySelector("main.courier-map-main");
+  if(!mainEl)return;
+  var fastest=null,shortest=null;
+  alts.forEach(function(a){
+    if(a.duration&&(fastest==null||a.duration<fastest))fastest=a.duration;
+    if(a.distance&&(shortest==null||a.distance<shortest))shortest=a.distance;
+  });
+  var diff="";
+  if(sel&&fastest&&sel.duration>fastest+45)
+    diff="+"+Math.round((sel.duration-fastest)/60)+" min que o mais rápido";
+  else if(sel&&fastest&&sel.duration<=fastest+45&&total>1)
+    diff="o mais rápido";
+  if(sel&&shortest&&sel.distance>shortest+250)
+    diff+=(diff?" • ":"")+"+"+pilotPreviewFmtKm(sel.distance-shortest)+
+      " que o mais curto";
+  var card=document.createElement("div");
+  card.id="pilot-route-preview-card";
+  card.className="pilot-route-preview-card";
+  card.setAttribute("role","group");
+  card.setAttribute("aria-label","Comparar trajetos");
+  card.innerHTML=
+    '<div class="prp-head"><span class="prp-dot" style="background:'+
+      pilotRouteColor(idx)+'"></span><div><div class="prp-title">Trajeto '+
+      (idx+1)+" de "+total+" ("+pilotRouteColorName(idx)+")</div>"+
+      '<div class="prp-sub">'+pilotPreviewFmtKm(sel&&sel.distance)+
+      " • "+pilotPreviewFmtMin(sel&&sel.duration)+
+      (diff?" • "+esc(diff):"")+"</div></div>"+
+      '<span class="prp-count" id="prp-count"></span></div>'+
+    '<div class="prp-btns">'+
+      '<button type="button" data-action="pilot-route-prev">‹ Anterior</button>'+
+      '<button type="button" data-action="pilot-route-cycle">Próximo ›</button>'+
+      '<button type="button" class="prp-use" data-action="pilot-route-use">Usar este</button>'+
+    "</div>"+
+    '<button type="button" class="prp-fit" data-action="pilot-route-fit">🗺️ Ver rota inteira</button>';
+  mainEl.appendChild(card);
+  if(line)pilotRoutePreviewFit(line);
 }
 function pilotRoutePreviewShow(keepPending){
   if(!courierMap||!window.L||(!NAVRT.route&&!NAVRT.fallback))return false;
   if(!keepPending)NAVRT.routePreviewPending=false;
   if(courierFollowTimer){clearTimeout(courierFollowTimer);
     courierFollowTimer=null;}
+  if(!NAVRT.routePreviewActive){
+    NAVRT.routePreviewSaved={follow:courierFollow,
+      zoom:courierMap.getZoom(),
+      center:courierMap.getCenter()};
+    NAVRT.routePreviewActive=true;
+    /* norte fixo ja: sem girar enquanto enquadra, pinch e
+       arrastar passam a bater com os dedos */
+    courierAnim.rotDeg=0;courierAnim.scale=1;
+    var el=document.getElementById("courier-map");
+    if(el)el.style.transform="rotate(0deg) scale(1)";
+    var mainEl=document.querySelector("main.courier-map-main");
+    if(mainEl)mainEl.style.setProperty("--map-rot","0deg");
+    updateCourierHeading();
+  }
   courierFollow=false;navUpdateFollowBtn();
-  navFitRoute();
-  NAVRT.routePreviewUntil=now()+5000;
-  if(NAVRT.routePreviewTimer)clearTimeout(NAVRT.routePreviewTimer);
-  NAVRT.routePreviewTimer=setTimeout(function(){
-    NAVRT.routePreviewTimer=null;NAVRT.routePreviewUntil=0;
-    NAVRT.routePreviewPending=false;
-    if(!navIsActive())return;
-    courierFollow=true;navUpdateFollowBtn();
-    var pos=courierPos()||courierLastKnownPos();
-    if(pos)centerOnMoto(pos,true,navTargetZoom());
-    kickCourierAnim();
-  },5000);
+  pilotRoutePreviewDraw();
+  pilotRoutePreviewArm();
   return true;
 }
 function pilotRoutePreviewRequest(){
   NAVRT.routePreviewPending=true;
   /* resposta imediata com a linha atual; quando a opcao nova
-     chegar do OSRM, enquadra de novo e os 5s recomecam nela */
+     chegar do OSRM, redesenha e o tempo recomeca nela */
   pilotRoutePreviewShow(true);
 }
 /* 1.8.119: tocar em Trajeto alterna entre os trajetos que o
    mapa oferece (ate 3): 1o toque o segundo, 2o o terceiro,
    3o volta ao primeiro (o melhor tempo+distancia). */
-function pilotCycleRoute(){
+function pilotCycleRoute(dir){
   var p=pilotLoad();if(!p)return;
   if(pilotStops(p).length){
     toast("Com parada extra o trajeto passa pelas paradas — "+
-      "um caminho só por enquanto. Vendo o trajeto inteiro por 5s.",5600);
+      "um caminho só por enquanto. Vendo o trajeto inteiro.",5600);
     pilotRoutePreviewRequest();
     return;
   }
@@ -29880,12 +30110,9 @@ function pilotCycleRoute(){
     },7000);
     return;
   }
-  p.routeAltIdx=(((p.routeAltIdx)||0)+1)%(total||3);
+  p.routeAltIdx=(((p.routeAltIdx)||0)+(dir||1)+(total||3))%(total||3);
   pilotSave(p);pilotRouteBtnUpdate();
   if(navigator.vibrate)navigator.vibrate(18);
-  toast("🧭 Trajeto "+(p.routeAltIdx+1)+" de "+(total||3)+
-    " ("+pilotRouteColorName(p.routeAltIdx)+
-    ") — vendo o trajeto inteiro por 5s.",3600);
   pilotRoutePreviewRequest();
   NAVRT.lastFetchAt=0;fetchNavRoute(2);
 }
@@ -31305,10 +31532,10 @@ function navProject(pos){
   function xy(p){return {x:(p[1]-pos.lng)*111320*Math.cos(lat0),
                         y:(p[0]-pos.lat)*110540}}
   var best=null;
-  /* 1.8.172 so Piloto separado: nao colar num trecho paralelo ou de
+  /* 1.8.172/1.8.173 dois pilotos: nao colar num trecho paralelo ou de
      volta muito adiante/atras do ponto onde ele ja estava. Sem isso,
      rua paralela podia parecer "na rota" e o recalculo demorava. */
-  var win=(PILOT_ONLY&&NAVRT.projRoute===r&&NAVRT.lastAlong!=null)
+  var win=(NAVRT.projRoute===r&&NAVRT.lastAlong!=null)
     ?NAVRT.lastAlong:null;
   for(var i=0;i<r.line.length-1;i++){
     var a=xy(r.line[i]),b=xy(r.line[i+1]);
@@ -31328,7 +31555,7 @@ function navProject(pos){
       point:[r.line[i][0]+(r.line[i+1][0]-r.line[i][0])*t,
              r.line[i][1]+(r.line[i+1][1]-r.line[i][1])*t]};
   }
-  if(PILOT_ONLY&&NAVRT.projRoute===r&&best.off<90)
+  if(NAVRT.projRoute===r&&best.off<90)
     NAVRT.lastAlong=best.along;
   best.total=r.cum[r.cum.length-1];
   best.remaining=Math.max(0,best.total-best.along);
@@ -31525,9 +31752,14 @@ function navVoiceQueueStart(item){
   if(!ok){finish(false);return}
   navVoiceQueueArm(700);
 }
+function pilotVoiceQueueOn(){
+  if(PILOT_ONLY)return true;
+  var d=(typeof navCurrentDelivery==="function")?navCurrentDelivery():null;
+  return !!(d&&d.kind==="piloto");
+}
 function navVoiceQueueTick(){
   NAVVOICEQ.timer=null;NAVVOICEQ.timerAt=0;
-  if(!PILOT_ONLY||!S.navVoiceOn||S.callId){navVoiceQueueClear();return}
+  if(!pilotVoiceQueueOn()||!S.navVoiceOn||S.callId){navVoiceQueueClear();return}
   var ss=window.speechSynthesis;
   var item=NAVVOICEQ.current;
   if(!item){
@@ -31573,7 +31805,7 @@ function navVoiceQueueTick(){
 function speakNav(text,force){
   if(!S.navVoiceOn)return false;
   if(S.callId)return false; /* chamada nova manda no áudio */
-  if(!PILOT_ONLY||vvPlugin("VaptVoice")||!window.speechSynthesis){
+  if(!pilotVoiceQueueOn()||vvPlugin("VaptVoice")||!window.speechSynthesis){
     if(!force&&window.speechSynthesis&&speechSynthesis.speaking&&
        !vvPlugin("VaptVoice"))return false;
     return vvSpeak(text,{flush:!!force});
@@ -31608,14 +31840,14 @@ function speakNav(text,force){
   return true;
 }
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden||!PILOT_ONLY)return;
+  if(document.hidden||!pilotVoiceQueueOn())return;
   if(window.speechSynthesis){
     try{speechSynthesis.resume()}catch(e){}
   }
   if(NAVVOICEQ.current||NAVVOICEQ.pending)navVoiceQueueArm(350);
 });
 function navVoiceCancelStale(){
-  if(!PILOT_ONLY)return;
+  if(!pilotVoiceQueueOn())return;
   NAVVOICEQ.pending=null;NAVVOICEQ.current=null;
   if(NAVVOICEQ.timer){clearTimeout(NAVVOICEQ.timer);NAVVOICEQ.timer=null}
   NAVVOICEQ.timerAt=0;
@@ -31727,10 +31959,10 @@ function navUpdateEta(pos){
       turnHtml=navTurnText(proj,disp);
       navTrimRoute(proj,pos);
       navVoiceAnnounce(d,dest,proj);
-      /* 1.8.172 so Piloto: atalho pode chegar ao destino mesmo com
+      /* 1.8.172/1.8.173 dois pilotos: atalho pode chegar ao destino mesmo com
          a projecao na rota velha ainda longe. Perto do ponto de
          verdade, banner e voz dizem chegada uma vez. */
-      if(PILOT_ONLY&&d.kind==="piloto"&&point){
+      if(d.kind==="piloto"&&point){
         var straightDest=(haversineKm(pos,point)||0)*1000;
         if(straightDest<35){
           turnHtml="🏁 Você chegou ao destino";
@@ -31966,7 +32198,7 @@ async function fetchNavRoute(force){
     navUpdateEta(null);return;
   }
   var t=now();
-  var pilotReroute=!!(PILOT_ONLY&&force===3&&d.kind==="piloto");
+  var pilotReroute=!!(force===3&&d.kind==="piloto");
   if(NAVRT.fetching){
     if(!pilotReroute)return;
     /* 1.8.172: pedido velho nao segura o novo. Cancela a busca
@@ -32008,12 +32240,12 @@ async function fetchNavRoute(force){
     if(!r.ok)throw new Error("osrm");
     var j=await r.json();
     var sorted=osrmDedupeRoutes(j.routes);
-    /* 1.8.172 so Piloto separado: a primeira rota boa entra JA.
+    /* 1.8.172/1.8.173 dois pilotos: a primeira rota boa entra JA.
        Antes, gerar corredores alternativos segurava a linha nova
        por segundos (ate o timeout de 6 s) e o piloto seguia vendo
        e ouvindo o trajeto velho. Alternativas sao buscadas depois,
        em segundo plano, so para o botao Trajeto. */
-    var pilotFast=!!(PILOT_ONLY&&d.kind==="piloto");
+    var pilotFast=!!(d.kind==="piloto");
     if(!pilotFast&&d.kind==="piloto"&&wayPts.length===2&&sorted.length<3){
       try{sorted=await osrmAlternatives(wayPts[0],wayPts[1],sorted)}
       catch(eAlt){}
@@ -32022,6 +32254,12 @@ async function fetchNavRoute(force){
       pilotTrip.routeAltIdx=0;pilotSave(pilotTrip);
     }
     NAVRT.altCount=sorted.length;
+    if(d.kind==="piloto"){
+      NAVRT.altRoutes=sorted.map(function(r){
+        var g=r.geometry&&r.geometry.coordinates||[];
+        return {line:g.map(function(c){return [c[1],c[0]]}),
+          distance:r.distance||0,duration:r.duration||0};});
+    }
     NAVRT.altIdx=sorted.length
       ?(((pilotTrip&&pilotTrip.routeAltIdx)||0)%sorted.length):0;
     var route=sorted[NAVRT.altIdx]||null;
@@ -32063,7 +32301,7 @@ async function fetchNavRoute(force){
     NAVRT.route={line:line,cum:cum,distance:route.distance||cum[cum.length-1],
       duration:route.duration||0,steps:steps,lineLayer:null,casingLayer:null};
     NAVRT.routeKey=routeKey;NAVRT.fallback=false;NAVRT.offCount=0;
-    if(PILOT_ONLY&&d.kind==="piloto"){
+    if(d.kind==="piloto"){
       NAVRT.projRoute=null;NAVRT.lastAlong=0;NAVRT.disp=null;
       NAVRT.offSince=0;NAVRT.offFirstPos=null;NAVRT.offPrev=null;
       if(NAVRT.rerouteStartedAt)
@@ -32077,7 +32315,7 @@ async function fetchNavRoute(force){
       var p=navProject(s.point);
       if(p)s.along=p.along;
     });
-    if(PILOT_ONLY&&d.kind==="piloto"){
+    if(d.kind==="piloto"){
       NAVRT.projRoute=NAVRT.route;NAVRT.lastAlong=0;
       var altMoved=!NAVRT.altFetchPos||(haversineKm(NAVRT.altFetchPos,pos)||0)>0.5;
       if(wayPts.length===2&&sorted.length<3&&
@@ -32087,7 +32325,13 @@ async function fetchNavRoute(force){
         osrmAlternatives(wayPts[0],wayPts[1],sorted).then(function(alts){
           if(altSeq!==NAVRT.altFetchSeq||NAVRT.routeKey!==altKey)return;
           if(alts&&alts.length>NAVRT.altCount){
-            NAVRT.altCount=alts.length;pilotRouteBtnUpdate();
+            NAVRT.altCount=alts.length;
+            NAVRT.altRoutes=alts.map(function(r){
+              var g=r.geometry&&r.geometry.coordinates||[];
+              return {line:g.map(function(c){return [c[1],c[0]]}),
+                distance:r.distance||0,duration:r.duration||0};});
+            pilotRouteBtnUpdate();
+            if(NAVRT.routePreviewActive)pilotRoutePreviewDraw();
           }
         }).catch(function(){});
       }
@@ -32111,8 +32355,8 @@ async function fetchNavRoute(force){
       NAVRT.retryTimer=setTimeout(function(){
         NAVRT.retryTimer=null;
         if(navIsActive()&&NAVRT.deliveryId===d.id)
-          fetchNavRoute(PILOT_ONLY&&d.kind==="piloto"?3:1);
-      },PILOT_ONLY&&d.kind==="piloto"?1800:4000);
+          fetchNavRoute(d.kind==="piloto"?3:1);
+      },d.kind==="piloto"?1800:4000);
       if(NAVRT.routePreviewPending)
         pilotRoutePreviewShow(false);
       navUpdateEta(courierPos());
@@ -32254,7 +32498,7 @@ function navOnGpsMove(pos,force){
       NAVRT.lineLayers.casing.setLatLngs([[pos.lat,pos.lng],[point.lat,point.lng]]);
     }catch(e){}
   }
-  var pilotNav=!!(PILOT_ONLY&&d.kind==="piloto");
+  var pilotNav=!!(d.kind==="piloto");
   if(NAVRT.fetching&&!pilotNav)return;
   var t=now();
   if(!NAVRT.route&&!NAVRT.fallback){
@@ -32990,7 +33234,7 @@ function startLocationWatch(){
     var prevPos=courierLocalPos;
     courierAccuracy=(pos.coords.accuracy!=null&&!isNaN(pos.coords.accuracy))
       ?pos.coords.accuracy:null;
-    if(PILOT_ONLY&&prevPos&&courierLocalAt){
+    if((PILOT_ONLY||S.screen==="piloto"||pilotActive())&&prevPos&&courierLocalAt){
       var jumpM=(haversineKm(prevPos,p)||0)*1000;
       var jumpDt=Math.max(1,now()-courierLocalAt);
       var implied=jumpM/(jumpDt/1000);
@@ -38330,7 +38574,7 @@ async function doActionInner(action,el){
         NAVRT.routePreviewPending=true;
         if(!pilotRoutePreviewShow(false)){
           courierFollow=false;navUpdateFollowBtn();navFitRoute();}
-        toast("🗺️ Vendo o trajeto inteiro por 5s.",2600);
+        toast("🗺️ Vendo o trajeto inteiro — compare no cartão.",2600);
         break;
       case "courier-nav-more": openCourierNavMore(id);break;
       case "pilot-fullscreen":
@@ -38367,7 +38611,14 @@ async function doActionInner(action,el){
         if(pq)pq.value=el.getAttribute("data-q")||"";
         await pilotSearch();
         break}
-      case "pilot-route-cycle": pilotCycleRoute();break;
+      case "pilot-route-cycle": pilotCycleRoute(1);break;
+      case "pilot-route-prev": pilotCycleRoute(-1);break;
+      case "pilot-route-use": pilotRoutePreviewClose(true);break;
+      case "pilot-route-fit": {
+        var _sel=pilotPreviewAlt((pilotLoad()||{}).routeAltIdx||0);
+        if(_sel&&_sel.line)pilotRoutePreviewFit(_sel.line);
+        pilotRoutePreviewTouch();
+        break}
       case "pilot-change-dest": openPilotEditDest("mudar");break;
       case "pilot-add-dest": openPilotEditDest("adicionar");break;
       case "pilot-return": await pilotReturn();break;
