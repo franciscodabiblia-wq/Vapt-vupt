@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://franciscodabiblia-wq.github.io/Vapt-vupt/piloto/icon.svg">
 <meta property="og:url" content="https://franciscodabiblia-wq.github.io/Vapt-vupt/piloto/">
 <meta http-equiv="refresh" content="0; url=../?app=piloto">
-<script>(function(){var q=location.search||"";var m=q.match(/[?&]grupo=([^&#]+)/);var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""):"";var dm=q.match(/[?&]destino=([^&#]+)/);var dest=dm?dm[1]:"";location.replace("../?app=piloto"+(code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":""));})();</script>
+<script>(function(){var q=location.search||"";var m=q.match(/[?&]grupo=([^&#]+)/);var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""):"";var dm=q.match(/[?&]destino=([^&#]+)/);var dest=dm?dm[1]:"";var web=/[?&]web=1(?:&|$)/.test(q);var fallback=location.origin+location.pathname+"?grupo="+encodeURIComponent(code)+"&web=1";if(code.length>=12&&!web&&/Android/i.test(navigator.userAgent||"")){location.replace("intent:grupo/"+encodeURIComponent(code)+"#Intent;scheme=geo;package=br.com.vaptvupt.piloto;S.browser_fallback_url="+encodeURIComponent(fallback)+";end");return}location.replace("../?app=piloto"+(code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":""));})();</script>
 </head>
 <body>
 <p>Abrindo o Vapt-vupt Piloto… <a href="../?app=piloto">Toque aqui se não abrir.</a></p>
