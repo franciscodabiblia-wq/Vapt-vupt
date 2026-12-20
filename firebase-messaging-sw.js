@@ -326,19 +326,36 @@ self.addEventListener("fetch", function (event) {
         catch (e) { return null; }
       })();
       if (cached) {
-        /* espera no maximo 600ms (dentro da animacao de abertura):
-           se a versao nova ja baixou, ela vale NESTA abertura; se a
-           rede demorar, abre pelo cache e o aviso aparece depois */
+        var isPilotNav = url.searchParams.get("app") === "piloto";
+        /* 1.8.211 (fantasma): tocar "Nova versao" no atalho do
+           Piloto recarregava, servia a copia velha e o aviso
+           voltava em loop. Com vvupd, a rede manda: serve a
+           versao nova baixada (cache ja atualizado pelo refresh).
+           Na abertura do Piloto, espera a conferencia por ate 6s
+           (splash cobre) para a versao nova valer nesta abertura;
+           principal continua nos 600ms de sempre. */
+        var forceFresh = isPilotNav && url.searchParams.has("vvupd");
+        var waitMs = isPilotNav ? 6000 : 600;
         var raced = await Promise.race([
           refresh,
-          new Promise(function (r) { setTimeout(function () { r(null); }, 600); })
+          new Promise(function (r) {
+            setTimeout(function () { r(null); }, waitMs);
+          })
         ]);
         event.waitUntil(refresh);
-        var isPilotNav = url.searchParams.get("app") === "piloto";
         var channelChanged = raced && (isPilotNav
           ? raced.changedPilot : raced.changedDelivery);
-        if (raced && channelChanged && isShell && raced.resp)
+        if (raced && isShell && raced.resp &&
+            (channelChanged || forceFresh))
           return raced.resp.clone();
+        if (forceFresh) {
+          /* rede demorou mais que a espera: pega o cache que o
+             refresh ja atualizou, em vez da copia velha */
+          var updated = await cache.match(root, { ignoreSearch: true }) ||
+                        await cache.match(root + "index.html",
+                                          { ignoreSearch: true });
+          if (updated) return updated;
+        }
         return cached;
       }
       await refresh;
