@@ -2351,6 +2351,41 @@ main.courier-map-main.pilot-home.map-clean .cmap-fabs.separado-fabs .map-clean-t
 main.courier-map-main.pilot-home.separado-home .vv-map-warn{right:86px}
 .share-moto{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:4px solid #fff;
   display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 5px 16px rgba(28,23,18,.4)}
+/* 1.8.220 acompanhar: mapa legivel dia/noite (nomes das ruas com
+   contraste), foto no marcador, botao seguir, pilula no mapa Piloto */
+.share-map{position:relative;background:#E8E4D8}
+.share-map .leaflet-tile-pane{filter:contrast(1.08) saturate(1.05)}
+html[data-theme="dark"] .share-map{background:#232B33}
+html[data-theme="dark"] .share-map .leaflet-tile-pane{
+  filter:invert(.9) hue-rotate(180deg) brightness(1.22) contrast(1.14) saturate(.5)}
+.share-moto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.share-moto .share-initial{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;
+  border-radius:50%;background:var(--red,#D92323);color:#fff;border:2px solid #fff;
+  font-size:12px;font-weight:950;display:flex;align-items:center;justify-content:center}
+.share-moto{position:relative}
+.share-follow-btn{position:absolute;right:12px;bottom:12px;z-index:600;border:0;
+  border-radius:999px;padding:11px 16px;font:inherit;font-weight:950;font-size:14px;
+  background:var(--red,#D92323);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.share-follow-btn.off{background:#fff;color:#222}
+.share-open-app{display:block;text-align:center;text-decoration:none;margin-top:10px}
+.follow-pill{position:absolute;left:50%;transform:translateX(-50%);
+  top:calc(108px + env(safe-area-inset-top,0px));z-index:640;display:flex;gap:6px;
+  align-items:center;background:rgba(20,16,13,.92);color:#fff;border-radius:999px;
+  padding:6px 8px 6px 12px;font-size:13px;font-weight:850;max-width:94%;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.follow-pill img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.follow-pill button{border:0;border-radius:999px;padding:7px 10px;font:inherit;
+  font-weight:900;background:#fff;color:#222;cursor:pointer}
+.follow-pill button.stop{background:transparent;color:#fff;font-size:15px;padding:4px 6px}
+/* compartilhando: so simbolo discreto; toque expande, recolhe sozinho */
+.share-pill.discreet{left:auto;right:12px;transform:none;width:40px;height:40px;
+  padding:0;border-radius:50%;justify-content:center;font-size:17px;
+  background:rgba(21,94,239,.92);border:2px solid #FFC400;max-width:none}
+.share-pill.discreet .share-pill-dot{position:absolute;top:-2px;right:-2px;
+  width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #fff}
+.share-pill.discreet{position:absolute}
+.share-pill.expanded{width:auto;height:auto;border-radius:999px;padding:8px 12px;
+  font-size:13px;right:12px;left:auto;transform:none;max-width:88vw}
 html[data-theme="dark"] .pilot-choice.sel{background:#12301F;color:#8FE3B4}
 html[data-theme="dark"] .pilot-fav.on{background:#3A2E08;color:#FFD94D}
 .cmap-sheet-body .grid2{gap:8px}
@@ -4568,7 +4603,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.173"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.219"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.220"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -25414,7 +25449,7 @@ function initCourierMap(){
     bindCourierMapSizeWatch(el);bindPilotRotGestures(el);
     pilotRotGestureSync();pilotRotBadgeRefresh();
     refreshCourierMapSize(false);
-    navSyncMap();if(PILOT_ONLY)pgSyncMarkers();
+    navSyncMap();if(PILOT_ONLY){pgSyncMarkers();pilotFollowSyncMarker()}
     if(NAVRT.routePreviewActive){
       courierFollow=false;navUpdateFollowBtn();
       pilotRoutePreviewDraw();
@@ -25433,7 +25468,9 @@ function initCourierMap(){
   courierMap=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:false,
     zoomSnap:PILOT_ONLY?0:1,zoomDelta:1})
     .setView([center.lat,center.lng],
-      navIsActive()?(courierMapUserZoom||17):courierMapZoom);
+      navIsActive()?(courierMapUserZoom||17)
+        :(PILOT_ONLY?(courierMapUserZoom||
+            Number(lsGet("vv_pilot_map_zoom",0))||17):courierMapZoom));
   /* keepBuffer 2 (1.8.41): anel de blocos ao redor guardado — em
      rotacao/zoom com rede lenta os blocos ja carregados nao sao
      apagados antes dos novos chegarem (mapa nunca em branco) */
@@ -25462,7 +25499,8 @@ function initCourierMap(){
       NAVRT.manualZoomUntil=Date.now()+20000;
   });
   courierMap.on("zoomend",function(){
-    if(courierMap)courierMapUserZoom=courierMap.getZoom();
+    if(courierMap){courierMapUserZoom=courierMap.getZoom();
+      if(PILOT_ONLY)lsSet("vv_pilot_map_zoom",courierMapUserZoom)}
     if(NAVRT.routePreviewActive)pilotRoutePreviewTouch();
   });
   courierMap.on("dragend",function(){
@@ -28535,10 +28573,19 @@ function pilotShareSaveState(st){
 }
 function pilotSharePillHtml(){
   if(!PILOT_ONLY)return "";
-  var st=pilotShareState();if(!st)return "";
-  return '<button type="button" class="share-pill" data-action="pilot-share-open" '+
-    'aria-label="Compartilhando localização por link">🔗 compartilhando localização'+
-    (st.expiresAt?' • falta '+esc(pilotShareRemainingText(st)):'')+'</button>';
+  var followHtml=(typeof pilotFollowPillHtml==="function")?pilotFollowPillHtml():"";
+  var st=pilotShareState();if(!st)return followHtml;
+  var open=S._sharePillOpen&&now()-S._sharePillOpen<6000;
+  if(open)return '<button type="button" class="share-pill expanded" '+
+    'data-action="pilot-share-open" aria-label="Compartilhando localização, '+
+    'ver link e parar">🔗 compartilhando'+
+    (st.expiresAt?' • falta '+esc(pilotShareRemainingText(st)):'')+
+    ' • ver/parar ›</button>'+followHtml;
+  return '<button type="button" class="share-pill discreet" '+
+    'data-action="pilot-share-pill" aria-label="Compartilhando localização'+
+    (st.expiresAt?', falta '+esc(pilotShareRemainingText(st)):'')+
+    '. Toque para ver ou parar">🔗<span class="share-pill-dot"></span></button>'+
+    followHtml;
 }
 function pilotShareRemainingText(st){
   if(!st||!st.expiresAt)return "";
@@ -28662,7 +28709,10 @@ async function pilotShareStart(hours){
     }
     pilotShareSaveState({token:token,startedAt:t,
       expiresAt:t+hours*3600000,hours:hours,ownerId:ownerId});
-    startLocationWatch();
+    /* foto vai num update logo depois (create tem lista fechada) */
+    if(prof.photoData)pilotShareWrite(token,
+      {photoData:prof.photoData,updatedAt:now()},false).catch(function(){});
+    startLocationWatch();pilotShareHeartbeatStart();
     toast("🔗 Link criado por "+hours+(hours===1?" hora":" horas")+
       ". Mande para a pessoa — não vai para grupo nenhum.",7000);
     openPilotShareSheet();
@@ -28694,16 +28744,180 @@ async function pilotShareStart(hours){
     "Ele apaga sozinho quando você chegar.",7000);
   openPilotMore();
 }
-var pilotShareLastPush=0;
-function pilotSharePush(pos){
+var pilotShareLastPush=0,pilotShareTimer=null,pilotShareBound=false;
+function pilotSharePush(pos,force){
   var st=pilotShareState();
-  if(!st||!pos)return;
+  if(!st)return;
   var t=now();
   if(st.expiresAt&&st.expiresAt<=t){pilotShareStop(true);return}
-  if(t-pilotShareLastPush<10000)return;
+  /* Piloto separado: a cada 5s. Principal mantem 10s de antes. */
+  if(!force&&t-pilotShareLastPush<(PILOT_ONLY?5000:10000))return;
+  var info=(typeof courierPosInfo==="function")?courierPosInfo():null;
+  var fresh=pos||(info&&info.pos);
+  var last=fresh||(info&&info.lastPos);
+  if(!last)return;
   pilotShareLastPush=t;
-  pilotShareWrite(st.token,
-    {lat:pos.lat,lng:pos.lng,locAt:t,updatedAt:t},false).catch(function(){});
+  var data={lat:Number(last.lat),lng:Number(last.lng),updatedAt:t};
+  /* locAt so anda com GPS fresco: batida de presenca nao finge
+     posicao nova. Quem acompanha ve online x ultima posicao. */
+  if(PILOT_ONLY){
+    if(fresh)data.locAt=pos?t:(info.at||t);
+    if(typeof courierSpeed!=="undefined"&&courierSpeed!=null&&
+       !isNaN(courierSpeed))data.speedKmh=Math.round(courierSpeed*3.6);
+    var prof=(typeof pgProfile==="function")?pgProfile():null;
+    if(prof&&prof.photoData)data.photoData=prof.photoData;
+  }else data.locAt=t;
+  pilotShareWrite(st.token,data,false).catch(function(){
+    pilotShareLastPush=0; /* rede falhou: tenta de novo ja */
+  });
+}
+function pilotShareResume(){
+  if(!PILOT_ONLY||!pilotShareState())return;
+  try{startLocationWatch()}catch(e){}
+  pilotSharePush(null,true);
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(
+    function(pos){courierLocalPos={lat:pos.coords.latitude,
+      lng:pos.coords.longitude};courierLocalAt=now();
+      if(pos.coords.speed!=null&&!isNaN(pos.coords.speed))
+        courierSpeed=pos.coords.speed;
+      pilotSharePush(courierLocalPos,true);},
+    function(){},{enableHighAccuracy:true,timeout:8000,maximumAge:5000});
+}
+function pilotShareHeartbeatStart(){
+  if(!PILOT_ONLY)return;
+  if(!pilotShareTimer)pilotShareTimer=setInterval(function(){
+    if(pilotShareState())pilotSharePush(null,false);
+    pilotFollowTick(false);
+  },5000);
+  if(!pilotShareBound){pilotShareBound=true;
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden){pilotShareResume();pilotFollowTick(true)}});
+    window.addEventListener("focus",function(){
+      pilotShareResume();pilotFollowTick(true)});
+    window.addEventListener("online",function(){
+      pilotShareResume();pilotFollowTick(true)});
+    window.addEventListener("pageshow",function(){
+      pilotShareResume();pilotFollowTick(true)});
+  }
+}
+/* ===== acompanhar pessoa no mapa do Piloto (1.8.220) =====
+   Quem tem o Piloto aceita o link e a pessoa fica fixada no mapa
+   principal do Piloto (foto/nome/tempo), ate expirar, a pessoa
+   parar ou tocar Parar de acompanhar. So o token do link fica
+   guardado neste aparelho; acompanhar nao manda sua localizacao. */
+var pilotFollowData=null,pilotFollowMarker=null,pilotFollowMap=null,
+  pilotFollowCenter=true,pilotFollowBusy=false;
+function pilotFollowState(){
+  var st=lsGet("vv_pilot_follow_share",null);
+  return (st&&st.token)?st:null;
+}
+function pilotFollowAgeText(at){
+  if(!at)return "sem posicao ainda";
+  var sec=Math.max(0,Math.round((now()-at)/1000));
+  if(sec<10)return "agora";
+  if(sec<90)return "ha "+sec+"s";
+  var min=Math.floor(sec/60);
+  if(min<10)return "ha "+min+"min "+(sec%60)+"s";
+  if(min<90)return "ha "+min+" min";
+  return "ha "+Math.round(min/60)+"h";
+}
+function pilotFollowStatusText(d){
+  if(!d)return "carregando";
+  var beat=now()-(d.updatedAt||d.locAt||0);
+  var loc=now()-(d.locAt||0);
+  if(beat>30000)return "sem sinal "+pilotFollowAgeText(d.updatedAt||d.locAt)+
+    " • ultima posicao "+pilotFollowAgeText(d.locAt);
+  if(loc>30000)return "online • GPS sem posicao nova "+
+    pilotFollowAgeText(d.locAt);
+  if(d.speedKmh!=null&&d.speedKmh<5)return "parado • atualizado "+
+    pilotFollowAgeText(d.locAt);
+  return "ao vivo • atualizado "+pilotFollowAgeText(d.locAt)+
+    (d.speedKmh!=null?(" • "+d.speedKmh+" km/h"):"");
+}
+function pilotFollowPillHtml(){
+  if(!PILOT_ONLY||!pilotFollowState())return "";
+  var d=pilotFollowData;
+  var name=d?(d.name||"Piloto"):"Pessoa";
+  return '<div class="follow-pill" id="follow-pill">'+
+    (d&&d.photoData?'<img src="'+esc(d.photoData)+'" alt="">':"🛵")+
+    '<span>'+esc(name)+' • '+esc(pilotFollowStatusText(d))+'</span>'+
+    '<button type="button" data-action="pilot-follow-center">◎ Seguir</button>'+
+    '<button type="button" class="stop" data-action="pilot-follow-stop" '+
+    'aria-label="Parar de acompanhar">✕</button></div>';
+}
+function pilotFollowSyncMarker(){
+  if(!PILOT_ONLY||!window.L||typeof courierMap==="undefined"||!courierMap)return;
+  var d=pilotFollowData;
+  if(!d||d.lat==null){return}
+  if(pilotFollowMap!==courierMap){pilotFollowMarker=null;pilotFollowMap=courierMap;
+    courierMap.on("dragstart",function(){pilotFollowCenter=false});}
+  var icon=L.divIcon({className:"",iconSize:[52,52],iconAnchor:[26,26],
+    html:'<div class="share-moto">'+(d.photoData
+      ?'<img src="'+esc(d.photoData)+'" alt="">':"🛵")+
+      '<span class="share-initial">'+esc(String(d.name||"P").charAt(0).toUpperCase())+
+      '</span></div>'});
+  if(!pilotFollowMarker)pilotFollowMarker=L.marker([d.lat,d.lng],
+    {icon:icon,zIndexOffset:900}).addTo(courierMap);
+  else{pilotFollowMarker.setLatLng([d.lat,d.lng]);pilotFollowMarker.setIcon(icon)}
+  if(pilotFollowCenter&&S.screen==="piloto")
+    try{courierMap.panTo([d.lat,d.lng])}catch(e){}
+}
+async function pilotFollowTick(force){
+  if(!PILOT_ONLY||pilotFollowBusy)return;
+  var st=pilotFollowState();if(!st)return;
+  pilotFollowBusy=true;
+  try{
+    var d=await pilotShareFetch(st.token);
+    if(!d||d.active===false||(d.expiresAt&&d.expiresAt<now())){
+      pilotFollowStop(true);
+      toast("🏁 O compartilhamento terminou. Tirei a pessoa do seu mapa.",7000);
+      return;
+    }
+    pilotFollowData=d;
+    var pill=document.getElementById("follow-pill");
+    if(pill)pill.outerHTML=pilotFollowPillHtml();
+    else if(S.screen==="piloto")render();
+    pilotFollowSyncMarker();
+  }catch(e){/* sem rede: mantem ultima posicao, contador honesto */}
+  finally{pilotFollowBusy=false}
+}
+function pilotFollowStop(silent){
+  lsDel("vv_pilot_follow_share");pilotFollowData=null;
+  if(pilotFollowMarker){try{pilotFollowMarker.remove()}catch(e){}
+    pilotFollowMarker=null}
+  var pill=document.getElementById("follow-pill");if(pill)pill.remove();
+  if(!silent)toast("Você parou de acompanhar. Nada seu foi enviado.",6000);
+}
+async function pilotFollowAccept(token){
+  if(!PILOT_ONLY||!token)return;
+  var d=null;try{d=await pilotShareFetch(token)}catch(e){}
+  if(!d||d.active===false||(d.expiresAt&&d.expiresAt<now())){
+    toast("🏁 Esse link de localização já terminou.",7000);return;
+  }
+  pilotFollowData=d;
+  var already=pilotFollowState()&&pilotFollowState().token===token;
+  S.screen="piloto";S._pilotGuest=true;S.entryRole=null;
+  render();scrollMainTop();startLocationWatch();
+  if(already){pilotFollowCenter=true;pilotFollowSyncMarker();return}
+  openSheet('<div class="pilot-sheet-head"><div class="pilot-head-row">'+
+    '<h2>🛵 Acompanhar '+(esc(d.name||"a pessoa"))+'</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub">'+esc(d.name||"A pessoa")+' compartilhou a '+
+    'localização por link. Acompanhar fixa a motinha dela no mapa do '+
+    'seu Piloto até o link terminar ou você parar. <strong>Isso não '+
+    'manda a sua localização para ninguém.</strong></p></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<button type="button" class="btn red big" data-action="pilot-follow-confirm" '+
+    'data-token="'+esc(token)+'">Acompanhar no meu mapa</button>'+
+    '<button type="button" class="btn ghost big mt" data-action="close-sheet">'+
+    'Agora não</button></div>',"pilot-follow",null);
+}
+function pilotFollowConfirm(token){
+  lsSet("vv_pilot_follow_share",{token:token,acceptedAt:now()});
+  pilotFollowCenter=true;closeAllSheets();render();
+  pilotShareHeartbeatStart();pilotFollowTick(true);
+  toast("🛵 Acompanhando no mapa do Piloto. Toque ✕ na faixa para parar.",7000);
 }
 async function pilotShareStop(force){
   var st=pilotShareState();
@@ -28739,63 +28953,141 @@ async function pilotShareFetch(token){
 }
 function viewPilotShare(){
   setTimeout(initPilotShareViewer,60);
+  var token=S._shareToken||"";
+  var fallback=encodeURIComponent(pilotShareUrl(token));
+  var intent="intent:acompanhar/"+encodeURIComponent(token)+
+    "#Intent;scheme=geo;package=br.com.vaptvupt.piloto;"+
+    "S.browser_fallback_url="+fallback+";end";
   return '<main class="share-wrap">'+
     '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+
     '<img src="'+LOGO+'" alt="" style="width:44px;height:44px;object-fit:contain">'+
     '<div><div style="font-size:21px;font-weight:950;line-height:1.1">Acompanhar ao vivo</div>'+
     '<div class="small">Vapt-vupt Piloto • localização ao vivo</div></div></div>'+
     '<div id="share-status" class="card" style="font-weight:800">Carregando a localização…</div>'+
+    (window.__VV_PILOT_APP
+      ?'<button type="button" class="btn red big share-open-app" '+
+       'data-action="pilot-follow-accept">🛵 Acompanhar no mapa do Piloto</button>'+
+       '<p class="small" style="text-align:center">Fixa a pessoa no seu mapa. '+
+       'Não manda a sua localização.</p>'
+      :'<a class="btn red big share-open-app" href="'+esc(intent)+'">'+
+       '🛵 Abrir no Piloto</a>'+
+       '<p class="small" style="text-align:center">Tem o Vapt-vupt Piloto? '+
+       'A pessoa fica fixada no mapa do app. Sem o app, acompanhe aqui mesmo.</p>'+
+       (PILOT_ONLY?'<button type="button" class="btn ghost big share-open-app" '+
+         'data-action="pilot-follow-accept">Acompanhar no mapa aqui</button>':''))+
     '<div id="share-map" class="share-map"></div>'+
     '<p class="small" style="margin-top:10px">Este link vale só pelo tempo escolhido. '+
     'Quando terminar ou a pessoa parar, a localização some daqui.</p></main>';
 }
-var shareView={map:null,mk:null,destMk:null,timer:null,token:""};
+var shareView={map:null,mk:null,destMk:null,timer:null,clock:null,token:"",
+  data:null,follow:true,bound:false,fetchBusy:false,ended:false};
+function shareStatusHtml(d,fetchErr){
+  var name=esc(d.name||"Piloto");
+  var head="🛵 <strong>"+name+"</strong> "+
+    (d.destName?("está a caminho de <strong>"+esc(d.destName)+"</strong>")
+      :"está compartilhando a localização");
+  var beat=now()-(d.updatedAt||d.locAt||0);
+  var loc=now()-(d.locAt||0);
+  var line;
+  if(fetchErr)line="📡 Sem internet nesta tela agora — tentando de novo. "+
+    "Última posição "+pilotFollowAgeText(d.locAt)+".";
+  else if(beat>30000)line="📡 Sem sinal "+pilotFollowAgeText(d.updatedAt||d.locAt)+
+    " — mostrando a última posição ("+pilotFollowAgeText(d.locAt)+"). "+
+    "Pode ser túnel, área sem rede ou app fechado.";
+  else if(loc>30000)line="🟢 Online, mas o GPS não mandou posição nova "+
+    pilotFollowAgeText(d.locAt)+" — última posição no mapa.";
+  else if(d.speedKmh!=null&&d.speedKmh<5)
+    line="⏸ Parado agora • atualizado "+pilotFollowAgeText(d.locAt)+" • ao vivo";
+  else line="🟢 Ao vivo • atualizado "+pilotFollowAgeText(d.locAt)+
+    (d.speedKmh!=null?(" • "+d.speedKmh+" km/h"):"");
+  return head+'<div class="small">'+line+"</div>";
+}
 async function initPilotShareViewer(){
   var token=S._shareToken||"";
   var status=document.getElementById("share-status");
   if(!status||!token)return;
-  if(shareView.timer&&shareView.token!==token){
-    clearInterval(shareView.timer);shareView.timer=null;shareView.map=null;
+  if(shareView.token!==token){
+    shareView.map=null;shareView.mk=null;shareView.destMk=null;
+    shareView.data=null;shareView.follow=true;shareView.ended=false;
   }
-  shareView.token=token;
-  async function tick(){
+  shareView.token=token;shareView.ended=false;
+  function paint(fetchErr){
     var st=document.getElementById("share-status");
-    if(!st||S.screen!=="pilot-share"){
-      if(shareView.timer){clearInterval(shareView.timer);shareView.timer=null}
-      return;
-    }
-    var d=null;
-    try{d=await pilotShareFetch(token)}catch(e){}
-    if(!d||d.active===false||(d.expiresAt&&d.expiresAt<now())){
-      st.innerHTML="🏁 Este compartilhamento terminou. O link não mostra mais a localização.";
-      if(shareView.timer){clearInterval(shareView.timer);shareView.timer=null}
-      return;
-    }
-    var ago=Math.max(0,Math.round((now()-(d.locAt||now()))/1000));
-    st.innerHTML="🛵 <strong>"+esc(d.name||"Piloto")+"</strong> "+
-      (d.destName?("está a caminho de <strong>"+esc(d.destName)+"</strong>")
-        :"está compartilhando a localização")+
-      '<div class="small">Atualizado há '+ago+"s • ao vivo</div>";
+    var d=shareView.data;if(!st||!d)return;
+    st.innerHTML=shareStatusHtml(d,fetchErr);
     var el=document.getElementById("share-map");
-    if(el&&window.L){
+    if(el&&window.L&&d.lat!=null){
       if(!shareView.map){
-        shareView.map=L.map(el,{touchZoom:true,dragging:true,doubleClickZoom:true,zoomControl:false,attributionControl:false})
-          .setView([d.lat,d.lng],16);
+        shareView.map=L.map(el,{touchZoom:true,dragging:true,
+          doubleClickZoom:true,zoomControl:false,attributionControl:true})
+          .setView([d.lat,d.lng],17);
         themedTileLayer(shareView.map);
-        shareView.mk=L.marker([d.lat,d.lng],{icon:L.divIcon({className:"",
-          iconSize:[52,52],iconAnchor:[26,26],
-          html:'<div class="share-moto">🛵</div>'})}).addTo(shareView.map);
+        shareView.map.on("dragstart",function(){
+          shareView.follow=false;shareFollowBtnPaint()});
+        var btn=document.createElement("button");
+        btn.type="button";btn.id="share-follow-btn";
+        btn.className="share-follow-btn";btn.textContent="◎ Seguir";
+        btn.onclick=function(){shareView.follow=true;shareFollowBtnPaint();
+          if(shareView.data)shareView.map.panTo(
+            [shareView.data.lat,shareView.data.lng])};
+        el.appendChild(btn);
         if(d.destLat!=null)
           shareView.destMk=L.marker([d.destLat,d.destLng])
             .addTo(shareView.map).bindPopup(esc(d.destName||"Destino"));
-      }else{
-        shareView.mk.setLatLng([d.lat,d.lng]);
-        shareView.map.panTo([d.lat,d.lng]);
       }
+      var icon=L.divIcon({className:"",iconSize:[52,52],iconAnchor:[26,26],
+        html:'<div class="share-moto">'+(d.photoData
+          ?'<img src="'+esc(d.photoData)+'" alt="">':"🛵")+
+          '<span class="share-initial">'+
+          esc(String(d.name||"P").charAt(0).toUpperCase())+"</span></div>"});
+      if(!shareView.mk)shareView.mk=L.marker([d.lat,d.lng],
+        {icon:icon,zIndexOffset:900}).addTo(shareView.map);
+      else{shareView.mk.setLatLng([d.lat,d.lng]);shareView.mk.setIcon(icon)}
+      if(shareView.follow)shareView.map.panTo([d.lat,d.lng]);
+      shareFollowBtnPaint();
     }
   }
+  function shareFollowBtnPaint(){
+    var b=document.getElementById("share-follow-btn");if(!b)return;
+    b.textContent=shareView.follow?"◎ Seguindo":"◎ Seguir";
+    b.className="share-follow-btn"+(shareView.follow?"":" off");
+  }
+  async function tick(){
+    var st=document.getElementById("share-status");
+    if(!st||S.screen!=="pilot-share"||shareView.token!==token)return;
+    if(shareView.fetchBusy||shareView.ended)return;
+    shareView.fetchBusy=true;
+    try{
+      var d=await pilotShareFetch(token);
+      if(!d||d.active===false||(d.expiresAt&&d.expiresAt<now())){
+        shareView.ended=true;
+        st.innerHTML="🏁 Este compartilhamento terminou. "+
+          "O link não mostra mais a localização.";
+        return;
+      }
+      shareView.data=d;paint(false);
+    }catch(e){if(shareView.data)paint(true);
+      else st.innerHTML="📡 Sem internet agora — tentando de novo…";}
+    finally{shareView.fetchBusy=false}
+  }
+  if(shareView.timer)clearInterval(shareView.timer);
+  if(shareView.clock)clearInterval(shareView.clock);
+  shareView.timer=setInterval(tick,4000);
+  /* contador anda de 1 em 1s mesmo sem dado novo: nunca trava */
+  shareView.clock=setInterval(function(){
+    if(S.screen==="pilot-share"&&shareView.data&&!shareView.ended)paint(false);
+  },1000);
+  if(!shareView.bound){shareView.bound=true;
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden&&S.screen==="pilot-share")initPilotShareViewer()});
+    window.addEventListener("focus",function(){
+      if(S.screen==="pilot-share")initPilotShareViewer()});
+    window.addEventListener("online",function(){
+      if(S.screen==="pilot-share")initPilotShareViewer()});
+    window.addEventListener("pageshow",function(){
+      if(S.screen==="pilot-share")initPilotShareViewer()});
+  }
   tick();
-  if(!shareView.timer)shareView.timer=setInterval(tick,8000);
 }
 
 /* ================= Rodar em Grupo (1.8.154) =================
@@ -34845,6 +35137,9 @@ function pilotHandleExternalUrl(url){
   if(!PILOT_ONLY)return false;
   var u=String(url||"").trim();
   if(!u)return false;
+  var shareM=u.match(/^geo:acompanhar\/([A-Za-z0-9_-]{16,80})/i)||
+    u.match(/acompanhar\/([A-Za-z0-9_-]{16,80})/i);
+  if(shareM){pilotFollowAccept(shareM[1]);return true}
   /* abertura fria pode entregar o mesmo link duas vezes
      (getLaunchUrl + appUrlOpen): uma vez so */
   var t=now();
@@ -34881,6 +35176,8 @@ function pilotHandleExternalUrl(url){
 }
 function pilotExternalLinkInit(){
   if(!PILOT_ONLY)return;
+  pilotShareHeartbeatStart();
+  if(pilotFollowState())setTimeout(function(){pilotFollowTick(true)},800);
   /* web: /piloto/?destino=<link ou coordenadas> */
   try{
     var d=pilotExternalParam(location.search||"","destino");
@@ -44014,7 +44311,16 @@ async function doActionInner(action,el){
       case "pilot-share-start":
         if(PILOT_ONLY)openPilotShareSheet();else await pilotShareStart();
         break;
-      case "pilot-share-open": openPilotShareSheet();break;
+      case "pilot-follow-accept": pilotFollowAccept(S._shareToken||"");break;
+      case "pilot-follow-confirm": pilotFollowConfirm(el.dataset.token||"");break;
+      case "pilot-follow-center": pilotFollowCenter=true;
+        pilotFollowSyncMarker();break;
+      case "pilot-follow-stop": pilotFollowStop(false);break;
+      case "pilot-share-pill": S._sharePillOpen=now();render();
+        setTimeout(function(){if(S._sharePillOpen&&
+          now()-S._sharePillOpen>=5900){S._sharePillOpen=0;render()}},6100);
+        break;
+      case "pilot-share-open": S._sharePillOpen=0;openPilotShareSheet();break;
       case "pilot-share-hours":
         S._shareHours=Number(el.getAttribute("data-hours"))||1;
         openPilotShareSheet();break;
