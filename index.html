@@ -1822,6 +1822,10 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .pg-pick.on{border-color:#0E9F4E;background:#EAF7EF}
 .pg-checkline{font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;margin:8px 0}
 .pg-checkline .dot{width:10px;height:10px;border-radius:50%;background:#0E9F4E;flex:none}
+.pg-import-row{display:flex;gap:9px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card,#fff);margin:7px 0;font-weight:850}
+.pg-import-row small{display:block;opacity:.75;font-weight:700}
+.pg-import-file{display:flex;align-items:center;justify-content:center;min-height:54px;border:1.5px dashed #E3B505;border-radius:14px;background:#FFF9E3;font-weight:900;cursor:pointer;margin:9px 0;padding:8px;text-align:center}
+html[data-theme="dark"] .pg-import-file{background:#2E2708}
 .pg-found{display:flex;gap:10px;align-items:center;border:1.5px solid #0E9F4E;background:rgba(14,159,78,.08);border-radius:14px;padding:10px;margin:9px 0}.pg-found .grow{flex:1;min-width:0}
 .pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
@@ -4453,7 +4457,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.208"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.209"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -28498,7 +28502,7 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   extraRulesMissing:false,privateFor:"",recording:null,lastNoteSentAt:0,
   nearestUid:"",stopTrack:{},stoppedAlerts:{},stoppedMin:20,
   createPick:{},inviteContacts:[],inviteOpen:false,inviteScroll:false,inviteExpiresAt:0,
-  directoryResult:null,directoryMsg:"",directoryBusy:false,contactsView:"",contactsQuery:"",directoryPhone:"",directoryNotFound:false,
+  directoryResult:null,directoryMsg:"",directoryBusy:false,contactsView:"",contactsQuery:"",directoryPhone:"",directoryNotFound:false,importBusy:false,importMsg:"",importResults:[],
   sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
   lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
   summaryRulesMissing:false,riskCircles:{},riskLabels:{},lastRiskSeen:{},lastRiskToggleAt:0,riskRulesMissing:false,riskCloudOk:false,riskTimer:null,quickStripTimer:null,savedGroups:[],showEntry:false,lastPresenceAt:0,presenceBusy:false,lastResumeAt:0};
@@ -29940,6 +29944,244 @@ function pgContactSavePhone(){
   toast("👥 "+name+" salvo nos seus contatos. Salvar contato não liga localização nenhuma.",8000);
   pgRefreshUi();
 }
+
+/* ===== Trazer contatos do telefone (1.8.209, so Piloto) =====
+   Web nao le a agenda sozinha: o Chrome Android abre o seletor
+   oficial e a pessoa escolhe quem trazer; sem seletor, arquivo
+   vCard/CSV exportado da agenda. Nome/telefone ficam NESTE
+   aparelho. O cruzamento consulta o pilotDirectory numero a
+   numero (codigo embaralhado) e so acha quem autorizou ser
+   encontrado. Sincronizacao automatica completa: so no APK
+   futuro, com permissao de contatos do Android. */
+function pgImportSupported(){
+  return !!(navigator.contacts&&navigator.contacts.select);
+}
+function pgImportClean(raw){
+  var seen={},out=[],own=pgDirectoryPhone(pgProfile().phone);
+  (raw||[]).forEach(function(e){
+    var name=String((e&&e.name)||"").trim().slice(0,40);
+    ((e&&e.phones)||[]).forEach(function(ph){
+      var phone=pgDirectoryPhone(ph);
+      if(!phone||phone===own||seen[phone])return;
+      seen[phone]=1;
+      out.push({name:name||fmtPhone(phone),phone:phone});
+    });
+  });
+  return out.slice(0,1000);
+}
+async function pgImportCrossAndSave(entries,source){
+  if(!pgAllowed()||PG.importBusy)return;
+  entries=pgImportClean(entries);
+  if(!entries.length){
+    PG.importMsg="Não achei nome com número válido para trazer. "+
+      "Confira se os contatos têm DDD + número.";
+    PG.importResults=[];pgRefreshUi();return;
+  }
+  PG.importBusy=true;PG.importResults=[];
+  PG.importMsg="Trazendo "+entries.length+
+    (entries.length===1?" contato":" contatos")+"… conferindo quem já está no Piloto.";
+  pgRefreshUi();
+  var prof=pgProfile(),canCheck=false;
+  if(prof.name&&pgDirectoryPhone(prof.phone)){
+    try{await pgPilotUserCloudSync();canCheck=true}catch(e){canCheck=false}
+  }
+  var checkMax=300,found={};
+  if(canCheck){
+    var todo=entries.slice(0,checkMax);
+    for(var i=0;i<todo.length;i+=6){
+      var batch=todo.slice(i,i+6);
+      await Promise.all(batch.map(async function(e){
+        try{
+          var doc=await pgDocGet("pilotDirectory",await pgDirectoryId(e.phone));
+          if(doc&&doc.active===true&&doc.uid&&doc.uid!==pgUid())
+            found[e.phone]={uid:doc.uid,
+              photoData:(doc.photoData&&doc.photoData.length<=60000)?doc.photoData:""};
+        }catch(err){}
+      }));
+    }
+  }
+  var list=pgContactsAll(),results=[],nPiloto=0,nSem=0,nJa=0;
+  entries.forEach(function(e){
+    var f=found[e.phone];
+    var cur=list.find(function(c){
+      return (f&&c.uid===f.uid)||
+        String(c.phone||"").replace(/\D/g,"")===e.phone})||{};
+    var ja=!!cur.uid;
+    var item={uid:f?f.uid:(cur.uid&&cur.uid.indexOf("tel")!==0?cur.uid:"tel"+e.phone),
+      name:e.name,photoData:(f&&f.photoData)||cur.photoData||"",
+      sharePhone:true,phone:e.phone,groups:cur.groups||[],
+      savedAt:cur.savedAt||now(),updatedAt:now(),
+      source:source||"telefone",semPiloto:!f&&!(cur.uid&&cur.uid.indexOf("tel")!==0)};
+    if(!item.semPiloto)delete item.semPiloto;
+    list=list.filter(function(c){
+      return c.uid!==item.uid&&
+        String(c.phone||"").replace(/\D/g,"")!==e.phone});
+    list.unshift(item);
+    if(ja)nJa++;
+    if(item.semPiloto)nSem++;else nPiloto++;
+    results.push({name:e.name,phone:e.phone,
+      status:item.semPiloto?"sem":"piloto",ja:ja});
+  });
+  pgContactsSave(list);
+  PG.importResults=results;PG.importBusy=false;
+  PG.importMsg="Pronto: "+entries.length+" trazidos — "+nPiloto+
+    " já no Piloto, "+nSem+" ainda sem o Piloto"+
+    (nJa?(", "+nJa+" já estavam salvos (sem duplicar)"):"")+". "+
+    (canCheck
+      ?(entries.length>checkMax
+        ?"Conferi os primeiros "+checkMax+" no Piloto; o resto ficou salvo para convidar. "
+        :"")
+      :"Não deu para conferir quem já está no Piloto agora; ficaram salvos neste aparelho. ")+
+    "Sua agenda não subiu para a nuvem e trazer contato não liga localização nenhuma.";
+  toast("📇 "+entries.length+" contatos trazidos para os Contatos Vapt.",8000);
+  pgRefreshUi();
+}
+async function pgImportPick(){
+  if(!pgAllowed()||PG.importBusy)return;
+  if(!pgImportSupported()){
+    PG.importMsg="Este Chrome não liberou o seletor de contatos do telefone. "+
+      "Use o arquivo da agenda (.vcf ou .csv) logo abaixo.";
+    pgRefreshUi();return;
+  }
+  try{
+    var props=["name","tel"];
+    if(navigator.contacts.getProperties){
+      var ok=await navigator.contacts.getProperties();
+      props=props.filter(function(x){return ok.indexOf(x)>=0});
+      if(props.indexOf("tel")<0)throw new Error("sem tel");
+    }
+    var picked=await navigator.contacts.select(props,{multiple:true});
+    if(!picked||!picked.length){
+      PG.importMsg="Nenhum contato escolhido. Toque de novo e marque quem você quer trazer.";
+      pgRefreshUi();return;
+    }
+    await pgImportCrossAndSave(picked.map(function(c){
+      return {name:(c.name&&c.name[0])||"",phones:c.tel||[]};
+    }),"telefone");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    PG.importMsg="Não consegui abrir os contatos do telefone aqui. "+
+      "Use o arquivo da agenda (.vcf ou .csv) logo abaixo.";
+    pgRefreshUi();
+  }
+}
+function pgParseVCard(text){
+  var lines=String(text||"").replace(/\r\n[ \t]/g,"").replace(/\n[ \t]/g,"")
+    .split(/\r?\n/),out=[],cur=null;
+  lines.forEach(function(ln){
+    if(/^BEGIN:VCARD/i.test(ln)){cur={name:"",phones:[]};return}
+    if(/^END:VCARD/i.test(ln)){if(cur)out.push(cur);cur=null;return}
+    if(!cur)return;
+    var m=ln.match(/^([^;:]+)(;[^:]*)?:(.*)$/);
+    if(!m)return;
+    var key=m[1].toUpperCase(),val=m[3].trim();
+    if(key==="FN")cur.name=val;
+    else if(key==="N"&&!cur.name){
+      var parts=val.split(";");cur.name=((parts[1]||"")+" "+(parts[0]||"")).trim();
+    }else if(key==="TEL")cur.phones.push(val.replace(/^tel:/i,""));
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+function pgParseCsv(text){
+  var src=String(text||"").replace(/^\uFEFF/,"");
+  var first=src.split(/\r?\n/)[0]||"";
+  var delim=(first.split(";").length>first.split(",").length)?";":",";
+  var rows=[],row=[],cell="",quoted=false;
+  for(var i=0;i<src.length;i++){
+    var ch=src.charAt(i);
+    if(quoted){
+      if(ch==='"'){
+        if(src.charAt(i+1)==='"'){cell+='"';i++}else quoted=false;
+      }else cell+=ch;
+    }else if(ch==='"')quoted=true;
+    else if(ch===delim){row.push(cell);cell=""}
+    else if(ch==="\n"||ch==="\r"){
+      if(ch==="\r"&&src.charAt(i+1)==="\n")i++;
+      row.push(cell);cell="";rows.push(row);row=[];
+    }else cell+=ch;
+  }
+  if(cell||row.length){row.push(cell);rows.push(row)}
+  rows=rows.filter(function(r){return r.some(function(c){return String(c).trim()})});
+  if(!rows.length)return [];
+  var head=rows[0].map(function(c){
+    return String(c).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()});
+  var ni=head.findIndex(function(c){return /nome|name|contato/.test(c)});
+  var pi=head.findIndex(function(c){return /telefone|phone|whatsapp|celular|numero|fone/.test(c)});
+  var start=0;
+  if(ni>=0||pi>=0)start=1;
+  if(ni<0)ni=0;
+  if(pi<0)pi=1;
+  var out=[];
+  for(var r=start;r<rows.length;r++){
+    var name=String(rows[r][ni]||"").trim();
+    var phone=String(rows[r][pi]||"").trim();
+    if(phone)out.push({name:name,phones:[phone]});
+  }
+  return out;
+}
+async function pgImportFile(file){
+  if(!file||PG.importBusy)return;
+  try{
+    var text=await file.text();
+    if(text.indexOf("\uFFFD")>=0){
+      try{text=new TextDecoder("iso-8859-1").decode(await file.arrayBuffer())}catch(e){}
+    }
+    var entries=/BEGIN:VCARD/i.test(text)?pgParseVCard(text):pgParseCsv(text);
+    if(!entries.length){
+      PG.importMsg="Não achei contatos nesse arquivo. Exporte a agenda como .vcf ou .csv e tente de novo.";
+      PG.importResults=[];pgRefreshUi();return;
+    }
+    await pgImportCrossAndSave(entries,"arquivo");
+  }catch(e){
+    PG.importMsg="Não consegui ler esse arquivo. Tente o .vcf ou .csv exportado da agenda.";
+    pgRefreshUi();
+  }
+}
+function pgImportHtml(){
+  var sup=pgImportSupported();
+  var h=pgContactsBackHtml("Trazer contatos do telefone")+
+    '<p class="small">Escolha quem trazer da agenda do celular. '+
+    '<strong>Sua agenda não sobe para a nuvem</strong>: nome e número ficam '+
+    'só neste aparelho. O Piloto confere, um a um, quem já está aqui e '+
+    'autorizou ser encontrado pelo número. Quem ainda não tem o Piloto '+
+    'fica salvo para você convidar no WhatsApp. Trazer contato '+
+    '<strong>não liga localização nenhuma</strong>.</p>';
+  if(sup)
+    h+='<button type="button" class="btn red big" data-action="pilot-import-pick" '+
+      (PG.importBusy?"disabled":"")+'>📇 Escolher contatos do telefone</button>'+
+      '<p class="small center">Abre a agenda do celular; marque quem você quer trazer.</p>';
+  else
+    h+='<div class="pg-notfound"><strong>Seletor do telefone não liberado neste Chrome</strong>'+
+      '<p class="small" style="margin:4px 0 0">Sem problema: exporte a agenda '+
+      'do celular como arquivo e traga por aqui.</p></div>';
+  h+='<div class="pg-sec">Ou pelo arquivo da agenda</div>'+
+    '<label class="pg-import-file" for="pg-import-file">📁 Importar arquivo .vcf ou .csv</label>'+
+    '<input type="file" id="pg-import-file" accept=".vcf,.csv,.txt,text/vcard,text/csv" '+
+    'style="position:absolute;opacity:0;width:1px;height:1px" aria-label="Arquivo de contatos da agenda">'+
+    '<p class="small">No celular: Contatos → ⋯ → Exportar/Compartilhar contatos → '+
+    'salvar como .vcf. Depois toque no botão acima e escolha o arquivo.</p>';
+  if(PG.importMsg)
+    h+='<p class="small" role="status">'+esc(PG.importMsg)+'</p>';
+  if(PG.importResults&&PG.importResults.length){
+    h+='<div class="pg-sec">Trazidos agora</div>';
+    PG.importResults.slice(0,60).forEach(function(r){
+      h+='<div class="pg-import-row"><div class="grow">'+esc(r.name)+
+        '<small>'+esc(fmtPhone(r.phone))+' • '+
+        (r.status==="piloto"?"✅ já está no Piloto":"ainda sem o Piloto — convite vai no WhatsApp")+
+        (r.ja?" • já estava salvo":"")+'</small></div></div>';
+    });
+    if(PG.importResults.length>60)
+      h+='<p class="small">…e mais '+(PG.importResults.length-60)+' na lista de contatos.</p>';
+    h+='<button type="button" class="btn green big" data-action="pilot-contacts-home">Ver meus contatos</button>';
+  }
+  h+='<p class="small">Na web, trazer é quando você tocar — o Chrome não deixa '+
+    'o Piloto ler a agenda sozinho. A <strong>sincronização automática</strong> '+
+    '(contato novo no celular aparece sozinho) só no <strong>APK futuro</strong>, '+
+    'com a permissão de contatos do Android. Até lá, toque aqui de novo '+
+    'quando salvar gente nova: quem já está não duplica.</p>';
+  return h;
+}
 function pgDirectoryHtml(){
   var prof=pgProfile(),on=pgFindable();
   var h='<div class="pg-directory"><h3>Salvar contato pelo número</h3>'+
@@ -29989,7 +30231,7 @@ function pgContactsHtml(){
   var h='<div class="pg-sec">Meus contatos</div>';
   if(!list.length)
     h+='<p class="small">'+(q?"Nenhum contato com essa busca.":
-      "Nenhum contato salvo ainda. Toque em Adicionar contato e digite o número do colega.")+'</p>';
+      "Nenhum contato salvo ainda. Toque em Trazer contatos do telefone ou em Adicionar contato.")+'</p>';
   list.forEach(function(c){
     var online=pgContactOnline(c);
     var m=pgContactMember(c);
@@ -30294,6 +30536,7 @@ function pgFindableHtml(){
 function pgContactsHomeHtml(){
   if(PG.contactsView==="novo-grupo")return pgNewGroupHtml();
   if(PG.contactsView==="add-contato")return pgAddContactHtml();
+  if(PG.contactsView==="importar")return pgImportHtml();
   var q=String(PG.contactsQuery||"").trim();
   var qd=q.replace(/\D/g,"");
   var h='<div class="pilot-search-row"><input type="search" id="pg-contacts-search" '+
@@ -30301,7 +30544,8 @@ function pgContactsHomeHtml(){
     'autocomplete="off" value="'+esc(q)+'"></div>'+
     '<div class="pg-home-btns">'+
     '<button type="button" class="btn red" data-action="pilot-contacts-new-group">＋ Novo grupo</button>'+
-    '<button type="button" class="btn green" data-action="pilot-contacts-add">＋ Adicionar contato</button></div>';
+    '<button type="button" class="btn green" data-action="pilot-contacts-add">＋ Adicionar contato</button></div>'+
+    '<button type="button" class="btn dark big" data-action="pilot-contacts-import">📇 Trazer contatos do telefone</button>';
   if(qd.length>=10){
     var jaTem=pgContactsAll().some(function(c){
       return String(c.phone||"").replace(/\D/g,"").slice(-11)===qd.slice(-11)});
@@ -32252,6 +32496,9 @@ document.addEventListener("change",function(e){
   }
   if(t.hasAttribute&&t.hasAttribute("data-pg-findable")){
     pgDirectorySync(!!t.checked);
+  }
+  if(t.id==="pg-import-file"&&t.files&&t.files[0]){
+    pgImportFile(t.files[0]);t.value="";
   }
 });
 document.addEventListener("visibilitychange",function(){
@@ -42489,6 +42736,9 @@ async function doActionInner(action,el){
         if(_ni)_ni.value=el.getAttribute("data-name")||"Grupo da noite";
         break}
       case "pilot-contact-save-phone": pgContactSavePhone();break;
+      case "pilot-contacts-import":
+        PG.contactsView="importar";pgRefreshUi();break;
+      case "pilot-import-pick": await pgImportPick();break;
       case "pilot-group-kind-save": {
         if(!PG.group||!pgIsOwner())break;
         var _kind=PG.groupKind==="temporary"?"temporary":"permanent";
