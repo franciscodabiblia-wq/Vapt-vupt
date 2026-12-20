@@ -1829,11 +1829,24 @@ html[data-theme="dark"] .pg-member.mine{background:#2A1512}
 .pg-pending-card{border:1.5px dashed #E3B505;background:#FFF9E3;border-radius:16px;
   padding:10px;margin-bottom:7px}
 html[data-theme="dark"] .pg-pending-card{background:#2E2708}
-.pg-pick-list{display:grid;gap:7px;margin:8px 0}.pg-pick{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 10px;background:var(--card,#fff);cursor:pointer;font-weight:850}
-.pg-pick input{width:22px;height:22px;accent-color:#E30613;flex:none}.pg-pick .grow{flex:1;min-width:0}.pg-pick small{display:block;opacity:.75;font-weight:700}
-.pg-invite-card{border:1.5px solid #E3B505;background:#FFF9E3;border-radius:16px;padding:12px;margin:10px 0}html[data-theme="dark"] .pg-invite-card{background:#2E2708}
-.pg-invite-qr{width:min(230px,72vw);margin:10px auto;background:#fff;border-radius:14px;padding:8px}.pg-invite-qr svg{display:block;width:100%;height:auto}
-.pg-invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pg-invite-actions .btn{min-height:50px}
+/* 1.8.229: participantes em linhas simples estilo WhatsApp —
+   foto, nome, caixa. Sem cartao enorme (print Casa) */
+.pg-pick-list{display:grid;gap:0;margin:4px 0}
+.pg-pick{display:flex;gap:10px;align-items:center;border:0;
+  border-bottom:1px solid var(--line);border-radius:0;padding:7px 4px;
+  background:transparent;cursor:pointer;font-weight:800;font-size:15px}
+.pg-pick input{width:22px;height:22px;accent-color:#0E9F4E;flex:none;margin:0}
+.pg-pick .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-pick small{display:block;opacity:.7;font-weight:700;font-size:12px}
+.pg-pick .pg-ava{width:40px;height:40px;flex:none}
+.pg-invite-card{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--card,#fff)}
+.pg-invite-card h3{margin:0 0 4px;font-size:16px}
+.pg-invite-qr{width:min(170px,56vw);margin:8px auto;background:#fff;border-radius:12px;padding:6px}.pg-invite-qr svg{display:block;width:100%;height:auto}
+.pg-invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pg-invite-actions .btn{min-height:42px;font-size:14px;padding:6px 8px}
+.separado-sheet .pilot-sheet-foot.pg-create-fixed{padding-top:6px}
+.separado-sheet .pilot-sheet-foot.pg-create-fixed .btn{min-height:46px;font-size:15.5px;border-radius:12px}
+.pg-name-sticky input{min-height:44px;font-size:15.5px}
 .pg-directory{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin:10px 0;background:var(--card,#fff)}
 /* 1.8.208 folha Contatos simples (so Piloto) */
 .pg-home-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 4px}
@@ -1914,13 +1927,13 @@ html[data-theme="dark"] .pg-sync-strip{background:rgba(18,48,31,.95);color:#8FE3
 .pg-chips.pg-chips-hide{display:none}
 .separado-sheet .pg-pick-search-row{position:sticky;top:-12px;z-index:5;
   background:var(--bg);padding:10px 0 8px;margin:0}
-.separado-sheet .pg-pick-search-row input{min-height:50px;font-size:16px}
-#pg-pick-list-box{min-height:110px}
+.separado-sheet .pg-pick-search-row input{min-height:44px;font-size:15px}
+#pg-pick-list-box{min-height:60px}
 .pg-chips{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
 .pg-chip{border:1.5px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:7px 12px;font-weight:850;cursor:pointer}
 .pg-notfound{border:1.5px solid #FFC400;background:#FFF7DB;border-radius:16px;padding:11px;margin:10px 0}
 .pg-notfound strong{font-size:16px}
-.pg-pick.on{border-color:#0E9F4E;background:#EAF7EF}
+.pg-pick.on{background:rgba(14,159,78,.08)}
 .pg-checkline{font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;margin:8px 0}
 .pg-checkline .dot{width:10px;height:10px;border-radius:50%;background:#0E9F4E;flex:none}
 .pg-import-row{display:flex;gap:9px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card,#fff);margin:7px 0;font-weight:850}
@@ -4704,7 +4717,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.181"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.228"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.229"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -29634,15 +29647,13 @@ async function pgShareInvite(){
 function pgInviteCardHtml(){
   if(!pgAllowed()||!PG.group||!pgIsOwner())return "";
   if(!PG.inviteCode)
-    return '<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar para o grupo</h3>'+
-      '<p class="small">Crie um link com QR Code para a pessoa entrar. '+
-      'Ela escolhe se fica online; ninguém entra sem tocar no link.</p>'+
-      '<button type="button" class="btn red big" data-action="pilot-group-renew">'+
+    return '<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar</h3>'+
+      '<p class="small">Link e QR Code para entrar no grupo.</p>'+
+      '<button type="button" class="btn red" data-action="pilot-group-renew">'+
       'Criar link e QR Code</button></div>';
   var url=pgInviteUrl(PG.inviteCode);
-  var h='<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar para o grupo</h3>'+
-    '<p class="small">Mande o link ou mostre o QR Code. A pessoa cai '+
-    'direto na entrada do grupo e escolhe ficar online.</p>'+
+  var h='<div class="pg-invite-card" id="pg-invite-card"><h3>🔗 Convidar</h3>'+
+    '<p class="small">Mande o link ou mostre o QR Code.</p>'+
     '<div class="pg-invite-qr">'+
     qrSvgHtml(url,"QR Code do convite do grupo Vapt-vupt Piloto")+'</div>'+
     '<div class="pg-code">'+esc(pgFormatCode(PG.inviteCode))+'</div>'+
@@ -29654,16 +29665,14 @@ function pgInviteCardHtml(){
     '<button type="button" class="btn dark" data-action="pilot-group-whatsapp">Enviar no WhatsApp</button>'+
     '<button type="button" class="btn ghost" data-action="pilot-group-renew">Redefinir link</button>'+
     '<button type="button" class="btn ghost" data-action="pilot-group-invite-toggle">Fechar convite</button></div>'+
-    '<p class="small">Redefinir cria outro link e QR Code; o antigo para de valer. '+
-    'Quem já está no grupo continua no grupo. Ao compartilhar, o Piloto '+
-    'confere o link e renova se o prazo dele tiver acabado.</p>';
+    '<p class="small">Redefinir troca o link; quem já está no grupo continua.</p>';
   if(PG.inviteContacts&&PG.inviteContacts.length){
-    h+='<h3>Contatos escolhidos</h3><div class="pg-pick-list">';
+    h+='<div class="pg-sec">Para convidar</div><div class="pg-pick-list">';
     PG.inviteContacts.forEach(function(c){
       var phone=c.sharePhone?String(c.phone||"").replace(/\D/g,""):"";
-      h+='<div class="pg-pick"><div class="grow">'+esc(c.name)+
-        '<small>'+(phone?"Convite pronto para o WhatsApp dela":
-          "Use Compartilhar link e escolha a pessoa")+'</small></div>'+
+      h+='<div class="pg-pick"><span class="pg-ava">🛵</span>'+
+        '<div class="grow">'+esc(c.name)+
+        '<small>'+(phone?"convite no WhatsApp dela":"compartilhe o link")+'</small></div>'+
         (phone?'<button type="button" class="pg-mini" data-action="pilot-group-whatsapp" data-phone="'+
           esc(phone)+'">Enviar</button>'
           :'<button type="button" class="pg-mini" data-action="pilot-group-share-invite">Compartilhar</button>')+
@@ -29690,11 +29699,14 @@ function pgPickListHtml(list){
     return '<p class="small">Nenhum contato com essa busca.</p>';
   return '<div class="pg-pick-list">'+out.map(function(c){
     var on=!!PG.createPick[c.uid],online=pgContactOnline(c);
-    return '<label class="pg-pick'+(on?" on":"")+'"><input type="checkbox" data-pg-create-pick="'+
-      esc(c.uid)+'" '+(on?"checked":"")+'>'+
+    var m=pgContactMember(c),photo=(m&&m.photoData)||c.photoData||"";
+    return '<label class="pg-pick'+(on?" on":"")+'">'+
+      '<span class="pg-ava">'+(photo?'<img src="'+esc(photo)+'" alt="">':"🛵")+'</span>'+
       '<span class="grow">'+esc(c.name)+'<small>'+
-      (online?"● online agora":(c.semPiloto?"ainda sem o Piloto — convite vai no WhatsApp":"offline"))+
-      '</small></span></label>';
+      (online?"online agora":(c.semPiloto?"sem o Piloto — convite no WhatsApp":"offline"))+
+      '</small></span>'+
+      '<input type="checkbox" data-pg-create-pick="'+esc(c.uid)+'" '+
+      (on?"checked":"")+' aria-label="Marcar '+esc(c.name)+'"></label>';
   }).join("")+'</div>';
 }
 function pgPickSearchHtml(){
@@ -29712,9 +29724,8 @@ function pgCreatePickHtml(){
       'e mande o link/QR Code, ou salve a pessoa pelo número na aba Contatos Vapt.</p>'+
       '<button type="button" class="btn dark big" data-action="pilot-group-tab" data-tab="contatos">'+
       'Salvar contato pelo número</button>';
-    h+='<p class="small">Marque quem vai entrar. Ao criar, a pessoa já fica '+
-    'adicionada e decide Entrar ou Não entrar no primeiro acesso — '+
-    'sem mostrar a localização dela.</p>'+pgPickSearchHtml()+'<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>';
+    h+='<p class="small">Marcado já fica adicionado e decide '+
+    'Entrar ou Não entrar. Sem entrar, sem localização.</p>'+pgPickSearchHtml()+'<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>';
   return h;
 }
 /* Varios grupos salvos: lista local + grupo ativo. Migra o
@@ -31154,14 +31165,14 @@ function pgAddPickListHtml(){
   return '<div class="pg-pick-list">'+list.map(function(c){
     var on=!!PG.addPick[c.uid];
     return '<label class="pg-pick'+(on?" on":"")+'">'+
-      (c.photoData?'<span class="pg-ava" style="width:38px;height:38px">'+
-        '<img src="'+esc(c.photoData)+'" alt=""></span>':"")+
-      '<input type="checkbox" data-pg-add-pick="'+esc(c.uid)+'" '+
-      (on?"checked":"")+'>'+
+      '<span class="pg-ava">'+(c.photoData?
+        '<img src="'+esc(c.photoData)+'" alt="">':"🛵")+'</span>'+
       '<span class="grow">'+esc(c.name)+'<small>'+
-      (c.semPiloto?"ainda sem o Piloto — convite vai no WhatsApp":
+      (c.semPiloto?"sem o Piloto — convite no WhatsApp":
         "já fica adicionado e decide se entra")+
-      '</small></span></label>';
+      '</small></span>'+
+      '<input type="checkbox" data-pg-add-pick="'+esc(c.uid)+'" '+
+      (on?"checked":"")+' aria-label="Marcar '+esc(c.name)+'"></label>';
   }).join("")+'</div>'}
 function pgGroupInfoHtml(){
   if(!PG.group)
@@ -32405,14 +32416,10 @@ function pgNewGroupHtml(){
     h+='<p class="small">Nenhum contato salvo ainda. Crie o grupo e mande o '+
       'link de convite, ou volte e toque em Adicionar contato.</p>';
   else{
-    h+='<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>'+
-      '<p class="small">Toque no colega para marcar. Toque de novo para desmarcar.</p>';
+    h+='<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>';
   }
-  h+='<p class="small">Quem você marcar <strong>já fica adicionado</strong>, igual ao '+
-    'WhatsApp. No primeiro acesso a pessoa vê o grupo e decide '+
-    '<strong>Entrar</strong> ou <strong>Não entrar</strong>; sem entrar, ninguém vê a '+
-    'localização dela. O grupo nasce salvo e você fica offline nele. '+
-    'Participantes são opcionais.</p>';
+  h+='<p class="small">Marcado <strong>já fica adicionado</strong> e decide '+
+    '<strong>Entrar</strong> ou <strong>Não entrar</strong>. Sem entrar, sem localização.</p>';
   return h;
 }
 function pgAddContactHtml(){
