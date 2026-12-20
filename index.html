@@ -37817,13 +37817,20 @@ function navSmoothDisplay(key,remaining,next){
 function navStepVerb(step){
   var mod=step.modifier||"";
   if(step.type==="arrive")return {arrow:"🏁",verb:"Você chegou ao destino"};
-  if(step.type==="roundabout"||step.type==="rotary")
+  if(step.type==="roundabout"||step.type==="rotary"){
+    if(PILOT_ONLY&&step.exit)
+      return {arrow:"🔄",verb:"Rotatória, "+step.exit+"ª saída"};
     return {arrow:"🔄",verb:"Entre na rotatória"};
+  }
   if(mod==="uturn")return {arrow:"↩",verb:"Faça o retorno"};
   if(mod.indexOf("left")>=0)
-    return {arrow:mod==="slight left"?"↖":"⬅",verb:"Vire à esquerda"};
+    return {arrow:mod==="slight left"?"↖":"⬅",
+      verb:(PILOT_ONLY&&mod==="sharp left")
+        ?"Curva fechada à esquerda":"Vire à esquerda"};
   if(mod.indexOf("right")>=0)
-    return {arrow:mod==="slight right"?"↗":"➡",verb:"Vire à direita"};
+    return {arrow:mod==="slight right"?"↗":"➡",
+      verb:(PILOT_ONLY&&mod==="sharp right")
+        ?"Curva fechada à direita":"Vire à direita"};
   if(step.type==="merge")return {arrow:"↗",verb:"Entre na via"};
   if(step.type==="fork")return {arrow:"⬆",verb:"Mantenha-se na via"};
   return {arrow:"⬆",verb:"Siga em frente"};
@@ -38224,7 +38231,8 @@ function navManeuverArrowUpdate(d,proj,next){
   navManeuverArrowClear();
   var from=Math.max(proj.along+8,step.along-95);
   var to=Math.min(NAVRT.route.cum[NAVRT.route.cum.length-1],
-    step.along+(step.type==="roundabout"||step.type==="rotary"?85:55));
+    step.along+((step.type==="roundabout"||step.type==="rotary")
+      ?(PILOT_ONLY?130:85):55));
   if(to-from<25){return}
   var layers=[];
   var pts=[];
@@ -38248,7 +38256,9 @@ function navManeuverArrowUpdate(d,proj,next){
   }
   var labelTxt=v.arrow+" "+v.verb.replace("Vire à ","").replace("Faça o ","");
   if((step.type==="roundabout"||step.type==="rotary")&&step.exit)
-    labelTxt="🔄 Rotatória • saída "+step.exit;
+    labelTxt=PILOT_ONLY
+      ?"🔄 Rotatória • "+step.exit+"ª saída"
+      :"🔄 Rotatória • saída "+step.exit;
   var mp=navRoutePointAt(step.along);
   if(mp){
     var lab=L.marker([mp.lat,mp.lng],{interactive:false,zIndexOffset:1160,
@@ -38277,7 +38287,7 @@ function navManeuverArrowUpdate(d,proj,next){
           /* giro suave: sem tremida/pulo entre trechos da rua */
           if(m._ang==null)m._ang=alvo;
           var dif=((alvo-m._ang+540)%360)-180;
-          m._ang+=dif*.08;alvo=m._ang;
+          m._ang+=dif*Math.min(.4,.08+Math.abs(dif)/240);alvo=m._ang;
         }
         inner.style.transform="rotate("+alvo+"deg)";
         inner.style.opacity=String(PILOT_ONLY
