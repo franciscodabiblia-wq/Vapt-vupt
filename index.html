@@ -1935,6 +1935,25 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .separado-sheet .pg-row{min-width:0;max-width:100%}
 .separado-sheet .pg-row .grow{min-width:0;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
+/* 1.8.232 print anotado: compactar nome/sugestoes, Criar grupo
+   bem embaixo e respiro no topo (barra vermelha longe da barra
+   do celular). Simplicidade e leveza. */
+.sheet.pilot-sheet.pilot-slide.separado-sheet:has(#pg-pick-search),
+.sheet.pilot-sheet.pilot-slide.separado-sheet:has(#pg-add-search),
+.sheet.pilot-sheet.pilot-slide.separado-sheet:has(#pg-contacts-search){
+  height:calc(var(--vv-vvh,100dvh) - 36px);
+  max-height:calc(var(--vv-vvh,100dvh) - 36px);
+  padding-top:8px}
+.separado-sheet .pg-name-sticky{padding:0 0 2px}
+.separado-sheet .pg-name-sticky .pg-sec{margin:0 0 2px;font-size:12px}
+.separado-sheet .pg-name-sticky input{min-height:36px;height:36px;
+  font-size:15px;padding:5px 10px}
+.separado-sheet .pg-chips{margin:2px 0 3px;gap:4px;flex-wrap:nowrap;
+  overflow:hidden}
+.separado-sheet .pg-chip{padding:3px 8px;font-size:12px;white-space:nowrap}
+.separado-sheet .pilot-sheet-foot.pg-create-fixed{margin-top:auto;
+  padding:3px 14px calc(6px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)))}
 .sheet.pilot-sheet.separado-sheet .btn.big[data-action="pilot-group-add-confirm"]{
   min-height:42px;height:42px}
 
@@ -31581,7 +31600,7 @@ async function pgDirectorySync(on){
       await pgDocSet("pilotDirectory",id,{uid:pgUid(),name:prof.name,
         photoData:prof.photoData||"",active:true,updatedAt:now()});
       lsSet("vv_pilot_findable",1);
-      toast("✅ Agora quem digitar seu número completo pode te encontrar e salvar como contato. Seu número não aparece na busca.",8000);
+      toast("✅ Busca pelo seu número ligada.",2500);
     }else{
       if(phone)await pgDocDelete("pilotDirectory",id);
       lsSet("vv_pilot_findable",0);
