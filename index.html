@@ -1834,6 +1834,39 @@ html[data-theme="dark"] .pg-pending-card{background:#2E2708}
 .pg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
 .pg-tabs button{min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--card,#fff);font-weight:900;cursor:pointer}
 .pg-tabs button.on{background:#FC0D1A;color:#fff;border-color:#FC0D1A}
+/* 1.8.214: folha de interacao limpa + perfil/papeis (so Piloto) */
+.pg-interaction-head{background:#D71920;color:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px}
+.pg-interaction-head .pilot-sub{color:rgba(255,255,255,.92);margin:2px 0 0 54px}
+.pg-interaction-head h2{color:#fff}
+.pg-head-photo{width:44px;height:44px;border-radius:50%;flex:none;border:3px solid #FFD21F;background:#fff;color:#D71920;font:inherit;font-weight:950;font-size:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer}
+.pg-head-photo img{width:100%;height:100%;object-fit:cover}
+.pg-interaction-head .pilot-x{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+.pilot-sheet-body.pg-interaction-body{border-radius:18px;padding:12px;background-size:cover;background-position:center}
+.pg-interaction-body .pg-search-round{box-shadow:0 2px 12px rgba(0,0,0,.10)}
+.pg-interaction-body .pg-conv{background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.07);margin:0 0 8px;padding:10px}
+html[data-theme="dark"] .pg-interaction-body .pg-conv{background:rgba(24,24,24,.92)}
+.pg-conv-main{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.pg-conv-main .nm,.pg-conv-main .sub{display:block}
+.pg-unread{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#20C997;color:#fff;font-size:12px;font-weight:950;margin-top:3px}
+.pg-empty{text-align:center;padding:34px 20px 26px;background:rgba(255,255,255,.88);border-radius:20px}
+html[data-theme="dark"] .pg-empty{background:rgba(24,24,24,.88)}
+.pg-empty-helmet{width:74px;height:74px;margin:0 auto;border-radius:50%;background:#D71920;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:950;border:4px solid #FFD21F}
+.pg-empty h3{font-size:19px!important;margin:14px 0 6px!important}
+.pg-empty p{color:var(--muted);font-weight:700;line-height:1.4;margin:0}
+.pg-sync-strip{margin-top:12px;padding:11px;border-radius:14px;background:rgba(233,247,238,.95);color:#116B32;text-align:center;font-weight:850}
+html[data-theme="dark"] .pg-sync-strip{background:rgba(18,48,31,.95);color:#8FE3B4}
+.pg-wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:9px 0}
+.pg-wallpaper{min-height:92px;border-radius:15px;border:3px solid transparent;color:#fff;font:inherit;font-weight:950;padding:9px;display:flex;align-items:end;text-align:left;cursor:pointer;background-size:cover;background-position:center}
+.pg-wallpaper.on{border-color:#FFD21F;box-shadow:0 0 0 2px #D71920}
+.pg-wallpaper small{display:block;font-weight:800;opacity:.92}
+.pg-wall-vermelho{background:radial-gradient(circle at 82% 14%,#FFD21F 0 12%,transparent 13%),linear-gradient(145deg,#D71920,#760B12)}
+.pg-wall-noite{background:repeating-linear-gradient(135deg,#151515 0 14px,#262626 14px 28px);border-bottom:8px solid #FFD21F}
+.pg-wall-asa{background:linear-gradient(160deg,#FFF4D6,#FFD21F 48%,#D71920);color:#741016}
+.pg-wall-verde{background:radial-gradient(circle at 20% 18%,rgba(255,255,255,.38),transparent 28%),linear-gradient(145deg,#167A3A,#0B3D20)}
+.pg-wall-azul{background:linear-gradient(145deg,#1D3557,#0B1626);border-bottom:8px solid #D71920}
+.pg-wall-foto{background:var(--soft);color:var(--ink);border-style:dashed;border-color:var(--line)}
+.pg-wall-foto.on{border-color:#FFD21F}
+@media(max-width:380px){.pg-wallpapers{grid-template-columns:repeat(2,1fr)}.pg-interaction-head .pilot-sub{margin-left:0}}
 
 .pg-back-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .pg-back-row h3{margin:0;font-size:19px}
@@ -4479,7 +4512,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.213"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.214"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -25993,6 +26026,70 @@ function pilotProfilePhotoBoxHtml(d){
     ?'<img class="pp-photo" src="'+esc(d.photo)+'" alt="Sua foto do piloto">'
     :'<span class="pp-photo-ph" aria-hidden="true">'+appIcon("moto")+"</span>";
 }
+var PG_WALLPAPERS=[
+  {kind:"vermelho",name:"Vapt vermelho",sub:"clássico"},
+  {kind:"noite",name:"Noite da rua",sub:"escuro"},
+  {kind:"asa",name:"Asa amarela",sub:"claro"},
+  {kind:"verde",name:"Corre verde",sub:"entrega"},
+  {kind:"azul",name:"Azul noturno",sub:"calmo"}];
+function pgWallpaper(){
+  var w=lsGet("vv_pilot_interaction_wallpaper",null);
+  if(!w||typeof w!=="object")w={kind:"vermelho",data:""};
+  if(["vermelho","noite","asa","verde","azul","foto"].indexOf(w.kind)<0)w.kind="vermelho";
+  w.data=validPhotoData(w.data||"");
+  if(w.kind==="foto"&&!w.data)w.kind="vermelho";
+  return w;
+}
+function pgWallpaperStyle(){
+  var w=pgWallpaper(),dark=document.documentElement.getAttribute("data-theme")==="dark";
+  var veil=dark?"linear-gradient(rgba(8,8,8,.68),rgba(8,8,8,.68))"
+    :"linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78))";
+  var bg={
+    vermelho:"radial-gradient(circle at 88% 8%,rgba(255,210,31,.95) 0 9%,transparent 10%),linear-gradient(155deg,#F3F3F3,#FFFFFF 45%,#FFE0E3)",
+    noite:"repeating-linear-gradient(135deg,#151515 0 16px,#292929 16px 32px)",
+    asa:"linear-gradient(160deg,#FFF4D6,#FFD21F 48%,#F6A6AC)",
+    verde:"radial-gradient(circle at 12% 10%,rgba(255,255,255,.45),transparent 28%),linear-gradient(155deg,#E7F6EC,#BFE8CD 55%,#7FCB9B)",
+    azul:"linear-gradient(155deg,#DCE8F7,#8FB0D8 55%,#24466E)"}[w.kind];
+  if(w.kind==="foto")bg="url("+w.data+")";
+  return "background-image:"+veil+","+bg;
+}
+function pilotWallpaperSet(kind){
+  if(!PILOT_ONLY)return;
+  var w=pgWallpaper();
+  if(kind==="foto"&&!w.data)return;
+  w.kind=kind;
+  try{lsSet("vv_pilot_interaction_wallpaper",w)}catch(e){
+    toast("Não consegui guardar o papel de fundo neste celular.",6000);return}
+  toast("Papel de fundo aplicado na tela de interações.");
+  openPilotProfile();
+}
+async function pilotWallpaperPhotoPick(file){
+  try{
+    var data=await compressSquarePhoto(file,720,0.72);
+    if(!validPhotoData(data))throw new Error("foto grande");
+    lsSet("vv_pilot_interaction_wallpaper",{kind:"foto",data:data});
+    toast("Sua foto virou o papel de fundo das interações.");
+    openPilotProfile();
+  }catch(e){toast("Não consegui guardar essa foto como fundo. Tente outra da galeria.",7000)}
+}
+function pilotInteractionProfileHtml(){
+  var w=pgWallpaper();
+  var h='<h3>Personalizar tela de interações</h3>'+
+    '<p class="small">A foto acima é a mesma da navegação e do marcador. '+
+    'Escolha um papel de fundo no estilo Vapt-vupt; fica salvo só neste celular.</p>'+
+    '<div class="pg-wallpapers" role="group" aria-label="Papel de fundo das interações">';
+  PG_WALLPAPERS.forEach(function(x){
+    h+='<button type="button" class="pg-wallpaper pg-wall-'+x.kind+
+      (w.kind===x.kind?" on":"")+'" data-action="pilot-wallpaper" data-kind="'+x.kind+
+      '" aria-pressed="'+(w.kind===x.kind)+'"><span>'+esc(x.name)+
+      '<small>'+esc(x.sub)+(w.kind===x.kind?" • usando":"")+'</small></span></button>';
+  });
+  h+='<label class="pg-wallpaper pg-wall-foto'+(w.kind==="foto"?" on":"")+
+    '" for="pp-wallpaper-file"'+(w.data?' style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('+esc(w.data)+');color:#fff"':"")+
+    '><span>Minha foto<small>'+(w.kind==="foto"?"usando • toque para trocar":"da galeria")+'</small></span></label></div>'+
+    '<input type="file" id="pp-wallpaper-file" class="file-hidden" accept="image/*">';
+  return h;
+}
 function openPilotProfile(){
   if(pilotGuestMode())S._pilotGuest=true;
   var d=pilotProfileData(),cfg=pilotCfg();
@@ -26031,6 +26128,7 @@ function openPilotProfile(){
     '<input type="file" id="pp-photo-cam" class="file-hidden" accept="image/*" capture="user">'+
     '<input type="file" id="pp-photo-file" class="file-hidden" accept="image/*">'+
 "";
+  if(PILOT_ONLY)h+=pilotInteractionProfileHtml();
   if(d.isCourier){
     h+='<div class="rua-item"><div class="t">'+esc(d.name)+"</div>"+
       '<div class="s">📱 '+esc(fmtPhone(d.phone))+" • 🛵 "+
@@ -26085,10 +26183,16 @@ function openPilotProfile(){
     (occN?occN+(occN===1?" guardada":" guardadas"):"nenhuma ainda")+
     '</span><span class="chev">›</span></button>')+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
-    '<button class="btn ghost pilot-back" data-action="close-sheet">Voltar</button>'+
+    '<button class="btn ghost pilot-back" data-action="'+
+    (PILOT_ONLY&&S._pilotProfileFromInteractions
+      ?"pilot-profile-back-interactions":"close-sheet")+'">Voltar</button>'+
     '<button class="btn green big" data-action="pilot-profile-save">'+
     "Salvar perfil</button></div></div>";
   openSheet(h,"pilot-profile",null);
+  var _wf=document.getElementById("pp-wallpaper-file");
+  if(_wf)_wf.addEventListener("change",async function(){
+    var f=_wf.files[0];_wf.value="";if(f)await pilotWallpaperPhotoPick(f);
+  });
   ["pp-photo-cam","pp-photo-file"].forEach(function(fid){
     var inp=document.getElementById(fid);
     if(!inp)return;
@@ -26403,14 +26507,27 @@ function pilotClients(){
   var k=pilotClientsKey(),a=k?lsGet(k,[]):[];
   return Array.isArray(a)?a:[];
 }
+function pilotClientKey(x){
+  if(!x)return "";
+  return x.id||("cli-"+Number(x.lat||0).toFixed(5)+"-"+
+    Number(x.lng||0).toFixed(5)+"-"+String(x.name||"").toLowerCase());
+}
 function pilotClientSave(dest,name){
   var k=pilotClientsKey();if(!k||!dest)return false;
+  var cur=pilotClients().find(function(x){
+    return Math.abs(Number(x.lat)-Number(dest.lat))<0.0005&&
+             Math.abs(Number(x.lng)-Number(dest.lng))<0.0005})||{};
   var list=pilotClients().filter(function(x){
     return !(Math.abs(Number(x.lat)-Number(dest.lat))<0.0005&&
              Math.abs(Number(x.lng)-Number(dest.lng))<0.0005)});
-  list.unshift({name:name||dest.name||"Cliente",addr:dest.addr||"",
-    lat:Number(dest.lat),lng:Number(dest.lng),at:now()});
-  lsSet(k,list.slice(0,12));return true;
+  var item={id:cur.id||dest.id||("cli-"+now()+"-"+Math.random().toString(36).slice(2,8)),
+    name:name||dest.name||"Cliente",addr:dest.addr||"",
+    lat:Number(dest.lat),lng:Number(dest.lng),at:now()};
+  list.unshift(item);
+  lsSet(k,list.slice(0,12));
+  if(PILOT_ONLY&&typeof pgActivityTouchClient==="function")
+    pgActivityTouchClient(pilotClientKey(item),now(),"cliente salvo");
+  return true;
 }
 /* ---------- ganhos do piloto (1.8.49) ----------
    Simples, sem complicacao: ao deslizar Cheguei numa corrida
@@ -29041,6 +29158,7 @@ async function pgAfterJoin(group,inviteCode,hours,sharePhone){
   PG.hours=hours;PG.sharePhone=!!sharePhone;PG.rulesMissing=false;
   pgRememberGroup(group,{inviteCode:PG.inviteCode||null,
     hours:hours,sharePhone:!!sharePhone});
+  pgInteractionTouch("group",group.id,"grupo aberto");
   await pgSubscribe(group.id);
   pgStartTimer();startLocationWatch();
   var pos=courierPos();
@@ -29797,44 +29915,68 @@ function pgMemberHtml(m){
 function pgActivityAll(){
   var a=lsGet("vv_pilot_activity",null);
   if(!a||typeof a!=="object")a={groups:{},people:{}};
-  a.groups=a.groups||{};a.people=a.people||{};
+  a.groups=a.groups||{};a.people=a.people||{};a.clients=a.clients||{};
   a.clearedGroups=a.clearedGroups||{};a.clearedPeople=a.clearedPeople||{};
+  a.clearedClients=a.clearedClients||{};
   return a;
 }
-function pgActivityTouch(groupId,uid,at,label){
+function pgActivityTouch(groupId,uid,at,label,unread){
   if(!at)return;
   var a=pgActivityAll(),changed=false;
   if(groupId&&at>(a.clearedGroups[groupId]||0)&&(!a.groups[groupId]||a.groups[groupId].at<at)){
-    a.groups[groupId]={at:at,label:label||""};changed=true;
+    a.groups[groupId]={at:at,label:label||"",
+      unread:((a.groups[groupId]||{}).unread||0)+(unread?1:0)};changed=true;
   }
   if(uid&&uid!==pgUid()&&at>(a.clearedPeople[uid]||0)&&(!a.people[uid]||a.people[uid].at<at)){
-    a.people[uid]={at:at,label:label||""};changed=true;
+    a.people[uid]={at:at,label:label||"",
+      unread:((a.people[uid]||{}).unread||0)+(unread?1:0)};changed=true;
   }
   if(changed)lsSet("vv_pilot_activity",a);
+}
+function pgActivityTouchClient(key,at,label){
+  if(!key||!at)return;
+  var a=pgActivityAll();
+  if(at<=(a.clearedClients[key]||0))return;
+  if(a.clients[key]&&a.clients[key].at>=at)return;
+  a.clients[key]={at:at,label:label||"",unread:0};
+  lsSet("vv_pilot_activity",a);
+}
+function pgActivityRead(kind,id){
+  var a=pgActivityAll(),bag=kind==="group"?a.groups:kind==="client"?a.clients:a.people;
+  if(bag[id]&&bag[id].unread){bag[id].unread=0;lsSet("vv_pilot_activity",a)}
+}
+function pgInteractionTouch(kind,id,label){
+  if(!id)return;
+  var a=pgActivityAll();
+  var bag=kind==="group"?a.groups:kind==="client"?a.clients:a.people;
+  var cleared=kind==="group"?a.clearedGroups:kind==="client"?a.clearedClients:a.clearedPeople;
+  var at=Math.max(now(),((bag[id]||{}).at||0)+1,(cleared[id]||0)+1);
+  bag[id]={at:at,label:label||"você interagiu",unread:0};
+  lsSet("vv_pilot_activity",a);
 }
 function pgSyncActivity(){
   if(!PG.group)return;
   var gid=PG.group.id;
   (PG.members||[]).forEach(function(m){
     if(m.helpAt&&pgHelpActive(m))
-      pgActivityTouch(gid,m.uid,m.helpAt,"🆘 pediu ajuda");
+      pgActivityTouch(gid,m.uid,m.helpAt,"🆘 pediu ajuda",m.uid!==pgUid());
     else if(m.quickCode&&m.quickAt&&m.quickUntil>now()){
       var q=pgQuickInfo(m.quickCode);
-      pgActivityTouch(gid,m.uid,m.quickAt,q?(q.emoji+" "+q.label):"recado rápido");
+      pgActivityTouch(gid,m.uid,m.quickAt,q?(q.emoji+" "+q.label):"recado rápido",m.uid!==pgUid());
     }
     else if(m.riskAt&&m.riskUntil>now())
-      pgActivityTouch(gid,m.uid,m.riskAt,"⚠️ área de risco");
+      pgActivityTouch(gid,m.uid,m.riskAt,"⚠️ área de risco",m.uid!==pgUid());
     else if(m.sharing&&m.shareUntil>now())
       pgActivityTouch(gid,m.uid,Math.min(m.updatedAt||now(),now()),"🟢 ficou online");
   });
   (PG.notes||[]).forEach(function(n){
     pgActivityTouch(gid,n.fromUid,n.createdAt,
-      n.type==="voice"?"🎙️ recado de voz":"🔒 aviso privado");
+      n.type==="voice"?"🎙️ recado de voz":"🔒 aviso privado",n.fromUid!==pgUid());
   });
   (PG.meets||[]).forEach(function(r){
     pgActivityTouch(gid,r.fromUid===pgUid()?r.toUid:r.fromUid,
       r.updatedAt||r.createdAt,
-      r.type==="go"?"🧭 indo ao encontro":"📣 chamou");
+      r.type==="go"?"🧭 indo ao encontro":"📣 chamou",r.fromUid!==pgUid());
   });
 }
 function pgActivityLine(act){
@@ -29844,14 +29986,18 @@ function pgActivityLine(act){
 async function pgDeleteConversation(kind,id,name){
   var label=kind==="group"?("a conversa do grupo "+name):("a conversa com "+name);
   if(!(await confirmBox("Apagar "+label+"? Apaga só a movimentação neste aparelho. "+
-    (kind==="group"?"Você continua no grupo.":"O contato continua salvo.")+
+    (kind==="group"?"Você continua no grupo.":kind==="client"
+      ?"O cliente continua salvo.":"O contato continua salvo.")+
     " Não apaga recado de ninguém para os outros.")))return false;
   var a=pgActivityAll();
   if(kind==="group"){delete a.groups[id];a.clearedGroups[id]=now()}
+  else if(kind==="client"){delete a.clients[id];a.clearedClients[id]=now()}
   else{delete a.people[id];a.clearedPeople[id]=now()}
   lsSet("vv_pilot_activity",a);
   toast("🗑 Conversa apagada neste aparelho.");
-  pgRefreshUi();return true;
+  if(kind==="client"&&PILOT_ONLY)openPilotGroup("contatos");
+  else pgRefreshUi();
+  return true;
 }
 var _pgLongPress={timer:null,firedAt:0};
 document.addEventListener("pointerdown",function(e){
@@ -29900,6 +30046,7 @@ function pgContactSaveMember(m){
     source:cur.source||"grupo"};
   list=list.filter(function(c){return c.uid!==m.uid});
   list.unshift(item);pgContactsSave(list);
+  pgInteractionTouch("contact",m.uid,"contato salvo");
   return true;
 }
 function pgContactInviteUrl(){
@@ -29928,6 +30075,7 @@ function pgCaptureContact(){
       savedAt:cur.savedAt||now(),updatedAt:now(),source:"convite"};
     list=list.filter(function(c){return c.uid!==uid});
     list.unshift(item);pgContactsSave(list);
+    pgInteractionTouch("contact",uid,"entrou pelo convite");
     PG.contactJustSaved=name;
     try{history.replaceState(history.state,"",
       location.pathname+"?app=piloto#/piloto")}catch(e){}
@@ -29956,6 +30104,7 @@ function pgContactParseSave(text){
     updatedAt:now(),source:"convite"};
   list=list.filter(function(c){return c.uid!==uid});
   list.unshift(item);pgContactsSave(list);
+  pgInteractionTouch("contact",uid,"contato salvo pelo convite");
   return true;
 }
 function pgContactMember(c){
@@ -30060,9 +30209,10 @@ function pgDirectorySave(){
     savedAt:cur.savedAt||now(),updatedAt:now(),source:"numero"};
   list=list.filter(function(c){return c.uid!==r.uid});
   list.unshift(item);pgContactsSave(list);
+  pgInteractionTouch("contact",r.uid,"contato salvo pelo número");
   PG.directoryResult=null;PG.directoryNotFound=false;
   PG.directoryMsg="✅ "+name+" salvo nos seus contatos.";
-  PG.contactsView="";PG.contactsQuery=name;
+  PG.contactsView="";PG.contactsQuery="";
   toast("👥 "+name+" salvo nos Contatos Vapt. Isso não liga localização nenhuma.",8000);
   pgRefreshUi(true);
 }
@@ -30078,7 +30228,8 @@ function pgContactSavePhone(){
     savedAt:cur.savedAt||now(),updatedAt:now(),source:"numero-local",semPiloto:true};
   list=list.filter(function(c){return c.uid!==uid});
   list.unshift(item);pgContactsSave(list);
-  PG.directoryNotFound=false;PG.contactsView="";PG.contactsQuery=name;
+  pgInteractionTouch("contact",uid,"contato salvo pelo número");
+  PG.directoryNotFound=false;PG.contactsView="";PG.contactsQuery="";
   PG.directoryMsg="✅ "+name+" salvo nos seus contatos.";
   toast("👥 "+name+" salvo nos seus contatos. Salvar contato não liga localização nenhuma.",8000);
   pgRefreshUi(true);
@@ -30195,6 +30346,22 @@ async function pgImportCrossAndSave(entries,source){
       status:item.semPiloto?"sem":"piloto",ja:ja});
   });
   pgContactsSave(list);
+  try{
+    var _act=pgActivityAll(),_pin=pgPinned(),_arch=pgArchived(),_mv=false;
+    entries.forEach(function(e){
+      var f=found[e.phone];if(!f)return;
+      var oldUid="tel"+e.phone;
+      if(_act.people[oldUid]&&!_act.people[f.uid]){
+        _act.people[f.uid]=_act.people[oldUid];delete _act.people[oldUid];_mv=true}
+      ["contacts"].forEach(function(k){
+        if(_pin[k].indexOf(oldUid)>=0&&_pin[k].indexOf(f.uid)<0){
+          _pin[k]=_pin[k].map(function(x){return x===oldUid?f.uid:x});_mv=true}
+        if(_arch[k].indexOf(oldUid)>=0&&_arch[k].indexOf(f.uid)<0){
+          _arch[k]=_arch[k].map(function(x){return x===oldUid?f.uid:x});_mv=true}
+      });
+    });
+    if(_mv){lsSet("vv_pilot_activity",_act);pgPinnedSave(_pin);pgArchivedSave(_arch)}
+  }catch(e){}
   PG.importResults=results;PG.importBusy=false;
   PG.importMsg="Pronto: "+entries.length+" trazidos — "+nPiloto+
     " já no Piloto, "+nSem+" ainda sem o Piloto"+
@@ -30373,13 +30540,17 @@ function pgContactsMenuHtml(){
   var item=function(action,label){
     return '<button type="button" class="pilot-row-btn" data-action="'+action+
       '"><span class="grow">'+label+'</span><span class="chev">›</span></button>'};
-  return '<div class="pg-menu3" role="menu" aria-label="Menu de contatos">'+
+  return '<div class="pg-menu3" role="menu" aria-label="Menu do Vapt-vupt Piloto">'+
+    item("pilot-contacts-profile","👤 Perfil")+
     item("pilot-contacts-new-group","👥 Novo grupo")+
     item("pilot-contacts-add","👤 Novo contato")+
+    item("pilot-contacts-new-client","🧑 Novo cliente")+
     item("pilot-contacts-focus-search","🔎 Buscar")+
     item("pilot-contacts-archived","🗄 Arquivadas")+
     item("pilot-contacts-sort","↕ Ordenar: "+(az?"A a Z (toque p/ movimentação)":"por movimentação (toque p/ A a Z)"))+
     item("pilot-contacts-import","📇 Trazer contatos do telefone")+
+    item("pilot-share-direct","📍 Compartilhar minha localização (sem grupo)")+
+    item("pilot-contacts-clear-local","🗑 Apagar lista local")+
     '</div>';
 }
 function pgArchivedHtml(){
@@ -30421,37 +30592,54 @@ function pgWhenText(at){
     String(d.getMonth()+1).padStart(2,"0");
 }
 function pgUnifiedListHtml(){
-  /* 1.8.212: grupos e contatos numa lista so, por movimentacao
-     (fixados primeiro), foto redonda, nome, ultima interacao e
-     hora — modelo de folha de conversa, no estilo Vapt-vupt. */
+  /* 1.8.214: abre limpa igual WhatsApp novo. Sincronizado continua
+     guardado, mas so aparece ao pesquisar. Grupo/cliente/contato
+     entra depois da primeira interacao e sobe por movimentacao. */
   pgSyncActivity();
   var act=pgActivityAll(),arch=pgArchived(),pin=pgPinned();
   var q=pgNormTxt(PG.contactsQuery).trim(),qd=q.replace(/\D/g,"");
-  var rows=[];
+  var searching=!!q,rows=[];
   pgSavedAll().groups.forEach(function(g){
     if(arch.groups.indexOf(g.groupId)>=0)return;
-    if(q&&pgNormTxt(g.name).indexOf(q)<0)return;
-    var a=act.groups[g.groupId]||{};
+    if(searching&&pgNormTxt(g.name).indexOf(q)<0)return;
+    var a=act.groups[g.groupId]||{},pinned=pin.groups.indexOf(g.groupId)>=0;
+    if(!searching&&!a.at&&!pinned)return;
     var active=PG.group&&PG.group.id===g.groupId;
     var online=active&&PG.members.some(function(m){
       return m.sharing&&m.shareUntil>now()});
-    rows.push({kind:"group",id:g.groupId,name:g.name||"Grupo",
-      at:a.at||0,pinned:pin.groups.indexOf(g.groupId)>=0,online:online,
-      sub:(a.label?a.label+" • ":"")+(online?"online agora":
-        (g.kind==="permanent"?"grupo salvo":"grupo temporário"))+
-        (active?" • ativo":""),g:g});
+    rows.push({kind:"group",id:g.groupId,name:g.name||"Grupo",at:a.at||0,
+      unread:a.unread||0,pinned:pinned,online:online,
+      sub:a.label?a.label:(online?"online agora":searching?
+        "grupo salvo • toque para abrir":
+        (g.kind==="permanent"?"grupo salvo":"grupo temporário")),g:g});
   });
   pgContactsAll().forEach(function(c){
     if(arch.contacts.indexOf(c.uid)>=0)return;
-    if(q&&pgNormTxt(c.name).indexOf(q)<0&&
+    if(searching&&pgNormTxt(c.name).indexOf(q)<0&&
        !(qd.length>=4&&String(c.phone||"").replace(/\D/g,"").indexOf(qd)>=0))
       return;
-    var a=act.people[c.uid]||{},online=pgContactOnline(c),m=pgContactMember(c);
-    rows.push({kind:"contact",id:c.uid,name:c.name,at:a.at||c.updatedAt||0,
-      pinned:pin.contacts.indexOf(c.uid)>=0,online:online,
+    var a=act.people[c.uid]||{},pinned=pin.contacts.indexOf(c.uid)>=0;
+    if(!searching&&!a.at&&!pinned)return;
+    var online=pgContactOnline(c),m=pgContactMember(c);
+    var synced=["telefone","agenda","importado","web"].indexOf(c.source||"")>=0;
+    rows.push({kind:"contact",id:c.uid,name:c.name,at:a.at||0,
+      unread:a.unread||0,pinned:pinned,online:online,
       photo:(m&&m.photoData)||c.photoData||"",
-      sub:(a.label?a.label+" • ":"")+(online?"online agora":
+      sub:a.label?a.label:(online?"online agora":searching?
+        (synced?"contato sincronizado • toque para interagir":
+          "contato salvo • toque para interagir"):
         (c.semPiloto?"ainda sem o Piloto":"offline")),c:c});
+  });
+  pilotClients().forEach(function(c,idx){
+    var key=pilotClientKey(c),a=act.clients[key]||{};
+    if(searching&&pgNormTxt(c.name).indexOf(q)<0&&
+       pgNormTxt(c.addr).indexOf(q)<0)return;
+    if(!searching&&!a.at)return;
+    rows.push({kind:"client",id:key,idx:idx,name:c.name||"Cliente",
+      at:a.at||0,unread:a.unread||0,pinned:false,online:false,
+      sub:a.label?a.label:(searching?
+        ((c.addr?c.addr+" • ":"")+"cliente salvo • toque para ir"):
+        (c.addr||"cliente")),c:c});
   });
   rows.sort(function(x,y){
     if(x.pinned!==y.pinned)return x.pinned?-1:1;
@@ -30462,26 +30650,44 @@ function pgUnifiedListHtml(){
     return String(x.name).localeCompare(String(y.name),"pt-BR",
       {sensitivity:"base"});
   });
-  if(!rows.length)
-    return '<p class="small">'+(q?"Nada com essa busca.":
-      "Nenhum grupo ou contato ainda. Toque no botão ＋ para criar.")+'</p>';
+  if(!rows.length){
+    if(searching)
+      return '<div class="pg-empty"><div class="pg-empty-helmet">V</div>'+
+        '<h3>Nada com essa busca</h3><p>Confira o nome ou o número. '+
+        'Contato sincronizado aparece aqui quando você pesquisar.</p></div>';
+    var nSync=pgContactsAll().length;
+    return '<div class="pg-empty"><div class="pg-empty-helmet">V</div>'+
+      '<h3>Nenhuma interação ainda</h3>'+
+      '<p>Pesquise um contato sincronizado ou crie um grupo para começar. '+
+      'Depois da primeira interação, a pessoa entra aqui.</p></div>'+
+      '<div class="pg-sync-strip">Contatos sincronizados'+
+      (nSync?" ("+nSync+")":"")+' • aparecem ao pesquisar</div>';
+  }
   var h='<div class="pg-conv-list">';
   rows.forEach(function(r){
+    var mainAction=r.kind==="group"?'data-action="pilot-group-switch" data-id="'+esc(r.id)+'"'
+      :r.kind==="client"?'data-action="pilot-client" data-idx="'+r.idx+'"'
+      :'data-action="pilot-contact-open" data-uid="'+esc(r.id)+'"';
     h+='<div class="pg-conv'+(r.online?" online":"")+'" '+
       (r.kind==="group"?'data-pg-longpress="group" data-id="'+esc(r.id)+'"'
-        :'data-pg-longpress="contact" data-uid="'+esc(r.id)+'"')+'>'+
+        :r.kind==="contact"?'data-pg-longpress="contact" data-uid="'+esc(r.id)+'"':"")+'>'+
       '<div class="pg-ava-wrap"><div class="pg-ava">'+
-      (r.kind==="group"?"👥":(r.photo?'<img src="'+esc(r.photo)+'" alt="">':"🛵"))+
+      (r.kind==="group"?"👥":r.kind==="client"?"🧑":
+        (r.photo?'<img src="'+esc(r.photo)+'" alt="">':"🛵"))+
       '</div><span class="pg-stat-dot'+(r.online?" on":"")+'"></span></div>'+
-      '<div class="grow"><div class="pg-conv-top"><span class="nm">'+
+      '<button type="button" class="pg-conv-main" '+mainAction+
+      ' aria-label="Abrir '+esc(r.name)+'">'+
+      '<span class="pg-conv-top"><span class="nm">'+
       (r.pinned?"📌 ":"")+esc(r.name)+'</span>'+
-      '<span class="pg-conv-when">'+esc(pgWhenText(r.at))+'</span></div>'+
-      '<div class="sub">'+esc(r.sub)+'</div></div>'+
+      '<span class="pg-conv-when">'+esc(pgWhenText(r.at))+
+      (r.unread?'<br><span class="pg-unread">'+r.unread+'</span>':"")+
+      '</span></span><span class="sub">'+esc(r.sub)+'</span></button>'+
       (r.kind==="group"
-        ?'<button type="button" class="pg-mini" data-action="pilot-group-switch" data-id="'+
-         esc(r.id)+'">Abrir</button>'+
-         '<button type="button" class="pg-mini" data-action="pilot-group-options" data-id="'+
+        ?'<button type="button" class="pg-mini" data-action="pilot-group-options" data-id="'+
          esc(r.id)+'" aria-label="Opções do grupo '+esc(r.name)+'">⋯</button>'
+        :r.kind==="client"
+        ?'<button type="button" class="pg-mini" data-action="pilot-client-options" data-idx="'+r.idx+
+         '" aria-label="Opções do cliente '+esc(r.name)+'">⋯ Opções</button>'
         :'<button type="button" class="pg-mini" data-action="pilot-contact-open" data-uid="'+
          esc(r.id)+'" aria-label="Opções de '+esc(r.name)+'">⋯ Opções</button>')+
       '</div>';
@@ -30515,6 +30721,13 @@ function pgUnifiedListHtml(){
         '<button type="button" class="pg-mini danger" data-action="pilot-group-delete-chat" data-id="'+esc(g.groupId)+'">🗑 Apagar conversa</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-group-leave-id" data-id="'+esc(g.groupId)+'">Sair do grupo</button>'+
         (owner?'<button type="button" class="pg-mini danger" data-action="pilot-group-delete-id" data-id="'+esc(g.groupId)+'">🗑 Apagar grupo</button>':"")+
+        '</div>';
+    }
+    if(r.kind==="client"&&PG.clientOptionsIdx===r.idx){
+      h+='<div class="pg-contact-actions">'+
+        '<button type="button" class="pg-mini" data-action="pilot-client" data-idx="'+r.idx+'">🧭 Ir até o cliente</button>'+
+        '<button type="button" class="pg-mini danger" data-action="pilot-client-delete-chat" data-idx="'+r.idx+'">🗑 Apagar conversa</button>'+
+        '<button type="button" class="pg-mini danger" data-action="pilot-client-del" data-idx="'+r.idx+'">Remover cliente</button>'+
         '</div>';
     }
   });
@@ -30720,6 +30933,7 @@ async function pgSwitchGroup(groupId,silent){
     PG.hours=saved&&[1,4,8].indexOf(saved.hours)>=0?saved.hours:4;
     PG.sharePhone=!!(saved&&saved.sharePhone);
     pgRememberGroup(group,{inviteCode:PG.inviteCode||null,hours:PG.hours,sharePhone:PG.sharePhone});
+    pgInteractionTouch("group",group.id,"grupo aberto");
     if(pgGroupExpired(group)){await pgExpireGroup();return}
     await pgSubscribe(group.id);pgStartTimer();
     var mine=pgMyMember();
@@ -30847,7 +31061,7 @@ function pgContactsHomeHtml(){
   var h=pgContactsMenuHtml()+
     '<div class="pg-search-round"><span aria-hidden="true">🔎</span>'+
     '<input type="search" id="pg-contacts-search" '+
-    'placeholder="Buscar grupo ou contato" aria-label="Buscar grupo ou contato" '+
+    'placeholder="Pesquisar contato, grupo ou cliente" aria-label="Pesquisar contato, grupo ou cliente" '+
     'autocomplete="off" value="'+esc(q)+'"></div>';
   if(PG.directoryMsg)
     h+='<div class="okbox mb" role="status">'+esc(PG.directoryMsg)+'</div>';
@@ -30859,15 +31073,7 @@ function pgContactsHomeHtml(){
         '<p class="small" style="margin:4px 0 8px">'+esc(fmtPhone(qd))+'</p>'+
         '<button type="button" class="btn green" data-action="pilot-contacts-add-number" data-phone="'+esc(qd)+'">Adicionar esse número</button></div>';
   }
-  h+='<div class="pg-home-btns">'+
-    '<button type="button" class="btn red" data-action="pilot-contacts-new-group">＋ Novo grupo</button>'+
-    '<button type="button" class="btn green" data-action="pilot-contacts-add">＋ Novo contato</button></div>'+
-    pgUnifiedListHtml()+
-    '<button type="button" class="btn green big" data-action="pilot-share-direct">'+
-    '📍 Compartilhar minha localização (sem grupo)</button>'+
-    '<button type="button" class="btn ghost big" data-action="pilot-contacts-clear-local">'+
-    '🗑 Apagar lista local (contatos e movimentação)</button>'+
-    '<p class="small">Apaga só neste aparelho. Não sai de grupo nenhum e não apaga nada dos colegas.</p>';
+  h+=pgUnifiedListHtml();
   return h;
 }
 function pgSheetHtml(){
@@ -31011,18 +31217,29 @@ function openPilotGroup(tab){
     toast("Rodar em Grupo e só no Vapt-vupt Piloto separado.",5000);
     return;
   }
-  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    appIcon("pessoas")+' '+(PG.sheetTab==="contatos"?'Contatos':(PG.group?esc(PG.group.name):'Rodar em Grupo'))+'</h2>'+
-    (PG.sheetTab==="contatos"
+  var _isContacts=PG.sheetTab==="contatos";
+  var _prof=_isContacts?pilotProfileData():null;
+  var _photo=_prof?_prof.photo:"";
+  var _initial=String((_prof&&_prof.name)||"V").trim().charAt(0).toUpperCase()||"V";
+  var h='<div class="pilot-sheet-head'+(_isContacts?" pg-interaction-head":"")+
+    '"><div class="pilot-head-row">'+
+    (_isContacts
+      ?'<button type="button" class="pg-head-photo" data-action="pilot-contacts-profile" '+
+       'aria-label="Abrir meu perfil">'+(_photo?'<img src="'+esc(_photo)+'" alt="">':esc(_initial))+'</button>'+
+       '<div class="grow"><h2>Vapt-vupt Piloto</h2>'+
+       '<p class="pilot-sub" style="margin-left:0">'+
+       esc((_prof&&_prof.name)||"Piloto")+' • interações</p></div>'
+      :'<h2>'+appIcon("pessoas")+' '+(PG.group?esc(PG.group.name):'Rodar em Grupo')+'</h2>')+
+    (_isContacts
       ?'<button type="button" class="pilot-x" data-action="pilot-contacts-menu" '+
-       'aria-label="Menu: novo grupo, novo contato, buscar, arquivadas, ordenar" '+
+       'aria-label="Menu: perfil, novo grupo, novo contato, novo cliente, buscar, arquivadas, ordenar" '+
        'aria-haspopup="menu" aria-expanded="'+(!!PG.menuOpen)+'">⋮</button>':"")+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
-    '<p class="pilot-sub">'+(PG.sheetTab==="contatos"
-      ?'Vapt-vupt Piloto, o app do seu corre. Grupos e contatos num lugar só.'
-      :'Exclusivo do Vapt-vupt Piloto. Grupo fechado, só para quem você convidar.')+'</p></div>'+
-    '<div class="pilot-sheet-body"><div id="pg-sheet-box">'+
+    (_isContacts?"":'<p class="pilot-sub">Exclusivo do Vapt-vupt Piloto. Grupo fechado, só para quem você convidar.</p>')+
+    '</div>'+
+    '<div class="pilot-sheet-body'+(_isContacts?" pg-interaction-body":"")+'"'+
+    (_isContacts?' style="'+pgWallpaperStyle()+'"':"")+'><div id="pg-sheet-box">'+
     pgSheetHtml()+'</div></div>';
   openSheet(h,"pilot-group",null);
   pgBindVoiceButtons();
@@ -42837,7 +43054,30 @@ async function doActionInner(action,el){
         }
         break}
       case "pilot-menu-direct": openPilotMenu();break;
-      case "pilot-profile-open": openPilotProfile();break;
+      case "pilot-profile-open":
+        S._pilotProfileFromInteractions=false;openPilotProfile();break;
+      case "pilot-contacts-profile":
+        if(!PILOT_ONLY)break;
+        PG.menuOpen=false;S._pilotProfileFromInteractions=true;
+        openPilotProfile();break;
+      case "pilot-profile-back-interactions":
+        S._pilotProfileFromInteractions=false;
+        openPilotGroup("contatos");break;
+      case "pilot-wallpaper":
+        pilotWallpaperSet(el.getAttribute("data-kind"));break;
+      case "pilot-contacts-new-client":
+        PG.menuOpen=false;openPilotFavorites("clientes");break;
+      case "pilot-client-options": {
+        var _co=pilotClients()[Number(el.getAttribute("data-idx"))];
+        if(_co)pgInteractionTouch("client",pilotClientKey(_co),
+          "você abriu o cliente");
+        PG.clientOptionsIdx=PG.clientOptionsIdx===Number(el.getAttribute("data-idx"))
+          ?-1:Number(el.getAttribute("data-idx"));
+        pgRefreshUi();break}
+      case "pilot-client-delete-chat": {
+        var _cdc=pilotClients()[Number(el.getAttribute("data-idx"))];
+        if(_cdc)await pgDeleteConversation("client",pilotClientKey(_cdc),_cdc.name);
+        break}
       case "pilot-profile-save": await pilotProfileSave();break;
       case "pilot-profile-photo-del": await pilotProfilePhotoDelete();break;
       case "pilot-user-save": await pilotUserSave();break;
@@ -43144,6 +43384,8 @@ async function doActionInner(action,el){
           toast("👥 "+(_cm.name||"Contato")+" salvo nos Contatos Vapt. Não vê sua localização automaticamente.",7000);
         pgRefreshUi();break}
       case "pilot-contact-open":
+        pgInteractionTouch("contact",el.getAttribute("data-uid"),
+          "você abriu o contato");
         PG.contactOpenUid=PG.contactOpenUid===el.getAttribute("data-uid")
           ?"":el.getAttribute("data-uid");
         pgRefreshUi();break;
@@ -43161,8 +43403,12 @@ async function doActionInner(action,el){
         toast("Contato removido deste aparelho.");
         pgRefreshUi();break}
       case "pilot-contact-share":
+        pgInteractionTouch("contact",el.getAttribute("data-uid"),
+          "você compartilhou localização");
         openPilotShareSheet(el.getAttribute("data-uid"));break;
       case "pilot-contact-add-group":
+        pgInteractionTouch("contact",el.getAttribute("data-uid"),
+          "você adicionou a um grupo");
         await pgContactAddToGroup(el.getAttribute("data-uid"));break;
       case "pilot-contact-my-invite": {
         var _iu=pgContactInviteUrl();
@@ -43181,6 +43427,8 @@ async function doActionInner(action,el){
         await pgTurnOffGroupId(el.getAttribute("data-id"));
         toast("Offline nesse grupo. Ele continua salvo.");break;
       case "pilot-group-options":
+        pgInteractionTouch("group",el.getAttribute("data-id"),
+          "você abriu as opções do grupo");
         PG.groupOptionsId=PG.groupOptionsId===el.getAttribute("data-id")
           ?"":el.getAttribute("data-id");
         pgRefreshUi();break;
@@ -43420,6 +43668,8 @@ async function doActionInner(action,el){
         break}
       case "pilot-client": {
         var pc=pilotClients()[Number(el.getAttribute("data-idx"))];
+        if(pc&&PILOT_ONLY)pgInteractionTouch("client",pilotClientKey(pc),
+          "você abriu o cliente");
         if(pc&&S._pilotEditMode)
           pilotApplyEditDest(Object.assign({},pc,{clientName:pc.name}));
         else if(pc)openPilotConfirm(Object.assign({},pc,{clientName:pc.name}));
@@ -43433,7 +43683,10 @@ async function doActionInner(action,el){
           var ck=pilotClientsKey();if(ck)lsSet(ck,list);
           toast("🗑 Cliente "+_cl.name+" removido deste celular.");
           if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-favorites")
-            openPilotFavorites("clientes");else openPilotSheet();}
+            openPilotFavorites("clientes");
+          else if(NAV.sheetCur&&NAV.sheetCur.kind==="pilot-group")
+            openPilotGroup("contatos");
+          else openPilotSheet();}
         break}
       case "pilot-client-save": {
         var cn=(fieldVal("pilot-client-name")||"").trim();
