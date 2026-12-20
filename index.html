@@ -2041,6 +2041,58 @@ html[data-theme="dark"] .pg-sync-strip{background:rgba(18,48,31,.95);color:#8FE3
 .separado-sheet .pg-pick-search-row input{min-height:40px;font-size:14.5px}
 #pg-pick-list-box{min-height:60px}
 .pg-chips{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
+/* 1.8.234 Ir/Loja/Ganhos compactos (so Piloto separado):
+   ganhar espaco, linhas simples, acao menor bem embaixo */
+.separado-sheet:has(.pc234) .pilot-sheet-head{padding-bottom:2px}
+.separado-sheet:has(.pc234) .pilot-sub{margin:2px 0 4px;font-size:12.5px}
+.separado-sheet .pc234 h3{font-size:14.5px;margin:11px 0 5px}
+.separado-sheet .pc234 .small{font-size:12.5px;margin:6px 0}
+.separado-sheet .pc234 .pilot-row-btn{padding:7px 11px;margin-bottom:5px;border-radius:12px}
+.separado-sheet .pc234 .pilot-place{margin-bottom:5px}
+.separado-sheet .pc234 .pilot-place-main{padding:5px 11px}
+.separado-sheet .pc234 .rua-grid button{padding:7px 4px}
+.separado-sheet .pc234 .pg-cards{gap:6px;margin:2px 0 8px}
+.separado-sheet .pc234 .pg-card{padding:7px 4px;border-radius:12px}
+.separado-sheet .pc234 .pg-card .pg-v{font-size:17px}
+.separado-sheet .pc234 .pg-card .pg-s{font-size:11.5px;line-height:1.3}
+.separado-sheet .pc234 .pg-row{padding:7px 2px}
+.separado-sheet .pc234 .pg-row .btn{min-height:38px;padding:6px 12px}
+.separado-sheet .pc234 .pg-del{width:34px;height:34px}
+.separado-sheet .pc234 .pg-pending{padding:9px 11px;margin-bottom:8px}
+.separado-sheet .pc234 .pg-goalbar{height:9px;margin:5px 0 3px}
+.separado-sheet .pc234 .pilot-quick-km{margin:6px 0}
+.separado-sheet .pc234 .pilot-quick-km input{min-height:44px;padding:8px 11px;font-size:16px}
+.separado-sheet .pc234 .pilot-quick-km .btn{min-height:44px;padding:8px 13px}
+.separado-sheet .pc234 .btn.big{min-height:48px;font-size:16px;border-radius:13px}
+.separado-sheet .pc234 .pilot-loja-active{padding:9px 12px;margin-bottom:8px;border-radius:12px}
+.separado-sheet .pc234 .pilot-loja-card{padding:8px 11px;margin-bottom:6px;border-radius:12px}
+.separado-sheet .pc234 .pilot-loja-btns .btn{padding:7px 13px;font-size:14px;min-height:38px}
+.separado-sheet .pc234 .pilot-loja-opt{padding:8px 11px;margin-bottom:5px;border-radius:12px;font-size:14.5px}
+.separado-sheet .pc234 .pilot-loja-loc-btns{flex-direction:row;gap:7px;margin-top:8px}
+.separado-sheet .pc234 .pilot-loja-loc-btns .btn{flex:1;min-width:0;min-height:44px;padding:7px 8px;font-size:13.5px}
+.separado-sheet .pc234 label.fl{margin:8px 0 3px;font-size:12.5px}
+.separado-sheet .pc234 input[type=text],.separado-sheet .pc234 input[type=tel]{min-height:44px;padding:8px 11px;font-size:16px}
+.separado-sheet .pc234 textarea{min-height:52px;padding:8px 11px;font-size:16px}
+.separado-sheet .pc234 .pilot-loja-row{margin-top:8px}
+.separado-sheet .pc234 .pilot-loja-row input{min-height:44px;padding:8px 11px}
+.separado-sheet .pc234 .pilot-loja-row .btn{min-height:44px;padding:8px 12px;font-size:14.5px}
+.separado-sheet .pc234 .pilot-loja-falta{padding:8px 11px;font-size:15px;border-radius:12px}
+.separado-sheet .pc234 .pilot-calc{padding:10px 12px;margin:4px 0}
+.separado-sheet .pc234 .pilot-calc .pc-charge{font-size:28px}
+.separado-sheet .pc234 .pilot-calc .pc-sub{font-size:13.5px;line-height:1.4}
+.separado-sheet .pc234 .pilot-calc .pc-nocharge{margin-top:8px;padding:9px}
+.separado-sheet .pc234 .pilot-calc .pc-actions{margin-top:8px}
+.separado-sheet .pc234 .pilot-calc .pc-actions .btn{min-height:42px;padding:8px 10px}
+.separado-sheet .pc234 .okbox,.separado-sheet .pc234 .warnbox{padding:8px 11px;margin:7px 0;font-size:13px}
+.separado-sheet:has(.pc234) .pilot-sheet-foot{padding-top:6px;margin-top:5px}
+.separado-sheet:has(.pc234) .pilot-sheet-foot .btn{min-height:48px;font-size:15.5px}
+.separado-sheet:has(.pc234) .pilot-sheet-foot .pilot-row-btn{min-height:42px;padding:6px 11px;margin-bottom:5px}
+.separado-sheet:has(.pc234) .pilot-sheet-foot .pilot-row-btn:last-child{margin-bottom:0}
+.separado-sheet:has(.pc234) .pilot-foot-row .btn{height:48px}
+.separado-sheet:has(.pc234) .pilot-foot-row .pilot-back{width:92px;min-height:48px}
+.separado-sheet:has(.pc234) .pilot-sheet-foot .pilot-row-btn{overflow:hidden}
+.separado-sheet:has(.pc234) .pilot-sheet-foot .pilot-row-btn .vals{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
 /* 1.8.233 perfil compacto (so Piloto separado): ganhar espaco,
    ver mais sem rolar tanto, sem perder ferramenta */
 .separado-sheet:has(.pp-compact) .pilot-sheet-head{padding-bottom:2px}
@@ -4870,7 +4922,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.182"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.233"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.234"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -28238,7 +28290,7 @@ function openPilotLoja(){
   var semana=pilotLojaPeriod(d,hoje0.getTime()-dow*86400000);
   var h=pilotLojaHead("Rodar em Loja",
     "Suas lojas e como cada uma paga. Só neste celular.")+
-    '<div class="pilot-sheet-body">';
+    '<div class="pilot-sheet-body pc234">';
   if(active){
     h+='<button type="button" class="pilot-loja-active" '+
       'data-action="pilot-loja-session" data-id="'+esc(active.id)+'">'+
@@ -28263,8 +28315,7 @@ function openPilotLoja(){
     '<div class="pg-s">todas as lojas</div></div></div>';
   h+="<h3>Minhas lojas</h3>";
   if(!d.stores.length)
-    h+='<p class="small">Nenhuma loja salva ainda. Adicione a primeira '+
-      "e diga como ela paga: por km, taxa fixa ou diária.</p>";
+    h+='<p class="small">Nenhuma loja salva ainda.</p>';
   h+=d.stores.map(function(st){
     var debt=pilotLojaDebt(d,st.id);
     var hj=d.sessions.filter(function(s){
@@ -28305,8 +28356,7 @@ function openPilotLoja(){
         'data-id="'+esc(s.id)+'" aria-label="Apagar este turno do histórico">✕</button></div>';
     }).join("");
   }
-  h+='<p class="small">Os valores são o seu controle do combinado com a '+
-    "loja. O app não promete pagamento nem vínculo — só soma para você.</p></div>";
+  h+='<p class="small">Seu controle do combinado com a loja.</p></div>';
   openSheet(h,"pilot-loja",null);
 }
 function pilotLojaMoneyVal(cents){
@@ -28333,7 +28383,7 @@ function openPilotLojaEdit(id){
       esc(val)+'" placeholder="'+ph+'" autocomplete="off">';
   }
   var h=pilotLojaHead(st?"Configurar a loja":"Adicionar loja",
-    "Como essa loja paga você?")+'<div class="pilot-sheet-body">'+
+    "Como essa loja paga você?")+'<div class="pilot-sheet-body pc234">'+
     '<label class="fl" for="loja-name">Nome da loja *</label>'+
     '<input type="text" id="loja-name" maxlength="60" value="'+
     esc(st?st.name:"")+'" placeholder="Ex.: Loja do Zé" autocomplete="off">'+
@@ -28352,9 +28402,9 @@ function openPilotLojaEdit(id){
     '<input type="tel" id="loja-whats" maxlength="20" value="'+
     esc(st?st.whats||"":"")+'" placeholder="(99) 99999-9999" autocomplete="off">'+
     "<h3>Como a loja paga?</h3>"+
-    opt("km","Por km","Valor por km rodado, com mínima por entrega se quiser")+
-    opt("fixa","Taxa fixa","Valor certo por entrega, com extra depois de X km se quiser")+
-    opt("diaria","Só diária","Valor certo pelo turno, independente das entregas")+
+    opt("km","Por km","Com mínima por entrega, se quiser")+
+    opt("fixa","Taxa fixa","Por entrega, com extra depois de X km")+
+    opt("diaria","Só diária","Valor certo pelo turno")+
     opt("diaria_entrega","Diária + entrega","Diária mais um valor por entrega")+
     '<div id="loja-pay-fields">'+
     field("loja-perkm","R$ por km",pilotLojaMoneyVal(r.perKmCents),"Ex.: 2,50")+
@@ -28489,7 +28539,7 @@ function openPilotLojaSession(id){
     String(hora.getHours()).padStart(2,"0")+":"+
     String(hora.getMinutes()).padStart(2,"0")+
     (s.endedAt?" • turno encerrado":""))+
-    '<div class="pilot-sheet-body">'+
+    '<div class="pilot-sheet-body pc234">'+
     '<div class="pg-cards">'+
     '<div class="pg-card hoje"><div class="pg-t">ENTREGAS</div>'+
     '<div class="pg-v">'+(s.deliveries||[]).length+"</div>"+
@@ -28510,18 +28560,16 @@ function openPilotLojaSession(id){
       '<button type="button" class="btn green big" '+
       'data-action="pilot-loja-delivery" data-id="'+esc(s.id)+'">'+
       "✅ Entrega feita</button></div>"+
-      '<h3>📦 Coleta feita? Endereço do cliente</h3>'+
-      '<textarea id="loja-cliente-dest" rows="3" '+
-      'placeholder="Cole aqui o endereço do cliente ou o link de localização do WhatsApp / Google Maps" '+
+      '<h3>📦 Endereço do cliente</h3>'+
+      '<textarea id="loja-cliente-dest" rows="2" '+
+      'placeholder="Cole o endereço ou o link de localização" '+
       'aria-label="Endereço ou link de localização do cliente"></textarea>'+
       '<div class="pilot-loja-row mt">'+
       '<button type="button" class="btn ghost" data-action="pilot-loja-paste">📋 Colar</button>'+
       '<button type="button" class="btn red big grow" '+
       'data-action="pilot-loja-cliente-go" data-id="'+esc(s.id)+'">'+
       "🛵 Ir ao cliente com a coleta</button></div>"+
-      '<p class="small">Aceita endereço escrito, link do WhatsApp/Google e geo:. '+
-      "Ao deslizar Cheguei, a entrega e os km entram sozinhos aqui, "+
-      "sem cobrar do cliente e sem duplicar nos Ganhos.</p>"+
+      '<p class="small">Ao chegar, a entrega e os km entram aqui sozinhos.</p>'+
       '<button type="button" class="btn ghost btn-block mt" '+
       'data-action="pilot-loja-route" data-id="'+esc(s.id)+'">'+
       "Buscar cliente pelo nome/rua</button>";
@@ -28650,8 +28698,8 @@ function pilotLojaEarningsHtml(){
   return '<button type="button" class="pilot-row-btn" '+
     'data-action="pilot-loja-open"><span class="grow">🏪 Rodar em Loja'+
     '<span class="s-sub">Hoje '+fmtBRL(hoje.cents)+" • "+hoje.n+
-    " entregas • falta receber "+fmtBRL(pilotLojaDebt(d))+
-    " (conta separada das corridas)</span></span>"+
+    " entregas • falta "+fmtBRL(pilotLojaDebt(d))+
+    "</span></span>"+
     '<span class="chev">›</span></button>';
 }
 function openPilotEarnings(){
@@ -28670,18 +28718,20 @@ function openPilotEarnings(){
       "<br>"+pilotKmTxt(r.km)+"<br>sobra "+gainBRL(r.left)+"</div></div>";
   }
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
-    appIcon("dinheiro")+" Meus ganhos do piloto</h2>"+
+    appIcon("dinheiro")+" "+(PILOT_ONLY?"Meus ganhos":"Meus ganhos do piloto")+"</h2>"+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar os ganhos">✕</button></div></div>'+
-    '<div class="pilot-sheet-body">'+
+    '<div class="pilot-sheet-body'+(PILOT_ONLY?" pc234":"")+'">'+
     '<div class="pg-cards">'+card("Hoje",st.hoje,"hoje")+
     card("Semana",st.semana)+card("Mês",st.mes)+"</div>";
   var pend=g.list.filter(function(x){return x.pending});
   if(pend.length){
     h+='<div class="pg-pending"><strong>⏳ A receber: '+
       gainBRL(pend.reduce(function(s2,x){return s2+(x.chargeCents||0)},0))+
-      '</strong><div class="pg-sub">Só entra nos ganhos quando você '+
-      'confirmar que recebeu.</div>'+pend.map(function(x){
+      '</strong><div class="pg-sub">'+(PILOT_ONLY
+        ?"Entra nos ganhos quando você confirmar."
+        :"Só entra nos ganhos quando você confirmar que recebeu.")+
+      "</div>"+pend.map(function(x){
       return '<div class="pg-row"><div class="grow">'+
         '<div class="pg-name">👤 '+esc(x.name)+"</div>"+
         '<div class="pg-sub">'+pilotGainWhen(x.at)+" • "+
@@ -36195,8 +36245,10 @@ function openPilotSheet(skipUserAsk){
     pilotHelmetIcon("sm")+" Ir para um lugar</h2>"+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
-    '<p class="pilot-sub">Particular, sem pedido e sem ninguém vendo. '+
-    "A calculadora mostra quanto cobrar antes de sair.</p>"+
+    '<p class="pilot-sub">'+(PILOT_ONLY
+      ?"Busque o destino. O preço aparece antes de sair."
+      :"Particular, sem pedido e sem ninguém vendo. "+
+       "A calculadora mostra quanto cobrar antes de sair.")+"</p>"+
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-q" placeholder="Rua, nome do lugar ou esquina" '+
     'value="'+esc(PILOT_ONLY&&S._pilotExtPending?(S._pilotExtQuery||""):"")+'" '+
@@ -36205,7 +36257,8 @@ function openPilotSheet(skipUserAsk){
     'aria-label="Falar o destino">'+appIcon("mic")+"</button>"+
     '<button class="btn red" data-action="pilot-search">Buscar</button></div>'+
     '<div id="pilot-voice-status" class="small" aria-live="polite"></div></div>'+
-    '<div class="pilot-sheet-body"><div id="pilot-results"></div>'+
+    '<div class="pilot-sheet-body'+(PILOT_ONLY?" pc234":"")+'">'+
+    '<div id="pilot-results"></div>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-pin">'+
     '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
   if(clients.length){
@@ -36235,7 +36288,7 @@ function openPilotSheet(skipUserAsk){
   h+=ruaGridHtml()+'</div><div class="pilot-sheet-foot">'+
     '<div class="pilot-row-btn" style="margin-bottom:6px">'+
     '<button type="button" class="gain-tap grow" style="text-align:left" data-action="pilot-earnings">'+
-    '💰 Meus ganhos do piloto</button>'+
+    '💰 '+(PILOT_ONLY?"Meus ganhos":"Meus ganhos do piloto")+'</button>'+
     '<button '+gainTapAttrs()+'<span class="vals">hoje '+
     '<span data-pill-val="pilot">'+
     esc(pillDisplay("pilot",ganhosHoje.cents).txt)+'</span>'+
@@ -36249,7 +36302,7 @@ function openPilotSheet(skipUserAsk){
        '<span class="chev">›</span></button>'
       :"")+
     '<button type="button" class="pilot-row-btn" data-action="pilot-profile-open">'+
-    '<span class="grow">👤 Meu perfil do piloto</span>'+
+    '<span class="grow">👤 '+(PILOT_ONLY?"Meu perfil":"Meu perfil do piloto")+'</span>'+
     '<span class="vals">'+esc((pilotProfileData().name||"foto e dados"))+
     '</span><span class="chev">›</span></button>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
@@ -36538,17 +36591,17 @@ function openPilotConfirm(dest,keepNoCharge,explicit){
     'aria-label="Voltar para escolher o destino">✕</button></div>'+
     '<p class="pilot-sub"><strong>📍 '+esc(dest.name||"Destino")+"</strong>"+
     (dest.addr?" • "+esc(dest.addr):"")+"</p></div>"+
-    '<div class="pilot-sheet-body">'+
+    '<div class="pilot-sheet-body'+(PILOT_ONLY?" pc234":"")+'">'+
     '<div id="pilot-calc-box">'+pilotCalcHtml()+"</div>"+
     (pilotDestIsHome(dest)?pilotHomeChangeBtnHtml("confirm"):"")+
     (pilotDestIsHome(dest)||dest.loja||S._pilotNoCharge?"":
     '<div class="pilot-search-row">'+
-    '<input type="text" id="pilot-client-name" placeholder="Nome do cliente (se for corrida por fora)" '+
+    '<input type="text" id="pilot-client-name" placeholder="'+
+    (PILOT_ONLY?"Nome do cliente (se quiser)":"Nome do cliente (se for corrida por fora)")+'" '+
     'autocomplete="off" aria-label="Nome do cliente">'+
     '<button class="btn ghost" data-action="pilot-client-save">Salvar cliente</button></div>')+
     (PILOT_ONLY
-      ?'<div class="okbox">🪖 <strong>Vapt-vupt Piloto.</strong> '+
-       'Só você e o destino — sem chamadas das lojas neste app.</div>'
+      ?""
       :pilotGuestMode()
       ?'<div class="okbox">🪖 <strong>Modo piloto particular.</strong> '+
        'Sem cadastro e sem chamadas das lojas — só você e o destino. '+
@@ -36572,7 +36625,9 @@ function openPilotConfirm(dest,keepNoCharge,explicit){
        'receber chamadas das lojas. O trajeto particular funciona normalmente.</div>')+
     '<button type="button" class="pilot-row-btn" data-action="pilot-safe-route-toggle">'+
     '<span class="grow">'+(navPilotSafeOn()?"🛡️ Caminho mais seguro: ligado":"🛡️ Caminho mais seguro: desligado")+
-    '<span class="s-sub">Evita alagamento/rua interditada avisados por colegas, mesmo um pouco mais longe. Rua de terra sem aviso o mapa pode não saber.</span></span>'+
+    '<span class="s-sub">'+(PILOT_ONLY
+      ?"Evita alagamento e rua interditada avisados por colegas."
+      :"Evita alagamento/rua interditada avisados por colegas, mesmo um pouco mais longe. Rua de terra sem aviso o mapa pode não saber.")+'</span></span>'+
     '<span class="chev">›</span></button>'+
     '<button type="button" class="btn ghost btn-block mt" data-action="pilot-voice-test">🔊 Testar a voz</button>'+
     '<p class="small center" id="pilot-voice-status" role="status"></p>'+
