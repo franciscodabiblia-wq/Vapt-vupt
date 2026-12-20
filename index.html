@@ -2085,6 +2085,19 @@ html[data-theme="dark"] .pg-quick-chip{background:#2E2708;color:#FFE9A8}
 @keyframes pgRiskPulse{50%{stroke-opacity:.35;fill-opacity:.08}}
 .pg-risk-label{background:#FFC400;color:#211712;border:2px solid #fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:950;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}
 .pg-risk-label.help{background:#E30613;color:#fff}
+/* 1.8.225 (print dono, so Piloto): risco vira selo discreto no
+   canto da foto; toque expande o texto e recolhe sozinho.
+   Nunca cobre foto, nome nem marcador. */
+.pg-risk-badge{transform:translate(var(--pg-rdx,26px),var(--pg-rdy,-46px));
+  width:32px;height:32px;border-radius:50%;background:#FFC400;
+  border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;line-height:1;cursor:pointer}
+.pg-risk-badge.open{width:auto;height:32px;border-radius:999px;
+  padding:0 12px;gap:5px;font-size:12.5px;font-weight:950;
+  color:#211712;white-space:nowrap}
+.pg-marker.near .pg-m-status{max-width:86px}
+.pg-marker.open .pg-m-status{max-width:150px}
 .pilot-risk-pill{flex:none;border:2px solid #E3B505;border-radius:999px;background:#FFF3CD;color:#5B4300;min-height:46px;padding:8px 16px;font-family:inherit;font-weight:950;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
 .pilot-risk-pill.on{background:#FFC400;color:#211712}
 html[data-theme="dark"] .pilot-risk-pill{background:#2E2708;color:#FFE9A8}
@@ -4619,7 +4632,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.179"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.224"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.225"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -32224,7 +32237,17 @@ async function pgSetSharing(on){
   }
   if(!(await pgConsentLocation()))return;
   var got=await pgRequestPosition();
-  if(!got.pos){PG.gpsError=got.error;toast(got.error,8000);pgRefreshUi();return}
+  if(!got.pos){
+    /* 1.8.225 (video dono): botao online "nao funcionava" sem
+       GPS na hora. Online com a ultima posicao conhecida
+       (sem atualizar) e o GPS religa; sem posicao nenhuma,
+       avisa claro e nao finge. */
+    var last=courierLastKnownPos()||
+      (mine.lat!=null?{lat:mine.lat,lng:mine.lng}:null);
+    if(!last){PG.gpsError=got.error;toast(got.error,8000);pgRefreshUi();return}
+    got={pos:last,coords:null};
+    toast("Online com a última posição. O GPS atualiza sozinho.",6000);
+  }
   PG.gpsError="";
   var hours=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
   var sharePhone=!!(document.getElementById("pg-share-phone")||{}).checked;
@@ -33616,17 +33639,23 @@ function pgMarkerIcon(m){
   var help=m.helpAt&&pgHelpActive(m);
   var risk=!help&&pgRiskActive(m);
   var st=pgStatusInfo(m);
+  /* 1.8.225: colado nos outros, status curto p/ nao cobrir
+     foto/nome do colega; toque expande (m._open) e recolhe. */
+  var stLabel=(m._near&&!m._open)
+    ?(st.label.indexOf("risco")>=0?"Em risco"
+      :st.label.indexOf("sem atualizar")>=0?"Sem atualizar"
+      :st.label.split("•")[0].trim()):st.label;
   var q=(help||risk||m._near)?null:pgQuickInfo(m.quickCode);
   var label=(m.name||"Colega").split(/\s+/)[0];
   var convoy=pgConvoyBadge(m);
   return L.divIcon({className:"",
     iconSize:[118,112],iconAnchor:[59,58],
-    html:'<div class="pg-marker'+(stale&&!help&&!risk?" stale":"")+(help?" help":"")+(risk?" risk":"")+
+    html:'<div class="pg-marker'+(stale&&!help&&!risk?" stale":"")+(help?" help":"")+(risk?" risk":"")+(m._near?" near":"")+(m._open?" open":"")+
       ' has-quick" style="width:118px;--pg-dx:'+Number(m._dx||0)+'px;--pg-dy:'+Number(m._dy||0)+'px">'+
       '<div class="pg-m-ava">'+(m.photoData
         ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
       '<span class="pg-m-name" style="max-width:118px">'+esc(label)+'</span>'+
-      '<span class="pg-m-status">'+st.icon+" "+esc(st.label)+"</span>"+
+      '<span class="pg-m-status">'+st.icon+" "+esc(stLabel)+"</span>"+
       (q?'<span class="pg-m-quick">'+q.emoji+" "+esc(q.label)+
         " • "+esc(pgQuickAgeText(m))+"</span>":"")+
       (!m._near&&m.batteryPct!=null&&m.batteryPct<=20
@@ -33672,17 +33701,32 @@ function pgSyncRiskCircles(){
       if(lb){try{lb.remove()}catch(e){}delete PG.riskLabels[uid]}
       return;
     }
-    var html='<div class="pg-risk-label">'+
-      "⚠️ ÁREA DE RISCO</div>";
+    /* 1.8.225: selo ⚠️ discreto no canto da foto (segue o
+       deslocamento do marcador colado); toque expande
+       "Área de risco" por 4,5s e recolhe. Sem faixa cobrindo
+       foto/nome. Saí da área continua no botao lateral. */
+    PG.riskOpen=PG.riskOpen||{};
+    var open=PG.riskOpen[uid]&&PG.riskOpen[uid]>now();
+    var mm=PG.members.find(function(x){return x.uid===uid});
+    var rdx=46+Number((mm&&mm._dx)||0),rdy=-68+Number((mm&&mm._dy)||0);
+    var html='<div class="pg-risk-badge'+(open?" open":"")+
+      '" style="--pg-rdx:'+rdx+'px;--pg-rdy:'+rdy+'px" '+
+      'role="button" aria-label="Área de risco">⚠️'+
+      (open?" Área de risco":"")+"</div>";
+    var icon=L.divIcon({className:"",iconSize:[34,34],
+      iconAnchor:[17,17],html:html});
     if(!lb){
-      lb=L.marker([pos.lat,pos.lng],{interactive:false,zIndexOffset:840,
-        icon:L.divIcon({className:"",iconSize:[170,34],iconAnchor:[85,-34],html:html})
-      }).addTo(courierMap);
+      lb=L.marker([pos.lat,pos.lng],{interactive:true,zIndexOffset:880,
+        icon:icon}).addTo(courierMap);
+      (function(u){lb.on("click",function(){
+        PG.riskOpen=PG.riskOpen||{};
+        PG.riskOpen[u]=now()+4500;pgSyncRiskCircles();
+        setTimeout(function(){pgSyncRiskCircles()},4600);
+      })})(uid);
       PG.riskLabels[uid]=lb;
     }else{
       lb.setLatLng([pos.lat,pos.lng]);
-      lb.setIcon(L.divIcon({className:"",iconSize:[170,34],
-        iconAnchor:[85,-34],html:html}));
+      lb.setIcon(icon);
     }
   };
   var mine=pgMyMember();
@@ -33725,17 +33769,29 @@ function pgSyncMarkers(){
       return haversineKm(x,m)!=null&&haversineKm(x,m)<0.09});
     var slot=placed.length;
     m._near=!!near;
-    m._dx=near?[-74,74,-74,74][slot%4]:0;
-    m._dy=near?[-30,-30,44,44][slot%4]:0;
+    /* 1.8.225: colados afastam mais (foto+nome inteiros) */
+    m._dx=near?[-88,88,-88,88][slot%4]:0;
+    m._dy=near?[-58,-58,62,62][slot%4]:0;
+    PG.markerOpen=PG.markerOpen||{};
+    m._open=!!(PG.markerOpen[m.uid]&&PG.markerOpen[m.uid]>now());
     placed.push({lat:m.lat,lng:m.lng});
     var mk=PG.markers[m.uid];
     if(!mk){
       mk=L.marker([m.lat,m.lng],{icon:pgMarkerIcon(m),zIndexOffset:850})
         .addTo(courierMap);
-      mk.on("click",function(){openPilotGroup()});
+      (function(uid){mk.on("click",function(){
+        /* 1.8.225: 1o toque expande legivel, recolhe em 6s;
+           toque de novo ja aberto abre o grupo. */
+        PG.markerOpen=PG.markerOpen||{};
+        if(PG.markerOpen[uid]&&PG.markerOpen[uid]>now()){
+          delete PG.markerOpen[uid];openPilotGroup();return}
+        PG.markerOpen[uid]=now()+6000;pgSyncMarkers();
+        setTimeout(function(){pgSyncMarkers()},6100);
+      })})(m.uid);
       PG.markers[m.uid]=mk;
     }else{
       mk.setLatLng([m.lat,m.lng]);mk.setIcon(pgMarkerIcon(m));
+      if(mk.setZIndexOffset)mk.setZIndexOffset(m._open?920:850);
     }
     var q=pgQuickInfo(m.quickCode);
     mk.bindPopup("<strong>"+esc(m.name||"Colega")+"</strong><br>"+
@@ -33807,6 +33863,16 @@ function pgPresenceHeartbeat(force){
   if(!mine||!pgSharing(mine))return;
   if(pgRiskActiveMine()&&!PG.riskCloudOk)pgRiskSyncCloud();
   var t=now();
+  /* 1.8.225 (video dono): online NAO cai sozinho com o app
+     aberto. Prazo renova antes de vencer; so fica offline
+     tocando offline ou fechando o app ate o prazo acabar. */
+  if(mine.shareUntil-t<1800000){
+    var _h=[1,4,8].indexOf(PG.hours)>=0?PG.hours:4;
+    mine.shareUntil=t+_h*3600000;
+    pgDocUpdate("pilotGroupMembers",mine.id,{
+      sharing:true,shareUntil:mine.shareUntil,updatedAt:t})
+      .catch(function(){});
+  }
   if(!force&&t-(PG.lastPresenceAt||0)<30000)return;
   PG.lastPresenceAt=t;
   try{startLocationWatch()}catch(e){}
@@ -36031,6 +36097,12 @@ function openPilotMenu(){
     item("pilot-quick-calc","calculadora","Calculadora")+
     item("pilot-settings","financas","Meus valores")+
     item("pilot-pix-open","dinheiro","Receber / Pix")+
+    (PILOT_ONLY&&PG.group
+      ?'<button type="button" class="'+(pilotHelmetOnline()?"":"on")+
+       '" data-action="pilot-helmet-online"><span style="font-size:20px;line-height:1">'+
+       (pilotHelmetOnline()?"⚪":"🟢")+"</span><span>"+
+       (pilotHelmetOnline()?"Ficar offline":"Ficar online")+
+       " • "+esc(PG.group.name)+"</span></button>":"")+
     (PILOT_ONLY?item("pilot-group-open","pessoas","Rodar em Grupo")+item("pilot-loja-open","loja","Rodar em Loja"):"")+
     item("pilot-home-pin","pin","Mudar casa")+
     item("pilot-share-direct","compartilhar","Compartilhar localização")+
@@ -44226,15 +44298,19 @@ async function doActionInner(action,el){
           openPilotMenu();
         }else{
           _helmetPress.lastTap=_now;
+          /* 1.8.225 (video dono): toque simples no capacete
+             liga/desliga o online do grupo (ele clica esperando
+             ficar online); 2 toques abrem o menu; segurar
+             continua valendo. */
           _helmetPress.hintTimer=setTimeout(function(){
-            if(pilotHelmetHintState().learned)return;
-            toast(pilotHelmetOnline()
-              ?"Segure o capacete para ficar offline • toque 2x para o menu"
-              :"Segure o capacete para ficar online • toque 2x para o menu",4500);
+            _helmetPress.lastTap=0;
+            pilotHelmetToggleOnline();
           },400);
         }
         break}
       case "pilot-menu-direct": openPilotMenu();break;
+      case "pilot-helmet-online":
+        closeAllSheets();await pilotHelmetToggleOnline();break;
       case "pilot-profile-open":
         S._pilotProfileFromInteractions=false;openPilotProfile();break;
       case "pilot-contacts-profile":
