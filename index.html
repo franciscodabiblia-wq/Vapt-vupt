@@ -1962,6 +1962,25 @@ main.courier-map-main .pilot-hud.separado .ph-speed{font-size:25px}
 main.courier-map-main .pilot-hud.separado .ph-speed small{font-size:11px}
 main.courier-map-main .pilot-hud.separado .ph-street{font-size:11.5px;line-height:1.2;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 1.8.216 (so Piloto separado): loja patrocinada de TESTE, foto grande
+   estilo Maps/Waze no lado direito, abaixo da instrucao e longe da
+   foto do piloto/velocidade/Cheguei. Some em manobra perto/rapido. */
+.pilot-sponsored{position:absolute;right:64px;top:calc(150px + env(safe-area-inset-top,0px));
+  z-index:18;width:min(152px,40vw);border:0;padding:0;text-align:left;cursor:pointer;
+  background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(28,23,18,.32);font:inherit}
+.pilot-sponsored.home{right:78px;top:calc(132px + env(safe-area-inset-top,0px))}
+.pilot-sponsored img{display:block;width:100%;height:82px;object-fit:cover;background:#F6E3C5}
+.pilot-sponsored .ps-body{padding:7px 9px 8px}
+.pilot-sponsored .ps-badge{display:inline-block;background:#FFF3CC;color:#7A5200;
+  border:1px solid #E3B505;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:950}
+.pilot-sponsored .ps-name{font-size:13.5px;font-weight:950;line-height:1.15;margin-top:3px}
+.pilot-sponsored .ps-offer{font-size:11.5px;font-weight:800;color:var(--red-dark);line-height:1.2;margin-top:2px}
+.pilot-sponsored .ps-dist{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.pilot-sponsored.hide{display:none}
+.ps-sheet-photo{width:100%;height:190px;object-fit:cover;border-radius:18px;background:#F6E3C5}
+@media(max-width:380px){.pilot-sponsored{right:60px;width:min(138px,39vw);top:calc(142px + env(safe-area-inset-top,0px))}
+.pilot-sponsored.home{right:72px}.pilot-sponsored img{height:72px}}
 .cnav-top.piloto-nav.separado-nav .cnav-turn{font-size:18.5px;line-height:1.14}
 .cnav-top.piloto-nav.separado-nav .cnav-turn .t-dist{font-size:19.5px}
 .cnav-top.piloto-nav.separado-nav .cnav-nextnext{margin-top:2px;font-size:12.5px}
@@ -4518,7 +4537,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.172"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.215"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.216"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26005,7 +26024,11 @@ function pilotProfileLocal(){
   return p&&typeof p==="object"?p:{};
 }
 function pilotProfileSaveLocal(p){
-  try{lsSet("vv_pilot_profile",p);return true}catch(e){return false}
+  try{
+    localStorage.setItem("vv_pilot_profile",JSON.stringify(p));
+    var back=JSON.parse(localStorage.getItem("vv_pilot_profile")||"null");
+    return JSON.stringify(back)===JSON.stringify(p);
+  }catch(e){return false}
 }
 function pilotIsCourier(){
   var m=me();
@@ -26059,24 +26082,42 @@ function pgWallpaperStyle(){
   if(w.kind==="foto")bg="url("+w.data+")";
   return "background-image:"+veil+","+bg;
 }
+function pilotLsSetChecked(key,val){
+  try{
+    localStorage.setItem(key,JSON.stringify(val));
+    var back=JSON.parse(localStorage.getItem(key)||"null");
+    return JSON.stringify(back)===JSON.stringify(val);
+  }catch(e){return false}
+}
 function pilotWallpaperSet(kind){
   if(!PILOT_ONLY)return;
   var w=pgWallpaper();
   if(kind==="foto"&&!w.data)return;
   w.kind=kind;
-  try{lsSet("vv_pilot_interaction_wallpaper",w)}catch(e){
-    toast("Não consegui guardar o papel de fundo neste celular.",6000);return}
-  toast("Papel de fundo aplicado na tela de interações.");
+  if(!pilotLsSetChecked("vv_pilot_interaction_wallpaper",w)||
+     pgWallpaper().kind!==kind){
+    toast("Não consegui guardar o papel de fundo neste celular. Libere espaço e tente de novo.",7000);return}
+  toast("✅ Papel de fundo salvo neste aparelho.");
   openPilotProfile();
 }
 async function pilotWallpaperPhotoPick(file){
   try{
-    var data=await compressSquarePhoto(file,720,0.72);
+    /* 1.8.216: 720px passava do limite de leitura (120 mil) e o
+       fundo voltava sozinho ao vermelho ao fechar/abrir. Agora
+       comprime ate caber e confere lendo de volta. */
+    var data="";
+    var tries=[[540,0.62],[420,0.58],[320,0.55]];
+    for(var i=0;i<tries.length;i++){
+      data=await compressSquarePhoto(file,tries[i][0],tries[i][1]);
+      if(validPhotoData(data))break;
+    }
     if(!validPhotoData(data))throw new Error("foto grande");
-    lsSet("vv_pilot_interaction_wallpaper",{kind:"foto",data:data});
-    toast("Sua foto virou o papel de fundo das interações.");
+    if(!pilotLsSetChecked("vv_pilot_interaction_wallpaper",
+        {kind:"foto",data:data})||pgWallpaper().kind!=="foto")
+      throw new Error("nao gravou");
+    toast("✅ Sua foto virou o papel de fundo e ficou salva neste aparelho.");
     openPilotProfile();
-  }catch(e){toast("Não consegui guardar essa foto como fundo. Tente outra da galeria.",7000)}
+  }catch(e){toast("Não consegui guardar essa foto como fundo. Libere espaço ou tente outra da galeria.",7000)}
 }
 function pilotInteractionProfileHtml(){
   var w=pgWallpaper();
@@ -26221,7 +26262,9 @@ async function pilotProfilePhotoPick(file){
     return;
   }
   try{
-    var data=await compressSquarePhoto(file,256,0.75);
+    var data=await compressSquarePhoto(file,256,0.72);
+    if(!validPhotoData(data))data=await compressSquarePhoto(file,192,0.62);
+    if(!validPhotoData(data))throw new Error("foto grande");
     if(d.isCourier){
       var m=me();
       await dbUpdate("profiles",m.id,{photoData:data,
@@ -33145,6 +33188,121 @@ window.addEventListener("focus",function(){pgResumePresence("focus")});
 window.addEventListener("online",function(){pgResumePresence("online")});
 
 /* velocímetro + rua atual, grandes, só no piloto particular */
+
+/* ===== Loja patrocinada TESTE (1.8.216, so Piloto separado) =====
+   Estrutura pronta p/ Adm cadastrar depois (foto/oferta/endereco/
+   periodo/raio/WhatsApp); agora dado ficticio removivel, sem
+   cobranca real e sem promessa de pagamento. */
+var PILOT_SPONSORED_TEST=[{
+  id:"teste-restaurante-fe",test:true,active:true,
+  name:"Restaurante Fé",
+  offer:"Marmita do dia R$ 18,90",
+  addr:"Av. Moacir Campos, Colina Park (endereço de teste)",
+  lat:-5.5268,lng:-47.4917,radiusKm:8,
+  openText:"Aberto agora • até 14h30 (teste)",
+  whatsapp:"", /* sem numero inventado: botao so se configurar */
+  startsAt:0,endsAt:0,
+  photo:"data:image/svg+xml,"+encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'>"+
+    "<rect width='640' height='360' fill='#F6E3C5'/>"+
+    "<circle cx='320' cy='180' r='118' fill='#fff'/>"+
+    "<circle cx='320' cy='180' r='92' fill='#F2B705'/>"+
+    "<circle cx='278' cy='150' r='42' fill='#B3261E'/>"+
+    "<circle cx='360' cy='205' r='48' fill='#0E9F4E'/>"+
+    "<circle cx='335' cy='132' r='30' fill='#FFF3CC'/>"+
+    "<text x='320' y='335' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='bold' fill='#7A2E0E'>FOTO DE TESTE</text></svg>"),
+  menu:[["Marmita do dia (teste)","R$ 18,90"],["Suco natural (teste)","R$ 8,00"],
+    ["Pastel da casa (teste)","R$ 10,00"]]
+}];
+function pilotSponsoredCfg(){return lsGet("vv_pilot_sponsored",{})||{}}
+function pilotSponsoredSave(c){lsSet("vv_pilot_sponsored",c)}
+function pilotSponsoredStore(){
+  if(!PILOT_ONLY)return null;
+  var cfg=pilotSponsoredCfg(),today=new Date().toDateString();
+  if(cfg.hiddenDate===today)return null;
+  var list=(typeof PILOT_SPONSORED_ADM!=="undefined"&&PILOT_SPONSORED_ADM.length)
+    ?PILOT_SPONSORED_ADM:PILOT_SPONSORED_TEST;
+  var pos=(typeof courierPos==="function")?courierPos():null;
+  for(var i=0;i<list.length;i++){
+    var st=list[i];
+    if(!st.active)continue;
+    if(cfg.dismissed&&cfg.dismissed[st.id])continue;
+    if(st.startsAt&&now()<st.startsAt)continue;
+    if(st.endsAt&&now()>st.endsAt)continue;
+    /* limite de distancia: so perto da rota/piloto (teste 8 km);
+       sem GPS ainda mostra no parado para ele avaliar a arte */
+    if(pos){
+      var d=haversineKm(pos,st);
+      if(d!=null&&d>(st.radiusKm||5))continue;
+      st._distKm=d;
+    }
+    return st;
+  }
+  return null;
+}
+function pilotSponsoredDistTxt(st){
+  return st._distKm!=null?pilotKmTxt(st._distKm)+" de você":"perto da sua rota";
+}
+function pilotSponsoredHtml(home){
+  var st=pilotSponsoredStore();if(!st)return "";
+  return '<button type="button" class="pilot-sponsored'+(home?" home":"")+
+    '" id="pilot-sponsored" data-action="pilot-sponsored-open" '+
+    'aria-label="Loja patrocinada de teste: '+esc(st.name)+'. Toque para ver">'+
+    '<img src="'+esc(st.photo)+'" alt="Foto de teste da loja">'+
+    '<span class="ps-body" style="display:block">'+
+    '<span class="ps-badge">Patrocinado • TESTE</span>'+
+    '<span class="ps-name" style="display:block">'+esc(st.name)+'</span>'+
+    '<span class="ps-offer" style="display:block">'+esc(st.offer)+'</span>'+
+    '<span class="ps-dist" style="display:block">📍 '+esc(pilotSponsoredDistTxt(st))+
+    ' • '+esc(st.openText)+'</span></span></button>';
+}
+function pilotSponsoredUpdate(){
+  var el=document.getElementById("pilot-sponsored");if(!el)return;
+  var fast=courierSpeed!=null&&courierSpeed*3.6>50;
+  var nearTurn=NAVRT.nextTurnDist!=null&&NAVRT.nextTurnDist<250;
+  el.classList.toggle("hide",!!(fast||nearTurn));
+}
+function openPilotSponsored(){
+  var st=pilotSponsoredStore();if(!st)return;
+  var wa=String(st.whatsapp||"").replace(/\D/g,"");
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row">'+
+    '<h2>'+esc(st.name)+'</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub"><strong>Patrocinado • TESTE</strong> — loja fictícia para avaliar o formato. Sem cobrança real.</p></div>'+
+    '<div class="pilot-sheet-body">'+
+    '<img class="ps-sheet-photo" src="'+esc(st.photo)+'" alt="Foto de teste da loja">'+
+    '<h3 style="margin:12px 0 4px">'+esc(st.offer)+'</h3>'+
+    '<p class="small">📍 '+esc(pilotSponsoredDistTxt(st))+' • '+esc(st.addr)+'<br>🕒 '+esc(st.openText)+'</p>'+
+    '<button type="button" class="btn red big" data-action="pilot-sponsored-go">Ir até lá</button>'+
+    '<button type="button" class="btn green big mt" data-action="pilot-sponsored-menu">Ver cardápio (teste)</button>'+
+    (wa?'<a class="btn dark big mt" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+
+      esc(wa)+'">WhatsApp da loja</a>'
+      :'<p class="small">WhatsApp: ainda não configurado neste teste (nenhum número inventado).</p>')+
+    '<button type="button" class="btn ghost big mt" data-action="pilot-sponsored-hide-today">Não mostrar hoje</button>'+
+    '<button type="button" class="btn ghost big mt" data-action="pilot-sponsored-remove">Remover este teste</button>'+
+    '</div>';
+  openSheet(h,"pilot-sponsored",st.id);
+}
+function openPilotSponsoredMenu(){
+  var st=pilotSponsoredStore();if(!st)return;
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row">'+
+    '<h2>Cardápio (teste)</h2>'+
+    '<button type="button" class="pilot-x" data-action="pilot-sponsored-open" aria-label="Voltar">✕</button></div>'+
+    '<p class="pilot-sub">'+esc(st.name)+' • Patrocinado • TESTE</p></div>'+
+    '<div class="pilot-sheet-body">'+
+    (st.menu||[]).map(function(it){
+      return '<div class="pg-my-group"><div class="grow"><div class="nm">'+esc(it[0])+
+        '</div></div><strong>'+esc(it[1])+'</strong></div>'}).join("")+
+    '<p class="small">Itens e preços fictícios, só para testar a tela.</p>'+
+    '<button type="button" class="btn red big" data-action="pilot-sponsored-go">Ir até lá</button></div>';
+  openSheet(h,"pilot-sponsored-menu",st.id);
+}
+async function pilotSponsoredGo(){
+  var st=pilotSponsoredStore();if(!st)return;
+  S._pilotDest={name:st.name,addr:st.addr,lat:st.lat,lng:st.lng,loja:true};
+  S._pilotNoCharge=true;S._pilotCalc=null;
+  await pilotStart();
+}
 function pilotHudHtml(){
   return '<div class="pilot-hud'+(PILOT_ONLY?" separado":"")+
     '" id="pilot-hud" aria-live="off">'+
@@ -33152,6 +33310,7 @@ function pilotHudHtml(){
     '<div class="ph-street" id="pilot-street">Localizando a rua…</div></div>';
 }
 function pilotHudUpdate(d,proj){
+  pilotSponsoredUpdate();
   var hud=document.getElementById("pilot-hud");
   if(!hud)return;
   var sp=document.getElementById("pilot-speed");
@@ -35043,7 +35202,7 @@ function viewPilotGuest(){
       ' Trajeto particular<span class="s-sub">Para '+esc(p.name)+
       '</span></div><button data-action="pilot-resume">Continuar</button>'+
       '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
-  if(PILOT_ONLY)h+=pgPillHtml()+pilotSharePillHtml();
+  if(PILOT_ONLY)h+=pgPillHtml()+pilotSharePillHtml()+pilotSponsoredHtml(true);
   if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+='<div class="cmap-fabs'+(PILOT_ONLY?" separado-fabs":"")+'">'+
     (PILOT_ONLY
@@ -35122,6 +35281,7 @@ function pilotNavHtml(){
   /* 1.8.57: sem pilula de ganhos navegando (oculta na corrida) */
   if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+=pilotHudHtml();
+  if(PILOT_ONLY)h+=pilotSponsoredHtml(false);
   h+='<div class="cnav-fabs">'+
     navVoiceButtonHtml()+
     '<button class="cnav-fab" data-action="toggle-theme" '+
@@ -43630,6 +43790,19 @@ async function doActionInner(action,el){
         }catch(e){toast("Não consegui salvar o tipo do grupo agora. "+pgErrorText(e),8000)}
         pgRefreshUi();break}
       case "pilot-group-create": await pgCreateGroup(true);break;
+      case "pilot-sponsored-open": openPilotSponsored();break;
+      case "pilot-sponsored-menu": openPilotSponsoredMenu();break;
+      case "pilot-sponsored-go": await pilotSponsoredGo();break;
+      case "pilot-sponsored-hide-today": {
+        var _sc=pilotSponsoredCfg();_sc.hiddenDate=new Date().toDateString();
+        pilotSponsoredSave(_sc);closeAllSheets();render();
+        toast("Loja patrocinada escondida por hoje.");break}
+      case "pilot-sponsored-remove": {
+        var _st=pilotSponsoredStore(),_sc2=pilotSponsoredCfg();
+        _sc2.dismissed=_sc2.dismissed||{};
+        if(_st)_sc2.dismissed[_st.id]=now();
+        pilotSponsoredSave(_sc2);closeAllSheets();render();
+        toast("Teste removido deste aparelho.");break}
       case "pilot-group-join": await pgJoinGroup();break;
       case "pilot-group-join-online":
         await pgJoinGroup((PG.inviteEntry&&PG.inviteEntry.code)||lsGet("vv_pilot_group_pending",""),true);break;
