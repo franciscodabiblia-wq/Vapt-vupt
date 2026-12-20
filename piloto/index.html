@@ -21,10 +21,45 @@
 <meta property="og:description" content="Sua rota. Seu preço. Seu ganho.">
 <meta property="og:image" content="https://franciscodabiblia-wq.github.io/Vapt-vupt/piloto/icon.svg">
 <meta property="og:url" content="https://franciscodabiblia-wq.github.io/Vapt-vupt/piloto/">
-<meta http-equiv="refresh" content="0; url=../?app=piloto">
-<script>(function(){var q=location.search||"";var m=q.match(/[?&]grupo=([^&#]+)/);var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""):"";var dm=q.match(/[?&]destino=([^&#]+)/);var dest=dm?dm[1]:"";var web=/[?&]web=1(?:&|$)/.test(q);var fallback=location.origin+location.pathname+"?grupo="+encodeURIComponent(code)+"&web=1";if(code.length>=12&&!web&&/Android/i.test(navigator.userAgent||"")){location.replace("intent:grupo/"+encodeURIComponent(code)+"#Intent;scheme=geo;package=br.com.vaptvupt.piloto;S.browser_fallback_url="+encodeURIComponent(fallback)+";end");return}location.replace("../?app=piloto"+(code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":""));})();</script>
 </head>
 <body>
-<p>Abrindo o Vapt-vupt Piloto… <a href="../?app=piloto">Toque aqui se não abrir.</a></p>
+<main style="min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 22px;box-sizing:border-box;background:#FFF9F0;color:#201713;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center">
+  <div aria-hidden="true" style="width:84px;height:84px;border-radius:24px;background:#FC0D1A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;box-shadow:0 10px 28px rgba(252,13,26,.35)">V</div>
+  <h1 style="margin:0;font-size:26px;line-height:1.15">Vapt-vupt Piloto</h1>
+  <p id="msg" style="margin:0;font-size:16px;line-height:1.45;max-width:340px">Abrindo o grupo no aplicativo…</p>
+  <a id="open-app" href="../?app=piloto" style="display:none;width:min(360px,100%);box-sizing:border-box;padding:18px 20px;border-radius:18px;background:#FC0D1A;color:#fff;text-decoration:none;font-size:20px;font-weight:900;box-shadow:0 10px 26px rgba(252,13,26,.35)">Abrir no aplicativo</a>
+  <a id="open-web" href="../?app=piloto" style="display:none;padding:12px 16px;color:#8A1F1F;font-size:15px;font-weight:800">Continuar no navegador</a>
+</main>
+<script>
+(function(){
+  var q=location.search||"";
+  var m=q.match(/[?&]grupo=([^&#]+)/);
+  var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""):"";
+  var dm=q.match(/[?&]destino=([^&#]+)/);
+  var dest=dm?dm[1]:"";
+  var web=/[?&]web=1(?:&|$)/.test(q);
+  var android=/Android/i.test(navigator.userAgent||"");
+  var webUrl="../?app=piloto"+(code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":"#/piloto");
+  var fallback=location.origin+location.pathname+"?grupo="+encodeURIComponent(code)+"&web=1";
+  var intent="intent://grupo/"+encodeURIComponent(code)+
+    "#Intent;scheme=vaptpiloto;package=br.com.vaptvupt.piloto;"+
+    "S.browser_fallback_url="+encodeURIComponent(fallback)+";end";
+  var btn=document.getElementById("open-app");
+  var webBtn=document.getElementById("open-web");
+  var msg=document.getElementById("msg");
+  webBtn.href=webUrl;
+  if(code.length>=12&&android&&!web){
+    btn.href=intent;
+    btn.style.display="block";
+    webBtn.style.display="block";
+    msg.textContent="Toque no botão para entrar direto no aplicativo instalado.";
+    /* Tenta abrir sozinho; se o Chrome bloquear, o botao grande
+       ja esta na tela e um toque abre o app. */
+    setTimeout(function(){try{location.href=intent}catch(e){}},60);
+    return;
+  }
+  location.replace(webUrl);
+})();
+</script>
 </body>
 </html>

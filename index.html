@@ -1207,7 +1207,7 @@ main.courier-map-main .leaflet-control-attribution{transform:rotate(var(--map-ro
 .pilot-choice.sel .pc-mark{border-color:var(--green);background:var(--green);color:#fff}
 .pilot-choice:active{transform:scale(.99)}
 .pilot-choice:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.vv-map-warn{position:absolute;left:10px;right:10px;bottom:10px;z-index:900;background:#17130F;color:#FFC400;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.vv-map-warn{position:absolute;left:10px;right:auto;bottom:10px;z-index:900;max-width:min(250px,68vw);background:rgba(23,19,15,.92);color:#FFC400;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
 .ch-map-wrap{position:relative}
 button[aria-busy="true"]{opacity:.75}
 .pw-wrap{position:relative;display:block}
@@ -1908,7 +1908,7 @@ html[data-theme="dark"] .pg-sync-strip{background:rgba(18,48,31,.95);color:#8FE3
 .pg-import-file{display:flex;align-items:center;justify-content:center;min-height:54px;border:1.5px dashed #E3B505;border-radius:14px;background:#FFF9E3;font-weight:900;cursor:pointer;margin:9px 0;padding:8px;text-align:center}
 html[data-theme="dark"] .pg-import-file{background:#2E2708}
 .pg-found{display:flex;gap:10px;align-items:center;border:1.5px solid #0E9F4E;background:rgba(14,159,78,.08);border-radius:14px;padding:10px;margin:9px 0}.pg-found .grow{flex:1;min-width:0}
-.pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.pg-marker{position:relative;width:58px;height:70px;text-align:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transform:translate(var(--pg-dx,0),var(--pg-dy,0))}
 .pg-marker .pg-m-ava{width:48px;height:48px;margin:0 auto;border-radius:50%;background:#FFE9A8;
   border:3px solid #35D07F;display:flex;align-items:center;justify-content:center;
   font-size:23px;overflow:hidden;color:#211712}
@@ -1991,18 +1991,18 @@ main.courier-map-main .pilot-hud.separado .ph-street{font-size:11.5px;line-heigh
 /* 1.8.216 (so Piloto separado): loja patrocinada de TESTE, foto grande
    estilo Maps/Waze no lado direito, abaixo da instrucao e longe da
    foto do piloto/velocidade/Cheguei. Some em manobra perto/rapido. */
-.pilot-sponsored{position:absolute;right:64px;top:calc(150px + env(safe-area-inset-top,0px));
-  z-index:18;width:min(152px,40vw);border:0;padding:0;text-align:left;cursor:pointer;
-  background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;
+.pilot-sponsored{position:absolute;right:70px;top:calc(132px + env(safe-area-inset-top,0px));
+  z-index:18;width:min(126px,34vw);border:0;padding:0;text-align:left;cursor:pointer;
+  background:#fff;color:#201713;border-radius:16px;overflow:hidden;
   box-shadow:0 8px 24px rgba(28,23,18,.32);font:inherit}
-.pilot-sponsored.home{right:78px;top:calc(132px + env(safe-area-inset-top,0px))}
-.pilot-sponsored img{display:block;width:100%;height:82px;object-fit:cover;background:#F6E3C5}
+.pilot-sponsored.home{right:76px;top:calc(124px + env(safe-area-inset-top,0px))}
+.pilot-sponsored img{display:block;width:100%;height:54px;object-fit:cover;background:#F6E3C5}
 .pilot-sponsored .ps-body{padding:7px 9px 8px}
 .pilot-sponsored .ps-badge{display:inline-block;background:#FFF3CC;color:#7A5200;
   border:1px solid #E3B505;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:950}
-.pilot-sponsored .ps-name{font-size:13.5px;font-weight:950;line-height:1.15;margin-top:3px}
+.pilot-sponsored .ps-name{font-size:13px;font-weight:950;line-height:1.15;margin-top:3px;color:#201713}
 .pilot-sponsored .ps-offer{font-size:11.5px;font-weight:800;color:var(--red-dark);line-height:1.2;margin-top:2px}
-.pilot-sponsored .ps-dist{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.pilot-sponsored .ps-dist{font-size:10.5px;font-weight:700;color:#5A5148;margin-top:2px}
 .pilot-sponsored.hide{display:none}
 .pilot-sponsored.cust{position:relative;right:auto;top:auto;display:block;
   width:calc(100% - 32px);margin:0 16px 14px}
@@ -2010,8 +2010,8 @@ main.courier-map-main .pilot-hud.separado .ph-street{font-size:11.5px;line-heigh
 .pilot-sponsored.cust .ps-name{font-size:17px}
 .pilot-sponsored.cust .ps-offer{font-size:14px}
 .ps-sheet-photo{width:100%;height:190px;object-fit:cover;border-radius:18px;background:#F6E3C5}
-@media(max-width:380px){.pilot-sponsored{right:60px;width:min(138px,39vw);top:calc(142px + env(safe-area-inset-top,0px))}
-.pilot-sponsored.home{right:72px}.pilot-sponsored img{height:72px}}
+@media(max-width:380px){.pilot-sponsored{right:64px;width:min(118px,34vw);top:calc(126px + env(safe-area-inset-top,0px))}
+.pilot-sponsored.home{right:70px}.pilot-sponsored img{height:48px}}
 .cnav-top.piloto-nav.separado-nav .cnav-turn{font-size:18.5px;line-height:1.14}
 .cnav-top.piloto-nav.separado-nav .cnav-turn .t-dist{font-size:19.5px}
 .cnav-top.piloto-nav.separado-nav .cnav-nextnext{margin-top:2px;font-size:12.5px}
@@ -4615,7 +4615,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.177"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.222"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.223"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -6141,16 +6141,15 @@ function themedTileLayer(map,deferAdd,opts){
     /* reserva: 6 erros em 12s troca a fonte, mesmo com blocos ok */
     var now=Date.now();errTimes.push(now);
     errTimes=errTimes.filter(function(x){return now-x<10000});
-    if(errTimes.length>=4&&srcIdx<TILE_SOURCES.length-1){
+    if(errTimes.length>=3&&srcIdx<TILE_SOURCES.length-1){
       srcIdx++;errTimes=[];
-      try{layer.setUrl(TILE_SOURCES[srcIdx])}catch(e2){}
+      try{layer.setUrl(TILE_SOURCES[srcIdx]);layer.redraw()}catch(e2){}
       if(map&&map._container)vvMapWarn(map._container,
-        "Os blocos do mapa falharam — trocando a fonte do mapa…");
+        "🗺️ Trocando a fonte do mapa…");
       return;}
     if(errTimes.length>=8&&map&&map._container)
       vvMapWarn(map._container,
-        "O mapa está sem blocos agora (rede fraca). "+
-        "Os pinos e botões continuam funcionando.");
+        "🗺️ Mapa sem blocos agora — pinos e botões seguem.");
     /* retry curto e SEM furar o cache (?vvr= martelava o servidor
        e ajudou no bloqueio): no maximo 3, espera crescente */
     if(t&&t.src){
@@ -29262,6 +29261,7 @@ var PG={group:null,members:[],positions:{},inviteCode:"",hours:4,sharePhone:fals
   createPick:{},inviteContacts:[],inviteOpen:false,inviteScroll:false,inviteExpiresAt:0,
   directoryResult:null,directoryMsg:"",directoryBusy:false,contactsView:"",contactsQuery:"",pickQuery:"",groupNameDraft:"",menuOpen:false,directoryPhone:"",directoryNotFound:false,importBusy:false,importMsg:"",importResults:[],
   sessionKm:0,onlineSince:0,batteryPct:null,batteryCharging:false,
+  subGen:0,goneCheckFor:"",goneCheckBusy:false,membersSyncAt:0,
   lastBatterySyncAt:0,lastBatteryValue:undefined,batteryRulesMissing:false,
   summaryRulesMissing:false,riskCircles:{},riskLabels:{},lastRiskSeen:{},lastRiskToggleAt:0,riskRulesMissing:false,riskCloudOk:false,riskTimer:null,quickStripTimer:null,savedGroups:[],showEntry:false,inviteEntry:null,inviteEntryBusy:false,lastPresenceAt:0,presenceBusy:false,lastResumeAt:0};
 function pgAllowed(){return !!PILOT_ONLY}
@@ -29366,7 +29366,8 @@ async function pgEnsureInvite(marginMs){
 function pgParseInviteCode(raw){
   var t=String(raw||"").trim();
   var m=t.match(/[?&]grupo=([^&#\s]+)/i)||
-    t.match(/(?:^|[:\/])grupo\/([A-Za-z0-9]{12,16})(?:[/?#\s]|$)/i);
+    t.match(/(?:^|[:\/])grupo\/([A-Za-z0-9]{12,16})(?:[/?#\s]|$)/i)||
+    t.match(/vaptpiloto:\/\/grupo\/([A-Za-z0-9]{12,16})/i);
   var code=pgNormalizeCode(m?decodeURIComponent(m[1]):t);
   return code.length>=12?code.slice(0,16):"";
 }
@@ -29645,12 +29646,14 @@ function pgIsOwner(){
    prazo que ja tinha (30 dias da criacao). */
 function pgGroupKind(g){
   g=g||PG.group;
-  return (g&&g.kind==="permanent")?"permanent":"temporary";
+  if(!g)return "temporary";
+  if(g.kind==="permanent"||Number(g.expiresAt||0)===0)return "permanent";
+  return "temporary";
 }
 function pgGroupExpired(g){
   g=g||PG.group;
   if(!g||pgGroupKind(g)==="permanent")return false;
-  return !!(g.expiresAt&&g.expiresAt<=now());
+  return !!(Number(g.expiresAt||0)>0&&Number(g.expiresAt)<=now());
 }
 function pgKindBadgeHtml(g){
   if(pgGroupKind(g)==="permanent")
@@ -29915,11 +29918,13 @@ function pgSubscribePositions(members){
   (members||[]).forEach(function(m){
     seen[m.uid]=1;
     if(PG.unsubPositions[m.uid])return;
+    var _gid=PG.group&&PG.group.id,_mid=m.id,_uid=m.uid;
     PG.unsubPositions[m.uid]=DB.fs.collection("pilotGroupPositions")
       .doc(m.id).onSnapshot(function(snap){
+        if(!PG.group||PG.group.id!==_gid)return;
         if(snap.exists)
-          PG.positions[m.uid]=Object.assign({id:snap.id},snap.data());
-        else delete PG.positions[m.uid];
+          PG.positions[_uid]=Object.assign({id:snap.id},snap.data());
+        else delete PG.positions[_uid];
         pgMergePositions();pgSyncMarkers();pgMeetSyncRoute();pgRefreshUi();
       },function(){
         /* 1.8.201: erro passageiro/rede/regra nao apaga quem esta
@@ -29984,32 +29989,42 @@ function pgMergePositions(){
   });
 }
 async function pgSubscribe(groupId){
+  var gen=++PG.subGen;
   pgStopSubscriptions();
+  function current(){return gen===PG.subGen&&PG.group&&PG.group.id===groupId}
   if(pgIsCloud()){
     PG.unsubGroup=DB.fs.collection("pilotGroups").doc(groupId)
       .onSnapshot(function(snap){
-        if(!snap.exists){pgHandleGone("Este grupo não existe mais.");return}
+        if(!current())return;
+        if(!snap.exists){
+          /* 1.8.223: leitura vazia/passageira NAO encerra grupo,
+             muito menos permanente. Confirma direto 3x antes. */
+          pgConfirmGone(groupId,"group-missing");
+          return;
+        }
         PG.group=Object.assign({id:snap.id},snap.data());
         pgRememberGroup(PG.group,{});
         if(pgGroupExpired(PG.group)){pgExpireGroup();return}
         pgRefreshUi();
-      },function(e){pgHandleListenError(e)});
+      },function(e){if(current())pgHandleListenError(e)});
     PG.unsubMembers=DB.fs.collection("pilotGroupMembers")
       .where("groupId","==",groupId)
       .onSnapshot(function(snap){
+        if(!current())return;
         var out=[];snap.forEach(function(d){
           out.push(Object.assign({id:d.id},d.data()))});
-        pgSetMembers(out);
-      },function(e){pgHandleListenError(e)});
-    /* primeira leitura imediata, sem esperar o ouvinte */
-    PG.members=await pgMembersFetch(groupId);
-    pgSetMembers(PG.members,true);
+        pgSetMembers(out,false,groupId);
+      },function(e){if(current())pgHandleListenError(e)});
+    var first=await pgMembersFetch(groupId);
+    if(current())pgSetMembers(first,true,groupId);
   }else{
     var group=await pgDocGet("pilotGroups",groupId);
+    if(gen!==PG.subGen)return;
     if(group)PG.group=group;
-    pgSetMembers(await pgMembersFetch(groupId),true);
+    var localMembers=await pgMembersFetch(groupId);
+    if(current())pgSetMembers(localMembers,true,groupId);
   }
-  pgMeetSubscribe();pgExtraSubscribe();
+  if(current()){pgMeetSubscribe();pgExtraSubscribe()}
 }
 function pgHandleListenError(e){
   var t=now();
@@ -30023,28 +30038,88 @@ function pgResetActiveState(){
   PG.convoy=null;PG.convoyInvites=[];PG.notes=[];PG.blocks=[];
   PG.inviteCode="";PG.sessionKm=0;PG.onlineSince=0;PG.nearestUid="";
 }
+async function pgConfirmGone(groupId,reason){
+  if(!groupId||PG.goneCheckBusy&&PG.goneCheckFor===groupId)return;
+  PG.goneCheckBusy=true;PG.goneCheckFor=groupId;
+  try{
+    for(var attempt=0;attempt<3;attempt++){
+      if(!PG.group||PG.group.id!==groupId)return;
+      try{
+        var group=await pgDocGet("pilotGroups",groupId);
+        var mine=await pgDocGet("pilotGroupMembers",
+          pgMemberId(groupId,pgUid()));
+        if(group&&mine){
+          PG.group=group;
+          pgSetMembers(await pgMembersFetch(groupId),false,groupId);
+          pgRefreshUi();return;
+        }
+        if(group&&!mine){
+          if(attempt<2){
+            await new Promise(function(r){setTimeout(r,900)});
+            continue;
+          }
+          await pgHandleGone(
+            "Você saiu ou foi removido do grupo. Sua localização parou de aparecer.");
+          return;
+        }
+        if(!group&&attempt<2){
+          await new Promise(function(r){setTimeout(r,900)});
+          continue;
+        }
+        if(!group){
+          await pgHandleGone("Este grupo não existe mais.");
+          return;
+        }
+      }catch(e){
+        /* rede/regra passageira: grupo fica, lista fica, tenta depois */
+        if(attempt<2)await new Promise(function(r){setTimeout(r,900)});
+      }
+    }
+    if(PG.group&&PG.group.id===groupId){
+      toast("Grupo mantido. A leitura falhou agora; vou conferir de novo sem encerrar nada.",6500);
+      pgRefreshUi();
+    }
+  }finally{
+    if(PG.goneCheckFor===groupId){PG.goneCheckBusy=false;PG.goneCheckFor=""}
+  }
+}
 async function pgHandleGone(msg){
   var goneId=PG.group&&PG.group.id;
+  PG.subGen++;
   pgResetActiveState();
   if(goneId)pgForgetGroup(goneId);
   var next=pgSaved();
   render();toast(msg,7000);
   if(next&&next.groupId)await pgSwitchGroup(next.groupId,true);
 }
-function pgSetMembers(list,first){
+function pgSetMembers(list,first,groupId){
+  if(groupId&&(!PG.group||PG.group.id!==groupId))return;
   var hadGroup=!!PG.group;
   var wasMember=!!pgMyMember();
-  PG.members=(list||[]).slice().sort(function(a,b){
-    if(a.role!==b.role)return a.role==="owner"?-1:1;
-    return String(a.name||"").localeCompare(String(b.name||""));
+  var byUid={};
+  (list||[]).forEach(function(m){
+    if(!m||!m.uid)return;
+    if(groupId&&m.groupId&&m.groupId!==groupId)return;
+    var old=byUid[m.uid];
+    if(!old||Number(m.updatedAt||0)>=Number(old.updatedAt||0))byUid[m.uid]=m;
   });
-  pgSubscribePositions(PG.members);
-  pgMergePositions();
-  var mine=pgMyMember();
-  if(hadGroup&&wasMember&&!mine&&!first){
-    pgHandleGone("Você saiu ou foi removido do grupo. Sua localização parou de aparecer.");
+  var nextMembers=Object.keys(byUid).map(function(k){return byUid[k]})
+    .sort(function(a,b){
+      if(a.role!==b.role)return a.role==="owner"?-1:1;
+      return String(a.name||"").localeCompare(String(b.name||""));
+    });
+  var mineNext=nextMembers.find(function(m){return m.uid===pgUid()});
+  if(hadGroup&&wasMember&&!mineNext&&!first){
+    /* Snapshot vazio/atrasado/troca de tela nao apaga a lista
+       conhecida nem encerra o grupo: confirma direto no banco. */
+    pgConfirmGone(PG.group.id,"member-missing");
+    pgRefreshUi();
     return;
   }
+  PG.members=nextMembers;
+  PG.membersSyncAt=now();
+  pgSubscribePositions(PG.members);
+  pgMergePositions();
   pgMeetSyncRoute();pgStoppedCheck();
   pgCheckHelp(first);
   pgSyncMarkers();pgRefreshUi();
@@ -30134,7 +30209,8 @@ function pgPillHtml(){
     '" data-action="pilot-group-open" aria-label="Abrir Rodar em Grupo">'+
     '<span class="pg-dot"></span><span>'+
     esc(help?("🆘 "+(help.name||"Colega")+" pediu ajuda")
-      :(PG.group.name+" • "+active+" online"))+'</span></button>';
+      :(PG.group.name+" • "+active+" online • você "+
+        (pgSharing()?"online":"offline")))+'</span></button>';
 }
 function pgHoursHtml(){
   return '<div class="pg-hours" role="group" aria-label="Tempo compartilhando">'+
@@ -31501,12 +31577,17 @@ function pgMyGroupsHtml(compact){
     var active=PG.group&&PG.group.id===g.groupId;
     var expired=g.kind!=="permanent"&&g.expiresAt&&g.expiresAt<=now();
     if(active){g=Object.assign({},g,{name:PG.group.name,kind:pgGroupKind(PG.group),ownerUid:PG.group.ownerUid,expiresAt:PG.group.expiresAt||0})}
-    var gOnline=active&&PG.members.some(function(m){
-      return m.sharing&&m.shareUntil>now()});
+    var gOnlineCount=active?PG.members.filter(function(m){
+      return m.sharing&&m.shareUntil>now()}).length:0;
+    var gOnline=gOnlineCount>0;
+    var iAmOnline=active&&pgSharing();
     var gAct=actAll.groups[g.groupId];
     h+='<div class="pg-my-group'+(active?" active":"")+(gOnline?" online":" offline")+'" data-pg-longpress="group" data-id="'+esc(g.groupId)+'"><div class="grow">'+
       '<div class="nm">'+esc(g.name||"Grupo")+(active?' <span class="pg-active-badge">ativo</span>':"")+
-      (gOnline?' <span class="pg-on-dot"></span><span class="pg-on-txt">online agora</span>':"")+'</div>'+
+      (active?(iAmOnline
+        ?' <span class="pg-on-dot"></span><span class="pg-on-txt">você online</span>'
+        :' <span class="pg-off-txt">você offline</span>'):"")+
+      (gOnline?' <span class="pg-on-txt">• '+gOnlineCount+' online no grupo</span>':"")+'</div>'+
       '<div class="sub">'+(g.kind==="permanent"?"∞ Permanente":"⏳ Temporário")+
       (g.ownerUid===pgUid()?" • você é o ADM":"")+
       (expired?" • terminou":"")+
@@ -31552,7 +31633,10 @@ async function pgSwitchGroup(groupId,silent){
     if(PG.group&&pgSharing())await pgSetSharing(false);
     var saved=pgSavedAll().groups.find(function(g){return g.groupId===groupId});
     var group=await pgDocGet("pilotGroups",groupId);
-    if(!group){pgForgetGroup(groupId);toast("Este grupo não existe mais. Tirei da sua lista.",7000);pgRefreshUi();return}
+    if(!group){
+      toast("Não consegui abrir este grupo agora. Ele continua salvo; confira a internet e tente de novo.",7500);
+      pgRefreshUi();return;
+    }
     pgResetActiveState();PG.group=group;PG.showEntry=false;
     PG.inviteCode=(saved&&saved.inviteCode)||"";
     PG.hours=saved&&[1,4,8].indexOf(saved.hours)>=0?saved.hours:4;
@@ -31562,7 +31646,11 @@ async function pgSwitchGroup(groupId,silent){
     if(pgGroupExpired(group)){await pgExpireGroup();return}
     await pgSubscribe(group.id);pgStartTimer();
     var mine=pgMyMember();
-    if(!mine){await pgHandleGone("Você não está mais neste grupo.");return}
+    if(!mine){
+      toast("Abrindo o grupo e conferindo seus integrantes…",4500);
+      pgConfirmGone(group.id,"switch-member-missing");
+      render();openPilotGroup();return;
+    }
     if(mine.sharing&&mine.shareUntil<=now())await pgExpireMine();
     else if(pgSharing(mine)){startLocationWatch();pgPresenceHeartbeat(true)}
     render();openPilotGroup();
@@ -31728,7 +31816,8 @@ function pgSheetHtml(){
     esc(PG.group.name)+'</span>'+pgKindBadgeHtml(PG.group)+'</div>'+
     '<div class="pg-group-sub">'+PG.members.length+
     (PG.members.length===1?" integrante":" integrantes")+
-    ' • <span class="on">'+onlineCount+' online</span>'+
+    ' • <span class="on">'+onlineCount+' online</span> • você '+
+    (sharing?'<span class="on">online</span>':'offline')+
     (owner?" • você é o ADM":"")+
     '<br>Só membros veem as motinhas. Destino, cliente, endereço, valores e ganhos não aparecem.</div>';
   if(owner&&PG.inviteOpen)h+=pgInviteCardHtml();
@@ -32040,7 +32129,13 @@ async function pgSetSharing(on){
   startLocationWatch();pgPresenceHeartbeat(true);pgRefreshUi();render();
   toast("Você ficou online no grupo por "+hours+(hours===1?" hora.":" horas."));
 }
-async function pgCleanupGroupDocs(){
+async function pgCleanupGroupDocs(reason){
+  /* 1.8.223: limpeza total so por ato explicito do ADM ou
+     temporario realmente vencido. Rede/troca de tela nunca. */
+  if(reason!=="owner-end"&&reason!=="temporary-expired")return false;
+  if(reason==="temporary-expired"&&
+     (pgGroupKind(PG.group)==="permanent"||!pgGroupExpired(PG.group)))
+    return false;
   try{await pgConvoyLeave(true)}catch(e){}
   if(PG.convoy&&PG.convoy.leaderUid===pgUid()){
     try{await pgDocDelete("pilotGroupConvoys",PG.group.id)}catch(e){}
@@ -32080,8 +32175,9 @@ async function pgCleanupGroupDocs(){
   }
 }
 async function pgExpireGroup(){
-  if(!PG.group||!pgGroupExpired(PG.group))return false;
-  try{await pgCleanupGroupDocs()}catch(e){}
+  if(!PG.group||pgGroupKind(PG.group)==="permanent")return false;
+  if(!pgGroupExpired(PG.group))return false;
+  try{await pgCleanupGroupDocs("temporary-expired")}catch(e){}
   pgHandleGone("O grupo temporário terminou. As posições foram apagadas.");
   return true;
 }
@@ -32093,7 +32189,7 @@ async function pgEndGroup(){
     :"Encerrar o grupo temporário agora para todos? Posições e convites somem.")))return;
   if(perm&&!(await confirmBox("Tem certeza? O grupo permanente será apagado de vez.")))return;
   try{
-    await pgCleanupGroupDocs();
+    await pgCleanupGroupDocs("owner-end");
     pgHandleGone(perm?"Grupo permanente apagado.":"Grupo encerrado.");
   }catch(e){toast(pgErrorText(e),7000)}
 }
@@ -33410,7 +33506,7 @@ function pgMarkerIcon(m){
   return L.divIcon({className:"",
     iconSize:[118,112],iconAnchor:[59,58],
     html:'<div class="pg-marker'+(stale&&!help&&!risk?" stale":"")+(help?" help":"")+(risk?" risk":"")+
-      ' has-quick" style="width:118px">'+
+      ' has-quick" style="width:118px;--pg-dx:'+Number(m._dx||0)+'px;--pg-dy:'+Number(m._dy||0)+'px">'+
       '<div class="pg-m-ava">'+(m.photoData
         ?'<img src="'+esc(m.photoData)+'" alt="">':"🛵")+'</div>'+
       '<span class="pg-m-name" style="max-width:118px">'+esc(label)+'</span>'+
@@ -33456,8 +33552,12 @@ function pgSyncRiskCircles(){
         className:help?"pg-help-circle":"pg-risk-circle"});
     }
     var lb=PG.riskLabels[uid];
-    var html='<div class="pg-risk-label'+(help?" help":"")+'">'+
-      (help?"🆘 PRECISA DE AJUDA":"⚠️ ÁREA DE RISCO")+"</div>";
+    if(help){
+      if(lb){try{lb.remove()}catch(e){}delete PG.riskLabels[uid]}
+      return;
+    }
+    var html='<div class="pg-risk-label">'+
+      "⚠️ ÁREA DE RISCO</div>";
     if(!lb){
       lb=L.marker([pos.lat,pos.lng],{interactive:false,zIndexOffset:840,
         icon:L.divIcon({className:"",iconSize:[170,34],iconAnchor:[85,-34],html:html})
@@ -33498,11 +33598,19 @@ function pgSyncRiskCircles(){
 function pgSyncMarkers(){
   if(!pgAllowed()||!courierMap||!window.L)return;
   if(PG.markerMap!==courierMap){PG.markers={};PG.riskCircles={};PG.riskLabels={};PG.markerMap=courierMap}
-  var seen={};
+  var seen={},placed=[];
+  var ownPos=courierPos()||courierLastKnownPos();
+  if(ownPos)placed.push({lat:ownPos.lat,lng:ownPos.lng,own:true});
   PG.members.forEach(function(m){
     if(m.uid===pgUid()||!m.sharing||m.shareUntil<=now()||
        m.lat==null||m.lng==null)return;
     seen[m.uid]=1;
+    var near=placed.some(function(x){
+      return haversineKm(x,m)!=null&&haversineKm(x,m)<0.09});
+    var slot=placed.length;
+    m._dx=near?[-58,58,-58,58][slot%4]:0;
+    m._dy=near?[-18,-18,34,34][slot%4]:0;
+    placed.push({lat:m.lat,lng:m.lng});
     var mk=PG.markers[m.uid];
     if(!mk){
       mk=L.marker([m.lat,m.lng],{icon:pgMarkerIcon(m),zIndexOffset:850})
@@ -33593,8 +33701,13 @@ function pgPresenceHeartbeat(force){
     }).catch(function(){PG.presenceBusy=false});
     return;
   }
+  if(mine.shareUntil<=now())return;
   var patch={groupId:PG.group.id,uid:pgUid(),lat:known.lat,lng:known.lng,
     locAt:known.locAt||0,shareUntil:mine.shareUntil,updatedAt:t};
+  /* se outro aparelho/tela gravou offline por engano, quem esta
+     online aqui reafirma o proprio estado (so o proprio membro) */
+  pgDocUpdate("pilotGroupMembers",mine.id,{
+    sharing:true,shareUntil:mine.shareUntil,updatedAt:t}).catch(function(){});
   PG.positions[mine.uid]=Object.assign({},PG.positions[mine.uid]||{},patch);
   mine.presenceAt=t;
   pgDocSetMerge("pilotGroupPositions",mine.id,patch).catch(function(e){
@@ -33603,8 +33716,14 @@ function pgPresenceHeartbeat(force){
 }
 function pgResumePresence(reason){
   if(!pgAllowed()||!PG.group)return;
+  var gid=PG.group.id;
+  if(pgIsCloud()){
+    pgMembersFetch(gid).then(function(list){
+      if(PG.group&&PG.group.id===gid)pgSetMembers(list,false,gid);
+    }).catch(function(){});
+  }
   var mine=pgMyMember();
-  if(!mine||!pgSharing(mine))return;
+  if(!mine||!pgSharing(mine)){pgSyncMarkers();pgRefreshUi();return}
   var t=now();
   pgPresenceHeartbeat(true);
   if(t-(PG.lastResumeAt||0)<10000)return;
@@ -33616,11 +33735,6 @@ function pgResumePresence(reason){
   pgRequestPosition().then(function(got){
     if(got.pos)pgPushPosition(got.pos,got.coords,true);
   }).catch(function(){});
-  if(pgIsCloud()){
-    pgMembersFetch(PG.group.id).then(function(list){
-      if(PG.group)pgSetMembers(list,false);
-    }).catch(function(){});
-  }
   pgSyncMarkers();pgRefreshUi();
 }
 function pgOnPosition(pos,coords){
@@ -33675,9 +33789,9 @@ function pgStartTimer(){
     if(PG.group&&!pgIsCloud()){
       try{
         var group=await pgDocGet("pilotGroups",PG.group.id);
-        if(!group){pgHandleGone("Este grupo não existe mais.");return}
+        if(!group){pgConfirmGone(PG.group.id,"timer-missing");return}
         PG.group=group;
-        pgSetMembers(await pgMembersFetch(PG.group.id),false);
+        pgSetMembers(await pgMembersFetch(PG.group.id),false,PG.group.id);
         pgSetMeets(await pgMeetsFetch(),false);
         await pgExtraFetch();
       }catch(e){}
@@ -33733,7 +33847,10 @@ async function pgBoot(){
           startLocationWatch();pgPresenceHeartbeat(true);
           var pos=courierPos();if(pos)pgPushPosition(pos,null,true);
         }
-      }else pgClearLocal();
+      }else{
+        /* leitura vazia/rede nao apaga grupo salvo nem membros */
+        PG.rulesMissing=false;
+      }
     }catch(e){
       /* grupo salvo continua na lista; erro de leitura nao apaga
          nem vira aviso de regra. Tentar abrir de novo relê. */
@@ -33875,7 +33992,9 @@ function pilotSponsoredUpdate(){
   var el=document.getElementById("pilot-sponsored");if(!el)return;
   var fast=courierSpeed!=null&&courierSpeed*3.6>50;
   var nearTurn=NAVRT.nextTurnDist!=null&&NAVRT.nextTurnDist<250;
-  el.classList.toggle("hide",!!(fast||nearTurn));
+  var help=typeof PG!=="undefined"&&PG.members&&PG.members.some(function(m){
+    return m.helpAt&&typeof pgHelpActive==="function"&&pgHelpActive(m)});
+  el.classList.toggle("hide",!!(fast||nearTurn||help));
 }
 function openPilotSponsored(){
   var st=pilotSponsoredStore();if(!st)return;
@@ -35422,7 +35541,7 @@ function pilotHandleExternalUrl(url){
     u.match(/acompanhar\/([A-Za-z0-9_-]{16,80})/i);
   if(shareM){pilotFollowAccept(shareM[1]);return true}
   var groupCode=pgParseInviteCode(u);
-  if(groupCode&&/(?:grupo=|grupo\/)/i.test(u)){
+  if(groupCode&&/(?:grupo=|grupo\/|vaptpiloto:)/i.test(u)){
     var _gt=now();
     if(_pilotExtLast.url===u&&_gt-_pilotExtLast.at<8000)return true;
     _pilotExtLast={url:u,at:_gt};
