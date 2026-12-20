@@ -1896,6 +1896,18 @@ html[data-theme="dark"] .pg-sync-strip{background:rgba(18,48,31,.95);color:#8FE3
 
 .pg-back-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .pg-back-row h3{margin:0;font-size:19px}
+/* 1.8.227 folha firme: nada preso sobrepondo conteudo. O nome
+   rola junto (antes sticky cobria sugestoes/lista ao rolar com
+   teclado); so a busca de participantes fica presa no topo, com
+   fundo solido, e a lista rola embaixo dela sem misturar. */
+.separado-sheet .pg-name-sticky{position:static}
+.separado-sheet .pilot-sheet-body{overflow-anchor:none;
+  scroll-padding-top:76px}
+.pg-chips.pg-chips-hide{display:none}
+.separado-sheet .pg-pick-search-row{position:sticky;top:-12px;z-index:5;
+  background:var(--bg);padding:10px 0 8px;margin:0}
+.separado-sheet .pg-pick-search-row input{min-height:50px;font-size:16px}
+#pg-pick-list-box{min-height:110px}
 .pg-chips{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
 .pg-chip{border:1.5px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:7px 12px;font-weight:850;cursor:pointer}
 .pg-notfound{border:1.5px solid #FFC400;background:#FFF7DB;border-radius:16px;padding:11px;margin:10px 0}
@@ -4664,7 +4676,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.181"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.226"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.227"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -23195,8 +23207,7 @@ function viewCustCheckout(){
        (custDeliveryPoint()?" • ponto no mapa ✓":"")+
        (cust.reference?" • "+esc(cust.reference):"")+"</span></span>"+
        '<button type="button" class="btn ghost small-btn co-edit-btn" '+
-       'data-action="co-edit-toggle">Trocar</button></div></div>'+
-       '<div class="card" style="display:none">'
+       'data-action="co-edit-toggle">Trocar</button></div></div>'
       :'<div class="card"><h2>Entregar para</h2>')+
     '<div id="co-fields"'+(coEditando?"":' style="display:none"')+">"+
     (coCompleto&&coEditando
@@ -23221,9 +23232,8 @@ function viewCustCheckout(){
       :"🏠 Entrega no seu endereço salvo."))+"</p>"+
     '<input type="hidden" id="co-lat" value="'+(custDeliveryPoint()?custDeliveryPoint().lat:"")+'">'+
     '<input type="hidden" id="co-lng" value="'+(custDeliveryPoint()?custDeliveryPoint().lng:"")+'">'+
-    "</div></div>"+
-    '<details class="card proof-fold co-optional" id="co-obs-fold"'+
-    (cust.notes?" open":"")+'>'+
+    '<details class="proof-fold co-optional"'+
+    ((cust.reference||cust.locationUrl||cust.notes)?" open":"")+'>'+
     '<summary>Observação (se quiser) ›</summary>'+
     '<label class="fl" for="co-reference">Ponto de referência</label>'+
     '<input type="text" id="co-reference" value="'+esc(cust.reference||"")+'" placeholder="Ex.: em frente à farmácia">'+
@@ -23232,6 +23242,7 @@ function viewCustCheckout(){
     '<label class="fl" for="co-notes">Observações</label>'+
     '<input type="text" id="co-notes" value="'+esc(cust.notes||"")+'" placeholder="Ex.: sem cebola">'+
     "</details>"+
+    "</div></div>"+
     '<div class="card"><div id="co-totals"><p class="muted">Calculando a taxa de entrega…</p></div>'+
     '<details class="proof-fold co-optional"'+((S._coBonusCents||0)?" open":"")+'>'+
     '<summary>⭐ Bônus ao entregador (opcional)'+
@@ -29640,10 +29651,11 @@ function pgPickListHtml(list){
   }).join("")+'</div>';
 }
 function pgPickSearchHtml(){
-  return '<div class="pilot-search-row"><input type="search" id="pg-pick-search" '+
+  return '<div class="pilot-search-row pg-pick-search-row">'+
+    '<input type="search" id="pg-pick-search" '+
     'placeholder="Buscar participante pelo nome ou número" '+
-    'aria-label="Buscar participante" autocomplete="off" value="'+
-    esc(PG.pickQuery||"")+'"></div>';
+    'aria-label="Buscar participante" autocomplete="off" '+
+    'enterkeyhint="search" value="'+esc(PG.pickQuery||"")+'"></div>';
 }
 function pgCreatePickHtml(){
   var list=pgContactsAll();
@@ -29655,7 +29667,7 @@ function pgCreatePickHtml(){
       'Salvar contato pelo número</button>';
   h+='<p class="small">Escolha quem você quer chamar. Ao criar, o Piloto '+
     'prepara o convite para essas pessoas; elas entram pelo link/QR e '+
-    'escolhem ficar online.</p>'+pgPickSearchHtml()+pgPickListHtml(list);
+    'escolhem ficar online.</p>'+pgPickSearchHtml()+'<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>';
   return h;
 }
 /* Varios grupos salvos: lista local + grupo ativo. Migra o
@@ -31945,13 +31957,16 @@ function pgContactsBackHtml(title){
 function pgNewGroupHtml(){
   var list=pgContactsAll();
   var picked=list.filter(function(c){return PG.createPick[c.uid]}).length;
+  var _draft=PG.groupNameDraft||"Grupo da noite";
+  var _sug=["Grupo da noite","Colegas do corre","Grupo do bairro"];
   var h=pgContactsBackHtml("Novo grupo")+
     '<div class="pg-name-sticky"><div class="pg-sec">Nome do grupo</div>'+
     '<input type="text" id="pg-name" maxlength="40" value="'+
-    esc(PG.groupNameDraft||"Grupo da noite")+'" '+
+    esc(_draft)+'" '+
     'aria-label="Nome do grupo" autocomplete="off" enterkeyhint="done"></div>'+
-    '<div class="pg-chips">'+
-    ["Grupo da noite","Colegas do corre","Grupo do bairro"].map(function(n){
+    '<div class="pg-chips'+(_sug.indexOf(_draft)>=0?"":" pg-chips-hide")+
+    '" id="pg-name-chips">'+
+    _sug.map(function(n){
       return '<button type="button" class="pg-chip" data-action="pilot-group-name-suggest" data-name="'+esc(n)+'">'+esc(n)+'</button>';
     }).join("")+'</div>'+
     '<div class="pg-sec">Adicionar participantes</div>'+pgPickSearchHtml();
@@ -31959,7 +31974,7 @@ function pgNewGroupHtml(){
     h+='<p class="small">Nenhum contato salvo ainda. Crie o grupo e mande o '+
       'link de convite, ou volte e toque em Adicionar contato.</p>';
   else{
-    h+=pgPickListHtml(list)+
+    h+='<div id="pg-pick-list-box">'+pgPickListHtml(list)+'</div>'+
       '<p class="small">Toque no colega para marcar. Toque de novo para desmarcar.</p>';
   }
   h+='<p class="small">Quem você marcar <strong>recebe o convite e entra com um toque</strong> — '+
@@ -32061,7 +32076,7 @@ function pgContactsHomeHtml(){
         '<p class="small" style="margin:4px 0 8px">'+esc(fmtPhone(qd))+'</p>'+
         '<button type="button" class="btn green" data-action="pilot-contacts-add-number" data-phone="'+esc(qd)+'">Adicionar esse número</button></div>';
   }
-  h+=pgUnifiedListHtml();
+  h+='<div id="pg-unified-box">'+pgUnifiedListHtml()+'</div>';
   return h;
 }
 function pgSheetHtml(){
@@ -34198,20 +34213,47 @@ async function pgBoot(){
     setTimeout(function(){openPilotGroup("grupos")},650);
   }
 }
+function pgScrollFieldVisible(t){
+  /* 1.8.227: traz o campo focado para dentro da area visivel da
+     folha de uma vez, sem animacao que briga com o teclado. */
+  var body=t.closest?t.closest(".pilot-sheet-body"):null;
+  if(!body)return;
+  var br=body.getBoundingClientRect(),tr=t.getBoundingClientRect();
+  var topPad=t.id==="pg-pick-search"?10:14;
+  if(tr.top<br.top+topPad)
+    body.scrollTop-=(br.top+topPad-tr.top);
+  else if(tr.bottom>br.bottom-10)
+    body.scrollTop+=(tr.bottom-(br.bottom-10));
+}
 document.addEventListener("focusin",function(e){
   var t=e.target;
   if(!t||!pgAllowed()||!/^(pg-name|pg-pick-search|pg-code)$/.test(t.id||""))return;
-  setTimeout(function(){
-    try{t.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_e){}
-  },320);
+  setTimeout(function(){pgScrollFieldVisible(t)},60);
+  setTimeout(function(){pgScrollFieldVisible(t)},340);
 });
 document.addEventListener("input",function(e){
   var t=e.target;
   if(!t||!pgAllowed())return;
-  if(t.id==="pg-name"){PG.groupNameDraft=t.value;return}
-  if(t.id!=="pg-contacts-search"&&t.id!=="pg-pick-search")return;
-  if(t.id==="pg-contacts-search")PG.contactsQuery=t.value;
-  else PG.pickQuery=t.value;
+  if(t.id==="pg-name"){
+    PG.groupNameDraft=t.value;
+    var chips=document.getElementById("pg-name-chips");
+    if(chips)chips.classList.toggle("pg-chips-hide",
+      !!String(t.value||"").trim());
+    return;
+  }
+  if(t.id==="pg-pick-search"){
+    /* so a lista muda: folha, foco, rolagem e teclado ficam firmes */
+    PG.pickQuery=t.value;
+    var box=document.getElementById("pg-pick-list-box");
+    if(box)box.innerHTML=pgPickListHtml(pgContactsAll());
+    else pgRefreshUi(true);
+    return;
+  }
+  if(t.id!=="pg-contacts-search")return;
+  PG.contactsQuery=t.value;
+  var ubox=document.getElementById("pg-unified-box");
+  var qd=String(t.value||"").replace(/\D/g,"");
+  if(ubox&&qd.length<10){ubox.innerHTML=pgUnifiedListHtml();return}
   var pos=t.selectionStart,id=t.id;
   pgRefreshUi(true);
   var i=document.getElementById(id);
@@ -45041,7 +45083,13 @@ async function doActionInner(action,el){
         pgRefreshUi();await pgDirectorySearch();break;
       case "pilot-group-name-suggest": {
         var _ni=document.getElementById("pg-name");
-        if(_ni)_ni.value=el.getAttribute("data-name")||"Grupo da noite";
+        var _nm=el.getAttribute("data-name")||"Grupo da noite";
+        if(_ni)_ni.value=_nm;
+        PG.groupNameDraft=_nm;
+        var _ch=document.getElementById("pg-name-chips");
+        if(_ch)_ch.classList.add("pg-chips-hide");
+        var _ps=document.getElementById("pg-pick-search");
+        if(_ps)_ps.focus();
         break}
       case "pilot-contact-save-phone": pgContactSavePhone();break;
       case "pilot-contacts-import":
