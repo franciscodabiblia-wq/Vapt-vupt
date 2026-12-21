@@ -1652,6 +1652,38 @@ html[data-theme="dark"] .rua-item{background:#241C15;border-color:#4A3B2C}
 @media(prefers-reduced-motion:reduce){.rua-celebra{animation:none}}
 html.vv-eco *{animation:none!important;transition:none!important}
 .rua-toggle{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line,#E7DCC8);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;font-weight:800}
+/* 1.8.240 so Piloto: Rua mudou de sentido, compacto */
+.sentido-btn{display:flex;align-items:center;gap:9px;width:100%;
+  border:1.5px solid #E0A800;background:#FFF7DE;color:#4A3200;
+  border-radius:14px;padding:10px 12px;margin:2px 0 10px;
+  font-size:14.5px;font-weight:900;text-align:left;cursor:pointer}
+.sentido-btn small{display:block;font-size:12px;font-weight:700;
+  color:#7A5A12;margin-top:1px}
+.sentido-btn .chev{margin-left:auto;font-size:18px}
+html[data-theme="dark"] .sentido-btn{background:#33270B;
+  color:#FFE9A8;border-color:#8A6A14}
+html[data-theme="dark"] .sentido-btn small{color:#D9BE6E}
+.sentido-local{border:1px solid var(--line,#E7DCC8);
+  border-radius:14px;padding:10px 12px;margin:2px 0 10px;
+  background:var(--card,#fff);font-size:14px;line-height:1.35}
+html[data-theme="dark"] .sentido-local{background:#241C15;
+  border-color:#4A3B2C}
+.sentido-local .s{font-size:12.5px;color:var(--muted,#7A6A55)}
+.sentido-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;
+  margin:4px 0 10px}
+.sentido-grid button{border:1.5px solid var(--line,#E7DCC8);
+  background:var(--card,#fff);color:var(--ink,#1C1712);
+  border-radius:14px;padding:11px 8px;font-size:14px;
+  font-weight:900;line-height:1.25;cursor:pointer;min-height:52px}
+.sentido-grid button small{display:block;font-size:11.5px;
+  font-weight:700;color:var(--muted,#7A6A55);margin-top:2px}
+.sentido-grid button.on{background:#14532D;border-color:#14532D;
+  color:#E9FFF0}
+.sentido-grid button.on small{color:#BDE8CC}
+html[data-theme="dark"] .sentido-grid button{background:#2A211A;
+  border-color:#4A3B2C;color:#FFF7E8}
+html[data-theme="dark"] .sentido-grid button.on{background:#14532D;
+  border-color:#2E7D4F;color:#E9FFF0}
 .rua-toggle input{width:22px;height:22px;flex:0 0 auto}
 /* 1.8.61: perfil do piloto */
 .pp-head{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;
@@ -4979,7 +5011,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.189"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.239"; /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.240"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -28106,6 +28138,9 @@ function openStreetAlertsSheet(){
     "interditada e área de risco. Nada de blitz ou fiscalização. "+
     "O aviso some sozinho em 3 horas e o Adm pode remover.</p></div>"+
     '<div class="pilot-sheet-body">';
+  /* 1.8.240 so separado: entrada do reporte de sentido, sem
+     botao novo no mapa (Avisos ja e o caminho conhecido) */
+  if(PILOT_ONLY)h+=sentidoEntryHtml();
   if(ativos.length){
     h+=ativos.map(function(a){
       var dist="";
@@ -28190,6 +28225,259 @@ async function adminRemoveStreetAlert(id){
   try{await dbDelete("streetAlerts",id);toast("Aviso removido.");render()}
   catch(e){toast("Não consegui remover agora. Confira a internet.",5200)}
 }
+/* ---------- 1.8.240 so Piloto: Rua mudou de sentido ----------
+   Pratica simples: o piloto viu na rua, marca aqui, vai para a
+   fila de conferencia do OpenStreetMap (nota publica que os
+   editores do mapa veem). Nao promete correcao imediata nem
+   muda a rota na hora: quem edita confere sinalizacao/prefeitura
+   e corrige o sentido (oneway) na fonte. Sem internet, guarda
+   neste aparelho e envia sozinho quando voltar. Sem nome nem
+   telefone na nota. Principal nao tem isto (perguntar antes). */
+var SENTIDO_CHOICES=[
+  ["neste","➡️ Só neste sentido","mão única para onde estou indo"],
+  ["contrario","⬅️ Só no contrário","mão única contra o meu rumo"],
+  ["dupla","↔️ Mão dupla agora","vai e volta na mesma rua"],
+  ["naosei","🤔 Não sei o sentido","só sei que mudou"]];
+function sentidoChoiceLabel(k){
+  var f=SENTIDO_CHOICES.find(function(x){return x[0]===k});
+  return f?f[1].replace(/^\S+\s/,""):"mudou de sentido";
+}
+function sentidoQueueLoad(){
+  var a=lsGet("vv_osm_sentido_fila",[]);
+  return Array.isArray(a)?a:[];
+}
+function sentidoQueueSave(a){
+  lsSet("vv_osm_sentido_fila",a.slice(-20));
+}
+function sentidoPending(){
+  return sentidoQueueLoad().filter(function(x){return x&&!x.sentAt});
+}
+function sentidoEntryHtml(){
+  var pend=sentidoPending().length;
+  return '<button type="button" class="sentido-btn" '+
+    'data-action="rua-sentido-open" '+
+    'aria-label="Rua mudou de sentido: avisar para conferência no mapa">'+
+    '<span>↔️ Rua mudou de sentido'+
+    '<small>Avise aqui — vai para conferência no mapa'+
+    (pend?" • "+pend+" guardado"+(pend>1?"s":"")+
+      " neste celular, envia quando a internet voltar":"")+
+    '</small></span><span class="chev">›</span></button>';
+}
+function sentidoPos(){
+  var pos=occurrencePos();
+  if(pos)return {lat:pos.lat,lng:pos.lng,src:"gps"};
+  try{
+    if(typeof courierMap!=="undefined"&&courierMap){
+      var c=courierMap.getCenter();
+      if(c)return {lat:c.lat,lng:c.lng,src:"mapa"};
+    }
+  }catch(e){}
+  return null;
+}
+function sentidoCompass(deg){
+  if(deg==null||isNaN(deg))return "";
+  var dirs=["norte","nordeste","leste","sudeste","sul","sudoeste",
+    "oeste","noroeste"];
+  return dirs[Math.round(((deg%360)+360)%360/45)%8];
+}
+async function openSentidoSheet(){
+  if(!PILOT_ONLY){
+    toast("Rua mudou de sentido é só no Vapt-vupt Piloto separado.");
+    return;
+  }
+  sentidoFlushQueue();
+  var pos=sentidoPos();
+  S._sentidoPos=pos;
+  S._sentidoChoice=S._sentidoChoice||"neste";
+  var pend=sentidoPending().length;
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    "↔️ Rua mudou de sentido</h2>"+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub">Marque onde você está e como ficou. '+
+    "Isto <strong>não muda o mapa nem a rota na hora</strong>: "+
+    "vai para conferência e só corrige na fonte com confirmação "+
+    "oficial ou vários relatos do mesmo trecho.</p></div>"+
+    '<div class="pilot-sheet-body">'+
+    '<div class="sentido-local" id="sentido-local">'+
+    (pos
+      ?"📍 <strong id=\"sentido-rua\">Procurando o nome da rua…</strong>"+
+       '<div class="s">'+(pos.src==="gps"
+         ?"Seu local de agora":"Centro do mapa (GPS sem sinal)")+
+       " • "+pos.lat.toFixed(5)+", "+pos.lng.toFixed(5)+"</div>"
+      :"📍 <strong>Sem local agora.</strong>"+
+       '<div class="s">Ligue o GPS ou mova o mapa até a rua '+
+       "e abra de novo.</div>")+
+    "</div>"+
+    '<label class="fl">Como ficou o sentido? *</label>'+
+    '<div class="sentido-grid" role="group" '+
+    'aria-label="Como ficou o sentido da rua">'+
+    SENTIDO_CHOICES.map(function(c){
+      return '<button type="button" class="'+
+        (S._sentidoChoice===c[0]?"on":"")+
+        '" data-action="rua-sentido-choice" data-val="'+c[0]+
+        '" aria-pressed="'+(S._sentidoChoice===c[0])+'">'+
+        c[1]+"<small>"+c[2]+"</small></button>";
+    }).join("")+"</div>"+
+    '<label class="fl" for="sentido-trecho">'+
+    "Trecho (se souber)</label>"+
+    '<input type="text" id="sentido-trecho" maxlength="120" '+
+    'placeholder="Ex.: da Rua Sousa Lima até a Av. Industrial">'+
+    (pend?'<p class="small">⏳ '+pend+" aviso"+
+      (pend>1?"s guardados":" guardado")+
+      " neste celular — envia sozinho quando a internet voltar.</p>":"")+
+    '</div><div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn green big btn-block" '+
+    'data-action="rua-sentido-save"'+(pos?"":" disabled")+'>'+
+    "Enviar para conferência</button></div>";
+  openSheet(h,"rua-sentido",null);
+  if(pos)sentidoStreetFill(pos);
+}
+async function sentidoStreetFill(pos){
+  /* nome da rua pelo mapa aberto; falha em silencio, o local
+     ja esta marcado pelas coordenadas */
+  try{
+    var u="https://nominatim.openstreetmap.org/reverse?format=jsonv2"+
+      "&zoom=17&accept-language=pt-BR&lat="+pos.lat+"&lon="+pos.lng;
+    var r=await fetchWithTimeout(u,
+      {headers:{"Accept":"application/json"}},5000);
+    if(!r.ok)return;
+    var j=await r.json(),a=(j&&j.address)||{};
+    var rua=a.road||a.pedestrian||a.neighbourhood||a.suburb||"";
+    S._sentidoStreet=rua;
+    S._sentidoBairro=a.neighbourhood||a.suburb||"";
+    S._sentidoCity=a.city||a.town||a.municipality||"";
+    var el=document.getElementById("sentido-rua");
+    if(el&&rua)el.textContent=rua+
+      (S._sentidoBairro?" • "+S._sentidoBairro:"");
+    else if(el)el.textContent="Rua sem nome no mapa aqui";
+  }catch(e){
+    var el2=document.getElementById("sentido-rua");
+    if(el2)el2.textContent="Local marcado (sem nome da rua agora)";
+  }
+}
+function sentidoNoteText(rec){
+  var rumo=rec.heading!=null
+    ?" Rumo de quem relatou: "+sentidoCompass(rec.heading)+
+     " ("+Math.round(rec.heading)+"°)."
+    :"";
+  return "[Vapt-vupt Piloto] Rua mudou de sentido — conferir e "+
+    "corrigir o sentido (oneway) desta via. "+
+    (rec.street?"Rua: "+rec.street+
+      (rec.bairro?", "+rec.bairro:"")+
+      (rec.city?", "+rec.city:"")+". ":"")+
+    "Sentido novo relatado em campo: "+
+    sentidoChoiceLabel(rec.choice)+"."+rumo+
+    (rec.trecho?" Trecho: "+rec.trecho+".":"")+
+    " Relato de motoboy que passou no local em "+
+    new Date(rec.at).toLocaleString("pt-BR")+
+    ". NAO editar so por este relato: corrigir somente com "+
+    "confirmacao oficial (prefeitura/SUTRAN/sinalizacao no local) "+
+    "ou varios relatos independentes do mesmo trecho.";
+}
+async function sentidoSendOne(rec){
+  var r=await fetchWithTimeout(
+    "https://api.openstreetmap.org/api/0.6/notes.json",
+    {method:"POST",
+     headers:{"Content-Type":"application/json",
+       "Accept":"application/json"},
+     body:JSON.stringify({lat:rec.lat,lon:rec.lng,
+       text:sentidoNoteText(rec)})},9000);
+  if(!r.ok)throw new Error("osm "+r.status);
+  var j=await r.json();
+  return (j&&j.properties&&j.properties.id)||null;
+}
+var _sentidoFlushing=false;
+async function sentidoFlushQueue(){
+  if(!PILOT_ONLY||_sentidoFlushing)return 0;
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)
+    return 0;
+  var fila=sentidoQueueLoad();
+  var pend=fila.filter(function(x){return x&&!x.sentAt});
+  if(!pend.length)return 0;
+  _sentidoFlushing=true;
+  var sent=0;
+  try{
+    for(var i=0;i<pend.length;i++){
+      try{
+        var noteId=await sentidoSendOne(pend[i]);
+        pend[i].sentAt=now();pend[i].noteId=noteId;sent++;
+      }catch(e){break} /* sem rede: resto espera na fila */
+    }
+    if(sent)sentidoQueueSave(fila);
+  }finally{_sentidoFlushing=false}
+  return sent;
+}
+async function sentidoSave(){
+  if(!PILOT_ONLY){
+    toast("Rua mudou de sentido é só no Vapt-vupt Piloto separado.");
+    return;
+  }
+  var pos=S._sentidoPos||sentidoPos();
+  if(!pos){
+    toast("Sem local agora — ligue o GPS ou mova o mapa até a rua.",
+      5600);
+    return;
+  }
+  var trecho=fieldVal("sentido-trecho").slice(0,120);
+  if(/https?:|www\.|wa\.me|\b\d{10,11}\b/i.test(trecho)){
+    toast("Não coloque link nem telefone — só o trecho da rua.",
+      5600);
+    return;
+  }
+  var fila=sentidoQueueLoad();
+  var rec={id:"sentido"+now()+"-"+Math.floor(Math.random()*1e6),
+    at:now(),lat:pos.lat,lng:pos.lng,src:pos.src,
+    street:S._sentidoStreet||"",bairro:S._sentidoBairro||"",
+    city:S._sentidoCity||"",
+    choice:S._sentidoChoice||"neste",trecho:trecho,
+    heading:(typeof courierHeading!=="undefined"&&
+      courierHeading!=null&&!isNaN(courierHeading))
+      ?Math.round(courierHeading):null,
+    sentAt:null,noteId:null};
+  /* mesmo local+sentido em 10 min: nao duplica a nota */
+  var dup=fila.some(function(x){
+    return x&&now()-x.at<10*60000&&x.choice===rec.choice&&
+      Math.abs(x.lat-rec.lat)<0.0005&&
+      Math.abs(x.lng-rec.lng)<0.0005});
+  if(dup){
+    closeAllSheets();
+    toast("✓ Esse aviso já foi marcado agora há pouco. Obrigado!",
+      5200);
+    return;
+  }
+  var hoje=fila.filter(function(x){
+    return x&&now()-x.at<24*3600*1000});
+  if(hoje.length>=5){
+    toast("Limite de 5 avisos de sentido por dia neste celular — "+
+      "para evitar abuso. Amanhã libera de novo.",7000);
+    return;
+  }
+  var ultimo=fila.length?fila[fila.length-1]:null;
+  if(ultimo&&now()-ultimo.at<2*60000){
+    toast("Espere um pouquinho entre um aviso e outro — "+
+      "para evitar abuso.",5600);
+    return;
+  }
+  fila.push(rec);sentidoQueueSave(fila);
+  S._sentidoStreet="";S._sentidoBairro="";S._sentidoCity="";
+  await sentidoFlushQueue();
+  closeAllSheets();
+  var _mine=sentidoQueueLoad().find(function(x){return x.id===rec.id});
+  if(_mine&&_mine.sentAt)
+    toast("✓ Enviado para conferência no mapa. Obrigado por avisar!",
+      5600);
+  else
+    toast("⏳ Guardado neste celular. Envia sozinho quando a "+
+      "internet voltar.",6200);
+}
+if(typeof window!=="undefined")
+  window.addEventListener("online",function(){
+    sentidoFlushQueue().then(function(sent){
+      if(sent)toast("✓ Aviso de rua enviado para conferência "+
+        "no mapa.",5200);
+    });
+  });
 /* 5) bateria (1.8.150, dono): aviso SO aos 10%, UMA vez por
    descarga, EXCLUSIVAMENTE para o entregador logado (cliente,
    loja, Adm, apresentacao e piloto avulso nunca veem). Aos 10%
@@ -37254,6 +37542,11 @@ function openPilotMore(){
     '<button type="button" class="pilot-row-btn" data-action="pilot-quick-calc">'+
     '<span class="grow">🧮 Calculadora rápida</span><span class="chev">›</span></button>';
   if(PILOT_ONLY)
+    h+='<button type="button" class="pilot-row-btn" data-action="rua-sentido-open">'+
+      '<span class="grow">↔️ Rua mudou de sentido'+
+      '<span class="s-sub">Marcar aqui e mandar para conferência no mapa</span></span>'+
+      '<span class="chev">›</span></button>';
+  if(PILOT_ONLY)
     h+='<button type="button" class="pilot-row-btn" data-action="pilot-group-open">'+
       '<span class="grow">👥 Rodar em Grupo</span>'+
       '<span class="vals">'+(PG.group?esc(PG.group.name):"grupo fechado")+'</span>'+
@@ -40428,7 +40721,8 @@ function refreshOpenSheet(){
 }
 var PILOT_RESUME_SHEETS=["pilot","pilot-menu","pilot-group","pilot-favorites",
   "pilot-earnings","pilot-profile","pilot-settings","pilot-quick-calc",
-  "pilot-loja","pilot-share","pilot-more","rua-alerts","pilot-pix"];
+  "pilot-loja","pilot-share","pilot-more","rua-alerts","pilot-pix",
+  "rua-sentido"];
 function pilotResumeSave(openAtHide){
   if(!PILOT_ONLY)return;
   try{
@@ -40488,6 +40782,7 @@ function pilotResumeOpen(r){
     else if(k==="pilot-share")openPilotShareSheet();
     else if(k==="pilot-more")openPilotMore();
     else if(k==="rua-alerts"&&typeof openStreetAlertsSheet==="function")openStreetAlertsSheet();
+    else if(k==="rua-sentido"&&typeof openSentidoSheet==="function")openSentidoSheet();
     else if(k==="pilot-pix")openPilotPix();
     else return false;
     /* campos digitados + rolagem voltam como estavam */
@@ -46243,6 +46538,15 @@ async function doActionInner(action,el){
             b.getAttribute("data-val")===S._alertType)});
         break}
       case "rua-alert-save": await streetAlertSave();break;
+      case "rua-sentido-open": await openSentidoSheet();break;
+      case "rua-sentido-choice": {
+        S._sentidoChoice=el.getAttribute("data-val");
+        $$("[data-action='rua-sentido-choice']").forEach(function(b){
+          var on=b.getAttribute("data-val")===S._sentidoChoice;
+          b.classList.toggle("on",on);
+          b.setAttribute("aria-pressed",on?"true":"false")});
+        break}
+      case "rua-sentido-save": await sentidoSave();break;
       case "admin-street-alert-remove":
         await adminRemoveStreetAlert(id);break;
       case "pilot-receive-open": openPilotReceive(id);break;
