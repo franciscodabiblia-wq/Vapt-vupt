@@ -1483,6 +1483,33 @@ main.courier-map-main.route-preview-clean .cmap-attrib{
   box-shadow:0 6px 18px rgba(0,0,0,.4);transform:translate(-50%,-150%)}
 .prp-pin .prp-pin-ico{display:grid;place-items:center;width:24px;height:24px;
   border-radius:50%;background:#FFC400;color:#14100D;font-size:14px}
+/* 1.8.188 (print do dono 21/12, principal): folha Trajeto no
+   padrao compacto aprovado — cabecalho numa linha, botoes 44px,
+   Ver rota inteira 36px, sem perder ferramenta. Piloto separado
+   mantem o cartao dele (.separado). */
+.pilot-route-preview-card:not(.separado){left:8px;right:8px;
+  border-radius:18px;padding:8px 9px 9px;
+  bottom:calc(var(--vv-nav-sheet-h,118px) + 8px)}
+.pilot-route-preview-card:not(.separado) .prp-head{gap:7px;min-height:30px}
+.pilot-route-preview-card:not(.separado) .prp-dot{width:16px;height:16px;border-width:2.5px}
+.pilot-route-preview-card:not(.separado) .prp-title{font-size:16px;white-space:nowrap}
+.pilot-route-preview-card:not(.separado) .prp-sub{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilot-route-preview-card:not(.separado) .prp-count{font-size:11px}
+.pilot-route-preview-card:not(.separado) .prp-btns{gap:6px;margin-top:7px}
+.pilot-route-preview-card:not(.separado) button{min-height:44px;border-radius:13px;font-size:14px;padding:6px 4px}
+.pilot-route-preview-card:not(.separado) .prp-fit{margin-top:6px;min-height:36px;font-size:13.5px}
+/* 1.8.188 (print do dono): GAVETA vertical cortada atras da coluna
+   esquerda na navegacao do principal. Na tela de rota ela vira
+   pilula horizontal inteira acima da folha de baixo; com a previa
+   de trajeto aberta ela some (volta ao fechar), nunca cortada. */
+main.courier-map-main:has(.cnav-top) .cmap-gaveta{
+  flex-direction:row;top:auto;transform:none;left:0;
+  bottom:calc(var(--vv-nav-sheet-h,118px) + 8px);
+  padding:6px 10px 6px 8px;gap:6px;border-radius:0 999px 999px 0}
+main.courier-map-main:has(.cnav-top) .cmap-gaveta:active{transform:scale(.95)}
+main.courier-map-main:has(.cnav-top) .cmap-gaveta .g-l{
+  writing-mode:horizontal-tb;letter-spacing:.08em;font-size:10.5px}
+main.courier-map-main:has(.pilot-route-preview-card) .cmap-gaveta{display:none}
 /* 1.8.174/1.8.167 (dono): seta em movimento sobre a linha na
    aproximacao da manobra, nos DOIS pilotos. Chevron grande com
    contorno, correndo no sentido do giro, sem piscar forte. */
@@ -4949,8 +4976,8 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.186"; /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.236"; /* so Vapt-vupt Piloto separado */
+var APP_VERSION="1.8.188"; /* delivery/principal (nome antigo) */
+var PILOT_VERSION="1.8.237"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -4986,9 +5013,10 @@ function appVersionFromText(txt){
   }
   return "";
 }
-/* 1.8.185 (so Piloto): versao remota igual ou mais antiga que a
-   instalada nao e atualizacao — APK a frente da web nao avisa
-   "nova versao" para tras. Principal mantem a regra anterior. */
+/* 1.8.188 (print do dono 21/12 05:21, principal): versao remota
+   igual ou mais antiga que a instalada nao e atualizacao, nos DOIS
+   canais — o principal 1.8.187 avisava "nova versao 1.8.186"
+   (para tras) sobre os botoes da previa de trajeto. */
 function pilotVersionIsNewer(remote,current){
   var a=String(remote||"").split(".").map(Number);
   var b=String(current||"").split(".").map(Number);
@@ -13878,6 +13906,8 @@ function appUpdateUnsafeNow(){
      1.8.143: folha do entregador aberta tambem segura. */
   return !!(S.callId||isTyping()||(typeof NAV!=="undefined"&&NAV.sheetCur)||
     document.querySelector(".overlay .sheet")||
+    document.querySelector(".pilot-route-preview-card")||
+    (typeof NAVRT!=="undefined"&&NAVRT.routePreviewActive)||
     document.querySelector(".cmap-bottom.open"));
 }
 function placeAppUpdateBanner(wrap){
@@ -13886,6 +13916,7 @@ function placeAppUpdateBanner(wrap){
      estado+botao do entregador, deslize da navegacao), com respiro */
   var bottom=96;
   document.querySelectorAll("nav.tabs,.cust-nav,.cmap-bottom,.cnav-bottom,"+
+    ".pilot-route-preview-card,"+
     "#hold-available,.cmap-fabs .cmap-fab:last-child")
     .forEach(function(el){
       var r=el.getBoundingClientRect();
@@ -13896,7 +13927,7 @@ function placeAppUpdateBanner(wrap){
     "max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))";
 }
 function showAppUpdateBanner(version){
-  if(version&&version===appChannelVersion())return;
+  if(version&&!pilotVersionIsNewer(version,appChannelVersion()))return;
   var ver=version||APP_UPDATE.pendingVersion||"nova";
   if(APP_UPDATE.dismissedVersion===ver)return;
   if(appUpdateUnsafeNow()){APP_UPDATE.pendingVersion=ver;return}
@@ -14019,8 +14050,8 @@ function checkAppUpdate(){
     .then(function(r){return r&&r.ok?r.text():""})
     .then(function(txt){
       var remoteVersion=appVersionFromText(txt);
-      if(remoteVersion&&remoteVersion!==appChannelVersion()&&
-         (!PILOT_ONLY||pilotVersionIsNewer(remoteVersion,appChannelVersion())))
+      if(remoteVersion&&
+         pilotVersionIsNewer(remoteVersion,appChannelVersion()))
         showAppUpdateBanner(remoteVersion);
     }).catch(function(){});
   Promise.all([swDone,htmlDone]).then(function(){
@@ -35541,8 +35572,21 @@ function pilotPreviewFmtKm(m){
   return m<1000?Math.round(m)+" m"
     :(m/1000).toFixed(1).replace(".",",")+" km";
 }
-function pilotPreviewFmtMin(sec){
+/* 1.8.188 (print do dono): um calculo so de tempo. Topo dizia
+   ~20 min e a folha Trajeto ~12 min p/ os mesmos 9,9 km: o topo
+   usava tempo realista de moto e a folha o tempo cru do roteador.
+   Agora os dois passam por navEtaSec. */
+function navEtaSec(distanceM,durationSec,remainingM,totalM){
+  var mm=(typeof me==="function")?me():null;
+  var cityKmh=(mm&&mm.vehicle==="bike")?15:30;
+  var rem=(remainingM!=null?remainingM:distanceM)||0;
+  var total=totalM||distanceM||1;
+  return Math.max((durationSec||0)*1.3*rem/total,
+    rem/1000/cityKmh*3600);
+}
+function pilotPreviewFmtMin(sec,distanceM){
   if(sec==null||isNaN(sec))return "—";
+  if(distanceM!=null)sec=navEtaSec(distanceM,sec);
   var min=Math.max(1,Math.round(sec/60));
   return min<60?("~"+min+" min")
     :("~"+Math.floor(min/60)+"h"+String(min%60).padStart(2,"0"));
@@ -35748,7 +35792,7 @@ function pilotRoutePreviewDraw(){
         pilotRouteColor(idx)+'"></span>'+
         '<span class="prp-title">Trajeto '+(idx+1)+"/"+total+"</span>"+
         '<span class="prp-sub">'+pilotPreviewFmtKm(sel&&sel.distance)+
-        " • "+pilotPreviewFmtMin(sel&&sel.duration)+
+        " • "+pilotPreviewFmtMin(sel&&sel.duration,sel&&sel.distance)+
         (diff?" • "+esc(diff):"")+"</span>"+
         '<button type="button" class="prp-fit-head" data-action="pilot-route-fit" '+
         'aria-label="Ver rota inteira" title="Ver rota inteira">🗺️</button>'+
@@ -35764,11 +35808,11 @@ function pilotRoutePreviewDraw(){
   }else{
     card.innerHTML=
       '<div class="prp-head"><span class="prp-dot" style="background:'+
-        pilotRouteColor(idx)+'"></span><div><div class="prp-title">Trajeto '+
-        (idx+1)+" de "+total+" ("+pilotRouteColorName(idx)+")</div>"+
-        '<div class="prp-sub">'+pilotPreviewFmtKm(sel&&sel.distance)+
-        " • "+pilotPreviewFmtMin(sel&&sel.duration)+
-        (diff?" • "+esc(diff):"")+"</div></div>"+
+        pilotRouteColor(idx)+'"></span>'+
+        '<span class="prp-title">Trajeto '+(idx+1)+"/"+total+"</span>"+
+        '<span class="prp-sub">'+pilotPreviewFmtKm(sel&&sel.distance)+
+        " • "+pilotPreviewFmtMin(sel&&sel.duration,sel&&sel.distance)+
+        (diff?" • "+esc(diff):"")+"</span>"+
         '<span class="prp-count" id="prp-count"></span></div>'+
       '<div class="prp-btns">'+
         '<button type="button" data-action="pilot-route-prev">‹ Anterior</button>'+
@@ -38582,10 +38626,8 @@ function navUpdateEta(pos){
          via livre (4,3 km em ~5 min nao existe com semaforo e
          esquina). Vale o maior entre o OSRM com folga e a media
          urbana de 30 km/h (15 de bike). */
-      var mm=me(),cityKmh=(mm&&mm.vehicle==="bike")?15:30;
-      var etaSec=Math.max(
-        (NAVRT.route.duration||0)*1.3*disp.remaining/total,
-        disp.remaining/1000/cityKmh*3600);
+      var etaSec=navEtaSec(NAVRT.route.distance,
+        NAVRT.route.duration,disp.remaining,total);
       timeText=fmtNavTime(etaSec);
       turnHtml=navTurnText(proj,disp);
       navPilotHintUpdate(d,proj,nextStep,point,pos);
