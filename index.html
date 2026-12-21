@@ -3004,6 +3004,16 @@ main.courier-map-main.pilot-sat-on .leaflet-tile-pane{filter:none!important}
    setas e marcador/pino ficam livres por cima */
 .leaflet-layer.vv-sat-labels .leaflet-tile{filter:contrast(1.22) brightness(1.04) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.75))} .leaflet-layer.vv-sat-labels .leaflet-tile{margin:var(--vv-lab-dy,0px) 0 0 var(--vv-lab-dx,0px)}
 .cnav-fab.voice .voice-l{line-height:1}
+/* 1.8.247 (dono, so Piloto separado): Voz e Satelite so simbolo,
+   menores, no tamanho padrao dos botoes abaixo (44px) */
+main.courier-map-main:has(.pilot-rail.nav.separado) .cnav-fab.voice,
+main.courier-map-main:has(.pilot-rail.nav.separado) .cnav-fab.satellite{
+  width:44px;min-width:44px;height:44px;padding:0;border-radius:50%}
+main.courier-map-main:has(.pilot-rail.nav.separado) .cnav-fab.voice .app-ic,
+main.courier-map-main:has(.pilot-rail.nav.separado) .cnav-fab.satellite .app-ic{
+  width:23px;height:23px}
+main.courier-map-main:has(.pilot-rail.nav.separado) .cnav-fab.voice.off{
+  opacity:.75}
 .cnav-fab.voice.bad{background:#B3261E!important;color:#fff!important;box-shadow:0 0 0 4px rgba(179,38,30,.35),0 5px 18px rgba(28,23,18,.3)}
 .vv-voice-status{border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.35;background:#E8F5E9;color:#14532D}
 .vv-voice-status.bad{background:#FDECEA;color:#7F1D1D}
@@ -5392,7 +5402,8 @@ function navVoiceButtonHtml(){
     'data-action="nav-voice-open" aria-label="Opções da voz do trajeto. '+
     (bad?"Voz sem falar. Toque para testar e reativar.":
      S.navVoiceOn?"Voz ligada.":"Voz desligada.")+'">'+
-    appIcon("megafone")+'<span class="voice-l">'+(bad?"Voz!":"Voz")+'</span></button>';
+    appIcon("megafone")+(PILOT_ONLY?""
+      :'<span class="voice-l">'+(bad?"Voz!":"Voz")+'</span>')+'</button>';
 }
 function pilotVoiceHealth(){
   var h=lsGet("vv_pilot_voice_health",null);
@@ -5406,7 +5417,7 @@ function pilotVoiceHealthSet(state,msg){
   if(b&&typeof S!=="undefined"){
     var bad=state==="bad"&&S.navVoiceOn;
     b.className="cnav-fab voice"+(bad?" bad":S.navVoiceOn?" on":" off");
-    b.innerHTML=appIcon("megafone")+'<span class="voice-l">'+(bad?"Voz!":"Voz")+'</span>';
+    b.innerHTML=appIcon("megafone");
   }
   var st=document.getElementById("nav-voice-status");
   if(st){st.className="vv-voice-status"+(state==="bad"?" bad":state==="wait"?" wait":"");
@@ -6741,7 +6752,9 @@ function pilotSatelliteBtnHtml(){
     '" aria-label="'+(on
       ?"Satélite ligado. Toque para voltar ao mapa limpo"
       :"Satélite desligado. Toque para ver a foto de cima com nomes das ruas")+
-    '">'+appIcon("satelite")+'<span class="sat-l">Satélite</span></button>';
+    '">'+(PILOT_ONLY
+      ?'<svg class="app-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.2" transform="rotate(45 12 12)"/><path d="M8 8 3.8 3.8M6.2 3.6 3.6 6.2M16 16l4.2 4.2M17.8 20.4l2.6-2.6M15.5 5.5a4.2 4.2 0 0 1 3 3M17.8 3.2a7.4 7.4 0 0 1 3 3"/></svg>'
+      :appIcon("satelite")+'<span class="sat-l">Satélite</span>')+'</button>';
 }
 function themedTileLayer(map,deferAdd,opts){
   var layer=L.tileLayer(TILE_URL,Object.assign(
@@ -46306,7 +46319,8 @@ async function doActionInner(action,el){
         var vb=document.getElementById("nav-voice-btn");
         if(vb){
           vb.className="cnav-fab voice"+(S.navVoiceOn?" on":" off");
-          vb.innerHTML=appIcon("megafone")+'<span class="voice-l">Voz</span>';
+          vb.innerHTML=appIcon("megafone")+(PILOT_ONLY?""
+            :'<span class="voice-l">Voz</span>');
           vb.setAttribute("aria-label","Opções da voz do trajeto. "+
             (S.navVoiceOn?"Voz ligada.":"Voz desligada."));
         }
