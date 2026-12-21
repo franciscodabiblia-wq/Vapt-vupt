@@ -4421,6 +4421,12 @@ html[data-theme="dark"] .live-map-upd{background:rgba(28,23,18,.92);color:#EDE6D
 .store-moto-wrap .live-name{margin-top:2px}
 .store-moto-wrap.azul .live-moto{border-color:#0B5FFF;background:#DCE9FF;color:#073B8F}
 .store-moto-wrap.verde .live-moto{border-color:#0E9F4E;background:#D9F2E3;color:#075C33}
+/* 1.8.195: posicao com sinal velho fica apagada em loja/Adm/cliente:
+   continua visivel (disponivel sem trava de tempo), mas nunca se
+   passa por posicao de agora */
+.live-moto.velha{opacity:.45;filter:grayscale(.75)}
+.store-avail-dot.velha{opacity:.4;filter:grayscale(.85)}
+.store-moto-wrap.velha,.live-pin-col.velha{opacity:.55}
 /* 1.8.134: aviso do mapa da loja para antes do Recolher */
 .store-map-wrap .ch-map-chip{max-width:calc(100% - 128px);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -5082,7 +5088,7 @@ var FIREBASE_CONFIG = {
    uma única vez: na exportação de arquivo único a imagem é embutida só
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
-var APP_VERSION="1.8.194"; /* 1.8.194 principal (dono aprovou 21/12): ponto azul da home do cliente so com posicao fresca (10 min), anda com o GPS sem reconstruir o mapa e a vigia liga na home quando ja ha posicao salva. Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
+var APP_VERSION="1.8.195"; /* 1.8.195 principal (dono 21/12: "Cliente, entregador" em tempo real para todo mundo): sinal velho nao se passa por atual em loja/Adm/cliente (marcador apagado), presenca do entregador acompanha o GPS e ponto de entrega do cliente so com posicao fresca. Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
 var PILOT_VERSION="1.8.246"; /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
@@ -9960,6 +9966,9 @@ function scopeDefinitions(identity){
     q("notices","profileNotices",fs.collection("notices"));
     if(identity.role==="store"){
       q("profiles","courierDirectory",fs.collection("courierDirectory"));
+      /* 1.8.195: presenca acompanha o GPS do entregador; a loja
+         usa o sinal mais fresco na bolinha de disponivel */
+      q("profiles","courierPresence",fs.collection("courierPresence"));
       q("orders","storeFull",fs.collection("orders").where("storeId","==",pid));
       q("deliveries","storeFull",fs.collection("deliveries").where("storeId","==",pid));
       q("customers","storeCustomers",fs.collection("customers").where("storeId","==",pid));
@@ -11289,7 +11298,9 @@ function custSavedAddrKey(){
   return custAddrKeyOf(a.address,a.bairro);
 }
 function custDeliveryPoint(){
-  if(custDeliveryChoice()==="current")return custPos();
+  /* 1.8.195: "onde estou agora" so com GPS fresco (10 min);
+     posicao salva velha nao vira ponto de entrega nem taxa */
+  if(custDeliveryChoice()==="current")return custFreshPos();
   return custSavedPoint();
 }
 function custDeliveryAddress(){
@@ -11304,7 +11315,7 @@ function homeAddrText(){
   if(custDeliveryChoice()==="current"){
     var cur=custDeliveryAddress();
     if(cur.address)return cur.address+(cur.bairro?" • "+cur.bairro:"");
-    if(custPos())return "Onde você está agora";
+    if(custFreshPos())return "Onde você está agora";
   }
   if(saved.address)return saved.address+(saved.bairro?" • "+saved.bairro:"");
   if(cust.gpsAddress)return cust.gpsAddress+(cust.gpsBairro?" • "+cust.gpsBairro:"");
@@ -16651,9 +16662,9 @@ async function compressSquarePhoto(file,size,quality){
     return out;
   }finally{if(src.close)src.close()}
 }
-function liveMotoHtml(photoData){
+function liveMotoHtml(photoData,stale){
   var ph=validPhotoData(photoData);
-  return '<div class="live-moto">'+(ph
+  return '<div class="live-moto'+(stale?" velha":"")+'">'+(ph
     ?'<img class="live-photo" src="'+esc(ph)+'" alt="">'
     :appIcon("moto"))+"</div>";
 }
@@ -22287,10 +22298,13 @@ function storeMapAvailable(m,busyIds){
   var list=S.profiles.filter(function(c){
     return courierLive(c)&&!(busyIds&&busyIds[c.id])&&
       !!livePoint(c.lat,c.lng);
-  }).map(function(c){
-    var pt=livePoint(c.lat,c.lng);
-    return {id:c.id,pt:pt,distKm:haversineKm(storePt,pt)};
-  }).filter(function(a){
+  }).map(function(c0){
+    /* 1.8.195: vale o sinal mais fresco (presenca acompanha o GPS) */
+    var c=(typeof courierWithPresence==="function")?courierWithPresence(c0):c0;
+    var pt=livePoint(c.lat,c.lng)||livePoint(c0.lat,c0.lng);
+    return {id:c.id,pt:pt,distKm:haversineKm(storePt,pt),
+      stale:signalStale(c.locAt,600000)};
+  }).filter(function(a){return !!a.pt}).filter(function(a){
     return !(cfg.radiusKm>0)||a.distKm==null||a.distKm<=cfg.radiusKm;
   }).sort(function(a,b){
     return (a.distKm==null?1e9:a.distKm)-(b.distKm==null?1e9:b.distKm);
@@ -22344,7 +22358,14 @@ function storeMapCourierPoint(d){
   var pt=deliveryCourierPoint(d);
   if(pt)return pt;
   var c=profileById(d.courierId);
+  if(c&&typeof courierWithPresence==="function")c=courierWithPresence(c);
   return c?livePoint(c.lat,c.lng):null;
+}
+function storeMapCourierStale(d){
+  if(deliveryCourierPoint(d))return liveStale(d);
+  var c=profileById(d.courierId);
+  if(c&&typeof courierWithPresence==="function")c=courierWithPresence(c);
+  return signalStale(c&&c.locAt,120000);
 }
 function storeMapHtml(m){
   var list=storeMapDeliveries(m);
@@ -22411,7 +22432,7 @@ function initStoreHomeMap(){
   var items=list.map(function(d){
     var verde=d.status==="coletada";
     return {d:d,verde:verde,cor:verde?"#0E9F4E":"#0B5FFF",
-      pt:storeMapCourierPoint(d),
+      pt:storeMapCourierPoint(d),stale:storeMapCourierStale(d),
       dest:verde?(livePoint(d.lat,d.lng)||storePt):storePt};
   });
   var busyIds={};items.forEach(function(x){busyIds[x.d.courierId]=1});
@@ -22431,6 +22452,16 @@ function initStoreHomeMap(){
       if(!rec||!x.pt)return;
       try{
         rec.marker.setLatLng([x.pt.lat,x.pt.lng]);
+        if(rec.stale!==x.stale){
+          rec.stale=x.stale;
+          rec.marker.setIcon(L.divIcon({className:"",
+            html:'<div class="store-moto-wrap '+(x.verde?"verde":"azul")+
+              (x.stale?" velha":"")+'">'+liveMotoHtml(x.d.courierPhotoData,x.stale)+
+              '<span class="live-name">'+esc(rec.nome||"Entregador")+"</span></div>",
+            iconSize:[104,62],iconAnchor:[52,18]}));
+          if(rec.line)rec.line.setStyle({opacity:x.stale?.35:.85,
+            dashArray:x.stale?"6 8":null});
+        }
         if(rec.line&&x.dest)
           rec.line.setLatLngs([[x.pt.lat,x.pt.lng],[x.dest.lat,x.dest.lng]]);
       }catch(e){}
@@ -22438,7 +22469,15 @@ function initStoreHomeMap(){
     avail.forEach(function(a){
       pts.push([a.pt.lat,a.pt.lng]);
       var rec=storeMapState.markers["disp:"+a.id];
-      if(rec)try{rec.marker.setLatLng([a.pt.lat,a.pt.lng])}catch(e){}
+      if(rec)try{
+        rec.marker.setLatLng([a.pt.lat,a.pt.lng]);
+        if(rec.stale!==a.stale){
+          rec.stale=a.stale;
+          rec.marker.setIcon(L.divIcon({className:"",
+            html:'<div class="store-avail-dot'+(a.stale?" velha":"")+'"></div>',
+            iconSize:[16,16],iconAnchor:[8,8]}));
+        }
+      }catch(e){}
     });
     /* parados ou em movimento: todos enquadrados, loja no centro */
     storeMapMaybeFrame(storeMapState.map,storePt,pts);
@@ -22479,27 +22518,30 @@ function initStoreHomeMap(){
     points.push([x.pt.lat,x.pt.lng]);
     var line=x.dest?L.polyline(
       [[x.pt.lat,x.pt.lng],[x.dest.lat,x.dest.lng]],
-      {color:x.cor,weight:4,opacity:.85}).addTo(map):null;
+      {color:x.cor,weight:4,opacity:x.stale?.35:.85,
+       dashArray:x.stale?"6 8":null}).addTo(map):null;
     var nome=(d.courierName||"Entregador")+
       (d.orderNumber?" • #"+d.orderNumber:"");
     var marker=L.marker([x.pt.lat,x.pt.lng],{icon:L.divIcon({className:"",
-      html:'<div class="store-moto-wrap '+(x.verde?"verde":"azul")+'">'+
-        liveMotoHtml(d.courierPhotoData)+
+      html:'<div class="store-moto-wrap '+(x.verde?"verde":"azul")+
+        (x.stale?" velha":"")+'">'+
+        liveMotoHtml(d.courierPhotoData,x.stale)+
         '<span class="live-name">'+esc(nome)+"</span></div>",
       iconSize:[104,62],iconAnchor:[52,18]}),
       title:nome,zIndexOffset:900}).addTo(map);
     markerA11y(marker,nome+(x.verde
       ?" indo para o cliente":" vindo para a loja"));
-    storeMapState.markers[d.id]={marker:marker,line:line};
+    storeMapState.markers[d.id]={marker:marker,line:line,stale:x.stale,nome:nome};
   });
   avail.forEach(function(a){
     points.push([a.pt.lat,a.pt.lng]);
     var dot=L.marker([a.pt.lat,a.pt.lng],{icon:L.divIcon({className:"",
-      html:'<div class="store-avail-dot"></div>',
+      html:'<div class="store-avail-dot'+(a.stale?" velha":"")+'"></div>',
       iconSize:[16,16],iconAnchor:[8,8]}),
-      title:"Entregador disponível",interactive:false,
+      title:a.stale?"Entregador disponível • sinal antigo":"Entregador disponível",
+      interactive:false,
       zIndexOffset:600}).addTo(map);
-    storeMapState.markers["disp:"+a.id]={marker:dot,line:null};
+    storeMapState.markers["disp:"+a.id]={marker:dot,line:null,stale:a.stale};
   });
   map.invalidateSize();
   if(storeMapState.view&&storeMapState.view.user){
@@ -24272,6 +24314,18 @@ function livePoint(lat,lng){
 function deliveryCourierPoint(d){
   return d?livePoint(d.courierLat,d.courierLng):null;
 }
+/* 1.8.195: idade do sinal decide se a posicao e "de agora".
+   Em corrida o GPS publica a cada 10 s andando (60 s parado):
+   passou de 2 min sem sinal, o marcador apaga. Disponivel
+   publica igual; passou de 10 min, a bolinha apaga (continua
+   na fila e visivel, so nao finge estar naquele lugar agora). */
+function signalStale(at,maxMs){
+  at=Number(at||0);
+  if(!at)return true;
+  var age=now()-at;
+  return !(age>=-60000&&age<=maxMs);
+}
+function liveStale(d){return signalStale(d&&d.courierLocAt,120000)}
 function liveUpdatedText(d){
   if(!d||!d.courierLocAt)return "aguardando sinal do entregador";
   var seg=Math.max(0,Math.round((now()-d.courierLocAt)/1000));
@@ -24354,12 +24408,23 @@ function initCustLiveMap(){
   }
   if(custLive.map&&custLive.key===key&&el._vvLive){
     if(courierPt){
+      var staleNow=liveStale(d);
       if(!custLive.marker){
         custLive.marker=L.marker([courierPt.lat,courierPt.lng],{icon:L.divIcon({
-          className:"",html:liveMotoHtml(d.courierPhotoData),
+          className:"",html:liveMotoHtml(d.courierPhotoData,staleNow),
           iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:900}).addTo(custLive.map);
-        custLive.display=courierPt;
-      }else animateTo(courierPt);
+        custLive.display=courierPt;custLive.stale=staleNow;
+      }else{
+        if(custLive.stale!==staleNow){
+          custLive.stale=staleNow;
+          try{custLive.marker.setIcon(L.divIcon({className:"",
+            html:liveMotoHtml(d.courierPhotoData,staleNow),
+            iconSize:[36,36],iconAnchor:[18,18]}))}catch(e){}
+          if(custLive.line)try{custLive.line.setStyle({
+            opacity:staleNow?.35:.85,dashArray:staleNow?"6 8":null})}catch(e){}
+        }
+        animateTo(courierPt);
+      }
     }
     return;
   }
@@ -24389,11 +24454,13 @@ function initCustLiveMap(){
       {color:"#B9A98F",weight:3,dashArray:"6 8",opacity:.8}).addTo(map);
   if(courierPt){
     points.push([courierPt.lat,courierPt.lng]);
+    custLive.stale=liveStale(d);
     if(homePt)custLive.line=L.polyline(
       [[courierPt.lat,courierPt.lng],[homePt.lat,homePt.lng]],
-      {color:"#FC0D1A",weight:4,opacity:.85}).addTo(map);
+      {color:"#FC0D1A",weight:4,opacity:custLive.stale?.35:.85,
+       dashArray:custLive.stale?"6 8":null}).addTo(map);
     custLive.marker=L.marker([courierPt.lat,courierPt.lng],{icon:L.divIcon({
-      className:"",html:liveMotoHtml(d.courierPhotoData),
+      className:"",html:liveMotoHtml(d.courierPhotoData,custLive.stale),
       iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:900}).addTo(map);
   }
   if(points.length>1)map.fitBounds(L.latLngBounds(points).pad(0.3),{maxZoom:16});
@@ -40563,8 +40630,22 @@ function startLocationWatch(){
     lastLocSent=t;lastLocPos=p;
     /* piloto particular pausado: a posicao NAO sobe para a nuvem.
        Disponivel, vale o compartilhamento normal de quem esta online. */
-    if(m&&m.role==="courier"&&S.authedId===S.meId&&m.available)
+    if(m&&m.role==="courier"&&S.authedId===S.meId&&m.available){
       dbUpdate("profiles",m.id,{lat:p.lat,lng:p.lng,locAt:t}).catch(function(){});
+      /* 1.8.195 (so principal): a presenca que loja/Adm/colegas leem
+         anda junto com o GPS, sem esperar a sincronizacao de 30 s
+         do resumo — posicao em tempo real para todo mundo */
+      if(!PILOT_ONLY&&S.mode==="cloud"&&DB.fs){
+        var presPatch={lat:p.lat,lng:p.lng,locAt:t,heartbeatAt:t,
+          available:true,updatedAt:t};
+        DB.fs.collection("courierPresence").doc(m.id).update(presPatch)
+          .catch(function(){
+            try{DB.fs.collection("courierPresence").doc(m.id)
+              .set(courierPresenceData(Object.assign({},m,presPatch)),
+                {merge:true}).catch(function(){})}catch(e){}
+          });
+      }
+    }
     /* acompanhamento ao vivo (1.5): a posicao vai SO para as
        entregas ativas deste entregador — o cliente daquela
        entrega ve a motinha depois da coleta e a loja dela ve
@@ -42672,6 +42753,7 @@ function adminMapData(){
       courierPins.push({kind:"entregador",id:c.id,name:c.name,pt:pt,
         photoData:courierPhoto(c),
         locAt:locAt,inRun:inRun,approx:approx,
+        stale:approx||signalStale(locAt,inRun?120000:600000),
         sub:(courierLive(c)?"disponível":"em corrida")+
           (approx?" • sem GPS agora, posição aproximada do bairro"
             :(locAt?" • "+liveUpdatedText({courierLocAt:locAt})
@@ -42985,7 +43067,8 @@ function initAdminMap(){
   data.couriers.forEach(function(pin){
     points.push([pin.pt.lat,pin.pt.lng]);
     L.marker([pin.pt.lat,pin.pt.lng],{icon:L.divIcon({className:"",
-      html:'<div class="live-pin-col acima">'+liveMotoHtml(pin.photoData)+
+      html:'<div class="live-pin-col acima'+(pin.stale?" velha":"")+'">'+
+        liveMotoHtml(pin.photoData,pin.stale)+
         '<span class="live-name">'+esc(pin.name)+"</span></div>",
       iconSize:[96,60],iconAnchor:[48,42]}),zIndexOffset:1100})
       .addTo(adminLiveLayer)
@@ -43040,8 +43123,13 @@ setInterval(function(){
     var side=document.getElementById("admin-side");
     if(side)side.innerHTML=adminSideHtml(S.adminMapFilter||"tudo");
   }
+  /* 1.8.195: sinal envelheceu sem dado novo? marcador apaga na
+     hora (loja e cliente), sem esperar tocar na tela */
+  if(S.screen==="app"&&S.tab==="inicio"&&
+     typeof initStoreHomeMap==="function")initStoreHomeMap();
   if(S.screen==="cliente"&&(S.custView==="acompanhar"||
       S.custView==="encomenda-acompanhar")){
+    if(typeof initCustLiveMap==="function")initCustLiveMap();
     var upd=document.getElementById("cust-live-upd");
     if(upd){
       var d=null;
