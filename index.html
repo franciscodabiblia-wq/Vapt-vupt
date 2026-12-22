@@ -5035,6 +5035,34 @@ input,select,textarea{font-family:inherit;border-radius:12px}
 .pa-on{color:#12805C;font-size:12px}
 .pa-blocked{color:#B3261E;font-size:12px}
 .pa-version{display:block;width:100%;background:none;border:0;padding:10px 0 2px;font-size:12px;color:var(--muted);cursor:pointer}
+/* 1.8.259 Adm do Piloto: pagina ampla, nao folha */
+.overlay.pa-page-overlay{align-items:stretch;justify-content:stretch;background:var(--bg)}
+.sheet.pilot-sheet.pa-page{width:100%;max-width:none;height:100dvh;max-height:100dvh;
+  border-radius:0;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet.pilot-sheet.pilot-slide.separado-sheet.pa-page{height:100dvh;max-height:100dvh}
+.sheet.pilot-sheet.pa-page>.grab{display:none}
+.pa-page .pilot-sheet-head,.pa-page .pilot-sheet-body,.pa-page .pilot-sheet-foot{
+  width:100%;max-width:980px;margin-left:auto;margin-right:auto}
+.pa-page .pilot-sheet-head h2{font-size:26px}
+.pa-page .pa-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:visible}
+.pa-page .pa-tabs button{min-height:48px;border-radius:13px;font-weight:900}
+@media(min-width:700px){.pa-page .pa-tabs{grid-template-columns:repeat(5,1fr)}
+  .pa-page .pa-grid{grid-template-columns:repeat(3,1fr)}
+  .pa-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}}
+.pa-card{border:1.5px solid var(--line);border-radius:16px;padding:13px;margin:10px 0;background:var(--soft)}
+.pa-partner-head{display:flex;gap:11px;align-items:center}
+.pa-logo{width:56px;height:56px;flex:none;border-radius:15px;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:950;font-size:24px;overflow:hidden}
+.pa-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.pa-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pa-actions .btn{flex:1;min-width:130px}
+.pa-fin-due{color:#B3261E;font-weight:900}.pa-fin-ok{color:#12805C;font-weight:900}
+.pa-photo-review{text-align:center}
+.pa-photo-review img{width:min(280px,82vw);aspect-ratio:1;object-fit:cover;border-radius:20px;
+  border:2px solid var(--line);display:block;margin:8px auto}
+.pa-editor-art{width:92px;height:92px;border-radius:18px;object-fit:cover;display:block;margin:6px 0}
+
 </style>
 </head>
 <body>
@@ -5148,7 +5176,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.210"; /* 1.8.210 principal (dono 22/12): entrada oculta do Adm tambem pelo Perfil do entregador dele: 7 toques na versao no rodape abrem o Acesso restrito, so na conta do Francisco; outro entregador tocando nao acontece nada. Entradas atuais (segurar logo / 7 toques na versao da inicial) ficam. Piloto separado nao muda. */ /* 1.8.202 principal + 1.8.250 Piloto (video do dono 21/12): busca por voz do Ir rapida e tolerante: 5 leituras da voz, Ouvindo enquanto fala, Entendi com alternativas tocaveis, nomes de Imperatriz corrigidos (Dorgival Pinheiro de Sousa), busca para ao achar e mesma rua nao repete. */ /* 1.8.200 principal (dono aprovou 21/12 16:03): icone unificado no V branco com asa amarela, fundo vermelho ate a borda, asa inteira na area segura; Piloto separado nao muda. */ /* 1.8.199 principal (dono 21/12 15:35): faixinha de nova versao so UMA vez ao entrar e so se houver atualizacao de verdade (remota maior que a instalada); sem repetir a cada 5 min, ao voltar ao app ou entre telas. Piloto separado nao muda. */ /* 1.8.198 principal (dono 21/12): bibi+voz da chamada do entregador TEM QUE TOCAR repetindo e so param ao aceitar ou recusar; vigia de som nao depende do aviso de fim da voz do aparelho, sem botao de silenciar; vez expirada que volta no rodizio toca de novo. Piloto separado nao muda. */ /* 1.8.197 principal (dono aprovou 21/12): voz do entregador versao 3 na chamada: bibi + "Pedido na tela! Coletar na [loja] e entregar no [bairro]. Tempo estimado: [tempo]. Voce ganha [taxa]." com dados reais de cada corrida, repetindo sem atropelar ate aceitar/recusar/expirar. Correcao do dono por audio: fala nome da loja, endereco da coleta e endereco completo da entrega (rua, numero, bairro e referencia). Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.258"; /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.259"; /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -27266,7 +27294,7 @@ async function pilotUserSave(){
    conversa: nao consulta pilotGroupPositions nem notas do grupo. */
 var PA={app:null,auth:null,fs:null,authed:false,tab:"resumo",data:null,
   query:"",busy:false,lastTouch:0,verTaps:0,verTapAt:0,blocked:null,
-  noticeChecked:false};
+  noticeChecked:false,partnerEdit:null,partnerArt:""};
 function paLockUntil(){return lsGet("vv_pa_lock",0)||0}
 function paDeviceLabel(){
   var ua=navigator.userAgent||"";
@@ -27423,7 +27451,7 @@ async function paColl(name){
 async function paLoad(){
   var names=["pilotUsers","pilotGroups","pilotGroupMembers",
     "abuseReports","pilotSupport","pilotNotices","pilotAdminLog",
-    "pilotAdminAttempts"];
+    "pilotAdminAttempts","pilotPhotoReviews","pilotPartners"];
   var res=await Promise.all(names.map(paColl));
   PA.data={};
   names.forEach(function(n,i){PA.data[n]=res[i]});
@@ -27431,6 +27459,7 @@ async function paLoad(){
   (PA.data.pilotGroupMembers||[]).forEach(function(m){
     delete m.phone;delete m.photoData;delete m.inviteCode});
   (PA.data.pilotGroups||[]).forEach(function(g){delete g.photoData});
+  if(PA.data.pilotPartners)lsSet("vv_pfat_cloud",PA.data.pilotPartners);
   return PA.data;
 }
 async function paLog(action,target,detail){
@@ -27462,12 +27491,15 @@ function paCounts(){
     casos:reports+support,reports:reports,support:support,
     attempts:attempts,
     novos:(d.pilotUsers||[]).filter(function(u){
-      return u.createdAt>now()-7*24*3600000}).length};
+      return u.createdAt>now()-7*24*3600000}).length,
+    fotos:(d.pilotPhotoReviews||[]).filter(function(r){
+      return r.status==="pendente"}).length};
 }
 function paTabsHtml(){
-  var tabs=[["resumo","Resumo"],["pessoas","Pessoas"],["casos","Casos"],
-    ["grupos","Grupos"],["parcerias","Parcerias"],["avisos","Avisos"],
-    ["registro","Registro"]];
+  var tabs=[["resumo","Resumo"],["parcerias","Parcerias"],
+    ["financeiro","Financeiro"],["fotos","Fotos"+(paCounts().fotos?" ("+paCounts().fotos+")":"")],
+    ["pessoas","Pessoas"],["casos","Casos"],["grupos","Grupos"],
+    ["avisos","Avisos"],["registro","Registro"]];
   return '<div class="seg seg-scroll pa-tabs">'+tabs.map(function(t){
     return '<button type="button" class="'+(PA.tab===t[0]?"on":"")+
       '" data-action="pa-tab" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
@@ -27482,7 +27514,10 @@ function paResumoHtml(){
     '<div class="pa-grid">'+paNum(c.pilotos,"pilotos")+
     paNum(c.online,"online agora")+paNum(c.grupos,"grupos ativos")+
     paNum(c.casos,"casos abertos")+paNum(c.novos,"novos na semana")+
-    paNum(c.attempts,"tentativas erradas (7 dias)")+"</div>";
+    paNum(c.attempts,"tentativas erradas (7 dias)")+
+    paNum(c.fotos,"fotos aguardando")+
+    paNum(pfatList().filter(function(x){return x.active&&(x.kind==="loja"||(x.kind==="ajuda"&&x.partner))}).length,"parcerias ativas")+
+    paNum(fmtBRL(paFinanceTotals().receber),"a receber")+"</div>";
   if(d.pilotGroups==null||d.pilotSupport==null)
     h+='<div class="err">Parte do painel ainda precisa das regras novas do banco para ler. '+
       "Publique o arquivo de regras que acompanha esta versão.</div>";
@@ -27658,8 +27693,8 @@ function paReportData(){
     grupos:val(d.pilotGroups!=null,c.grupos),
     casos:val(d.abuseReports!=null&&d.pilotSupport!=null,c.casos),
     lojasTeste:lojas.length,
-    lojasSemana:lojas.filter(function(x){return x.plan==="semana"}).length,
-    lojasMes:lojas.filter(function(x){return x.plan!=="semana"}).length,
+    lojasAno:lojas.filter(function(x){return x.plan==="ano"}).length,
+    lojasMes:lojas.filter(function(x){return x.plan!=="ano"}).length,
     ajudaTeste:ajuda.length,publicoTeste:pub.length,
     version:PILOT_VERSION
   };
@@ -27853,6 +27888,8 @@ function paOpenPanel(){
     PA.tab==="casos"?paCasosHtml():
     PA.tab==="grupos"?paGruposHtml():
     PA.tab==="parcerias"?paParceriasHtml():
+    PA.tab==="financeiro"?paFinanceiroHtml():
+    PA.tab==="fotos"?paFotosHtml():
     PA.tab==="avisos"?paAvisosHtml():
     PA.tab==="registro"?paRegistroHtml():paResumoHtml();
   var h=paHead("Adm do Piloto","Só você. Sem localização, sem conversa.")+
@@ -27863,6 +27900,16 @@ function paOpenPanel(){
     '<button type="button" class="btn dark big" data-action="pa-lock">Travar e sair</button>'+
     "</div></div>";
   openSheet(h,"pilot-admin",null);
+  var art=document.getElementById("pa-partner-art-file");
+  if(art)art.addEventListener("change",async function(){
+    var f=art.files[0];art.value="";if(!f)return;
+    try{var data=await compressSquarePhoto(f,256,0.72);
+      if(!validPhotoData(data))data=await compressSquarePhoto(f,192,0.62);
+      if(!validPhotoData(data))throw new Error("arte");
+      PA.partnerArt=data;paOpenPanel();
+      toast("Arte pronta. Toque em Salvar parceria.");
+    }catch(e){toast("Não consegui usar essa arte. Tente outra imagem.",6000)}
+  });
   var s=document.getElementById("pa-search");
   if(s)s.addEventListener("input",function(){
     PA.query=s.value;
@@ -27896,6 +27943,16 @@ async function paAction(action,el){
   if(action==="pa-report-share"){await paReportShare();return}
   if(action==="pa-report-download"){await paReportDownload();return}
   if(action==="pa-lock"){await paLock();closeAllSheets();return}
+  if(action==="pa-partner-new"){PA.partnerEdit="novo";PA.partnerArt="";PA.tab="parcerias";paOpenPanel();return}
+  if(action==="pa-partner-edit"){PA.partnerEdit=id;var _px=pfatById(id);
+    PA.partnerArt=(_px&&_px.artData)||"";PA.tab="parcerias";paOpenPanel();return}
+  if(action==="pa-partner-cancel"){PA.partnerEdit=null;PA.partnerArt="";paOpenPanel();return}
+  if(action==="pa-partner-save"){await paPartnerSave();return}
+  if(action==="pa-partner-delete"){await paPartnerDelete(id);return}
+  if(action==="pa-fin-paid"||action==="pa-fin-unpaid"){
+    await paPartnerSetPaid(id,action==="pa-fin-paid");return}
+  if(action==="pa-photo-approve"||action==="pa-photo-refuse"){
+    await paPhotoReview(id,action==="pa-photo-approve");return}
   if(action==="pa-block"){
     var u=(PA.data.pilotUsers||[]).find(function(x){return x.id===id});
     if(!u)return;
@@ -28066,7 +28123,7 @@ async function paBootChecks(){
   }
   if(!DB.fs||!S.authUid){setTimeout(paBootChecks,4000);return}
   await paCheckBlocked();
-  paCheckNotices();
+  paCheckNotices();paPhotoCheckOwn();paPartnersCloudFetch();
 }
 if(PILOT_ONLY)setTimeout(paBootChecks,6000);
 
@@ -28098,8 +28155,52 @@ function pilotIsCourier(){
   return !!(m&&m.role==="courier"&&S.authedId===S.meId);
 }
 function pilotPhoto(){
+  var local=validPhotoData(pilotProfileLocal().photoData);
+  if(PILOT_ONLY&&local)return local;
   if(pilotIsCourier())return courierPhoto(me());
-  return validPhotoData(pilotProfileLocal().photoData);
+  return local;
+}
+function paPhotoPending(){return lsGet("vv_pilot_photo_pending",null)}
+async function paPhotoSubmit(data){
+  var d=pilotProfileData();
+  var rec={photoData:data,at:now(),status:"pendente",reason:""};
+  lsSet("vv_pilot_photo_pending",rec);
+  if(DB.fs&&S.authUid){
+    await DB.fs.collection("pilotPhotoReviews").doc(S.authUid).set({
+      uid:S.authUid,name:String(d.name||"Piloto").slice(0,40),
+      photoData:data,status:"pendente",reason:"",
+      createdAt:now(),updatedAt:now(),reviewedAt:0});
+  }
+  return rec;
+}
+async function paPhotoCheckOwn(){
+  if(!PILOT_ONLY||!DB.fs||!S.authUid)return;
+  var pend=paPhotoPending();if(!pend||!pend.photoData)return;
+  try{
+    var snap=await DB.fs.collection("pilotPhotoReviews").doc(S.authUid).get();
+    if(!snap.exists)return;
+    var r=snap.data()||{};
+    if(r.status==="aprovada"&&r.photoData===pend.photoData){
+      var p=pilotProfileLocal();p.photoData=r.photoData;
+      pilotProfileSaveLocal(p);lsDel("vv_pilot_photo_pending");
+      if(typeof pgSyncOwnProfile==="function")pgSyncOwnProfile(true);
+      pilotProfileRefreshPhoto();render();
+      toast("✅ Sua foto de perfil foi aprovada e já aparece.",7000);
+    }else if(r.status==="recusada"){
+      lsDel("vv_pilot_photo_pending");
+      lsSet("vv_pilot_photo_refused",{reason:r.reason||"fora das regras",at:r.reviewedAt||now()});
+      toast("Foto de perfil não aprovada: "+(r.reason||"fora das regras")+
+        ". Escolha outra foto.",9000);
+    }
+  }catch(e){}
+}
+async function paPartnersCloudFetch(){
+  if(!PILOT_ONLY||!DB.fs||!S.authUid)return;
+  try{
+    var snap=await DB.fs.collection("pilotPartners").limit(200).get();
+    var out=[];snap.forEach(function(d){var x=d.data()||{};x.id=d.id;out.push(x)});
+    lsSet("vv_pfat_cloud",out);
+  }catch(e){}
 }
 function pilotProfileData(){
   var m=me(),isC=pilotIsCourier(),u=pilotUserLocal(),
@@ -28234,7 +28335,15 @@ function openPilotProfile(){
        (d.photo?'<button type="button" class="btn ghost small-btn" '+
          'data-action="pilot-profile-photo-del">Remover</button>':"")+
        "</div>")+
-    (PILOT_ONLY?""
+    (PILOT_ONLY&&paPhotoPending()
+      ?'<div class="pp-photo-note">⏳ Foto nova aguardando aprovação do Adm. '+
+       'A atual continua aparecendo. Sem protesto, violência ou nudez.</div>'
+      :PILOT_ONLY&&lsGet("vv_pilot_photo_refused",null)
+      ?'<div class="pp-photo-note">Foto não aprovada: '+
+       esc(lsGet("vv_pilot_photo_refused",{}).reason||"fora das regras")+
+       '. Escolha outra foto.</div>'
+      :PILOT_ONLY
+      ?'<div class="pp-photo-note">Foto nova passa por aprovação do Adm antes de aparecer. Sem protesto, violência ou nudez.</div>'
       :'<div class="pp-photo-note">Foto no seu marcador do mapa, '+
        (d.isCourier?"e para o cliente da entrega.":"só neste celular.")+
        "</div>")+"</div></div>"+
@@ -28335,7 +28444,14 @@ async function pilotProfilePhotoPick(file){
     var data=await compressSquarePhoto(file,256,0.72);
     if(!validPhotoData(data))data=await compressSquarePhoto(file,192,0.62);
     if(!validPhotoData(data))throw new Error("foto grande");
-    if(d.isCourier){
+    if(PILOT_ONLY&&!(await paIsOwner())){
+      await paPhotoSubmit(data);
+      lsDel("vv_pilot_photo_refused");
+      openPilotProfile();
+      toast("⏳ Foto enviada para aprovação. Ela só aparece depois que o Adm aprovar. Sem protesto, violência ou nudez.",8000);
+      return;
+    }
+    if(d.isCourier&&!PILOT_ONLY){
       var m=me();
       await dbUpdate("profiles",m.id,{photoData:data,
         photoNoticeAckAt:m.photoRemovedAt||now()});
@@ -28356,7 +28472,7 @@ async function pilotProfilePhotoPick(file){
 async function pilotProfilePhotoDelete(){
   var d=pilotProfileData();
   try{
-    if(d.isCourier){
+    if(d.isCourier&&!PILOT_ONLY){
       var m=me();
       await dbUpdate("profiles",m.id,{photoData:""});
       m.photoData="";
@@ -37178,15 +37294,210 @@ function pfatCfg(){return lsGet("vv_pfat_teste",{})||{}}
 function pfatSave(c){lsSet("vv_pfat_teste",c)}
 function pfatList(){
   var cfg=pfatCfg();if(cfg.removed)return[];
-  return PFAT_FAKE.map(function(x){
-    var o=cfg[x.id]||{};
-    var y={};for(var k in x)y[k]=x[k];
-    y.active=o.active!==false;
-    if(o.plan)y.plan=o.plan;
+  var cloud=lsGet("vv_pfat_cloud",[])||[];
+  var byId={};
+  PFAT_FAKE.forEach(function(x){byId[x.id]=Object.assign({},x,{fake:true})});
+  (cfg.custom||[]).forEach(function(x){if(x&&x.id)byId[x.id]=Object.assign({},x)});
+  cloud.forEach(function(x){if(x&&x.id)byId[x.id]=Object.assign({},byId[x.id]||{},x)});
+  return Object.keys(byId).map(function(id){
+    var y=byId[id],o=cfg[id]||{};
+    ["name","kind","cat","addr","phone","offer","logo","color","artData",
+     "lat","lng","openText","plan","partner","paid","paidAt","dueAt"]
+      .forEach(function(k){if(o[k]!==undefined)y[k]=o[k]});
+    if(o.deleted)return null;
+    y.active=o.active!==undefined?o.active!==false:y.active!==false;
+    if(y.plan==="semana")y.plan="mes";
+    if(!y.plan&&y.kind!=="publico")y.plan="mes";
     var pos=(typeof courierPos==="function")?courierPos():null;
-    y._distKm=pos?haversineKm(pos,y):null;
+    y._distKm=pos&&y.lat!=null?haversineKm(pos,y):null;
     return y;
+  }).filter(Boolean);
+}
+function pfatLogoHtml(x,cls){
+  if(x.artData&&validPhotoData(x.artData))
+    return '<span class="'+cls+'"><img src="'+esc(x.artData)+'" alt=""></span>';
+  return '<span class="'+cls+'" style="background:'+esc(x.color||"#B3261E")+'">'+esc(x.logo||"V")+"</span>";
+}
+function paPartnerAmount(x){
+  if(!x||x.kind==="publico")return 0;
+  return x.plan==="ano"?2500:3000;
+}
+function paPartnerPlanTxt(x){
+  if(x.kind==="publico")return "Público — não paga";
+  return x.plan==="ano"?"Ano — 12x de R$ 25,00":"Mês — R$ 30,00";
+}
+function paFinanceTotals(){
+  var list=pfatList().filter(function(x){return x.kind==="loja"||(x.kind==="ajuda"&&x.partner)});
+  var d=new Date(),m0=new Date(d.getFullYear(),d.getMonth(),1).getTime();
+  var t={recebido:0,receber:0,vencendo:0,atrasado:0};
+  list.forEach(function(x){
+    var v=paPartnerAmount(x);
+    if(x.paid){if((x.paidAt||0)>=m0)t.recebido+=v}
+    else{t.receber+=v;
+      if(x.dueAt&&x.dueAt<now())t.atrasado+=v;
+      else if(x.dueAt&&x.dueAt<now()+7*24*3600000)t.vencendo+=v;}
   });
+  return t;
+}
+async function paPartnerCloudSave(x){
+  if(!PA.fs||!x||!x.id)return false;
+  var doc={name:x.name||"",kind:x.kind||"loja",cat:x.cat||"",
+    addr:x.addr||"",phone:x.phone||"",offer:x.offer||"",
+    logo:x.logo||"",color:x.color||"#B3261E",artData:x.artData||"",
+    lat:Number(x.lat)||0,lng:Number(x.lng)||0,
+    openText:x.openText||"",plan:x.plan||"mes",
+    partner:!!x.partner,active:x.active!==false,
+    paid:!!x.paid,paidAt:Number(x.paidAt)||0,dueAt:Number(x.dueAt)||0,
+    fake:!!x.fake,updatedAt:now()};
+  await PA.fs.collection("pilotPartners").doc(x.id).set(doc);
+  var cloud=(lsGet("vv_pfat_cloud",[])||[]).filter(function(y){return y.id!==x.id});
+  cloud.push(Object.assign({id:x.id},doc));lsSet("vv_pfat_cloud",cloud);
+  return true;
+}
+function paPartnerLocalSave(x){
+  var cfg=pfatCfg();
+  if(x.fake||String(x.id).indexOf("fake-")===0){
+    cfg[x.id]=Object.assign({},cfg[x.id]||{},x);delete cfg[x.id].id;
+    delete cfg[x.id]._distKm;delete cfg[x.id].fake;
+  }else{
+    cfg.custom=(cfg.custom||[]).filter(function(y){return y.id!==x.id});
+    var c=Object.assign({},x);delete c._distKm;cfg.custom.push(c);
+    if(cfg[x.id])delete cfg[x.id];
+  }
+  pfatSave(cfg);
+}
+async function paPartnerSave(){
+  var editId=PA.partnerEdit;
+  var old=editId&&editId!=="novo"?pfatById(editId):null;
+  var name=fieldVal("pa-partner-name").slice(0,60);
+  if(name.length<2){toast("Escreva o nome do estabelecimento.");return}
+  var kind=fieldVal("pa-partner-kind")||"loja";
+  var dueVal=fieldVal("pa-partner-due");
+  var x=Object.assign({},old||{},{
+    id:old?old.id:"parceria-"+now().toString(36),
+    name:name,kind:kind,
+    cat:kind==="ajuda"?(fieldVal("pa-partner-cat")||"borracharia"):"",
+    addr:fieldVal("pa-partner-addr").slice(0,140),
+    phone:onlyDigits(fieldVal("pa-partner-phone")).slice(0,13),
+    offer:fieldVal("pa-partner-offer").slice(0,100),
+    openText:fieldVal("pa-partner-open").slice(0,60),
+    logo:(fieldVal("pa-partner-logo")||name.charAt(0)).slice(0,2).toUpperCase(),
+    color:fieldVal("pa-partner-color")||"#B3261E",
+    artData:PA.partnerArt||(old&&old.artData)||"",
+    lat:parseFloat(fieldVal("pa-partner-lat"))||-5.5265,
+    lng:parseFloat(fieldVal("pa-partner-lng"))||-47.4917,
+    plan:kind==="publico"?"publico":(fieldVal("pa-partner-plan")||"mes"),
+    partner:kind!=="publico",
+    active:fieldVal("pa-partner-active")==="1",
+    paid:fieldVal("pa-partner-paid")==="1",
+    dueAt:dueVal?new Date(dueVal+"T12:00:00").getTime():(old&&old.dueAt)||now()+30*24*3600000,
+    fake:!!(old&&old.fake)});
+  if(x.paid&&!(old&&old.paid))x.paidAt=now();
+  if(!x.paid)x.paidAt=0;
+  paPartnerLocalSave(x);
+  var cloudOk=false;
+  try{cloudOk=await paPartnerCloudSave(x)}catch(e){}
+  PA.partnerEdit=null;PA.partnerArt="";
+  await paLog(old?"Editou parceria":"Cadastrou parceria",x.id,name);
+  await paLoad();paOpenPanel();
+  toast(cloudOk?"✅ Parceria salva.":"✅ Parceria salva neste aparelho. A nuvem entra quando as regras novas forem publicadas.",7000);
+}
+async function paPartnerDelete(id){
+  var x=pfatById(id);if(!x)return;
+  if(!await confirmBox("Excluir "+x.name+" das parcerias?"))return;
+  var cfg=pfatCfg();
+  cfg.custom=(cfg.custom||[]).filter(function(y){return y.id!==id});
+  if(x.fake){cfg[id]=Object.assign({},cfg[id]||{},{deleted:true,active:false})}
+  pfatSave(cfg);
+  lsSet("vv_pfat_cloud",(lsGet("vv_pfat_cloud",[])||[]).filter(function(y){return y.id!==id}));
+  try{if(PA.fs)await PA.fs.collection("pilotPartners").doc(id).delete()}catch(e){}
+  PA.partnerEdit=null;
+  await paLog("Excluiu parceria",id,x.name);
+  await paLoad();paOpenPanel();toast("Parceria excluída.");
+}
+async function paPartnerSetPaid(id,paid){
+  var x=pfatById(id);if(!x)return;
+  x.paid=paid;x.paidAt=paid?now():0;
+  if(paid&&(!x.dueAt||x.dueAt<now()))
+    x.dueAt=now()+(x.plan==="ano"?30:30)*24*3600000;
+  paPartnerLocalSave(x);
+  try{await paPartnerCloudSave(x)}catch(e){}
+  await paLog(paid?"Marcou parceria paga":"Marcou parceria devendo",id,
+    x.name+" — "+fmtBRL(paPartnerAmount(x)));
+  await paLoad();paOpenPanel();
+  toast(paid?"✅ Marcado como pago.":"Marcado como devendo.");
+}
+async function paPhotoReview(id,approve){
+  var r=(PA.data.pilotPhotoReviews||[]).find(function(y){return y.id===id});
+  if(!r)return;
+  var reason=approve?"":(fieldVal("pa-photo-reason-"+id)||"fora das regras");
+  await PA.fs.collection("pilotPhotoReviews").doc(id).set({
+    status:approve?"aprovada":"recusada",reason:reason,
+    reviewedAt:now(),updatedAt:now()},{merge:true});
+  await paAfter(approve?"Aprovou foto de perfil":"Recusou foto de perfil",id,
+    (r.name||"Piloto")+(reason?" — "+reason:""),
+    approve?"Foto aprovada. Aparece na próxima abertura do Piloto dele.":
+      "Foto recusada. Ele escolhe outra.");
+}
+function paFotosHtml(){
+  var list=(PA.data.pilotPhotoReviews||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var pend=list.filter(function(r){return r.status==="pendente"});
+  var h="<h3>Fotos de perfil aguardando ("+pend.length+")</h3>"+
+    '<p class="small">Regra: sem foto de <strong>protesto, violência ou nudez</strong>. '+
+    "A foto só aparece para os outros depois que você aprovar.</p>";
+  if(PA.data.pilotPhotoReviews==null)
+    h+='<div class="err">A fila entra depois de publicar as regras novas do banco (18259).</div>';
+  if(!pend.length)h+='<p class="muted">Nenhuma foto aguardando.</p>';
+  h+=pend.map(function(r){
+    return '<div class="rua-item pa-photo-review"><div class="t">'+esc(r.name||"Piloto")+
+      '</div><div class="s">'+esc(fmtDate(r.createdAt))+"</div>"+
+      (validPhotoData(r.photoData)?'<img src="'+esc(r.photoData)+'" alt="Foto de perfil aguardando aprovação">':"")+
+      '<label class="fl" for="pa-photo-reason-'+esc(r.id)+'">Se recusar, o motivo</label>'+
+      '<select id="pa-photo-reason-'+esc(r.id)+'">'+
+      '<option value="foto de protesto">Foto de protesto</option>'+
+      '<option value="foto de violência">Foto de violência</option>'+
+      '<option value="foto com nudez">Foto com nudez</option>'+
+      '<option value="fora das regras do perfil">Fora das regras do perfil</option></select>'+
+      '<div class="pa-actions">'+
+      '<button type="button" class="btn green big" data-action="pa-photo-approve" data-id="'+esc(r.id)+'">✅ Aprovar</button>'+
+      '<button type="button" class="btn ghost big" data-action="pa-photo-refuse" data-id="'+esc(r.id)+'">Recusar</button>'+
+      "</div></div>"}).join("");
+  var done=list.filter(function(r){return r.status!=="pendente"}).slice(0,20);
+  if(done.length)h+="<h3>Já decididas</h3>"+done.map(function(r){
+    return '<div class="rua-item"><div class="t">'+esc(r.name||"Piloto")+" — "+
+      esc(r.status)+'</div><div class="s">'+esc(fmtDate(r.reviewedAt||r.createdAt))+
+      (r.reason?" • "+esc(r.reason):"")+"</div></div>"}).join("");
+  return h;
+}
+function paFinanceiroHtml(){
+  var t=paFinanceTotals();
+  var list=pfatList().filter(function(x){return x.kind==="loja"||(x.kind==="ajuda"&&x.partner)})
+    .sort(function(a,b){return (a.paid?1:0)-(b.paid?1:0)||(a.dueAt||0)-(b.dueAt||0)});
+  var h="<h3>Financeiro das parcerias</h3>"+
+    '<p class="small">Mês <strong>R$ 30,00</strong> • ano <strong>12x de R$ 25,00</strong> '+
+    "(total R$ 300,00). Instituição pública não paga.</p>"+
+    '<div class="pa-grid">'+paNum(fmtBRL(t.recebido),"recebido no mês")+
+    paNum(fmtBRL(t.receber),"a receber")+paNum(fmtBRL(t.vencendo),"vencendo em 7 dias")+
+    paNum(fmtBRL(t.atrasado),"atrasado")+
+    paNum(list.filter(function(x){return x.paid}).length,"pagas")+
+    paNum(list.filter(function(x){return !x.paid}).length,"devendo")+"</div>";
+  if(!list.length)return h+'<p class="muted">Nenhuma parceria paga cadastrada.</p>';
+  return h+list.map(function(x){
+    var late=!x.paid&&x.dueAt&&x.dueAt<now();
+    return '<div class="rua-item"><div class="pa-partner-head">'+pfatLogoHtml(x,"pa-logo")+
+      '<div class="grow"><div class="t">'+esc(x.name)+
+      '</div><div class="s">'+esc(paPartnerPlanTxt(x))+" • "+fmtBRL(paPartnerAmount(x))+
+      (x.plan==="ano"?" por mês":"")+"<br>"+
+      (x.paid?'<span class="pa-fin-ok">✅ Pago</span>'+(x.paidAt?" em "+esc(fmtDate(x.paidAt)):"")
+        :'<span class="'+(late?"pa-fin-due":"")+'">'+(late?"⚠️ Atrasado":"Devendo")+"</span>")+
+      (x.dueAt?" • vencimento "+esc(fmtDate(x.dueAt)):"")+
+      "</div></div></div>"+
+      '<div class="pa-actions">'+
+      (x.paid?'<button type="button" class="btn ghost big" data-action="pa-fin-unpaid" data-id="'+esc(x.id)+'">Marcar devendo</button>'
+        :'<button type="button" class="btn green big" data-action="pa-fin-paid" data-id="'+esc(x.id)+'">✅ Marcar pago</button>')+
+      '<button type="button" class="btn ghost big" data-action="pa-partner-edit" data-id="'+esc(x.id)+'">Editar</button>'+
+      "</div></div>"}).join("");
 }
 function pfatById(id){return pfatList().find(function(x){return x.id===id})||null}
 function pfatDistTxt(x){
@@ -37229,8 +37540,8 @@ function pfatTick(){
   el.setAttribute("data-id",pick.id);
   el.setAttribute("aria-label",(pick.kind==="publico"?"Utilidade pública de teste: ":"Loja parceira de teste: ")+
     pick.name+". Toque se quiser ver");
-  el.innerHTML='<span class="pf-logo" style="background:'+esc(pick.color)+'">'+esc(pick.logo)+'</span>'+
-    '<span class="pf-tag">'+(pick.kind==="publico"?"PÚBLICO • TESTE":"PARCEIRO • TESTE")+"</span>";
+  el.innerHTML=pfatLogoHtml(pick,"pf-logo")+
+    '<span class="pf-tag">'+(pick.kind==="publico"?"PÚBLICO":"PARCEIRO")+(pick.fake?" • TESTE":"")+"</span>";
 }
 function pfatStart(){
   if(!PILOT_ONLY||PFAT.timer)return;
@@ -37252,14 +37563,16 @@ function pfatOpen(id){
     '<p class="pilot-sub"><strong>'+(pub?"Utilidade pública • TESTE":"Parceiro • TESTE")+
     '</strong> — fictício, sem cobrança. Toque é opcional.</p></div>'+
     '<div class="pilot-sheet-body">'+
-    '<div class="pfat-place" style="cursor:default"><span class="pf-logo" style="background:'+
-    esc(x.color)+'">'+esc(x.logo)+'</span><span class="grow"><span class="nm">'+esc(x.offer)+
+    '<div class="pfat-place" style="cursor:default">'+pfatLogoHtml(x,"pf-logo")+
+    '<span class="grow"><span class="nm">'+esc(x.offer)+
     '</span><br><span class="sub">📍 '+esc(pfatDistTxt(x))+" • "+esc(x.addr)+
     "<br>🕒 "+esc(x.openText)+"</span></span></div>"+
     '<button type="button" class="btn red big" data-action="pfat-go" data-id="'+esc(x.id)+'">Ir até lá</button>'+
     (pub?"":'<button type="button" class="btn green big mt" data-action="pfat-menu" data-id="'+
-      esc(x.id)+'">Ver cardápio (teste)</button>'+
-      '<p class="small">WhatsApp da loja: entra no cadastro real. Neste teste nenhum número foi inventado.</p>')+
+      esc(x.id)+'">Ver cardápio'+(x.fake?" (teste)":"")+"</button>"+
+      (x.phone?'<a class="btn dark big mt" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+
+        esc(onlyDigits(x.phone).length<=11?"55"+onlyDigits(x.phone):onlyDigits(x.phone))+'">WhatsApp</a>'
+        :'<p class="small">WhatsApp ainda não cadastrado.</p>'))+
     '<button type="button" class="btn ghost big mt" data-action="pfat-hide-today">Não mostrar hoje</button>'+
     "</div>";
   openSheet(h,"pfat-place",x.id);
@@ -37306,7 +37619,7 @@ function pfatAjudaOpen(cat){
     "</div>"+
     (list.length?list.map(function(x){
       return '<button type="button" class="pfat-place" data-action="pfat-go" data-id="'+esc(x.id)+'">'+
-        '<span class="pf-logo" style="background:'+esc(x.color)+'">'+esc(x.logo)+'</span>'+
+        pfatLogoHtml(x,"pf-logo")+
         '<span class="grow"><span class="nm">'+esc(x.name)+"</span>"+
         (x.partner?' <span class="pfat-partner">★ PARCEIRO</span>':"")+
         '<br><span class="sub">📍 '+esc(pfatDistTxt(x))+" • "+esc(x.openText)+
@@ -37328,40 +37641,101 @@ function pfatInstrucoes(){
     "4. Depois de um tempo surge outra: <strong>rodízio, uma por vez</strong>, no máximo 8 por hora.<br>"+
     "5. Hospital, delegacia, escola, faculdade e prefeitura têm <strong>prioridade</strong> e não pagam.<br>"+
     "6. Na rota, toque no <strong>+</strong> e em <strong>Ajuda na rua</strong>: borracharia, posto, farmácia, oficina e ponto de apoio.<br>"+
-    "7. No Adm oculto, aba <strong>Parcerias</strong>: ativar/pausar e semana ou mês.</p></div>"+
-    '<p class="small">Valores de teste: semana R$ 29,90 • mês R$ 79,90. Piloto não paga nada. '+
+    "7. No Adm oculto, aba <strong>Parcerias</strong>: editar, cadastrar, ativar ou pausar.</p></div>"+
+    '<p class="small">Parceria: mês R$ 30,00 • ano 12x de R$ 25,00. Piloto não paga nada. '+
     "A miniatura some acima de 50 km/h e perto da curva, e nunca cobre sua foto.</p>"+
     '<button type="button" class="btn red big" data-action="pfat-ajuda-open">Abrir Ajuda na rua</button>'+
     '<button type="button" class="btn ghost big mt" data-action="pfat-remove">Remover todo o teste deste aparelho</button>'+
     "</div>";
   openSheet(h,"pfat-instrucoes",null);
 }
+function paPartnerEditorHtml(){
+  var editId=PA.partnerEdit;
+  var x=editId&&editId!=="novo"?pfatById(editId):null;
+  var d=x||{name:"",kind:"loja",cat:"borracharia",addr:"",phone:"",
+    offer:"",openText:"",logo:"",color:"#B3261E",artData:"",
+    lat:-5.5265,lng:-47.4917,plan:"mes",active:true,paid:false,
+    dueAt:now()+30*24*3600000};
+  var art=PA.partnerArt||d.artData||"";
+  var due=d.dueAt?new Date(d.dueAt).toISOString().slice(0,10):"";
+  function sel(id,label,opts,val){
+    return '<label class="fl" for="'+id+'">'+label+'</label><select id="'+id+'">'+
+      opts.map(function(o){return '<option value="'+o[0]+'"'+
+        (String(val)===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select>";
+  }
+  return '<div class="pa-card"><h3>'+(x?"Editar parceria":"Nova parceria")+"</h3>"+
+    '<div class="pa-form-grid"><div>'+
+    '<label class="fl" for="pa-partner-name">Nome do estabelecimento *</label>'+
+    '<input type="text" id="pa-partner-name" maxlength="60" value="'+esc(d.name)+'" placeholder="Ex.: Lanche do Zé">'+
+    sel("pa-partner-kind","Tipo",[["loja","Loja parceira"],["ajuda","Ajuda na rua"],["publico","Instituição pública (não paga)"]],d.kind)+
+    sel("pa-partner-cat","Ajuda na rua: categoria",PFAT_CATS.filter(function(c){return c[0]!=="publico"}),d.cat||"borracharia")+
+    '<label class="fl" for="pa-partner-addr">Endereço</label>'+
+    '<input type="text" id="pa-partner-addr" maxlength="140" value="'+esc(d.addr||"")+'" placeholder="Rua, número, bairro">'+
+    '<button type="button" class="btn dark big btn-block mt" data-action="open-pin-map" data-target="pa-partner">📍 Marcar local no mapa</button>'+
+    '<p class="small" id="pa-partner-pin-hint">📍 Local: '+Number(d.lat).toFixed(5)+", "+Number(d.lng).toFixed(5)+"</p>"+
+    '<input type="hidden" id="pa-partner-lat" value="'+esc(d.lat)+'">'+
+    '<input type="hidden" id="pa-partner-lng" value="'+esc(d.lng)+'">'+
+    "</div><div>"+
+    '<label class="fl" for="pa-partner-phone">Telefone / WhatsApp</label>'+
+    '<input type="tel" id="pa-partner-phone" inputmode="tel" value="'+esc(d.phone||"")+'" placeholder="(99) 9 9999-9999">'+
+    '<label class="fl" for="pa-partner-offer">Oferta que aparece</label>'+
+    '<input type="text" id="pa-partner-offer" maxlength="100" value="'+esc(d.offer||"")+'" placeholder="Ex.: Combo do piloto R$ 19,90">'+
+    '<label class="fl" for="pa-partner-open">Horário</label>'+
+    '<input type="text" id="pa-partner-open" maxlength="60" value="'+esc(d.openText||"")+'" placeholder="Ex.: Aberto até 22h">'+
+    '<label class="fl" for="pa-partner-art-file">Arte / logo da loja</label>'+
+    (art&&validPhotoData(art)?'<img class="pa-editor-art" src="'+esc(art)+'" alt="Arte da parceria">':"")+
+    '<input type="file" id="pa-partner-art-file" accept="image/*">'+
+    '<div class="pa-form-grid"><div>'+
+    '<label class="fl" for="pa-partner-logo">Letra da miniatura</label>'+
+    '<input type="text" id="pa-partner-logo" maxlength="2" value="'+esc(d.logo||"")+'"></div><div>'+
+    '<label class="fl" for="pa-partner-color">Cor da miniatura</label>'+
+    '<input type="color" id="pa-partner-color" value="'+esc(/^#[0-9A-Fa-f]{6}$/.test(d.color||"")?d.color:"#B3261E")+'"></div></div>'+
+    "</div></div>"+
+    '<div class="pa-form-grid"><div>'+
+    sel("pa-partner-plan","Plano",[["mes","Mês — R$ 30,00"],["ano","Ano — 12x de R$ 25,00"]],d.plan==="ano"?"ano":"mes")+
+    sel("pa-partner-active","Situação",[["1","Ativa — aparece no mapa"],["0","Pausada — não aparece"]],d.active===false?"0":"1")+
+    "</div><div>"+
+    sel("pa-partner-paid","Pagamento",[["0","Devendo"],["1","Pago"]],d.paid?"1":"0")+
+    '<label class="fl" for="pa-partner-due">Vencimento</label>'+
+    '<input type="date" id="pa-partner-due" value="'+esc(due)+'">'+
+    "</div></div>"+
+    '<div class="pa-actions">'+
+    '<button type="button" class="btn red big" data-action="pa-partner-save">Salvar parceria</button>'+
+    '<button type="button" class="btn ghost big" data-action="pa-partner-cancel">Cancelar</button>'+
+    (x?'<button type="button" class="btn ghost big" data-action="pa-partner-delete" data-id="'+esc(x.id)+'">Excluir</button>':"")+
+    "</div></div>";
+}
 function paParceriasHtml(){
-  var list=pfatList();
-  var h='<h3>Parcerias (teste fictício)</h3>'+
-    '<button type="button" class="btn red big btn-block" data-action="pa-report">📄 Gerar relatório</button>'+
-    '<p class="small">Sem cobrança real. Semana <strong>R$ 29,90</strong> • mês <strong>R$ 79,90</strong>. '+
+  var list=pfatList().slice().sort(function(a,b){
+    return (a.kind==="publico"?1:0)-(b.kind==="publico"?1:0)||
+      String(a.name).localeCompare(String(b.name))});
+  var h="<h3>Parcerias</h3>"+
+    '<button type="button" class="btn red big btn-block" data-action="pa-partner-new">＋ Nova parceria</button>'+
+    '<button type="button" class="btn dark big btn-block mt" data-action="pa-report">📄 Gerar relatório</button>'+
+    '<p class="small">Mês <strong>R$ 30,00</strong> • ano <strong>12x de R$ 25,00</strong>. '+
     "Instituição pública não paga e tem prioridade no rodízio. "+
-    "Neste teste o cadastro fica só neste aparelho.</p>";
+    "Miniatura pequena surge por poucos segundos e some; toque é opcional.</p>";
+  if(PA.partnerEdit)h+=paPartnerEditorHtml();
   if(!list.length)
-    return h+'<div class="err">Teste removido deste aparelho.</div>'+
+    return h+'<div class="err">Nenhuma parceria neste aparelho.</div>'+
       '<button type="button" class="btn red big" data-action="pfat-restore">Restaurar lojas de teste</button>';
   h+=list.map(function(x){
-    var plan=x.plan||"mes";
-    return '<div class="rua-item"><div class="t">'+esc(x.name)+
-      (x.partner?' <span class="pfat-partner">★ PARCEIRO</span>':"")+'</div>'+
-      '<div class="s">'+(x.kind==="publico"?"Público — não paga":
-        x.kind==="ajuda"?"Ajuda na rua — "+esc(x.cat):
-        "Loja parceira — "+(plan==="semana"?"semana R$ 29,90":"mês R$ 79,90"))+
-      " • "+(x.active?"ativa":"pausada")+"<br>"+esc(x.offer)+"</div>"+
-      (x.kind==="loja"?'<label class="fl">Plano</label><select id="pfat-plan-'+esc(x.id)+'">'+
-        '<option value="semana"'+(plan==="semana"?" selected":"")+">Semana — R$ 29,90</option>"+
-        '<option value="mes"'+(plan==="mes"?" selected":"")+">Mês — R$ 79,90</option></select>":"")+
-      '<button type="button" class="btn '+(x.active?"ghost":"red")+' big mt" data-action="pfat-toggle" data-id="'+
-      esc(x.id)+'">'+(x.active?"Pausar":"Ativar")+"</button></div>"}).join("");
-  h+='<button type="button" class="btn red big" data-action="pfat-save-plans">Salvar planos</button>'+
-    '<button type="button" class="btn ghost big mt" data-action="pfat-instrucoes">🧪 Como testar</button>'+
-    '<button type="button" class="btn ghost big mt" data-action="pfat-remove">Remover todo o teste</button>';
+    return '<div class="rua-item"><div class="pa-partner-head">'+pfatLogoHtml(x,"pa-logo")+
+      '<div class="grow"><div class="t">'+esc(x.name)+
+      (x.partner?' <span class="pfat-partner">★ PARCEIRO</span>':"")+
+      (x.fake?' <span class="pfat-partner">TESTE</span>':"")+'</div>'+
+      '<div class="s">'+esc(paPartnerPlanTxt(x))+" • "+(x.active?"ativa":"pausada")+
+      (x.kind!=="publico"?" • "+(x.paid?"✅ pago":"devendo"):"")+
+      "<br>"+esc(x.offer||"")+
+      (x.addr?"<br>📍 "+esc(x.addr):"")+
+      (x.phone?"<br>📱 "+esc(fmtPhone(x.phone)):"")+
+      "</div></div></div>"+
+      '<div class="pa-actions">'+
+      '<button type="button" class="btn dark big" data-action="pa-partner-edit" data-id="'+esc(x.id)+'">✏️ Editar</button>'+
+      '<button type="button" class="btn '+(x.active?"ghost":"red")+' big" data-action="pfat-toggle" data-id="'+
+      esc(x.id)+'">'+(x.active?"Pausar":"Ativar")+"</button></div></div>"}).join("");
+  h+='<button type="button" class="btn ghost big mt" data-action="pfat-instrucoes">🧪 Como testar</button>'+
+    '<button type="button" class="btn ghost big mt" data-action="pfat-remove">Remover lojas de teste deste aparelho</button>';
   return h;
 }
 
@@ -42835,9 +43209,11 @@ function openSheet(html,kind,id){
      folha do piloto abre sobre fundo quase opaco, sem o mapa
      repintando por baixo dela */
   root.innerHTML="";void root.offsetHeight;
-  root.innerHTML='<div class="overlay'+(isPilot?" overlay-pilot":"")+
+  var isPaPage=PILOT_ONLY&&/^pilot-admin/.test(kind);
+  root.innerHTML='<div class="overlay'+(isPilot?" overlay-pilot":"")+(isPaPage?" pa-page-overlay":"")+
     '" data-action="overlay-bg"><div class="sheet'+
-    (isPilot?" pilot-sheet pilot-slide"+((PILOT_ONLY||/^pilot-sponsored/.test(kind))?" separado-sheet":""):"")+'" role="dialog" aria-label="Folha deslizante do piloto">'+
+    (isPilot?" pilot-sheet pilot-slide"+((PILOT_ONLY||/^pilot-sponsored/.test(kind))?" separado-sheet":""):"")+
+    (isPaPage?" pa-page":"")+'" role="dialog" aria-label="'+(isPaPage?"Página do Adm do Piloto":"Folha deslizante do piloto")+'">'+
     '<div class="grab"></div>'+html+"</div></div>";
   var sheetEl=root.querySelector(".sheet");if(sheetEl)void sheetEl.offsetHeight;
   bindSlides(root);
@@ -46971,6 +47347,11 @@ var PIN_TARGETS={
   "pilot-home":{title:"Marcar minha casa",panelLabel:"Minha casa",
     subtitle:"Arraste o mapa até a sua casa — fica só neste celular",
     addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
+  "pa-partner":{title:"Marcar local da parceria",panelLabel:"Local da parceria",
+    subtitle:"Arraste o mapa até a porta do estabelecimento",
+    addressId:"pa-partner-addr",bairroId:null,
+    latId:"pa-partner-lat",lngId:"pa-partner-lng",linkId:null,
+    hintId:"pa-partner-pin-hint"},
   "store-customer":{title:"Marcar endereço do cliente",panelLabel:"Endereço do cliente",
     subtitle:"Busque ou arraste até a casa do cliente (◎ só se você estiver lá)",
     addressId:"c-address",bairroId:"c-bairro",
@@ -47995,6 +48376,11 @@ async function doActionInner(action,el){
       case "pa-attempts-seen":
       case "pa-report": case "pa-report-share":
       case "pa-report-download":
+      case "pa-partner-new": case "pa-partner-edit":
+      case "pa-partner-cancel": case "pa-partner-save":
+      case "pa-partner-delete": case "pa-fin-paid":
+      case "pa-fin-unpaid": case "pa-photo-approve":
+      case "pa-photo-refuse":
       case "pa-support-send":
         await paAction(action,el);break;
       case "pilot-contacts-profile":
@@ -48826,26 +49212,27 @@ async function doActionInner(action,el){
         PFAT.nextAt=now()+12*3600000;PFAT.current=null;
         closeAllSheets();toast("Miniaturas escondidas por hoje.");break}
       case "pfat-remove": {
-        pfatSave({removed:true});PFAT.current=null;closeAllSheets();render();
-        toast("Teste de faturamento removido deste aparelho.");break}
-      case "pfat-restore": pfatSave({});PFAT.seen={};PFAT.count=0;
+        var _rc=pfatCfg();_rc.removed=true;pfatSave(_rc);
+        PFAT.current=null;paOpenPanel();
+        toast("Lojas de teste removidas deste aparelho. Parcerias reais ficam guardadas.");break}
+      case "pfat-restore": {var _rr=pfatCfg();_rr.removed=false;
+        Object.keys(_rr).forEach(function(k){if(_rr[k]&&_rr[k].deleted)delete _rr[k].deleted});
+        pfatSave(_rr);PFAT.seen={};PFAT.count=0;
         PFAT.nextAt=now()+3000;paOpenPanel();
-        toast("Lojas de teste restauradas.");break;
+        toast("Lojas de teste restauradas.");break;}
       case "pfat-toggle": {
         var _cfg=pfatCfg(),_id=el.getAttribute("data-id");
         var _cur=pfatById(_id);
         _cfg[_id]=_cfg[_id]||{};
         _cfg[_id].active=!(_cur&&_cur.active);
-        var _sel=document.getElementById("pfat-plan-"+_id);
-        if(_sel)_cfg[_id].plan=_sel.value;
-        pfatSave(_cfg);paOpenPanel();
-        toast(_cfg[_id].active?"Parceria de teste ativada.":"Parceria de teste pausada.");break}
+        pfatSave(_cfg);
+        var _px2=pfatById(_id);
+        if(_px2&&PA.fs)paPartnerCloudSave(_px2).catch(function(){});
+        paOpenPanel();
+        toast(_cfg[_id].active?"Parceria ativada.":"Parceria pausada.");break}
       case "pfat-save-plans": {
         var _cfg2=pfatCfg();
-        PFAT_FAKE.forEach(function(x){
-          var sel=document.getElementById("pfat-plan-"+x.id);
-          if(sel){_cfg2[x.id]=_cfg2[x.id]||{};_cfg2[x.id].plan=sel.value}});
-        pfatSave(_cfg2);paOpenPanel();toast("Planos de teste salvos.");break}
+        pfatSave(_cfg2);paOpenPanel();toast("Planos salvos.");break}
       case "pilot-sponsored-open": openPilotSponsored();break;
       case "pilot-sponsored-menu": openPilotSponsoredMenu();break;
       case "pilot-sponsored-go": await pilotSponsoredGo();break;
