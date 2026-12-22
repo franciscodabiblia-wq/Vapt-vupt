@@ -5001,6 +5001,18 @@ input,select,textarea{font-family:inherit;border-radius:12px}
 .adm-help-bar button{flex:none;border:0;border-radius:10px;background:#FFCC00;
   color:#3A2703;font:inherit;font-weight:900;padding:8px 11px;min-height:40px}
 .adm-access-card{border:2px solid var(--amber)}
+
+/* 1.8.252 Adm do Piloto: grade compacta padrao Vapt-vupt */
+.pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.pa-num{background:var(--soft,#FFF3E2);border:1.5px solid var(--line,#EAD9C2);border-radius:14px;padding:10px 6px;text-align:center}
+.pa-num b{display:block;font-size:22px;line-height:1.1}
+.pa-num span{font-size:11px;font-weight:800;color:var(--muted)}
+.pa-tabs{margin-bottom:10px}
+.pa-row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.pa-row input,.pa-row select{flex:1;min-width:120px}
+.pa-on{color:#12805C;font-size:12px}
+.pa-blocked{color:#B3261E;font-size:12px}
+.pa-version{display:block;width:100%;background:none;border:0;padding:10px 0 2px;font-size:12px;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body>
@@ -5114,7 +5126,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.202"; /* 1.8.202 principal + 1.8.250 Piloto (video do dono 21/12): busca por voz do Ir rapida e tolerante: 5 leituras da voz, Ouvindo enquanto fala, Entendi com alternativas tocaveis, nomes de Imperatriz corrigidos (Dorgival Pinheiro de Sousa), busca para ao achar e mesma rua nao repete. */ /* 1.8.200 principal (dono aprovou 21/12 16:03): icone unificado no V branco com asa amarela, fundo vermelho ate a borda, asa inteira na area segura; Piloto separado nao muda. */ /* 1.8.199 principal (dono 21/12 15:35): faixinha de nova versao so UMA vez ao entrar e so se houver atualizacao de verdade (remota maior que a instalada); sem repetir a cada 5 min, ao voltar ao app ou entre telas. Piloto separado nao muda. */ /* 1.8.198 principal (dono 21/12): bibi+voz da chamada do entregador TEM QUE TOCAR repetindo e so param ao aceitar ou recusar; vigia de som nao depende do aviso de fim da voz do aparelho, sem botao de silenciar; vez expirada que volta no rodizio toca de novo. Piloto separado nao muda. */ /* 1.8.197 principal (dono aprovou 21/12): voz do entregador versao 3 na chamada: bibi + "Pedido na tela! Coletar na [loja] e entregar no [bairro]. Tempo estimado: [tempo]. Voce ganha [taxa]." com dados reais de cada corrida, repetindo sem atropelar ate aceitar/recusar/expirar. Correcao do dono por audio: fala nome da loja, endereco da coleta e endereco completo da entrega (rua, numero, bairro e referencia). Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.251"; /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.252"; /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -27103,6 +27115,8 @@ function pilotUserSync(){
   var t=now();
   var data={authUid:uid,name:u.name,phone:u.phone,
     createdAt:u.at||t,lastUsedAt:t,updatedAt:t,
+    appVersion:PILOT_ONLY?PILOT_VERSION:APP_VERSION,
+    appChannel:PILOT_ONLY?"piloto":"principal",
     uses:firebase.firestore.FieldValue.increment(1)};
   return DB.fs.collection("pilotUsers").doc(uid).set(data,{merge:true})
     .then(function(){lsSet("vv_pilot_user_sync_at",t);return true})
@@ -27169,6 +27183,714 @@ async function pilotUserSave(){
   pilotUserContinue();
   render();
 }
+/* ===== 1.8.252 Adm oculto SO do Piloto separado =====
+   Entrada escondida: tocar 7x na versao no rodape do Perfil.
+   Mesma conta CPF+senha do Adm principal, mas em sessao Firebase
+   SEPARADA (app secundario, sem persistencia): a conta anonima do
+   Piloto neste aparelho nao troca, grupo/identidade nao mudam.
+   Sem senha mestre nova: recuperacao e a do Adm principal.
+   Painel compacto padrao Vapt-vupt. Adm NAO le posicao nem
+   conversa: nao consulta pilotGroupPositions nem notas do grupo. */
+var PA={app:null,auth:null,fs:null,authed:false,tab:"resumo",data:null,
+  query:"",busy:false,lastTouch:0,verTaps:0,verTapAt:0,blocked:null,
+  noticeChecked:false,deviceDoc:null};
+function paLockUntil(){return lsGet("vv_pa_lock",0)||0}
+function paDeviceLabel(){
+  var ua=navigator.userAgent||"";
+  var model=(ua.match(/\(([^;]+);([^)]+)\)/)||[])[2]||"";
+  model=String(model).replace(/Build\/.*/,"").trim().slice(0,40);
+  return (model||navigator.platform||"aparelho").slice(0,60);
+}
+async function paLogAttempt(ok,cpf){
+  /* registro de tentativa: data/hora, aparelho, conta mascarada.
+     Senha NUNCA entra. Falha de regra antiga nao trava a entrada. */
+  try{
+    if(!DB.fs||!S.authUid)return;
+    await DB.fs.collection("pilotAdminAttempts").add({
+      uid:S.authUid,ok:!!ok,at:now(),
+      account:cpf?("***"+String(cpf).slice(-2)):"",
+      device:paDeviceLabel(),
+      appVersion:PILOT_VERSION,updatedAt:now()});
+  }catch(e){}
+}
+
+/* Trava de seguranca: so o aparelho do Francisco + senha.
+   A chave secreta fica NESTE aparelho; o banco guarda so o resumo
+   (hash) dela. Outro aparelho e barrado antes da senha. Digital/
+   rosto (WebAuthn da plataforma) entra onde o aparelho aceitar;
+   se nao aceitar ou falhar, a senha continua valendo para nao
+   trancar o dono fora. Desativar: dentro do painel, ja logado. */
+function paB64(buf){var b=new Uint8Array(buf),s="";
+  for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function paUnb64(s){s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";var bin=atob(s),b=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b.buffer}
+async function paSha256(text){
+  var buf=await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(String(text)));
+  return Array.from(new Uint8Array(buf)).map(function(x){
+    return x.toString(16).padStart(2,"0")}).join("");
+}
+function paDeviceAllowed(doc,hash){
+  if(!doc||!doc.enabled)return true;
+  return !!hash&&doc.deviceHash===hash;
+}
+async function paDeviceDoc(){
+  try{
+    if(!DB.fs)return null;
+    var snap=await DB.fs.collection("pilotAdminDevice").doc("main").get();
+    return snap.exists?snap.data():null;
+  }catch(e){return null}
+}
+async function paLocalDeviceHash(){
+  var secret=lsGet("vv_pa_device_secret","");
+  return secret?await paSha256(secret):"";
+}
+async function paBiometricAvailable(){
+  try{
+    return !!(window.PublicKeyCredential&&navigator.credentials&&
+      PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&
+      await PublicKeyCredential
+        .isUserVerifyingPlatformAuthenticatorAvailable());
+  }catch(e){return false}
+}
+async function paBiometricCreate(){
+  if(!await paBiometricAvailable())return "";
+  try{
+    var cred=await navigator.credentials.create({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      rp:{name:"Vapt-vupt Piloto"},
+      user:{id:crypto.getRandomValues(new Uint8Array(16)),
+        name:"adm-piloto",displayName:"Adm do Piloto"},
+      pubKeyCredParams:[{type:"public-key",alg:-7},
+        {type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform",
+        userVerification:"required",residentKey:"preferred"},
+      timeout:60000,attestation:"none"}});
+    return cred?paB64(cred.rawId):"";
+  }catch(e){return ""}
+}
+async function paBiometricVerify(){
+  var id=lsGet("vv_pa_credential_id","");
+  if(!id)return true; /* sem digital cadastrada: senha basta */
+  if(!await paBiometricAvailable())return true; /* nao tranca fora */
+  try{
+    var cred=await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials:[{type:"public-key",id:paUnb64(id)}],
+      userVerification:"required",timeout:60000}});
+    return !!cred;
+  }catch(e){return false}
+}
+async function paDeviceGate(cpf){
+  var doc=await paDeviceDoc();
+  PA.deviceDoc=doc;
+  if(paDeviceAllowed(doc,await paLocalDeviceHash()))return true;
+  paLogAttempt(false,cpf);
+  toast("🔒 Este Adm só abre no aparelho do Francisco.",7000);
+  return false;
+}
+async function paDeviceEnable(){
+  if(!PA.authed||PA.busy)return;
+  if(!await confirmBox("Travar o Adm do Piloto neste aparelho? "+
+    "Em outro aparelho ele não abre, mesmo com a senha. "+
+    "Você pode desativar aqui dentro quando trocar de aparelho."))
+    return;
+  PA.busy=true;
+  try{
+    var secret=paB64(crypto.getRandomValues(new Uint8Array(32)).buffer);
+    var hash=await paSha256(secret);
+    var credId=await paBiometricCreate();
+    await PA.fs.collection("pilotAdminDevice").doc("main").set({
+      enabled:true,deviceHash:hash,deviceLabel:paDeviceLabel(),
+      biometric:!!credId,credentialId:credId,
+      updatedAt:now()},{merge:true});
+    lsSet("vv_pa_device_secret",secret);
+    lsSet("vv_pa_credential_id",credId);
+    lsSet("vv_pa_owner_device",1);
+    await paAfter("Ativou trava do aparelho","",
+      paDeviceLabel()+(credId?" + digital/rosto":""),
+      credId?"🔒 Trava ativa neste aparelho, com digital/rosto.":
+        "🔒 Trava ativa neste aparelho. Digital/rosto não foi aceito aqui; a senha continua.");
+  }catch(e){
+    toast("Não consegui ativar a trava agora. Confira se as regras novas do banco já foram publicadas.",8000);
+  }finally{PA.busy=false}
+}
+async function paDeviceDisable(){
+  if(!PA.authed||PA.busy)return;
+  if(!await confirmBox("Desativar a trava deste aparelho? "+
+    "O Adm volta a abrir só com CPF e senha."))return;
+  PA.busy=true;
+  try{
+    await PA.fs.collection("pilotAdminDevice").doc("main").delete();
+    lsDel("vv_pa_device_secret");lsDel("vv_pa_credential_id");
+    PA.deviceDoc=null;
+    await paAfter("Desativou trava do aparelho","",paDeviceLabel(),
+      "Trava desativada.");
+  }catch(e){toast("Não consegui desativar agora.",6000)}
+  finally{PA.busy=false}
+}
+function paUnseenAttempts(){
+  var seen=lsGet("vv_pa_attempts_seen",0)||0;
+  return ((PA.data&&PA.data.pilotAdminAttempts)||[]).filter(
+    function(a){return !a.ok&&a.at>seen});
+}
+function paVersionTap(){
+  if(!PILOT_ONLY)return;
+  var t=now();
+  if(t-PA.verTapAt>4000)PA.verTaps=0;
+  PA.verTapAt=t;PA.verTaps++;
+  if(PA.verTaps>=7){PA.verTaps=0;paOpenLogin()}
+}
+function paHead(title,sub){
+  return '<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
+    pilotHelmetIcon("sm")+" "+esc(title)+'</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div>'+
+    (sub?'<p class="pilot-sub">'+esc(sub)+"</p>":"")+"</div>";
+}
+function paOpenLogin(){
+  if(!PILOT_ONLY)return;
+  if(PA.authed){paOpenPanel();return}
+  var lock=paLockUntil();
+  var h=paHead("Acesso restrito","")+
+    '<div class="pilot-sheet-body">'+
+    '<label class="fl" for="pa-cpf">CPF</label>'+
+    '<input type="tel" id="pa-cpf" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00">'+
+    '<label class="fl" for="pa-pass">Senha</label>'+
+    '<input type="password" id="pa-pass" autocomplete="current-password">'+
+    (lock>now()?'<div class="err mt">Muitas tentativas erradas. Tente de novo em '+
+      Math.ceil((lock-now())/1000)+" segundos.</div>":"")+
+    '<p class="small">Mesmo CPF e senha do Adm principal. Esqueceu a senha? '+
+    "Recupere pelo Adm principal — aqui não há senha nova nem atalho.</p>"+
+    '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button type="button" class="btn ghost pilot-back" data-action="close-sheet">Voltar</button>'+
+    '<button type="button" class="btn red big" data-action="pa-login"'+
+    (lock>now()?" disabled":"")+">Entrar</button></div></div>";
+  openSheet(h,"pilot-admin-login",null);
+}
+async function paEnsureApp(){
+  await loadFirebaseSdk();
+  if(!PA.app){
+    var existing=(firebase.apps||[]).find(function(a){return a.name==="vv-pilot-admin"});
+    PA.app=existing||firebase.initializeApp(FIREBASE_CONFIG,"vv-pilot-admin");
+    PA.auth=PA.app.auth();PA.fs=PA.app.firestore();
+    try{await PA.auth.setPersistence(firebase.auth.Auth.Persistence.NONE)}catch(e){}
+  }
+}
+async function paLogin(){
+  if(!PILOT_ONLY||PA.busy)return;
+  if(paLockUntil()>now()){toast("Aguarde o bloqueio terminar.");return}
+  var cpf=onlyDigits(fieldVal("pa-cpf")),pass=fieldVal("pa-pass");
+  if(cpf.length!==11||!pass){toast("Confira o CPF e a senha.");return}
+  if(!await paDeviceGate(cpf))return;
+  PA.busy=true;
+  function fail(){
+    var fails=(lsGet("vv_pa_fails",0)||0)+1;lsSet("vv_pa_fails",fails);
+    paLogAttempt(false,cpf);
+    if(fails>=5){lsSet("vv_pa_lock",now()+5*60*1000);lsSet("vv_pa_fails",0);
+      toast("5 erros seguidos: acesso bloqueado por 5 minutos.",6000)}
+    else toast("CPF ou senha incorretos. Tentativa "+fails+" de 5.");
+    paOpenLogin();
+  }
+  try{
+    await paEnsureApp();
+    var email=authEmailFor("admin",cpf);
+    var derived=await authPasswordFor("admin",cpf,pass);
+    var user;
+    try{
+      user=(await PA.auth.signInWithEmailAndPassword(email,derived)).user;
+    }catch(e){
+      if(e.code==="auth/too-many-requests"){
+        toast("O servidor pediu uma pausa de tanto tentar — não foi a sua senha. Espere alguns minutos e entre uma vez só.",9000);
+        return;
+      }
+      fail();return;
+    }
+    var admSnap=await PA.fs.collection("admin").doc("main").get();
+    var adm=admSnap.exists?admSnap.data():null;
+    if(!adm||onlyDigits(adm.cpf)!==cpf||adm.authUid!==user.uid){
+      try{await PA.auth.signOut()}catch(e){}
+      fail();return;
+    }
+    if(!await paBiometricVerify()){
+      try{await PA.auth.signOut()}catch(e){}
+      paLogAttempt(false,cpf);
+      toast("Digital/rosto não conferiu. Tente de novo — a senha continua valendo.",7000);
+      return;
+    }
+    lsSet("vv_pa_fails",0);lsSet("vv_pa_owner_device",1);
+    PA.authed=true;PA.lastTouch=now();
+    paLogAttempt(true,cpf);
+    await paLoad();
+    paOpenPanel();
+    var unseen=paUnseenAttempts().length;
+    if(unseen)toast("⚠️ "+unseen+" tentativa(s) de entrar no Adm. Veja no Registro.",8000);
+  }catch(e){
+    toast("Não consegui conferir agora. Confira a internet e tente de novo.",7000);
+  }finally{PA.busy=false}
+}
+async function paLock(silent){
+  PA.authed=false;PA.data=null;
+  if(PA.auth)try{await PA.auth.signOut()}catch(e){}
+  if(!silent)toast("🔒 Adm do Piloto travado.");
+}
+setInterval(function(){
+  if(PA.authed&&now()-PA.lastTouch>15*60*1000){
+    paLock(true);closeAllSheets();
+    toast("🔒 Adm do Piloto travado por segurança.",5000);
+  }
+},60000);
+document.addEventListener("pointerdown",function(){
+  if(PA.authed)PA.lastTouch=now()},true);
+async function paColl(name){
+  try{
+    var snap=await PA.fs.collection(name).limit(500).get();
+    var out=[];
+    snap.forEach(function(d){var x=d.data()||{};x.id=d.id;out.push(x)});
+    return out;
+  }catch(e){return null}
+}
+async function paLoad(){
+  var names=["pilotUsers","pilotGroups","pilotGroupMembers",
+    "abuseReports","pilotSupport","pilotNotices","pilotAdminLog",
+    "pilotAdminAttempts"];PA.deviceDoc=await paDeviceDoc();
+  var res=await Promise.all(names.map(paColl));
+  PA.data={};
+  names.forEach(function(n,i){PA.data[n]=res[i]});
+  /* privacidade: telefone/foto de membro nao ficam na memoria do painel */
+  (PA.data.pilotGroupMembers||[]).forEach(function(m){
+    delete m.phone;delete m.photoData;delete m.inviteCode});
+  (PA.data.pilotGroups||[]).forEach(function(g){delete g.photoData});
+  return PA.data;
+}
+async function paLog(action,target,detail){
+  try{
+    await PA.fs.collection("pilotAdminLog").add({
+      action:action,target:String(target||"").slice(0,120),
+      detail:String(detail||"").slice(0,200),at:now(),updatedAt:now()});
+  }catch(e){}
+}
+function paOnlineUids(){
+  var set={};
+  (PA.data.pilotGroupMembers||[]).forEach(function(m){
+    if(m.sharing&&m.shareUntil>now())set[m.uid]=1});
+  return set;
+}
+function paGroupAlive(g){
+  return g&&!g.closedByAdmin&&
+    ((g.kind==="permanent"&&!g.expiresAt)||g.expiresAt>now());
+}
+function paCounts(){
+  var d=PA.data||{};
+  var online=Object.keys(paOnlineUids()).length;
+  var reports=(d.abuseReports||[]).filter(function(r){return r.status!=="resolvido"}).length;
+  var support=(d.pilotSupport||[]).filter(function(r){return r.status!=="resolvido"}).length;
+  var attempts=(d.pilotAdminAttempts||[]).filter(function(a){
+    return !a.ok&&a.at>now()-7*24*3600000}).length;
+  return {pilotos:(d.pilotUsers||[]).length,online:online,
+    grupos:(d.pilotGroups||[]).filter(paGroupAlive).length,
+    casos:reports+support,reports:reports,support:support,
+    attempts:attempts,
+    novos:(d.pilotUsers||[]).filter(function(u){
+      return u.createdAt>now()-7*24*3600000}).length};
+}
+function paTabsHtml(){
+  var tabs=[["resumo","Resumo"],["pessoas","Pessoas"],["casos","Casos"],
+    ["grupos","Grupos"],["avisos","Avisos"],["registro","Registro"]];
+  return '<div class="seg seg-scroll pa-tabs">'+tabs.map(function(t){
+    return '<button type="button" class="'+(PA.tab===t[0]?"on":"")+
+      '" data-action="pa-tab" data-tab="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>";
+}
+function paNum(n,label){
+  return '<div class="pa-num"><b>'+n+"</b><span>"+esc(label)+"</span></div>";
+}
+function paResumoHtml(){
+  var c=paCounts(),d=PA.data;
+  var h='<div class="pa-grid">'+paNum(c.pilotos,"pilotos")+
+    paNum(c.online,"online agora")+paNum(c.grupos,"grupos ativos")+
+    paNum(c.casos,"casos abertos")+paNum(c.novos,"novos na semana")+
+    paNum(c.attempts,"tentativas erradas (7 dias)")+"</div>";
+  if(d.pilotGroups==null||d.pilotSupport==null)
+    h+='<div class="err">Parte do painel ainda precisa das regras novas do banco para ler. '+
+      "Publique o arquivo de regras que acompanha esta versão.</div>";
+  var last=(d.pilotAdminAttempts||[]).slice()
+    .sort(function(a,b){return b.at-a.at}).slice(0,5);
+  if(last.length){
+    h+="<h3>Últimas tentativas de entrar aqui</h3>"+last.map(function(a){
+      return '<div class="rua-item"><div class="t">'+(a.ok?"✅ Entrou":"⚠️ Não entrou")+
+        '</div><div class="s">'+esc(fmtDate(a.at))+" • "+esc(a.device||"aparelho")+
+        (a.account?" • conta "+esc(a.account):"")+"</div></div>"}).join("");
+  }
+  var dev=PA.deviceDoc;
+  h+='<h3>Trava de segurança</h3><div class="rua-item"><div class="t">'+
+    (dev&&dev.enabled?"🔒 Só neste aparelho":"🔓 Sem trava de aparelho")+
+    '</div><div class="s">'+(dev&&dev.enabled?
+      esc(dev.deviceLabel||"aparelho")+(dev.biometric?" • digital/rosto ativo":" • só senha")+
+      "<br>Em outro aparelho não abre, mesmo com a senha.":
+      "Ative para o Adm abrir só neste aparelho, além da senha.")+
+    "</div>"+(dev&&dev.enabled?
+      '<button type="button" class="btn ghost small-btn mt" data-action="pa-device-disable">Desativar trava</button>':
+      '<button type="button" class="btn ghost small-btn mt" data-action="pa-device-enable">Travar neste aparelho</button>')+
+    "</div>";
+  var unseen2=paUnseenAttempts().length;
+  if(unseen2)h+='<div class="err">⚠️ '+unseen2+
+    ' tentativa(s) de entrar ainda não vistas. Veja no Registro.</div>';
+  h+='<p class="small">Aqui você não vê localização nem conversa de ninguém. '+
+    "Cada ação fica registrada.</p>";
+  return h;
+}
+function paPessoasHtml(){
+  var online=paOnlineUids();
+  var list=(PA.data.pilotUsers||[]).filter(function(u){
+    return searchHit(PA.query,[u.name,u.phone,u.appVersion])})
+    .sort(function(a,b){return (b.lastUsedAt||0)-(a.lastUsedAt||0)});
+  var h='<label class="fl" for="pa-search">Buscar piloto</label>'+
+    '<input type="search" id="pa-search" placeholder="Nome, WhatsApp ou versão…" value="'+
+    esc(PA.query)+'" autocomplete="off">'+
+    '<p class="small">'+list.length+" piloto(s). Versão aparece depois que a pessoa abre esta versão do Piloto.</p>";
+  if(!list.length)return h+'<p class="muted">Nenhum piloto achado.</p>';
+  return h+list.slice(0,60).map(function(u){
+    var blocked=u.blocked&&(!u.blockedUntil||u.blockedUntil>now());
+    return '<div class="rua-item"><div class="t">'+esc(u.name||"Piloto")+
+      (online[u.id]?' <span class="pa-on">● online</span>':"")+
+      (blocked?' <span class="pa-blocked">bloqueado</span>':"")+'</div>'+
+      '<div class="s">'+esc(fmtPhone(u.phone||""))+" • versão "+
+      esc(u.appVersion||"antiga")+"<br>Último uso "+esc(fmtDate(u.lastUsedAt))+
+      (blocked&&u.blockedReason?"<br>Motivo: "+esc(u.blockedReason):"")+"</div>"+
+      (blocked
+        ?'<button type="button" class="btn ghost small-btn mt" data-action="pa-unblock" data-id="'+esc(u.id)+'">Desbloquear</button>'
+        :'<div class="pa-row"><select id="pa-block-kind-'+esc(u.id)+'" aria-label="Tempo do bloqueio">'+
+         '<option value="7">Bloquear 7 dias</option><option value="0">Bloquear sem prazo</option></select>'+
+         '<input type="text" id="pa-block-reason-'+esc(u.id)+'" placeholder="Motivo" maxlength="120">'+
+         '<button type="button" class="btn ghost small-btn" data-action="pa-block" data-id="'+esc(u.id)+'">Bloquear</button></div>')+
+      "</div>"}).join("");
+}
+function paCasosHtml(){
+  var reports=(PA.data.abuseReports||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var support=(PA.data.pilotSupport||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var h="<h3>Denúncias ("+reports.filter(function(r){return r.status!=="resolvido"}).length+" abertas)</h3>";
+  if(!reports.length)h+='<p class="muted">Nenhuma denúncia.</p>';
+  h+=reports.slice(0,30).map(function(r){
+    var open=r.status!=="resolvido";
+    return '<div class="rua-item"><div class="t">'+
+      esc(r.kind==="streetAlert"?"Aviso da rua denunciado":"Membro de grupo denunciado")+
+      (open?"":" • resolvido")+'</div><div class="s">'+esc(r.summary||"")+"<br>"+
+      esc(fmtDate(r.createdAt))+"</div>"+
+      (r.adminReply?'<div class="s">Sua resposta: '+esc(r.adminReply)+"</div>":"")+
+      (open?'<div class="pa-row"><input type="text" id="pa-reply-'+esc(r.id)+
+        '" placeholder="Responder (opcional)" maxlength="300">'+
+        '<button type="button" class="btn ghost small-btn" data-action="pa-report-resolve" data-id="'+
+        esc(r.id)+'">Resolver</button></div>':"")+"</div>"}).join("");
+  h+="<h3>Suporte do Piloto ("+support.filter(function(r){return r.status!=="resolvido"}).length+" abertos)</h3>";
+  if(PA.data.pilotSupport==null)
+    h+='<p class="muted">Suporte entra depois das regras novas do banco.</p>';
+  else if(!support.length)h+='<p class="muted">Nenhum pedido de suporte.</p>';
+  h+=support.slice(0,30).map(function(r){
+    var open=r.status!=="resolvido";
+    return '<div class="rua-item"><div class="t">'+esc(r.name||"Piloto")+
+      (open?"":" • resolvido")+'</div><div class="s">'+esc(r.text||"")+"<br>"+
+      esc(fmtDate(r.createdAt))+" • versão "+esc(r.appVersion||"")+"</div>"+
+      (r.adminReply?'<div class="s">Sua resposta: '+esc(r.adminReply)+"</div>":"")+
+      (open?'<div class="pa-row"><input type="text" id="pa-reply-'+esc(r.id)+
+        '" placeholder="Responder" maxlength="300">'+
+        '<button type="button" class="btn ghost small-btn" data-action="pa-support-resolve" data-id="'+
+        esc(r.id)+'">Responder e resolver</button></div>':"")+"</div>"}).join("");
+  return h;
+}
+function paGruposHtml(){
+  var members=PA.data.pilotGroupMembers||[];
+  var list=(PA.data.pilotGroups||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var h='<p class="small">'+list.filter(paGroupAlive).length+
+    " grupo(s) ativos. Sem entrar no grupo e sem ver localização.</p>";
+  if(PA.data.pilotGroups==null)
+    return h+'<p class="muted">Grupos entram depois das regras novas do banco.</p>';
+  if(!list.length)return h+'<p class="muted">Nenhum grupo ainda.</p>';
+  return h+list.slice(0,60).map(function(g){
+    var mine=members.filter(function(m){return m.groupId===g.id});
+    var on=mine.filter(function(m){return m.sharing&&m.shareUntil>now()}).length;
+    var owner=mine.find(function(m){return m.uid===g.ownerUid});
+    var alive=paGroupAlive(g);
+    return '<div class="rua-item"><div class="t">'+esc(g.name||"Grupo")+
+      (g.closedByAdmin?' <span class="pa-blocked">fechado por você</span>':
+       alive?"":' <span class="pa-blocked">encerrado</span>')+'</div>'+
+      '<div class="s">Dono: '+esc(owner?owner.name:"—")+" • "+mine.length+
+      " membro(s) • "+on+" online<br>Criado em "+esc(fmtDate(g.createdAt))+
+      (g.closedReason?"<br>Motivo: "+esc(g.closedReason):"")+"</div>"+
+      (alive?'<div class="pa-row"><input type="text" id="pa-close-reason-'+esc(g.id)+
+        '" placeholder="Motivo para fechar" maxlength="120">'+
+        '<button type="button" class="btn ghost small-btn" data-action="pa-group-close" data-id="'+
+        esc(g.id)+'">Fechar grupo</button></div>':"")+"</div>"}).join("");
+}
+function paAvisosHtml(){
+  var list=(PA.data.pilotNotices||[]).slice()
+    .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  var h='<label class="fl" for="pa-notice-title">Título do aviso</label>'+
+    '<input type="text" id="pa-notice-title" maxlength="60" placeholder="Ex.: Atualização importante">'+
+    '<label class="fl" for="pa-notice-text">Texto</label>'+
+    '<textarea id="pa-notice-text" maxlength="300" rows="3" placeholder="Mensagem curta e direta"></textarea>'+
+    '<label class="fl" for="pa-notice-audience">Para quem</label>'+
+    '<select id="pa-notice-audience"><option value="todos">Todos os pilotos</option>'+
+    '<option value="online">Só quem está online em grupo</option>'+
+    '<option value="antiga">Só versão antiga</option></select>'+
+    '<label class="fl" for="pa-notice-version">Versão antiga: abaixo de</label>'+
+    '<input type="text" id="pa-notice-version" value="'+esc(PILOT_VERSION)+'" maxlength="12">'+
+    '<button type="button" class="btn red big btn-block mt" data-action="pa-notice-send">Enviar aviso</button>'+
+    "<h3>Avisos enviados ("+list.length+")</h3>";
+  if(!list.length)h+='<p class="muted">Nenhum aviso ainda.</p>';
+  return h+list.slice(0,20).map(function(n){
+    return '<div class="rua-item"><div class="t">'+esc(n.title||"Aviso")+
+      '</div><div class="s">'+esc(n.text||"")+"<br>"+esc(fmtDate(n.createdAt))+
+      " • "+esc(n.audience==="online"?"só online":
+        n.audience==="antiga"?"versão abaixo de "+(n.versionBelow||""):"todos")+
+      "</div></div>"}).join("");
+}
+function paRegistroHtml(){
+  var log=(PA.data.pilotAdminLog||[]).slice()
+    .sort(function(a,b){return (b.at||0)-(a.at||0)});
+  var att=(PA.data.pilotAdminAttempts||[]).slice()
+    .sort(function(a,b){return (b.at||0)-(a.at||0)});
+  var h="<h3>Suas ações</h3>";
+  if(!log.length)h+='<p class="muted">Nenhuma ação registrada ainda.</p>';
+  h+=log.slice(0,40).map(function(x){
+    return '<div class="rua-item"><div class="t">'+esc(x.action||"")+
+      '</div><div class="s">'+esc(x.detail||"")+"<br>"+esc(fmtDate(x.at))+
+      "</div></div>"}).join("");
+  h+="<h3>Tentativas de entrar</h3>"+
+    (paUnseenAttempts().length?
+      '<button type="button" class="btn ghost small-btn" data-action="pa-attempts-seen">Marcar como visto</button>':"");
+  if(!att.length)h+='<p class="muted">Nenhuma tentativa registrada.</p>';
+  return h+att.slice(0,40).map(function(a){
+    return '<div class="rua-item"><div class="t">'+(a.ok?"✅ Entrou":"⚠️ Não entrou")+
+      '</div><div class="s">'+esc(fmtDate(a.at))+" • "+esc(a.device||"aparelho")+
+      (a.account?" • conta "+esc(a.account):"")+"</div></div>"}).join("");
+}
+function paOpenPanel(){
+  if(!PILOT_ONLY||!PA.authed)return;
+  var body=PA.tab==="pessoas"?paPessoasHtml():
+    PA.tab==="casos"?paCasosHtml():
+    PA.tab==="grupos"?paGruposHtml():
+    PA.tab==="avisos"?paAvisosHtml():
+    PA.tab==="registro"?paRegistroHtml():paResumoHtml();
+  var h=paHead("Adm do Piloto","Só você. Sem localização, sem conversa.")+
+    '<div class="pilot-sheet-body">'+paTabsHtml()+
+    '<div id="pa-body">'+body+"</div></div>"+
+    '<div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button type="button" class="btn ghost pilot-back" data-action="pa-refresh">Atualizar</button>'+
+    '<button type="button" class="btn dark big" data-action="pa-lock">Travar e sair</button>'+
+    "</div></div>";
+  openSheet(h,"pilot-admin",null);
+  var s=document.getElementById("pa-search");
+  if(s)s.addEventListener("input",function(){
+    PA.query=s.value;
+    var pos=s.selectionStart;
+    var b=document.getElementById("pa-body");
+    if(b)b.innerHTML=paPessoasHtml();
+    var s2=document.getElementById("pa-search");
+    if(s2){s2.focus();try{s2.setSelectionRange(pos,pos)}catch(e){}}
+  });
+}
+async function paAfter(action,target,detail,msg){
+  await paLog(action,target,detail);
+  await paLoad();paOpenPanel();
+  toast(msg,5000);
+}
+async function paAction(action,el){
+  if(!PILOT_ONLY)return;
+  var id=el.getAttribute("data-id")||"";
+  if(action==="pa-version-tap"){paVersionTap();return}
+  if(action==="pa-login"){await paLogin();return}
+  if(action==="pa-support-open"){await paSupportOpen();return}
+  if(action==="pa-support-send"){await paSupportSend();return}
+  if(!PA.authed)return;
+  PA.lastTouch=now();
+  if(action==="pa-device-enable"){await paDeviceEnable();return}
+  if(action==="pa-device-disable"){await paDeviceDisable();return}
+  if(action==="pa-attempts-seen"){
+    lsSet("vv_pa_attempts_seen",now());paOpenPanel();
+    toast("Tentativas marcadas como vistas.");return}
+  if(action==="pa-tab"){PA.tab=el.getAttribute("data-tab")||"resumo";paOpenPanel();return}
+  if(action==="pa-refresh"){await paLoad();paOpenPanel();toast("Painel atualizado.");return}
+  if(action==="pa-lock"){await paLock();closeAllSheets();return}
+  if(action==="pa-block"){
+    var u=(PA.data.pilotUsers||[]).find(function(x){return x.id===id});
+    if(!u)return;
+    var days=Number(fieldVal("pa-block-kind-"+id)||0);
+    var reason=fieldVal("pa-block-reason-"+id).slice(0,120);
+    if(!reason){toast("Escreva o motivo do bloqueio.");return}
+    if(!await confirmBox("Bloquear "+(u.name||"este piloto")+
+      (days?" por 7 dias":" sem prazo")+"? Motivo: "+reason))return;
+    await PA.fs.collection("pilotUsers").doc(id).set({
+      blocked:true,blockedReason:reason,blockedAt:now(),
+      blockedUntil:days?now()+days*24*3600000:0,updatedAt:now()},{merge:true});
+    await paAfter("Bloqueou piloto",id,(u.name||"")+" — "+reason,
+      "Piloto bloqueado. Ele vê o motivo e pode contestar pelo suporte.");
+    return;
+  }
+  if(action==="pa-unblock"){
+    var u2=(PA.data.pilotUsers||[]).find(function(x){return x.id===id});
+    await PA.fs.collection("pilotUsers").doc(id).set({
+      blocked:false,blockedReason:"",blockedAt:0,blockedUntil:0,
+      updatedAt:now()},{merge:true});
+    await paAfter("Desbloqueou piloto",id,u2?u2.name:"",
+      "Piloto desbloqueado.");
+    return;
+  }
+  if(action==="pa-report-resolve"||action==="pa-support-resolve"){
+    var coll=action==="pa-report-resolve"?"abuseReports":"pilotSupport";
+    var reply=fieldVal("pa-reply-"+id).slice(0,300);
+    await PA.fs.collection(coll).doc(id).set({
+      status:"resolvido",adminReply:reply,resolvedAt:now(),
+      updatedAt:now()},{merge:true});
+    await paAfter(action==="pa-report-resolve"?"Resolveu denúncia":"Resolveu suporte",
+      id,reply,"Caso resolvido. Para de avisar.");
+    return;
+  }
+  if(action==="pa-group-close"){
+    var g=(PA.data.pilotGroups||[]).find(function(x){return x.id===id});
+    if(!g)return;
+    var reason2=fieldVal("pa-close-reason-"+id).slice(0,120);
+    if(!reason2){toast("Escreva o motivo para fechar o grupo.");return}
+    if(!await confirmBox("Fechar o grupo "+(g.name||"")+
+      "? Ninguém entra nem fica online nele. Motivo: "+reason2))return;
+    await PA.fs.collection("pilotGroups").doc(id).set({
+      closedByAdmin:true,closedReason:reason2,closedAt:now(),
+      updatedAt:now()},{merge:true});
+    await paAfter("Fechou grupo",id,(g.name||"")+" — "+reason2,
+      "Grupo fechado.");
+    return;
+  }
+  if(action==="pa-notice-send"){
+    var title=fieldVal("pa-notice-title").slice(0,60);
+    var text=fieldVal("pa-notice-text").slice(0,300);
+    var audience=fieldVal("pa-notice-audience")||"todos";
+    var versionBelow=fieldVal("pa-notice-version").slice(0,12);
+    if(!title||!text){toast("Escreva título e texto do aviso.");return}
+    await PA.fs.collection("pilotNotices").add({
+      title:title,text:text,audience:audience,
+      versionBelow:audience==="antiga"?versionBelow:"",
+      active:true,createdAt:now(),
+      expiresAt:now()+14*24*3600000,updatedAt:now()});
+    await paAfter("Enviou aviso","",title+" ("+audience+")",
+      "Aviso enviado. Aparece discreto na próxima abertura do Piloto.");
+    return;
+  }
+}
+/* ----- lado do piloto: suporte, bloqueio e avisos ----- */
+async function paMyCases(){
+  if(!DB.fs||!S.authUid)return [];
+  try{
+    var snap=await DB.fs.collection("pilotSupport")
+      .where("uid","==",S.authUid).limit(20).get();
+    var out=[];
+    snap.forEach(function(d){var x=d.data()||{};x.id=d.id;out.push(x)});
+    return out.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+  }catch(e){return null}
+}
+async function paSupportOpen(){
+  if(!PILOT_ONLY)return;
+  var cases=await paMyCases();
+  var h=paHead("Suporte do Piloto","Conte o problema. A resposta aparece aqui.")+
+    '<div class="pilot-sheet-body">'+
+    '<label class="fl" for="pa-support-text">Sua mensagem</label>'+
+    '<textarea id="pa-support-text" maxlength="500" rows="4" placeholder="Ex.: não consigo ficar online no grupo"></textarea>'+
+    '<button type="button" class="btn red big btn-block mt" data-action="pa-support-send">Enviar</button>';
+  if(cases===null)
+    h+='<p class="small mt">O suporte entra depois da liberação nova do banco. '+
+      "Sua mensagem não se perde: tente de novo mais tarde.</p>";
+  else if(cases.length){
+    h+="<h3>Suas mensagens</h3>"+cases.map(function(c){
+      return '<div class="rua-item"><div class="t">'+
+        (c.status==="resolvido"?"Resolvido":"Aguardando resposta")+
+        '</div><div class="s">'+esc(c.text||"")+"<br>"+esc(fmtDate(c.createdAt))+
+        (c.adminReply?"<br><strong>Resposta:</strong> "+esc(c.adminReply):"")+
+        "</div></div>"}).join("");
+  }
+  h+='</div><div class="pilot-sheet-foot"><button type="button" class="btn ghost big btn-block" data-action="close-sheet">Voltar</button></div>';
+  openSheet(h,"pilot-support",null);
+}
+async function paSupportSend(){
+  var text=fieldVal("pa-support-text").slice(0,500);
+  if(text.length<4){toast("Escreva a mensagem primeiro.");return}
+  var prof=pilotProfileData();
+  try{
+    await DB.fs.collection("pilotSupport").add({
+      uid:S.authUid,name:(prof.name||"Piloto").slice(0,40),
+      text:text,status:"pendente",adminReply:"",
+      appVersion:PILOT_VERSION,createdAt:now(),updatedAt:now()});
+    toast("✅ Mensagem enviada. A resposta aparece aqui no Suporte.",6000);
+    await paSupportOpen();
+  }catch(e){
+    toast("Não consegui enviar agora. Confira a internet e tente de novo.",7000);
+  }
+}
+async function paCheckBlocked(){
+  if(!PILOT_ONLY||!DB.fs||!S.authUid)return null;
+  try{
+    var snap=await DB.fs.collection("pilotUsers").doc(S.authUid).get();
+    if(!snap.exists)return null;
+    var u=snap.data()||{};
+    if(u.blocked&&(!u.blockedUntil||u.blockedUntil>now())){
+      PA.blocked=u;return u;
+    }
+    PA.blocked=null;return null;
+  }catch(e){return null}
+}
+async function paBlockedGate(){
+  var u=await paCheckBlocked();
+  if(!u)return false;
+  var h=paHead("Acesso pausado","")+
+    '<div class="pilot-sheet-body"><p>Seu acesso aos grupos do Piloto foi pausado pela administração.</p>'+
+    (u.blockedReason?'<p><strong>Motivo:</strong> '+esc(u.blockedReason)+"</p>":"")+
+    (u.blockedUntil?'<p class="small">Volta em '+esc(fmtDate(u.blockedUntil))+"."+"</p>":"")+
+    '<p class="small">Acha que foi engano? Conteste pelo suporte.</p></div>'+
+    '<div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '<button type="button" class="btn ghost pilot-back" data-action="close-sheet">Entendi</button>'+
+    '<button type="button" class="btn red big" data-action="pa-support-open">Contestar no suporte</button>'+
+    "</div></div>";
+  openSheet(h,"pilot-blocked",null);
+  return true;
+}
+async function paCheckNotices(){
+  if(!PILOT_ONLY||PA.noticeChecked||!DB.fs)return;
+  PA.noticeChecked=true;
+  try{
+    var snap=await DB.fs.collection("pilotNotices")
+      .where("active","==",true).limit(20).get();
+    var seen=lsGet("vv_pa_notices_seen",{});
+    var online=typeof pgSharing==="function"&&PG.group&&pgSharing();
+    var list=[];
+    snap.forEach(function(d){var n=d.data()||{};n.id=d.id;list.push(n)});
+    list=list.filter(function(n){
+      if(seen[n.id]||n.expiresAt<=now())return false;
+      if(n.audience==="online"&&!online)return false;
+      if(n.audience==="antiga"&&
+         !pilotVersionIsNewer(n.versionBelow,PILOT_VERSION))return false;
+      return true;
+    }).sort(function(a,b){return b.createdAt-a.createdAt});
+    if(!list.length)return;
+    var n=list[0];seen[n.id]=now();lsSet("vv_pa_notices_seen",seen);
+    toast("📣 "+n.title+" — "+n.text,12000);
+  }catch(e){}
+}
+async function paBootChecks(){
+  if(!PILOT_ONLY)return;
+  if(lsGet("vv_pa_owner_device",0)&&(lsGet("vv_pa_fails",0)||0)>0&&
+     !lsGet("vv_pa_local_attempt_warned",0)){
+    lsSet("vv_pa_local_attempt_warned",now());
+    toast("⚠️ Houve tentativa errada de entrar no Adm neste aparelho.",8000);
+  }
+  if(!DB.fs||!S.authUid){setTimeout(paBootChecks,4000);return}
+  await paCheckBlocked();
+  paCheckNotices();
+}
+if(PILOT_ONLY)setTimeout(paBootChecks,6000);
+
+
 /* ---------- perfil do piloto (1.8.61) ----------
    Foto, nome, WhatsApp, moto/placa, chave Pix, valores, ganhos
    e ocorrencias num lugar so, sem poluir a navegacao (entrada
@@ -27382,6 +28104,9 @@ function openPilotProfile(){
     esc(gainsHidden()?"R$ ••••":fmtBRL(ganhosHoje.cents))+pilotPendingTxt()+
     '</span><span class="chev">›</span></button>'+
     (PILOT_ONLY?
+    '<button type="button" class="pilot-row-btn" data-action="pa-support-open">'+
+    '<span class="grow">💬 Suporte do Piloto</span>'+
+    '<span class="chev">›</span></button>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-terms">'+
     '<span class="grow">🔒 Privacidade e termos do Piloto</span>'+
     '<span class="chev">›</span></button>'+
@@ -27393,6 +28118,7 @@ function openPilotProfile(){
     '<span class="grow">📸 Minhas ocorrências</span><span class="vals">'+
     (occN?occN+(occN===1?" guardada":" guardadas"):"nenhuma ainda")+
     '</span><span class="chev">›</span></button>')+
+    (PILOT_ONLY?'<button type="button" class="pa-version" data-action="pa-version-tap">Vapt-vupt Piloto • versão '+PILOT_VERSION+'</button>':"")+
     '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="'+
     (PILOT_ONLY&&S._pilotProfileFromInteractions
@@ -32519,7 +33245,8 @@ async function pgPilotUserCloudSync(){
   if(!u)lsSet("vv_pilot_user",{name:prof.name,phone:pgDirectoryPhone(prof.phone),at:at});
   await DB.fs.collection("pilotUsers").doc(uid).set({
     authUid:uid,name:prof.name,phone:pgDirectoryPhone(prof.phone),
-    createdAt:at,lastUsedAt:now(),updatedAt:now()},{merge:true});
+    createdAt:at,lastUsedAt:now(),updatedAt:now(),
+    appVersion:PILOT_VERSION,appChannel:"piloto"},{merge:true});
   return true;
 }
 async function pgDirectorySync(on){
@@ -34032,6 +34759,7 @@ async function pgSetSharing(on){
     toast("Você ficou offline. Continua no grupo, sem aparecer no mapa.");
     return;
   }
+  if(await paBlockedGate())return;
   if(!(await pgConsentLocation()))return;
   var got=await pgRequestPosition();
   if(!got.pos){
@@ -46690,6 +47418,15 @@ async function doActionInner(action,el){
         closeAllSheets();await pilotHelmetToggleOnline();break;
       case "pilot-profile-open":
         S._pilotProfileFromInteractions=false;openPilotProfile();break;
+      case "pa-version-tap": case "pa-login": case "pa-tab":
+      case "pa-refresh": case "pa-lock": case "pa-block":
+      case "pa-unblock": case "pa-report-resolve":
+      case "pa-support-resolve": case "pa-group-close":
+      case "pa-notice-send": case "pa-support-open":
+      case "pa-device-enable": case "pa-device-disable":
+      case "pa-attempts-seen":
+      case "pa-support-send":
+        await paAction(action,el);break;
       case "pilot-contacts-profile":
         if(!PILOT_ONLY)break;
         PG.menuOpen=false;S._pilotProfileFromInteractions=true;
