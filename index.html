@@ -2342,9 +2342,8 @@ main.courier-map-main .pilot-hud.separado .ph-street{font-size:11.5px;line-heigh
 .pilot-sponsored.cust img{height:150px}
 .pilot-sponsored.cust .ps-name{font-size:17px}
 .pilot-sponsored.cust .ps-offer{font-size:14px}
-/* 1.8.263: logo da parceria NO MAPA, ancorada no ponto exato da
-   loja (marcador Leaflet: anda e gira com o mapa), nunca na
-   lateral da tela. Surge com pulinho leve ao se aproximar. */
+/* miniatura da parceria: surge no mapa, no ponto exato da loja,
+   pulinho leve ao se aproximar, some sozinha. */
 .pfat-map-pin{background:none;border:0}
 .pfat-map-pin .pf-rot{width:50px;text-align:center;
   transform:rotate(var(--map-rot,0deg));transform-origin:50% 100%}
@@ -5203,7 +5202,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
 var APP_VERSION="1.8.210"; /* 1.8.210 principal (dono 22/12): entrada oculta do Adm tambem pelo Perfil do entregador dele: 7 toques na versao no rodape abrem o Acesso restrito, so na conta do Francisco; outro entregador tocando nao acontece nada. Entradas atuais (segurar logo / 7 toques na versao da inicial) ficam. Piloto separado nao muda. */ /* 1.8.202 principal + 1.8.250 Piloto (video do dono 21/12): busca por voz do Ir rapida e tolerante: 5 leituras da voz, Ouvindo enquanto fala, Entendi com alternativas tocaveis, nomes de Imperatriz corrigidos (Dorgival Pinheiro de Sousa), busca para ao achar e mesma rua nao repete. */ /* 1.8.200 principal (dono aprovou 21/12 16:03): icone unificado no V branco com asa amarela, fundo vermelho ate a borda, asa inteira na area segura; Piloto separado nao muda. */ /* 1.8.199 principal (dono 21/12 15:35): faixinha de nova versao so UMA vez ao entrar e so se houver atualizacao de verdade (remota maior que a instalada); sem repetir a cada 5 min, ao voltar ao app ou entre telas. Piloto separado nao muda. */ /* 1.8.198 principal (dono 21/12): bibi+voz da chamada do entregador TEM QUE TOCAR repetindo e so param ao aceitar ou recusar; vigia de som nao depende do aviso de fim da voz do aparelho, sem botao de silenciar; vez expirada que volta no rodizio toca de novo. Piloto separado nao muda. */ /* 1.8.197 principal (dono aprovou 21/12): voz do entregador versao 3 na chamada: bibi + "Pedido na tela! Coletar na [loja] e entregar no [bairro]. Tempo estimado: [tempo]. Voce ganha [taxa]." com dados reais de cada corrida, repetindo sem atropelar ate aceitar/recusar/expirar. Correcao do dono por audio: fala nome da loja, endereco da coleta e endereco completo da entrega (rua, numero, bairro e referencia). Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.267"; /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar; nunca na lateral da tela. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.268"; /* 1.8.268 Piloto separado (dono 23/12): lojas de teste TESTE removiveis em pontos reais de passagem Colina Park/BR-010/Centro (Otica WC com logo, lanchonete, borracharia, posto, farmacia, oficina, apoio, hospital publico); miniatura surge no mapa, no ponto exato da loja, pulinho leve ao se aproximar, some sozinha, rodizio uma por vez; teste sem cobranca, fora do Financeiro e sem Pix. Principal nao muda. */ /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar, some sozinha. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -27813,7 +27812,7 @@ function paReportPdfBlob(r){
     "Ajuda na rua parceira em teste: "+r.ajudaTeste+
     " ativa(s). Instituição pública em teste: "+r.publicoTeste+" ativa(s).");
   txt(42,242,12,"F1","0.25 0.20 0.18",
-    "Como aparece: logo pequena surge no mapa, no ponto exato da loja, ao se aproximar; poucos segundos,");
+    "Como aparece: a miniatura surge no mapa, no ponto exato da loja, com pulinho leve ao se aproximar; some sozinha,");
   txt(42,222,12,"F1","0.25 0.20 0.18",
     "toque opcional e rodízio de uma por vez. Sem virar mapa de anúncios.");
   rect(42,150,511,68,"1 0.96 0.82");
@@ -37309,73 +37308,48 @@ async function pilotSponsoredGo(){
    toque opcional, rodizio UMA por vez com limite. Cadastro no
    Adm Parcerias fica so neste aparelho neste teste. */
 var PFAT_FAKE=[
- {id:"fake-lanche-ze",kind:"loja",name:"Lanche do Zé (teste)",logo:"Z",color:"#B3261E",
-  offer:"Combo do piloto R$ 19,90 (teste)",addr:"Rua de teste, Colina Park",
-  lat:-5.5248,lng:-47.4902,openText:"Aberto agora (teste)",plan:"mes",partner:true},
- {id:"fake-pastel-ana",kind:"loja",name:"Pastel da Ana (teste)",logo:"A",color:"#E07B00",
-  offer:"Pastel + suco R$ 14,90 (teste)",addr:"Av. de teste, Colina Park",
-  lat:-5.5291,lng:-47.4935,openText:"Aberto agora (teste)",plan:"semana",partner:true},
- {id:"fake-marmita-fe",kind:"loja",name:"Marmita Fé (teste)",logo:"F",color:"#0E9F4E",
-  offer:"Marmita do dia R$ 18,90 (teste)",addr:"Rua de teste, Centro",
-  lat:-5.5310,lng:-47.4850,openText:"Aberto até 14h30 (teste)",plan:"mes",partner:true},
- {id:"fake-hospital",kind:"publico",name:"Hospital (teste)",logo:"✚",color:"#0B5FA5",
-  offer:"Utilidade pública — não paga",addr:"Endereço de teste",
-  lat:-5.5275,lng:-47.4880,openText:"24 horas (teste)"},
- {id:"fake-delegacia",kind:"publico",name:"Delegacia (teste)",logo:"★",color:"#33415C",
-  offer:"Utilidade pública — não paga",addr:"Endereço de teste",
-  lat:-5.5302,lng:-47.4908,openText:"24 horas (teste)"},
- {id:"fake-escola",kind:"publico",name:"Escola (teste)",logo:"E",color:"#5B4B8A",
-  offer:"Utilidade pública — não paga",addr:"Endereço de teste",
-  lat:-5.5259,lng:-47.4951,openText:"Seg a sex (teste)"},
- {id:"fake-faculdade",kind:"publico",name:"Faculdade (teste)",logo:"🎓",color:"#14635D",
-  offer:"Utilidade pública — não paga",addr:"Endereço de teste",
-  lat:-5.5330,lng:-47.4790,openText:"Seg a sáb (teste)"},
- {id:"fake-prefeitura",kind:"publico",name:"Prefeitura (teste)",logo:"P",color:"#7A5200",
-  offer:"Utilidade pública — não paga",addr:"Endereço de teste",
-  lat:-5.5288,lng:-47.4822,openText:"Seg a sex, horário comercial (teste)"},
- {id:"fake-borracharia-1",kind:"ajuda",cat:"borracharia",name:"Borracharia do Zé (teste)",logo:"B",color:"#B3261E",
-  offer:"Pneu de moto (teste)",addr:"Rua de teste, Colina Park",lat:-5.5262,lng:-47.4910,
-  openText:"Aberto agora • até 22h (teste)",partner:true},
- {id:"fake-borracharia-2",kind:"ajuda",cat:"borracharia",name:"Borracharia Central (teste)",logo:"B",color:"#555",
-  offer:"Pneu e câmara (teste)",addr:"Av. de teste, Centro",lat:-5.5305,lng:-47.4862,
-  openText:"Aberto agora • 24h (teste)"},
- {id:"fake-borracharia-3",kind:"ajuda",cat:"borracharia",name:"Borracharia da Esquina (teste)",logo:"B",color:"#777",
-  offer:"Conserto rápido (teste)",addr:"Rua de teste, bairro vizinho",lat:-5.5215,lng:-47.4960,
-  openText:"Aberto agora • até 20h (teste)"},
- {id:"fake-posto-1",kind:"ajuda",cat:"posto",name:"Posto Parceiro (teste)",logo:"⛽",color:"#0E9F4E",
-  offer:"Gasolina e calibragem (teste)",addr:"Av. de teste",lat:-5.5280,lng:-47.4870,
-  openText:"Aberto agora • 24h (teste)",partner:true},
- {id:"fake-posto-2",kind:"ajuda",cat:"posto",name:"Posto da Avenida (teste)",logo:"⛽",color:"#555",
-  offer:"Gasolina (teste)",addr:"Av. de teste, Centro",lat:-5.5322,lng:-47.4838,
-  openText:"Aberto agora • até 23h (teste)"},
- {id:"fake-farmacia-1",kind:"ajuda",cat:"farmacia",name:"Farmácia Parceira (teste)",logo:"✚",color:"#0B5FA5",
-  offer:"Remédio e curativo (teste)",addr:"Rua de teste",lat:-5.5270,lng:-47.4928,
-  openText:"Aberto agora • 24h (teste)",partner:true},
- {id:"fake-farmacia-2",kind:"ajuda",cat:"farmacia",name:"Farmácia do Bairro (teste)",logo:"✚",color:"#555",
-  offer:"Farmácia (teste)",addr:"Rua de teste, Colina Park",lat:-5.5240,lng:-47.4945,
-  openText:"Aberto agora • até 22h (teste)"},
- {id:"fake-oficina-1",kind:"ajuda",cat:"oficina",name:"Oficina Moto Parceira (teste)",logo:"🔧",color:"#E07B00",
-  offer:"Mecânica de moto (teste)",addr:"Rua de teste",lat:-5.5296,lng:-47.4894,
-  openText:"Aberto agora • até 18h (teste)",partner:true},
- {id:"fake-oficina-2",kind:"ajuda",cat:"oficina",name:"Oficina do Bairro (teste)",logo:"🔧",color:"#555",
-  offer:"Mecânica e peças (teste)",addr:"Rua de teste, bairro vizinho",lat:-5.5232,lng:-47.4866,
-  openText:"Aberto agora • até 18h (teste)"},
- {id:"fake-apoio-1",kind:"ajuda",cat:"apoio",name:"Ponto de apoio (teste)",logo:"💧",color:"#14635D",
-  offer:"Água, banheiro e sombra (teste)",addr:"Praça de teste",lat:-5.5266,lng:-47.4888,
-  openText:"Aberto agora (teste)",partner:true},
- {id:"fake-apoio-2",kind:"ajuda",cat:"apoio",name:"Apoio do corre (teste)",logo:"💧",color:"#555",
-  offer:"Água e descanso (teste)",addr:"Rua de teste",lat:-5.5318,lng:-47.4918,
-  openText:"Aberto agora (teste)"}
+ {id:"teste-lanchonete-colina",kind:"loja",name:"TESTE — Lanchonete do Colina",logo:"L",color:"#B3261E",
+  offer:"Combo do piloto (teste)",addr:"Av. Moacir Campos Milhomem, Colina Park (ponto de teste)",
+  lat:-5.56699,lng:-47.458986,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-borracharia-colina",kind:"ajuda",cat:"borracharia",name:"TESTE — Borracharia do Colina",logo:"B",color:"#333333",
+  offer:"Pneu de moto (teste)",addr:"Av. Colina Park, Colina Park (ponto de teste)",
+  lat:-5.5649,lng:-47.4613,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-farmacia-colina",kind:"ajuda",cat:"farmacia",name:"TESTE — Farmácia do Colina",logo:"✚",color:"#0B5FA5",
+  offer:"Remédio e curativo (teste)",addr:"Colina Park (ponto de teste)",
+  lat:-5.5651,lng:-47.4578,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-oficina-colina",kind:"ajuda",cat:"oficina",name:"TESTE — Oficina de Moto do Colina",logo:"🔧",color:"#E07B00",
+  offer:"Mecânica de moto (teste)",addr:"Colina Park (ponto de teste)",
+  lat:-5.5672,lng:-47.4611,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-apoio-colina",kind:"ajuda",cat:"apoio",name:"TESTE — Ponto de Apoio do Colina",logo:"💧",color:"#14635D",
+  offer:"Água, banheiro e sombra (teste)",addr:"Colina Park (ponto de teste)",
+  lat:-5.5670,lng:-47.4576,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-posto-br010",kind:"ajuda",cat:"posto",name:"TESTE — Posto da BR-010",logo:"⛽",color:"#0E9F4E",
+  offer:"Gasolina e calibragem (teste)",addr:"Marginal BR-010, perto do Imperial Shopping (ponto de teste)",
+  lat:-5.529013,lng:-47.4704,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-otica-wc",kind:"loja",name:"TESTE — Ótica WC",logo:"W",color:"#111111",
+  artData:"data:image/jpeg;base64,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",
+  offer:"Óculos e exame de vista (teste)",addr:"Av. Dorgival Pinheiro de Sousa, Centro (ponto de teste)",
+  lat:-5.525591,lng:-47.478835,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-lanchonete-centro",kind:"loja",name:"TESTE — Lanchonete do Centro",logo:"L",color:"#7A2E0E",
+  offer:"Lanche do piloto (teste)",addr:"Centro (ponto de teste)",
+  lat:-5.5310,lng:-47.4850,openText:"Aberto agora (teste)",plan:"mes",partner:true},
+ {id:"teste-hospital-municipal",kind:"publico",name:"TESTE — Hospital Municipal (Socorrão)",logo:"✚",color:"#0B5FA5",
+  offer:"Utilidade pública — não paga",addr:"Rua Benedito Leite, 861, Centro",
+  lat:-5.530593,lng:-47.480926,openText:"24 horas (teste)"}
 ];
 function pfatCfg(){return lsGet("vv_pfat_teste",{})||{}}
 function pfatSave(c){lsSet("vv_pfat_teste",c)}
 function pfatList(){
-  var cfg=pfatCfg();if(cfg.removed)return[];
+  var cfg=pfatCfg();
   var cloud=lsGet("vv_pfat_cloud",[])||[];
   var byId={};
-  PFAT_FAKE.forEach(function(x){byId[x.id]=Object.assign({},x,{fake:true})});
-  (cfg.custom||[]).forEach(function(x){if(x&&x.id)byId[x.id]=Object.assign({},x)});
-  cloud.forEach(function(x){if(x&&x.id)byId[x.id]=Object.assign({},byId[x.id]||{},x)});
+  if(!cfg.removed)
+    PFAT_FAKE.forEach(function(x){byId[x.id]=Object.assign({},x,{fake:true})});
+  (cfg.custom||[]).forEach(function(x){
+    if(x&&x.id&&String(x.id).indexOf("fake-")!==0)byId[x.id]=Object.assign({},x)});
+  cloud.forEach(function(x){
+    if(x&&x.id&&String(x.id).indexOf("fake-")!==0)
+      byId[x.id]=Object.assign({},byId[x.id]||{},x)});
   return Object.keys(byId).map(function(id){
     var y=byId[id],o=cfg[id]||{};
     ["name","kind","cat","addr","phone","offer","logo","color","artData",
@@ -37505,7 +37479,7 @@ function paPartnerChargeCents(x){
   return total;
 }
 function paPartnerPixHtml(x){
-  if(!x||x.kind==="publico"||x.paid)return "";
+  if(!x||x.fake||x.kind==="publico"||x.paid)return "";
   var total=paPartnerChargeCents(x);
   return '<p class="small">💠 Pagar no Pix: <strong>'+fmtBRL(total)+
     "</strong> (centavos quebrados para identificar quem pagou).<br>"+
@@ -37541,7 +37515,8 @@ function paPartnerPlanTxt(x){
     :"Mensalidade — "+fmtBRL(p.mesCents);
 }
 function paFinanceTotals(){
-  var list=pfatList().filter(function(x){return x.kind==="loja"||(x.kind==="ajuda"&&x.partner)});
+  var list=pfatList().filter(function(x){return !x.fake&&
+    (x.kind==="loja"||(x.kind==="ajuda"&&x.partner))});
   var d=new Date(),m0=new Date(d.getFullYear(),d.getMonth(),1).getTime();
   var t={recebido:0,receber:0,vencendo:0,atrasado:0};
   list.forEach(function(x){
@@ -37698,7 +37673,8 @@ function paFotosHtml(){
 }
 function paFinanceiroHtml(){
   var t=paFinanceTotals();
-  var list=pfatList().filter(function(x){return x.kind==="loja"||(x.kind==="ajuda"&&x.partner)})
+  var list=pfatList().filter(function(x){return !x.fake&&
+    (x.kind==="loja"||(x.kind==="ajuda"&&x.partner))})
     .sort(function(a,b){return (a.paid?1:0)-(b.paid?1:0)||(a.dueAt||0)-(b.dueAt||0)});
   var h="<h3>Financeiro das parcerias</h3>"+
     '<p class="small">'+esc(pfatPriceTxt())+
@@ -37735,7 +37711,8 @@ function pfatCandidates(){
   /* 1.8.263: so surge no percurso, ao se aproximar (<=900 m,
      com GPS e coordenada exata da loja) */
   var list=pfatList().filter(function(x){
-    return x.active&&(x.kind==="loja"||x.kind==="publico")&&
+    return x.active&&(x.kind==="loja"||x.kind==="publico"||
+      (x.kind==="ajuda"&&x.partner))&&
       x.lat!=null&&x.lng!=null&&x._distKm!=null&&x._distKm<=0.9});
   /* publico primeiro; depois mais perto; rodizio evita repetir */
   list.sort(function(a,b){
@@ -37818,8 +37795,9 @@ function pfatStart(){
   PFAT.timer=setInterval(pfatTick,1000);
 }
 function pfatThumbHtml(){
-  /* 1.8.263: sem surgimento lateral — a logo vive no mapa, no
-     ponto exato da loja (pfatShow). Aqui so liga o vigia. */
+  /* a miniatura surge no mapa, no ponto exato da loja
+     (pfatShow), pulinho leve ao se aproximar, some sozinha.
+     Aqui so liga o vigia. */
   if(!PILOT_ONLY)return"";
   setTimeout(pfatStart,50);
   return "";
@@ -37904,9 +37882,14 @@ function pfatInstrucoes(){
     '<button type="button" class="pilot-x" data-action="close-sheet" aria-label="Fechar">✕</button></div>'+
     '<p class="pilot-sub">2 dias de teste. Tudo fictício, sem cobrança.</p></div>'+
     '<div class="pilot-sheet-body">'+
+    '<div class="card"><p style="margin:0"><strong>Onde passar (lojas de teste)</strong><br>'+
+    "• <strong>Colina Park</strong> — Av. Moacir Campos Milhomem e Av. Colina Park: lanchonete, borracharia, farmácia, oficina e ponto de apoio.<br>"+
+    "• <strong>BR-010</strong>, perto do Imperial Shopping: posto.<br>"+
+    "• <strong>Centro</strong> — Av. Dorgival Pinheiro de Sousa: Ótica WC; Rua Benedito Leite: Hospital Municipal; lanchonete do Centro.<br>"+
+    "Tudo marcado <strong>TESTE</strong>, sem cobrança. Remova em Adm › Parcerias.</p></div>"+
     '<div class="card"><p style="margin:0"><strong>Como testar</strong><br>'+
-    "1. Fique no mapa ou comece um trajeto.<br>"+
-    "2. Ao se aproximar de uma loja parceira, a <strong>logo surge no mapa, no ponto exato da loja</strong>, com um pulinho leve.<br>"+
+    "1. Fique no mapa ou comece um trajeto passando por um desses pontos.<br>"+
+    "2. Ao se aproximar, a <strong>miniatura surge no mapa, no ponto exato da loja</strong>, com um pulinho leve.<br>"+
     "3. Ela fica <strong>7 segundos</strong> e some sozinha. Tocar é opcional.<br>"+
     "4. Depois de um tempo surge outra: <strong>rodízio, uma por vez</strong>, no máximo 8 por hora.<br>"+
     "5. Hospital, delegacia, escola, faculdade e prefeitura têm <strong>prioridade</strong> e não pagam.<br>"+
@@ -38058,7 +38041,8 @@ function paParceriasHtml(){
       (x.partner?' <span class="pfat-partner">★ PARCEIRO</span>':"")+
       (x.fake?' <span class="pfat-partner">TESTE</span>':"")+'</div>'+
       '<div class="s">'+esc(paPartnerPlanTxt(x))+" • "+(x.active?"ativa":"pausada")+
-      (x.kind!=="publico"?" • "+(x.paid?"✅ pago":"devendo"):"")+
+      (x.fake?" • sem cobrança (teste)"
+        :x.kind!=="publico"?" • "+(x.paid?"✅ pago":"devendo"):"")+
       "<br>"+esc(x.offer||"")+
       (x.addr?"<br>📍 "+esc(x.addr):"")+
       (x.phone?"<br>📱 "+esc(fmtPhone(x.phone)):"")+
