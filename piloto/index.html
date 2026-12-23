@@ -37,22 +37,24 @@
   var code=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""):"";
   var dm=q.match(/[?&]destino=([^&#]+)/);
   var dest=dm?dm[1]:"";
+  var lm=q.match(/[?&]loja=([^&#]+)/);
+  var loja=lm?decodeURIComponent(lm[1]).replace(/[^A-Za-z0-9_-]/g,""):"";
   var web=/[?&]web=1(?:&|$)/.test(q);
   var android=/Android/i.test(navigator.userAgent||"");
-  var webUrl="../?app=piloto"+(code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":"#/piloto");
-  var fallback=location.origin+location.pathname+"?grupo="+encodeURIComponent(code)+"&web=1";
-  var intent="intent://grupo/"+encodeURIComponent(code)+
+  var webUrl="../?app=piloto"+(loja?"&loja="+encodeURIComponent(loja)+"#/piloto":code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":"#/piloto");
+  var fallback=location.origin+location.pathname+(loja?"?loja="+encodeURIComponent(loja):"?grupo="+encodeURIComponent(code))+"&web=1";
+  var intent="intent://"+(loja?"grupo/loja-"+encodeURIComponent(loja):"grupo/"+encodeURIComponent(code))+
     "#Intent;scheme=vaptpiloto;package=br.com.vaptvupt.piloto;"+
     "S.browser_fallback_url="+encodeURIComponent(fallback)+";end";
   var btn=document.getElementById("open-app");
   var webBtn=document.getElementById("open-web");
   var msg=document.getElementById("msg");
   webBtn.href=webUrl;
-  if(code.length>=12&&android&&!web){
+  if((loja||code.length>=12)&&android&&!web){
     btn.href=intent;
     btn.style.display="block";
     webBtn.style.display="block";
-    msg.textContent="Toque no botão para entrar direto no aplicativo instalado.";
+    msg.textContent=loja?"Toque no botão para abrir a loja direto no aplicativo instalado.":"Toque no botão para entrar direto no aplicativo instalado.";
     /* Tenta abrir sozinho; se o Chrome bloquear, o botao grande
        ja esta na tela e um toque abre o app. */
     setTimeout(function(){try{location.href=intent}catch(e){}},60);
