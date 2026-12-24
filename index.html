@@ -35539,7 +35539,7 @@ function pgContactsHomeHtml(){
   var h=pgContactsMenuHtml()+
     '<div class="pg-search-round"><span aria-hidden="true">🔎</span>'+
     '<input type="search" id="pg-contacts-search" '+
-    'placeholder="Pesquisar contato, grupo ou cliente" aria-label="Pesquisar contato, grupo ou cliente" '+
+    'placeholder="'+(pilotLivre()?"Pesquisar contato ou grupo":"Pesquisar contato, grupo ou cliente")+'" aria-label="'+(pilotLivre()?"Pesquisar contato ou grupo":"Pesquisar contato, grupo ou cliente")+'" '+
     'autocomplete="off" value="'+esc(q)+'"></div>';
   if(PG.directoryMsg)
     h+='<div class="okbox mb" role="status">'+esc(PG.directoryMsg)+'</div>';
