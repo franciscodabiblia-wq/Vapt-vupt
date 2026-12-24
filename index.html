@@ -2551,7 +2551,7 @@ html[data-theme="dark"] main.courier-map-main .pilot-rail .cmap-fab.pilot-risk-s
 .cmap-top.pilot-home-top .pb-name{font-size:13.5px}
 .cmap-top.pilot-home-top .pb-phrase{font-size:9px}
 .cmap-top.pilot-home-top .cmap-earnings{flex:none;min-height:44px;
-  padding:3px 10px 3px 8px;gap:6px;margin-left:0}
+  padding:3px 10px 3px 8px;gap:6px;margin-left:auto}
 .cmap-top.pilot-home-top .cmap-earnings .e-v{font-size:16.5px}
 .cmap-top.pilot-home-top .cmap-earnings .e-l{font-size:8.5px}
 .cmap-top.pilot-home-top .cmap-earnings .e-chev{font-size:16px}
@@ -2699,6 +2699,7 @@ html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-contatos{color:#FF8
 .pilot-tabbar.separado .pilot-tab-menu .pt-helmet .pilot-helmet{
   width:52px;height:52px}
 .pilot-tabbar.separado .pilot-tab-menu .pt-l{font-size:10.5px;margin-top:1px}
+/* 1.8.282 barra Cliente */ .pilot-tabbar.separado{grid-template-columns:.9fr 1.05fr 62px 1.1fr .95fr}
 /* 1.8.226 (dono, so Piloto): Grupo+Contatos+Clientes viram um
    botao Pessoas. Barra: Ir | Pessoas | Menu | Loja | Ganhos |
    Perfil, letras maiores. Principal nao usa .separado. */
@@ -2708,6 +2709,49 @@ html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-contatos{color:#FF8
 .pilot-tabbar.separado .pilot-tab.pt-pessoas{color:var(--red-dark)}
 html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-pessoas{color:#FF8A8A}
 .pilot-tabbar.separado .pilot-tab.pt-pessoas .app-ic{width:25px;height:25px}
+/* 1.8.283 (dono, so Piloto separado): harmonizar barra e
+   centralizar capacete. Colunas simetricas 1fr 1fr 72px 1fr 1fr:
+   esquerda = direita, capacete no centro exato. Regra final,
+   vence as antigas de 6/7/8 colunas. */
+.pilot-tabbar.separado{grid-template-columns:1fr 1fr 72px 1fr 1fr;
+  padding:6px 6px 7px;align-items:end}
+.pilot-tabbar.separado .pilot-tab{min-height:54px;gap:3px;
+  padding:5px 2px 2px;border-radius:16px;justify-content:flex-end}
+.pilot-tabbar.separado .pilot-tab .app-ic{width:24px;height:24px}
+.pilot-tabbar.separado .pilot-tab .pt-l{font-size:11px;line-height:1.08;
+  font-weight:900;white-space:nowrap;text-align:center}
+.pilot-tabbar.separado .pt-group-l{font-size:10.5px;line-height:1.08}
+.pilot-tabbar.separado .pilot-tab.pt-pessoas,
+.pilot-tabbar.separado .pilot-tab.pt-loja,
+.pilot-tabbar.separado .pilot-tab.pt-cliente{color:var(--red-dark)}
+html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-pessoas,
+html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-loja,
+html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-cliente{color:#FF8A8A}
+.pilot-tabbar.separado .pilot-tab.pt-ir{min-height:54px;margin:0 2px;
+  border-width:1.5px;border-radius:16px}
+.pilot-tabbar.separado .pilot-tab.pt-ir .app-ic,
+.pilot-tabbar.separado .pilot-tab.pt-pessoas .app-ic,
+.pilot-tabbar.separado .pilot-tab.pt-loja .app-ic,
+.pilot-tabbar.separado .pilot-tab.pt-cliente .app-ic{width:24px;height:24px}
+.pilot-tabbar.separado .pilot-tab.pt-ir .pt-l{font-size:11px}
+.pilot-tabbar.separado .pilot-tab-menu{align-items:center;gap:2px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet{width:62px;height:62px;
+  margin-top:-34px;margin-left:auto;margin-right:auto}
+.pilot-tabbar.separado .pilot-tab-menu .pt-helmet .pilot-helmet{
+  width:50px;height:50px}
+.pilot-tabbar.separado .pilot-tab-menu .pt-l{font-size:11px;line-height:1.08;
+  margin-top:0;text-align:center}
+/* 1.8.290 modo Trabalho/Livre: seletor simples, padrao compacto */
+.pilot-mode-switch{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(20,16,12,.88);border:1.5px solid rgba(255,204,0,.55)}
+.pilot-mode-switch button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;padding:6px 14px;white-space:nowrap}
+.pilot-mode-switch button.on{background:linear-gradient(180deg,#F01822,#C40010);color:#fff}
+.pilot-mode-switch.in-sheet{margin:0 0 10px;background:var(--card);border-color:var(--line)}
+.pilot-mode-switch.in-sheet button{color:inherit}
+.pilot-mode-switch.in-sheet button.on{color:#fff}
+.pilot-mode-note{font-size:12.5px;font-weight:750;opacity:.78;margin:-4px 2px 10px}
+.cmap-top.pilot-home-top .pilot-mode-switch{margin-left:auto}
+.pilot-tabbar.separado .pilot-tab.pt-casa,.pilot-tabbar.separado .pilot-tab.pt-fav{color:var(--red-dark)}
+html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-casa,html[data-theme="dark"] .pilot-tabbar.separado .pilot-tab.pt-fav{color:#FF8A8A}
 .pg-simple{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;
   margin:2px 0 6px}
 .pg-simple button,.pg-simple a{min-height:50px;border-radius:14px;
@@ -5274,7 +5318,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,UklGRt4NAABXRUJQVlA4ININAACwRwCdASoAAecAPm00lEakP6IhLBY6W/ANiWJu1V9JAUYaZ+qv8r2+Hber/kz/fP2z7CDfXvl+Pv4u5H3n/lP6H/mPt5+b//C9Sn6U/4HuBfqd/x/S59UPmA/X79hfee/1n+79kX5c/rN8gH8s/nv/g7Gb9vfYQ/kv+S/+3rjftx/9fl5/a792vaN//Os2eZuyP/Mcnf6q5TjzBxb/F7UCeB2gVm/qU93PM9/SzYAP5D/d/SK0svWJhQ60aH7YzGZQbyCc3Chi/HF+OL7LRFrL5vibJbpevZBcp8dHPxf+hkZwm7DZcWK05/dQEr+PTXiMiT2oY45ZdX/xlB4aqOS/f8NaEsuBbszql0624LipjVCsj0GOD+dxx2nU4uxmDwOcPqTBwW7evs4vvvYLLPfc1OAhxhQpoEsKapokTpfoqawpBcpFICaf060tJkn/rM6xQ1+G+E3Ei8G4OlEhGjtAApadIresWOSgO1t+2R9FpGm/lFlzEFUii1iEqy4vFZl8xhqqtK+3Ot9dktl2F+PLfJHOowVCvsNDCLXOVN74cZ7CWQa27I5DmVADtZprlCb2LStW1WlUVcW97/sCP+CdqufdyYzojDg9nsgwJm4ZOB4LNFfMWxLtkt+w17NsiWnGNI5MZiUs5y84PvunAPlqDPyqBjqTUNi4SvO9BQM0SL9DYSKhrkr4HwEiQGDEbeXW8sMBjSdLf4ybFtU9sxLzLoZTL1O5sUhly++7imPu4QHakXjWLJtyug6N5ZTZZilXbL6c9SAA/vzzZ++EBJaFv/3z4whI4rtyTultSWMDiftrCOxoo0XXcFqCgPVQDatxuW4/mgBukXs6qMfAhDvvwy9Zr05vpmseGR/6ov/TPg50mUr4xImCK+je2zKxIYkMSGEEsgDpgiFgDpqRYPBSPuyBgzmKxBpvADV4yPoOVVluvIW04PsBh2pcjg1jCnMmr+7J56ADN/1SmnzKyJkpmAN1vVRN4vapa3nVtTbqyzj3h2iUlL/4JQ5HXw0EGmc8v7r0BgneiYSjDuiX5oi31qixPdZjlphVz0VM7a4sIWxdTNdEw6/Yn920/wGIW1UjnpOmZCZaqiTU+LFwNRr5S3ifnfBOQOfB11xD+wfK6evVC1rGXO498Aa55MdydyuoMsJxjSWxLvIr95l7DE9LFPZKis/vwmJIjLO23+EWRkRcPSHz/6LajNq8OqXq77tO1lGzfnxUnpJebs4hjMOF/W7SqHE8qOrKyL0VYW4nNc78LfZLAdlbvG8O/uoywEtqPeaGd/gzx12h9smx+Mz/PgvPivFtFj2wUyOCxUlMVBZ9HViQuxxo5oNqdUwtQL0d6rxLoF++lZ65tynWN4Um2/Qm1WF1IdMyDxud3uz8b6+sJHulxTXzduyRQnFXtzt8DkLWC9xl0uLaWEWL1YCCQ7hb/PmPsCN0WSS6nQkX7UNJfoYrSuLgxbwniZ43oU90+4z4/X6tebV1rSqUwXQ1Df4ISSUe9fgESsZ9R7Pc62qyAE7jFqebfUAqdK4nnoVUihTtpSnEmrB2nlvd4A2WB0UGGMNZ8YJPw2zyqcQuTYzvkdPYJLn6pSRBeaV23s+wWGMxjPvUzQlKLENXVYCH+T6gwFMi2NxsL3xkyX8Xpb52KzOe+6j/JJMkng23mWPYZoUgpj7kliGEka/gVSZ0mvSfd8EohWxOyN7AvdnbACE4PDQrmJQgzRG52A0vRM6bcFrSGcs8RUemWigNMBO9z5tVh1mli9nisODxrmI9IweLnYztgnqOP6fGpbX4ap0w7aevUXh91ubfg+qHbQTDYxg8ZfUA0kzUZULIQ98lLNC0eOBZE/BnYGFLiQMfSDQJhUK4g2Uq7xVPbcXVsGWlC15whk5QSf89mXxZl7WYVrgACFG3awSdtHkIn5kY21PVh7Wg9JckCsy/IC+zP4OCbRRyPo4xr7e9o6xAc9J+hAMgf49GUUkINaowRBCK5cht7frHie0EFynIQgupIKGOXznSnhGlrW6Gc1LZoltLEN8+93KkL6pt5XpKlS9ppJahr1xy3VjKH1GX0ieN8LqJ+9EUHbHx7ugMmyKRJuOn/bDTQgljRuJn6nC1D5JWH0AHLDXbCWQAHB/TvVjhpRiacQwApZ4wspcwXBgLNsqFT6ks68hI4Wln87Oc4rkLWIP1lKW7/sAvwob8UhJ45pIy8orczPcWy0yMZkujKsck7hORGp+JD2mCTdxH6JQ/owq3fhSD2YKzrs1Iel2LFCRRbQd2/AnwEJXYHV3rucxYr1t91VefRIL0B2qChw2q93/magth8a7N/cGIHP0sKIrh2IwCpHcCMyn2ONUIdgpgACsBDsXEDhqdnDRJNmNVJ3m76UF6riWq0kUfKn48FEdLomMOlcSxe7coj6dygpSg2Z931PQj99GLx3mOCFyYHsihilVxsERlexy1XjQAqTJ98WAmneSIi0aZvlKIXlw6K0PUeWcy9AQ/IQ9+IJoW5AzU8H98RruBY3GUvSGz+GNFzmjefFhvzUU9NdUuTnu1DG4VaMzt4Fe5Jn76f2jnQ4MrfNlPv0Zt2Wa+EYySpfDPAm3ASbKqqT/9JNT4sz74RaYbsPH7y0dV9tZ3WsLZo8Juni8g9I1ht9o3haZaFKz89KB0LcTCawWKNhb6ke2N8qf16oOaZxOy2pr6KeF9uh/Ynr5pAWKxKK887AYmxF74wx33tC7ztdJgYVpk9WlxKLAZjbWPKReoDLBcuH+X8q4O/GG0liQxvY/jl5Apdiw4tZhkA44V6oqGMJ1bpULCoUxVyt+2eqilgbXf7op6+OFaTEzdk7b9xTErVj9lQfJhEZswa0G4vFPAYPN48/LF8Mw/Qd+0z1H73z4GhqlsdKHG/QXSLGrlO2tYeCxKDzogISHJp8BlRh5F20nR7wIi6SPhUvr7j0PbBFgFX4W/1L2RO4/yVC6ZzS18uyqm8a8xjwxZJ7EmChR/hlqtFdc7L+PvUX5B8XUCMltK772IE1v/xLG7pBNqQVBAQpYCOEkofkByrmnGFJTMRrgwEJzXiI6b5MI9P22Mj0N/ZrxV7rpRk4MqM5GHjc6sCKVRw9CthBV/wN3sZMFz8Z3uWqqj8R5kdCkNOJ13HzX0J1H8EfsDMZ7angDNZ4PE2miO82w+aLnzZd5u6qFL2RP0J5XdjQVECUl7Jn7Q4ePkplqkR9b+hHdJfZNAPG1IHPk260S/snrIQ3zY2SqA2BbyuLpUxl3cY56SY6x2rUTnOuRaNX5NP8ksArf6KA8nV5D2iMW6uyvC+/OGIj+59wTVD8jWM9al8YQnwaENDDyPETNH8tAL6JFNdCj348PMlIqgzz/XgTay+AG14iA0gBEfn2CLrAmxN5x096iXxcP9qJLfteVL05XjCnfcczrYUpBbZzpW5KIrYhepvzsgTP7QMIQyuvbVLdT1AJAa+ftbpL/exLog3WiWk+c3gYC50/E/1yyDuHu8bT4z++Nw6FF2P/Qud+7oH3F3T3/ccgU+AVWLlAr+qexnUyDICmCFscttGqsjU4iltgxGHrvZc2+nwXQOpd65rjqJSVNWJpTel5hIBQKqBoWFi0zL/spFBgPCWc9oY8Cz67iWo+5WWEgWoWK7o+3VIeM/f0IsHIAoWA9NV308nP6lBTLNFUqYB9uc7JaD8EdKMR2DnPA7iHSq/JKKe4xU6XZU75uwSq3s1PPM9Kv0hhrrYZvBFgXCEqk0HHxi/dYdn41EqMxVZH6kK/bVURY2uXZFfzL9Kci69YTwd2GrwHlDIZyH0owXbp1h7PrXySDdmfdQcT+fIHfD691hDWcnbZRetV/Arn07OlYVyf3NJlRTGgeWfAG9imNgqgQHsyBQysgWTFq6LUJ1JUuhSYkpV05nZwfW8zWY04UhIGOS4xz4Y+0PIMBkTYJXYctwvOT1KttfbbI20dbkNdwz5BgwMCQsCABpo6PYgWdzhfoB4R53A5xA+2G3S+mHUCWwhTS44sjzGIUaWxe2PRJErZJd4SoQ026pnQ4plxz6aI8CnHt1YtjyXSpU2da2EIBxH4P8FlR55FXppSszfWynrwJhMlUjy0KrIlg+oRvl9qzJoeHYS4OylZsnlvDhu0YIieq+MR26XeDFMP9NgZg+sPVVJ401WmLBMPz2zIHZz2tSf63xK+HLzIzNQ4Mxk/SoImkZ+oQ3TWzYMjUxBq/TVUFtWQpAIMBJKJ4maOFhVaI7FV6QdNJ/F/OsujzRpTZ9nhFU7Cr81jgjFthl5YteFVySGcWppC/Mrx/8Sbl3T5WZr2FKPO4R4JPi70bbTAk7PK2xrWuwlqsBIyXVz4Sy0j3AdI8MDhDeT0S9tTCAFRsKp5pS79xLfyDuNmbt01fP+OSSQBngFW/QCdrSQ6GIB2a3qHU2g+2ku2PM2acRfzWQzCA8qjJGWrUUtDFF/+Yv0TEX7ptL3Gx8UdqfVcl1KxIRIVFEOq583zAoWOZ30KAdIF53Pn1+9A9BdNSwg/DUSAo+DNsLpbuZmFWowdWXA0ehV8N2vK68JFpDSOymqEFRE0B8tJpUQTgc4ucAmw9J/jJH5A2WVIjwGNB2a0D1w7lUF/f4bmNvTMzY+WbtMIUYqEqf+puotMTLMi32AZ6Hn/UoIglfKhuYFQCnaNsfyvXKhfBGykiwu4IwZCCsBDCCVoTMKIx9Q9M5MatlAW51JWMGpjykXU1dHxi1Z4bWhAAA";
 var APP_VERSION="1.8.210"; /* 1.8.210 principal (dono 22/12): entrada oculta do Adm tambem pelo Perfil do entregador dele: 7 toques na versao no rodape abrem o Acesso restrito, so na conta do Francisco; outro entregador tocando nao acontece nada. Entradas atuais (segurar logo / 7 toques na versao da inicial) ficam. Piloto separado nao muda. */ /* 1.8.202 principal + 1.8.250 Piloto (video do dono 21/12): busca por voz do Ir rapida e tolerante: 5 leituras da voz, Ouvindo enquanto fala, Entendi com alternativas tocaveis, nomes de Imperatriz corrigidos (Dorgival Pinheiro de Sousa), busca para ao achar e mesma rua nao repete. */ /* 1.8.200 principal (dono aprovou 21/12 16:03): icone unificado no V branco com asa amarela, fundo vermelho ate a borda, asa inteira na area segura; Piloto separado nao muda. */ /* 1.8.199 principal (dono 21/12 15:35): faixinha de nova versao so UMA vez ao entrar e so se houver atualizacao de verdade (remota maior que a instalada); sem repetir a cada 5 min, ao voltar ao app ou entre telas. Piloto separado nao muda. */ /* 1.8.198 principal (dono 21/12): bibi+voz da chamada do entregador TEM QUE TOCAR repetindo e so param ao aceitar ou recusar; vigia de som nao depende do aviso de fim da voz do aparelho, sem botao de silenciar; vez expirada que volta no rodizio toca de novo. Piloto separado nao muda. */ /* 1.8.197 principal (dono aprovou 21/12): voz do entregador versao 3 na chamada: bibi + "Pedido na tela! Coletar na [loja] e entregar no [bairro]. Tempo estimado: [tempo]. Voce ganha [taxa]." com dados reais de cada corrida, repetindo sem atropelar ate aceitar/recusar/expirar. Correcao do dono por audio: fala nome da loja, endereco da coleta e endereco completo da entrega (rua, numero, bairro e referencia). Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.278"; /* 1.8.275 Piloto separado (dono 23/12): temas de motoboy ACRESCENTADOS ao papel de fundo das interacoes, somando aos atuais, nenhum tema atual sai: capacete, bag nas costas, rua a noite, chuva no corre, asfalto/faixa, entrega chegando, moto parada no ponto e Vapt vermelho corre. Desenho leve so em CSS, sem imagem pesada; tocar aplica e fica salvo neste aparelho. Principal nao muda. */ /* 1.8.274 Piloto separado (dono 23/12): Rodar em Loja e servico particular do piloto, discreto na tela; fila/turno/valores dele naquela loja, nao e chamada da plataforma nem fila de entregadores da plataforma, dados do turno particulares dele. Principal nao muda. */ /* 1.8.273 Piloto separado (print Galaxy 23/12 Rodar em Loja quebrado): loja perto em linha compacta, icone/nome/distancia a esquerda sem quebrar palavra por palavra, Entrar menor a direita sem cobrir nada. Principal nao muda. */ /* 1.8.272 Piloto separado (dono 23/12 Rua Paraiba rumo Av Industrial): corredor verificado da Paraiba (mao unica Quatro Bocas->Santa Rita/Industrial, Prefeitura) aceito mesmo lento/parado e mesmo com destino fora do rumo reto; rota do OSRM que manda voltar/descer p/ Rua Ceara e descartada, vale siga em frente pela Paraiba, sem falso contramao/fim de rua, voz teto 1/1. Sem copiar Waze. Principal nao muda. */ /* 1.8.271 Piloto separado (dono 23/12): Rodar em Loja simples — tocou, so lojas perto com Entrar (um toque ja esta rodando); entrou, tela limpa na fila da loja e Sair, sem opcoes no meio nem folha empilhada. Ferramentas/fila/chamada nao se perdem: ficam em Ferramentas do turno e Minhas lojas/historico. Principal nao muda. */ /* 1.8.270 Piloto separado (dono 23/12): Casa simplificada — clicou em Casa com casa ja salva, vai DIRETO para a rota, sem folha Seu trajeto, sem outras opcoes e sem confirmar; so pede marcar a casa se ainda nao estiver salva (e ao salvar ja sai na rota). Mudar casa continua no Perfil/Menu/Favoritos. Principal nao muda. */ /* 1.8.269 Piloto separado (dono 23/12): loja parceira ativa na busca por texto e audio, resultado imediato no topo com logo miniatura, endereco, distancia, Ir ate la e WhatsApp; link da loja pronto p/ copiar/compartilhar abre direto no cartao/ponto exato com logo; Adm Parcerias controla aparece na busca sim/nao, nome de busca editavel e previa busca+link; pausada some da busca e link avisa indisponivel; TESTE buscavel marcado TESTE. Principal nao muda. */ /* 1.8.268 Piloto separado (dono 23/12): lojas de teste TESTE removiveis em pontos reais de passagem Colina Park/BR-010/Centro (Otica WC com logo, lanchonete, borracharia, posto, farmacia, oficina, apoio, hospital publico); miniatura surge no mapa, no ponto exato da loja, pulinho leve ao se aproximar, some sozinha, rodizio uma por vez; teste sem cobranca, fora do Financeiro e sem Pix. Principal nao muda. */ /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar, some sozinha. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.291"; /* 1.8.290 Piloto separado (dono 24/12 arte aprovada): modo Trabalho (Ir, Contatos, Perfil, Rodar em Loja, Cliente, Piloto Hoje) e modo Livre (so GPS: Ir, Contatos, Perfil, Casa, Favoritos, sem trabalho/ganhos). Contatos nos dois. Escolha lembrada neste aparelho, trocar no Perfil/Menu/topo do Livre sem perder cadastro, bag ou login. Principal nao muda. */ /* 1.8.289 leitura leve. 1.8.288 Piloto separado (dono 23/12 opcao 4): sem barra esquerda Vapt-vupt PILOTO no topo, so Piloto Hoje no canto, mapa ganha espaco. Principal nao muda. */ /* 1.8.287 Contatos/pino casa/parceira quarteirao. 1.8.286 Piloto separado (dono 23/12 link do Zap, sem amontoado): folha Seu trajeto ganha UMA linha discreta Copiar link | Usar na loja | Usar no cliente, Comecar trajeto continua o caminho da rota. Usar na loja abre lista p/ escolher e link cai na barra Link do cliente (entrega), endereco da loja salvo intacto; Usar no cliente abre lista p/ escolher e link cai no destino, casa salva intacta. Link copiado e reconhecido ao abrir Loja/Cliente e oferecido numa linha. Principal nao muda. */ /* 1.8.285 Piloto separado (dono 23/12: folha antiga da loja fora; valores/historico simples). 1.8.284 Piloto separado (dono 23/12 21:54 Otica WC nao surge): aproximacao medida em janela de 10s (antes 1s exigia cair 5m em 1s, no bairro quase nunca), surge so com mapa na tela (antes queimava rodizio/contagem fora do mapa), bloqueio foto 95->72px p/ nao sumir bem na frente da loja. Principal nao muda. */ /* 1.8.283 Piloto separado (dono 23/12 21:52 print): barra harmonizada Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente, capacete exatamente centralizado (colunas simetricas), icones/textos/cores no mesmo padrao. Principal nao muda. */ /* 1.8.282 Piloto separado (dono 23/12 21:40 Ok): barra Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente. Perfil dentro do capacete central (toque abre perfil, 2 toques menu, segurar online); Ganhos sai da barra (ja no Piloto Hoje). Cliente mesma dinamica Rodar em Loja: clientes cadastrados, + Cadastrar cliente, casa salva, cola link destino, 1a parada casa, 2a destino, QR casa/destino, Recebi, historico. Principal nao muda. */ /* 1.8.281 Piloto separado (dono 23/12 21:08 Ok): botao discreto + Cadastrar loja embaixo da lista no menu Rodar em Loja, sem botao novo no mapa; abre nome/endereco/telefone, salvou volta p/ lista p/ escolher e Entrar. Principal nao muda. */ /* 1.8.280 Piloto separado (dono 23/12 20:59 refazer Rodar em Loja): Rodar em Loja > lojas cadastradas > escolhe a loja > pagina simples com barra p/ colar link do cliente; fora da loja rota com 1a parada na loja (endereco salvo), Cheguei na loja reconhece e direciona p/ 2a parada cliente; receber da loja = QR Pix ao dar chegada na loja, receber no cliente = QR ao dar chegada no cliente. Compacto, ferramentas/valores/historico intactos. Principal nao muda. */ /* 1.8.279 Piloto separado (dono 23/12 noite): Rodar em Loja simples como antes — salvar nome/endereco/telefone e clicar ja roda, sem tela grande atrapalhando; ferramentas/valores/historico acessiveis sem poluir, servico particular discreto. Voz: frase pendente velha nao fala atrasada, tempo pela velocidade real, aviso nao adianta nem atrasa, rua da virada conferida; Paraiba/Floriano/Ribeira e configuracoes intactas. Principal nao muda. */ /* 1.8.275 Piloto separado (dono 23/12): temas de motoboy ACRESCENTADOS ao papel de fundo das interacoes, somando aos atuais, nenhum tema atual sai: capacete, bag nas costas, rua a noite, chuva no corre, asfalto/faixa, entrega chegando, moto parada no ponto e Vapt vermelho corre. Desenho leve so em CSS, sem imagem pesada; tocar aplica e fica salvo neste aparelho. Principal nao muda. */ /* 1.8.274 Piloto separado (dono 23/12): Rodar em Loja e servico particular do piloto, discreto na tela; fila/turno/valores dele naquela loja, nao e chamada da plataforma nem fila de entregadores da plataforma, dados do turno particulares dele. Principal nao muda. */ /* 1.8.273 Piloto separado (print Galaxy 23/12 Rodar em Loja quebrado): loja perto em linha compacta, icone/nome/distancia a esquerda sem quebrar palavra por palavra, Entrar menor a direita sem cobrir nada. Principal nao muda. */ /* 1.8.272 Piloto separado (dono 23/12 Rua Paraiba rumo Av Industrial): corredor verificado da Paraiba (mao unica Quatro Bocas->Santa Rita/Industrial, Prefeitura) aceito mesmo lento/parado e mesmo com destino fora do rumo reto; rota do OSRM que manda voltar/descer p/ Rua Ceara e descartada, vale siga em frente pela Paraiba, sem falso contramao/fim de rua, voz teto 1/1. Sem copiar Waze. Principal nao muda. */ /* 1.8.271 Piloto separado (dono 23/12): Rodar em Loja simples — tocou, so lojas perto com Entrar (um toque ja esta rodando); entrou, tela limpa na fila da loja e Sair, sem opcoes no meio nem folha empilhada. Ferramentas/fila/chamada nao se perdem: ficam em Ferramentas do turno e Minhas lojas/historico. Principal nao muda. */ /* 1.8.270 Piloto separado (dono 23/12): Casa simplificada — clicou em Casa com casa ja salva, vai DIRETO para a rota, sem folha Seu trajeto, sem outras opcoes e sem confirmar; so pede marcar a casa se ainda nao estiver salva (e ao salvar ja sai na rota). Mudar casa continua no Perfil/Menu/Favoritos. Principal nao muda. */ /* 1.8.269 Piloto separado (dono 23/12): loja parceira ativa na busca por texto e audio, resultado imediato no topo com logo miniatura, endereco, distancia, Ir ate la e WhatsApp; link da loja pronto p/ copiar/compartilhar abre direto no cartao/ponto exato com logo; Adm Parcerias controla aparece na busca sim/nao, nome de busca editavel e previa busca+link; pausada some da busca e link avisa indisponivel; TESTE buscavel marcado TESTE. Principal nao muda. */ /* 1.8.268 Piloto separado (dono 23/12): lojas de teste TESTE removiveis em pontos reais de passagem Colina Park/BR-010/Centro (Otica WC com logo, lanchonete, borracharia, posto, farmacia, oficina, apoio, hospital publico); miniatura surge no mapa, no ponto exato da loja, pulinho leve ao se aproximar, some sozinha, rodizio uma por vez; teste sem cobranca, fora do Financeiro e sem Pix. Principal nao muda. */ /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar, some sozinha. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -10236,11 +10280,25 @@ function clearScopeSources(){
 }
 function scopeDefinitions(identity){
   var defs=[];
+  /* Leitura leve (dono 24/12): campainha em tempo real SO para
+     pedido novo, chamada do entregador, Pix confirmado/nao recebi,
+     entregador chegou no cliente, cancelamento/reembolso e mensagem.
+     Fora por hora: SOS, ajuda no grupo e entregador chegou na loja
+     (lembrar de recolocar depois). O resto le uma vez e guarda. */
+  function urgentSource(coll,source){
+    if(coll==="orders"||coll==="deliveries")
+      return ["customerFull","storeFull","courierFull","board","localDoc","adminFull"].indexOf(source)>=0;
+    if(coll==="support"||coll==="notices")return true;
+    if(coll==="profiles"&&(source==="ownFull"||source==="courierPresence"))return true;
+    return false;
+  }
   function q(coll,source,query,essential){
-    defs.push({coll:coll,source:source,query:query,essential:!!essential});
+    defs.push({coll:coll,source:source,query:query,essential:!!essential,
+      urgent:urgentSource(coll,source)});
   }
   function doc(coll,source,id,essential){
-    if(id)defs.push({coll:coll,source:source,docId:id,essential:!!essential});
+    if(id)defs.push({coll:coll,source:source,docId:id,essential:!!essential,
+      urgent:urgentSource(coll,source)});
   }
   var fs=DB.fs,uid=identity&&identity.uid;
   /* publico: lojas + cardapios (sem hash, sem Pix no resumo) */
@@ -10400,10 +10458,41 @@ function restartScope(identity){
     }
     try{
       var ref=def.docId?DB.fs.collection(def.coll).doc(def.docId):def.query;
-      DB.unsubs.push(ref.onSnapshot(onSnap,function(e){
-        if(first){first=false;doneOne()}
-        errHandler(def)(e);
-      }));
+      if(def.urgent){
+        DB.unsubs.push(ref.onSnapshot(onSnap,function(e){
+          if(first){first=false;doneOne()}
+          errHandler(def)(e);
+        }));
+      }else{
+        /* leve: uma leitura, sem ouvinte. Publico fica guardado
+           15 min no aparelho; privado so na memoria da sessao. */
+        DB.lightCache=DB.lightCache||{};
+        var lightKey=[identity.uid||"",identity.kind||"",identity.role||"",
+          identity.profileId||"",def.coll,def.source,def.docId||""].join("|");
+        var isPublic=["public","publicProducts","publicLikes","publicStatus",
+          "publicPhotos","publicCustomerStatus"].indexOf(def.source)>=0;
+        var cached=DB.lightCache[lightKey];
+        if(!cached&&isPublic){
+          try{cached=JSON.parse(localStorage.getItem("vv_light_"+lightKey)||"null")}catch(e){}
+        }
+        if(cached&&now()-cached.at<15*60*1000){
+          setSourceData(def.coll,def.source,cached.rows||[]);
+          if(first){first=false;doneOne()}
+        }else{
+          ref.get().then(function(snap){
+            onSnap(snap);
+            var rows=(DB.sources[def.coll]&&DB.sources[def.coll][def.source])||[];
+            var rec={at:now(),rows:rows};
+            DB.lightCache[lightKey]=rec;
+            if(isPublic){try{localStorage.setItem("vv_light_"+lightKey,
+              JSON.stringify(rec))}catch(e){}}
+          }).catch(function(e){
+            if(cached)setSourceData(def.coll,def.source,cached.rows||[]);
+            if(first){first=false;doneOne()}
+            errHandler(def)(e);
+          });
+        }
+      }
     }catch(e){
       if(first){first=false;doneOne();errHandler(def)(e)}
     }
@@ -10540,13 +10629,13 @@ async function refreshLegacyFallbacks(force){
     DB.legacyAt[key]=t;
     try{await fn()}catch(e){/* transicao: resumo novo assume quando existir */}
   }
-  await throttled("publicStores",20000,async function(){
+  await throttled("publicStores",300000,async function(){
     var rows=await firestoreRestQuery("profiles","role","store",PUBLIC_STORE_FIELDS);
     if(rows)setSourceData("profiles","legacyPublic",rows);
   });
   var identity=DB.identity||{};
   if(identity.kind==="profile"&&identity.role==="store"){
-    await throttled("courierDirectory",20000,async function(){
+    await throttled("courierDirectory",300000,async function(){
       var rows=await firestoreRestQuery("profiles","role","courier",COURIER_DIRECTORY_FIELDS);
       if(rows)setSourceData("profiles","legacyCourierDirectory",rows);
     });
@@ -10566,9 +10655,10 @@ async function refreshLegacyFallbacks(force){
   }
 }
 setInterval(function(){
+  if(document.hidden)return;
   if(S.mode==="cloud"&&(S.screen==="welcome"||S.screen==="cliente"||S.screen==="app"))
     refreshLegacyFallbacks(false);
-},30000);
+},15000);
 /* Pix da loja so desce na hora de pagar (resumo publico nao traz) */
 var storePaymentFetchedAt={};
 async function ensureStorePayment(storeId){
@@ -28528,12 +28618,18 @@ function openPilotProfile(){
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar o perfil">✕</button></div>'+
     '<p class="pilot-sub">'+(PILOT_ONLY
-      ?"Foto, papel de fundo, voz e valores."
+      ?(pilotLivre()?"Foto, papel de fundo e voz.":"Foto, papel de fundo, voz e valores.")
       :d.isCourier
       ?"Seus dados de entregador e do piloto, num lugar só."
       :"Foto, dados e valores num lugar só. Isso não te torna "+
        "entregador das lojas nem traz chamadas.")+"</p></div>"+
     '<div class="pilot-sheet-body'+(PILOT_ONLY?" pp-compact":"")+'">'+
+    (PILOT_ONLY?pilotModeSwitchHtml(true)+
+      '<div class="pilot-mode-note">'+(pilotUseMode()==="livre"
+        ?"Modo Livre: só GPS, Casa, Favoritos e Contatos."
+        :"Modo Trabalho: Rodar em Loja, Cliente e ganhos.")+
+      ' Trocar não apaga cadastro.</div>':"")+
+    (PILOT_ONLY?'<button type="button" class="pilot-row-btn" data-action="pilot-menu-direct"><span class="grow">🧰 Menu e ferramentas<span class="s-sub">"+(pilotLivre()?"Casa, favoritos, contatos e ajuda na rua":"Casa, favoritos, calculadora, valores, Pix e ajuda na rua")+</span></span><span class="chev">›</span></button>':"")+
     '<div class="pp-head">'+(PILOT_ONLY&&!d.photoBlocked
       ?'<label class="pp-photo-tap" id="pp-photo-box" for="pp-photo-file" '+
        'aria-label="Trocar a foto">'+pilotProfilePhotoBoxHtml(d)+"</label>"
@@ -28593,16 +28689,18 @@ function openPilotProfile(){
       'autocapitalize="characters" placeholder="ABC1D23" value="'+
       esc(d.plate)+'"></label></div>';
   }
-  h+='<label style="font-size:13px;font-weight:850;color:var(--muted);display:block">'+
+  h+=(PILOT_ONLY&&pilotUseMode()==="livre"?""
+    :'<label style="font-size:13px;font-weight:850;color:var(--muted);display:block">'+
     'Minha chave Pix (para receber a corrida)<input type="text" id="pp-pixkey" '+
     'class="pr-pixkey" autocomplete="off" '+
     'placeholder="CPF, celular, e-mail ou chave aleatória" value="'+
-    esc(d.pixKey)+'"></label>'+
+    esc(d.pixKey)+'"></label>')+
     '<div id="pp-err"></div>'+
     vvVoiceOptionsHtml()+
     "<h3>Num lugar só</h3>"+
     pilotHomeChangeBtnHtml("profile")+
-    '<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
+    (PILOT_ONLY&&pilotUseMode()==="livre"?""
+    :'<button type="button" class="pilot-row-btn" data-action="pilot-settings">'+
     '<span class="grow">⚙️ Meus valores</span><span class="vals">'+
     fmtBRL(cfg.perKmCents)+"/km • mínima "+fmtBRL(cfg.minCents)+
     '</span><span class="chev">›</span></button>'+
@@ -28610,7 +28708,7 @@ function openPilotProfile(){
     '<span class="grow">💰 '+(PILOT_ONLY?"Meus ganhos":"Meus ganhos do piloto")+'</span>'+
     '<span class="vals">hoje '+
     esc(gainsHidden()?"R$ ••••":fmtBRL(ganhosHoje.cents))+pilotPendingTxt()+
-    '</span><span class="chev">›</span></button>'+
+    '</span><span class="chev">›</span></button>')+
     (PILOT_ONLY?
     '<button type="button" class="pilot-row-btn" data-action="pa-support-open">'+
     '<span class="grow">💬 Suporte do Piloto</span>'+
@@ -28713,12 +28811,16 @@ async function pilotProfileSave(){
     toast("⚠️ "+msg,5200);
   }
   var cfg=pilotCfg();
-  var pixRaw=(fieldVal("pp-pixkey")||"").trim();
-  if(pixRaw){
-    var pv=pixKeyValidate(pixRaw);
-    if(!pv.ok){fail(pv.msg);return}
-    cfg.pixKey=pv.key;
-  }else cfg.pixKey="";
+  /* 1.8.290: no modo Livre o campo Pix nao aparece; salvar o
+     perfil nao pode apagar a chave guardada. */
+  if(document.getElementById("pp-pixkey")){
+    var pixRaw=(fieldVal("pp-pixkey")||"").trim();
+    if(pixRaw){
+      var pv=pixKeyValidate(pixRaw);
+      if(!pv.ok){fail(pv.msg);return}
+      cfg.pixKey=pv.key;
+    }else cfg.pixKey="";
+  }
   if(!d.isCourier){
     var name=String(fieldVal("pp-name")||"").trim().replace(/\s+/g," ");
     var phoneRaw=String(fieldVal("pp-phone")||"").trim();
@@ -29343,7 +29445,7 @@ function qrSvgHtml(text,label){
 }
 /* 1.8.192: coleta da loja -> cliente colando endereco/link */
 async function pilotLojaClienteGo(sessionId){
-  var txt=(fieldVal("loja-cliente-dest")||"").trim();
+  var txt=(fieldVal("loja-cliente-link")||"").trim();
   if(!txt){toast("Cole o endereço ou o link de localização do cliente.",5200);return}
   var pt=parseLocationLink(txt);
   S._lojaRouteSessionId=sessionId;
@@ -30269,7 +30371,7 @@ function openPilotLoja(){
   S._lojaRouteSessionId=null;
   var d=pilotLojaLoad();
   var active=d.activeId?pilotLojaSession(d,d.activeId):null;
-  if(active&&!active.endedAt){openPilotLojaClean(active.id);return}
+  if(active&&!active.endedAt){openPilotLojaEntrega(active.id);return}
   var pos=courierPos()||courierLastKnownPos();
   var lojas=d.stores.map(function(st){
     var dist=(pos&&st.lat!=null&&st.lng!=null)
@@ -30279,12 +30381,10 @@ function openPilotLoja(){
     if(a.dist==null&&b.dist==null)return 0;
     if(a.dist==null)return 1;if(b.dist==null)return -1;
     return a.dist-b.dist;});
-  var h=pilotLojaHead("Rodar em Loja","Lojas perto de você. Toque em Entrar e já está rodando.")+
-    '<div class="pilot-sheet-body pc234">'+'<div style="font-size:12px;font-weight:650;color:var(--muted);line-height:1.35;margin:0 2px 10px">🔒 Serviço particular seu nesta loja: sua fila, seu turno e seus valores. Não é chamada da plataforma Vapt-vupt nem fila de entregadores da plataforma. Dados do turno só seus.</div>';
+  var h=pilotLojaHead("Rodar em Loja","Escolha a loja cadastrada.")+
+    '<div class="pilot-sheet-body pc234">'+pilotPendingLinkHtml("loja")+'<div style="font-size:12px;font-weight:650;color:var(--muted);margin:0 2px 8px">🔒 Particular seu • escolha a loja e cole o link do cliente</div>';
   if(!lojas.length)
-    h+='<p class="small">Nenhuma loja salva ainda.</p>'+
-      '<button type="button" class="btn red big btn-block" '+
-      'data-action="pilot-loja-edit" data-id="">+ Adicionar loja</button>';
+    h+='<p class="small">Nenhuma loja cadastrada ainda.</p>';
   h+=lojas.map(function(x){
     /* 1.8.273 linha compacta: Entrar NAO usa .big (width:100%
        espremia nome/distancia palavra por palavra no Galaxy) */
@@ -30306,26 +30406,29 @@ function openPilotLoja(){
       'data-action="pilot-loja-start" data-id="'+esc(x.st.id)+'">Entrar</button></div>';
   }).join("");
   h+='<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="pilot-loja-edit" data-id="">+ Cadastrar loja</button>'+
+    '<button type="button" class="btn ghost btn-block mt" '+
     'data-action="pilot-loja-full">Minhas lojas, valores e histórico</button></div>';
   openSheet(h,"pilot-loja",null);
+  pilotClipOffer("loja");
 }
 function openPilotLojaClean(id){
   if(!PILOT_ONLY)return;
   var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
   if(!s||s.endedAt){openPilotLoja();return}
-  var h=pilotLojaHead("Rodando na loja",esc(s.storeName))+
-    '<div class="pilot-sheet-body pc234" style="text-align:center;padding-top:18px">'+
-    '<div style="font-size:44px;line-height:1">🟢</div>'+
-    '<div style="font-size:21px;font-weight:900;margin:10px 0 4px">Na fila da loja</div>'+
-    '<p class="small">Aguardando chamada • '+(s.deliveries||[]).length+
-    ((s.deliveries||[]).length===1?" entrega":" entregas")+" neste turno • falta receber "+
-    fmtBRL(pilotLojaSessFalta(s))+"</p>"+
-    '<p style="font-size:12px;font-weight:650;color:var(--muted);line-height:1.35;margin:10px 8px 0">🔒 Serviço particular seu nesta loja. Não é chamada da plataforma Vapt-vupt nem fila de entregadores da plataforma. Turno e valores só seus.</p></div>'+
+  var h=pilotLojaHead("Rodar em Loja",esc(s.storeName))+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<p class="small" style="margin:0">🟢 Na fila • '+(s.deliveries||[]).length+
+    ((s.deliveries||[]).length===1?" entrega":" entregas")+
+    " • falta receber "+fmtBRL(pilotLojaSessFalta(s))+
+    ' • 🔒 particular seu</p></div>'+
     '<div class="pilot-sheet-foot">'+
-    '<button type="button" class="btn red big btn-block" '+
+    '<button type="button" class="btn red btn-block" '+
     'data-action="pilot-loja-sair" data-id="'+esc(s.id)+'">Sair</button>'+
     '<button type="button" class="btn ghost btn-block mt" '+
-    'data-action="pilot-loja-session" data-id="'+esc(s.id)+'">Ferramentas do turno</button></div>';
+    'data-action="pilot-loja-session" data-id="'+esc(s.id)+'">Valores e histórico</button>'+
+    '<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="close-sheet">Voltar ao mapa</button></div>';
   openSheet(h,"pilot-loja-clean",s.id);
 }
 function pilotLojaSair(id){
@@ -30443,12 +30546,12 @@ function openPilotLojaEdit(id){
       '<input type="text" id="'+fid+'" inputmode="decimal" value="'+
       esc(val)+'" placeholder="'+ph+'" autocomplete="off">';
   }
-  var h=pilotLojaHead(st?"Configurar a loja":"Adicionar loja",
-    "Como essa loja paga você?")+'<div class="pilot-sheet-body pc234">'+
+  var h=pilotLojaHead(st?"Configurar a loja":"Cadastrar loja",
+    "Nome, endereço e telefone. Salvou, entra na lista para escolher.")+'<div class="pilot-sheet-body pc234">'+
     '<label class="fl" for="loja-name">Nome da loja *</label>'+
     '<input type="text" id="loja-name" maxlength="60" value="'+
     esc(st?st.name:"")+'" placeholder="Ex.: Loja do Zé" autocomplete="off">'+
-    '<label class="fl" for="loja-addr">Endereço (se quiser)</label>'+
+    '<label class="fl" for="loja-addr">Endereço da loja</label>'+
     '<input type="text" id="loja-addr" maxlength="120" value="'+
     esc(st?st.addr||"":"")+'" placeholder="Rua, número, bairro" autocomplete="off">'+
     '<div class="pilot-loja-loc-btns">'+
@@ -30459,10 +30562,10 @@ function openPilotLojaEdit(id){
     'data-action="pilot-loja-here">◎ Guardar meu local de agora como a loja</button></div>'+
     '<p class="small'+(S._lojaDraftPos?" pilot-loja-pin-ok":"")+
     '" id="loja-pos-txt">'+esc(pilotLojaPosTxt(S._lojaDraftPos))+"</p>"+
-    '<label class="fl" for="loja-whats">WhatsApp da loja (se quiser)</label>'+
+    '<label class="fl" for="loja-whats">Telefone da loja</label>'+
     '<input type="tel" id="loja-whats" maxlength="20" value="'+
     esc(st?st.whats||"":"")+'" placeholder="(99) 99999-9999" autocomplete="off">'+
-    "<h3>Como a loja paga?</h3>"+
+    "<details><summary style=\"font-weight:850;padding:10px 2px\">Como a loja paga? (se quiser)</summary>"+
     opt("km","Por km","Com mínima por entrega, se quiser")+
     opt("fixa","Taxa fixa","Por entrega, com extra depois de X km")+
     opt("diaria","Só diária","Valor certo pelo turno")+
@@ -30482,6 +30585,7 @@ function openPilotLojaEdit(id){
     field("loja-perdel","Valor por entrega (R$)",
       pilotLojaMoneyVal(r.perDeliveryCents),"Ex.: 3,00")+
     "</div>"+
+    "</details>"+
     '<label class="fl" for="loja-schedule">Dia e horário que costuma rodar (se quiser)</label>'+
     '<input type="text" id="loja-schedule" maxlength="60" value="'+
     esc(st?st.schedule||"":"")+'" placeholder="Ex.: seg a sex, 18h às 23h" autocomplete="off">'+
@@ -30491,12 +30595,12 @@ function openPilotLojaEdit(id){
     "</div>"+
     '<div class="pilot-sheet-foot">'+
     '<button type="button" class="btn green big btn-block" '+
-    'data-action="pilot-loja-save">Salvar loja</button>'+
+    'data-action="pilot-loja-save">'+"Salvar loja"+'</button>'+
     (st?'<button type="button" class="btn ghost btn-block mt" '+
       'data-action="pilot-loja-del" data-id="'+esc(st.id)+'">'+
       "Apagar esta loja e o histórico dela</button>":"")+
     '<button type="button" class="btn ghost btn-block mt" '+
-    'data-action="pilot-loja-full">Voltar</button></div>';
+    'data-action="'+(st?"pilot-loja-full":"pilot-loja-open")+'">Voltar</button></div>';
   openSheet(h,"pilot-loja-edit",st?st.id:null);
   bindPinCoordClearing();
   pilotLojaPayFieldsSync();
@@ -30542,17 +30646,14 @@ function pilotLojaSaveForm(){
     perDeliveryCents:parseMoney(fieldVal("loja-perdel")),
     schedule:fieldVal("loja-schedule").slice(0,60),
     payDay:fieldVal("loja-payday").slice(0,40)};
-  var need={km:st.perKmCents,fixa:st.fixedCents,diaria:st.dailyCents,
-    diaria_entrega:st.dailyCents}[t];
-  if(!(need>0)){
-    toast("Informe o valor combinado com a loja para salvar.",5200);return}
+  var isNew=!S._lojaEditId;
   var d=pilotLojaLoad();
   var i=d.stores.findIndex(function(x){return x.id===st.id});
   if(i>=0){st.createdAt=d.stores[i].createdAt;d.stores[i]=st}
   else{st.createdAt=now();d.stores.push(st)}
   pilotLojaSave(d);
-  toast("🏪 "+name+" salva. "+pilotLojaRuleTxt(pilotLojaRuleOf(st))+".",5200);
-  openPilotLojaFull();
+  toast("🏪 "+name+(isNew?" cadastrada. Toque em Entrar para rodar.":" salva."),4200);
+  openPilotLoja();
 }
 async function pilotLojaDelete(id){
   var d=pilotLojaLoad(),st=pilotLojaStore(d,id);
@@ -30572,10 +30673,14 @@ function pilotLojaStart(id){
   if(!st)return;
   var active=d.activeId?pilotLojaSession(d,d.activeId):null;
   if(active&&!active.endedAt){
-    if(active.storeId===id){openPilotLojaClean(active.id);return}
+    if(active.storeId===id){
+      if(S._pendingLink&&S._pendingLink.kind==="loja"){
+        S._lojaEntrega={sessionId:active.id,link:S._pendingLink.link,
+          valor:"",receiveFrom:""};S._pendingLink=null;}
+      openPilotLojaEntrega(active.id);return}
     toast("Você já está rodando em "+active.storeName+
       ". Saia desse turno antes de entrar em outra loja.",6500);
-    openPilotLojaClean(active.id);return;
+    openPilotLojaEntrega(active.id);return;
   }
   var s={id:"turno"+now()+"-"+Math.floor(Math.random()*1e6),
     storeId:st.id,storeName:st.name,startedAt:now(),endedAt:0,
@@ -30583,84 +30688,539 @@ function pilotLojaStart(id){
     receivedCents:0,payments:[]};
   d.sessions.unshift(s);d.activeId=s.id;
   pilotLojaSave(d);
-  toast("🛵 Rodando em "+st.name+".",3600);
-  openPilotLojaClean(s.id);
+  if(S._pendingLink&&S._pendingLink.kind==="loja"){
+    S._lojaEntrega={sessionId:s.id,link:S._pendingLink.link,valor:"",receiveFrom:""};
+    S._pendingLink=null;
+    toast("📍 Link na entrega da "+s.storeName+".",4600);
+  }
+  openPilotLojaEntrega(s.id);
 }
-function openPilotLojaSessionFull(id){
+
+/* 1.8.280: pagina simples da entrega da loja */
+function pilotLojaReceiveFrom(st,s){
+  var v=(s&&s.receiveFrom)||(st&&st.receiveFrom)||"cliente";
+  return v==="loja"?"loja":"cliente";
+}
+function pilotLojaValorSugerido(st){
+  if(!st)return 0;
+  if(st.payType==="diaria_entrega")return st.perDeliveryCents||0;
+  if(st.payType==="fixa")return st.fixedCents||0;
+  return 0;
+}
+function openPilotLojaEntrega(id){
   if(!PILOT_ONLY)return;
   var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
-  if(!s){openPilotLojaFull();return}
+  if(!s||s.endedAt){openPilotLoja();return}
+  var st=pilotLojaStore(d,s.storeId)||{name:s.storeName};
+  var draft=(S._lojaEntrega&&S._lojaEntrega.sessionId===id)
+    ?S._lojaEntrega:{};
+  var receiveFrom=draft.receiveFrom||pilotLojaReceiveFrom(st,s);
+  var valor=draft.valor!=null?draft.valor
+    :pilotLojaMoneyVal(pilotLojaValorSugerido(st));
+  var pos=courierPos()||courierLastKnownPos();
+  var distLoja=(pos&&st.lat!=null&&st.lng!=null)
+    ?haversineKm(pos,{lat:Number(st.lat),lng:Number(st.lng)}):null;
+  var naLoja=distLoja!=null&&distLoja<=0.12;
+  var h=pilotLojaHead("Rodar em Loja",esc(s.storeName)+
+      " • "+(s.deliveries||[]).length+" entregas • falta "+
+      fmtBRL(pilotLojaSessFalta(s)))+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<label class="fl" for="loja-cliente-link">Link do cliente (entrega)</label>'+
+    '<textarea id="loja-cliente-link" rows="2" '+
+    'placeholder="Cole aqui o link ou endereço do cliente" '+
+    'aria-label="Link do cliente">'+esc(draft.link||"")+'</textarea>'+
+    '<div class="pilot-loja-row mt">'+
+    '<button type="button" class="btn ghost" data-action="pilot-loja-paste2">📋 Colar</button>'+
+    '<input type="text" id="loja-entrega-valor" inputmode="decimal" '+
+    'placeholder="Valor R$" aria-label="Valor da entrega" value="'+
+    esc(valor)+'"></div>'+
+    '<p class="small" style="margin:12px 0 6px;font-weight:850">Receber de quem?</p>'+
+    '<div class="pilot-seg light" role="group" aria-label="Receber de quem">'+
+    '<button type="button" class="'+(receiveFrom==="loja"?"on":"")+
+    '" data-action="pilot-loja-receive-from" data-id="'+esc(s.id)+
+    '" data-val="loja">🏪 Da loja</button>'+
+    '<button type="button" class="'+(receiveFrom==="cliente"?"on":"")+
+    '" data-action="pilot-loja-receive-from" data-id="'+esc(s.id)+
+    '" data-val="cliente">👤 No cliente</button></div>'+
+    '<p class="small" style="margin:10px 2px 0">'+(naLoja
+      ?"📍 Você já está na loja. Rota direto para o cliente."
+      :"🛵 1ª parada: "+esc(s.storeName)+" • 2ª parada: cliente.")+
+    " QR Pix "+(receiveFrom==="loja"
+      ?"ao dar chegada na loja.":"ao dar chegada no cliente.")+"</p></div>"+
+    '<div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn red big btn-block" '+
+    'data-action="pilot-loja-ir" data-id="'+esc(s.id)+'">'+
+    (naLoja?"🛵 Ir ao cliente":"🛵 Ir: loja → cliente")+'</button>'+
+    '<div class="pilot-loja-row mt">'+
+    '<button type="button" class="btn ghost" '+
+    'data-action="pilot-loja-session" data-id="'+esc(s.id)+
+    '">Valores e histórico</button>'+
+    '<button type="button" class="btn ghost" '+
+    'data-action="pilot-loja-sair" data-id="'+esc(s.id)+'">Sair</button>'+
+    '</div></div>';
+  openSheet(h,"pilot-loja-entrega",s.id);
+  pilotClipOffer("loja");
+}
+function pilotLojaEntregaDraft(id,receiveFrom){
+  S._lojaEntrega={sessionId:id,
+    link:fieldVal("loja-cliente-link"),
+    valor:fieldVal("loja-entrega-valor"),
+    receiveFrom:receiveFrom};
+}
+function pilotLojaReceiveFromSet(id,val){
+  pilotLojaEntregaDraft(id,val);
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(s){s.receiveFrom=val;
+    var st=pilotLojaStore(d,s.storeId);
+    if(st)st.receiveFrom=val;
+    pilotLojaSave(d);}
+  openPilotLojaEntrega(id);
+}
+async function pilotLojaResolve(txt){
+  var parsed=(typeof parsePilotExternalUrl==="function")
+    ?parsePilotExternalUrl(txt):null;
+  if(parsed&&parsed.lat!=null)
+    return {name:parsed.name||"Cliente",addr:parsed.addr||txt.slice(0,120),
+      lat:Number(parsed.lat),lng:Number(parsed.lng)};
+  var pt=parseLocationLink(txt);
+  if(pt)return {name:"Cliente",addr:txt.slice(0,120),lat:pt.lat,lng:pt.lng};
+  if(parsed&&parsed.shortLink)return {shortLink:true};
+  var q=(parsed&&parsed.query)||txt;
+  try{
+    var g=await geocode(q+", Imperatriz, MA, Brasil");
+    if(g&&g.lat!=null)return {name:"Cliente",addr:q.slice(0,120),
+      lat:Number(g.lat),lng:Number(g.lng)};
+  }catch(e){}
+  return null;
+}
+async function pilotLojaIr(id){
+  if(!PILOT_ONLY||S._lojaIrBusy)return;
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s||s.endedAt){openPilotLoja();return}
+  var st=pilotLojaStore(d,s.storeId);
+  if(!st){toast("Loja não encontrada neste aparelho.",5200);return}
+  var txt=fieldVal("loja-cliente-link");
+  if(!txt){toast("Cole o link do cliente primeiro.",5200);return}
+  var receiveFrom=(S._lojaEntrega&&S._lojaEntrega.receiveFrom)||
+    pilotLojaReceiveFrom(st,s);
+  var valor=parseMoney(fieldVal("loja-entrega-valor"));
+  S._lojaIrBusy=true;
+  try{
+    toast("🔎 Lendo o link do cliente…",3200);
+    var cliente=await pilotLojaResolve(txt);
+    if(!cliente){
+      toast("Não achei esse cliente. Confira o link ou cole o endereço escrito.",7000);
+      return}
+    if(cliente.shortLink){
+      toast("Link curto sem coordenadas. Peça a localização pelo WhatsApp ou cole o endereço escrito.",8000);
+      return}
+    var lojaPt=(st.lat!=null&&st.lng!=null)
+      ?{lat:Number(st.lat),lng:Number(st.lng)}:null;
+    if(!lojaPt&&st.addr){
+      var gl=await pilotLojaResolve(st.addr);
+      if(gl&&gl.lat!=null){lojaPt={lat:gl.lat,lng:gl.lng};
+        st.lat=gl.lat;st.lng=gl.lng;pilotLojaSave(d);}
+    }
+    if(!lojaPt){
+      toast("Loja sem ponto salvo. Edite a loja e marque o pino na porta dela.",7000);
+      return}
+    var kmCliente=Math.round(
+      (haversineKm(lojaPt,cliente)||0)*1.3*10)/10;
+    if(!(valor>0)){
+      valor=pilotLojaSessTotal({rule:pilotLojaRuleOf(st),
+        deliveries:[{km:kmCliente}],receivedCents:0});
+      if(st.payType==="diaria")valor=0;
+    }
+    if(!(valor>0)){
+      toast("Informe o valor da entrega para gerar o QR Pix.",6200);
+      return}
+    var pos=courierPos()||courierLastKnownPos();
+    var distLoja=pos?haversineKm(pos,lojaPt):null;
+    var naLoja=distLoja!=null&&distLoja<=0.12;
+    var entregaId="entrega"+now()+"-"+Math.floor(Math.random()*1e6);
+    s.receiveFrom=receiveFrom;st.receiveFrom=receiveFrom;
+    s.pendingEntrega={id:entregaId,valorCents:valor,
+      receiveFrom:receiveFrom,km:kmCliente,at:now()};
+    pilotLojaSave(d);
+    S._lojaEntrega=null;
+    var lojaEntrega={sessionId:id,entregaId:entregaId,
+      storeName:st.name,receiveFrom:receiveFrom,
+      valorCents:valor,km:kmCliente};
+    var dest={name:"Cliente da "+st.name,addr:cliente.addr||"",
+      lat:cliente.lat,lng:cliente.lng,naoCasa:true,
+      lojaEntrega:lojaEntrega,
+      stops:naLoja?[]:[{name:st.name,addr:st.addr||"",
+        lat:lojaPt.lat,lng:lojaPt.lng,lojaParada:true}]};
+    S._pilotDest=dest;S._pilotCalc=null;S._pilotNoCharge=true;
+    S._lojaRouteSessionId=id;
+    await pilotStart();
+  }finally{S._lojaIrBusy=false}
+}
+function openPilotLojaQr(sessionId,etapa,valor,entregaId){
+  if(!PILOT_ONLY)return;
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,sessionId);
+  var cfg=pilotCfg();
+  var code=(cfg.pixKey&&valor>0)?pilotPixPayload(valor):"";
+  S._receiveCode=code;
+  S._lojaQr={sessionId:sessionId,etapa:etapa,valor:valor,
+    entregaId:entregaId||""};
+  var quem=etapa==="loja"?"da loja":"do cliente";
+  var h=pilotLojaHead("Receber "+quem,
+      esc(s?s.storeName:"")+" • QR Pix da entrega")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<div class="pr-amount">'+fmtBRL(valor)+"</div>";
+  if(code){
+    h+='<div class="pr-qr">'+qrSvgHtml(code)+"</div>"+
+      '<p class="pr-hint">Mostre o QR para pagar '+fmtBRL(valor)+
+      ". Confira no seu banco — o app não confirma pelo banco.</p>"+
+      '<button type="button" class="pr-code" data-action="pilot-receive-copy" '+
+      'aria-label="Copiar o código Pix copia e cola">'+esc(code)+
+      "<br><strong>Toque para copiar o código</strong></button>";
+  }else{
+    h+='<p class="pr-hint">Cadastre sua chave Pix uma vez e o QR aparece aqui.</p>'+
+      '<input type="text" id="loja-pixkey" class="pr-pixkey" autocomplete="off" '+
+      'placeholder="CPF, celular, e-mail ou chave aleatória" '+
+      'aria-label="Sua chave Pix">'+
+      '<button type="button" class="btn green big btn-block mt" '+
+      'data-action="pilot-loja-pix-save">Salvar chave e mostrar o QR</button>';
+  }
+  h+='</div><div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn green big btn-block" '+
+    'data-action="pilot-loja-qr-recebi">✅ Recebi</button>'+
+    '<button type="button" class="btn ghost btn-block mt" '+
+    'data-action="pilot-loja-qr-depois">'+
+    (etapa==="loja"?"Receber depois • seguir para o cliente"
+      :"Receber depois")+"</button></div>";
+  openSheet(h,"pilot-loja-qr",sessionId);
+}
+function pilotLojaQrRecebi(){
+  var q=S._lojaQr;if(!q)return;
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,q.sessionId);
+  if(s&&q.valor>0){
+    s.qrPaidIds=s.qrPaidIds||[];
+    if(!q.entregaId||s.qrPaidIds.indexOf(q.entregaId)<0){
+      s.receivedCents=(s.receivedCents||0)+q.valor;
+      s.payments=s.payments||[];
+      s.payments.push({at:now(),cents:q.valor,etapa:q.etapa});
+      if(q.entregaId)s.qrPaidIds.push(q.entregaId);
+      pilotLojaSave(d);
+    }
+  }
+  toast("✅ "+fmtBRL(q.valor)+" recebido no Pix.",5200);
+  if(q.etapa==="loja"){closeSheet();render();
+    toast("🛵 Seguindo para o cliente.",4200);}
+  else openPilotLojaEntrega(q.sessionId);
+}
+function pilotLojaQrDepois(){
+  var q=S._lojaQr;if(!q){closeSheet();return}
+  if(q.etapa==="loja"){closeSheet();render();
+    toast("🛵 Seguindo para o cliente. QR fica para depois.",5200);}
+  else openPilotLojaEntrega(q.sessionId);
+}
+
+/* 1.8.282 Cliente: mesma dinamica Rodar em Loja */
+function pilotClienteList(){return pilotClients()}
+function pilotClienteById(id){
+  return pilotClients().find(function(x){
+    return pilotClientKey(x)===id||x.id===id})||null;
+}
+function pilotClienteSaveList(list){
+  var k=pilotClientsKey();if(k)lsSet(k,list.slice(0,60));
+}
+function pilotClienteUpdate(id,fn){
+  var list=pilotClients(),found=null;
+  list=list.map(function(x){
+    if(pilotClientKey(x)===id||x.id===id){found=fn(Object.assign({},x));return found}
+    return x});
+  if(found)pilotClienteSaveList(list);
+  return found;
+}
+function pilotClienteHead(t,sub){
+  return '<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>👤 '+
+    esc(t)+'</h2><button type="button" class="pilot-x" data-action="close-sheet" '+
+    'aria-label="Fechar">✕</button></div><p class="pilot-sub">'+esc(sub)+'</p></div>';
+}
+function openPilotCliente(){
+  if(!PILOT_ONLY)return;
+  if(pilotGuestMode())S._pilotGuest=true;
+  var list=pilotClienteList();
+  var h=pilotClienteHead("Cliente","Escolha o cliente cadastrado.")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    pilotPendingLinkHtml("cliente")+'<div style="font-size:12px;font-weight:650;color:var(--muted);margin:0 2px 8px">🔒 Particular seu • escolha o cliente e cole o link do destino</div>';
+  if(!list.length)h+='<p class="small">Nenhum cliente cadastrado ainda.</p>';
+  h+=list.map(function(x){
+    var id=pilotClientKey(x),hist=x.history||[];
+    var falta=hist.filter(function(y){return !y.paidAt&&y.doneAt})
+      .reduce(function(a,y){return a+(y.valorCents||0)},0);
+    return '<div class="pilot-loja-card"><div class="grow"><strong>👤 '+
+      esc(x.name||"Cliente")+'</strong><span class="s-sub">🏠 '+
+      esc(x.addr||"casa sem endereço escrito")+
+      (hist.length?" • "+hist.length+" corridas":"")+
+      (falta?" • falta "+fmtBRL(falta):"")+'</span></div>'+
+      '<button type="button" class="btn red" data-action="pilot-cliente-corrida" data-id="'+esc(id)+'">Entrar</button></div>';
+  }).join("");
+  h+='<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-edit" data-id="">+ Cadastrar cliente</button>'+
+    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-historico">Histórico de clientes</button></div>';
+  openSheet(h,"pilot-cliente",null);
+  pilotClipOffer("cliente");
+}
+function openPilotClienteEdit(id){
+  if(!PILOT_ONLY)return;
+  var x=id?pilotClienteById(id):null;
+  S._clienteDraftPos=x&&x.lat!=null?{lat:x.lat,lng:x.lng}:null;
+  var h=pilotClienteHead(x?"Editar cliente":"Cadastrar cliente",
+      "Nome, telefone e endereço da casa. Salvou, entra na lista para escolher.")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<label class="fl" for="cliente-name">Nome do cliente</label>'+
+    '<input type="text" id="cliente-name" maxlength="40" value="'+esc(x?x.name:"")+'" placeholder="Nome do cliente">'+
+    '<label class="fl" for="cliente-phone">Telefone do cliente</label>'+
+    '<input type="tel" id="cliente-phone" inputmode="tel" value="'+esc(x?x.phone:"")+'" placeholder="(99) 9....">'+
+    '<label class="fl" for="cliente-addr">Endereço da casa (ou link da localização)</label>'+
+    '<textarea id="cliente-addr" rows="2" placeholder="Rua, número, bairro — ou cole o link da casa">'+esc(x?x.addr:"")+'</textarea>'+
+    '<button type="button" class="btn ghost btn-block mt" data-action="open-pin-map" data-target="pilot-cliente-casa">📍 Marcar pino da casa no mapa</button>'+
+    '<p class="small'+(S._clienteDraftPos?" pilot-loja-pin-ok":"")+'" id="cliente-pos-txt">'+
+    (S._clienteDraftPos?"📍 Pino da casa salvo.":"Sem pino ainda: marque no mapa ou cole o link da casa.")+'</p>'+
+    '</div><div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn red big btn-block" data-action="pilot-cliente-save" data-id="'+esc(id||"")+'">Salvar cliente</button>'+
+    (x?'<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-del" data-id="'+esc(pilotClientKey(x))+'">Apagar este cliente</button>':"")+
+    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-open">Voltar</button></div>';
+  openSheet(h,"pilot-cliente-edit",id||null);
+  bindPinCoordClearing();
+}
+async function pilotClienteSaveForm(id){
+  var name=fieldVal("cliente-name"),phone=fieldVal("cliente-phone").replace(/\D/g,""),
+      addr=fieldVal("cliente-addr");
+  if(!name){toast("Escreva o nome do cliente.",4800);return}
+  if(!addr){toast("Escreva o endereço da casa ou cole o link.",5200);return}
+  var pt=await pilotLojaResolve(addr);
+  var old=id?pilotClienteById(id):null;
+  var item=Object.assign({},old||{},{id:old?(old.id||pilotClientKey(old))
+      :("cli-"+now()+"-"+Math.random().toString(36).slice(2,8)),
+    name:name,phone:phone,addr:addr,
+    lat:S._clienteDraftPos?S._clienteDraftPos.lat:(pt&&pt.lat!=null?pt.lat:(old?old.lat:null)),
+    lng:S._clienteDraftPos?S._clienteDraftPos.lng:(pt&&pt.lng!=null?pt.lng:(old?old.lng:null)),at:now()});
+  var list=pilotClients().filter(function(x){
+    return pilotClientKey(x)!==pilotClientKey(item)&&x.id!==item.id});
+  list.unshift(item);pilotClienteSaveList(list);
+  toast("👤 "+name+" cadastrado. Toque em Entrar.",4200);
+  openPilotCliente();
+}
+function openPilotClienteCorrida(id){
+  if(!PILOT_ONLY)return;
+  var x=pilotClienteById(id);
+  if(!x){openPilotCliente();return}
+  var draft=(S._clienteDraft&&S._clienteDraft.id===id)?S._clienteDraft:{};
+  if(S._pendingLink&&S._pendingLink.kind==="cliente"){
+    draft=Object.assign({},draft,{id:id,link:S._pendingLink.link});
+    S._clienteDraft=draft;S._pendingLink=null;
+    toast("📍 Link no destino de "+x.name+".",4600);
+  }
+  var receive=draft.receive||x.receiveFrom||"destino";
+  var valor=draft.valor!=null?draft.valor:(x.valorCents?pilotLojaMoneyVal(x.valorCents):"");
+  var pos=courierPos()||courierLastKnownPos();
+  var dist=(pos&&x.lat!=null)?haversineKm(pos,{lat:Number(x.lat),lng:Number(x.lng)}):null;
+  var naCasa=dist!=null&&dist<=0.12;
+  var hist=x.history||[];
+  var h=pilotClienteHead("Cliente",x.name+" • "+hist.length+" corridas")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<p class="small" style="margin:0 2px 8px">🏠 Casa salva: '+esc(x.addr||"")+'</p>'+
+    '<label class="fl" for="cliente-dest-link">Link do destino (para onde o cliente vai)</label>'+
+    '<textarea id="cliente-dest-link" rows="2" placeholder="Cole aqui o link ou endereço do destino">'+esc(draft.link||"")+'</textarea>'+
+    '<div class="pilot-loja-row mt"><button type="button" class="btn ghost" data-action="pilot-cliente-paste">📋 Colar</button>'+
+    '<input type="text" id="cliente-valor" inputmode="decimal" placeholder="Valor R$" aria-label="Valor da corrida" value="'+esc(valor)+'"></div>'+
+    '<p class="small" style="margin:12px 0 6px;font-weight:850">Receber onde?</p>'+
+    '<div class="pilot-seg light" role="group" aria-label="Receber onde">'+
+    '<button type="button" class="'+(receive==="casa"?"on":"")+'" data-action="pilot-cliente-receive" data-id="'+esc(id)+'" data-val="casa">🏠 Na casa</button>'+
+    '<button type="button" class="'+(receive==="destino"?"on":"")+'" data-action="pilot-cliente-receive" data-id="'+esc(id)+'" data-val="destino">📍 No destino</button></div>'+
+    '<p class="small" style="margin:10px 2px 0">'+(naCasa
+      ?"📍 Você já está na casa do cliente. Rota direto para o destino."
+      :"🛵 1ª parada: casa de "+esc(x.name)+" • 2ª parada: destino.")+
+    " QR Pix "+(receive==="casa"?"ao dar chegada na casa.":"ao dar chegada no destino.")+"</p></div>"+
+    '<div class="pilot-sheet-foot"><button type="button" class="btn red big btn-block" data-action="pilot-cliente-ir" data-id="'+esc(id)+'">'+
+    (naCasa?"🛵 Ir ao destino":"🛵 Ir: casa → destino")+'</button>'+
+    '<div class="pilot-loja-row mt"><button type="button" class="btn ghost" data-action="pilot-cliente-edit" data-id="'+esc(id)+'">Editar cliente</button>'+
+    '<button type="button" class="btn ghost" data-action="pilot-cliente-open">Voltar</button></div></div>';
+  openSheet(h,"pilot-cliente-corrida",id);
+  pilotClipOffer("cliente");
+}
+function pilotClienteReceiveSet(id,val){
+  S._clienteDraft={id:id,link:fieldVal("cliente-dest-link"),
+    valor:fieldVal("cliente-valor"),receive:val};
+  pilotClienteUpdate(id,function(x){x.receiveFrom=val;return x});
+  openPilotClienteCorrida(id);
+}
+async function pilotClienteIr(id){
+  if(!PILOT_ONLY||S._clienteIrBusy)return;
+  var x=pilotClienteById(id);if(!x){openPilotCliente();return}
+  var txt=fieldVal("cliente-dest-link");
+  if(!txt){toast("Cole o link do destino primeiro.",5200);return}
+  var receive=(S._clienteDraft&&S._clienteDraft.receive)||x.receiveFrom||"destino";
+  var valor=parseMoney(fieldVal("cliente-valor"));
+  S._clienteIrBusy=true;
+  try{
+    toast("🔎 Lendo o link do destino…",3200);
+    var destPt=await pilotLojaResolve(txt);
+    if(!destPt){toast("Não achei esse destino. Confira o link ou cole o endereço escrito.",7000);return}
+    if(destPt.shortLink){toast("Link curto sem coordenadas. Peça a localização pelo WhatsApp ou cole o endereço escrito.",8000);return}
+    var casaPt=(x.lat!=null&&x.lng!=null)?{lat:Number(x.lat),lng:Number(x.lng)}:null;
+    if(!casaPt&&x.addr){
+      var gc=await pilotLojaResolve(x.addr);
+      if(gc&&gc.lat!=null){casaPt={lat:gc.lat,lng:gc.lng};
+        pilotClienteUpdate(id,function(y){y.lat=gc.lat;y.lng=gc.lng;return y});}
+    }
+    if(!casaPt){toast("Casa do cliente sem ponto salvo. Edite o cliente e cole o link da casa.",7000);return}
+    var km=Math.round((haversineKm(casaPt,destPt)||0)*1.3*10)/10;
+    if(!(valor>0)){
+      var cfg=pilotCfg();
+      valor=Math.max(cfg.minCents||0,Math.round(km*(cfg.perKmCents||0)));
+    }
+    if(!(valor>0)){toast("Informe o valor da corrida para gerar o QR Pix.",6200);return}
+    var pos=courierPos()||courierLastKnownPos();
+    var distCasa=pos?haversineKm(pos,casaPt):null;
+    var naCasa=distCasa!=null&&distCasa<=0.12;
+    var corridaId="corrida"+now()+"-"+Math.floor(Math.random()*1e6);
+    pilotClienteUpdate(id,function(y){
+      y.receiveFrom=receive;y.valorCents=valor;
+      y.history=y.history||[];
+      y.history.unshift({id:corridaId,at:now(),valorCents:valor,km:km,
+        receiveFrom:receive,destAddr:destPt.addr||txt.slice(0,120),
+        paidAt:null,doneAt:null});
+      y.history=y.history.slice(0,100);return y});
+    S._clienteDraft=null;
+    var corrida={clienteId:id,corridaId:corridaId,clienteName:x.name,
+      receiveFrom:receive,valorCents:valor,km:km};
+    var dest={name:"Destino de "+x.name,addr:destPt.addr||"",
+      lat:destPt.lat,lng:destPt.lng,naoCasa:true,clienteCorrida:corrida,
+      stops:naCasa?[]:[{name:"Casa de "+x.name,addr:x.addr||"",
+        lat:casaPt.lat,lng:casaPt.lng,clienteParada:true}]};
+    S._pilotDest=dest;S._pilotCalc=null;S._pilotNoCharge=true;
+    await pilotStart();
+  }finally{S._clienteIrBusy=false}
+}
+function pilotClienteMark(corrida,etapa,paid){
+  if(!corrida)return;
+  pilotClienteUpdate(corrida.clienteId,function(x){
+    x.history=(x.history||[]).map(function(y){
+      if(y.id===corrida.corridaId){
+        if(etapa==="fim")y.doneAt=now();
+        if(paid)y.paidAt=now();
+      }return y});return x});
+  if(paid){
+    var g=pilotGainsLoad();
+    if(!g.list.some(function(y){return y.clienteCorridaId===corrida.corridaId})){
+      var cfg=pilotCfg();
+      var fuel=Math.round((corrida.km||0)/cfg.kmPerLiter*cfg.fuelCents);
+      g.list.unshift({id:"g"+now()+"-"+Math.floor(Math.random()*1e6),
+        clienteCorridaId:corrida.corridaId,at:now(),
+        name:"Cliente "+corrida.clienteName,km:corrida.km||0,
+        roundTrip:false,chargeCents:corrida.valorCents,
+        fuelCents:fuel,leftCents:corrida.valorCents-fuel,
+        pending:false,paidMethod:"pix",paidAt:now()});
+      g.list=g.list.slice(0,300);pilotGainsSave(g);
+    }
+  }
+}
+function openPilotClienteQr(corrida,etapa){
+  if(!PILOT_ONLY||!corrida)return;
+  var cfg=pilotCfg(),valor=corrida.valorCents;
+  var code=(cfg.pixKey&&valor>0)?pilotPixPayload(valor):"";
+  S._receiveCode=code;S._clienteQr={corrida:corrida,etapa:etapa};
+  var quem=etapa==="casa"?"na casa do cliente":"no destino";
+  var h=pilotClienteHead("Receber "+quem,corrida.clienteName+" • QR Pix da corrida")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
+    '<div class="pr-amount">'+fmtBRL(valor)+"</div>";
+  if(code){
+    h+='<div class="pr-qr">'+qrSvgHtml(code)+"</div>"+
+      '<p class="pr-hint">Mostre o QR para pagar '+fmtBRL(valor)+
+      ". Confira no seu banco — o app não confirma pelo banco.</p>"+
+      '<button type="button" class="pr-code" data-action="pilot-receive-copy">'+esc(code)+
+      "<br><strong>Toque para copiar o código</strong></button>";
+  }else{
+    h+='<p class="pr-hint">Cadastre sua chave Pix uma vez e o QR aparece aqui.</p>'+
+      '<input type="text" id="cliente-pixkey" class="pr-pixkey" autocomplete="off" placeholder="CPF, celular, e-mail ou chave aleatória" aria-label="Sua chave Pix">'+
+      '<button type="button" class="btn green big btn-block mt" data-action="pilot-cliente-pix-save">Salvar chave e mostrar o QR</button>';
+  }
+  h+='</div><div class="pilot-sheet-foot">'+
+    '<button type="button" class="btn green big btn-block" data-action="pilot-cliente-qr-recebi">✅ Recebi</button>'+
+    '<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-qr-depois">'+
+    (etapa==="casa"?"Receber depois • seguir para o destino":"Receber depois")+"</button></div>";
+  openSheet(h,"pilot-cliente-qr",corrida.clienteId);
+}
+function pilotClienteQrRecebi(){
+  var q=S._clienteQr;if(!q)return;
+  pilotClienteMark(q.corrida,q.etapa==="destino"?"fim":"casa",true);
+  toast("✅ "+fmtBRL(q.corrida.valorCents)+" recebido no Pix.",5200);
+  if(q.etapa==="casa"){closeSheet();render();
+    toast("🛵 Seguindo para o destino.",4200);}
+  else openPilotClienteCorrida(q.corrida.clienteId);
+}
+function pilotClienteQrDepois(){
+  var q=S._clienteQr;if(!q){closeSheet();return}
+  if(q.etapa==="casa"){closeSheet();render();
+    toast("🛵 Seguindo para o destino. QR fica para depois.",5200);}
+  else openPilotClienteCorrida(q.corrida.clienteId);
+}
+function openPilotClienteHistorico(){
+  if(!PILOT_ONLY)return;
+  var rows=[];
+  pilotClienteList().forEach(function(x){
+    (x.history||[]).forEach(function(y){
+      rows.push({name:x.name,y:y})})});
+  rows.sort(function(a,b){return (b.y.at||0)-(a.y.at||0)});
+  var h=pilotClienteHead("Histórico de clientes","Corridas particulares, só neste aparelho.")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">';
+  if(!rows.length)h+='<p class="small">Nenhuma corrida de cliente ainda.</p>';
+  h+=rows.slice(0,60).map(function(r){
+    return '<div class="pilot-loja-card"><div class="grow"><strong>👤 '+
+      esc(r.name)+'</strong><span class="s-sub">'+
+      esc(pilotGainWhen(r.y.at))+" • "+pilotKmTxt(r.y.km||0)+" • "+
+      (r.y.paidAt?"✅ recebido":r.y.doneAt?"⏳ falta receber":"em andamento")+
+      '</span></div><strong>'+fmtBRL(r.y.valorCents||0)+'</strong></div>';
+  }).join("");
+  h+='<button type="button" class="btn ghost btn-block mt" data-action="pilot-cliente-open">Voltar</button></div>';
+  openSheet(h,"pilot-cliente-historico",null);
+}
+function openPilotLojaSessionFull(id){
+  /* 1.8.285: valores e historico simples. A folha antiga saiu. */
+  if(!PILOT_ONLY)return;
+  var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
+  if(!s){openPilotLoja();return}
   var st=pilotLojaStore(d,s.storeId);
   var total=pilotLojaSessTotal(s),falta=pilotLojaSessFalta(s);
   var rodando=!s.endedAt&&d.activeId===s.id;
-  var hora=new Date(s.startedAt);
-  var h=pilotLojaHead("Rodando na loja",
-    esc(s.storeName)+" • começou "+
-    String(hora.getHours()).padStart(2,"0")+":"+
-    String(hora.getMinutes()).padStart(2,"0")+
-    (s.endedAt?" • turno encerrado":""))+
-    '<div class="pilot-sheet-body pc234">'+
+  var h=pilotLojaHead("Valores e histórico",
+    esc(s.storeName)+" • "+(s.deliveries||[]).length+" entregas")+
+    '<div class="pilot-sheet-body pc234" style="padding-top:10px">'+
     '<div class="pg-cards">'+
-    '<div class="pg-card hoje"><div class="pg-t">ENTREGAS</div>'+
-    '<div class="pg-v">'+(s.deliveries||[]).length+"</div>"+
+    '<div class="pg-card hoje"><div class="pg-t">TOTAL</div>'+
+    '<div class="pg-v">'+fmtBRL(total)+'</div>'+
+    '<div class="pg-s">'+pilotKmTxt(pilotLojaSessKm(s))+'</div></div>'+
+    '<div class="pg-card"><div class="pg-t">RECEBIDO</div>'+
+    '<div class="pg-v">'+fmtBRL(s.receivedCents||0)+'</div>'+
     '<div class="pg-s">neste turno</div></div>'+
-    '<div class="pg-card"><div class="pg-t">KM RODADOS</div>'+
-    '<div class="pg-v">'+pilotKmTxt(pilotLojaSessKm(s))+"</div>"+
-    '<div class="pg-s">entregas + ajuste</div></div>'+
-    '<div class="pg-card"><div class="pg-t">A RECEBER</div>'+
-    '<div class="pg-v">'+fmtBRL(total)+"</div>"+
-    '<div class="pg-s">'+esc(pilotLojaRuleTxt(s.rule))+"</div></div></div>"+
-    '<div class="pilot-loja-falta">Falta receber <strong>'+
-    fmtBRL(falta)+"</strong>"+
-    (s.receivedCents?" • já recebeu "+fmtBRL(s.receivedCents):"")+"</div>";
-  if(rodando){
-    h+='<div class="pilot-loja-row">'+
-      '<input type="text" id="loja-del-km" inputmode="decimal" '+
-      'placeholder="Km desta entrega (se souber)" aria-label="Km desta entrega">'+
-      '<button type="button" class="btn green big" '+
-      'data-action="pilot-loja-delivery" data-id="'+esc(s.id)+'">'+
-      "✅ Entrega feita</button></div>"+
-      '<h3>📦 Endereço do cliente</h3>'+
-      '<textarea id="loja-cliente-dest" rows="2" '+
-      'placeholder="Cole o endereço ou o link de localização" '+
-      'aria-label="Endereço ou link de localização do cliente"></textarea>'+
-      '<div class="pilot-loja-row mt">'+
-      '<button type="button" class="btn ghost" data-action="pilot-loja-paste">📋 Colar</button>'+
-      '<button type="button" class="btn red big grow" '+
-      'data-action="pilot-loja-cliente-go" data-id="'+esc(s.id)+'">'+
-      "🛵 Ir ao cliente com a coleta</button></div>"+
-      '<p class="small">Ao chegar, a entrega e os km entram aqui sozinhos.</p>'+
-      '<button type="button" class="btn ghost btn-block mt" '+
-      'data-action="pilot-loja-route" data-id="'+esc(s.id)+'">'+
-      "Buscar cliente pelo nome/rua</button>";
-  }
-  if(falta>0||rodando){
-    h+='<div class="pilot-loja-row">'+
+    '<div class="pg-card"><div class="pg-t">FALTA</div>'+
+    '<div class="pg-v">'+fmtBRL(falta)+'</div>'+
+    '<div class="pg-s">'+(falta?"a receber":"tudo recebido ✓")+'</div></div></div>';
+  if(falta>0){
+    h+='<div class="pilot-loja-row mt">'+
       '<input type="text" id="loja-receive-val" inputmode="decimal" '+
       'placeholder="Valor recebido (vazio = tudo)" aria-label="Valor recebido">'+
       '<button type="button" class="btn green big" '+
       'data-action="pilot-loja-receive" data-id="'+esc(s.id)+'">'+
       "💰 Recebi</button></div>";
   }
-  h+='<div class="pilot-loja-row">'+
-    '<input type="text" id="loja-km-total" inputmode="decimal" value="'+
-    String(pilotLojaSessKm(s)).replace(".",",")+
-    '" aria-label="Km total do turno">'+
-    '<button type="button" class="btn ghost" '+
-    'data-action="pilot-loja-km-adjust" data-id="'+esc(s.id)+'">'+
-    "Ajustar km total</button></div>";
   if((s.deliveries||[]).length){
-    h+="<h3>Entregas deste turno</h3>"+
+    h+="<h3>Entregas</h3>"+
       s.deliveries.slice().reverse().slice(0,15).map(function(x){
         return '<div class="pg-row"><div class="grow">'+
           '<div class="pg-name">✅ '+pilotGainWhen(x.at)+"</div>"+
           '<div class="pg-sub">'+(x.km?pilotKmTxt(x.km):"sem km")+
-          (x.source==="rota"?" • pela rota":" • manual")+"</div></div></div>";
+          (x.valorCents?" • "+fmtBRL(x.valorCents):"")+"</div></div></div>";
       }).join("")+
-      '<button type="button" class="btn ghost btn-block mt" '+
+      (rodando?'<button type="button" class="btn ghost btn-block mt" '+
       'data-action="pilot-loja-undo" data-id="'+esc(s.id)+'">'+
-      "Desfazer última entrega</button>";
-  }
+      "Desfazer última entrega</button>":"");
+  }else h+='<p class="small">Nenhuma entrega ainda neste turno.</p>';
   if(st&&(st.whats||st.lat!=null||st.addr)){
     h+='<div class="pilot-loja-row mt">';
     if(st.whats){
@@ -30675,14 +31235,13 @@ function openPilotLojaSessionFull(id){
         "📍 Ir até a loja</button>";
     h+="</div>";
   }
-  h+="</div>"+
-    '<div class="pilot-sheet-foot">'+
+  h+='</div><div class="pilot-sheet-foot">'+
     (rodando?'<button type="button" class="btn red big btn-block" '+
-      'data-action="pilot-loja-end" data-id="'+esc(s.id)+'">'+
-      "Encerrar turno</button>":"")+
+      'data-action="pilot-loja-start" data-id="'+esc(s.storeId)+'">'+
+      "Colar link do cliente</button>":"")+
     '<button type="button" class="btn ghost btn-block mt" '+
-    'data-action="pilot-loja-full">Minhas lojas</button></div>';
-  openSheet(h,"pilot-loja-session",s.id);
+    'data-action="pilot-loja-open">Voltar às lojas</button></div>';
+  openSheet(h,"pilot-loja-valores",s.id);
 }
 function pilotLojaDelivery(id,km,source){
   var d=pilotLojaLoad(),s=pilotLojaSession(d,id);
@@ -31848,7 +32407,7 @@ async function initPilotShareViewer(){
   }
   if(shareView.timer)clearInterval(shareView.timer);
   if(shareView.clock)clearInterval(shareView.clock);
-  shareView.timer=setInterval(tick,4000);
+  shareView.timer=setInterval(tick,15000);
   /* contador anda de 1 em 1s mesmo sem dado novo: nunca trava */
   shareView.clock=setInterval(function(){
     if(S.screen==="pilot-share"&&shareView.data&&!shareView.ended)paint(false);
@@ -34264,7 +34823,7 @@ function pgContactsMenuHtml(){
   return '<div class="pg-menu3" role="menu" aria-label="Menu do Vapt-vupt Piloto">'+
     item("pilot-contacts-new-group","👥 Novo grupo")+
     item("pilot-contacts-add","👤 Adicionar contato")+
-    item("pilot-contacts-new-client","🧑 Novo cliente")+
+    (pilotLivre()?"":item("pilot-contacts-new-client","🧑 Novo cliente"))+
     item("pilot-contacts-profile","👤 Perfil")+
     item("pilot-contacts-archived","🗄 Arquivadas")+
     item("pilot-contacts-more","⋯ Mais opções")+
@@ -34279,7 +34838,7 @@ function pgArchivedHtml(){
   var a=pgArchived();
   var contacts=pgContactsAll().filter(function(c){return a.contacts.indexOf(c.uid)>=0});
   var groups=pgSavedAll().groups.filter(function(g){return a.groups.indexOf(g.groupId)>=0});
-  var clients=pilotClients().filter(function(c){
+  var clients=(pilotLivre()?[]:pilotClients()).filter(function(c){
     return (a.clients||[]).indexOf(pilotClientKey(c))>=0});
   var h=pgContactsBackHtml("Arquivadas")+
     '<p class="small">Grupos e contatos arquivados saem da lista principal, '+
@@ -34370,7 +34929,7 @@ function pgUnifiedListHtml(){
           "contato salvo • toque para interagir"):
         (c.semPiloto?"ainda sem o Piloto":"offline")),c:c});
   });
-  pilotClients().forEach(function(c,idx){
+  (pilotLivre()?[]:pilotClients()).forEach(function(c,idx){
     var key=pilotClientKey(c),a=act.clients[key]||{};
     if((arch.clients||[]).indexOf(key)>=0)return;
     if(searching&&pgNormTxt(c.name).indexOf(q)<0&&
@@ -35610,15 +36169,7 @@ function pgMeetSubscribe(){
   var gid=PG.group.id,uid=pgUid();
   [["fromUid",uid],["toUid",uid]].forEach(function(pair){
     try{
-      PG.unsubMeets.push(DB.fs.collection("pilotGroupMeetRequests")
-        .where("groupId","==",gid).where(pair[0],"==",pair[1])
-        .onSnapshot(function(){
-          pgMeetsFetch().then(function(list){pgSetMeets(list,false)})
-            .catch(function(){});
-        },function(e){
-          if(e&&e.code==="permission-denied")PG.meetRulesMissing=true;
-          pgRefreshUi();
-        }));
+      /* leitura leve: encontro nao e urgente, busca ao abrir */
     }catch(e){PG.meetRulesMissing=true}
   });
   pgMeetsFetch().then(function(list){pgSetMeets(list,true)})
@@ -36683,13 +37234,7 @@ function pgExtraSubscribe(){
       var ref=q[1]
         ?DB.fs.collection(q[0]).where("groupId","==",gid).where(q[1],"==",q[2])
         :DB.fs.collection(q[0]).doc(gid);
-      PG.unsubExtras.push(ref.onSnapshot(function(){
-        clearTimeout(PG._extraFetchTimer);
-        PG._extraFetchTimer=setTimeout(function(){
-          pgExtraFetch().catch(function(){})},250);
-      },function(e){
-        if(e&&e.code==="permission-denied")PG.extraRulesMissing=true;
-      }));
+      /* leitura leve: SOS/ajuda/extras fora dos urgentes por hora */
     }catch(e){PG.extraRulesMissing=true}
   });
   pgExtraFetch().catch(function(){});
@@ -38087,7 +38632,7 @@ function pfatCoversPhoto(x){
     var a=courierMap.latLngToContainerPoint([x.lat,x.lng]);
     var b=courierMap.latLngToContainerPoint([pos.lat,pos.lng]);
     var dx=a.x-b.x,dy=a.y-b.y;
-    return (dx*dx+dy*dy)<95*95;
+    return (dx*dx+dy*dy)<72*72;
   }catch(e){return false}
 }
 function pfatShow(pick){
@@ -38107,8 +38652,18 @@ function pfatShow(pick){
     .addTo(courierMap);
   return true;
 }
+function pfatMapVisible(){
+  try{
+    var el=document.getElementById("courier-map");
+    return !!(el&&el.isConnected&&typeof courierMap!=="undefined"&&
+      courierMap&&courierMap._container===el&&el.offsetParent!==null);
+  }catch(e){return false}
+}
 function pfatTick(){
   if(!PILOT_ONLY)return;
+  /* 1.8.284: sem mapa na tela nao surge nem queima rodizio/
+     contagem de 8 por hora em tela que ninguem esta vendo */
+  if(!pfatMapVisible())return;
   var t=now();
   if(t-PFAT.hourStart>3600000){PFAT.hourStart=t;PFAT.count=0;PFAT.seen={}}
   var fast=courierSpeed!=null&&courierSpeed*3.6>50;
@@ -38119,13 +38674,29 @@ function pfatTick(){
   /* aproximacao: distancia caindo desde a ultima leitura, ou ja
      bem perto (<=300 m). Guarda a distancia de todos p/ comparar */
   cands.forEach(function(x){
+    /* 1.8.284: janela de 10s. Antes comparava com 1s atras e
+       exigia cair 5 m em 1 s (>18 km/h rumo a loja): no bairro
+       a miniatura quase nunca surgia entre 300 e 900 m. */
     var prev=PFAT.lastDist[x.id];
-    x._approaching=x._distKm<=0.30||(prev!=null&&x._distKm<prev-0.005);
-    PFAT.lastDist[x.id]=x._distKm;
+    if(!prev||typeof prev!=="object"||t-prev.at>30000){
+      PFAT.lastDist[x.id]={d:x._distKm,at:t};prev=PFAT.lastDist[x.id];
+    }
+    /* 1.8.287 dono: surge ao entrar no quarteirao da loja,
+       ao dobrar a esquina, um pouco antes de passar em frente
+       p/ ver olhando p/ frente. Nao surge longe (sumia antes). */
+    x._approaching=x._distKm<=0.16||
+      (x._distKm<=0.22&&t-prev.at>=5000&&x._distKm<prev.d-0.015);
+    if(t-prev.at>=10000)PFAT.lastDist[x.id]={d:x._distKm,at:t};
   });
   if(PFAT.current){
     var cur=cands.find(function(x){return x.id===PFAT.current});
-    if(t-PFAT.shownAt>7000||fast||nearTurn||help||!cur||
+    /* 1.8.287 dono: sem tempo exato p/ sumir; fica no
+       quarteirao e some quando o piloto passar dele
+       (distancia voltou a crescer e ja passou de 220 m). */
+    if(cur){PFAT.minDist=Math.min(PFAT.minDist==null?9:PFAT.minDist,cur._distKm)}
+    var passou=cur&&cur._distKm>0.22&&PFAT.minDist!=null&&
+      cur._distKm>PFAT.minDist+0.04;
+    if(passou||fast||nearTurn||help||!cur||
        pfatCoversPhoto(cur)){
       PFAT.current=null;pfatHide();PFAT.nextAt=t+20000;return;
     }
@@ -38140,7 +38711,7 @@ function pfatTick(){
   var pick=near.find(function(x){return !PFAT.seen[x.id]})||near[0];
   if(PFAT.seen[pick.id]&&Object.keys(PFAT.seen).length>=near.length)PFAT.seen={};
   if(!pfatShow(pick))return;
-  PFAT.current=pick.id;PFAT.shownAt=t;PFAT.count++;PFAT.seen[pick.id]=t;
+  PFAT.current=pick.id;PFAT.shownAt=t;PFAT.minDist=pick._distKm;PFAT.count++;PFAT.seen[pick.id]=t;
 }
 function pfatStart(){
   if(!PILOT_ONLY||PFAT.timer)return;
@@ -38601,8 +39172,9 @@ function pilotHomeRailHtml(){
       "Casa: ir direto para casa")+
     btn("pilot-favorites","estrela","Favoritos",
       "Favoritos e lugares salvos")+
-    btn("pilot-quick-calc","calculadora","Calculadora",
-      "Calculadora rápida de corrida")+
+    (PILOT_ONLY&&pilotUseMode()==="livre"?""
+      :btn("pilot-quick-calc","calculadora","Calculadora",
+        "Calculadora rápida de corrida"))+
     (PILOT_ONLY?pgRiskSideBtnHtml():"");
   return h+"</div>";
 }
@@ -39234,7 +39806,7 @@ function openPilotEditDest(mode){
         'aria-label="Tirar a parada '+esc(x.name)+'">✕</button></div>';
     }).join("");
   }
-  if(clients.length){
+  if(clients.length&&!pilotLivre()){
     h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
       return '<button type="button" class="pilot-row-btn" '+
         'data-action="pilot-client" data-idx="'+i+'"><span class="grow">👤 '+
@@ -39300,6 +39872,7 @@ function openPilotFavorites(tab){
     :(tab==="lugares"||tab===false)?"lugares"
     :(S._pilotFavTab||"clientes");
   if(!PILOT_ONLY&&tab!==true&&tab!=="clientes"&&tab!=="lugares")aba="lugares";
+  if(pilotLivre())aba="lugares";
   S._pilotFavTab=aba;
   var places=pilotPlaces(),clients=pilotClients();
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+
@@ -39310,13 +39883,13 @@ function openPilotFavorites(tab){
       ?'Clientes de corrida por fora. Um toque calcula e prepara o trajeto.'
       :'Casa, favoritos e lugares recentes. Um toque calcula e prepara o trajeto.')+
     '</p></div><div class="pilot-sheet-body">'+
-    '<div class="pg-tabs" role="tablist" aria-label="Clientes e lugares">'+
+    (pilotLivre()?"":'<div class="pg-tabs" role="tablist" aria-label="Clientes e lugares">'+
     '<button type="button" role="tab" aria-selected="'+(aba==="clientes")+
     '" class="'+(aba==="clientes"?"on":"")+
     '" data-action="pilot-fav-tab" data-tab="clientes">👥 Clientes</button>'+
     '<button type="button" role="tab" aria-selected="'+(aba==="lugares")+
     '" class="'+(aba==="lugares"?"on":"")+
-    '" data-action="pilot-fav-tab" data-tab="lugares">📍 Lugares</button></div>';
+    '" data-action="pilot-fav-tab" data-tab="lugares">📍 Lugares</button></div>');
   if(aba==="clientes"){
     if(clients.length)
       h+=clients.map(function(x,i){
@@ -39451,7 +40024,7 @@ function openPilotSheet(skipUserAsk){
     pilotHelmetIcon("sm")+" Ir para um lugar</h2>"+
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar e voltar ao mapa">✕</button></div>'+
-    '<p class="pilot-sub">Busque o destino. O preço aparece antes de sair.</p>'+
+    '<p class="pilot-sub">'+(pilotLivre()?"Busque o destino e vá. Sem trabalho, sem cobrança.":"Busque o destino. O preço aparece antes de sair.")+'</p>'+
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-q" placeholder="Rua, nome do lugar ou esquina" '+
     'value="'+esc(PILOT_ONLY&&S._pilotExtPending?(S._pilotExtQuery||""):"")+'" '+
@@ -39464,7 +40037,7 @@ function openPilotSheet(skipUserAsk){
     '<div id="pilot-results"></div>'+
     '<button type="button" class="pilot-row-btn" data-action="pilot-pin">'+
     '<span class="grow">📍 Marcar no mapa</span><span class="chev">›</span></button>';
-  if(clients.length){
+  if(clients.length&&!pilotLivre()){
     h+="<h3>👥 Meus clientes</h3>"+clients.map(function(x,i){
       return '<div class="pilot-place">'+
         '<button class="pilot-place-main" data-action="pilot-client" data-idx="'+i+'">👤 '+
@@ -39821,6 +40394,89 @@ async function pilotGoHomeDirect(casa){
   await pilotStart();
   return true;
 }
+
+/* 1.8.286 link do Zap: simples, sem amontoado */
+function pilotExtLinkText(dest){
+  if(S._pilotExtLinkRaw)return S._pilotExtLinkRaw;
+  if(dest&&dest.lat!=null&&dest.lng!=null)
+    return "geo:"+Number(dest.lat).toFixed(6)+","+Number(dest.lng).toFixed(6)+
+      "?q="+encodeURIComponent(dest.name||"Destino");
+  return "";
+}
+function pilotExtUseRowHtml(dest){
+  if(!PILOT_ONLY||!dest||!dest.fromLink)return "";
+  if(pilotLivre())return '<div style="display:flex;margin:0 0 8px"><button type="button" class="btn ghost" style="flex:1;height:40px;min-height:40px;font-size:12.5px;font-weight:800;border-radius:11px;margin:0" data-action="pilot-ext-copy">📋 Copiar link</button></div>';
+  var b='flex:1;min-width:0;height:40px;min-height:40px;padding:0 4px;'+
+    'font-size:12.5px;font-weight:800;border-radius:11px;margin:0;white-space:nowrap';
+  return '<div style="display:flex;gap:6px;margin:0 0 8px">'+
+    '<button type="button" class="btn ghost" style="'+b+
+    '" data-action="pilot-ext-copy">📋 Copiar link</button>'+
+    '<button type="button" class="btn ghost" style="'+b+
+    '" data-action="pilot-ext-use-loja">🏪 Usar na loja</button>'+
+    '<button type="button" class="btn ghost" style="'+b+
+    '" data-action="pilot-ext-use-cliente">👤 Usar no cliente</button></div>';
+}
+function pilotPendingLinkHtml(kind){
+  var p=S._pendingLink;
+  if(!p||p.kind!==kind)return "";
+  return '<div style="display:flex;align-items:center;gap:8px;margin:0 2px 8px;'+
+    'font-size:12.5px;font-weight:800">📍 Link recebido — escolha '+
+    (kind==="loja"?"a loja":"o cliente")+
+    '<button type="button" class="pilot-x" style="margin-left:auto" '+
+    'data-action="pilot-pending-link-x" aria-label="Descartar link">✕</button></div>';
+}
+function pilotClipLooksLink(t){
+  t=String(t||"").trim();
+  if(t.length<8||t.length>600)return false;
+  if(!/(https?:\/\/|geo:|google\.navigation:|waze:\/\/|comgooglemaps:)/i.test(t)&&
+     !/-?\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/.test(t))return false;
+  var d=(typeof parsePilotExternalUrl==="function")?parsePilotExternalUrl(t):null;
+  return !!(d&&(d.lat!=null||d.query||d.shortLink));
+}
+async function pilotClipOffer(kind){
+  if(!PILOT_ONLY||S._pendingLink)return;
+  var clip="";
+  try{clip=await navigator.clipboard.readText()}catch(e){return}
+  clip=String(clip||"").trim();
+  if(!pilotClipLooksLink(clip))return;
+  if(S._clipUsed===clip||S._clipOffered===clip)return;
+  var body=document.querySelector(".pilot-sheet-body");
+  if(!body||document.getElementById("pilot-clip-offer"))return;
+  S._clipOffered=clip;
+  var div=document.createElement("div");
+  div.id="pilot-clip-offer";
+  div.style.cssText="display:flex;align-items:center;gap:8px;margin:0 2px 8px;"+
+    "font-size:12.5px;font-weight:800";
+  div.innerHTML='📋 Link copiado '+
+    '<button type="button" class="btn green" style="flex:none;width:auto;'+
+    'height:36px;min-height:36px;padding:0 14px;font-size:13px;'+
+    'border-radius:10px;margin:0" data-action="pilot-clip-use" '+
+    'data-kind="'+kind+'">Usar</button>'+
+    '<button type="button" class="pilot-x" style="margin-left:auto" '+
+    'data-action="pilot-clip-x" aria-label="Agora não">✕</button>';
+  div.setAttribute("data-clip",clip);
+  body.insertBefore(div,body.firstChild);
+}
+function pilotExtUse(kind){
+  var link=pilotExtLinkText(S._pilotDest);
+  if(!link){toast("Link não encontrado. Toque em Começar trajeto.",5200);return}
+  S._pendingLink={kind:kind,link:link};
+  S._clipUsed=link;
+  if(kind==="loja"){
+    var d=pilotLojaLoad();
+    var active=d.activeId?pilotLojaSession(d,d.activeId):null;
+    if(active&&!active.endedAt){
+      S._pendingLink=null;
+      S._lojaEntrega={sessionId:active.id,link:link,
+        valor:(S._lojaEntrega&&S._lojaEntrega.valor)||"",
+        receiveFrom:(S._lojaEntrega&&S._lojaEntrega.receiveFrom)||""};
+      openPilotLojaEntrega(active.id);
+      toast("📍 Link na entrega da "+active.storeName+".",4600);
+      return;
+    }
+    openPilotLoja();
+  }else openPilotCliente();
+}
 function openPilotConfirm(dest,keepNoCharge,explicit){
   /* resposta atrasada (nome do lugar/calculo) nao cobre a rota */
   if(pilotRouteRunning()&&!explicit&&
@@ -39843,7 +40499,7 @@ function openPilotConfirm(dest,keepNoCharge,explicit){
     '<div class="pilot-sheet-body'+(PILOT_ONLY?" pc234":"")+'">'+
     '<div id="pilot-calc-box">'+pilotCalcHtml()+"</div>"+
     (pilotDestIsHome(dest)?pilotHomeChangeBtnHtml("confirm"):"")+
-    (pilotDestIsHome(dest)||dest.loja||S._pilotNoCharge?"":
+    (pilotLivre()||pilotDestIsHome(dest)||dest.loja||S._pilotNoCharge?"":
     '<div class="pilot-search-row">'+
     '<input type="text" id="pilot-client-name" placeholder="'+
     (PILOT_ONLY?"Nome do cliente (se quiser)":"Nome do cliente (se for corrida por fora)")+'" '+
@@ -39880,7 +40536,8 @@ function openPilotConfirm(dest,keepNoCharge,explicit){
     '<span class="chev">›</span></button>'+
     '<button type="button" class="btn ghost btn-block mt" data-action="pilot-voice-test">🔊 Testar a voz</button>'+
     '<p class="small center" id="pilot-voice-status" role="status"></p>'+
-    '</div><div class="pilot-sheet-foot"><div class="pilot-foot-row">'+
+    '</div><div class="pilot-sheet-foot">'+pilotExtUseRowHtml(dest)+
+    '<div class="pilot-foot-row">'+
     '<button class="btn ghost pilot-back" data-action="pilot-open">Voltar</button>'+
     '<button type="button" class="btn green big" id="pilot-start-btn" data-action="pilot-start">'+
     pilotHelmetIcon("sm")+" Começar trajeto</button></div></div>";
@@ -40194,7 +40851,7 @@ function pilotHandleExternalUrl(url){
   if(_pilotExtLast.url===u&&t-_pilotExtLast.at<2500)return true;
   _pilotExtLast={url:u,at:t};
   var dest=parsePilotExternalUrl(u);
-  S._pilotExtDest=true;
+  S._pilotExtDest=true;S._pilotExtLinkRaw=u;
   pilotExternalGoMap();
   if(dest&&dest.lat!=null){
     if(pilotActive())
@@ -40341,11 +40998,15 @@ async function pilotStart(){
       wasAvailable:wasAvailable,changedAvail:isCourier&&wantAvail!==wasAvailable,
       minimized:false,casa:isHome,semCobrar:noCharge&&!isHome,
       chargeCents:!noCharge&&c?c.chargeCents:null,
-      fuelCents:!noCharge&&c?c.fuelCents:null,km:c?c.km:null,
+      fuelCents:!noCharge&&c?c.fuelCents:null,
+      km:(PILOT_ONLY&&dest.lojaEntrega)?dest.lojaEntrega.km:(PILOT_ONLY&&dest.clienteCorrida)?dest.clienteCorrida.km:(c?c.km:null),
       min:c?c.min:null,roundTrip:!noCharge&&c?!!c.roundTrip:false,
       clientName:noCharge?"":clientName||dest.clientName||"",
       lojaSessionId:lojaSessId,lojaGo:dest.loja?{storeId:dest.lojaStoreId||"",sessionId:dest.lojaSessionId||lojaSessId||""}:null,
-      stops:[],routeAltIdx:0});
+      lojaEntrega:(PILOT_ONLY&&dest.lojaEntrega)||null,
+      clienteCorrida:(PILOT_ONLY&&dest.clienteCorrida)||null,
+      stops:(PILOT_ONLY&&Array.isArray(dest.stops))?dest.stops:[],
+      routeAltIdx:0});
     pilotRemember(dest,false);
     if(posIni)pilotOriginNameFill(pilotLoad()&&pilotLoad().tripId,
       Number(posIni.lat),Number(posIni.lng));
@@ -40379,6 +41040,21 @@ async function pilotFinish(cancelled){
     var done=p.stops.shift();pilotSave(p);
     closeAllSheets();navVoiceReset();render();startLocationWatch();
     var prox=pilotStops(p)[0];
+    if(PILOT_ONLY&&done.clienteParada&&p.clienteCorrida){
+      if(p.clienteCorrida.receiveFrom==="casa"){
+        toast("🏠 Chegou na casa do cliente. QR Pix para receber.",5600);
+        openPilotClienteQr(p.clienteCorrida,"casa");
+      }else toast("🏠 Chegou na casa do cliente — seguindo para o destino.",5600);
+      pilotTripRecalc(false);return;
+    }
+    if(PILOT_ONLY&&done.lojaParada&&p.lojaEntrega){
+      if(p.lojaEntrega.receiveFrom==="loja"){
+        toast("🏪 Chegou na loja. QR Pix para receber da loja.",5600);
+        openPilotLojaQr(p.lojaEntrega.sessionId,"loja",
+          p.lojaEntrega.valorCents,p.lojaEntrega.entregaId);
+      }else toast("🏪 Chegou na loja — seguindo para o cliente.",5600);
+      pilotTripRecalc(false);return;
+    }
     toast("✅ Parada feita: "+done.name+" — seguindo para "+
       (prox?prox.name:p.name)+".",5600);
     pilotTripRecalc(false);return;
@@ -40399,8 +41075,8 @@ async function pilotFinish(cancelled){
     var _sid=p.lojaGo.sessionId;
     var _d=pilotLojaLoad();
     if(!_sid&&_d.activeId)_sid=_d.activeId;
-    if(_sid&&pilotLojaSession(_d,_sid)){openPilotLojaSessionFull(_sid);
-      setTimeout(function(){var el=document.getElementById("loja-cliente-dest");
+    if(_sid&&pilotLojaSession(_d,_sid)){openPilotLojaEntrega(_sid);
+      setTimeout(function(){var el=document.getElementById("loja-cliente-link");
         if(el)el.focus()},350);}
     else openPilotLoja();
     toast("🏪 Chegou na loja. Cole o endereço ou o link do cliente para sair com a coleta.",7000);
@@ -40424,7 +41100,24 @@ async function pilotFinish(cancelled){
   }
   if(pilotOnlyUi()){S.screen="piloto";S._pilotGuest=true}else S.tab="inicio";
   render();checkIncomingCall();updateWakeLock();
-  if(lojaCounted){openPilotLojaClean(lojaCounted.id);
+  if(!cancelled&&PILOT_ONLY&&p&&p.clienteCorrida){
+    pilotClienteMark(p.clienteCorrida,"fim",false);
+    if(p.clienteCorrida.receiveFrom==="destino"){
+      toast("📍 Chegou no destino. QR Pix para receber.",5600);
+      openPilotClienteQr(p.clienteCorrida,"destino");
+    }else{
+      openPilotClienteCorrida(p.clienteCorrida.clienteId);
+      toast("✅ Corrida do cliente contada.",5600);
+    }
+    return}
+  if(lojaCounted){
+    if(PILOT_ONLY&&p&&p.lojaEntrega&&
+       p.lojaEntrega.receiveFrom==="cliente"){
+      toast("👤 Chegou no cliente. QR Pix para receber.",5600);
+      openPilotLojaQr(lojaCounted.id,"cliente",
+        p.lojaEntrega.valorCents,p.lojaEntrega.entregaId);
+      return}
+    openPilotLojaEntrega(lojaCounted.id);
     toast("✅ Entrega da loja contada: "+
       (lojaCounted.deliveries||[]).length+" entregas, falta receber "+
       fmtBRL(pilotLojaSessFalta(lojaCounted))+".",6500);return}
@@ -40509,6 +41202,29 @@ function openPilotMore(){
    abre Meus ganhos do piloto. So corridas do piloto.
    1.8.57: oculta enquanto esta numa corrida — so aparece na
    tela inicial do piloto, contando quando o valor sobe. */
+/* 1.8.290: modo de uso do Piloto separado. Padrao Trabalho
+   (quem ja usa nao ve mudanca); Livre e so GPS. A escolha
+   fica guardada neste aparelho e nao mexe em cadastro. */
+function pilotUseMode(){
+  if(!PILOT_ONLY)return "trabalho";
+  return lsGet("vv_pilot_use_mode","trabalho")==="livre"?"livre":"trabalho";
+}
+function pilotLivre(){return PILOT_ONLY&&pilotUseMode()==="livre"}
+function pilotUseModeSet(m){
+  if(!PILOT_ONLY)return;
+  lsSet("vv_pilot_use_mode",m==="livre"?"livre":"trabalho");
+}
+function pilotModeSwitchHtml(inSheet){
+  if(!PILOT_ONLY)return "";
+  var m=pilotUseMode();
+  var b=function(mode,label){
+    return '<button type="button" class="'+(m===mode?"on":"")+'" '
+      +'data-action="pilot-use-mode" data-mode="'+mode+'" '
+      +'aria-pressed="'+(m===mode)+'">'+label+"</button>"};
+  return '<div class="pilot-mode-switch'+(inSheet?" in-sheet":"")+'" '
+    +'role="group" aria-label="Modo de uso do Piloto">'
+    +b("trabalho","💼 Trabalho")+b("livre","🧭 Livre")+"</div>";
+}
 function pilotEarningsPillHtml(){
   var hoje=pilotGainsBetween(new Date().setHours(0,0,0,0));
   var pill=pillDisplay("pilot",hoje);
@@ -40536,8 +41252,8 @@ function pilotTabBarHtml(){
      UM botao Pessoas, que sobe a folha estilo WhatsApp. */
   var second=PILOT_ONLY
     ?'<button type="button" class="pilot-tab pt-pessoas" '+
-     'data-action="pilot-contacts-open" aria-label="Pessoas: grupos, contatos e clientes">'+
-     appIcon("pessoas")+'<span class="pt-l">Pessoas</span></button>'
+     'data-action="pilot-contacts-open" aria-label="Contatos: grupos, contatos e clientes">'+
+     appIcon("pessoas")+'<span class="pt-l">Contatos</span></button>'
     :lastRet
     ?'<button type="button" class="pilot-tab" data-action="pilot-return" '+
      'aria-label="Retorno: voltar para '+esc(lastRet.fromName||"o lugar de onde você saiu")+'">'+
@@ -40557,24 +41273,34 @@ function pilotTabBarHtml(){
          gesto continua, orientacao fica no aria-label e no toque */
       return '<button type="button" class="pilot-tab-menu'+(_on?" online":"")+
       '" data-action="pilot-menu-open" '+
-      'aria-label="Menu principal do piloto. '+
-      (PILOT_ONLY?(_on?"Você está online no grupo escolhido. Segure para ficar offline. Toque duas vezes para abrir o menu."
-        :"Segure o capacete para ficar online no grupo escolhido. Toque duas vezes para abrir o menu.")
+      'aria-label="'+(PILOT_ONLY?"Meu perfil do piloto. ":"Menu principal do piloto. ")+
+      (PILOT_ONLY?(_on?"Você está online no grupo escolhido. Toque para abrir o perfil. Segure para ficar offline. Toque duas vezes para abrir o menu."
+        :"Toque para abrir o perfil. Segure o capacete para ficar online no grupo escolhido. Toque duas vezes para abrir o menu.")
         :"")+'" aria-haspopup="dialog" aria-pressed="'+(!!_on)+'">'+
       '<span class="pt-helmet">'+pilotHelmetIcon("")+
       '<span class="pt-on-dot"></span></span>'+
-      '<span class="pt-l">Menu</span>'+
+      '<span class="pt-l">'+(PILOT_ONLY?"Perfil":"Menu")+'</span>'+
       '</button>';
     })()+
-    (PILOT_ONLY?'<button type="button" class="pilot-tab pt-loja" '+
-     'data-action="pilot-loja-open" aria-label="Rodar em Loja">'+
-     appIcon("loja")+'<span class="pt-l pt-group-l">Rodar em<br>Loja</span></button>':"")+
-    '<button type="button" class="pilot-tab" data-action="pilot-earnings" '+
-    'aria-label="Meus ganhos do piloto">'+appIcon("dinheiro")+
-    '<span class="pt-l">Ganhos</span></button>'+
-    '<button type="button" class="pilot-tab" data-action="pilot-profile-open" '+
-    'aria-label="Meu perfil do piloto">'+appIcon("perfil")+
-    '<span class="pt-l">Perfil</span></button></nav>';
+    (PILOT_ONLY?(pilotUseMode()==="livre"
+     ?'<button type="button" class="pilot-tab pt-casa" '+
+      'data-action="pilot-go-home" aria-label="Casa: ir direto para casa">'+
+      appIcon("inicio")+'<span class="pt-l">Casa</span></button>'+
+      '<button type="button" class="pilot-tab pt-fav" '+
+      'data-action="pilot-favorites" aria-label="Favoritos e lugares salvos">'+
+      appIcon("estrela")+'<span class="pt-l">Favoritos</span></button>'
+     :'<button type="button" class="pilot-tab pt-loja" '+
+      'data-action="pilot-loja-open" aria-label="Rodar em Loja">'+
+      appIcon("loja")+'<span class="pt-l pt-group-l">Rodar em<br>Loja</span></button>'+
+      '<button type="button" class="pilot-tab pt-cliente" '+
+      'data-action="pilot-cliente-open" aria-label="Cliente">'+
+      appIcon("perfil")+'<span class="pt-l">Cliente</span></button>')
+     :'<button type="button" class="pilot-tab" data-action="pilot-earnings" '+
+      'aria-label="Meus ganhos do piloto">'+appIcon("dinheiro")+
+      '<span class="pt-l">Ganhos</span></button>'+
+      '<button type="button" class="pilot-tab" data-action="pilot-profile-open" '+
+      'aria-label="Meu perfil do piloto">'+appIcon("perfil")+
+      '<span class="pt-l">Perfil</span></button>')+'</nav>';
 }
 function openPilotMenu(){
   if(pilotGuestMode())S._pilotGuest=true;
@@ -40587,22 +41313,26 @@ function openPilotMenu(){
     '<button type="button" class="pilot-x" data-action="close-sheet" '+
     'aria-label="Fechar o menu">✕</button></div>'+
     '<p class="pilot-sub">Atalhos do seu trajeto particular.</p></div>'+
-    '<div class="pilot-sheet-body"><div class="pilot-menu-grid">'+
-    item("pilot-go-home","inicio","Casa")+
-    item("pilot-favorites","estrela","Favoritos")+
-    (PILOT_ONLY?item("pilot-contacts-open","pessoas","Pessoas")
+    '<div class="pilot-sheet-body">'+
+    (PILOT_ONLY?pilotModeSwitchHtml(true):"")+
+    '<div class="pilot-menu-grid">'+
+    (pilotLivre()?"":item("pilot-go-home","inicio","Casa")+
+    item("pilot-favorites","estrela","Favoritos"))+
+    (PILOT_ONLY?item("pilot-contacts-open","pessoas","Contatos")
       :item("pilot-clients","pessoas","Clientes"))+
     (lastRet?item("pilot-return","retorno","Retorno"):"")+
-    item("pilot-quick-calc","calculadora","Calculadora")+
-    item("pilot-settings","financas","Meus valores")+
-    item("pilot-pix-open","dinheiro","Receber / Pix")+
+    (PILOT_ONLY&&pilotUseMode()==="livre"?""
+      :item("pilot-quick-calc","calculadora","Calculadora")+
+       item("pilot-settings","financas","Meus valores")+
+       item("pilot-pix-open","dinheiro","Receber / Pix"))+
     (PILOT_ONLY&&PG.group
       ?'<button type="button" class="'+(pilotHelmetOnline()?"":"on")+
        '" data-action="pilot-helmet-online"><span style="font-size:20px;line-height:1">'+
        (pilotHelmetOnline()?"⚪":"🟢")+"</span><span>"+
        (pilotHelmetOnline()?"Ficar offline":"Ficar online")+
        " • "+esc(PG.group.name)+"</span></button>":"")+
-    (PILOT_ONLY?item("pilot-loja-open","loja","Rodar em Loja"):"")+
+    (PILOT_ONLY&&pilotUseMode()!=="livre"
+      ?item("pilot-loja-open","loja","Rodar em Loja"):"")+
     (PILOT_ONLY?item("pfat-ajuda-open","pin","Ajuda na rua"):"")+
     item("pilot-home-pin","pin","Mudar casa")+
     item("pilot-share-direct","compartilhar","Compartilhar localização")+
@@ -40632,20 +41362,22 @@ function viewPilotGuest(){
     '<div class="cmap-attrib">© OpenStreetMap</div>';
   /* 1.8.36: a pilula do topo so nomeia o modo; quem chama para a
      acao e o botao de baixo (sem duplicar "Ir para um lugar"). */
+  /* 1.8.288 dono opcao 4: Piloto separado sem barra esquerda,
+     so Piloto Hoje no canto; principal mantem a marca. */
   h+='<div class="cmap-top pilot-only-top pilot-home-top">'+
+    (PILOT_ONLY?"":
     '<div class="pilot-only-brand"><img src="'+LOGO+'" alt="">'+
     '<span><span class="pb-name">Vapt-vupt <span>PILOTO</span></span>'+
-    '<span class="pb-phrase">'+(PILOT_ONLY
-      ?"Sua rota. Seu preço. Seu ganho.":"Modo piloto particular")+
-    "</span></span></div>"+
-    pilotEarningsPillHtml()+'</div>';
+    '<span class="pb-phrase">Modo piloto particular</span></span></div>')+
+    (PILOT_ONLY&&pilotUseMode()==="livre"
+      ?pilotModeSwitchHtml(false):pilotEarningsPillHtml())+'</div>';
   if(p&&p.minimized)
     h+='<div class="pilot-banner"><div class="pb-t">'+pilotHelmetIcon("sm")+
       ' Trajeto particular<span class="s-sub">Para '+esc(p.name)+
       '</span></div><button data-action="pilot-resume">Continuar</button>'+
       '<button class="ghostb" data-action="pilot-cancel-ask">Cancelar</button></div>';
   if(PILOT_ONLY)h+=pgPillHtml()+pilotSharePillHtml();
-  h+=pilotSponsoredHtml(true);
+  if(!pilotLivre())h+=pilotSponsoredHtml(true);
   if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+='<div class="cmap-fabs'+(PILOT_ONLY?" separado-fabs":"")+'">'+
     (PILOT_ONLY
@@ -40724,7 +41456,7 @@ function pilotNavHtml(){
   /* 1.8.57: sem pilula de ganhos navegando (oculta na corrida) */
   if(!PILOT_ONLY)h+=gavetaTabHtml();
   h+=pilotHudHtml();
-  h+=pilotSponsoredHtml(false);
+  if(!pilotLivre())h+=pilotSponsoredHtml(false);
   h+='<div class="cnav-fabs">'+
     navVoiceButtonHtml()+
     pilotSatelliteBtnHtml()+
@@ -40744,7 +41476,11 @@ function pilotNavHtml(){
   if(gpsWarn)h+='<div class="cnav-alert warn" id="cnav-gps-alert">'+esc(gpsWarn)+"</div>";
   h+='<div class="cnav-action-row">'+
      slideBtn("pilot-arrived","piloto",
-       pilotStops(p).length?"📍 Cheguei na parada":"📍 Cheguei",
+       (PILOT_ONLY&&p.clienteCorrida&&pilotStops(p).length)
+         ?"📍 Cheguei na casa do cliente"
+         :(PILOT_ONLY&&p.lojaEntrega&&pilotStops(p).length)
+         ?"📍 Cheguei na loja"
+         :pilotStops(p).length?"📍 Cheguei na parada":"📍 Cheguei",
        "cnav-slide",true)+
      '<button type="button" class="cnav-wrong" data-action="pilot-wrong-road" '+
      'aria-label="Errei a rua: recalcular o trajeto agora">↩ Errei a rua</button>'+
@@ -41336,6 +42072,9 @@ function navVoiceQueueTick(){
   var item=NAVVOICEQ.current;
   if(!item){
     var next=NAVVOICEQ.pending;
+    if(next&&PILOT_ONLY&&!next.force&&now()-(next.createdAt||now())>6000){
+      NAVVOICEQ.pending=null;next=null; /* frase velha nao fala atrasada */
+    }
     if(next){
       if(!nativeVoice&&ss&&(ss.speaking||ss.paused||ss.pending)){
         try{ss.resume()}catch(e){}
@@ -41399,8 +42138,8 @@ function speakNav(text,force,onfail,onstart){
     return vvSpeak(text,{flush:!!force});
   }
   var item={id:++NAVVOICEQ.seq,text:String(text||""),
-    force:!!force,retries:0,startedAt:0,onfail:onfail||null,
-    onstart:onstart||null};
+    force:!!force,retries:0,startedAt:0,createdAt:now(),
+    onfail:onfail||null,onstart:onstart||null};
   if(!item.text)return false;
   var cur=NAVVOICEQ.current,pend=NAVVOICEQ.pending;
   if((cur&&cur.text===item.text)||(pend&&pend.text===item.text))
@@ -41594,9 +42333,13 @@ function navVoiceAnnounce(d,dest,proj){
   /* servico nativo falando as manobras/chegada: JS nao duplica */
   if(PILOT_ONLY&&NAVRT.nativeNavOn)return;
   var vMs=(courierSpeed!=null&&courierSpeed>0)?courierSpeed:8;
-  vMs=Math.max(5,Math.min(16,vMs));
-  var preDist=Math.max(80,Math.min(320,vMs*16));
-  var nowDist=Math.max(30,Math.min(85,vMs*5.5));
+  if(PILOT_ONLY){
+    vMs=Math.max(2.5,Math.min(16,vMs));
+  }else vMs=Math.max(5,Math.min(16,vMs));
+  var preDist=PILOT_ONLY?Math.max(70,Math.min(260,vMs*12))
+    :Math.max(80,Math.min(320,vMs*16));
+  var nowDist=PILOT_ONLY?Math.max(28,Math.min(75,vMs*4.5))
+    :Math.max(30,Math.min(85,vMs*5.5));
   /* chegada: so no destino REAL. Restante da projecao sozinho
      anunciava chegada no meio (linha paralela/loop passava
      perto do fim); exige estar perto do ponto do destino. */
@@ -41619,7 +42362,11 @@ function navVoiceAnnounce(d,dest,proj){
   if(!next||next.step.type==="arrive")return;
   var v=navStepVerb(next.step);
   if(v.verb==="Siga em frente"||v.verb==="Mantenha-se na via")return;
-  var street=next.step.name?" na "+next.step.name:"";
+  var streetName=next.step.name||next.step.ref||"";
+  if(PILOT_ONLY&&streetName&&next.step.prevName&&
+     navRoadKey(streetName)===navRoadKey(next.step.prevName))
+    streetName="";
+  var street=streetName?" na "+streetName:"";
   /* identidade da curva pelo lugar dela: recalcular a rota não
      faz a voz repetir o mesmo aviso */
   var id=next.step.point
@@ -48655,6 +49402,11 @@ var PIN_TARGETS={
     subtitle:"Toque no mapa ou arraste até a porta da loja — o pino fica no centro",
     addressId:"loja-addr",bairroId:null,latId:null,lngId:null,linkId:null,
     hintId:"loja-pos-txt"},
+  "pilot-cliente-casa":{autoGps:true,title:"Marcar a casa do cliente",
+    panelLabel:"Casa do cliente",
+    subtitle:"Toque no mapa ou arraste até a casa do cliente — o pino fica no centro",
+    addressId:"cliente-addr",bairroId:null,latId:null,lngId:null,linkId:null,
+    hintId:"cliente-pos-txt"},
   "pilot-client":{title:"Marcar o cliente no mapa",
     panelLabel:"Local do cliente",
     subtitle:"Arraste o mapa até a casa do cliente — o pino fica no centro",
@@ -48696,7 +49448,11 @@ function clearPinCoords(key,cfg){
     toast("📍 Pino do cliente marcado. Toque em Salvar cliente.",5200);
     return;
   }
-  if(key==="pilot-loja-store"){
+  if(key==="pilot-cliente-casa"){
+    S._clienteDraftPos=null;
+    if(hint){hint.textContent="Sem pino ainda: marque no mapa ou cole o link da casa.";
+      hint.classList.remove("pilot-loja-pin-ok")}
+  }else if(key==="pilot-loja-store"){
     S._lojaDraftPos=null;
     if(hint){hint.textContent=pilotLojaPosTxt(null);
       hint.classList.remove("pilot-loja-pin-ok")}
@@ -48995,6 +49751,15 @@ async function confirmPinMap(){
     toast("📍 Pino da loja marcado. Toque em Salvar loja para guardar.",5200);
     return;
   }
+  if(key==="pilot-cliente-casa"){
+    closePinMap(false);
+    S._clienteDraftPos={lat:point.lat,lng:point.lng};
+    var cliHint=document.getElementById("cliente-pos-txt");
+    if(cliHint){cliHint.textContent="📍 Pino da casa marcado. Toque em Salvar cliente.";
+      cliHint.classList.add("pilot-loja-pin-ok")}
+    toast("📍 Pino da casa marcado. Toque em Salvar cliente.",5200);
+    return;
+  }
   if(key==="admin-store"){
     var storeId=st.storeId,storeName=st.storeName||"loja";
     closePinMap(false);
@@ -49138,6 +49903,8 @@ function openPinMap(target,opener){
     :casaAtual?{lat:Number(casaAtual.lat),lng:Number(casaAtual.lng)}
     :target==="pilot-loja-store"&&S._lojaDraftPos
       ?{lat:Number(S._lojaDraftPos.lat),lng:Number(S._lojaDraftPos.lng)}
+    :target==="pilot-cliente-casa"&&S._clienteDraftPos
+      ?{lat:Number(S._clienteDraftPos.lat),lng:Number(S._clienteDraftPos.lng)}
     :pointFromHidden(cfg.latId,cfg.lngId);
   var fromLink=saved?null:parseLocationLink(fieldVal(cfg.linkId));
   var center=saved||fromLink||IMPERATRIZ_CENTER;
@@ -49676,9 +50443,18 @@ async function doActionInner(action,el){
              continua valendo. */
           _helmetPress.hintTimer=setTimeout(function(){
             _helmetPress.lastTap=0;
-            pilotHelmetToggleOnline();
+            S._pilotProfileFromInteractions=false;openPilotProfile();
           },400);
         }
+        break}
+      case "pilot-use-mode": {
+        if(!PILOT_ONLY)break;
+        var _m=el.getAttribute("data-mode")==="livre"?"livre":"trabalho";
+        pilotUseModeSet(_m);
+        closeAllSheets();render();
+        toast(_m==="livre"
+          ?"🧭 Modo Livre: só GPS, Casa, Favoritos e Contatos."
+          :"💼 Modo Trabalho: Loja, Cliente e ganhos de volta.",5200);
         break}
       case "pilot-menu-direct": openPilotMenu();break;
       case "pilot-helmet-online":
@@ -50207,7 +50983,63 @@ async function doActionInner(action,el){
       case "pilot-earnings": openPilotEarnings();break;
       case "pilot-pix-open": openPilotPix();break;
       case "pilot-pix-gerar": pilotPixGerar();break;
+      case "pilot-ext-copy":
+        await copyText(pilotExtLinkText(S._pilotDest),
+          "📋 Link copiado. Cole na loja ou no cliente.");break;
+      case "pilot-ext-use-loja": pilotExtUse("loja");break;
+      case "pilot-ext-use-cliente": pilotExtUse("cliente");break;
+      case "pilot-pending-link-x": {
+        var _pk=S._pendingLink&&S._pendingLink.kind;
+        S._pendingLink=null;
+        if(_pk==="loja")openPilotLoja();else if(_pk==="cliente")openPilotCliente();
+        break}
+      case "pilot-clip-x": {
+        var _co=document.getElementById("pilot-clip-offer");
+        if(_co)_co.remove();break}
+      case "pilot-clip-use": {
+        var _co2=document.getElementById("pilot-clip-offer");
+        var _clip=_co2?_co2.getAttribute("data-clip"):"";
+        var _kind=el.getAttribute("data-kind");
+        S._clipUsed=_clip;
+        var _ta=document.getElementById(_kind==="loja"
+          ?"loja-cliente-link":"cliente-dest-link");
+        if(_ta&&_clip){_ta.value=_clip;if(_co2)_co2.remove();
+          toast("📋 Link colado. Toque em Ir.",4600)}
+        else if(_clip){S._pendingLink={kind:_kind,link:_clip};
+          if(_kind==="loja")openPilotLoja();else openPilotCliente()}
+        break}
       case "pilot-loja-open": openPilotLoja();break;
+      case "pilot-cliente-open": openPilotCliente();break;
+      case "pilot-cliente-edit": openPilotClienteEdit(id);break;
+      case "pilot-cliente-save": await pilotClienteSaveForm(id);break;
+      case "pilot-cliente-corrida": openPilotClienteCorrida(id);break;
+      case "pilot-cliente-receive":
+        pilotClienteReceiveSet(id,el.getAttribute("data-val"));break;
+      case "pilot-cliente-ir": await pilotClienteIr(id);break;
+      case "pilot-cliente-qr-recebi": pilotClienteQrRecebi();break;
+      case "pilot-cliente-qr-depois": pilotClienteQrDepois();break;
+      case "pilot-cliente-historico": openPilotClienteHistorico();break;
+      case "pilot-cliente-del": {
+        var _cx=pilotClienteById(id);
+        if(_cx&&confirm("Apagar o cliente "+_cx.name+" e o histórico dele?")){
+          pilotClienteSaveList(pilotClients().filter(function(x){
+            return pilotClientKey(x)!==id&&x.id!==id}));
+          toast("🗑 Cliente apagado.",4200);openPilotCliente();}
+        break}
+      case "pilot-cliente-pix-save": {
+        var pv3=pixKeyValidate(fieldVal("cliente-pixkey"));
+        if(!pv3.ok){toast("⚠️ "+pv3.msg,5600);break}
+        var cfg3=pilotCfg();cfg3.pixKey=pv3.key;pilotCfgSave(cfg3);
+        if(S._clienteQr)openPilotClienteQr(S._clienteQr.corrida,S._clienteQr.etapa);
+        break}
+      case "pilot-cliente-paste": {
+        try{var clip3=await navigator.clipboard.readText();
+          var ta3=document.getElementById("cliente-dest-link");
+          if(ta3&&clip3){ta3.value=clip3;ta3.focus();
+            toast("📋 Link colado. Toque em Ir.",4600)}
+          else toast("Nada copiado agora — segure o dedo no campo e toque Colar.",5600);
+        }catch(e){toast("Segure o dedo no campo e toque Colar.",5200)}
+        break}
       case "pilot-loja-full": openPilotLojaFull();break;
       case "pilot-loja-sair": pilotLojaSair(id);break;
       case "pilot-loja-edit": openPilotLojaEdit(id);break;
@@ -50268,12 +51100,32 @@ async function doActionInner(action,el){
       case "pilot-loja-sess-del": await pilotLojaSessDelete(id);break;
       case "pilot-loja-paste": {
         try{var clip=await navigator.clipboard.readText();
-          var ta=document.getElementById("loja-cliente-dest");
+          var ta=document.getElementById("loja-cliente-link");
           if(ta&&clip){ta.value=clip;ta.focus();toast("📋 Colado. Toque em Ir ao cliente com a coleta.",4600)}
           else toast("Nada copiado agora — segure o dedo no campo e toque Colar.",5600);
         }catch(e){toast("Segure o dedo no campo e toque Colar.",5200)}
         break}
       case "pilot-loja-cliente-go": await pilotLojaClienteGo(id);break;
+      case "pilot-loja-receive-from":
+        pilotLojaReceiveFromSet(id,el.getAttribute("data-val"));break;
+      case "pilot-loja-ir": await pilotLojaIr(id);break;
+      case "pilot-loja-qr-recebi": pilotLojaQrRecebi();break;
+      case "pilot-loja-qr-depois": pilotLojaQrDepois();break;
+      case "pilot-loja-pix-save": {
+        var pv2=pixKeyValidate(fieldVal("loja-pixkey"));
+        if(!pv2.ok){toast("⚠️ "+pv2.msg,5600);break}
+        var cfg2=pilotCfg();cfg2.pixKey=pv2.key;pilotCfgSave(cfg2);
+        if(S._lojaQr)openPilotLojaQr(S._lojaQr.sessionId,
+          S._lojaQr.etapa,S._lojaQr.valor,S._lojaQr.entregaId);
+        break}
+      case "pilot-loja-paste2": {
+        try{var clip2=await navigator.clipboard.readText();
+          var ta2=document.getElementById("loja-cliente-link");
+          if(ta2&&clip2){ta2.value=clip2;ta2.focus();
+            toast("📋 Link colado. Toque em Ir.",4600)}
+          else toast("Nada copiado agora — segure o dedo no campo e toque Colar.",5600);
+        }catch(e){toast("Segure o dedo no campo e toque Colar.",5200)}
+        break}
       case "pilot-loja-go": {
         var dg=pilotLojaLoad(),sg=pilotLojaStore(dg,id);
         if(!sg){toast("Loja não encontrada neste aparelho.",5200);break}
