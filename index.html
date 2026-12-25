@@ -2382,6 +2382,14 @@ main.courier-map-main .pilot-hud.separado .ph-street{font-size:11.5px;line-heigh
 .pfat-map-pin .pf-tip{width:0;height:0;margin:1px auto 0;
   border-left:7px solid transparent;border-right:7px solid transparent;
   border-top:9px solid #201713;filter:drop-shadow(0 2px 2px rgba(28,23,18,.35))}
+.pfat-map-pin .pf-pop.no-pop{animation:none}
+#pfat-test{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 168px);
+  z-index:1200;background:rgba(20,14,10,.88);color:#fff;border-radius:12px;
+  padding:8px 30px 8px 10px;font-size:12px;line-height:1.45;max-width:78vw;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#pfat-test b{color:#FFD23F}
+#pfat-test button{position:absolute;top:2px;right:4px;background:none;border:0;
+  color:#fff;font-size:16px;padding:4px;cursor:pointer}
 .pfat-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .pfat-cat button{border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:14px;
   padding:10px 4px;font:inherit;font-weight:850;font-size:12.5px;cursor:pointer;color:inherit}
@@ -2619,7 +2627,7 @@ html[data-theme="dark"] .pilot-tab.pt-ir{color:#FF8A8A}
   background:#35D07F;border:2.5px solid #fff;display:none;z-index:2}
 .pilot-tab-menu.online .pt-on-dot{display:block}
 .pilot-tab-menu .pt-hint{font-size:9.5px;font-weight:800;opacity:.75;line-height:1}
-.pilot-menu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0 4px}
+.pilot-menu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0 4px}.pilot-sos-config{display:flex;flex-direction:column;gap:10px}.pilot-sos-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(127,127,127,.35);border-radius:14px}.pilot-sos-row .grow{flex:1}.pilot-sos-row .btn{flex:0 0 auto;min-width:92px}
 .pilot-menu-grid button{border:1.5px solid var(--line);background:var(--bg);
   color:var(--ink);border-radius:14px;min-height:66px;padding:8px 4px;
   font-family:inherit;font-size:12.5px;font-weight:850;line-height:1.25;
@@ -5318,7 +5326,7 @@ var FIREBASE_CONFIG = {
    aqui e reaproveitada em todas as telas. */
 var LOGO="data:image/webp;base64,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";
 var APP_VERSION="1.8.210"; /* 1.8.210 principal (dono 22/12): entrada oculta do Adm tambem pelo Perfil do entregador dele: 7 toques na versao no rodape abrem o Acesso restrito, so na conta do Francisco; outro entregador tocando nao acontece nada. Entradas atuais (segurar logo / 7 toques na versao da inicial) ficam. Piloto separado nao muda. */ /* 1.8.202 principal + 1.8.250 Piloto (video do dono 21/12): busca por voz do Ir rapida e tolerante: 5 leituras da voz, Ouvindo enquanto fala, Entendi com alternativas tocaveis, nomes de Imperatriz corrigidos (Dorgival Pinheiro de Sousa), busca para ao achar e mesma rua nao repete. */ /* 1.8.200 principal (dono aprovou 21/12 16:03): icone unificado no V branco com asa amarela, fundo vermelho ate a borda, asa inteira na area segura; Piloto separado nao muda. */ /* 1.8.199 principal (dono 21/12 15:35): faixinha de nova versao so UMA vez ao entrar e so se houver atualizacao de verdade (remota maior que a instalada); sem repetir a cada 5 min, ao voltar ao app ou entre telas. Piloto separado nao muda. */ /* 1.8.198 principal (dono 21/12): bibi+voz da chamada do entregador TEM QUE TOCAR repetindo e so param ao aceitar ou recusar; vigia de som nao depende do aviso de fim da voz do aparelho, sem botao de silenciar; vez expirada que volta no rodizio toca de novo. Piloto separado nao muda. */ /* 1.8.197 principal (dono aprovou 21/12): voz do entregador versao 3 na chamada: bibi + "Pedido na tela! Coletar na [loja] e entregar no [bairro]. Tempo estimado: [tempo]. Voce ganha [taxa]." com dados reais de cada corrida, repetindo sem atropelar ate aceitar/recusar/expirar. Correcao do dono por audio: fala nome da loja, endereco da coleta e endereco completo da entrega (rua, numero, bairro e referencia). Piloto separado nao muda. */ /* delivery/principal (nome antigo) */
-var PILOT_VERSION="1.8.302" /* 1.8.302 Piloto CORRECAO URGENTE: volta a base provada 1.8.298 (Galaxy abria e fechava na 1.8.301 apos SOS nativo 299-301); SOS flutuante nativo removido ate prova segura, sem perder login/configs/bag. Base: 1.8.298 Piloto (dono 24/12 print): modo Livre sem duplicada na tela: Casa e Favoritos ficam SO na barra inferior, saem da lateral esquerda (Retorno e Area de risco ficam, mapa ganha espaco). Trabalho conferido: lateral Casa/Favoritos/Calculadora nao repete a barra (Ir/Contatos/Perfil/Loja/Cliente); menu do capacete nao repete Contatos nem Rodar em Loja que ja estao na barra, nenhuma ferramenta some. Principal nao muda. */ /* 1.8.297 /* 1.8.297 Piloto (dono 24/12 Executar verificacao): internet leve e nao deixar no escuro: rota guardada leve (sem dados crus das alternativas), aviso claro sem rede com ultima rota seguindo e recalculo ao voltar a rede, alternativas com poucos pedidos, pre-carga de blocos mais leve, Piloto separado sem ler comida/cliente do principal. Principal nao muda. */ /* 1.8.296 Piloto (dono 24/12 print): Rua Longitudinal, nao Longitudina: nome do mapa corrigido na rua atual, banner, voz, fundo e endereco/busca do Piloto. Principal nao muda. */ /* 1.8.295 Piloto (dono 24/12): Compartilhar ganha localizacao ATUAL ponto fixo onde esta agora, Livre e Trabalho, mesma folha lateral sem duplicar. */; /* 1.8.294 Piloto separado (dono 24/12): na rota UM simbolo discreto de compartilhar (reaproveita o compartilhar existente, sem duplicar ferramenta): tocar abre Compartilhar localizacao ao vivo / Compartilhar trajeto / Copiar link do ponto, nomes claros, Livre e Trabalho. Localizacao nao mostra destino; trajeto mostra caminho ate o destino p/ quem recebe. Principal nao muda. */ /* 1.8.293 Piloto separado (dono 24/12 print Galaxy): modo Livre abre rota DIRETO, sem folha Seu trajeto, sem quanto cobrar/valores/gasolina/copiar mensagem/comecar; simbolo copiar link na rota. Trabalho intacto com valores. Principal nao muda. */ /* 1.8.292 Piloto separado (dono 24/12): link respeita modo ativo. Livre: cai no Livre, rota comeca sozinha, simbolo copiar na tela. Trabalho: cai no Trabalho, Copiar/Usar na loja/Usar no cliente. Principal nao muda. */ /* 1.8.290 Piloto separado (dono 24/12 arte aprovada): modo Trabalho (Ir, Contatos, Perfil, Rodar em Loja, Cliente, Piloto Hoje) e modo Livre (so GPS: Ir, Contatos, Perfil, Casa, Favoritos, sem trabalho/ganhos). Contatos nos dois. Escolha lembrada neste aparelho, trocar no Perfil/Menu/topo do Livre sem perder cadastro, bag ou login. Principal nao muda. */ /* 1.8.289 leitura leve. 1.8.288 Piloto separado (dono 23/12 opcao 4): sem barra esquerda Vapt-vupt PILOTO no topo, so Piloto Hoje no canto, mapa ganha espaco. Principal nao muda. */ /* 1.8.287 Contatos/pino casa/parceira quarteirao. 1.8.286 Piloto separado (dono 23/12 link do Zap, sem amontoado): folha Seu trajeto ganha UMA linha discreta Copiar link | Usar na loja | Usar no cliente, Comecar trajeto continua o caminho da rota. Usar na loja abre lista p/ escolher e link cai na barra Link do cliente (entrega), endereco da loja salvo intacto; Usar no cliente abre lista p/ escolher e link cai no destino, casa salva intacta. Link copiado e reconhecido ao abrir Loja/Cliente e oferecido numa linha. Principal nao muda. */ /* 1.8.285 Piloto separado (dono 23/12: folha antiga da loja fora; valores/historico simples). 1.8.284 Piloto separado (dono 23/12 21:54 Otica WC nao surge): aproximacao medida em janela de 10s (antes 1s exigia cair 5m em 1s, no bairro quase nunca), surge so com mapa na tela (antes queimava rodizio/contagem fora do mapa), bloqueio foto 95->72px p/ nao sumir bem na frente da loja. Principal nao muda. */ /* 1.8.283 Piloto separado (dono 23/12 21:52 print): barra harmonizada Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente, capacete exatamente centralizado (colunas simetricas), icones/textos/cores no mesmo padrao. Principal nao muda. */ /* 1.8.282 Piloto separado (dono 23/12 21:40 Ok): barra Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente. Perfil dentro do capacete central (toque abre perfil, 2 toques menu, segurar online); Ganhos sai da barra (ja no Piloto Hoje). Cliente mesma dinamica Rodar em Loja: clientes cadastrados, + Cadastrar cliente, casa salva, cola link destino, 1a parada casa, 2a destino, QR casa/destino, Recebi, historico. Principal nao muda. */ /* 1.8.281 Piloto separado (dono 23/12 21:08 Ok): botao discreto + Cadastrar loja embaixo da lista no menu Rodar em Loja, sem botao novo no mapa; abre nome/endereco/telefone, salvou volta p/ lista p/ escolher e Entrar. Principal nao muda. */ /* 1.8.280 Piloto separado (dono 23/12 20:59 refazer Rodar em Loja): Rodar em Loja > lojas cadastradas > escolhe a loja > pagina simples com barra p/ colar link do cliente; fora da loja rota com 1a parada na loja (endereco salvo), Cheguei na loja reconhece e direciona p/ 2a parada cliente; receber da loja = QR Pix ao dar chegada na loja, receber no cliente = QR ao dar chegada no cliente. Compacto, ferramentas/valores/historico intactos. Principal nao muda. */ /* 1.8.279 Piloto separado (dono 23/12 noite): Rodar em Loja simples como antes — salvar nome/endereco/telefone e clicar ja roda, sem tela grande atrapalhando; ferramentas/valores/historico acessiveis sem poluir, servico particular discreto. Voz: frase pendente velha nao fala atrasada, tempo pela velocidade real, aviso nao adianta nem atrasa, rua da virada conferida; Paraiba/Floriano/Ribeira e configuracoes intactas. Principal nao muda. */ /* 1.8.275 Piloto separado (dono 23/12): temas de motoboy ACRESCENTADOS ao papel de fundo das interacoes, somando aos atuais, nenhum tema atual sai: capacete, bag nas costas, rua a noite, chuva no corre, asfalto/faixa, entrega chegando, moto parada no ponto e Vapt vermelho corre. Desenho leve so em CSS, sem imagem pesada; tocar aplica e fica salvo neste aparelho. Principal nao muda. */ /* 1.8.274 Piloto separado (dono 23/12): Rodar em Loja e servico particular do piloto, discreto na tela; fila/turno/valores dele naquela loja, nao e chamada da plataforma nem fila de entregadores da plataforma, dados do turno particulares dele. Principal nao muda. */ /* 1.8.273 Piloto separado (print Galaxy 23/12 Rodar em Loja quebrado): loja perto em linha compacta, icone/nome/distancia a esquerda sem quebrar palavra por palavra, Entrar menor a direita sem cobrir nada. Principal nao muda. */ /* 1.8.272 Piloto separado (dono 23/12 Rua Paraiba rumo Av Industrial): corredor verificado da Paraiba (mao unica Quatro Bocas->Santa Rita/Industrial, Prefeitura) aceito mesmo lento/parado e mesmo com destino fora do rumo reto; rota do OSRM que manda voltar/descer p/ Rua Ceara e descartada, vale siga em frente pela Paraiba, sem falso contramao/fim de rua, voz teto 1/1. Sem copiar Waze. Principal nao muda. */ /* 1.8.271 Piloto separado (dono 23/12): Rodar em Loja simples — tocou, so lojas perto com Entrar (um toque ja esta rodando); entrou, tela limpa na fila da loja e Sair, sem opcoes no meio nem folha empilhada. Ferramentas/fila/chamada nao se perdem: ficam em Ferramentas do turno e Minhas lojas/historico. Principal nao muda. */ /* 1.8.270 Piloto separado (dono 23/12): Casa simplificada — clicou em Casa com casa ja salva, vai DIRETO para a rota, sem folha Seu trajeto, sem outras opcoes e sem confirmar; so pede marcar a casa se ainda nao estiver salva (e ao salvar ja sai na rota). Mudar casa continua no Perfil/Menu/Favoritos. Principal nao muda. */ /* 1.8.269 Piloto separado (dono 23/12): loja parceira ativa na busca por texto e audio, resultado imediato no topo com logo miniatura, endereco, distancia, Ir ate la e WhatsApp; link da loja pronto p/ copiar/compartilhar abre direto no cartao/ponto exato com logo; Adm Parcerias controla aparece na busca sim/nao, nome de busca editavel e previa busca+link; pausada some da busca e link avisa indisponivel; TESTE buscavel marcado TESTE. Principal nao muda. */ /* 1.8.268 Piloto separado (dono 23/12): lojas de teste TESTE removiveis em pontos reais de passagem Colina Park/BR-010/Centro (Otica WC com logo, lanchonete, borracharia, posto, farmacia, oficina, apoio, hospital publico); miniatura surge no mapa, no ponto exato da loja, pulinho leve ao se aproximar, some sozinha, rodizio uma por vez; teste sem cobranca, fora do Financeiro e sem Pix. Principal nao muda. */ /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar, some sozinha. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
+var PILOT_VERSION="1.8.311" /* 1.8.311 Piloto (dono 25/12 regras exatas loja parceira): ativa aparece sem filtro de quantidade/pagamento/horario/tipo; distancia do Adm mostrar 120 m esconder acima de 180 m com histerese pelo GPS real; pulinho e pingo so na entrada, ciclo reinicia apos passar do esconder; loja real processada e desenhada antes da TESTE, teste nunca bloqueia real; miniatura e selo estrela PARCEIRO no ponto exato, camada abaixo da foto do piloto (foto maior camada). Principal nao muda. */ /* 1.8.310 Piloto (dono 24/12, sem simulacao, mapa e GPS reais): cada loja parceira salva com latitude/longitude e desenhada como marcador do mapa nessa coordenada; a cada atualizacao do GPS calcula a distancia piloto-loja; ate 120 m mostra com pulinho e pingo uma vez; acima de 180 m esconde e libera p/ proxima passagem; se cobrir a foto desloca so o desenho; loja teste nunca esconde loja real (marcadores independentes); modo de teste na tela mostra posicao do GPS, distancia ate a loja e visivel sim/nao. Adm so login Francisco: cadastrar/editar/ativar/desativar/excluir, nome/logo/WhatsApp/endereco/lat/lng/ativa/real-teste, usar minha localizacao, arrastar marcador, ajustar distancias mostrar/esconder salvas no banco online p/ todos os pilotos. Servidor conferido ao vivo: piloto comum le, nao escreve nem exclui. Principal nao muda. */ /* 1.8.309 Piloto (dono 24/12 Otica WC real nao surge, so teste): causa provada no banco+codigo: cadastro real ativo/plano mes/logo/coordenadas no ponto dele, mas pfatCoversPhoto ESCONDIA a loja colada na foto e a loja TESTE ocupava a vez (uma por vez). Agora loja real tem prioridade sobre TESTE (teste nunca bloqueia real, troca na hora), colada na foto a miniatura surge DESLOCADA ao lado sem cobrir a foto (nunca some por isso), pulinho+pingo mantidos, sem restricoes. Principal nao muda. */ /* 1.8.308 Piloto pacote dono 24/12: viaduto/retorno nao e fim de rua (tela e voz; fim de rua so quando verdade); voz nao le coordenadas, inicia Vapt-vupt bom trajeto + endereco destino; loja parceira surge sempre ao aproximar, sem restricoes de velocidade/curva/contagem/espera, pulinho + pingo dagua leve; foto nunca coberta. Principal nao muda. */ /* 1.8.307 Piloto (dono 24/12): sem outra lista de contatos no SOS. A marcacao fica na lista de Contatos existente: toque no contato ou no grupo e escolha Incluir no SOS / Remover do SOS. Configurar SOS so abre os Contatos. Alerta continua so para quem foi marcado e aceitou (sosTargets, regras publicadas). Principal nao muda. */ /* 1.8.306 Piloto (dono 24/12): Configurar SOS mostra claro + Incluir contato e + Incluir grupo, lista de quem sera alertado com Remover, e o alerta chega SO a quem foi marcado (sosTargets gravado por grupo; quem recebe confere a marcacao). Contato incluido sem grupo em comum ou sem aceite fica como aguardando, sem fingir alerta. Principal nao muda. */ /* 1.8.305 Piloto (teste Galaxy dono 24/12): SOS ativado com sinal PERMANENTE discreto no botao flutuante: anel verde completo + selo verde com visto (SOS visto) ate confirmar Estou bem, sem som/alarme/tela; pressionando, circulo enche verde/amarelo claro; arrastar continua so mover/X tira, nunca ativa. Configurar SOS mostra QUEM VAI SER ALERTADO: grupo escolhido e nomes/contagem dos colegas que aceitaram receber; sem grupo ou sem colega que aceitou, aviso claro que ninguem sera alertado ainda e caminho Contatos/escolher grupo + colega aceitar em Configurar SOS no aparelho dele, sem confundir com o Aceito receber dele. Principal nao muda. */ /* 1.8.301 Piloto SOS corrigido: plugin nativo compilado junto do app (antes dex separado sem os nomes do app, por isso dizia so no instalado mesmo instalado) e registrado na abertura. Lugar unico Configurar SOS no menu do capacete: ligar/desligar, permissao, quem recebe aceita, teste seguro, Estou bem digital/senha, arrastar ate X. Principal nao muda. */ /* 1.8.300 Piloto SOS completo: quem recebe aceita antes (Aceito receber SOS, aviso so p/ quem aceitou), sem internet guarda na fila e envia depois com ultima localizacao, teste seguro sem alertar ninguem. Arrastar move sem ativar, X tira. Principal nao muda. */ /* 1.8.299 /* 1.8.299 Piloto (dono 24/12 Executar): SOS flutuante por cima de outras telas com permissao Android, discreto, 3 toques ou pressionar parado circulo enche 3s ativa chamada silenciosa grupo escolhido com localizacao, aparelho quieto; arrastar move SEM ativar (arrastar nao e pressionar), arrastar ate X tira da tela; Estou bem com digital ou senha tela bloqueio. Principal nao muda. */ /* 1.8.298 /* 1.8.298 Piloto (dono 24/12 print): modo Livre sem duplicada na tela: Casa e Favoritos ficam SO na barra inferior, saem da lateral esquerda (Retorno e Area de risco ficam, mapa ganha espaco). Trabalho conferido: lateral Casa/Favoritos/Calculadora nao repete a barra (Ir/Contatos/Perfil/Loja/Cliente); menu do capacete nao repete Contatos nem Rodar em Loja que ja estao na barra, nenhuma ferramenta some. Principal nao muda. */ /* 1.8.297 /* 1.8.297 Piloto (dono 24/12 Executar verificacao): internet leve e nao deixar no escuro: rota guardada leve (sem dados crus das alternativas), aviso claro sem rede com ultima rota seguindo e recalculo ao voltar a rede, alternativas com poucos pedidos, pre-carga de blocos mais leve, Piloto separado sem ler comida/cliente do principal. Principal nao muda. */ /* 1.8.296 Piloto (dono 24/12 print): Rua Longitudinal, nao Longitudina: nome do mapa corrigido na rua atual, banner, voz, fundo e endereco/busca do Piloto. Principal nao muda. */ /* 1.8.295 Piloto (dono 24/12): Compartilhar ganha localizacao ATUAL ponto fixo onde esta agora, Livre e Trabalho, mesma folha lateral sem duplicar. */; /* 1.8.294 Piloto separado (dono 24/12): na rota UM simbolo discreto de compartilhar (reaproveita o compartilhar existente, sem duplicar ferramenta): tocar abre Compartilhar localizacao ao vivo / Compartilhar trajeto / Copiar link do ponto, nomes claros, Livre e Trabalho. Localizacao nao mostra destino; trajeto mostra caminho ate o destino p/ quem recebe. Principal nao muda. */ /* 1.8.293 Piloto separado (dono 24/12 print Galaxy): modo Livre abre rota DIRETO, sem folha Seu trajeto, sem quanto cobrar/valores/gasolina/copiar mensagem/comecar; simbolo copiar link na rota. Trabalho intacto com valores. Principal nao muda. */ /* 1.8.292 Piloto separado (dono 24/12): link respeita modo ativo. Livre: cai no Livre, rota comeca sozinha, simbolo copiar na tela. Trabalho: cai no Trabalho, Copiar/Usar na loja/Usar no cliente. Principal nao muda. */ /* 1.8.290 Piloto separado (dono 24/12 arte aprovada): modo Trabalho (Ir, Contatos, Perfil, Rodar em Loja, Cliente, Piloto Hoje) e modo Livre (so GPS: Ir, Contatos, Perfil, Casa, Favoritos, sem trabalho/ganhos). Contatos nos dois. Escolha lembrada neste aparelho, trocar no Perfil/Menu/topo do Livre sem perder cadastro, bag ou login. Principal nao muda. */ /* 1.8.289 leitura leve. 1.8.288 Piloto separado (dono 23/12 opcao 4): sem barra esquerda Vapt-vupt PILOTO no topo, so Piloto Hoje no canto, mapa ganha espaco. Principal nao muda. */ /* 1.8.287 Contatos/pino casa/parceira quarteirao. 1.8.286 Piloto separado (dono 23/12 link do Zap, sem amontoado): folha Seu trajeto ganha UMA linha discreta Copiar link | Usar na loja | Usar no cliente, Comecar trajeto continua o caminho da rota. Usar na loja abre lista p/ escolher e link cai na barra Link do cliente (entrega), endereco da loja salvo intacto; Usar no cliente abre lista p/ escolher e link cai no destino, casa salva intacta. Link copiado e reconhecido ao abrir Loja/Cliente e oferecido numa linha. Principal nao muda. */ /* 1.8.285 Piloto separado (dono 23/12: folha antiga da loja fora; valores/historico simples). 1.8.284 Piloto separado (dono 23/12 21:54 Otica WC nao surge): aproximacao medida em janela de 10s (antes 1s exigia cair 5m em 1s, no bairro quase nunca), surge so com mapa na tela (antes queimava rodizio/contagem fora do mapa), bloqueio foto 95->72px p/ nao sumir bem na frente da loja. Principal nao muda. */ /* 1.8.283 Piloto separado (dono 23/12 21:52 print): barra harmonizada Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente, capacete exatamente centralizado (colunas simetricas), icones/textos/cores no mesmo padrao. Principal nao muda. */ /* 1.8.282 Piloto separado (dono 23/12 21:40 Ok): barra Ir|Pessoas|capacete Perfil|Rodar em Loja|Cliente. Perfil dentro do capacete central (toque abre perfil, 2 toques menu, segurar online); Ganhos sai da barra (ja no Piloto Hoje). Cliente mesma dinamica Rodar em Loja: clientes cadastrados, + Cadastrar cliente, casa salva, cola link destino, 1a parada casa, 2a destino, QR casa/destino, Recebi, historico. Principal nao muda. */ /* 1.8.281 Piloto separado (dono 23/12 21:08 Ok): botao discreto + Cadastrar loja embaixo da lista no menu Rodar em Loja, sem botao novo no mapa; abre nome/endereco/telefone, salvou volta p/ lista p/ escolher e Entrar. Principal nao muda. */ /* 1.8.280 Piloto separado (dono 23/12 20:59 refazer Rodar em Loja): Rodar em Loja > lojas cadastradas > escolhe a loja > pagina simples com barra p/ colar link do cliente; fora da loja rota com 1a parada na loja (endereco salvo), Cheguei na loja reconhece e direciona p/ 2a parada cliente; receber da loja = QR Pix ao dar chegada na loja, receber no cliente = QR ao dar chegada no cliente. Compacto, ferramentas/valores/historico intactos. Principal nao muda. */ /* 1.8.279 Piloto separado (dono 23/12 noite): Rodar em Loja simples como antes — salvar nome/endereco/telefone e clicar ja roda, sem tela grande atrapalhando; ferramentas/valores/historico acessiveis sem poluir, servico particular discreto. Voz: frase pendente velha nao fala atrasada, tempo pela velocidade real, aviso nao adianta nem atrasa, rua da virada conferida; Paraiba/Floriano/Ribeira e configuracoes intactas. Principal nao muda. */ /* 1.8.275 Piloto separado (dono 23/12): temas de motoboy ACRESCENTADOS ao papel de fundo das interacoes, somando aos atuais, nenhum tema atual sai: capacete, bag nas costas, rua a noite, chuva no corre, asfalto/faixa, entrega chegando, moto parada no ponto e Vapt vermelho corre. Desenho leve so em CSS, sem imagem pesada; tocar aplica e fica salvo neste aparelho. Principal nao muda. */ /* 1.8.274 Piloto separado (dono 23/12): Rodar em Loja e servico particular do piloto, discreto na tela; fila/turno/valores dele naquela loja, nao e chamada da plataforma nem fila de entregadores da plataforma, dados do turno particulares dele. Principal nao muda. */ /* 1.8.273 Piloto separado (print Galaxy 23/12 Rodar em Loja quebrado): loja perto em linha compacta, icone/nome/distancia a esquerda sem quebrar palavra por palavra, Entrar menor a direita sem cobrir nada. Principal nao muda. */ /* 1.8.272 Piloto separado (dono 23/12 Rua Paraiba rumo Av Industrial): corredor verificado da Paraiba (mao unica Quatro Bocas->Santa Rita/Industrial, Prefeitura) aceito mesmo lento/parado e mesmo com destino fora do rumo reto; rota do OSRM que manda voltar/descer p/ Rua Ceara e descartada, vale siga em frente pela Paraiba, sem falso contramao/fim de rua, voz teto 1/1. Sem copiar Waze. Principal nao muda. */ /* 1.8.271 Piloto separado (dono 23/12): Rodar em Loja simples — tocou, so lojas perto com Entrar (um toque ja esta rodando); entrou, tela limpa na fila da loja e Sair, sem opcoes no meio nem folha empilhada. Ferramentas/fila/chamada nao se perdem: ficam em Ferramentas do turno e Minhas lojas/historico. Principal nao muda. */ /* 1.8.270 Piloto separado (dono 23/12): Casa simplificada — clicou em Casa com casa ja salva, vai DIRETO para a rota, sem folha Seu trajeto, sem outras opcoes e sem confirmar; so pede marcar a casa se ainda nao estiver salva (e ao salvar ja sai na rota). Mudar casa continua no Perfil/Menu/Favoritos. Principal nao muda. */ /* 1.8.269 Piloto separado (dono 23/12): loja parceira ativa na busca por texto e audio, resultado imediato no topo com logo miniatura, endereco, distancia, Ir ate la e WhatsApp; link da loja pronto p/ copiar/compartilhar abre direto no cartao/ponto exato com logo; Adm Parcerias controla aparece na busca sim/nao, nome de busca editavel e previa busca+link; pausada some da busca e link avisa indisponivel; TESTE buscavel marcado TESTE. Principal nao muda. */ /* 1.8.268 Piloto separado (dono 23/12): lojas de teste TESTE removiveis em pontos reais de passagem Colina Park/BR-010/Centro (Otica WC com logo, lanchonete, borracharia, posto, farmacia, oficina, apoio, hospital publico); miniatura surge no mapa, no ponto exato da loja, pulinho leve ao se aproximar, some sozinha, rodizio uma por vez; teste sem cobranca, fora do Financeiro e sem Pix. Principal nao muda. */ /* 1.8.267 Piloto separado (dono 23/12): chave Pix CNPJ editavel no Adm Parcerias (comeca no CNPJ MEI, sem CPF); Copiar Pix e valor com centavos quebrados unicos por cobranca p/ identificar quem pagou, valor exato a mostra; lojista paga e avisa, Adm confere e marca pago, sem confirmacao automatica. Principal nao muda. */ /* 1.8.266 Piloto separado (correcao dono 23/12): parceria mensalidade R$30 ou pacote anual R$250 NO TOTAL (nao e 12xR$25); precos editaveis no Adm Parcerias, salvos aparelho+nuvem, valem p/ novas parcerias/relatorio/cadastro; ja paga guarda valor da epoca; anual vence 12 meses. Principal nao muda. */ /* 1.8.265 Piloto separado (dono 23/12): Adm Parcerias editar com previa de como surge no mapa — miniatura pequena no ponto exato com pulinho leve, conferir antes de salvar; trocar arte sem cortar/distorcer (logo inteira), nome/endereco/ponto/telefone/oferta/ativar-pausar/plano mes R$30 ano 12xR$25 claros. Principal nao muda. */ /* 1.8.264 Piloto separado (dono 23/12): miniatura PEQUENA no mapa (46px, nada grande) e logo inteira sem distorcer nem cortar (contain). Principal nao muda. */ /* 1.8.263 Piloto separado (correcao dono 23/12): logo da loja parceira surge NO MAPA, no ponto exato do endereco, com pulinho leve ao se aproximar, some sozinha. Rodizio uma por vez, poucos segundos, toque opcional, some >50km/h e perto de curva, nunca cobre foto/seta. Principal nao muda. */ /* 1.8.262 Piloto separado (dono 22/12 iFood Abrir com): google.navigation:q=endereco e place= sem "?" agora sao lidos, destino gera rota na folha Seu trajeto, link sem destino abre busca com aviso simples, nunca mapa vazio em silencio. Principal nao muda. */ /* 1.8.261 Piloto separado (desenho dono 22/12 Floriano x Sousa Lima): dos dois lados da Floriano entra na Sousa Lima, ninguem segue reto; rota que atravessa reto ou sai do cruzamento pela Floriano e descartada e recalcula entrando na Sousa Lima. Principal nao muda. */ /* 1.8.260 Piloto separado (print dono 22/12 Floriano Peixoto): trecho virou mao unica Centro->Nova Imperatriz (SUTRAN 17/12) e o mapa ainda mandava contramao; rota que desce o trecho e descartada e a volta recalcula pela mao certa, sem entrar na tela/Trajeto/voz. Principal nao muda. */ /* 1.8.259 Piloto separado: Adm pagina ampla (nao folha); Parcerias editar/cadastrar local mapa nome endereco telefone arte oferta ativar/pausar; Financeiro mes R$30 ano 12xR$25 pago/deve/vencimento/total; foto perfil com aprovacao Adm sem protesto/violencia/nudez. Principal nao muda. */ /* 1.8.258 Piloto separado: relatorio do Adm baixa/compartilha no Android pelo plugin nativo VaptFile (Downloads + compartilhar com PDF anexado); blob download nao funciona no WebView. Precos mes R$ 30 / ano 12x R$ 25. Principal nao muda. */ /* 1.8.257 Piloto separado (prints dono 22/12 07:20 Rua Paraiba): rua paralela aceita seguindo rumo ao destino, sem mandar voltar para a rua da rota velha; sem falso contramao/fim de rua; recalculo com rumo; voz no maximo velocidade 1/tom 1. Principal nao muda. */ /* 1.8.256 Piloto separado (dono 22/12): entrada oculta do Adm do Piloto SO no perfil dele: 7 toques na versao do Perfil so abrem o Acesso restrito quando o piloto logado e o Francisco; outro piloto tocando nao acontece nada, nem ve a tela de senha. CPF+senha, aviso de tentativas e bloqueio apos 5 erros ficam, sem trava de aparelho. Principal nao muda. */ /* 1.8.255 Piloto separado: botao Gerar relatorio no Adm (Resumo e Parcerias) gera PDF datado da carteira do Piloto para novas lojas, com numeros reais lidos na hora, parcerias de teste rotuladas como teste, compartilhar/baixar. Principal nao muda. */ /* 1.8.254 Piloto separado: faturamento TESTE 2 dias — miniatura pequena logo loja fake surge poucos segundos e some, toque opcional, rodizio uma por vez com limite, instituicoes publicas fake com prioridade, Ajuda na rua dentro do + (Mais vira so +), Adm Parcerias fake semana/mes ativar/pausar. Tudo ficticio removivel, sem cobranca. Principal nao muda. */ /* 1.8.253 Piloto separado: dono mandou esquecer a trava de aparelho/digital/rosto do Adm do Piloto (risco de perder acesso se perder o celular). Adm fica simples: CPF+senha, registro/aviso de tentativas, bloqueio apos 5 erros e painel intacto. Principal nao muda. */ /* 1.8.252 Piloto separado: Adm oculto (7 toques na versao do Perfil), mesma conta do Adm principal em sessao separada sem trocar a identidade do Piloto; painel compacto pilotos/online/grupos/casos/avisos/registro, sem localizacao nem conversa; suporte do piloto, bloqueio com motivo e registro de tentativas. Principal nao muda. */ /* 1.8.251 Piloto separado (print dono 21/12 19:20 retorno BR-010): seta tambem na curva fechada/retorno da propria linha da rota, mesmo quando a proxima virada nomeada esta longe (1,3 km) ou o OSRM marca continue/slight; parte da borda da foto, largura da linha vermelha (11px), calma, sem cobrir a foto. Principal nao muda. */ /* 1.8.248 Piloto separado (dono 21/12): satelite LEVE e seguro rodando — foto/nomes em blocos grandes (512, 1/4 das imagens), sem o mapa limpo carregando escondido embaixo, sem sombra pesada nos nomes; se a foto falhar, volta sozinho ao mapa limpo sem fechar o app e sem perder trajeto/voz. Principal nao muda. */ /* 1.8.247 Piloto separado (dono 21/12): seta da curva PARTE da borda da foto e segue pela rota, mesma largura da linha vermelha (11px), movimento desacelerado; Area de risco inteira e Recalculando discreto. Principal nao muda. */ /* so Vapt-vupt Piloto separado */
 /* 1.8.163 (pedido do dono): avisos de atualizacao separados.
    - mexeu SO no Piloto separado: sobe PILOT_VERSION, APP_VERSION fica;
    - mexeu SO no delivery/principal: sobe APP_VERSION, PILOT_VERSION fica;
@@ -26243,6 +26251,7 @@ function openCourierBag(){
 }
 function openCourierSos(){
   openSheet("<h2>Ajuda rápida</h2>"+emergencyBox()+
+    (PILOT_ONLY?'<button class="btn red big" data-action="pilot-sos-config">⚠ Configurar SOS</button>':"")+
     '<button class="btn ghost big" data-action="close-sheet">Voltar ao mapa</button>',
     "courier-sos",null);
 }
@@ -26591,7 +26600,7 @@ function courierAnimLoop(ts){
     if(!courierMarker){
       courierMarker=L.marker(
         [courierAnim.displayPos.lat,courierAnim.displayPos.lng],
-        {icon:courierMarkerIcon(),zIndexOffset:1000})
+        {icon:courierMarkerIcon(),zIndexOffset:3000})
         .addTo(courierMap).bindPopup("Você está aqui");
       updateCourierHeading();
     }else{
@@ -26889,7 +26898,7 @@ function initCourierMap(){
     {keepBuffer:PILOT_ONLY?4:3,updateWhenIdle:false,
      updateWhenZooming:!PILOT_ONLY});
   if(pos){
-    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:1000})
+    courierMarker=L.marker([pos.lat,pos.lng],{icon:courierMarkerIcon(),zIndexOffset:3000})
       .addTo(courierMap).bindPopup("Você está aqui");
     centerOnMoto(pos,false);
   }
@@ -28256,6 +28265,8 @@ async function paAction(action,el){
   if(action==="pa-pix-key-copy"){await copyText(pfatPixKey(),
     "Chave Pix copiada: "+pfatPixKey());return}
   if(action==="pa-partner-save"){await paPartnerSave();return}
+  if(action==="pa-partner-my-loc"){paPartnerMyLoc();return}
+  if(action==="pa-dist-save"){await paDistSave();return}
   if(action==="pa-partner-delete"){await paPartnerDelete(id);return}
   if(action==="pa-fin-paid"||action==="pa-fin-unpaid"){
     await paPartnerSetPaid(id,action==="pa-fin-paid");return}
@@ -28505,9 +28516,16 @@ async function paPhotoCheckOwn(){
 async function paPartnersCloudFetch(){
   if(!PILOT_ONLY||!DB.fs||!S.authUid)return;
   try{
-    var snap=await DB.fs.collection("pilotPartners").limit(200).get();
+    var snap=await DB.fs.collection("pilotPartners").get();
     var out=[];snap.forEach(function(d){var x=d.data()||{};x.id=d.id;out.push(x)});
     lsSet("vv_pfat_cloud",out);
+    try{var _sd=await DB.fs.collection("settings").doc("main").get();
+      if(_sd.exists){var _sv=_sd.data()||{};
+        if(_sv.pilotPartnerShowM)S.settings.pilotPartnerShowM=_sv.pilotPartnerShowM;
+        if(_sv.pilotPartnerHideM)S.settings.pilotPartnerHideM=_sv.pilotPartnerHideM;
+        lsSet("vv_pfat_dist",{showM:S.settings.pilotPartnerShowM||120,
+          hideM:S.settings.pilotPartnerHideM||180});}
+    }catch(e2){}
   }catch(e){}
 }
 function pilotProfileData(){
@@ -33340,6 +33358,7 @@ function pgMergePositions(){
     m.heading=active?(p.heading==null?null:p.heading):null;
     m.accuracy=active?(p.accuracy==null?null:p.accuracy):null;
     m.helpAt=p?(p.helpAt||0):0;
+    m.sosTargets=p&&Array.isArray(p.sosTargets)?p.sosTargets:null;
     m.helpLat=p?(p.helpLat==null?null:p.helpLat):null;
     m.helpLng=p?(p.helpLng==null?null:p.helpLng):null;
     if(m.helpLat!=null&&m.lat==null){m.lat=m.helpLat;m.lng=m.helpLng}
@@ -33523,6 +33542,11 @@ function pgCheckHelp(first){
     PG.lastHelpSeen[m.uid]=m.helpAt;
     if(first||now()-m.helpAt>10*60000)return;
     if(pgMutedIs("group",PG.group&&PG.group.id))return;
+    /* 1.8.300: so recebe aviso quem aceitou antes */
+    if(localStorage.getItem("vv_sos_accept")!=="1")return;
+    /* 1.8.306: so recebe quem foi marcado pelo colega */
+    if(Array.isArray(m.sosTargets)&&
+       m.sosTargets.indexOf(pgUid())<0)return;
     try{beepBibi()}catch(e){}
     if(navigator.vibrate)navigator.vibrate([350,150,350,150,500]);
     toast("🆘 "+(m.name||"Colega")+" pediu ajuda no grupo. Toque em Grupo para ver onde ele está.",12000,
@@ -33580,7 +33604,9 @@ function pgRefreshUi(force){
 function pgPillHtml(){
   if(!pgAllowed()||!PG.group)return "";
   var help=PG.members.find(function(m){
-    return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)});
+    return m.uid!==pgUid()&&m.helpAt&&pgHelpActive(m)&&
+      (!Array.isArray(m.sosTargets)||
+       m.sosTargets.indexOf(pgUid())>=0)});
   var meet=(PG.meets||[]).find(function(r){
     return pgMeetActive(r)&&r.toUid===pgUid()&&
       ((r.type==="call"&&r.status==="pending")||
@@ -35197,6 +35223,8 @@ function pgUnifiedListHtml(){
         '<button type="button" data-action="pilot-people-contact-call" data-uid="'+esc(c.uid)+'">📣 Chamar ele</button>'+
         '<button type="button" data-action="pilot-contact-share" data-uid="'+esc(c.uid)+'">🔗 Compartilhar localização</button>'+
         '<button type="button" data-action="pilot-contact-add-group" data-uid="'+esc(c.uid)+'">👥 Adicionar a grupo</button>'+
+        '<button type="button" data-action="pilot-sos-contact-toggle" data-uid="'+esc(c.uid)+'">'+
+          (pilotSosContactMarked(c.uid)?"🆘 Remover do SOS":"🆘 Incluir no SOS")+'</button>'+
         '<button type="button" class="wide" data-action="pilot-contact-more" data-uid="'+esc(c.uid)+'">⋯ Mais opções</button>'+
         (PG.contactMoreUid===r.id?
           (bothOnline
@@ -35232,6 +35260,8 @@ function pgUnifiedListHtml(){
         (gOwner
           ?'<button type="button" data-action="pilot-group-add-part-open" data-id="'+esc(gg.groupId)+'">＋ Adicionar participante</button>'
           :'<span class="pg-simple-note">Adicionar participante: só o ADM.</span>')+
+        '<button type="button" data-action="pilot-sos-group-toggle" data-id="'+esc(gg.groupId)+'">'+
+          (pilotSosGroupMarked(gg.groupId)?"🆘 Remover grupo do SOS":"🆘 Incluir grupo no SOS")+'</button>'+
         '<button type="button" class="wide" data-action="pilot-people-group-full" data-id="'+esc(gg.groupId)+'">⋯ Opções do grupo</button>'+
         '</div>';
     }
@@ -35244,6 +35274,9 @@ function pgUnifiedListHtml(){
         '<button type="button" class="pg-mini" data-action="pilot-group-info" data-id="'+esc(g.groupId)+'">ℹ️ Informações</button>'+
         '<button type="button" class="pg-mini" data-action="pilot-mute-toggle" data-kind="group" data-id="'+esc(g.groupId)+'">'+
           (r.muted?"🔔 Tirar do silêncio":"🔇 Silenciar")+'</button>'+
+        '<button type="button" class="pg-mini" data-action="pilot-sos-group-toggle" data-id="'+esc(g.groupId)+'">'+
+          (pilotSosGroupMarked(g.groupId)
+            ?"🆘 Remover grupo do SOS":"🆘 Incluir grupo no SOS")+'</button>'+
         '<button type="button" class="pg-mini" data-action="pilot-group-archive" data-id="'+esc(g.groupId)+'">🗄 Arquivar grupo</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-group-delete-chat" data-id="'+esc(g.groupId)+'">🗑 Apagar conversa</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-group-leave-id" data-id="'+esc(g.groupId)+'">Sair do grupo</button>'+
@@ -35350,6 +35383,9 @@ function pgContactsHtml(){
           :'<span class="small">WhatsApp: ela não autorizou mostrar o número.</span>')+
         '<button type="button" class="pg-mini" data-action="pilot-contact-add-group" data-uid="'+
         esc(c.uid)+'">＋ Adicionar a grupo</button>'+
+        '<button type="button" class="pg-mini" data-action="pilot-sos-contact-toggle" data-uid="'+
+        esc(c.uid)+'">'+(pilotSosContactMarked(c.uid)
+          ?"🆘 Remover do SOS":"🆘 Incluir no SOS")+'</button>'+
         '<button type="button" class="pg-mini" data-action="pilot-contact-archive" data-uid="'+
         esc(c.uid)+'">🗄 Arquivar contato</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-contact-delete-chat" data-uid="'+
@@ -35467,6 +35503,9 @@ function pgMyGroupsHtml(compact){
         (active&&!pgSharing()?'<button type="button" class="pg-mini" data-action="pilot-group-resume">🟢 Ficar online neste grupo</button>':"")+
         (active&&pgSharing()?'<button type="button" class="pg-mini" data-action="pilot-group-stop">⚪ Ficar offline</button>':"")+
         (!active?'<button type="button" class="pg-mini" data-action="pilot-group-switch" data-id="'+esc(g.groupId)+'">Trocar para este grupo</button>':"")+
+        '<button type="button" class="pg-mini" data-action="pilot-sos-group-toggle" data-id="'+esc(g.groupId)+'">'+
+          (pilotSosGroupMarked(g.groupId)
+            ?"🆘 Remover grupo do SOS":"🆘 Incluir grupo no SOS")+'</button>'+
         '<button type="button" class="pg-mini" data-action="pilot-group-archive" data-id="'+esc(g.groupId)+'">🗄 Arquivar grupo</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-group-delete-chat" data-id="'+esc(g.groupId)+'">🗑 Apagar conversa</button>'+
         '<button type="button" class="pg-mini danger" data-action="pilot-group-leave-id" data-id="'+esc(g.groupId)+'">Sair do grupo</button>'+
@@ -36213,6 +36252,472 @@ async function pgRenewInvite(){
     PG.inviteOpen=true;PG.inviteScroll=true;
     pgRefreshUi();toast("Link e QR Code novos criados. O antigo não vale mais.");
   }catch(e){toast(pgErrorText(e,"criar o link do convite"),7000)}
+}
+
+
+
+/* ===== 1.8.306 SOS: quem foi marcado recebe =====
+   Marcacao guardada neste aparelho: grupos incluidos, contatos
+   incluidos e contatos removidos da lista. No acionamento, cada
+   grupo de entrega grava sosTargets com os uids marcados; quem
+   recebe so e avisado se estiver marcado. Sem grupo em comum ou
+   sem aceite do colega, fica aguardando (nao finge alerta). */
+function pilotSosTargets(){
+  var t=null;
+  try{t=JSON.parse(localStorage.getItem("vv_sos_targets")||"null")}catch(e){}
+  if(!t||!Array.isArray(t.groups)){
+    t={groups:(PG.group?[PG.group.id]:[]),contacts:[],excluded:[]};
+    pilotSosTargetsSave(t);
+  }
+  t.contacts=Array.isArray(t.contacts)?t.contacts:[];
+  t.excluded=Array.isArray(t.excluded)?t.excluded:[];
+  return t;
+}
+function pilotSosMarkedRaw(){
+  var t=null;
+  try{t=JSON.parse(localStorage.getItem("vv_sos_targets")||"null")}catch(e){}
+  if(!t||!Array.isArray(t.groups))
+    return {groups:(PG.group?[PG.group.id]:[]),contacts:[],excluded:[]};
+  t.contacts=Array.isArray(t.contacts)?t.contacts:[];
+  t.excluded=Array.isArray(t.excluded)?t.excluded:[];
+  return t;
+}
+function pilotSosContactMarked(uid){
+  var t=pilotSosMarkedRaw();
+  return t.contacts.indexOf(uid)>=0&&t.excluded.indexOf(uid)<0;
+}
+function pilotSosGroupMarked(gid){
+  return pilotSosMarkedRaw().groups.indexOf(gid)>=0;
+}
+function pilotSosTargetsSave(t){
+  try{localStorage.setItem("vv_sos_targets",JSON.stringify(t))}catch(e){}
+}
+async function pilotSosMembersOf(groupId){
+  if(PG.group&&PG.group.id===groupId)return PG.members||[];
+  PG._sosMembers=PG._sosMembers||{};
+  if(PG._sosMembers[groupId])return PG._sosMembers[groupId];
+  var out=[];
+  try{
+    if(pgIsCloud()){
+      var snap=await DB.fs.collection("pilotGroupMembers")
+        .where("groupId","==",groupId).get();
+      snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+    }else{
+      var db=localDb()||seedLocalDb();
+      out=pgLocalColl(db,"pilotGroupMembers")
+        .filter(function(x){return x.groupId===groupId})
+        .map(function(x){return Object.assign({},x)});
+    }
+  }catch(e){out=[]}
+  PG._sosMembers[groupId]=out;
+  return out;
+}
+function pilotSosSavedGroups(){
+  var list=(pgSavedAll().groups||[]).map(function(g){
+    return {id:g.groupId,name:g.name||"Grupo"}});
+  if(PG.group&&!list.some(function(g){return g.id===PG.group.id}))
+    list.unshift({id:PG.group.id,name:PG.group.name||"Grupo"});
+  return list;
+}
+async function pilotSosPlan(){
+  var t=pilotSosTargets(),me=pgUid();
+  var saved=pilotSosSavedGroups();
+  var nameOf=function(id){
+    var g=saved.find(function(x){return x.id===id});
+    return g?g.name:(PG.group&&PG.group.id===id?PG.group.name:"Grupo")};
+  var contacts=pgContactsAll();
+  var fetchIds={};
+  t.groups.forEach(function(id){fetchIds[id]=1});
+  if(PG.group)fetchIds[PG.group.id]=1;
+  contacts.forEach(function(c){
+    if(t.contacts.indexOf(c.uid)>=0)
+      (c.groups||[]).forEach(function(g){if(g&&g.id)fetchIds[g.id]=1})});
+  var membersBy={};
+  var ids=Object.keys(fetchIds);
+  for(var i=0;i<ids.length;i++)
+    membersBy[ids[i]]=await pilotSosMembersOf(ids[i]);
+  var rec={},delivery={};
+  function addDelivery(gid,uid){
+    delivery[gid]=delivery[gid]||{groupId:gid,groupName:nameOf(gid),targets:[]};
+    if(delivery[gid].targets.indexOf(uid)<0)delivery[gid].targets.push(uid);
+  }
+  function addRec(m,gid,explicit){
+    if(!m||!m.uid||m.uid===me)return;
+    var r=rec[m.uid]||(rec[m.uid]={uid:m.uid,name:m.name||"Colega",
+      accepted:false,via:[],explicit:false});
+    if(m.sosAccept)r.accepted=true;
+    if(r.via.indexOf(nameOf(gid))<0)r.via.push(nameOf(gid));
+    if(explicit)r.explicit=true;
+    addDelivery(gid,m.uid);
+  }
+  t.groups.forEach(function(gid){
+    (membersBy[gid]||[]).forEach(function(m){
+      if(t.excluded.indexOf(m.uid)<0)addRec(m,gid,false)})});
+  var pending=[];
+  t.contacts.forEach(function(uid){
+    if(uid===me)return;
+    var found=null,foundGid=null;
+    ids.forEach(function(gid){
+      if(found)return;
+      var m=(membersBy[gid]||[]).find(function(x){return x.uid===uid});
+      if(m){found=m;foundGid=gid}});
+    if(found)addRec(found,foundGid,true);
+    else{
+      var c=contacts.find(function(x){return x.uid===uid});
+      pending.push({uid:uid,name:(c&&c.name)||"Contato",
+        reason:"aguardando entrar em um grupo com você"});
+    }
+  });
+  var recipients=Object.keys(rec).map(function(k){return rec[k]})
+    .sort(function(a,b){
+      if(a.accepted!==b.accepted)return a.accepted?-1:1;
+      return String(a.name).localeCompare(String(b.name))});
+  recipients.filter(function(r){return !r.accepted}).forEach(function(r){
+    pending.push({uid:r.uid,name:r.name,
+      reason:"aguardando aceite: ele precisa tocar “Aceito receber SOS dos colegas” no Configurar SOS dele"})});
+  return {targets:t,saved:saved,membersBy:membersBy,
+    recipients:recipients,
+    accepted:recipients.filter(function(r){return r.accepted}),
+    pending:pending,
+    delivery:Object.keys(delivery).map(function(k){return delivery[k]})
+      .filter(function(d){return d.targets.length})};
+}
+function pilotSosRowHtml(titulo,desc,btnHtml){
+  return '<div class="pilot-sos-row"><div class="grow"><strong>'+titulo+
+    '</strong><div class="small">'+desc+'</div></div>'+(btnHtml||"")+'</div>';
+}
+function pilotSosBtn(action,label,cls,attrs){
+  return '<button type="button" class="btn small '+(cls||"")+
+    '" data-action="'+action+'" '+(attrs||"")+'>'+label+'</button>';
+}
+async function pilotSosContactToggle(uid){
+  var t=pilotSosTargets();
+  var inc=t.contacts.indexOf(uid)>=0&&t.excluded.indexOf(uid)<0;
+  if(inc){
+    t.contacts=t.contacts.filter(function(x){return x!==uid});
+    if(t.excluded.indexOf(uid)<0)t.excluded.push(uid);
+    toast("Contato removido do SOS. Ele não será alertado.");
+  }else{
+    if(t.contacts.indexOf(uid)<0)t.contacts.push(uid);
+    t.excluded=t.excluded.filter(function(x){return x!==uid});
+    toast("Contato incluído no SOS. Ele só é alertado se estiver em um grupo com você e tiver aceitado receber.",8000);
+  }
+  pilotSosTargetsSave(t);PG._sosMembers={};
+  pgRefreshUi(true);
+}
+async function pilotSosGroupToggle(gid){
+  var t=pilotSosTargets();
+  if(t.groups.indexOf(gid)>=0){
+    t.groups=t.groups.filter(function(x){return x!==gid});
+    toast("Grupo removido do SOS.");
+  }else{
+    t.groups.push(gid);
+    toast("Grupo incluído no SOS. Só os colegas que aceitaram receber são alertados.",8000);
+  }
+  pilotSosTargetsSave(t);PG._sosMembers={};
+  pgRefreshUi(true);
+}
+async function pilotSosRemoveRecipient(uid){
+  var t=pilotSosTargets();
+  t.contacts=t.contacts.filter(function(x){return x!==uid});
+  if(t.excluded.indexOf(uid)<0)t.excluded.push(uid);
+  pilotSosTargetsSave(t);
+  toast("Removido da lista do SOS. Não será alertado.");
+  openPilotSosConfig();
+}
+/* 1.8.301 lugar unico p/ configurar o SOS (sem duplicar no menu) */
+async function openPilotSosConfig(){
+  pilotSosInit();
+  var plug=vvPlugin("VaptSos"),st=null;
+  if(plug){try{st=await plug.status()}catch(e){}}
+  var ligado=st?!!st.enabled:localStorage.getItem("vv_sos_float")==="1";
+  var perm=st?!!st.overlay:false;
+  var aceita=localStorage.getItem("vv_sos_accept")==="1";
+  /* 1.8.306: quem foi marcado (contato/grupo incluido). So marcado,
+     em grupo com ele e com aceite recebe. */
+  var plan=await pilotSosPlan();
+  var sosAceitos=plan.accepted,sosPend=plan.pending;
+  var sosGruposInc=plan.saved.filter(function(g){
+    return plan.targets.groups.indexOf(g.id)>=0});
+  var sosQuemTitulo,sosQuemDesc;
+  if(!sosAceitos.length){
+    sosQuemTitulo="⚠ Quem vai ser alertado: ninguém ainda";
+    sosQuemDesc="Se você acionar agora, <b>ninguém será alertado ainda</b>. "+
+      "Toque <b>Abrir Contatos</b> abaixo, toque no contato ou no grupo "+
+      "e escolha <b>Incluir no SOS</b>. "+
+      "O colega precisa estar em um grupo com você e tocar "+
+      "“Aceito receber SOS dos colegas” no Configurar SOS dele.";
+  }else{
+    sosQuemTitulo="✓ Quem vai ser alertado ("+sosAceitos.length+
+      (sosAceitos.length===1?" colega)":" colegas)");
+    sosQuemDesc="<b>"+sosAceitos.map(function(r){
+      return esc(r.name)}).join(", ")+"</b>. "+
+      "Só quem foi marcado recebe o alerta.";
+  }
+  if(sosGruposInc.length)
+    sosQuemDesc+=" Grupos incluídos: <b>"+
+      sosGruposInc.map(function(g){return esc(g.name)}).join(", ")+"</b>.";
+  if(sosPend.length)
+    sosQuemDesc+=" Aguardando: "+sosPend.map(function(r){
+      return esc(r.name)+" ("+esc(r.reason)+")"}).join("; ")+".";
+  var sosListaHtml="";
+  plan.recipients.forEach(function(r){
+    sosListaHtml+=pilotSosRowHtml(
+      (r.accepted?"✓ ":"⏳ ")+esc(r.name),
+      (r.accepted?"vai ser alertado":"aguardando aceite dele")+
+        " • grupo "+esc(r.via.join(", ")),
+      pilotSosBtn("pilot-sos-remove","Remover","ghost",
+        'data-uid="'+esc(r.uid)+'"'));
+  });
+  sosPend.filter(function(r){
+    return !plan.recipients.some(function(x){return x.uid===r.uid});
+  }).forEach(function(r){
+    sosListaHtml+=pilotSosRowHtml("⏳ "+esc(r.name),esc(r.reason),
+      pilotSosBtn("pilot-sos-remove","Remover","ghost",
+        'data-uid="'+esc(r.uid)+'"'));
+  });
+  sosGruposInc.forEach(function(g){
+    sosListaHtml+=pilotSosRowHtml("👥 "+esc(g.name),
+      "grupo incluído no SOS",
+      pilotSosBtn("pilot-sos-group-toggle-config","Remover grupo","ghost",
+        'data-id="'+esc(g.id)+'"'));
+  });
+  var ativo=localStorage.getItem("vv_sos_active")==="1"||!!(st&&st.active);
+  var row=function(action,titulo,desc,btn,cls){
+    return '<div class="pilot-sos-row"><div class="grow"><strong>'+titulo+'</strong>'+
+      '<div class="small">'+desc+'</div></div>'+
+      (btn?'<button type="button" class="btn small '+(cls||"")+'" data-action="'+action+'">'+btn+'</button>':"")+'</div>'};
+  var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>⚠ Configurar SOS</h2>'+
+    '<button type="button" class="pilot-x" data-action="close-sheet" aria-label="Fechar">✕</button></div>'+
+    '<p class="pilot-sub">Botão do pânico silencioso. Tudo do SOS fica aqui.</p></div>'+
+    '<div class="pilot-sheet-body"><div class="pilot-sos-config">'+
+    row("pilot-sos-float","Botão flutuante",
+      ligado?"Ligado: fica por cima das outras telas.":"Desligado: não aparece nas outras telas.",
+      ligado?"Desligar":"Ligar",ligado?"ghost":"red")+
+    row("pilot-sos-permission","Permissão por cima das telas",
+      perm?"Permitida no Android.":"Falta permitir “aparecer por cima de outros apps”.",
+      perm?"":"Permitir","red")+
+    row("",sosQuemTitulo,sosQuemDesc,"")+
+    '<div class="pilot-sos-row"><div class="grow"><strong>Marcar quem recebe</strong>'+
+      '<div class="small">Nos seus Contatos: toque no contato ou no grupo e escolha Incluir no SOS. Sem lista nova.</div></div>'+
+      pilotSosBtn("pilot-sos-open-contacts","Abrir Contatos","red")+'</div>'+
+    sosListaHtml+
+    row("pilot-sos-accept","Aceito receber SOS dos colegas (só para mim)",
+      aceita?"Você recebe o aviso quando um colega acionar. Só quem aceita é avisado. Isto não escolhe quem será alertado quando você acionar: isso é o grupo e os colegas acima."
+            :"Você ainda não recebe aviso de SOS dos colegas. Isto é só para você receber; quem será alertado quando você acionar é o grupo e os colegas acima.",
+      aceita?"Sair":"Aceitar",aceita?"ghost":"")+
+    row("pilot-sos-test","Testar SOS",
+      "Teste seguro: confere tudo sem alertar ninguém.","Testar","ghost")+
+    row("pilot-sos-ok","✅ Estou bem",
+      ativo?"SOS ativo agora: o botão flutuante fica com anel verde completo e selo ✓ até você confirmar aqui. Confirme com digital ou senha da tela de bloqueio para desativar."
+            :"Só precisa usar depois de acionar o SOS. Pede digital ou senha da tela de bloqueio.",
+      ativo?"Estou bem":"","red")+
+    row("","Como acionar e tirar",
+      "3 toques ou pressione parado até o círculo encher de verde (3 segundos). Ao ativar, o botão fica com <b>anel verde completo e selo ✓</b> (SOS✓), sem som nem tela, até você confirmar “Estou bem”. Arrastar só move, não ativa. Arraste até o ✕ para tirar o botão da tela.","")+
+    '<div class="pilot-sos-row"><div class="grow"><strong>⚠ Limites claros</strong>'+
+      '<div class="small">Este SOS <b>não substitui o 190</b> (Polícia), 192 (SAMU) ou 193 (Bombeiros) e <b>não garante socorro nem chegada de ajuda</b>. Ele apenas avisa o grupo escolhido, se houver internet, GPS, bateria, permissão e colegas que aceitaram receber e virem o aviso. Faça o teste seguro antes de precisar. Ao acionar, ficam registrados a hora e a localização. Para ligar, você precisa ler e concordar com estas regras.</div></div></div>'+
+    (function(){try{var r=JSON.parse(localStorage.getItem("vv_sos_last")||"null");return r&&r.at?row("","Último acionamento registrado","Hora: "+new Date(r.at).toLocaleString("pt-BR")+(r.lat!=null?" • Localização: "+Number(r.lat).toFixed(5)+", "+Number(r.lng).toFixed(5):" • Sem localização")+(r.sent?" • Aviso enviado ao grupo":" • Aviso não confirmado (guardado para tentar de novo)"),""):""}catch(e){return ""}})()+
+    (plug?"":'<p class="small">Botão flutuante não encontrado neste aparelho. Abra pelo aplicativo Piloto instalado para ligar o SOS por cima das telas.</p>')+
+    '</div></div>';
+  openSheet(h,"pilot-sos-config",null);
+}
+/* 1.8.299 SOS flutuante (so Piloto separado) */
+async function pilotSosFloatToggle(){
+  var plug=vvPlugin("VaptSos");
+  if(!plug){toast("Botão flutuante não encontrado. Abra pelo aplicativo Piloto instalado.",6000);return;}
+  try{
+    var st=await plug.status();
+    if(!(st&&st.enabled)&&localStorage.getItem("vv_sos_consent")!=="1"){
+      var ok=await confirmBox("Antes de ligar o SOS, leia e concorde:\n\n"+
+        "• Este SOS não substitui o 190 (Polícia), 192 (SAMU) ou 193 (Bombeiros).\n"+
+        "• Ele não garante segurança, socorro nem chegada de ajuda.\n"+
+        "• Ele apenas avisa o grupo escolhido, se houver internet, GPS, bateria, permissão e colegas que aceitaram receber e virem o aviso.\n"+
+        "• Ao acionar, ficam registrados a hora e a localização.\n"+
+        "• Faça o teste seguro antes de precisar.\n\n"+
+        "Você concorda com estas regras para ativar o botão SOS?");
+      if(!ok){toast("SOS não ligado. Sem concordar, o botão não ativa.",6000);openPilotSosConfig();return;}
+      localStorage.setItem("vv_sos_consent","1");
+      localStorage.setItem("vv_sos_consent_at",String(now()));
+    }
+    if(st&&st.enabled){
+      await plug.disable();localStorage.removeItem("vv_sos_float");
+      toast("SOS flutuante desligado.");openPilotSosConfig();return;
+    }
+    var r=await plug.enable();
+    if(r&&r.needsPermission){
+      toast("Permita “aparecer por cima de outros apps” e volte aqui para ligar o SOS.",8000);openPilotSosConfig();return;
+    }
+    localStorage.setItem("vv_sos_float","1");
+    toast("SOS flutuante ligado. 3 toques ou pressione parado até o círculo encher. Arraste para mover ou até o ✕ para tirar.",9000);
+    openPilotSosConfig();
+  }catch(e){toast("Não consegui ligar o SOS flutuante agora.",5000);}
+}
+async function pilotSosFire(pos){
+  localStorage.setItem("vv_sos_active","1");
+  var sosAt=now();
+  try{localStorage.setItem("vv_sos_last",JSON.stringify(
+    {at:sosAt,lat:pos&&pos.lat!=null?pos.lat:null,
+     lng:pos&&pos.lng!=null?pos.lng:null,sent:false}))}catch(e){}
+  var plug=vvPlugin("VaptSos");
+  try{
+    var plan=await pilotSosPlan();
+    var got=pos&&pos.lat!=null?pos:null;
+    if(!got){var g=await pgRequestPosition();got=g.pos;}
+    var sent=0,targeted=0;
+    for(var di=0;di<plan.delivery.length;di++){
+      var d=plan.delivery[di];
+      var patch={groupId:d.groupId,uid:pgUid(),helpAt:sosAt,
+        helpLat:got?got.lat:null,helpLng:got?got.lng:null,
+        updatedAt:now(),shareUntil:now()+2*3600000,
+        lat:got?got.lat:null,lng:got?got.lng:null,
+        locAt:got?now():0,speedKmh:null,heading:null,accuracy:null,
+        sosTargets:d.targets};
+      try{
+        await pgDocSetMerge("pilotGroupPositions",
+          pgMemberId(d.groupId,pgUid()),patch);
+        sent++;targeted++;
+      }catch(e1){
+        /* regra do banco ainda sem sosTargets: nao deixar o SOS
+           falhar; envia ao grupo e registra que a marcacao ainda
+           nao valeu no banco. */
+        try{
+          var patch2=Object.assign({},patch);delete patch2.sosTargets;
+          await pgDocSetMerge("pilotGroupPositions",
+            pgMemberId(d.groupId,pgUid()),patch2);
+          sent++;
+        }catch(e2){}
+      }
+      if(PG.group&&PG.group.id===d.groupId){
+        PG.positions[pgUid()]=Object.assign(
+          {},PG.positions[pgUid()]||{},patch);
+        var mine=pgMyMember();if(mine)Object.assign(mine,patch);
+      }
+    }
+    if(sent){
+      localStorage.removeItem("vv_sos_queue");
+      try{localStorage.setItem("vv_sos_last",JSON.stringify(
+        {at:sosAt,lat:got?got.lat:null,lng:got?got.lng:null,
+         sent:true,targeted:targeted===plan.delivery.length}))}catch(e){}
+      pgSyncMarkers();pgRefreshUi();
+    }else{
+      /* ninguem marcado alcancavel: nao finge que avisou */
+      localStorage.setItem("vv_sos_queue",JSON.stringify(
+        {at:sosAt,lat:got?got.lat:null,lng:got?got.lng:null}));
+      pilotSosQueueWatch();
+    }
+  }catch(e){
+    try{localStorage.setItem("vv_sos_queue",JSON.stringify(
+      {at:sosAt,lat:pos&&pos.lat!=null?pos.lat:null,
+       lng:pos&&pos.lng!=null?pos.lng:null}))}catch(_e){}
+    pilotSosQueueWatch();
+  }
+  try{if(plug)await plug.clearPending();}catch(e){}
+}
+
+async function pilotSosAcceptToggle(){
+  var on=localStorage.getItem("vv_sos_accept")==="1";
+  if(on)localStorage.removeItem("vv_sos_accept");
+  else localStorage.setItem("vv_sos_accept","1");
+  try{
+    var mine=pgMyMember();
+    if(mine&&PG.group)await pgDocSetMerge("pilotGroupMembers",mine.id,
+      {sosAccept:on?0:now(),updatedAt:now()});
+  }catch(e){/* regra nova do banco ainda nao publicada: aceite fica neste aparelho */}
+  toast(on?"Você saiu dos avisos de SOS.":"Você aceitou receber SOS do grupo. Só quem aceita é avisado.",6000);
+  openPilotSosConfig();
+}
+function pilotSosQueueWatch(){
+  if(window.__vvSosQueue)return;window.__vvSosQueue=true;
+  var retry=function(){
+    var q=null;try{q=JSON.parse(localStorage.getItem("vv_sos_queue")||"null")}catch(e){}
+    if(!q)return;
+    if(localStorage.getItem("vv_sos_active")!=="1"){
+      localStorage.removeItem("vv_sos_queue");return;}
+    pilotSosFire(q.lat!=null?{lat:q.lat,lng:q.lng}:null);
+  };
+  window.addEventListener("online",retry);
+  setInterval(retry,30000);
+}
+async function pilotSosTest(){
+  var plug=vvPlugin("VaptSos");
+  var lines=[];
+  if(plug){try{var st=await plug.status();
+    lines.push(st.overlay?"✓ Permissão por cima das telas":"✕ Falta permissão por cima das telas");
+    lines.push(st.enabled?"✓ Botão flutuante ligado":"• Botão flutuante desligado (ligue em Configurar SOS)");
+  }catch(e){lines.push("✕ Não consegui conferir o botão");}}
+  else lines.push("• Teste completo só no aplicativo Piloto instalado");
+  var plan=await pilotSosPlan();
+  var inc=plan.saved.filter(function(g){
+    return plan.targets.groups.indexOf(g.id)>=0});
+  lines.push(inc.length?("✓ Grupos incluídos: "+
+    inc.map(function(g){return g.name}).join(", "))
+    :"• Nenhum grupo incluído (nos Contatos, toque no grupo e escolha Incluir grupo no SOS)");
+  if(plan.accepted.length)
+    lines.push("✓ Quem vai ser alertado ("+plan.accepted.length+"): "+
+      plan.accepted.map(function(r){return r.name}).join(", ")+
+      ". Só quem foi marcado recebe.");
+  else
+    lines.push("✕ Quem vai ser alertado: ninguém ainda. Nos Contatos, inclua contato ou grupo no SOS e peça o aceite do colega.");
+  plan.pending.forEach(function(r){
+    lines.push("⏳ "+r.name+": "+r.reason)});
+  var pos=courierLastKnownPos&&courierLastKnownPos();
+  lines.push(pos?"✓ Última localização guardada":"• Sem localização guardada ainda");
+  lines.push("• Este SOS não substitui o 190 e não garante socorro: depende de internet, GPS, bateria, permissão e colegas marcados que aceitaram e virem o aviso.");
+  lines.push(localStorage.getItem("vv_sos_queue")
+    ?"• Há SOS guardado esperando internet":"✓ Nada preso na fila");
+  await confirmBox("Teste seguro do SOS (ninguém foi alertado):\n\n"+lines.join("\n"));
+  openPilotSosConfig();
+}
+async function pilotSosOk(){
+  var plug=vvPlugin("VaptSos");
+  if(!plug){toast("Digital não encontrada aqui. Abra pelo aplicativo Piloto instalado.",6000);return;}
+  try{
+    var r=await plug.authenticate();
+    if(!r||!r.ok){toast("Não confirmado. SOS continua ativo.");return;}
+    localStorage.removeItem("vv_sos_active");
+    try{await plug.clearActive();}catch(e){}
+    try{
+      var plan=await pilotSosPlan();
+      var cleared=false;
+      for(var di=0;di<plan.delivery.length;di++){
+        var d=plan.delivery[di];
+        if(PG.group&&PG.group.id===d.groupId&&pgMyMember()){
+          await pgHelp(false);cleared=true;
+        }else{
+          try{await pgDocSetMerge("pilotGroupPositions",
+            pgMemberId(d.groupId,pgUid()),
+            {groupId:d.groupId,uid:pgUid(),helpAt:0,helpLat:null,
+             helpLng:null,sosTargets:[],updatedAt:now()});
+            cleared=true;
+          }catch(e1){
+            try{await pgDocSetMerge("pilotGroupPositions",
+              pgMemberId(d.groupId,pgUid()),
+              {groupId:d.groupId,uid:pgUid(),helpAt:0,helpLat:null,
+               helpLng:null,updatedAt:now()});cleared=true;}catch(e2){}
+          }
+        }
+      }
+      if(!cleared)toast("Que bom que está bem. SOS desativado.");
+    }catch(e){toast("Que bom que está bem. SOS desativado.");}
+    render();
+  }catch(e){toast("Não consegui confirmar agora.");}
+}
+function pilotSosInit(){
+  if(!PILOT_ONLY||window.__vvSosInit)return;window.__vvSosInit=true;
+  var plug=vvPlugin("VaptSos");if(!plug)return;
+  try{plug.addListener("sos",function(){pilotSosFire(null);});}catch(e){}
+  var check=function(){
+    plug.status().then(function(st){
+      if(st&&st.enabled)localStorage.setItem("vv_sos_float","1");
+      else localStorage.removeItem("vv_sos_float");
+      if(st&&st.pending)pilotSosFire(st.lat!=null?{lat:st.lat,lng:st.lng}:null);
+      else if(st&&st.active)localStorage.setItem("vv_sos_active","1");
+    }).catch(function(){});
+  };
+  check();pilotSosQueueWatch();
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)check();});
+  window.addEventListener("focus",check);
 }
 async function pgHelp(on){
   if(!pgAllowed()||!PG.group)return;
@@ -38274,10 +38779,11 @@ function pfatList(){
     var y=byId[id],o=cfg[id]||{};
     ["name","kind","cat","addr","phone","offer","logo","color","artData",
      "lat","lng","openText","plan","partner","paid","paidAt","dueAt","priceCents",
-     "chargeCents","chargeBaseCents","searchName","inSearch"]
+     "chargeCents","chargeBaseCents","searchName","inSearch","fake"]
       .forEach(function(k){if(o[k]!==undefined)y[k]=o[k]});
     if(o.deleted)return null;
     y.active=o.active!==undefined?o.active!==false:y.active!==false;
+    y.fake=y.fake===true;
     y.inSearch=y.inSearch!==false;
     if(!y.searchName)y.searchName=String(y.name||"")
       .replace(/^TESTE\s*[—-]\s*/i,"");
@@ -38476,7 +38982,7 @@ async function paPartnerCloudSave(x){
 }
 function paPartnerLocalSave(x){
   var cfg=pfatCfg();
-  if(x.fake||String(x.id).indexOf("fake-")===0){
+  if(PFAT_FAKE.some(function(y){return y.id===x.id})){
     cfg[x.id]=Object.assign({},cfg[x.id]||{},x);delete cfg[x.id].id;
     delete cfg[x.id]._distKm;delete cfg[x.id].fake;
   }else{
@@ -38485,6 +38991,45 @@ function paPartnerLocalSave(x){
     if(cfg[x.id])delete cfg[x.id];
   }
   pfatSave(cfg);
+}
+function paPartnerMyLoc(){
+  function fill(p){
+    var la=document.getElementById("pa-partner-lat"),
+        ln=document.getElementById("pa-partner-lng"),
+        hint=document.getElementById("pa-partner-pin-hint");
+    if(la)la.value=Number(p.lat).toFixed(6);
+    if(ln)ln.value=Number(p.lng).toFixed(6);
+    if(hint)hint.textContent="📍 Sua localização marcada: "+
+      Number(p.lat).toFixed(5)+", "+Number(p.lng).toFixed(5)+
+      " — toque em Salvar parceria.";
+    toast("📍 Localização marcada. Toque em Salvar parceria.");
+  }
+  var pos=(typeof courierPos==="function")?courierPos():null;
+  if(pos){fill(pos);return}
+  if(!navigator.geolocation){toast("GPS não disponível neste aparelho.");return}
+  toast("Procurando seu GPS…");
+  navigator.geolocation.getCurrentPosition(
+    function(p){fill({lat:p.coords.latitude,lng:p.coords.longitude})},
+    function(){toast("Não consegui pegar o GPS. Confira a permissão de localização.")},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+async function paDistSave(){
+  var showM=Math.round(Number(fieldVal("pa-dist-show"))||0);
+  var hideM=Math.round(Number(fieldVal("pa-dist-hide"))||0);
+  if(showM<20||showM>2000){toast("Mostrar: entre 20 e 2000 metros.");return}
+  if(hideM<=showM||hideM>3000){
+    toast("Esconder precisa ser maior que mostrar, até 3000 metros.");return}
+  lsSet("vv_pfat_dist",{showM:showM,hideM:hideM});
+  S.settings.pilotPartnerShowM=showM;S.settings.pilotPartnerHideM=hideM;
+  var cloudOk=false;
+  try{await PA.fs.collection("settings").doc("main").set({
+    pilotPartnerShowM:showM,pilotPartnerHideM:hideM,updatedAt:now()},
+    {merge:true});cloudOk=true}catch(e){}
+  await paLog("Ajustou distâncias da loja parceira","",
+    "Mostrar até "+showM+" m, esconder acima de "+hideM+" m");
+  paOpenPanel();pfatUpdate(null);
+  toast(cloudOk?"✅ Distâncias salvas no banco online. Valem para todos os pilotos."
+    :"✅ Distâncias salvas neste aparelho. A nuvem entra quando a internet voltar.",7000);
 }
 async function paPartnerSave(){
   var editId=PA.partnerEdit;
@@ -38515,7 +39060,7 @@ async function paPartnerSave(){
     paid:fieldVal("pa-partner-paid")==="1",
     dueAt:dueVal?new Date(dueVal+"T12:00:00").getTime()
       :(old&&old.dueAt)||now()+(kind!=="publico"&&fieldVal("pa-partner-plan")==="ano"?365:30)*24*3600000,
-    fake:!!(old&&old.fake)});
+    fake:fieldVal("pa-partner-fake")==="1"});
   if(x.paid&&!(old&&old.paid))x.paidAt=now();
   if(!x.paid){x.paidAt=0;x.priceCents=0}
   else if(!old||!old.paid||old.plan!==x.plan||!pfatPriceOk(x.priceCents))
@@ -38751,30 +39296,38 @@ async function pfatOpenLink(id){
 function pfatDistTxt(x){
   return x._distKm!=null?pilotKmTxt(x._distKm)+" de você":"perto de você (teste)";
 }
-var PFAT={current:null,shownAt:0,nextAt:0,count:0,hourStart:0,seen:{},timer:null,marker:null,lastDist:{}};
-function pfatCandidates(){
-  /* 1.8.263: so surge no percurso, ao se aproximar (<=900 m,
-     com GPS e coordenada exata da loja) */
-  var list=pfatList().filter(function(x){
-    return x.active&&(x.kind==="loja"||x.kind==="publico"||
-      (x.kind==="ajuda"&&x.partner))&&
-      x.lat!=null&&x.lng!=null&&x._distKm!=null&&x._distKm<=0.9});
-  /* publico primeiro; depois mais perto; rodizio evita repetir */
-  list.sort(function(a,b){
-    var pa=a.kind==="publico"?0:1,pb=b.kind==="publico"?0:1;
-    if(pa!==pb)return pa-pb;
-    return (a._distKm==null?9:a._distKm)-(b._distKm==null?9:b._distKm);
-  });
-  return list;
+var PFAT={current:null,shownAt:0,nextAt:0,count:0,hourStart:0,seen:{},
+  timer:null,marker:null,lastDist:{},markers:{},state:{},lastCloudAt:0,
+  lastPos:null};
+function pfatDistCfg(){
+  var local=lsGet("vv_pfat_dist",{})||{};
+  var showM=Number((S.settings&&S.settings.pilotPartnerShowM)||local.showM)||120;
+  var hideM=Number((S.settings&&S.settings.pilotPartnerHideM)||local.hideM)||180;
+  showM=Math.min(2000,Math.max(20,showM));
+  hideM=Math.min(3000,Math.max(showM+10,hideM));
+  return {showM:showM,hideM:hideM};
+}
+function pfatStores(){
+  /* regra do dono: ativa aparece. Sem filtro de quantidade,
+     pagamento, horario ou tipo; so precisa do ponto salvo. */
+  return pfatList().filter(function(x){
+    return x.active&&x.lat!=null&&x.lng!=null&&
+      isFinite(Number(x.lat))&&isFinite(Number(x.lng))})
+    .sort(function(a,b){return (a.fake?1:0)-(b.fake?1:0)});
+}
+function pfatCandidates(){return pfatStores()}
+function pfatHideOne(id){
+  var m=PFAT.markers[id];
+  if(m){try{m.remove()}catch(e){}delete PFAT.markers[id]}
+  if(PFAT.state[id])PFAT.state[id].visible=false;
 }
 function pfatHide(){
-  if(PFAT.marker){try{PFAT.marker.remove()}catch(e){}PFAT.marker=null}
+  Object.keys(PFAT.markers).forEach(pfatHideOne);
+  PFAT.marker=null;PFAT.current=null;
 }
-function pfatCoversPhoto(x){
-  /* nunca cobrir a foto/seta do piloto: se o ponto da loja caiu
-     colado na posicao dele na tela, nao mostra (ou some) */
+function pfatCoversPhoto(x,pos){
   try{
-    var pos=(typeof courierPos==="function")?courierPos():null;
+    pos=pos||((typeof courierPos==="function")?courierPos():null);
     if(!pos||typeof courierMap==="undefined"||!courierMap)return false;
     var a=courierMap.latLngToContainerPoint([x.lat,x.lng]);
     var b=courierMap.latLngToContainerPoint([pos.lat,pos.lng]);
@@ -38782,23 +39335,45 @@ function pfatCoversPhoto(x){
     return (dx*dx+dy*dy)<72*72;
   }catch(e){return false}
 }
-function pfatShow(pick){
-  pfatHide();
+function pfatPingo(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    PFAT.audio=PFAT.audio||new AC();
+    var ctx=PFAT.audio;if(ctx.state==="suspended")ctx.resume();
+    var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(920,t);
+    o.frequency.exponentialRampToValueAtTime(430,t+0.16);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.24);
+  }catch(e){}
+}
+function pfatShowOne(pick,pos,pop){
   if(typeof L==="undefined"||typeof courierMap==="undefined"||!courierMap)
     return false;
+  pfatHideOne(pick.id);
   var pub=pick.kind==="publico";
-  var html='<div class="pf-rot"><div class="pf-pop">'+
+  var html='<div class="pf-rot"><div class="pf-pop'+(pop?"":" no-pop")+'">'+
     pfatLogoHtml(pick,"pf-logo")+
-    '<span class="pf-tag">'+(pub?"PÚBLICO":"PARCEIRO")+
+    '<span class="pf-tag">'+(pub?"PÚBLICO":"★ PARCEIRO")+
     (pick.fake?" • TESTE":"")+'</span><div class="pf-tip"></div></div></div>';
-  PFAT.marker=L.marker([pick.lat,pick.lng],{
+  /* marcador no ponto exato salvo da loja, sem deslocar.
+     Camada abaixo da foto do piloto: nunca cobre a foto.
+     Real (700) acima de TESTE (500): teste nunca bloqueia real. */
+  var marker=L.marker([Number(pick.lat),Number(pick.lng)],{
     icon:L.divIcon({className:"pfat-map-pin"+(pub?" publico":""),
       html:html,iconSize:[50,74],iconAnchor:[25,74]}),
-    zIndexOffset:600,keyboard:false,title:pick.name})
+    zIndexOffset:pick.fake?500:700,keyboard:false,title:pick.name})
     .on("click",function(){pfatOpen(pick.id)})
     .addTo(courierMap);
+  PFAT.markers[pick.id]=marker;
+  PFAT.state[pick.id]=PFAT.state[pick.id]||{};
+  PFAT.state[pick.id].visible=true;
+  PFAT.marker=marker;PFAT.current=pick.id;
   return true;
 }
+function pfatShow(pick){return pfatShowOne(pick,PFAT.lastPos,true)}
 function pfatMapVisible(){
   try{
     var el=document.getElementById("courier-map");
@@ -38806,64 +39381,84 @@ function pfatMapVisible(){
       courierMap&&courierMap._container===el&&el.offsetParent!==null);
   }catch(e){return false}
 }
+function pfatTestOn(){return lsGet("vv_pfat_test",1)!==0}
+function pfatTestPanel(pos,rows,cfg){
+  var old=document.getElementById("pfat-test");
+  if(!pfatTestOn()||!document.getElementById("courier-map")){
+    if(old)old.remove();return}
+  var real=rows.filter(function(r){return !r.x.fake})
+    .sort(function(a,b){return a.distM-b.distM})[0];
+  var near=real||rows.slice().sort(function(a,b){return a.distM-b.distM})[0];
+  var el=old||document.createElement("div");
+  el.id="pfat-test";
+  el.innerHTML='<button type="button" data-action="pfat-test-toggle" '+
+    'aria-label="Fechar modo de teste">✕</button>'+
+    '<b>Teste loja parceira</b><br>GPS: '+
+    (pos?Number(pos.lat).toFixed(6)+", "+Number(pos.lng).toFixed(6)
+        :"sem sinal ainda")+
+    (!pos?'<br>Lojas ativas: '+pfatStores().length:'')+
+    (near?'<br>'+esc(near.x.name)+'<br>Distância: '+
+      Math.round(near.distM)+' m • visível: '+
+      (near.visible?"<b>sim</b>":"<b>não</b>")
+      :(pos?'<br>Nenhuma loja ativa cadastrada':''))+
+    '<br>Mostra até '+cfg.showM+' m • esconde acima de '+cfg.hideM+' m';
+  if(!old)document.body.appendChild(el);
+}
+/* regra exata do dono, sem simulacao: a cada atualizacao do GPS
+   real, distancia piloto-loja; ate showM (120) mostra com pulinho
+   e pingo uma vez; acima de hideM (180) esconde e libera o pingo
+   para a proxima passagem. Marcadores independentes: loja teste
+   nunca esconde loja real. */
+function pfatUpdate(pos){
+  if(!PILOT_ONLY)return;
+  if(pos)PFAT.lastPos=pos;
+  pos=pos||PFAT.lastPos||
+    ((typeof courierPos==="function")?courierPos():null);
+  var cfg=pfatDistCfg(),rows=[];
+  if(!pos){
+    pfatTestPanel(pos,rows,cfg);return}
+  var alive={};
+  pfatStores().forEach(function(x){
+    alive[x.id]=1;
+    var distM=(haversineKm(pos,x)||0)*1000;
+    var st=PFAT.state[x.id]=PFAT.state[x.id]||{visible:false,pinged:false};
+    st.distM=distM;
+    if(distM<=cfg.showM&&!st.visible){
+      if(pfatShowOne(x,pos,true)){
+        if(!st.pinged){st.pinged=true;pfatPingo()}
+      }
+    }else if(distM>cfg.hideM){
+      if(st.visible)pfatHideOne(x.id);
+      st.pinged=false;
+    }else if(st.visible&&
+        (!PFAT.markers[x.id]||PFAT.markers[x.id]._map!==courierMap)){
+      pfatShowOne(x,pos,false);
+    }
+    rows.push({x:x,distM:distM,visible:!!st.visible});
+  });
+  Object.keys(PFAT.markers).forEach(function(id){
+    if(!alive[id]){pfatHideOne(id);
+      if(PFAT.state[id])PFAT.state[id].pinged=false}});
+  pfatTestPanel(pos,rows,cfg);
+}
+function pfatOnGps(p){if(!PFAT.timer)pfatStart();pfatUpdate(p)}
 function pfatTick(){
   if(!PILOT_ONLY)return;
-  /* 1.8.284: sem mapa na tela nao surge nem queima rodizio/
-     contagem de 8 por hora em tela que ninguem esta vendo */
-  if(!pfatMapVisible())return;
-  var t=now();
-  if(t-PFAT.hourStart>3600000){PFAT.hourStart=t;PFAT.count=0;PFAT.seen={}}
-  var fast=courierSpeed!=null&&courierSpeed*3.6>50;
-  var nearTurn=typeof NAVRT!=="undefined"&&NAVRT.nextTurnDist!=null&&NAVRT.nextTurnDist<250;
-  var help=typeof PG!=="undefined"&&PG.members&&PG.members.some(function(m){
-    return m.helpAt&&typeof pgHelpActive==="function"&&pgHelpActive(m)});
-  var cands=pfatCandidates();
-  /* aproximacao: distancia caindo desde a ultima leitura, ou ja
-     bem perto (<=300 m). Guarda a distancia de todos p/ comparar */
-  cands.forEach(function(x){
-    /* 1.8.284: janela de 10s. Antes comparava com 1s atras e
-       exigia cair 5 m em 1 s (>18 km/h rumo a loja): no bairro
-       a miniatura quase nunca surgia entre 300 e 900 m. */
-    var prev=PFAT.lastDist[x.id];
-    if(!prev||typeof prev!=="object"||t-prev.at>30000){
-      PFAT.lastDist[x.id]={d:x._distKm,at:t};prev=PFAT.lastDist[x.id];
-    }
-    /* 1.8.287 dono: surge ao entrar no quarteirao da loja,
-       ao dobrar a esquina, um pouco antes de passar em frente
-       p/ ver olhando p/ frente. Nao surge longe (sumia antes). */
-    x._approaching=x._distKm<=0.16||
-      (x._distKm<=0.22&&t-prev.at>=5000&&x._distKm<prev.d-0.015);
-    if(t-prev.at>=10000)PFAT.lastDist[x.id]={d:x._distKm,at:t};
-  });
-  if(PFAT.current){
-    var cur=cands.find(function(x){return x.id===PFAT.current});
-    /* 1.8.287 dono: sem tempo exato p/ sumir; fica no
-       quarteirao e some quando o piloto passar dele
-       (distancia voltou a crescer e ja passou de 220 m). */
-    if(cur){PFAT.minDist=Math.min(PFAT.minDist==null?9:PFAT.minDist,cur._distKm)}
-    var passou=cur&&cur._distKm>0.22&&PFAT.minDist!=null&&
-      cur._distKm>PFAT.minDist+0.04;
-    if(passou||fast||nearTurn||help||!cur||
-       pfatCoversPhoto(cur)){
-      PFAT.current=null;pfatHide();PFAT.nextAt=t+20000;return;
-    }
-    /* mapa recriado (troca de tela): recoloca no ponto exato */
-    if(!PFAT.marker||PFAT.marker._map!==courierMap)pfatShow(cur);
-    return;
+  /* cadastro novo do Adm chega a todos os pilotos sem reabrir:
+     relê o banco online de tempos em tempos */
+  if(now()-PFAT.lastCloudAt>60000){
+    PFAT.lastCloudAt=now();
+    try{if(typeof paPartnersCloudFetch==="function")
+      paPartnersCloudFetch()}catch(e){}
   }
-  if(fast||nearTurn||help||t<PFAT.nextAt||PFAT.count>=8)return;
-  var near=cands.filter(function(x){
-    return x._approaching&&!pfatCoversPhoto(x)});
-  if(!near.length)return;
-  var pick=near.find(function(x){return !PFAT.seen[x.id]})||near[0];
-  if(PFAT.seen[pick.id]&&Object.keys(PFAT.seen).length>=near.length)PFAT.seen={};
-  if(!pfatShow(pick))return;
-  PFAT.current=pick.id;PFAT.shownAt=t;PFAT.minDist=pick._distKm;PFAT.count++;PFAT.seen[pick.id]=t;
+  pfatUpdate(null);
 }
 function pfatStart(){
   if(!PILOT_ONLY||PFAT.timer)return;
-  PFAT.nextAt=now()+4000;PFAT.hourStart=now();
+  PFAT.lastCloudAt=now();
+  try{if(typeof paPartnersCloudFetch==="function")paPartnersCloudFetch()}catch(e){}
   PFAT.timer=setInterval(pfatTick,1000);
+  pfatUpdate(null);
 }
 function pfatThumbHtml(){
   /* a miniatura surge no mapa, no ponto exato da loja
@@ -38875,7 +39470,7 @@ function pfatThumbHtml(){
 }
 function pfatOpen(id){
   var x=pfatById(id||PFAT.current);if(!x)return;
-  PFAT.current=null;pfatHide();PFAT.nextAt=now()+20000;
+  PFAT.current=x.id;
   var pub=x.kind==="publico";
   var h='<div class="pilot-sheet-head"><div class="pilot-head-row"><h2>'+esc(x.name)+'</h2>'+
     '<button type="button" class="pilot-x" data-action="close-sheet" aria-label="Fechar">✕</button></div>'+
@@ -38965,14 +39560,14 @@ function pfatInstrucoes(){
     '<div class="card"><p style="margin:0"><strong>Como testar</strong><br>'+
     "1. Fique no mapa ou comece um trajeto passando por um desses pontos.<br>"+
     "2. Ao se aproximar, a <strong>miniatura surge no mapa, no ponto exato da loja</strong>, com um pulinho leve.<br>"+
-    "3. Ela fica <strong>7 segundos</strong> e some sozinha. Tocar é opcional.<br>"+
-    "4. Depois de um tempo surge outra: <strong>rodízio, uma por vez</strong>, no máximo 8 por hora.<br>"+
+    "3. Ela fica no quarteirão e some ao passar dele. Tocar é opcional.<br>"+
+    "4. Depois de um tempo surge outra: <strong>uma por vez</strong>, sempre que se aproximar, com pulinho e pingo d’água leve.<br>"+
     "5. Hospital, delegacia, escola, faculdade e prefeitura têm <strong>prioridade</strong> e não pagam.<br>"+
     "6. Na rota, toque no <strong>+</strong> e em <strong>Ajuda na rua</strong>: borracharia, posto, farmácia, oficina e ponto de apoio.<br>"+
     "7. Na busca <strong>Para onde?</strong>, digite ou fale <strong>Ótica WC</strong>: a loja de teste aparece na hora, no topo, com logo, distância, Ir até lá e WhatsApp.<br>"+
     "8. No Adm oculto, aba <strong>Parcerias</strong>: editar, nome de busca, aparece na busca sim/não, copiar/compartilhar o link da loja, ativar ou pausar.</p></div>"+
     '<p class="small">Parceria: '+esc(pfatPriceTxt())+'. Piloto não paga nada. '+
-    "A miniatura some acima de 50 km/h e perto da curva, e nunca cobre sua foto.</p>"+
+    "A miniatura surge sempre que se aproximar e nunca cobre sua foto.</p>"+
     '<button type="button" class="btn red big" data-action="pfat-ajuda-open">Abrir Ajuda na rua</button>'+
     '<button type="button" class="btn ghost big mt" data-action="pfat-remove">Remover todo o teste deste aparelho</button>'+
     "</div>";
@@ -39088,10 +39683,14 @@ function paPartnerEditorHtml(){
     sel("pa-partner-cat","Ajuda na rua: categoria",PFAT_CATS.filter(function(c){return c[0]!=="publico"}),d.cat||"borracharia")+
     '<label class="fl" for="pa-partner-addr">Endereço</label>'+
     '<input type="text" id="pa-partner-addr" maxlength="140" value="'+esc(d.addr||"")+'" placeholder="Rua, número, bairro">'+
-    '<button type="button" class="btn dark big btn-block mt" data-action="open-pin-map" data-target="pa-partner">📍 Marcar ponto exato no mapa</button>'+
+    '<button type="button" class="btn dark big btn-block mt" data-action="open-pin-map" data-target="pa-partner">📍 Marcar no mapa (arrastar o marcador)</button>'+
+    '<button type="button" class="btn green big btn-block mt" data-action="pa-partner-my-loc">◎ Usar minha localização</button>'+
     '<p class="small" id="pa-partner-pin-hint">📍 Ponto exato onde a miniatura surge: '+Number(d.lat).toFixed(5)+", "+Number(d.lng).toFixed(5)+"</p>"+
-    '<input type="hidden" id="pa-partner-lat" value="'+esc(d.lat)+'">'+
-    '<input type="hidden" id="pa-partner-lng" value="'+esc(d.lng)+'">'+
+    '<div class="pa-form-grid"><div>'+
+    '<label class="fl" for="pa-partner-lat">Latitude</label>'+
+    '<input type="text" id="pa-partner-lat" inputmode="decimal" value="'+esc(d.lat)+'"></div><div>'+
+    '<label class="fl" for="pa-partner-lng">Longitude</label>'+
+    '<input type="text" id="pa-partner-lng" inputmode="decimal" value="'+esc(d.lng)+'"></div></div>'+
     "</div><div>"+
     '<label class="fl" for="pa-partner-phone">Telefone / WhatsApp</label>'+
     '<input type="tel" id="pa-partner-phone" inputmode="tel" value="'+esc(d.phone||"")+'" placeholder="(99) 9 9999-9999">'+
@@ -39113,6 +39712,7 @@ function paPartnerEditorHtml(){
     '<div class="pa-form-grid"><div>'+
     sel("pa-partner-plan","Plano da parceria",[["mes","Mensalidade — "+fmtBRL(pfatPrices().mesCents)],["ano","Pacote anual — "+fmtBRL(pfatPrices().anoCents)+" no total"]],d.plan==="ano"?"ano":"mes")+
     sel("pa-partner-active","Ativar / pausar (controla tudo)",[["1","Ativa — mapa, busca e link"],["0","Pausada — some de tudo, link avisa"]],d.active===false?"0":"1")+
+    sel("pa-partner-fake","Loja real ou teste",[["0","Real — parceira de verdade"],["1","Teste — fictícia, sem cobrança"]],d.fake?"1":"0")+
     "</div><div>"+
     sel("pa-partner-paid","Pagamento",[["0","Devendo"],["1","Pago"]],d.paid?"1":"0")+
     '<label class="fl" for="pa-partner-due">Vencimento</label>'+
@@ -39165,7 +39765,16 @@ function paParceriasHtml(){
     '<input type="text" id="pa-price-pix" value="'+esc(pfatPixKey())+'">'+
     '<p class="small">Sem CPF pessoal. Centavos únicos mostram quem pagou.</p>'+
     '<button type="button" class="btn dark big btn-block" data-action="pa-pix-key-copy">📋 Copiar chave Pix</button>'+
-    '<button type="button" class="btn red big btn-block mt" data-action="pa-prices-save">Salvar preços e Pix</button></div>';
+    '<button type="button" class="btn red big btn-block mt" data-action="pa-prices-save">Salvar preços e Pix</button></div>'+
+    '<div class="pa-card"><h3>Distância da loja parceira</h3>'+
+    '<p class="small">Vale para todos os pilotos, sem instalar nada novo. '+
+    'A loja mostra ao chegar perto e esconde ao afastar.</p>'+
+    '<div class="pa-form-grid"><div>'+
+    '<label class="fl" for="pa-dist-show">Mostrar até (metros)</label>'+
+    '<input type="number" id="pa-dist-show" inputmode="numeric" min="20" max="2000" value="'+pfatDistCfg().showM+'"></div><div>'+
+    '<label class="fl" for="pa-dist-hide">Esconder acima de (metros)</label>'+
+    '<input type="number" id="pa-dist-hide" inputmode="numeric" min="30" max="3000" value="'+pfatDistCfg().hideM+'"></div></div>'+
+    '<button type="button" class="btn red big btn-block mt" data-action="pa-dist-save">Salvar distâncias</button></div>';
   if(PA.partnerEdit)h+=paPartnerEditorHtml();
   if(!list.length)
     return h+'<div class="err">Nenhuma parceria neste aparelho.</div>'+
@@ -41476,6 +42085,7 @@ function pilotTabBarHtml(){
       '<span class="pt-l">Perfil</span></button>')+'</nav>';
 }
 function openPilotMenu(){
+  pilotSosInit();
   if(pilotGuestMode())S._pilotGuest=true;
   var cfg=pilotCfg(),lastRet=pilotLastLoad();
   var item=function(action,icon,label,cls){
@@ -41506,6 +42116,11 @@ function openPilotMenu(){
        " • "+esc(PG.group.name)+"</span></button>":"")+
     ""+
     (PILOT_ONLY?item("pfat-ajuda-open","pin","Ajuda na rua"):"")+
+    (PILOT_ONLY?item("pfat-test-toggle","pin",
+      pfatTestOn()?"Teste loja parceira: ligado":"Teste loja parceira: desligado"):"")+
+    (PILOT_ONLY?item("pilot-sos-config","sino",
+      localStorage.getItem("vv_sos_active")==="1"
+        ?"⚠ SOS ativo — Configurar SOS":"Configurar SOS"):"")+
     item("pilot-home-pin","pin","Mudar casa")+
     item("pilot-share-direct","compartilhar","Compartilhar localização")+
     '<button type="button" class="'+(cfg.rainOn?"on":"")+
@@ -41522,6 +42137,8 @@ function openPilotMenu(){
   openSheet(h,"pilot-menu",null);
 }
 function viewPilotGuest(){
+  pilotSosInit();
+  if(PILOT_ONLY)setTimeout(function(){pfatStart()},50);
   S._pilotGuest=true;
   if(pilotActive()&&!pilotLoad().minimized)
     return '<main class="'+mapMainClass()+'">'+pilotNavHtml()+"</main>";
@@ -42452,7 +43069,7 @@ function navNativeSync(d,dest){
   });
   var vp=vvVoicePrefs();
   var dpt=navDestPoint(d,dest);
-  var payload={dest:(dest&&dest.name)||"seu destino",
+  var payload={dest:pilotVoiceDestTxt(dest).name||pilotVoiceDestTxt(dest).addr||"seu destino",
     destLat:dpt?dpt.lat:null,destLng:dpt?dpt.lng:null,
     voiceURI:vp.voiceURI,voiceName:vp.voiceName,
     voiceLang:vp.voiceLang,gender:vp.gender,
@@ -42480,6 +43097,20 @@ function navNativeStop(){
   var plug=vvPlugin("VaptNav");
   if(plug&&plug.stop)try{plug.stop()}catch(e){}
 }
+function pilotVoiceCleanTxt(t){
+  return String(t||"")
+    .replace(/-?\d{1,3}[.,]\d{4,}\s*[,;]?\s*-?\d{1,3}[.,]\d{4,}/g,"")
+    .replace(/-?\d{1,3}\.\d{5,}/g,"")
+    .replace(/\b[A-Z0-9]{4}\+[A-Z0-9]{2,}\b/g,"")
+    .replace(/\s{2,}/g," ").replace(/\s+([.,])/g,"$1").trim();
+}
+function pilotVoiceDestTxt(dest){
+  var name=pilotVoiceCleanTxt(dest&&dest.name);
+  var addr=pilotVoiceCleanTxt(dest&&dest.addr);
+  if(!name||/destino do link/i.test(name))name="";
+  if(addr&&name&&addr.toLowerCase().indexOf(name.toLowerCase())>=0)addr="";
+  return {name:name,addr:addr};
+}
 function navVoiceAnnounce(d,dest,proj){
   if(!S.navVoiceOn||!d||!proj)return;
   var key=d.id+":"+d.status;
@@ -42492,13 +43123,16 @@ function navVoiceAnnounce(d,dest,proj){
     var kmTxt=proj.remaining>=950
       ?(proj.remaining/1000).toFixed(1).replace(".",",")+" quilômetros"
       :Math.round(proj.remaining/50)*50+" metros";
-    var where=dest.kind==="socorro"?"Indo ajudar "+(dest.name||"o colega")
-      :dest.kind==="piloto"?"Rumo a "+(dest.name||"seu destino")
+    var vd=PILOT_ONLY?pilotVoiceDestTxt(dest):{name:dest.name,addr:""};
+    var where=dest.kind==="socorro"?"Indo ajudar "+(vd.name||"o colega")
+      :dest.kind==="piloto"?"Rumo a "+(vd.name||vd.addr||"seu destino")+
+        (vd.name&&vd.addr?", "+vd.addr:"")
       :dest.kind==="pickup"
       ?(isEncomenda(d)?"Rumo à coleta":"Rumo à loja "+(dest.name||""))
       :dest.kind==="return"?"Voltando para a loja"
       :"Rumo ao cliente";
-    if(speakNav(where+". Faltam "+kmTxt+".",false,
+    if(speakNav((PILOT_ONLY?"Vapt-vupt, bom trajeto. ":"")+
+      pilotVoiceCleanTxt(where)+". Faltam "+kmTxt+".",false,
       function(){st.started=false}))st.started=true;
     return;
   }
@@ -42997,11 +43631,23 @@ function navPilotHintUpdate(d,proj,nextStep,point,pos){
   /* 1.8.257: fim de rua falso some na paralela e quando a rua
      continua com o mesmo nome depois do cruzamento (Paraiba x
      Padre Cicero: a Paraiba continua). */
-  if(PILOT_ONLY&&endRoad&&(NAVRT.parallel||paraibaOk||
-     (endRoad.step.name&&endRoad.step.prevName&&
-      navRoadKey(endRoad.step.name)===
-        navRoadKey(endRoad.step.prevName))))
-    endRoad=null;
+  if(PILOT_ONLY&&endRoad){
+    var es=endRoad.step,emod=es.modifier||"";
+    var edelta=navBearingDelta(es);
+    var ename=navRoadKey(es.name),eprev=navRoadKey(es.prevName);
+    var eref=navRoadKey(es.ref),epref=navRoadKey(es.prevRef);
+    /* viaduto/retorno/marginal nao e fim de rua: retorno ou
+       curva fechada, rumo que inverte, mesma rua/ref continua,
+       via expressa/marginal/rodovia. Fim de rua so quando a
+       rua realmente acaba em cruzamento (virada comum). */
+    if(NAVRT.parallel||paraibaOk||
+       emod==="uturn"||emod.indexOf("sharp")>=0||
+       (edelta!=null&&edelta>125)||
+       (ename&&eprev&&ename===eprev)||
+       (eref&&epref&&eref===epref)||
+       /marginal|viaduto|retorno|rodovia|\bbr[- ]?\d/.test(ename+" "+eprev+" "+eref+" "+epref))
+      endRoad=null;
+  }
   if(weak){
     msg="📡 GPS fraco — segurando a última posição e direção. "+
       "Não invento onde você está.";
@@ -45041,6 +45687,7 @@ function startLocationWatch(){
     }
     if(NAVRT.gpsError){NAVRT.gpsError="";navShowStatus("","")}
     updateCourierMapMarker();
+    if(PILOT_ONLY&&typeof pfatOnGps==="function")pfatOnGps(p);
     /* link do piloto particular: a posicao vai SO para o documento
        do link que ele mesmo compartilhou (ritmo proprio de 10s),
        e some ao chegar */
@@ -49659,7 +50306,7 @@ var PIN_TARGETS={
     subtitle:"Arraste o mapa até a sua casa — fica só neste celular",
     addressId:null,bairroId:null,latId:null,lngId:null,linkId:null,hintId:null},
   "pa-partner":{title:"Marcar local da parceria",panelLabel:"Local da parceria",
-    subtitle:"Arraste o mapa até a porta do estabelecimento",
+    subtitle:"Arraste o marcador até a porta do estabelecimento",
     addressId:"pa-partner-addr",bairroId:null,
     latId:"pa-partner-lat",lngId:"pa-partner-lng",linkId:null,
     hintId:"pa-partner-pin-hint"},
@@ -50307,6 +50954,24 @@ function openPinMap(target,opener){
         st.foundAddress="";st.foundBairro="";
         pinLeafletMap.setView(e.latlng,pinLeafletMap.getZoom());
       });
+      if(target==="pa-partner"){
+        if(pinEl)pinEl.style.display="none";
+        var dragPin=L.marker([st.center.lat,st.center.lng],{
+          draggable:true,
+          icon:L.divIcon({className:"pfat-map-pin",
+            html:'<div style="font-size:40px;line-height:1">📍</div>',
+            iconSize:[40,40],iconAnchor:[20,38]})}).addTo(pinLeafletMap);
+        st.dragPin=dragPin;
+        dragPin.on("dragend",function(){
+          var ll=dragPin.getLatLng();
+          st.userMoved=true;st.foundAddress="";st.foundBairro="";
+          pinLeafletMap.setView(ll,pinLeafletMap.getZoom());
+        });
+        pinLeafletMap.on("moveend",function(){
+          var c=pinLeafletMap.getCenter();
+          dragPin.setLatLng([c.lat,c.lng]);
+        });
+      }
       st.mapReady=true;
       updatePinPanel();
       setTimeout(function(){
@@ -50512,7 +51177,7 @@ var BUSY_ACTIONS={"accept-app-order":1,"confirm-payment":1,"payment-not-received
   "admin-settlement-partial":1,"admin-settlement-naocaiu":1,"acerto-resend":1,
   "adm-release-courier":1,"mark-ready":1,"request-hurry":1,
   "store-toggle-open":1,"pilot-group-create":1,"pilot-group-join":1,"pilot-group-join-online":1,"pilot-group-join-offline":1,
-  "pilot-group-help":1,"pilot-group-help-cancel":1,"pilot-group-stop":1,
+  "pilot-group-help":1,"pilot-group-help-cancel":1,"pilot-sos-config":1,"pilot-sos-float":1,"pilot-sos-permission":1,"pilot-sos-ok":1,"pilot-sos-accept":1,"pilot-sos-test":1,"pilot-group-stop":1,
   "pilot-group-resume":1,"pilot-group-leave":1,"pilot-group-remove":1,
   "pilot-group-renew":1,"pilot-group-end":1,
   "pilot-group-meet-go":1,"pilot-group-meet-call":1,
@@ -51632,18 +52297,22 @@ async function doActionInner(action,el){
       case "pfat-ajuda-open": pfatAjudaOpen();break;
       case "pfat-ajuda-cat": pfatAjudaOpen(el.getAttribute("data-cat"));break;
       case "pfat-instrucoes": pfatInstrucoes();break;
+      case "pfat-test-toggle": {
+        lsSet("vv_pfat_test",pfatTestOn()?0:1);
+        if(!pfatTestOn()){var _pte=document.getElementById("pfat-test");
+          if(_pte)_pte.remove()}else pfatUpdate(null);
+        closeAllSheets();break}
       case "pfat-hide-today": {
-        var _pc=pfatCfg();_pc.removed=false;
-        PFAT.nextAt=now()+12*3600000;PFAT.current=null;
-        closeAllSheets();toast("Miniaturas escondidas por hoje.");break}
+        lsSet("vv_pfat_test",0);
+        var _pt=document.getElementById("pfat-test");if(_pt)_pt.remove();
+        closeAllSheets();toast("Modo de teste escondido. Ligue de novo no menu do capacete.");break}
       case "pfat-remove": {
         var _rc=pfatCfg();_rc.removed=true;pfatSave(_rc);
-        PFAT.current=null;paOpenPanel();
+        pfatHide();paOpenPanel();
         toast("Lojas de teste removidas deste aparelho. Parcerias reais ficam guardadas.");break}
       case "pfat-restore": {var _rr=pfatCfg();_rr.removed=false;
         Object.keys(_rr).forEach(function(k){if(_rr[k]&&_rr[k].deleted)delete _rr[k].deleted});
-        pfatSave(_rr);PFAT.seen={};PFAT.count=0;
-        PFAT.nextAt=now()+3000;paOpenPanel();
+        pfatSave(_rr);paOpenPanel();
         toast("Lojas de teste restauradas.");break;}
       case "pfat-toggle": {
         var _cfg=pfatCfg(),_id=el.getAttribute("data-id");
@@ -51726,6 +52395,28 @@ async function doActionInner(action,el){
         await pgRemove(el.getAttribute("data-uid"));break;
       case "pilot-risk-toggle": await pgRiskToggle();break;
       case "pilot-group-help": await pgHelp(true);break;
+      case "pilot-sos-config": await openPilotSosConfig();break;
+      case "pilot-sos-float": await pilotSosFloatToggle();break;
+      case "pilot-sos-permission": await pilotSosFloatToggle();break;
+      case "pilot-sos-ok": await pilotSosOk();break;
+      case "pilot-sos-accept": await pilotSosAcceptToggle();break;
+      case "pilot-sos-test": await pilotSosTest();break;
+      case "pilot-sos-open-contacts":
+        PG.contactsView="";PG.contactsQuery="";openPilotGroup("contatos");break;
+      case "pilot-sos-contact-toggle":
+        await pilotSosContactToggle(el.getAttribute("data-uid"));break;
+      case "pilot-sos-group-toggle":
+        await pilotSosGroupToggle(el.getAttribute("data-id"));break;
+      case "pilot-sos-group-toggle-config": {
+        var _t=pilotSosTargets();
+        _t.groups=_t.groups.filter(function(x){
+          return x!==el.getAttribute("data-id")});
+        pilotSosTargetsSave(_t);PG._sosMembers={};
+        toast("Grupo removido do SOS.");
+        await openPilotSosConfig();break}
+      case "pilot-sos-remove":
+        await pilotSosRemoveRecipient(el.getAttribute("data-uid"));break;
+
       case "pilot-group-help-cancel": await pgHelp(false);break;
       case "pilot-group-focus": pgFocus(el.getAttribute("data-uid"));break;
       case "pilot-group-meet-go":
