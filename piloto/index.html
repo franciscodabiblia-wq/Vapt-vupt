@@ -39,9 +39,12 @@
   var dest=dm?dm[1]:"";
   var lm=q.match(/[?&]loja=([^&#]+)/);
   var loja=lm?decodeURIComponent(lm[1]).replace(/[^A-Za-z0-9_-]/g,""):"";
+  var pm=q.match(/[?&]parceiro=1(?:&|$)/);
+  var vm=q.match(/[?&]validar-cupom=([^&#]+)/);
+  var validar=vm?decodeURIComponent(vm[1]).replace(/[^A-Za-z0-9_-]/g,""):"";
   var web=/[?&]web=1(?:&|$)/.test(q);
   var android=/Android/i.test(navigator.userAgent||"");
-  var webUrl="../?app=piloto"+(loja?"&loja="+encodeURIComponent(loja)+"#/piloto":code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":"#/piloto");
+  var webUrl="../?app=piloto"+(validar?"&validar-cupom="+encodeURIComponent(validar)+"&web=1#/piloto":pm?"&parceiro=1&web=1#/piloto":loja?"&loja="+encodeURIComponent(loja)+"#/piloto":code.length>=12?"&grupo="+encodeURIComponent(code)+"#/piloto":dest?"&destino="+dest+"#/piloto":"#/piloto");
   var fallback=location.origin+location.pathname+(loja?"?loja="+encodeURIComponent(loja):"?grupo="+encodeURIComponent(code))+"&web=1";
   var intent="intent://"+(loja?"grupo/loja-"+encodeURIComponent(loja):"grupo/"+encodeURIComponent(code))+
     "#Intent;scheme=vaptpiloto;package=br.com.vaptvupt.piloto;"+
@@ -50,6 +53,7 @@
   var webBtn=document.getElementById("open-web");
   var msg=document.getElementById("msg");
   webBtn.href=webUrl;
+  if(validar||pm){location.replace(webUrl);return}
   if((loja||code.length>=12)&&android&&!web){
     btn.href=intent;
     btn.style.display="block";
